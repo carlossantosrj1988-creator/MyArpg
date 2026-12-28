@@ -1,0 +1,346 @@
+CONTEXT.md — PROJECT ARPG
+
+Documento central de contexto e continuidade do projeto
+
+Versão: 1.0
+Status: Desenvolvimento inicial
+Tipo: Action RPG Roguelite 2D
+Engine: Phaser 4
+Linguagem: JavaScript
+Plataforma principal de desenvolvimento e testes: Android / navegador mobile
+Repositório: https://github.com/carlossantosrj1988-creator/MyArpg
+
+---
+
+1. OBJETIVO DO PROJETO
+
+Criar um Action RPG Roguelite que combine:
+
+- A profundidade de progressão e construção de personagens de Path of Exile 1.
+- O ritmo de combate e a estrutura de partidas curtas de Vampire Survivors e Brotato.
+- A liberdade de criação de builds.
+- Um sistema de habilidades com transformações mecânicas profundas.
+- Risco real de morte e perda de progresso durante as jornadas.
+
+O jogo é um projeto pessoal. Não existe, neste momento, objetivo de distribuição comercial.
+
+A prioridade é construir um jogo funcional, com sistemas bem organizados e possibilidade de expansão.
+
+A simplicidade da implementação é importante. Evitar complexidade técnica desnecessária.
+
+2. FILOSOFIA DE DESENVOLVIMENTO
+
+O projeto deve ser desenvolvido incrementalmente.
+
+Regras fundamentais:
+
+1. Construir e testar um sistema antes de adicionar outro.
+2. Preservar funcionalidades que já estão funcionando.
+3. Não recriar o projeto do zero quando uma alteração localizada for suficiente.
+4. Evitar concentrar todas as mecânicas em um único arquivo.
+5. Manter sistemas independentes e reutilizáveis.
+6. Priorizar funcionamento antes de apresentação visual.
+7. Não implementar sistemas futuros antecipadamente sem necessidade.
+8. Não substituir mecânicas já aprovadas sem autorização.
+9. Evitar dependências externas desnecessárias.
+10. Manter compatibilidade com navegador Android.
+
+O projeto é desenvolvido principalmente pelo celular.
+
+Sempre que possível, realizar alterações diretamente no repositório GitHub.
+
+Quando houver necessidade de entregar código manualmente, fornecer arquivos completos, com seus respectivos caminhos.
+
+3. CONCEITO GERAL DO JOGO
+
+O jogo será composto por mapas compactos, com duração desejada de aproximadamente 10 minutos.
+
+Existirão diferentes objetivos:
+
+- Derrotar o chefe do mapa.
+- Sobreviver durante 10 minutos.
+- Eliminar todos os monstros raros.
+- Enfrentar chefes técnicos com mecânicas próprias.
+
+Os itens encontrados durante o mapa só serão consolidados após sua conclusão.
+
+Se o personagem morrer definitivamente, os equipamentos e currencies carregados serão perdidos.
+
+Os itens guardados no baú permanecem entre jornadas.
+
+4. CONTROLES E MOVIMENTAÇÃO
+
+O jogo terá movimentação em oito direções.
+
+O controle principal será um joystick virtual analógico.
+
+Uma característica importante já implementada é a velocidade variável:
+
+- Quanto mais próximo do centro o joystick estiver, mais devagar o personagem anda.
+- Quanto mais próximo da extremidade, maior a velocidade.
+- A inclinação do joystick determina a direção e a intensidade da movimentação.
+
+Essa característica deve ser preservada.
+
+Não transformar o joystick analógico em um controle digital de movimento.
+
+A câmera acompanha o personagem.
+
+O jogo deve funcionar em telas de celulares.
+
+5. SISTEMA DE HABILIDADES
+
+As habilidades funcionarão automaticamente, seguindo o conceito de Vampire Survivors.
+
+Regras:
+
+- O jogador não precisa apertar um botão individual para cada ataque.
+- Não existe necessidade de mirar manualmente.
+- Cada habilidade possui suas próprias regras de funcionamento.
+- As habilidades começam desativadas quando o mapa inicia.
+- Um toque na tela ativa todas as habilidades equipadas.
+- Outro toque desativa todas as habilidades.
+- Não deve existir um botão dedicado para essa função.
+- Toques utilizados no joystick não podem ativar ou desativar as habilidades.
+
+A movimentação deve continuar funcionando normalmente durante o combate.
+
+A profundidade da gameplay estará principalmente nas escolhas de habilidades, suportes, passivas e equipamentos.
+
+6. PERSONAGENS
+
+Cada personagem terá sua própria identidade.
+
+Cada personagem possuirá uma habilidade principal exclusiva.
+
+Os personagens funcionarão de maneira semelhante a ascendências de RPG.
+
+Não serão classes tradicionais com acesso livre a todas as habilidades.
+
+Os personagens ainda serão desenvolvidos futuramente.
+
+7. SISTEMA DE SUPORTES
+
+Cada habilidade terá somente dois espaços de suporte.
+
+Os suportes serão encontrados como drops.
+
+Sua função será modificar significativamente o funcionamento das habilidades.
+
+Não queremos suportes predominantemente numéricos.
+
+Exemplos de transformações:
+
+- Concentrar projéteis.
+- Alterar o comportamento e alcance dos projéteis.
+- Fazer projéteis retornarem.
+- Alterar Chain.
+- Concentrar explosões e áreas.
+- Criar efeitos em cascata.
+
+Uma transformação importante já definida:
+
+Uma habilidade de projétil poderá adquirir comportamento de curto alcance, funcionando praticamente como um ataque próximo ao personagem, mas continuará sendo classificada como projétil.
+
+Isso permite preservar interações com modificadores de projéteis e criar novas possibilidades de overlap.
+
+Os dois suportes devem poder funcionar juntos.
+
+Combinações podem produzir interações que não existem quando os suportes são utilizados individualmente.
+
+8. ÁRVORE PASSIVA
+
+Inspirada principalmente na árvore de Path of Exile 1.
+
+Características:
+
+- Todos os personagens começam no centro.
+- O jogador pode desenvolver sua build em qualquer direção.
+- Não existem regiões iniciais exclusivas de classes.
+- Existem nodos pequenos, médios e Keystones.
+- Alguns efeitos que seriam suportes poderão existir como nodos passivos.
+- A árvore também poderá conter efeitos específicos do nosso jogo.
+
+9. EQUIPAMENTOS E MODIFICADORES
+
+O sistema será inspirado em Path of Exile 1.
+
+Características:
+
+- Bases de equipamentos.
+- Diferentes raridades.
+- Prefixos e sufixos.
+- Requisitos de nível e atributos.
+- Currency.
+- Crafting.
+- Equipamentos compartilháveis entre personagens.
+
+Itens raros terão limite de:
+
+- 2 prefixos.
+- 2 sufixos.
+
+10. SISTEMA DE MORTE E VIDAS EXTRAS
+
+O HP é independente das vidas extras.
+
+Existem duas modalidades:
+
+Vida extra fraca
+
+- Ao morrer, reinicia o mapa desde o início.
+
+Vida extra forte
+
+- Ao morrer, ressuscita no local.
+- Recebe 2 segundos de invulnerabilidade.
+
+Equipamentos poderão conceder vidas extras, com modificadores exclusivos do peitoral.
+
+A árvore passiva também poderá conceder vidas extras.
+
+O limite planejado é de 7 vidas extras provenientes de equipamentos e árvore.
+
+Existe também uma currency especial chamada Continue, que permite continuar após o Game Over.
+
+A mecânica definitiva ainda será implementada.
+
+11. PROGRESSÃO ROGUELITE
+
+Quando ocorre a morte definitiva:
+
+- O personagem é perdido.
+- Um novo personagem começa no nível 1.
+- Equipamentos carregados são perdidos.
+- Currencies carregadas são perdidas.
+- O baú permanece intacto.
+
+O baú representa o patrimônio persistente do jogador.
+
+12. ESTADO ATUAL DO DESENVOLVIMENTO
+
+Este é o estado inicial registrado do protótipo.
+
+Implementações já realizadas e relatadas pelo desenvolvedor:
+
+Sistema| Estado
+Projeto Phaser| Implementado
+Personagem provisório| Implementado
+Movimentação em 8 direções| Implementada
+Joystick analógico| Implementado
+Velocidade variável| Implementada
+Câmera acompanhando jogador| Implementada
+Mapa provisório| Implementado
+Inimigo provisório| Implementado
+Perseguição do jogador| Implementada
+Projéteis| Implementados
+Aplicação de dano| Implementada
+HP dos inimigos| Implementado
+Barra de vida dos inimigos| Implementada
+Ativação de habilidades por touch| Implementada
+HP do jogador| 100 HP
+Barra de vida do jogador| Implementada
+Dano recebido| 10 por golpe
+Invulnerabilidade| 0,8 segundo
+Efeito visual de dano| Implementado
+Game Over| Implementado
+Reinício da partida| Implementado
+Estrutura inicial de vidas extras| Preparada
+
+Observação: os estados acima representam o que foi informado sobre as implementações. Devem ser verificados no código e testados antes de serem considerados definitivamente validados.
+
+Problema técnico conhecido
+
+O inimigo atualmente pode perseguir o jogador em linha reta e ficar preso atrás de paredes.
+
+Uma possível melhoria é implementar desvio de obstáculos e navegação simples.
+
+Essa correção deve ser avaliada após os testes do sistema atual.
+
+13. PRÓXIMOS SISTEMAS
+
+A ordem geral de desenvolvimento será:
+
+1. Validar o combate e o sistema de morte.
+2. Corrigir problemas de movimentação dos inimigos.
+3. Melhorar a estrutura do combate.
+4. Criar a primeira habilidade definitiva.
+5. Criar a arquitetura de habilidades.
+6. Implementar o sistema de suportes.
+7. Desenvolver as primeiras combinações de suportes.
+8. Criar equipamentos e modificadores.
+9. Criar a árvore passiva.
+10. Implementar mapas e objetivos.
+11. Implementar o sistema definitivo de morte e progressão roguelite.
+12. Expandir personagens, inimigos e chefes.
+
+A ordem pode ser ajustada conforme os testes e as necessidades técnicas.
+
+14. REGRAS PARA O CLAUDE
+
+Sempre que iniciar uma nova conversa:
+
+1. Leia este arquivo CONTEXT.md.
+2. Analise o estado atual do repositório.
+3. Não presuma que funcionalidades descritas aqui continuam funcionando sem verificar.
+4. Identifique os arquivos responsáveis pelos sistemas que serão modificados.
+5. Preserve funcionalidades existentes.
+6. Faça alterações localizadas sempre que possível.
+7. Não invente arquivos ou sistemas que não correspondam à estrutura real.
+8. Teste ou explique como testar as alterações.
+9. Informe os arquivos criados, modificados e removidos.
+
+Atualização obrigatória do contexto
+
+Ao terminar cada tarefa de desenvolvimento:
+
+Atualize este próprio arquivo CONTEXT.md diretamente no GitHub.
+
+Registre:
+
+- O que foi implementado.
+- Quais arquivos foram criados.
+- Quais arquivos foram modificados.
+- Como cada sistema funciona atualmente.
+- Quais decisões técnicas foram tomadas.
+- Quais problemas foram encontrados.
+- Quais problemas foram corrigidos.
+- O que ainda precisa ser feito.
+- Como testar as funcionalidades novas.
+
+Mantenha as decisões anteriores que continuam válidas.
+
+Não apague informações importantes apenas para encurtar o documento.
+
+Não marque uma funcionalidade como concluída se ela apenas foi planejada ou parcialmente implementada.
+
+Diferencie claramente:
+
+- Planejado.
+- Implementado.
+- Testado.
+- Validado pelo desenvolvedor.
+- Pendente.
+
+O CONTEXT.md deve permanecer atualizado e ser a principal referência de continuidade entre conversas.
+
+15. REGRA FUNDAMENTAL
+
+Este projeto deve evoluir sem perder sua identidade.
+
+Não transformar o jogo em um Vampire Survivors convencional.
+
+Não transformar o jogo em um Action RPG tradicional de habilidades manuais.
+
+O objetivo é combinar:
+
+- Combate automático.
+- Movimentação e posicionamento.
+- Progressão profunda.
+- Builds complexas.
+- Habilidades exclusivas.
+- Suportes que transformam habilidades.
+- Partidas curtas.
+- Risco real de morte.
+
+A profundidade estará principalmente na construção da build, não na quantidade de botões que o jogador precisa apertar.
