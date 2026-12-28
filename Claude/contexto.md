@@ -51,3 +51,8 @@ Testado em navegador com toque simulado (dano, morte, três reinícios, joystick
 
 - Criado `CONTEXT.md` na raiz a partir do `claude.txt`, separando regras, implementado, não implementado, valores e pendências, com análise da arquitetura.
 - Nenhum código do jogo alterado. A referência principal passa a ser o `CONTEXT.md`.
+
+## Atualização 5: atributos e recursos (28/12/2026)
+
+- Novos: `src/config/attributes.js`, `src/entities/PlayerStats.js`. Alterados: `Player.js`, `PlayerLifeSystem.js`, `config/health.js`.
+- Vida do jogador passou de 100 para 50. Detalhes no `CONTEXT.md`.

@@ -2,7 +2,7 @@
 
 Documento central de contexto e continuidade do projeto.
 
-- Versão: 1.1 (28/12/2026)
+- Versão: 1.2 (28/12/2026)
 - Status: desenvolvimento inicial
 - Tipo: Action RPG Roguelite 2D
 - Engine: Phaser 4 (4.3.0 via CDN) · JavaScript em módulos, sem build
@@ -84,6 +84,18 @@ Alterar direto no GitHub sempre que possível. Se precisar entregar código manu
 - Toques usados no joystick não contam.
 - A movimentação continua normal durante o combate.
 
+### Atributos e recursos
+
+- Força, Destreza e Inteligência começam em 0. O jogo terá um nível de power spike pequeno, para ser simples.
+- Vida máxima 50, Mana máxima 20; Escudo de Vida, Aura, Armadura (Defesa) e Evasão começam em 0.
+- Flats virão de equipamentos e outras fontes no futuro; os bônus em % escalam esses valores (ideia próxima do PoE1).
+
+| Atributo | A cada | Bônus |
+|---|---|---|
+| Força | 5 / 10 / 100 | +1 Vida / +0,1 Defesa / +1% limite máximo de Defesa |
+| Destreza | 10 / 100 | +0,1% Evasão / +1% limite máximo de Evasão |
+| Inteligência | 5 / 10 / 100 | +1 Mana / +1% Escudo de Vida / +1% Aura |
+
 ### Personagens
 
 - Cada um tem identidade própria e uma habilidade principal exclusiva.
@@ -146,7 +158,15 @@ Verificado em 28/12/2026 (commit a3a2ee9) em Chromium com tela de celular 800×3
 | Inimigo que persegue, com HP, barra e renascimento | Implementado, testado | `entities/Enemy.js`, `systems/EnemySystem.js` |
 | Vida do jogador, dano por contato, invulnerabilidade, efeito | Implementado, testado | `systems/PlayerLifeSystem.js`, `entities/Health.js`, `ui/HealthBar.js` |
 | Game Over e reinício | Implementado, testado | `scenes/GameOverScene.js` |
+| Atributos e recursos (só estrutura): base, modificadores e calculados | Implementado, testado | `config/attributes.js`, `entities/PlayerStats.js` |
 | Vidas extras e Continue | **Apenas preparado** (`extraLives`, `revive()`) | `systems/PlayerLifeSystem.js` |
+
+### Como funcionam os atributos
+
+- `player.stats.base` (valores-base) + `modifiers` (`{ stat, kind: 'flat'|'increased', value }`, via `addModifier`) → `values` (calculados: `(base + flat) × (1 + increased/100)`).
+- Conversões dão bônus a cada bloco completo de pontos; estão em `CONVERSIONS`.
+- Vida, Mana e Escudo têm atual (`hp`) e máximo (`maxHp`) em `stats.life`, `stats.mana`, `stats.energyShield`. Ao recalcular, o atual é mantido e limitado ao máximo.
+- Só a Vida afeta o jogo. Mana, Escudo, Aura, Defesa e Evasão ainda não têm efeito nem aparecem na tela. Tudo recomeça ao reiniciar.
 
 ### Limitações conhecidas
 
@@ -162,7 +182,8 @@ Verificado em 28/12/2026 (commit a3a2ee9) em Chromium com tela de celular 800×3
 - Arquitetura definitiva de habilidades e primeira habilidade definitiva
 - Suportes (2 espaços) e combinações
 - Personagens
-- Atributos, nível e experiência
+- Nível, experiência e distribuição de atributos
+- Efeito de mana, escudo, aura, defesa e evasão no jogo
 - Drops e itens
 - Inventário e equipamentos, modificadores, raridades
 - Currency e crafting
@@ -192,7 +213,7 @@ Enquanto não houver autorização: não implementar inventário, equipamentos n
 
 | Item | Valor |
 |---|---|
-| Jogador: HP / velocidade / raio | 100 / 220 / 18 |
+| Jogador: velocidade / raio | 220 / 18 |
 | Invulnerabilidade após golpe | 800 ms |
 | Inimigo `grunt`: HP / velocidade / dano / raio | 60 / 110 / 10 / 16 |
 | Nascimento: distância / renascimento | 420 / 2000 ms |
@@ -209,7 +230,8 @@ Enquanto não houver autorização: não implementar inventário, equipamentos n
 2. Mecânica definitiva do Continue e das vidas extras.
 3. Definição dos personagens (depois da base).
 4. Quando corrigir o desvio de obstáculos dos inimigos.
-5. Novas definições de GDD desta etapa: **aguardando o envio pelo Carlos**.
+5. Valor do limite máximo-base de Defesa e de Evasão.
+6. O que acontece com o valor atual quando um máximo aumenta (hoje não sobe).
 
 ### Ordem geral prevista (ajustável)
 
@@ -222,10 +244,10 @@ Enquanto não houver autorização: não implementar inventário, equipamentos n
 ```
 index.html, css/style.css
 src/main.js
-src/config/    constants, gameConfig, skills, enemies, health
+src/config/    constants, gameConfig, skills, enemies, health, attributes
 src/scenes/    Menu, Game, UI (sobreposta), GameOver
 src/systems/   Input, Camera, Map, Enemy, Combat, Skill, PlayerLife
-src/entities/  Player, Enemy, Projectile, Health
+src/entities/  Player, PlayerStats, Enemy, Projectile, Health
 src/skills/    projectileSkill
 src/ui/        VirtualJoystick, TapToggle, HealthBar
 ```
@@ -236,7 +258,7 @@ Pontos fortes: números separados em `config/`; um sistema por responsabilidade;
 
 O que precisa evoluir antes dos sistemas aprovados (análise, **não aprovado**):
 
-- **Atributos:** velocidade, HP e dano são lidos direto de constantes; não há onde somar passivas e equipamentos.
+- **Atributos:** já há estrutura; velocidade e dano ainda são lidos direto de constantes.
 - **Habilidades:** `SkillSystem` entrega o objeto de `SKILLS` sem cópia; suportes precisam de uma versão calculada por habilidade, sem alterar a base.
 - **Projétil:** só voa reto e some ao acertar; retorno, Chain e explosão pedem comportamentos encaixáveis e marcadores (ex.: `projétil`).
 - **Dano:** cada lado aplica o seu; falta um caminho único para modificadores.

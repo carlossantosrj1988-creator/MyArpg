@@ -1,10 +1,12 @@
 import { PLAYER, COLORS } from '../config/constants.js';
+import { PlayerStats } from './PlayerStats.js';
 
 const STEP = Math.PI / 4; // 45 graus = 8 direções
 
 export class Player extends Phaser.GameObjects.Container {
   constructor(scene, x, y) {
     super(scene, x, y);
+    this.stats = new PlayerStats();
 
     this.shape = scene.add.circle(0, 0, PLAYER.radius, COLORS.player);
     this.pointer = scene.add.circle(PLAYER.radius, 0, 6, COLORS.facing);

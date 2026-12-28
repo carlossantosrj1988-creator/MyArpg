@@ -1,6 +1,5 @@
 import { PLAYER } from '../config/constants.js';
 import { PLAYER_LIFE } from '../config/health.js';
-import { Health } from '../entities/Health.js';
 
 const TOUCH_MARGIN = 2; // folga para considerar que o inimigo encostou
 
@@ -10,7 +9,7 @@ export class PlayerLifeSystem {
     this.player = player;
     this.enemySystem = enemySystem;
     this.onDeath = onDeath;
-    this.health = new Health(PLAYER_LIFE.maxHp);
+    this.health = player.stats.life;
     this.extraLives = PLAYER_LIFE.extraLives;
     this.invulnerable = 0;
   }
