@@ -3,6 +3,9 @@ import { Player } from '../entities/Player.js';
 import { createMap } from '../systems/MapSystem.js';
 import { setupCamera } from '../systems/CameraSystem.js';
 import { InputSystem } from '../systems/InputSystem.js';
+import { EnemySystem } from '../systems/EnemySystem.js';
+import { CombatSystem } from '../systems/CombatSystem.js';
+import { SkillSystem } from '../systems/SkillSystem.js';
 
 export class GameScene extends Phaser.Scene {
   constructor() {
@@ -15,10 +18,20 @@ export class GameScene extends Phaser.Scene {
     this.physics.add.collider(this.player, walls);
     setupCamera(this, this.player);
     this.inputSystem = new InputSystem(this);
+    this.enemySystem = new EnemySystem(this, this.player, walls);
+    this.combatSystem = new CombatSystem(this, this.enemySystem, walls);
+    this.skillSystem = new SkillSystem({
+      player: this.player,
+      enemySystem: this.enemySystem,
+      combatSystem: this.combatSystem
+    });
     this.scene.launch('UI');
   }
 
-  update() {
+  update(time, delta) {
     this.player.move(this.inputSystem.getDirection());
+    this.enemySystem.update();
+    this.skillSystem.update(delta);
+    this.combatSystem.update();
   }
 }
