@@ -1,0 +1,254 @@
+# CONTEXT.md — PROJECT ARPG
+
+Documento central de contexto e continuidade do projeto.
+
+- Versão: 1.1 (28/12/2026)
+- Status: desenvolvimento inicial
+- Tipo: Action RPG Roguelite 2D
+- Engine: Phaser 4 (4.3.0 via CDN) · JavaScript em módulos, sem build
+- Plataforma de desenvolvimento e testes: Android / navegador mobile
+- Repositório: https://github.com/carlossantosrj1988-creator/MyArpg
+- Origem: consolida o `claude.txt` (versão 1.0). Histórico em `Claude/contexto.md`.
+
+Seções: 1 Projeto · 2 Regras aprovadas · 3 Implementado · 4 Não implementado · 5 Valores de referência · 6 Decisões pendentes · 7 Arquitetura · 8 Regras para o Claude
+
+---
+
+## 1. Projeto
+
+### Objetivo
+
+Criar um Action RPG Roguelite que combine:
+
+- A profundidade de progressão e construção de personagens de Path of Exile 1.
+- O ritmo de combate e as partidas curtas de Vampire Survivors e Brotato.
+- Liberdade de criação de builds.
+- Habilidades com transformações mecânicas profundas.
+- Risco real de morte e perda de progresso durante as jornadas.
+
+Projeto pessoal, sem objetivo de distribuição comercial. A prioridade é um jogo funcional, com sistemas bem organizados e possibilidade de expansão. Evitar complexidade técnica desnecessária.
+
+### Identidade
+
+- Não transformar em um Vampire Survivors convencional.
+- Não transformar em um Action RPG tradicional de habilidades manuais.
+- Combinar: combate automático, movimentação e posicionamento, progressão profunda, builds complexas, habilidades exclusivas, suportes que transformam habilidades, partidas curtas e risco real de morte.
+- A profundidade está na construção da build, não na quantidade de botões.
+
+### Prioridade atual
+
+Construir a estrutura definitiva dos sistemas fundamentais **antes de criar personagens**. Base modular, simples de manter e expandir.
+
+---
+
+## 2. Regras definidas e aprovadas
+
+"Aprovado" é decisão de design. Não significa implementado (ver seções 3 e 4).
+
+### Desenvolvimento
+
+1. Construir e testar um sistema antes de adicionar outro.
+2. Preservar o que já funciona, principalmente movimentação, joystick, câmera, combate e colisões.
+3. Não recriar o projeto quando uma alteração localizada bastar.
+4. Não concentrar as mecânicas em um único arquivo.
+5. Manter sistemas independentes e reutilizáveis.
+6. Funcionamento antes de apresentação visual.
+7. Não implementar sistemas futuros antecipadamente sem necessidade.
+8. Não substituir mecânicas aprovadas sem autorização.
+9. Evitar dependências externas desnecessárias.
+10. Manter compatibilidade com navegador Android.
+11. Apresentar um plano antes de implementar mecânicas.
+
+Alterar direto no GitHub sempre que possível. Se precisar entregar código manualmente, fornecer arquivos completos com os caminhos.
+
+### Mapas e jornada
+
+- Mapas compactos, duração desejada de cerca de 10 minutos.
+- Objetivos: derrotar o chefe do mapa; sobreviver 10 minutos; eliminar todos os monstros raros; enfrentar chefes técnicos com mecânicas próprias.
+- Itens do mapa só são consolidados após concluí-lo.
+- Na morte definitiva, equipamentos e currencies carregados são perdidos.
+- Itens no baú permanecem entre jornadas.
+
+### Controles e movimentação
+
+- Movimento em oito direções, joystick virtual analógico como controle principal.
+- Velocidade variável: perto do centro anda devagar, na extremidade anda rápido. A inclinação define direção e intensidade. Não transformar em controle digital.
+- A câmera acompanha o personagem. O jogo funciona em telas de celular.
+
+### Habilidades
+
+- Funcionam automaticamente, como em Vampire Survivors: sem botão por ataque e sem mira manual.
+- Cada habilidade tem suas próprias regras.
+- Começam desativadas quando o mapa inicia.
+- Um toque na tela ativa todas as equipadas; outro desativa todas. Sem botão dedicado.
+- Toques usados no joystick não contam.
+- A movimentação continua normal durante o combate.
+
+### Personagens
+
+- Cada um tem identidade própria e uma habilidade principal exclusiva.
+- Funcionam como ascendências de RPG, não como classes com acesso livre a todas as habilidades.
+- Serão desenvolvidos futuramente.
+
+### Suportes
+
+- Cada habilidade tem somente **dois** espaços de suporte.
+- São encontrados como drops.
+- Modificam significativamente o funcionamento; não queremos suportes predominantemente numéricos.
+- Exemplos: concentrar projéteis; alterar comportamento e alcance; fazer projéteis retornarem; alterar Chain; concentrar explosões e áreas; criar efeitos em cascata.
+- Transformação já definida: uma habilidade de projétil pode virar de curto alcance, quase um ataque próximo, **continuando classificada como projétil** (mantém interações com modificadores de projétil e cria overlap).
+- Os dois suportes funcionam juntos, e a combinação pode gerar interações que não existem com cada um sozinho.
+
+### Árvore passiva
+
+- Inspirada principalmente em Path of Exile 1.
+- Todos começam no centro e podem seguir em qualquer direção; sem regiões iniciais de classe.
+- Nodos pequenos, médios e Keystones.
+- Alguns efeitos de suporte podem existir como nodos; também haverá efeitos próprios do jogo.
+
+### Equipamentos e modificadores
+
+- Inspirados em Path of Exile 1: bases, raridades, prefixos e sufixos, requisitos de nível e atributos, currency, crafting.
+- Equipamentos compartilháveis entre personagens.
+- Itens raros: limite de 2 prefixos e 2 sufixos.
+
+### Morte e vidas extras
+
+- HP é independente das vidas extras.
+- Vida extra fraca: ao morrer, reinicia o mapa do começo.
+- Vida extra forte: ao morrer, ressuscita no local com 2 s de invulnerabilidade.
+- Equipamentos podem conceder vidas extras, com modificadores exclusivos do peitoral.
+- A árvore passiva também pode conceder.
+- Limite planejado: 7 vidas extras vindas de equipamentos e árvore.
+- Currency especial **Continue** permite continuar após o Game Over (mecânica definitiva a implementar).
+
+### Progressão roguelite
+
+Na morte definitiva: o personagem é perdido; um novo começa no nível 1; equipamentos e currencies carregados são perdidos; o baú (patrimônio persistente) permanece intacto.
+
+---
+
+## 3. Sistemas implementados
+
+Verificado em 28/12/2026 (commit a3a2ee9) em Chromium com tela de celular 800×360 e toque simulado, sem erros no console. **Não validado pelo desenvolvedor em aparelho real neste registro.**
+
+| Sistema | Estado | Arquivos |
+|---|---|---|
+| Menu inicial (tela cheia no mobile) | Implementado, testado | `scenes/MenuScene.js` |
+| Joystick flutuante (metade esquerda) e velocidade variável | Implementado, testado | `ui/VirtualJoystick.js` |
+| Movimento em 8 direções | Implementado, testado | `entities/Player.js`, `systems/InputSystem.js` |
+| Teclado (WASD/setas) para testes no PC | Implementado | `systems/InputSystem.js` |
+| Câmera com seguimento suave | Implementado, testado | `systems/CameraSystem.js` |
+| Mapa 2400×2400 com 5 paredes | Implementado | `systems/MapSystem.js` |
+| Colisão com paredes e bordas | Implementado (não testado de novo) | `GameScene`, `EnemySystem`, `CombatSystem` |
+| Toque liga/desliga habilidades | Implementado, testado (**só metade direita**) | `ui/TapToggle.js`, `systems/SkillSystem.js` |
+| Habilidade de projétil no inimigo mais próximo | Implementado, testado | `skills/projectileSkill.js`, `systems/CombatSystem.js` |
+| Inimigo que persegue, com HP, barra e renascimento | Implementado, testado | `entities/Enemy.js`, `systems/EnemySystem.js` |
+| Vida do jogador, dano por contato, invulnerabilidade, efeito | Implementado, testado | `systems/PlayerLifeSystem.js`, `entities/Health.js`, `ui/HealthBar.js` |
+| Game Over e reinício | Implementado, testado | `scenes/GameOverScene.js` |
+| Vidas extras e Continue | **Apenas preparado** (`extraLives`, `revive()`) | `systems/PlayerLifeSystem.js` |
+
+### Limitações conhecidas
+
+- O inimigo anda em linha reta e pode ficar preso atrás de paredes.
+- A mira escolhe o inimigo mais próximo mesmo com parede no meio; o projétil bate na parede.
+- Inimigos não colidem entre si (hoje há só um).
+- `revive()` ressuscita no local com 0,8 s; a regra aprovada da vida forte pede 2 s. A vida fraca não existe.
+
+---
+
+## 4. Sistemas não implementados
+
+- Arquitetura definitiva de habilidades e primeira habilidade definitiva
+- Suportes (2 espaços) e combinações
+- Personagens
+- Atributos, nível e experiência
+- Drops e itens
+- Inventário e equipamentos, modificadores, raridades
+- Currency e crafting
+- Árvore passiva
+- Objetivos de mapa, raros e chefes
+- Vidas extras fraca e forte, Continue
+- Baú, salvamento e progressão roguelite
+- Navegação dos inimigos ao redor de obstáculos
+
+Enquanto não houver autorização: não implementar inventário, equipamentos nem árvore passiva.
+
+---
+
+## 5. Valores de referência para balanceamento
+
+### Do design (aprovados)
+
+| Item | Valor |
+|---|---|
+| Duração desejada do mapa | ~10 min |
+| Espaços de suporte por habilidade | 2 |
+| Prefixos / sufixos em item raro | 2 / 2 |
+| Vidas extras (equipamentos + árvore) | até 7 |
+| Invulnerabilidade da vida extra forte | 2 s |
+
+### Do protótipo (provisórios, em `src/config/`)
+
+| Item | Valor |
+|---|---|
+| Jogador: HP / velocidade / raio | 100 / 220 / 18 |
+| Invulnerabilidade após golpe | 800 ms |
+| Inimigo `grunt`: HP / velocidade / dano / raio | 60 / 110 / 10 / 16 |
+| Nascimento: distância / renascimento | 420 / 2000 ms |
+| Projétil `bolt`: dano / intervalo / alcance | 15 / 600 ms / 340 |
+| Projétil `bolt`: velocidade / raio | 520 / 6 |
+| Joystick: raio / zona morta | 60 / 0,15 |
+| Toque: duração máx. / movimento máx. | 250 ms / 20 px |
+
+---
+
+## 6. Decisões pendentes
+
+1. Área do toque: a regra diz "toque na tela"; o código aceita só a metade direita.
+2. Mecânica definitiva do Continue e das vidas extras.
+3. Definição dos personagens (depois da base).
+4. Quando corrigir o desvio de obstáculos dos inimigos.
+5. Novas definições de GDD desta etapa: **aguardando o envio pelo Carlos**.
+
+### Ordem geral prevista (ajustável)
+
+1. Validar combate e morte. 2. Corrigir movimentação dos inimigos. 3. Melhorar a estrutura do combate. 4. Primeira habilidade definitiva. 5. Arquitetura de habilidades. 6. Suportes. 7. Primeiras combinações. 8. Equipamentos e modificadores. 9. Árvore passiva. 10. Mapas e objetivos. 11. Morte definitiva e progressão roguelite. 12. Personagens, inimigos e chefes.
+
+---
+
+## 7. Arquitetura atual
+
+```
+index.html, css/style.css
+src/main.js
+src/config/    constants, gameConfig, skills, enemies, health
+src/scenes/    Menu, Game, UI (sobreposta), GameOver
+src/systems/   Input, Camera, Map, Enemy, Combat, Skill, PlayerLife
+src/entities/  Player, Enemy, Projectile, Health
+src/skills/    projectileSkill
+src/ui/        VirtualJoystick, TapToggle, HealthBar
+```
+
+Ciclo (`GameScene.update`): movimento → inimigos → vida do jogador → habilidades → projéteis.
+
+Pontos fortes: números separados em `config/`; um sistema por responsabilidade; novo inimigo é uma entrada de dados; novo tipo de habilidade é um arquivo registrado no `SkillSystem`.
+
+O que precisa evoluir antes dos sistemas aprovados (análise, **não aprovado**):
+
+- **Atributos:** velocidade, HP e dano são lidos direto de constantes; não há onde somar passivas e equipamentos.
+- **Habilidades:** `SkillSystem` entrega o objeto de `SKILLS` sem cópia; suportes precisam de uma versão calculada por habilidade, sem alterar a base.
+- **Projétil:** só voa reto e some ao acertar; retorno, Chain e explosão pedem comportamentos encaixáveis e marcadores (ex.: `projétil`).
+- **Dano:** cada lado aplica o seu; falta um caminho único para modificadores.
+- **Mapa:** paredes, nascimento e renascimento são fixos; objetivos precisam de definição de mapa.
+- **Persistência:** não há separação entre carregado, baú e personagem.
+
+---
+
+## 8. Regras para o Claude
+
+Ao iniciar uma conversa: ler este arquivo; analisar o repositório; não presumir que o descrito continua funcionando sem verificar; identificar os arquivos afetados; fazer alterações localizadas; não inventar arquivos, sistemas ou regras; testar ou explicar como testar; informar arquivos criados, modificados e removidos.
+
+Ao terminar cada tarefa de desenvolvimento, atualizar este arquivo no GitHub com: o que foi implementado; arquivos criados e modificados; como cada sistema funciona; decisões técnicas; problemas encontrados e corrigidos; o que falta; como testar.
+
+Manter decisões anteriores válidas, sem apagar informação só para encurtar. Não marcar como concluído o que foi só planejado ou está parcial. Diferenciar: **Planejado, Implementado, Testado, Validado pelo desenvolvedor, Pendente**.

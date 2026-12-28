@@ -46,3 +46,8 @@ Movimento em 8 direções, joystick flutuante, câmera que segue o jogador, mapa
 ## Testes
 
 Testado em navegador com toque simulado (dano, morte, três reinícios, joystick e toque), não em celular real pelo Claude.
+
+## Atualização 4: CONTEXT.md (28/12/2026)
+
+- Criado `CONTEXT.md` na raiz a partir do `claude.txt`, separando regras, implementado, não implementado, valores e pendências, com análise da arquitetura.
+- Nenhum código do jogo alterado. A referência principal passa a ser o `CONTEXT.md`.
