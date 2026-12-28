@@ -166,7 +166,7 @@ Verificado em 28/12/2026 (commit a3a2ee9) em Chromium com tela de celular 800×3
 - `player.stats.base` (valores-base) + `modifiers` (`{ stat, kind: 'flat'|'increased', value }`, via `addModifier`) → `values` (calculados: `(base + flat) × (1 + increased/100)`).
 - Conversões dão bônus a cada bloco completo de pontos; estão em `CONVERSIONS`.
 - Vida, Mana e Escudo têm atual (`hp`) e máximo (`maxHp`) em `stats.life`, `stats.mana`, `stats.energyShield`. Ao recalcular, o atual é mantido e limitado ao máximo.
-- Só a Vida afeta o jogo. Mana, Escudo, Aura, Defesa e Evasão ainda não têm efeito nem aparecem na tela. Tudo recomeça ao reiniciar.
+- Só a Vida afeta o jogo. A Mana aparece na tela (barra azul abaixo da vida, `ui/HealthBar.js`), ainda sem uso. Escudo, Aura, Defesa e Evasão não têm efeito nem aparecem. Tudo recomeça ao reiniciar.
 
 ### Limitações conhecidas
 

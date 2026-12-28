@@ -9,10 +9,12 @@ export class UIScene extends Phaser.Scene {
 
   create() {
     this.joystick = new VirtualJoystick(this);
-    new HealthBar(this, 16, 16, this.scene.get('Game').playerLife.health);
+    const { life, mana } = this.scene.get('Game').player.stats;
+    new HealthBar(this, 16, 16, life);
+    new HealthBar(this, 16, 38, mana, 0x3d7be0);
 
     // Só um aviso de estado, não é botão
-    const status = this.add.text(0, 40, '', { fontFamily: 'sans-serif', fontSize: '16px' }).setOrigin(0.5, 0);
+    const status = this.add.text(0, 62, '', { fontFamily: 'sans-serif', fontSize: '16px' }).setOrigin(0.5, 0);
     const showStatus = (enabled) => {
       status.setText(enabled ? 'Habilidades: LIGADAS' : 'Habilidades: desligadas');
       status.setColor(enabled ? '#66d9ff' : '#8a97a6');

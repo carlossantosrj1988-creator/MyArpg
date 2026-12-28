@@ -56,3 +56,7 @@ Testado em navegador com toque simulado (dano, morte, três reinícios, joystick
 
 - Novos: `src/config/attributes.js`, `src/entities/PlayerStats.js`. Alterados: `Player.js`, `PlayerLifeSystem.js`, `config/health.js`.
 - Vida do jogador passou de 100 para 50. Detalhes no `CONTEXT.md`.
+
+## Atualização 6: barra de mana (28/12/2026)
+
+- Barra azul abaixo da vida, sem uso por enquanto. Alterados: `ui/HealthBar.js`, `scenes/UIScene.js`; o aviso de habilidades desceu um pouco.
