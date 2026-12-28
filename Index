@@ -1,0 +1,9 @@
+index.html
+css/style.css
+src/
+  main.js
+  config/   constants.js, gameConfig.js
+  scenes/   MenuScene.js, GameScene.js, UIScene.js
+  entities/ Player.js
+  systems/  MapSystem.js, CameraSystem.js, InputSystem.js
+  ui/       VirtualJoystick.js
