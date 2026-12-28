@@ -6,9 +6,9 @@ export class Player extends Phaser.GameObjects.Container {
   constructor(scene, x, y) {
     super(scene, x, y);
 
-    const body = scene.add.circle(0, 0, PLAYER.radius, COLORS.player);
+    this.shape = scene.add.circle(0, 0, PLAYER.radius, COLORS.player);
     this.pointer = scene.add.circle(PLAYER.radius, 0, 6, COLORS.facing);
-    this.add([body, this.pointer]);
+    this.add([this.shape, this.pointer]);
 
     scene.add.existing(this);
     scene.physics.add.existing(this);
@@ -16,6 +16,12 @@ export class Player extends Phaser.GameObjects.Container {
     this.body.setCircle(PLAYER.radius);
     this.body.setCollideWorldBounds(true);
     this.setDepth(10);
+  }
+
+  // Vermelho no momento do golpe e piscando enquanto está invulnerável
+  showDamage(remaining, total) {
+    this.shape.setFillStyle(remaining > total - 150 ? 0xff4d4d : COLORS.player);
+    this.setAlpha(Math.floor(remaining / 100) % 2 ? 0.35 : 1);
   }
 
   // direction: { x, y }, com comprimento entre 0 e 1

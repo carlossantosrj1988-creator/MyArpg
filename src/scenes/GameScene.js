@@ -6,6 +6,7 @@ import { InputSystem } from '../systems/InputSystem.js';
 import { EnemySystem } from '../systems/EnemySystem.js';
 import { CombatSystem } from '../systems/CombatSystem.js';
 import { SkillSystem } from '../systems/SkillSystem.js';
+import { PlayerLifeSystem } from '../systems/PlayerLifeSystem.js';
 
 export class GameScene extends Phaser.Scene {
   constructor() {
@@ -25,13 +26,25 @@ export class GameScene extends Phaser.Scene {
       enemySystem: this.enemySystem,
       combatSystem: this.combatSystem
     });
+    this.playerLife = new PlayerLifeSystem(this.player, this.enemySystem, () => this.gameOver());
     this.scene.launch('UI');
   }
 
   update(time, delta) {
     this.player.move(this.inputSystem.getDirection());
     this.enemySystem.update();
+    this.playerLife.update(delta);
+    if (this.playerLife.health.isDead) return;
     this.skillSystem.update(delta);
     this.combatSystem.update();
+  }
+
+  // Pausar as cenas congela movimento, inimigos, ataques, timers e toques
+  gameOver() {
+    this.player.body.setVelocity(0, 0);
+    this.scene.get('UI').joystick?.reset();
+    this.scene.pause('UI');
+    this.scene.pause();
+    this.scene.launch('GameOver');
   }
 }

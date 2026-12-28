@@ -55,6 +55,13 @@ export class EnemySystem {
     return nearest;
   }
 
+  // Primeiro inimigo encostado num círculo de raio "radius"
+  findTouching(x, y, radius) {
+    return this.group.getChildren().find(
+      (enemy) => Math.hypot(enemy.x - x, enemy.y - y) <= enemy.type.radius + radius
+    );
+  }
+
   kill(enemy) {
     const { x, y, type, typeName } = enemy;
     this.group.remove(enemy);

@@ -1,0 +1,20 @@
+const WIDTH = 160;
+const HEIGHT = 16;
+
+export class HealthBar {
+  constructor(scene, x, y, health) {
+    scene.add.rectangle(x, y, WIDTH, HEIGHT, 0x000000, 0.6).setOrigin(0).setStrokeStyle(2, 0xffffff, 0.4);
+    this.fill = scene.add.rectangle(x, y, WIDTH, HEIGHT, 0xd9534f).setOrigin(0);
+    this.label = scene.add.text(x + WIDTH / 2, y + HEIGHT / 2, '', {
+      fontFamily: 'sans-serif', fontSize: '12px', color: '#ffffff'
+    }).setOrigin(0.5);
+
+    const draw = (hp, maxHp) => {
+      this.fill.scaleX = hp / maxHp;
+      this.label.setText(`${hp} / ${maxHp}`);
+    };
+    draw(health.hp, health.maxHp);
+    health.on('change', draw);
+    scene.events.once('shutdown', () => health.off('change', draw));
+  }
+}
