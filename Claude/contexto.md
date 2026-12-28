@@ -1,0 +1,48 @@
+# Contexto do projeto (mantido pelo Claude)
+
+Registro do que foi feito. Novas atualizações entram no fim do arquivo.
+
+## Visão geral
+
+ARPG para celular em Phaser 4.3.0 (CDN), JavaScript em módulos, sem build.
+
+- `src/config/`: números do jogo (mapa, jogador, inimigos, habilidades, vida)
+- `src/entities/`: Player, Enemy, Projectile, Health
+- `src/systems/`: mapa, câmera, entrada, inimigos, habilidades, combate, vida do jogador
+- `src/skills/`: comportamento de cada tipo de habilidade
+- `src/ui/`: joystick, toque de habilidades, barra de vida
+- `src/scenes/`: Menu, Game, UI, GameOver
+
+## Regras a preservar
+
+- Não recriar o projeto nem mudar a estrutura existente.
+- Joystick analógico com velocidade variável e câmera atual.
+- Habilidades começam desligadas; um toque liga todas, outro desliga. Sem botão. Toque do joystick não conta.
+- Implementação atual do toque: só toque curto na metade direita (a esquerda é do joystick).
+
+## Atualização 1: base existente (antes do Claude)
+
+Movimento em 8 direções, joystick flutuante, câmera que segue o jogador, mapa 2400x2400 com paredes.
+
+## Atualização 2: inimigo e combate (28/12/2026, commit 2598abe)
+
+- Inimigo que persegue, com HP e barra de vida; renasce após 2 s.
+- Habilidade de projétil automática no inimigo mais próximo dentro do alcance.
+- Ativação das habilidades por toque.
+- Novo inimigo: entrada em `config/enemies.js`. Nova habilidade: `config/skills.js` e, se for outro tipo, um arquivo em `src/skills/` registrado no `SkillSystem`.
+
+## Atualização 3: vida e morte (28/12/2026, commit 8b09366)
+
+- 100 HP com barra na interface; dano de contato 10; 0,8 s de invulnerabilidade com efeito visual.
+- Game Over com botão Reiniciar.
+- Preparado para vidas extras (`extraLives`) e Continue (`revive()`).
+
+## Pendências
+
+- Inimigo anda em linha reta e pode ficar preso em paredes.
+- Perda definitiva de personagem, equipamentos e itens: só quando houver baú e progressão roguelite.
+- Inventário, equipamentos e árvore passiva ainda não implementados.
+
+## Testes
+
+Testado em navegador com toque simulado (dano, morte, três reinícios, joystick e toque), não em celular real pelo Claude.
