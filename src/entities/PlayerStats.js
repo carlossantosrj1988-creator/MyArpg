@@ -1,4 +1,4 @@
-import { BASE_STATS, CONVERSIONS } from '../config/attributes.js';
+import { BASE_STATS, CONVERSIONS, DEFENSE_LOSS_PER_LEVEL } from '../config/attributes.js';
 import { Health } from './Health.js';
 
 const ATTRIBUTES = ['strength', 'dexterity', 'intelligence'];
@@ -9,6 +9,7 @@ export class PlayerStats {
   constructor() {
     this.base = { ...BASE_STATS };
     this.modifiers = []; // { stat, kind: 'flat' | 'increased', value }
+    this.level = 1; // ainda não há experiência nem subida de nível
     this.values = this.calculate();
     // Health serve como recurso genérico: hp = atual, maxHp = máximo
     this.life = new Health(this.values.life);
@@ -42,7 +43,15 @@ export class PlayerStats {
     for (const stat of Object.keys(this.base)) {
       if (!ATTRIBUTES.includes(stat)) values[stat] = total(stat, fromAttributes);
     }
+    // defense = calculada, maxDefense = limite. A redução por nível vem antes do limite.
+    const reduced = values.defense - (this.level - 1) * DEFENSE_LOSS_PER_LEVEL;
+    values.effectiveDefense = round(Math.min(Math.max(reduced, 0), values.maxDefense));
     return values;
+  }
+
+  setLevel(level) {
+    this.level = level;
+    this.recalculate();
   }
 
   // O valor atual é mantido e limitado ao novo máximo

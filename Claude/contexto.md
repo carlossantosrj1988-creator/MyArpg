@@ -60,3 +60,7 @@ Testado em navegador com toque simulado (dano, morte, três reinícios, joystick
 ## Atualização 6: barra de mana (28/12/2026)
 
 - Barra azul abaixo da vida, sem uso por enquanto. Alterados: `ui/HealthBar.js`, `scenes/UIScene.js`; o aviso de habilidades desceu um pouco.
+
+## Atualização 7: estrutura de Defesa (28/12/2026)
+
+- Calculada, limite (20%) e efetiva em `PlayerStats`, com redução por nível. Sem ligação com o combate.

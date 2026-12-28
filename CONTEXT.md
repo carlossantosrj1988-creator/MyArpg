@@ -2,7 +2,7 @@
 
 Documento central de contexto e continuidade do projeto.
 
-- Versão: 1.2 (28/12/2026)
+- Versão: 1.3 (28/12/2026)
 - Status: desenvolvimento inicial
 - Tipo: Action RPG Roguelite 2D
 - Engine: Phaser 4 (4.3.0 via CDN) · JavaScript em módulos, sem build
@@ -96,6 +96,13 @@ Alterar direto no GitHub sempre que possível. Se precisar entregar código manu
 | Destreza | 10 / 100 | +0,1% Evasão / +1% limite máximo de Evasão |
 | Inteligência | 5 / 10 / 100 | +1 Mana / +1% Escudo de Vida / +1% Aura |
 
+### Defesa
+
+- Em %. Começa em 0; +0,1 a cada 10 de Força.
+- Limite máximo inicial de 20%; +1% a cada 100 de Força, e modificadores futuros podem aumentar.
+- Cada nível acima do 1 reduz 1 ponto percentual (nível 1 não sofre redução), sem ficar abaixo de 0%.
+- A redução vem **antes** do limite: efetiva = `min(max(calculada − redução, 0), limite)`.
+
 ### Personagens
 
 - Cada um tem identidade própria e uma habilidade principal exclusiva.
@@ -168,6 +175,8 @@ Verificado em 28/12/2026 (commit a3a2ee9) em Chromium com tela de celular 800×3
 - Vida, Mana e Escudo têm atual (`hp`) e máximo (`maxHp`) em `stats.life`, `stats.mana`, `stats.energyShield`. Ao recalcular, o atual é mantido e limitado ao máximo.
 - Só a Vida afeta o jogo. A Mana aparece na tela (barra azul abaixo da vida, `ui/HealthBar.js`), ainda sem uso. Escudo, Aura, Defesa e Evasão não têm efeito nem aparecem. Tudo recomeça ao reiniciar.
 
+- Defesa: `values.defense` (calculada), `values.maxDefense` (limite), `values.effectiveDefense` (efetiva). `stats.level` começa em 1 e muda com `setLevel` (não há experiência ainda). Não está ligada ao combate nem aparece na tela.
+
 ### Limitações conhecidas
 
 - O inimigo anda em linha reta e pode ficar preso atrás de paredes.
@@ -230,7 +239,7 @@ Enquanto não houver autorização: não implementar inventário, equipamentos n
 2. Mecânica definitiva do Continue e das vidas extras.
 3. Definição dos personagens (depois da base).
 4. Quando corrigir o desvio de obstáculos dos inimigos.
-5. Valor do limite máximo-base de Defesa e de Evasão.
+5. Valor do limite máximo-base de Evasão.
 6. O que acontece com o valor atual quando um máximo aumenta (hoje não sobe).
 
 ### Ordem geral prevista (ajustável)
