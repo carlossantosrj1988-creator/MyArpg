@@ -1,31 +1,14 @@
-// Cada tipo de inimigo é só dados. Valores de ataque em milissegundos.
+// Cada tipo define dados; a duração-base da animação determina o APS natural.
 export const ENEMY_TYPES = {
   grunt: {
-    radius: 16,
-    speed: 110,
-    hp: 60,
-    damage: 10,
-    color: 0xd9534f,
-    attackRange: 38,
-    windup: 520,
-    strikeDuration: 660,
-    impactWindow: 360,
-    impactWindowEnd: 220,
-    attackAnimationFps: 12,
+    radius: 16, speed: 110, hp: 60, damage: 10, color: 0xd9534f,
+    meleeStrikeRange: 38,
+    baseAttackSpeed: 1.0,
+    increasedAttackSpeed: 0,
+    moreAttackSpeed: [],
+    attackAnimationDurationMs: 1000,
     attackAnimationFrames: 8,
-    // Quadros 4 e 5 representam o contato e a continuação do arco do malho.
-    // Offset medido a partir do centro corporal, na direção do golpe.
-    attackHitbox: {
-      activeFrames: [4, 5],
-      offsetByFrame: { 4: 38, 5: 44 },
-      radius: 16
-    },
-    recovery: 720
+    attackHitbox: { activeProgress: [0.5, 0.75], offsetStart: 38, offsetEnd: 44, radius: 16 }
   }
 };
-
-export const ENEMY_SPAWN = {
-  types: ['grunt'],
-  distance: 420,
-  respawnDelay: 2000
-};
+export const ENEMY_SPAWN = { types: ['grunt'], distance: 420, respawnDelay: 2000 };
