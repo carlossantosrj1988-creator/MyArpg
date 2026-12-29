@@ -36,10 +36,17 @@ export class CharacterAnimationSystem {
     return true;
   }
 
-  idle(sprite, textureKey) {
-    if (!sprite?.active || !this.scene.textures.exists(textureKey)) return;
+  idle(sprite, prefix, angle = 0) {
+    if (!sprite?.active) return;
     if (sprite.anims.isPlaying) sprite.anims.stop();
-    sprite.setTexture(textureKey);
+    const direction = DIRECTIONS_8[this.directionIndex(angle)];
+    const directionalWalkSheet = `${prefix}-walk-${direction}`;
+    if (this.scene.textures.exists(directionalWalkSheet)) {
+      // O primeiro quadro do ciclo de caminhada é a pose neutra daquela direção.
+      sprite.setTexture(directionalWalkSheet, 0);
+    } else if (this.scene.textures.exists(prefix)) {
+      sprite.setTexture(prefix);
+    }
     sprite.setRotation(0);
   }
 }
