@@ -127,7 +127,7 @@ function auditGraph(){
  const disconnected=nodes.filter(n=>!visited.has(n.id)||!degree.get(n.id)).map(n=>n.id);
  const deadSmall=nodes.filter(n=>n.type==='small'&&degree.get(n.id)===1).map(n=>n.id);
  const protectedNodes=nodes.filter(n=>n.role==='main'&&n.order<=2);
- protectedNodes.forEach(n=>{const expected=(n.order===2&&(n.id==='int-2'||n.id==='ides-2'))?3:2;if(degree.get(n.id)!==expected)errors.push('Ramificação indevida ou ligação ausente em '+n.id+' (grau '+degree.get(n.id)+', esperado '+expected+').')});
+ protectedNodes.forEach(n=>{const expected=2;if(degree.get(n.id)!==expected)errors.push('Ramificação indevida ou ligação ausente em '+n.id+' (grau '+degree.get(n.id)+', esperado '+expected+').')});
  // A rede formada apenas por atributos também precisa ser contínua.
  const attrs=nodes.filter(n=>n.type==='attribute'),attrIds=new Set(attrs.map(n=>n.id)),attrAdj=new Map(attrs.map(n=>[n.id,[]]));
  links.forEach(e=>{if(attrIds.has(e.a)&&attrIds.has(e.b)){attrAdj.get(e.a).push(e.b);attrAdj.get(e.b).push(e.a)}});
