@@ -48,24 +48,24 @@ function initial(){
  // O deslocamento é tangencial: os galhos abrem espaço sem atravessar a espinha
  // de atributos nem tentar alcançar o anel externo como corredores.
  const branchPlan=[
-  [[2,1,2],[4,1,1],[2,-1,1],[4,-1,2]],
-  [[2,1,1],[4,1,2],[2,-1,2],[4,-1,2]],
-  [[2,1,2],[4,1,2],[2,-1,1],[4,-1,2]],
+  [[2,1,2],[4,1,1],[2,1,1,1.25],[4,1,2,1.25]],
+  [[2,1,1],[4,1,2],[2,1,2,1.25],[4,1,2,1.25]],
+  [[2,1,2],[4,1,2],[2,1,1,1.25],[4,1,2,1.25]],
   [[2,1,2],[4,1,1],[2,-1,2],[4,-1,2]],
   [[2,1,1],[4,1,2],[2,-1,1],[4,-1,2]],
   [[2,1,2],[4,1,2],[2,-1,2],[4,-1,2]]
  ];
  directions.forEach((p,pi)=>{
   branchPlan[pi].forEach((spec,bi)=>{
-   const [anchorIndex,side,count]=spec,anchorId=p.prefix+'-'+(anchorIndex+1),anchor=n.find(v=>v.id===anchorId);
+   const [anchorIndex,side,count,lane=1]=spec,anchorId=p.prefix+'-'+(anchorIndex+1),anchor=n.find(v=>v.id===anchorId);
    const rad=p.angle*Math.PI/180,ux=Math.cos(rad),uy=Math.sin(rad),tx=-uy*side,ty=ux*side;
    const branchId='branch-'+pi+'-'+bi;let prev=anchorId;
    for(let k=1;k<=count;k++){
-    const x=anchor.x+ux*12*k+tx*43*k,y=anchor.y+uy*12*k+ty*43*k,id=branchId+'-small-'+k;
+    const x=anchor.x+ux*12*k+tx*43*lane*k,y=anchor.y+uy*12*k+ty*43*lane*k,id=branchId+'-small-'+k;
     add(id,x,y,'small',p.name+' · galho '+(bi+1)+' · pequeno '+k,{role:'branch-small',path:p.name,branch:branchId});
     link(prev,id,(k+bi)%2===0?.045:-.045,'branch');prev=id;
    }
-   const k=count+1,x=anchor.x+ux*12*k+tx*43*k,y=anchor.y+uy*12*k+ty*43*k,mid=branchId+'-medium';
+   const k=count+1,x=anchor.x+ux*12*k+tx*43*lane*k,y=anchor.y+uy*12*k+ty*43*lane*k,mid=branchId+'-medium';
    add(mid,x,y,'medium',p.name+' · destino médio '+(bi+1),{role:'branch-medium',path:p.name,branch:branchId});
    link(prev,mid,0,'branch-end');
   });
