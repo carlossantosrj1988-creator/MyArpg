@@ -1,6 +1,7 @@
 import { BASE_STATS, CONVERSIONS, DEFENSE_LOSS_PER_LEVEL, EVASION_LOSS_PER_LEVEL, EVASION_ABSOLUTE_CAP,
   EVASION_CATEGORIES, CATEGORY_ABSOLUTE_CAP,
   RESISTANCE_TYPES, RESISTANCE_ABSOLUTE_CAP } from '../config/attributes.js';
+import { ENERGY_SHIELD } from '../config/energyShield.js';
 import { Health } from './Health.js';
 
 const ATTRIBUTES = ['strength', 'dexterity', 'intelligence'];
@@ -53,6 +54,14 @@ export class PlayerStats {
     const shield = sumOf('energyShield', fromAttributes);
     values.energyShieldFlat = round(this.base.energyShield + shield.flat);
     values.energyShieldIncreased = round(shield.increased);
+
+    // Recarga do EV: cada bônus divide a espera, um de cada vez (retorno decrescente)
+    values.energyShieldDelay = this.modifiers
+      .filter((m) => m.stat === 'energyShieldRecharge')
+      .reduce((delay, m) => delay / (1 + m.value / 100), ENERGY_SHIELD.rechargeDelay);
+    // Recuperação do EV: os aumentos somam sobre os 10% base
+    const recovery = sumOf('energyShieldRecovery', []).increased;
+    values.energyShieldRecovery = round(ENERGY_SHIELD.recovery * (1 + recovery / 100));
 
     // Calculada -> redução por nível -> limite -> efetiva
     const effective = (calculated, lossPerLevel, limit) =>

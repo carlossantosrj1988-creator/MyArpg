@@ -2,7 +2,7 @@
 
 Documento central de contexto e continuidade do projeto.
 
-- Versão: 1.8 (28/12/2026)
+- Versão: 1.9 (28/12/2026)
 - Status: desenvolvimento inicial
 - Tipo: Action RPG Roguelite 2D
 - Engine: Phaser 4 (4.3.0 via CDN) · JavaScript em módulos, sem build
@@ -139,7 +139,11 @@ A sequência ainda **não** está implementada.
 
 - Começa em 0. Máximo = Flat × (1 + % aumentado / 100); ex.: 1.000 com 50% = 1.500.
 - +1% aumentado a cada 10 de Inteligência. Percentual sem Flat não gera EV.
-- O EV atual é preservado e nunca passa do máximo.
+- O EV atual é preservado e nunca passa do máximo. Aumentar o máximo não aumenta o atual; ele só sobe pela recuperação.
+- Após dano, são 5 s sem novo dano para começar a recuperar. Dano na espera ou na recuperação reinicia a contagem.
+- **Recarga do EV** (encurta a espera): sempre dividindo, um bônus de cada vez, do maior para o menor: `5 ÷ (1 + b1) ÷ (1 + b2)`. Ex.: 30% e 20% = 3,21 s.
+- **Recuperação do EV:** 10% do máximo por segundo; aumentos somam sobre a base (+10% = 11%).
+- A recuperação é **contínua, como regeneração**, a partir do fim da espera (substitui a ideia inicial de pulsos de 1 s).
 
 ### Personagens
 
@@ -220,7 +224,8 @@ Verificado em 28/12/2026 (commit a3a2ee9) em Chromium com tela de celular 800×3
 
 - Resistências (`Physical`, `Fire`, `Cold`, `Lightning`, `Chaos`): `values.resistX` (calculada), `values.maxResistX` (limite), `values.effectiveResistX` (efetiva). Sem efeito no combate.
 
-- EV: `values.energyShieldFlat`, `values.energyShieldIncreased`, `values.energyShield` (máximo); atual em `stats.energyShield.hp`. Sem recarga, absorção ou barra na tela.
+- EV: `values.energyShieldFlat`, `values.energyShieldIncreased`, `values.energyShield` (máximo); atual em `stats.energyShield.hp`. Sem absorção ou barra na tela.
+- Recarga (`systems/EnergyShieldSystem.js`, `config/energyShield.js`): modificadores `energyShieldRecharge` e `energyShieldRecovery` (`kind: 'increased'`). A contagem também começa no início do mapa.
 
 ### Limitações conhecidas
 
@@ -298,9 +303,9 @@ Enquanto não houver autorização: não implementar inventário, equipamentos n
 ```
 index.html, css/style.css
 src/main.js
-src/config/    constants, gameConfig, skills, enemies, health, attributes
+src/config/    constants, gameConfig, skills, enemies, health, attributes, energyShield
 src/scenes/    Menu, Game, UI (sobreposta), GameOver
-src/systems/   Input, Camera, Map, Enemy, Combat, Skill, PlayerLife
+src/systems/   Input, Camera, Map, Enemy, Combat, Skill, PlayerLife, EnergyShield
 src/entities/  Player, PlayerStats, Enemy, Projectile, Health
 src/skills/    projectileSkill
 src/ui/        VirtualJoystick, TapToggle, HealthBar

@@ -5,10 +5,11 @@ const TOUCH_MARGIN = 2; // folga para considerar que o inimigo encostou
 
 // Dano por contato, invulnerabilidade, vidas e morte
 export class PlayerLifeSystem {
-  constructor(player, enemySystem, onDeath) {
+  constructor(player, enemySystem, onDeath, onDamage) {
     this.player = player;
     this.enemySystem = enemySystem;
     this.onDeath = onDeath;
+    this.onDamage = onDamage;
     this.health = player.stats.life;
     this.extraLives = PLAYER_LIFE.extraLives;
     this.invulnerable = 0;
@@ -25,6 +26,7 @@ export class PlayerLifeSystem {
 
   takeDamage(amount) {
     this.health.damage(amount);
+    this.onDamage?.();
     this.invulnerable = PLAYER_LIFE.invulnerability;
     if (!this.health.isDead) return;
 

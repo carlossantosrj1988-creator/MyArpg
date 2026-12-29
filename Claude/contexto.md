@@ -89,3 +89,7 @@ Testado em navegador com toque simulado (dano, morte, três reinícios, joystick
 ## Atualização 13: cálculo do Escudo de Vida (28/12/2026)
 
 - Flat, % aumentado e máximo separados. Sem recarga nem absorção.
+
+## Atualização 14: recarga do Escudo de Vida (28/12/2026)
+
+- Espera de 5 s e recuperação contínua de 10%/s. Novos: `config/energyShield.js`, `systems/EnergyShieldSystem.js`.
