@@ -50,7 +50,7 @@ export class Enemy extends Phaser.GameObjects.Container {
         this.stateTimer = this.type.windup;
         this.attackImpact = false;
         this.body.setVelocity(0, 0);
-        this.animationSystem?.idle(this.sprite, 'ashen-brute');
+        this.animationSystem?.idle(this.sprite, 'ashen-brute', angle);
         if (this.sprite) this.sprite.setFlipX(dx < 0);
         return;
       }
@@ -100,7 +100,7 @@ export class Enemy extends Phaser.GameObjects.Container {
         this.state = 'recover';
         this.stateTimer = this.type.recovery;
         this.attackImpact = false;
-        this.animationSystem?.idle(this.sprite, 'ashen-brute');
+        this.animationSystem?.idle(this.sprite, 'ashen-brute', this.attackDirection);
         if (this.sprite) this.sprite.setRotation(-0.08);
       }
       return;
@@ -109,7 +109,7 @@ export class Enemy extends Phaser.GameObjects.Container {
     if (this.state === 'recover' && this.stateTimer <= 0) {
       this.state = 'chase';
       this.attackImpact = false;
-      this.animationSystem?.idle(this.sprite, 'ashen-brute');
+      this.animationSystem?.idle(this.sprite, 'ashen-brute', angle);
       if (this.sprite) this.sprite.setRotation(0);
     }
   }
