@@ -2,8 +2,8 @@
 
 **Estado:** em revisão iterativa  
 **Base visual:** `passive-tree-editor.html`  
-**Referência externa:** [Path of Exile 2 — Passive Skill Tree Planner](https://pathofexile2.com/game/passive-skill-tree)  
-**Imagem de referência:** [Onlyfarms — árvore de passivas PoE2 1.0](https://onlyfarms.gg/guides/path-of-exile-2-passive-tree-guide/)
+**Referência externa:** [PoE2 Skill Tree Planner — versão 1.0.1](https://www.poe2.dev/skill-tree) · [site oficial do jogo](https://pathofexile2.com/game/passive-skill-tree)  
+**Imagem de referência:** imagem comparativa incorporada no painel do editor. O planner consultado informa usar a árvore 1.0.1, derivada da exportação oficial da GGG de 23/12/2026.
 
 > Este documento acompanha a tela de teste. A referência do PoE2 orienta composição, densidade, hierarquia visual e leitura das conexões. Não copiar arte, textos, ícones ou conteúdo dos nodos.
 
