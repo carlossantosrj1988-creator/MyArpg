@@ -27,7 +27,7 @@ const has=(a,b)=>edges.has([a,b].sort().join('|'));
 for(const id of ['int','ides','des','fdes','for','ifor'])for(let i=1;i<=6;i++)assert.ok(map.has(id+'-'+i),'Falta atributo '+id+'-'+i);
 assert.ok(has('int-2','bridge-7')&&has('bridge-7','ides-2'),'A ponte 7 deve ligar INT 2 a INT+DES 2.');
 assert.ok(has('int-5','upper-link-a')&&has('upper-link-a','upper-link-b')&&has('upper-link-b','ides-6'),'A ligação superior deve manter dois pequenos em série.');
-assert.ok(has('int-4','attribute-cross-1')&&has('attribute-cross-1','attribute-cross-2')&&has('attribute-cross-2','attribute-cross-3')&&has('attribute-cross-3','attribute-cross-4')&&has('attribute-cross-4','attribute-cross-5')&&has('attribute-cross-5','ides-4'),'A ponte longa entre atributos deve passar por pequenos e um médio.');
+assert.ok(has('des-4','attribute-cross-1')&&has('attribute-cross-1','attribute-cross-2')&&has('attribute-cross-2','attribute-cross-3')&&has('attribute-cross-3','attribute-cross-4')&&has('attribute-cross-4','attribute-cross-5')&&has('attribute-cross-5','fdes-4'),'A ponte longa entre atributos deve passar por pequenos e um médio.');
 const degree=new Map(initial.nodes.map(n=>[n.id,0]));
 for(const e of initial.links){assert.ok(map.has(e.a)&&map.has(e.b),'Ligação com nodo inexistente: '+JSON.stringify(e));degree.set(e.a,degree.get(e.a)+1);degree.set(e.b,degree.get(e.b)+1)}
 for(const n of initial.nodes)if(n.type==='small')assert.ok(degree.get(n.id)>=2,'Nodo pequeno terminal sem continuação: '+n.id);
