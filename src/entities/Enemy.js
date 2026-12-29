@@ -54,9 +54,17 @@ export class Enemy extends Phaser.GameObjects.Container {
     }
     this.body.setVelocity(0, 0);
     this.attackElapsed += delta;
+    const previousProgress = Math.max(0, (this.attackElapsed - delta) / this.attackDuration);
     const progress = Math.min(this.attackElapsed / this.attackDuration, 1);
-    this.attackHitbox = this.attackHitRegistered ? null :
-      AnimationHitboxSystem.circleAtProgress(this.x, this.y, this.attackDirection, progress, this.type.attackHitbox);
+    const [activeStart, activeEnd] = this.type.attackHitbox.activeProgress;
+    // Se um frame de jogo atravessar toda a janela (com APS alto), ainda avaliamos
+    // um ponto representativo da janela em vez de simplesmente pular o impacto.
+    const crossedActiveWindow = previousProgress <= activeEnd && progress >= activeStart;
+    const hitProgress = crossedActiveWindow
+      ? Math.max(activeStart, Math.min(activeEnd, (Math.max(previousProgress, activeStart) + Math.min(progress, activeEnd)) / 2))
+      : progress;
+    this.attackHitbox = this.attackHitRegistered || !crossedActiveWindow ? null :
+      AnimationHitboxSystem.circleAtProgress(this.x, this.y, this.attackDirection, hitProgress, this.type.attackHitbox);
     // Se a janela de impacto passou sem contato, abandona o restante da animação
     // e volta a perseguir, em vez de ficar preso a uma sequência inútil.
     if (progress >= this.type.attackHitbox.activeProgress[1]) {
