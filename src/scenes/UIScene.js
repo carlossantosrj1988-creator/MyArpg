@@ -4,6 +4,7 @@ import { HealthBar } from '../ui/HealthBar.js';
 import { ShieldBar } from '../ui/ShieldBar.js';
 import { PotionButtons } from '../ui/PotionButtons.js';
 import { StatusPanel } from '../ui/StatusPanel.js';
+import { PassiveTreePanel } from '../ui/PassiveTreePanel.js';
 import { MOBILITY_OPTIONS } from '../systems/MobilitySystem.js';
 
 export class UIScene extends Phaser.Scene {
@@ -22,6 +23,7 @@ export class UIScene extends Phaser.Scene {
     this.potionButtons = new PotionButtons(this, game.potions);
     this.mobilityButton = this.createMobilityButton(game);
     this.statusPanel = new StatusPanel(this, game, () => this.scene.resume('Game'));
+    this.passiveTreePanel = new PassiveTreePanel(this, () => this.scene.resume('Game'));
 
     this.topButtons = {};
     this.topButtons.status = this.createTopButton('STATUS', 0xf2b441, () => {
@@ -30,7 +32,11 @@ export class UIScene extends Phaser.Scene {
       this.statusPanel.show();
     });
     this.topButtons.items = this.createTopButton('ITENS', 0x657383, null);
-    this.topButtons.passives = this.createTopButton('PASSIVAS', 0x657383, null);
+    this.topButtons.passives = this.createTopButton('PASSIVAS', 0x657383, () => {
+      this.joystick.reset();
+      this.scene.pause('Game');
+      this.passiveTreePanel.show();
+    });
 
     const status = this.add.text(0, 70, '', {
       fontFamily: 'sans-serif', fontSize: '15px', fontStyle: 'bold',
@@ -157,5 +163,6 @@ export class UIScene extends Phaser.Scene {
     this.potionButtons?.update();
     this.mobilityButton?.update();
     this.statusPanel?.update();
+    this.passiveTreePanel?.update();
   }
 }
