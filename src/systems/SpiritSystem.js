@@ -1,6 +1,6 @@
 import { SPIRIT } from '../config/spirit.js';
 
-// Controla reservas de Espírito. Nenhum efeito do jogo consome/reserva enquanto disabled.
+// Controla reservas de Aura. Nenhum efeito do jogo consome/reserva enquanto disabled.
 export class SpiritSystem {
   constructor(stats) {
     this.stats = stats;
@@ -9,7 +9,7 @@ export class SpiritSystem {
   }
 
   get maximum() {
-    // Aura é o nome interno do atributo que fornece capacidade máxima de Espírito.
+    // Aura é o nome interno do atributo que fornece capacidade máxima de Aura.
     return Math.max(0, this.stats.values.aura ?? 0);
   }
 
