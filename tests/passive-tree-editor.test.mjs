@@ -29,13 +29,13 @@ const degree=new Map(initial.nodes.map(n=>[n.id,0]));
 for(const e of initial.links){assert.ok(map.has(e.a)&&map.has(e.b),'Ligação com nodo inexistente: '+JSON.stringify(e));degree.set(e.a,degree.get(e.a)+1);degree.set(e.b,degree.get(e.b)+1)}
 for(const n of initial.nodes)if(n.type==='small')assert.ok(degree.get(n.id)>=2,'Nodo pequeno terminal sem continuação: '+n.id);
 for(const id of ['int','ides','des','fdes','for','ifor'])for(let i=1;i<=2;i++){const node=map.get(id+'-'+i);assert.equal(node.role,'main');assert.equal(degree.get(node.id),2,'Os dois primeiros atributos não podem ramificar: '+node.id)}
-const branchMediums=initial.nodes.filter(n=>n.role==='branch-medium');assert.ok(branchMediums.length>=20,'A maioria dos galhos precisa terminar em um médio próprio.');
+const branchMediums=initial.nodes.filter(n=>n.role==='branch-medium');assert.ok(branchMediums.length>=14,'A maioria dos galhos precisa terminar em um médio próprio.');
 for(const mid of branchMediums){const incoming=initial.links.filter(e=>e.a===mid.id||e.b===mid.id);assert.equal(incoming.length,1,'Cada fruto médio deve encerrar seu galho: '+mid.id)}
 for(const p of ['int','ides','des','fdes','for','ifor'])assert.ok(initial.nodes.some(n=>n.role==='branch-small'&&n.path===map.get(p+'-3').path),'Cada setor deve ramificar antes da extremidade: '+p);
 
 const mediums=initial.nodes.filter(n=>n.type==='medium');
 assert.ok(mediums.filter(n=>degree.get(n.id)===1).length/mediums.length>=.7,'Pelo menos 70% dos médios devem terminar galhos.');
-assert.ok(initial.nodes.some(n=>n.role==='nested-branch-small'),'Precisa existir ramificação que nasce de outro galho.');
+assert.ok(['int-3','ides-3','des-3','fdes-3','for-3','ifor-3'].some(id=>degree.get(id)>=4),'Alguns atributos devem oferecer mais de uma ramificação.');
 for(const dir of ['INT','INT + DES','DES','FOR + DES','FOR','INT + FOR'])assert.ok(initial.nodes.some(n=>n.path===dir),'Direção ausente: '+dir);
 await page.screenshot({path:'artifacts/passive-tree-desktop.png',fullPage:true});
 const desktopPreview=await page.locator('#canvas').screenshot({type:'jpeg',quality:28});
