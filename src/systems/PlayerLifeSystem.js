@@ -1,9 +1,7 @@
 import { PLAYER } from '../config/constants.js';
 import { PLAYER_LIFE } from '../config/health.js';
 
-const TOUCH_MARGIN = 2; // folga para considerar que o inimigo encostou
-
-// Dano por contato, invulnerabilidade, vidas e morte
+// Dano por golpes inimigos, invulnerabilidade, vidas e morte
 export class PlayerLifeSystem {
   constructor(player, enemySystem, onDeath, onDamage) {
     this.player = player;
@@ -20,7 +18,9 @@ export class PlayerLifeSystem {
     this.player.showDamage(this.invulnerable, PLAYER_LIFE.invulnerability);
     if (this.invulnerable > 0 || this.health.isDead) return;
 
-    const enemy = this.enemySystem.findTouching(this.player.x, this.player.y, PLAYER.radius + TOUCH_MARGIN);
+    const enemy = this.enemySystem.findTouching(
+      this.player.x, this.player.y, PLAYER.radius + 2
+    );
     if (enemy) this.takeDamage(enemy.type.damage);
   }
 
@@ -39,7 +39,6 @@ export class PlayerLifeSystem {
     }
   }
 
-  // Também serve para um futuro "Continue"
   revive() {
     this.invulnerable = PLAYER_LIFE.invulnerability;
     this.health.refill();
