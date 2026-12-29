@@ -61,6 +61,19 @@ for s in range(6):
             link(parent,mk)
     sector_ends.append(prev)
 
+# Inner bridge hexagon: a third connection layer, closer to the character.
+# Each of the six nodes joins the third attribute node of two neighboring sectors.
+inner_bridge_radius = 4.75
+for s in range(6):
+    boundary_angle = math.radians(-90 + s*60 + 30)
+    key = f"inner-bridge-{s+1}"
+    p = add_node(key,
+        inner_bridge_radius*math.cos(boundary_angle),
+        inner_bridge_radius*math.sin(boundary_angle),
+        "medium", s)
+    link(p, f"s{s+1}-attribute-3")
+    link(p, f"s{(s+1)%6+1}-attribute-3")
+
 # Six outer bridges create alternate routes between neighboring sectors, including NE.
 for s in range(6):
     a=sector_ends[s]; b=sector_ends[(s+1)%6]
