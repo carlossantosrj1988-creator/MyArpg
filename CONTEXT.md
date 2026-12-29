@@ -2,7 +2,7 @@
 
 Documento central de contexto e continuidade do projeto.
 
-- Versão: 1.20 (29/12/2026)
+- Versão: 1.21 (29/12/2026)
 - Status: desenvolvimento inicial
 - Tipo: Action RPG Roguelite 2D
 - Engine: Phaser 4 (4.3.0 via CDN) · JavaScript em módulos, sem build
@@ -269,7 +269,7 @@ Defesa, Evasão (geral e categorias), Resistências e absorção do EV: só os c
 - Drops e itens
 - Inventário e equipamentos, modificadores, raridades
 - Currency e crafting
-- Árvore passiva
+- Sistema de pontos, compra, reembolso e aplicação de passivas
 - Objetivos de mapa, raros e chefes
 - Vidas extras fraca e forte, Continue
 - Baú, salvamento e progressão roguelite
@@ -534,3 +534,15 @@ Manter decisões anteriores válidas, sem apagar informação só para encurtar.
 - As rotas podem chegar ao mesmo nó médio com custos diferentes: rota mais curta com bônus pequenos mais fracos ou rota mais longa com bônus melhores.
 - **Limitação técnica:** a integração GitHub usada nesta etapa permite criar arquivos de texto, mas não anexar diretamente bytes binários. Portanto, a imagem é exibida por embed a partir da URL original, não armazenada como arquivo local no repositório. Se a origem externa mudar, o embed poderá deixar de funcionar.
 - Nenhuma mecânica da árvore foi implementada no jogo nesta etapa.
+
+
+## 14. Primeira estrutura visual da árvore de passivas (29/12/2026)
+
+- Criado `src/ui/PassiveTreePanel.js` e conectado ao botão **PASSIVAS** da HUD em `src/scenes/UIScene.js`.
+- O painel abre sobre a partida, pausa a cena Game e retoma ao fechar.
+- A composição inicial é radial e responsiva: núcleo central com espaço reservado para retrato/ascendência, seis saídas na ordem INT, INT+DES, DES, FOR+DES, FOR e INT+FOR, e seis nós genéricos em cada caminho principal.
+- Foram desenhados agrupamentos intermediários após o terceiro nó e avançados após o sexto. Cada agrupamento apresenta duas rotas alternativas com quantidades diferentes de nós pequenos convergindo para o mesmo nó médio: 2/3 na profundidade intermediária e 3/4 na avançada.
+- Os nós são tocáveis para inspeção e exibem sua categoria. A interface deixa explícito que ainda não há pontos, custos ou bônus aplicados.
+- Esta etapa é somente visual/interativa para leitura da estrutura. Não altera atributos, não compra nós, não salva escolhas e não cria economia de pontos.
+- A referência visual permanece em `PASSIVE_TREE_REFERENCE.md`; consultar a imagem ao evoluir a composição e ornamentação.
+- Validação pendente: checagem automática de sintaxe e abertura no navegador mobile. A estrutura foi enviada ao GitHub, mas ainda não foi confirmada visualmente no jogo.
