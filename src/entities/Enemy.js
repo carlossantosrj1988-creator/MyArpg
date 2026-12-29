@@ -14,7 +14,7 @@ export class Enemy extends Phaser.GameObjects.Container {
     this.baseSpriteY = 16;
 
     if (scene.textures.exists('ashen-brute')) {
-      this.sprite = scene.add.image(0, this.baseSpriteY, 'ashen-brute')
+      this.sprite = scene.add.sprite(0, this.baseSpriteY, 'ashen-brute')
         .setOrigin(0.5, 1).setDisplaySize(78, 104);
       this.add(this.sprite);
     } else {
