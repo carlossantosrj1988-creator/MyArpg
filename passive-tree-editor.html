@@ -44,32 +44,15 @@ function initial(){
   link(p.prefix+'-8',id,-.08,'attribute-network');
   link(id,next.prefix+'-8',-.08,'attribute-network');
  });
- // Uma ligação especial entre setores: atributos conectados por um percurso real,
- // com um médio no meio — não uma sequência de pequenos usada como corredor genérico.
- const from=n.find(v=>v.id==='des-6'),to=n.find(v=>v.id==='fdes-6');
- const crossPoints=[
-  {t:.19,off:-34,type:'small'},{t:.36,off:-50,type:'small'},
-  {t:.53,off:-55,type:'medium'},{t:.70,off:-48,type:'small'},
-  {t:.86,off:-28,type:'small'}
- ];
- let previous='des-6';
- crossPoints.forEach((q,i)=>{
-  const x=from.x+(to.x-from.x)*q.t,y=from.y+(to.y-from.y)*q.t;
-  const dx=to.x-from.x,dy=to.y-from.y,d=Math.hypot(dx,dy),px=-dy/d,py=dx/d;
-  const id='attribute-cross-'+(i+1);
-  add(id,x+px*q.off,y+py*q.off,q.type,q.type==='medium'?'Passiva média · ligação entre atributos':'Passiva pequena · ligação entre atributos',{role:'attribute-crossing'});
-  link(previous,id,i%2===0?.035:-.035,'attribute-bridge');previous=id;
- });
- link(previous,'fdes-6',.035,'attribute-bridge');
  // Galhos de verdade: saem de atributos a partir do terceiro nodo.
  // Cada rua tem uma fruta média terminal; alguns atributos oferecem duas opções.
  const branchPlan=[
-  [[2,-23,2],[4,0,1],[6,22,3],[6,-22,2]],
-  [[2,-22,1],[4,0,2],[6,22,2]],
-  [[2,-22,2],[4,0,3],[6,22,1],[4,22,2]],
-  [[2,-22,2],[4,0,1],[6,22,3],[6,-22,2]],
-  [[2,-22,1],[4,0,2],[6,22,2],[4,-22,3]],
-  [[2,-22,2],[4,0,3],[6,22,1]]
+  [[2,-26,2],[4,26,1],[6,-26,3],[4,-44,2]],
+  [[2,26,1],[4,-26,2],[6,26,2]],
+  [[2,-26,2],[4,26,3],[6,-26,1],[4,44,2]],
+  [[2,26,2],[4,-26,1],[6,26,3]],
+  [[2,-26,1],[4,26,2],[6,-26,2],[4,-44,3]],
+  [[2,26,2],[4,-26,3],[6,26,1]]
  ];
  directions.forEach((p,pi)=>{
   branchPlan[pi].forEach((spec,bi)=>{
@@ -87,7 +70,7 @@ function initial(){
   });
  });
  // Em alguns pontos, um galho também abre uma segunda rua — nunca uma passiva solta.
- [[0,2,2,18],[2,1,1,-18],[4,2,2,18],[5,1,2,-18]].forEach(([pi,bi,smallCount,offset],idx)=>{
+ [[0,0,2,-35],[2,0,2,-35]].forEach(([pi,bi,smallCount,offset],idx)=>{
   const sourceId='branch-'+pi+'-'+bi+'-small-1',source=n.find(v=>v.id===sourceId),p=directions[pi];
   const baseRadius=Math.hypot(source.x-800,source.y-500),angle=p.angle+offset;let prev=sourceId;
   for(let k=1;k<=smallCount;k++){
