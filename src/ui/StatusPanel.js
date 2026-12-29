@@ -14,12 +14,12 @@ export class StatusPanel {
       fontFamily: 'sans-serif', fontSize: '18px', fontStyle: 'bold', color: '#f2b441'
     }).setOrigin(0.5).setScrollFactor(0).setDepth(202);
     this.left = scene.add.text(0, 0, '', {
-      fontFamily: 'monospace', fontSize: '12px', color: '#e5edf5',
-      lineSpacing: 5, wordWrap: { width: 300 }
+      fontFamily: 'monospace', fontSize: '10px', color: '#e5edf5',
+      lineSpacing: 2, wordWrap: { width: 300 }
     }).setScrollFactor(0).setDepth(202);
     this.right = scene.add.text(0, 0, '', {
-      fontFamily: 'monospace', fontSize: '12px', color: '#e5edf5',
-      lineSpacing: 5, wordWrap: { width: 300 }
+      fontFamily: 'monospace', fontSize: '10px', color: '#e5edf5',
+      lineSpacing: 2, wordWrap: { width: 300 }
     }).setScrollFactor(0).setDepth(202);
     this.close = scene.add.text(0, 0, 'FECHAR  ✕', {
       fontFamily: 'sans-serif', fontSize: '14px', fontStyle: 'bold', color: '#ffffff',
@@ -67,11 +67,11 @@ export class StatusPanel {
     ];
     const right = [
       'RESISTÊNCIAS',
-      `Física:    ${this.number(v.resistPhysical)}% → ${this.number(v.effectiveResistPhysical)}% (limite ${this.number(v.maxResistPhysical)}%)`,
-      `Fogo:      ${this.number(v.resistFire)}% → ${this.number(v.effectiveResistFire)}% (limite ${this.number(v.maxResistFire)}%)`,
-      `Frio:      ${this.number(v.resistCold)}% → ${this.number(v.effectiveResistCold)}% (limite ${this.number(v.maxResistCold)}%)`,
-      `Raio:      ${this.number(v.resistLightning)}% → ${this.number(v.effectiveResistLightning)}% (limite ${this.number(v.maxResistLightning)}%)`,
-      `Caos:      ${this.number(v.resistChaos)}% → ${this.number(v.effectiveResistChaos)}% (limite ${this.number(v.maxResistChaos)}%)`,
+      `Física: ${this.number(v.resistPhysical)} → ${this.number(v.effectiveResistPhysical)} / ${this.number(v.maxResistPhysical)}%`,
+      `Fogo: ${this.number(v.resistFire)} → ${this.number(v.effectiveResistFire)} / ${this.number(v.maxResistFire)}%`,
+      `Frio: ${this.number(v.resistCold)} → ${this.number(v.effectiveResistCold)} / ${this.number(v.maxResistCold)}%`,
+      `Raio: ${this.number(v.resistLightning)} → ${this.number(v.effectiveResistLightning)} / ${this.number(v.maxResistLightning)}%`,
+      `Caos: ${this.number(v.resistChaos)} → ${this.number(v.effectiveResistChaos)} / ${this.number(v.maxResistChaos)}%`,
       '',
       'REGENERAÇÃO',
       `Vida: ${this.number(v.lifeRegeneration)} por pulso`,
