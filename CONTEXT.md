@@ -234,7 +234,7 @@ Verificado em 28/12/2026 (commit a3a2ee9) em Chromium com tela de celular 800×3
 
 - EV: `values.energyShieldFlat`, `values.energyShieldIncreased`, `values.energyShield` (máximo); atual em `stats.energyShield.hp`. Sem absorção ainda.
 - Barra (`ui/ShieldBar.js`): faixa azul em volta da vida, com o número ao lado; some quando não há EV máximo.
-- Teste: abrir o jogo com `?ev=100` no fim do endereço.
+- Teste: abrir o jogo com `?ev=100` (Flat de EV) e/ou `?regen=2` (Vida por pulso) no fim do endereço.
 - Recarga (`systems/EnergyShieldSystem.js`, `config/energyShield.js`): modificadores `energyShieldRecharge` e `energyShieldRecovery` (`kind: 'increased'`). A contagem também começa no início do mapa.
 
 - Regeneração (`systems/RegenerationSystem.js`, `config/regeneration.js`), ligada ao jogo. Modificadores: `lifeRegeneration` (flat), `lifeRegenerationPercent` (flat), `manaRegenerationPercent` (flat), `manaRegeneration` (increased), `regenerationSpeed` (increased). As barras mostram até uma casa decimal.
