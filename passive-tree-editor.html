@@ -54,7 +54,7 @@ function initial(){
  add('upper-link-b',upperB.x,upperB.y,'small','Ligação superior · pequeno 2',{role:'connector'});
  link('int-5','upper-link-a',.06,'long');link('upper-link-a','upper-link-b',-.04,'long');link('upper-link-b','ides-6',.04,'long');
  // Uma ponte mais longa e rara: atributo → pequenos → médio → pequenos → atributo.
- const bridgeFrom=n.find(v=>v.id==='des-4'),bridgeTo=n.find(v=>v.id==='fdes-4');
+ const bridgeFrom=n.find(v=>v.id==='des-5'),bridgeTo=n.find(v=>v.id==='fdes-5');
  const bridgeIds=[];
  for(let i=1;i<=5;i++){
   const t=i/6,x=bridgeFrom.x+(bridgeTo.x-bridgeFrom.x)*t,y=bridgeFrom.y+(bridgeTo.y-bridgeFrom.y)*t;
@@ -62,7 +62,7 @@ function initial(){
   add(id,x,y,type,i===3?'Ponte entre atributos · médio':'Ponte entre atributos · pequeno '+(i<3?i:i-3),{role:'attribute-crossing'});
   bridgeIds.push(id);
  }
- let last='int-4';bridgeIds.forEach(id=>{link(last,id,0,'attribute-bridge');last=id});link(last,'ides-4',0,'attribute-bridge');
+ let last='des-5';bridgeIds.forEach(id=>{link(last,id,0,'attribute-bridge');last=id});link(last,'fdes-5',0,'attribute-bridge');
  // Galhos periféricos: três destinos por setor. Cada ramo termina em um médio.
  // Dois setores possuem uma convergência alternativa curta/longa; as demais frutas são terminais.
  directions.forEach((p,pi)=>{
@@ -89,7 +89,7 @@ function initial(){
  // Algumas extremidades têm uma segunda ramificação nascida de um pequeno já existente.
  // Ela cria outro destino sem transformar o médio original em passagem.
  [1,4].forEach((pi)=>{
-  const sourceId='branch-'+pi+'-1-small-2',source=n.find(v=>v.id===sourceId),angle=directions[pi].angle-45;
+  const sourceId='branch-'+pi+'-1-small-2',source=n.find(v=>v.id===sourceId),angle=directions[pi].angle-70;
   let previous=sourceId;
   for(let k=1;k<=2;k++){
    const pos=polar(285+38*(2+k),angle),id='nested-'+pi+'-small-'+k;
