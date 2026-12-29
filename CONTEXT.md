@@ -218,6 +218,7 @@ Verificado em 28/12/2026 (commit a3a2ee9) em Chromium com tela de celular 800×3
 | Atributos e recursos (só estrutura): base, modificadores e calculados | Implementado, testado | `config/attributes.js`, `entities/PlayerStats.js` |
 | Vidas extras e Continue | **Apenas preparado** (`extraLives`, `revive()`) | `systems/PlayerLifeSystem.js` |
 | Poções de Vida e Mana | Implementado no código; teste em navegador pendente | `config/potions.js`, `systems/PotionSystem.js`, `ui/PotionButtons.js`, `scenes/GameScene.js`, `scenes/UIScene.js` |
+| HUD com acessos Status / Itens / Passivas | Status implementado; Itens e Passivas reservados | `scenes/UIScene.js`, `ui/StatusPanel.js` |
 
 ### Como funcionam os atributos
 
@@ -226,18 +227,19 @@ Verificado em 28/12/2026 (commit a3a2ee9) em Chromium com tela de celular 800×3
 - Vida, Mana e Escudo têm atual (`hp`) e máximo (`maxHp`) em `stats.life`, `stats.mana`, `stats.energyShield`. Ao recalcular, o atual é mantido e limitado ao máximo.
 - A Vida afeta o jogo e a Mana já pode ser recuperada pela poção; ainda não é consumida por habilidades. A Mana aparece na tela (barra azul abaixo da vida, `ui/HealthBar.js`). Escudo, Aura, Defesa e Evasão não têm efeito nem aparecem. Tudo recomeça ao reiniciar.
 
-- Defesa: `values.defense` (calculada), `values.maxDefense` (limite), `values.effectiveDefense` (efetiva). `stats.level` começa em 1 e muda com `setLevel` (não há experiência ainda). Não está ligada ao combate nem aparece na tela.
+- Defesa: `values.defense` (calculada), `values.maxDefense` (limite), `values.effectiveDefense` (efetiva). `stats.level` começa em 1 e muda com `setLevel` (não há experiência ainda). Não está ligada ao combate; aparece no painel Status.
 
-- Evasão: `values.evasion` (calculada), `values.maxEvasion` (limite, até 50), `values.effectiveEvasion` (efetiva). Sem esquiva no combate.
+- Evasão: `values.evasion` (calculada), `values.maxEvasion` (limite, até 50), `values.effectiveEvasion` (efetiva). Sem esquiva no combate; valores gerais, categorias e limites aparecem no painel Status.
 - Categorias (`Melee`, `Projectile`, `Area`): `values.evasionX` (própria), `values.maxEvasionX` (limite), `values.maxTotalEvasionX` (teto do total, 80), `values.totalEvasionX` (final).
 
-- Resistências (`Physical`, `Fire`, `Cold`, `Lightning`, `Chaos`): `values.resistX` (calculada), `values.maxResistX` (limite), `values.effectiveResistX` (efetiva). Sem efeito no combate.
+- Resistências (`Physical`, `Fire`, `Cold`, `Lightning`, `Chaos`): `values.resistX` (calculada), `values.maxResistX` (limite), `values.effectiveResistX` (efetiva). Sem efeito no combate; apresentadas no painel Status.
 
 - EV: `values.energyShieldFlat`, `values.energyShieldIncreased`, `values.energyShield` (máximo); atual em `stats.energyShield.hp`. Sem absorção ainda.
 - Barra (`ui/ShieldBar.js`): faixa azul em volta da vida, com o número ao lado; some quando não há EV máximo.
 - Teste: abrir o jogo com `?ev=100` (Flat de EV) e/ou `?regen=2` (Vida por pulso) no fim do endereço.
 - Recarga (`systems/EnergyShieldSystem.js`, `config/energyShield.js`): modificadores `energyShieldRecharge` e `energyShieldRecovery` (`kind: 'increased'`). A contagem também começa no início do mapa.
 
+- Painel Status (`ui/StatusPanel.js`): aberto pelo botão superior direito; pausa a cena Game e mantém a UI ativa. Exibe nível, atributos, recursos atuais/máximos, Defesa, Evasão geral e categorias, resistências, Aura, regeneração, recarga e recuperação do EV. Atualiza os valores enquanto aberto; fechar retoma a partida. Os botões Itens e Passivas estão visíveis como acessos reservados, ainda sem ação.
 - Regeneração (`systems/RegenerationSystem.js`, `config/regeneration.js`), ligada ao jogo. Modificadores: `lifeRegeneration` (flat), `lifeRegenerationPercent` (flat), `manaRegenerationPercent` (flat), `manaRegeneration` (increased), `regenerationSpeed` (increased). As barras mostram até uma casa decimal.
 - Poções (`systems/PotionSystem.js`, `config/potions.js`): dois recursos independentes; recarga individual de 20 s após o uso; recuperação contínua por 3 s. O sistema lê `stats.level` no momento da ativação e não injeta modificadores na regeneração natural. `ui/PotionButtons.js` mostra carga, recarga e estado ativo. Os botões são excluídos da captura do joystick e do toque geral que liga/desliga habilidades.
 
@@ -326,7 +328,7 @@ src/scenes/    Menu, Game, UI (sobreposta), GameOver
 src/systems/   Input, Camera, Map, Enemy, Combat, Skill, PlayerLife, EnergyShield, Regeneration, Potion
 src/entities/  Player, PlayerStats, Enemy, Projectile, Health
 src/skills/    projectileSkill
-src/ui/        VirtualJoystick, TapToggle, HealthBar, PotionButtons
+src/ui/        VirtualJoystick, TapToggle, HealthBar, ShieldBar, PotionButtons, StatusPanel
 ```
 
 Ciclo (`GameScene.update`): movimento → inimigos → vida do jogador → EV → regeneração natural → poções → habilidades → projéteis.
