@@ -29,7 +29,7 @@ export class EnemySystem {
     }
     return { x: radius * 2, y: radius * 2 };
   }
-  update(delta = 16) {
+  update(delta) {
     const enemies = this.group.getChildren();
     for (const enemy of enemies) enemy.updateAI(this.player, delta, PLAYER.radius, this.movementSystem, enemies);
   }
@@ -44,7 +44,7 @@ export class EnemySystem {
   findTouching(x, y, radius) {
     for (const enemy of this.group.getChildren()) {
       if (!enemy.attackHitbox || enemy.attackHitRegistered) continue;
-      if (AnimationHitboxSystem.overlapsCircle(enemy.attackHitbox, x, y, radius)) {
+      if (AnimationHitboxSystem.overlapsCapsuleCircle(enemy.attackHitbox, x, y, radius)) {
         enemy.attackHitRegistered = true; enemy.attackHitbox = null; return enemy;
       }
     }
