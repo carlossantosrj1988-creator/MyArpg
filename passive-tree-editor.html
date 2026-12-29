@@ -11,11 +11,75 @@
 <script>
 (()=>{
 const svg=document.getElementById('canvas'),world=document.getElementById('world');const NS='http://www.w3.org/2000/svg';let nodes=[],links=[],selected=null,connectMode=false,connectFrom=null,view={x:0,y:0,k:1},gesture=null,dirty=false;
-function initial(){const n=[],l=[];let id=0;const add=(x,y,type='attribute',label='')=>{const v={id:'n'+(++id),x,y,type,label:label||({attribute:'Atributo',small:'Passiva pequena',medium:'Passiva média',core:'Núcleo'}[type])};n.push(v);return v.id};const link=(a,b,curve=0)=>l.push({a,b,curve});const core=add(800,500,'core','Núcleo central');const dirs=[{name:'INT',pts:[[800,420],[800,350],[800,280],[800,210],[800,140],[800,70]]},{name:'INT + DES',pts:[[870,460],[940,420],[1010,380],[1080,340],[1150,300],[1220,260]]},{name:'DES',pts:[[940,500],[1010,500],[1080,500],[1150,500],[1220,500],[1290,500]]},{name:'FOR + DES',pts:[[870,540],[940,580],[1010,620],[1080,660],[1150,700],[1220,740]]},{name:'FOR',pts:[[800,580],[800,650],[800,720],[800,790],[800,860],[800,930]]},{name:'INT + FOR',pts:[[730,540],[660,580],[590,620],[520,660],[450,700],[380,740]]}];const paths=[];dirs.forEach(d=>{let prev=core;const ids=[];d.pts.forEach((p,i)=>{const v=add(p[0],p[1],'attribute',d.name+' · '+(i+1));link(prev,v);prev=v;ids.push(v)});paths.push(ids)});const bridge=add(880,375,'small','Nó de ligação INT / INT + DES');link(paths[0][1],bridge,1);link(bridge,paths[1][1],-1);let prev=paths[0][2];[[755,230],[720,185],[750,145]].forEach((p,i)=>{const v=add(p[0],p[1],'small','Passiva pequena · rota superior');link(prev,v,i%2?1:-1);prev=v});const midTop=add(700,105,'medium','Passiva média · rota superior');link(prev,midTop,1);const long1=add(900,235,'small','Conexão longa · nó pequeno');link(paths[0][4],long1,1);const long2=add(980,205,'small','Conexão longa · nó pequeno');link(long1,long2,-1);link(long2,paths[1][4],1);
-const branch=(from,coords,label,curve=1)=>{let last=from;coords.forEach((p,i)=>{const v=add(p[0],p[1],'small','Rota alternativa · nó pequeno');link(last,v,curve*(i%2?-.8:1));last=v});const m=add(coords[coords.length-1][0]+(coords[coords.length-1][0]>800?48:-48),coords[coords.length-1][1]-32,'medium',label);link(last,m,-curve);return m};
-const mergeA=add(640,300,'medium','Convergência · passiva média'),a1=add(675,350,'small','Rota de convergência · nó pequeno'),a2=add(610,350,'small','Rota de convergência · nó pequeno');link(paths[0][1],a1,1);link(paths[5][1],a2,-1);link(a1,mergeA,1);link(a2,mergeA,-1);
-const mergeB=add(1110,445,'medium','Convergência · passiva média'),b1=add(1060,440,'small','Rota de convergência · nó pequeno'),b2=add(1080,405,'small','Rota de convergência · nó pequeno');link(paths[1][2],b1,-1);link(bridge,b2,1);link(b1,mergeB,1);link(b2,mergeB,-1);
-branch(paths[2][3],[[1130,545],[1170,585],[1195,625]],'Passiva média · rota DES',1);branch(paths[4][3],[[755,760],[710,790],[675,830]],'Passiva média · rota FOR',-1);branch(paths[5][3],[[455,620],[410,590],[365,575],[325,535]],'Passiva média · rota INT + FOR',1);return{nodes:n,links:l}}
+function initial(){
+ const n=[],l=[];let serial=0;
+ const add=(id,x,y,type='small',label='',meta={})=>{const v={id:id||'n'+(++serial),x,y,type,label:label||({attribute:'Atributo',small:'Passiva pequena',medium:'Passiva média',core:'Núcleo'}[type]),...meta};n.push(v);return v.id};
+ const link=(a,b,curve=0,kind='normal')=>l.push({a,b,curve,kind});
+ const core=add('core',800,500,'core','Núcleo central');
+ const paths=[
+  {name:'INT',points:[[800,420],[800,350],[800,280],[800,210],[800,140],[800,70]]},
+  {name:'INT + DES',points:[[870,460],[940,420],[1010,380],[1085,325],[1160,270],[1235,215]]},
+  {name:'DES',points:[[930,500],[1000,510],[1075,530],[1150,565],[1225,610]]},
+  {name:'FOR + DES',points:[[870,540],[940,585],[1010,640],[1080,700]]},
+  {name:'FOR',points:[[800,580],[800,660],[790,740],[760,820],[720,900]]},
+  {name:'INT + FOR',points:[[730,540],[660,585],[590,630],[520,675]]}
+ ];
+ const main={};
+ paths.forEach((p,pi)=>{
+  let prev=core;main[p.name]=[];
+  p.points.forEach((pt,i)=>{
+   const id=['int','ides','des','fdes','for','ifor'][pi]+'-'+(i+1);
+   const v=add(id,pt[0],pt[1],'attribute',p.name+' · '+(i+1),{role:'main',path:p.name,order:i+1});
+   link(prev,v,((i+pi)%2===0?.12:-.12));prev=v;main[p.name].push(id);
+  });
+ });
+ // Nó 7: ponte explícita entre o segundo nodo INT e o segundo nodo INT+DES.
+ add('bridge-7',870,382,'small','Nó 7 · ligação INT / INT + DES',{role:'bridge'});
+ link('int-2','bridge-7',.42,'bridge');link('bridge-7','ides-2',-.42,'bridge');
+ // Rota superior longa: sai do segundo dos três nodos novos acima de INT 3,
+ // atravessa dois nodos pequenos em série e chega a um atributo INT+DES mais alto.
+ add('upper-link-a',925,105,'small','Ligação superior · pequeno 1',{role:'connector'});
+ add('upper-link-b',1080,145,'small','Ligação superior · pequeno 2',{role:'connector'});
+ link('int-5','upper-link-a',.48,'long');link('upper-link-a','upper-link-b',-.3,'long');link('upper-link-b','ides-6',.38,'long');
+ // Ramo superior de INT: só começa depois dos dois primeiros nodos básicos.
+ add('int-branch-a',748,245,'small','INT · rota curva 1');
+ add('int-branch-b',700,207,'small','INT · rota curva 2');
+ add('int-branch-c',655,174,'small','INT · rota curva 3');
+ add('int-branch-medium',600,145,'medium','INT · passiva média');
+ link('int-3','int-branch-a',.7);link('int-branch-a','int-branch-b',-.35);link('int-branch-b','int-branch-c',.4);link('int-branch-c','int-branch-medium',-.25);
+ // Rota alternativa de INT+DES, iniciada depois do terceiro atributo.
+ add('ides-branch-a',1050,270,'small','INT + DES · rota alternativa 1');
+ add('ides-branch-b',1090,225,'small','INT + DES · rota alternativa 2');
+ add('ides-branch-medium',1145,190,'medium','INT + DES · passiva média');
+ link('ides-3','ides-branch-a',-.45);link('ides-branch-a','ides-branch-b',.3);link('ides-branch-b','ides-branch-medium',-.2);
+ // Convergência oeste: duas rotas independentes chegam ao mesmo nodo médio.
+ add('west-int-a',720,315,'small','Rota oeste · INT');
+ add('west-int-b',660,350,'small','Rota oeste · INT');
+ add('west-ifor-a',555,535,'small','Rota oeste · INT + FOR');
+ add('west-ifor-b',540,455,'small','Rota oeste · INT + FOR');
+ add('west-medium',575,385,'medium','Convergência oeste · passiva média');
+ link('int-3','west-int-a',-.3);link('west-int-a','west-int-b',.2);link('west-int-b','west-medium',-.25);
+ link('ifor-3','west-ifor-a',.35);link('west-ifor-a','west-ifor-b',-.25);link('west-ifor-b','west-medium',.3);
+ // Convergência leste: duas rotas chegam ao mesmo nodo médio, sem cruzamento fictício.
+ add('east-ides-a',1050,410,'small','Rota leste · INT + DES');
+ add('east-ides-b',1090,435,'small','Rota leste · INT + DES');
+ add('east-des-a',1105,505,'small','Rota leste · DES');
+ add('east-des-b',1120,475,'small','Rota leste · DES');
+ add('east-medium',1120,455,'medium','Convergência leste · passiva média');
+ link('ides-3','east-ides-a',.25);link('east-ides-a','east-ides-b',-.2);link('east-ides-b','east-medium',.15);
+ link('des-3','east-des-a',-.25);link('east-des-a','east-des-b',.2);link('east-des-b','east-medium',-.15);
+ // Ramificações adicionais em FOR, FOR+DES e DES; todas partem após os dois primeiros atributos.
+ add('des-a',1135,625,'small','DES · rota alternativa 1');add('des-b',1175,660,'small','DES · rota alternativa 2');add('des-medium',1230,680,'medium','DES · passiva média');
+ link('des-4','des-a',.25);link('des-a','des-b',-.2);link('des-b','des-medium',.2);
+ add('fdes-a',990,700,'small','FOR + DES · rota alternativa 1');add('fdes-b',955,750,'small','FOR + DES · rota alternativa 2');add('fdes-medium',910,790,'medium','FOR + DES · passiva média');
+ link('fdes-3','fdes-a',-.3);link('fdes-a','fdes-b',.25);link('fdes-b','fdes-medium',-.2);
+ add('for-a',735,765,'small','FOR · rota alternativa 1');add('for-b',690,790,'small','FOR · rota alternativa 2');add('for-c',650,825,'small','FOR · rota alternativa 3');add('for-medium',600,855,'medium','FOR · passiva média');
+ link('for-3','for-a',.35);link('for-a','for-b',-.25);link('for-b','for-c',.3);link('for-c','for-medium',-.2);
+ // Alternativa longa em INT+FOR, com quatro pequenos antes do nodo médio.
+ add('ifor-a',480,620,'small','INT + FOR · rota longa 1');add('ifor-b',435,595,'small','INT + FOR · rota longa 2');add('ifor-c',390,570,'small','INT + FOR · rota longa 3');add('ifor-d',345,535,'small','INT + FOR · rota longa 4');add('ifor-medium',295,500,'medium','INT + FOR · passiva média');
+ link('ifor-3','ifor-a',-.25);link('ifor-a','ifor-b',.2);link('ifor-b','ifor-c',-.2);link('ifor-c','ifor-d',.25);link('ifor-d','ifor-medium',-.2);
+ return{nodes:n,links:l};
+}
 function el(tag,attrs={},parent=world){const e=document.createElementNS(NS,tag);Object.entries(attrs).forEach(([k,v])=>e.setAttribute(k,v));parent.appendChild(e);return e}
 function pathFor(a,b,c){const dx=b.x-a.x,dy=b.y-a.y,d=Math.hypot(dx,dy)||1,o=(c||0)*Math.min(42,d*.22),mx=(a.x+b.x)/2-dy/d*o,my=(a.y+b.y)/2+dx/d*o;return 'M '+a.x+' '+a.y+' Q '+mx+' '+my+' '+b.x+' '+b.y}
 function render(){world.innerHTML='';const map=new Map(nodes.map(n=>[n.id,n]));const lg=el('g');links.forEach(l=>{const a=map.get(l.a),b=map.get(l.b);if(!a||!b)return;const d=pathFor(a,b,l.curve);el('path',{d,class:'link'},lg);el('path',{d,class:'link-hit'},lg)});nodes.forEach(n=>{const g=el('g',{class:'node '+n.type+(selected&&selected.id===n.id?' selected':''),transform:'translate('+n.x+' '+n.y+')'});el('circle',{class:'halo',r:n.type==='core'?64:n.type==='medium'?27:20},g);el('circle',{class:'ring',r:n.type==='core'?43:n.type==='medium'?16:10},g);if(n.type==='core'){el('circle',{class:'inner',r:4},g);el('path',{d:'M -13 18 Q 0 5 13 18',stroke:'#c9e7f2','stroke-width':5,fill:'none','stroke-linecap':'round'},g);el('text',{y:61},g).textContent='PERSONAGEM'}else if(n.type==='medium'){el('path',{d:'M -5 -5 L 0 -10 L 5 -5 L 5 5 L 0 10 L -5 5 Z',class:'inner'},g)}else{el('circle',{class:'inner',r:2.2},g)}g.addEventListener('pointerdown',e=>nodeDown(e,n))});[['INT',800,28],['INT + DES',1290,240],['DES',1360,500],['FOR + DES',1280,800],['FOR',800,970],['INT + FOR',300,800]].forEach(([t,x,y])=>{el('text',{x,y,fill:'#9dbbd6','font-size':13,'font-weight':700,'letter-spacing':2,'text-anchor':'middle',opacity:.75}).textContent=t});applyView()}
