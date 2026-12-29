@@ -12,6 +12,7 @@ await page.goto('file://'+htmlPath);
 await page.waitForSelector('#world .node');
 const initial=await page.evaluate(()=>window.__MYARPG_TREE_DEBUG__.getSnapshot());
 const audit=await page.evaluate(()=>window.__MYARPG_TREE_DEBUG__.auditGraph());
+console.log('INITIAL_AUDIT_DIAGNOSTIC:'+JSON.stringify(audit));
 assert.equal(audit.ok,true,'Auditoria inicial: '+audit.errors.join(' | '));
 assert.equal(audit.components,1,'A árvore deve ter um único componente conectado.');
 assert.equal(audit.crossings,0,'Não deve haver cruzamentos sem nodo de junção.');
