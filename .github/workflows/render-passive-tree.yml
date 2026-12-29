@@ -24,7 +24,6 @@ jobs:
           ref: main
       - name: Instalar Blender
         run: |
-          sudo apt-get update
           sudo apt-get install -y blender
       - name: Renderizar imagem e mapa de interação
         run: |
