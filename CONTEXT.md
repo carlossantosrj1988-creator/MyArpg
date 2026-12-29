@@ -2,7 +2,7 @@
 
 Documento central de contexto e continuidade do projeto.
 
-- Versão: 1.16 (29/12/2026)
+- Versão: 1.17 (29/12/2026)
 - Status: desenvolvimento inicial
 - Tipo: Action RPG Roguelite 2D
 - Engine: Phaser 4 (4.3.0 via CDN) · JavaScript em módulos, sem build
@@ -447,3 +447,48 @@ Manter decisões anteriores válidas, sem apagar informação só para encurtar.
 - A hitbox é uma geometria de gameplay associada aos quadros da animação, não uma leitura pixel a pixel da mão/arma renderizada. A posição por quadro pode ser refinada conforme a animação visual for validada.
 - Arquivos: `src/entities/Enemy.js`, `src/systems/EnemySystem.js`, `src/config/enemies.js`, `src/systems/PlayerLifeSystem.js` (a lógica existente de aplicação de dano permanece), `CONTEXT.md`.
 - Implementado no código; depende da publicação e validação no navegador. A colisão física do corpo não foi alterada.
+
+
+## 11. Combate orientado pela animação, Strike e APS (29/12/2026)
+
+**Implementado no código; publicação e validação visual/funcional no navegador ainda pendentes.**
+
+### Princípios universais aprovados
+- Colisor corporal é exclusivamente físico: movimentação, bloqueio por paredes e separação entre corpos. Contato corporal não causa dano.
+- Uma habilidade ofensiva é uma animação/linha do tempo com uma ou mais hitboxes lógicas associadas. A hitbox não é o corpo físico do personagem nem precisa de um Arcade Body.
+- Strike é um ataque direcionado, com `Melee Strike Range` para aquisição/decisão da IA. Não recebe a tag Área automaticamente. Habilidades com área de efeito terão classificação/tag Área e geometria próprias.
+- A aquisição do alvo apenas autoriza iniciar a execução; não garante acerto. O alvo pode sair do caminho e também pode entrar na trajetória durante a janela ativa. O dano depende da sobreposição real da hitbox ofensiva com o colisor do alvo no momento ativo.
+- Animação, tempo do impacto e hitbox devem compartilhar a mesma linha do tempo. Cancelar/interromper antes da janela de impacto significa não causar dano. Depois de terminar a janela ofensiva, a IA pode abandonar a recuperação restante e voltar a perseguir.
+- A mesma arquitetura será reutilizada futuramente por ataques do jogador, projéteis, áreas e habilidades especiais. Cada comportamento fornece sua própria trajetória, janela ativa e geometria; o núcleo não presume que todo ataque seja um Strike.
+
+### APS e duração da animação
+- O Ashen Brute usa duração-base de animação de ataque de 1000 ms, equivalente a 1,0 APS.
+- Fórmula de velocidade: `APS = baseAPS × (1 + increasedAttackSpeed/100) × produto(1 + cada moreAttackSpeed/100)`. Os valores permanecem fracionários; não arredondar APS nem o intervalo.
+- Duração efetiva do ciclo/animação: `1000 / APS` ms quando a duração-base é 1000 ms. O tempo de animação é escalado pelo APS real, sem teto arbitrário de 1,6.
+- Os oito quadros do ataque do Ashen Brute são registrados a 8 FPS-base, totalizando 1000 ms. A janela ofensiva ocupa o progresso 0,50–0,75 da animação; o offset da hitbox percorre 38–44 px e seu raio é 16 px.
+- Após a janela ofensiva, o Ashen Brute encerra o ataque atual e pode voltar a perseguir, sem ficar preso a uma recuperação artificial. Se acertar, o golpe só registra dano uma vez.
+
+### Sistema compartilhado de hitboxes
+- Novo `src/systems/AnimationHitboxSystem.js`: fornece geometria circular derivada do progresso normalizado da animação e verificações de sobreposição contra círculos e retângulos. Não cria corpos físicos.
+- `src/entities/Enemy.js`: usa Strike direcionado, APS calculado por configuração, duração de animação escalada, hitbox ativa em uma janela temporal e cancelamento após a janela.
+- `src/config/enemies.js`: Ashen Brute/grunt configurado com Strike Range 38, APS-base 1, duração-base 1000 ms e hitbox por progresso da animação.
+- `src/systems/EnemySystem.js`: confirma o dano apenas por sobreposição entre hitbox ofensiva ativa e colisor corporal do jogador.
+- `src/systems/CharacterAnimationSystem.js`: aceita FPS-base diferente por estado e escalonamento de animação fracionário/alto sem limite máximo artificial.
+- `src/scenes/GameScene.js`: registra caminhada a 12 FPS e ataque a 8 FPS; encaminha delta real ao CombatSystem.
+
+### Projéteis como animação visual + hitbox lógica
+- `src/entities/Projectile.js`: o projétil visual não recebe Arcade Body. Mantém velocidade, posição, alcance e uma hitbox lógica circular independente.
+- `src/systems/CombatSystem.js`: atualiza a trajetória visual e verifica a hitbox contra inimigos e paredes por geometria, sem depender de colisão física do objeto visual.
+- O círculo atual do projétil é apenas um visual provisório em movimento; ainda não é uma spritesheet/efeito animado final. A arquitetura já separa visual e hitbox para substituir o círculo por animação depois.
+- A física de personagens e paredes continua independente das animações e hitboxes ofensivas.
+
+### Arquivos alterados
+- Criado: `src/systems/AnimationHitboxSystem.js`.
+- Modificados: `src/config/enemies.js`, `src/entities/Enemy.js`, `src/systems/EnemySystem.js`, `src/systems/CharacterAnimationSystem.js`, `src/entities/Projectile.js`, `src/systems/CombatSystem.js`, `src/scenes/GameScene.js`, `CONTEXT.md`.
+
+### Validação e pendências
+- Código enviado para `main`; verificar workflow de sintaxe após os commits.
+- Ainda precisa validar no navegador: duração percebida do golpe, sincronização dos quadros ativos, aquisição do Strike Range, cancelamento após a janela e dano real.
+- O valor de APS do jogador e ataques melee do jogador ainda não foram ligados porque o personagem ainda não possui uma habilidade melee executável. O sistema foi preparado para reutilização.
+- Geometria atual do Ashen Brute é um círculo ofensivo aproximado por progresso, não leitura de pixels nem rig tracking do malho. Ajustar offsets após validação visual.
+- Colisão dos projéteis passou a ser geométrica/manual; verificar especialmente colisão com paredes e inimigos em movimento no navegador.
