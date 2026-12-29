@@ -33,6 +33,6 @@ export class UIScene extends Phaser.Scene {
 
     new TapToggle(this, this.joystick, () => {
       showStatus(this.scene.get('Game').skillSystem.toggle());
-    });
+    }, (pointer) => this.potionButtons.contains(pointer.x, pointer.y));
   }
 }
