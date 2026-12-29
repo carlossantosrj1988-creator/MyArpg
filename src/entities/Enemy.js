@@ -67,7 +67,7 @@ export class Enemy extends Phaser.GameObjects.Container {
         if (!animated) this.animateWalk(delta);
       } else {
         this.body.setVelocity(0, 0);
-        this.animationSystem?.idle(this.sprite, 'ashen-brute');
+        this.animationSystem?.idle(this.sprite, 'ashen-brute', angle);
       }
       return;
     }
