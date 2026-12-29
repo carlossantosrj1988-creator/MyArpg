@@ -12,13 +12,13 @@ export class StatusPanel {
     this.frame = scene.add.rectangle(0, 0, 1, 1, 0x172330, 1)
       .setStrokeStyle(2, 0x64798d, 1).setScrollFactor(0).setDepth(201);
     this.title = scene.add.text(0, 0, 'STATUS DO PERSONAGEM', {
-      fontFamily: 'sans-serif', fontSize: '17px', fontStyle: 'bold', color: '#f2b441'
+      fontFamily: 'sans-serif', fontSize: '20px', fontStyle: 'bold', color: '#f2b441'
     }).setOrigin(0.5).setScrollFactor(0).setDepth(202);
 
     this.summaryFrame = scene.add.rectangle(0, 0, 1, 1, 0x0d1721, 1)
       .setStrokeStyle(1, 0x536779, 1).setScrollFactor(0).setDepth(202);
     this.summary = scene.add.text(0, 0, '', {
-      fontFamily: 'monospace', fontSize: '10px', color: '#f0f4f8',
+      fontFamily: 'monospace', fontSize: '13px', fontStyle: 'bold', color: '#f0f4f8',
       lineSpacing: 3, wordWrap: { width: 340 }
     }).setScrollFactor(0).setDepth(203);
 
@@ -28,7 +28,7 @@ export class StatusPanel {
     };
 
     this.left = scene.add.text(0, 0, '', {
-      fontFamily: 'monospace', fontSize: '9px', color: '#e5edf5',
+      fontFamily: 'monospace', fontSize: '11px', color: '#f1f5f9',
       lineSpacing: 2, wordWrap: { width: 300 }
     }).setScrollFactor(0).setDepth(202);
     this.right = scene.add.text(0, 0, '', {
@@ -37,7 +37,7 @@ export class StatusPanel {
     }).setScrollFactor(0).setDepth(202);
 
     this.close = scene.add.text(0, 0, 'FECHAR  ✕', {
-      fontFamily: 'sans-serif', fontSize: '13px', fontStyle: 'bold', color: '#ffffff',
+      fontFamily: 'sans-serif', fontSize: '15px', fontStyle: 'bold', color: '#ffffff',
       backgroundColor: '#75413f', padding: { x: 12, y: 7 }
     }).setOrigin(0.5).setScrollFactor(0).setDepth(203).setInteractive({ useHandCursor: true });
     this.close.on('pointerdown', () => this.hide());
@@ -54,7 +54,7 @@ export class StatusPanel {
       .setStrokeStyle(1, 0x8295a6, 1).setScrollFactor(0).setDepth(202)
       .setInteractive({ useHandCursor: true });
     const text = this.scene.add.text(0, 0, label, {
-      fontFamily: 'sans-serif', fontSize: '10px', fontStyle: 'bold', color: '#ffffff'
+      fontFamily: 'sans-serif', fontSize: '12px', fontStyle: 'bold', color: '#ffffff'
     }).setOrigin(0.5).setScrollFactor(0).setDepth(203);
     bg.on('pointerdown', () => this.setTab(label === 'OFENSIVA' ? 'offense' : 'defense'));
     return { bg, text };
@@ -177,36 +177,36 @@ export class StatusPanel {
     const width = this.scene.scale.width;
     const height = this.scene.scale.height;
     const panelWidth = Math.min(width - 16, 760);
-    const panelHeight = Math.min(height - 20, 600);
+    const panelHeight = Math.min(height - 10, 760);
     const x = width / 2;
     const y = height / 2;
     this.backdrop.setPosition(0, 0).setSize(width, height);
     this.frame.setPosition(x, y).setSize(panelWidth, panelHeight);
-    this.title.setPosition(x, y - panelHeight / 2 + 18);
+    this.title.setPosition(x, y - panelHeight / 2 + 22);
 
-    const summaryTop = y - panelHeight / 2 + 36;
-    const summaryHeight = 72;
+    const summaryTop = y - panelHeight / 2 + 42;
+    const summaryHeight = 82;
     this.summaryFrame.setPosition(x, summaryTop + summaryHeight / 2).setSize(panelWidth - 16, summaryHeight);
-    this.summary.setPosition(x - panelWidth / 2 + 16, summaryTop + 8);
+    this.summary.setPosition(x - panelWidth / 2 + 16, summaryTop + 7);
     this.summary.setWordWrapWidth(panelWidth - 32);
 
-    const tabY = summaryTop + summaryHeight + 17;
+    const tabY = summaryTop + summaryHeight + 15;
     const tabWidth = Math.min(132, (panelWidth - 28) / 2);
     for (const key of ['offense', 'defense']) {
       const tab = this.tabs[key];
       const tabX = key === 'offense' ? x - tabWidth / 2 - 4 : x + tabWidth / 2 + 4;
-      tab.bg.setPosition(tabX, tabY).setSize(tabWidth, 25);
+      tab.bg.setPosition(tabX, tabY).setSize(tabWidth, 32);
       tab.text.setPosition(tabX, tabY);
     }
 
-    const contentTop = tabY + 19;
+    const contentTop = tabY + 22;
     const columnGap = 14;
     const columnWidth = (panelWidth - 3 * columnGap) / 2;
     this.left.setPosition(x - panelWidth / 2 + columnGap, contentTop);
     this.left.setWordWrapWidth(columnWidth);
     this.right.setPosition(x + columnGap / 2, contentTop);
     this.right.setWordWrapWidth(columnWidth);
-    this.close.setPosition(x, y + panelHeight / 2 - 19);
+    this.close.setPosition(x, y + panelHeight / 2 - 22);
   }
 
   setVisible(value) {
