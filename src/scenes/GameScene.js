@@ -13,6 +13,7 @@ import { EnergyShieldSystem } from '../systems/EnergyShieldSystem.js';
 import { RegenerationSystem } from '../systems/RegenerationSystem.js';
 import { PotionSystem } from '../systems/PotionSystem.js';
 import { SpiritSystem } from '../systems/SpiritSystem.js';
+import { MobilitySystem } from '../systems/MobilitySystem.js';
 
 const DIRECTIONS = ['e', 'se', 's', 'sw', 'w', 'nw', 'n', 'ne'];
 
@@ -35,6 +36,7 @@ export class GameScene extends Phaser.Scene {
   create() {
     const walls = createMap(this);
     this.player = new Player(this, MAP.width / 2, MAP.height / 2);
+    this.mobility = new MobilitySystem(this.player);
     this.physics.add.collider(this.player, walls);
 
     const params = new URLSearchParams(location.search);
@@ -68,6 +70,7 @@ export class GameScene extends Phaser.Scene {
   }
 
   update(time, delta) {
+    this.mobility.update(delta);
     this.player.move(this.inputSystem.getDirection());
     this.enemySystem.update(delta);
     this.playerLife.update(delta);
