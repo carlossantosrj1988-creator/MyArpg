@@ -17,7 +17,7 @@ export const BASE_STATS = {
   life: 50,
   mana: 20,
   energyShield: 0,
-  aura: 0,
+  aura: 0, // Espírito máximo: recurso de reserva; escalado por aumentos de Aura
   defense: 0, // armadura, em %
   evasion: 0, // em %
   maxDefense: 20, // limite da Defesa efetiva, em %
