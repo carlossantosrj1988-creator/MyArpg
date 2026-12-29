@@ -133,6 +133,7 @@ A sequência ainda **não** está implementada.
 - Começam em 0%, podem ficar negativas.
 - Limite inicial de 60%; modificadores futuros podem aumentar até o absoluto de 90%.
 - Exemplo: 75% de Fogo calculada com limite 60% = 60% efetiva; com limite 70% = 70%.
+- Sem penalidade por nível. **Futuro (não implementado):** monstros poderão ter modificadores de redução, penetração e afins.
 
 ### Personagens
 
