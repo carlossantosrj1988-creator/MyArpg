@@ -492,3 +492,5 @@ Manter decisões anteriores válidas, sem apagar informação só para encurtar.
 - O valor de APS do jogador e ataques melee do jogador ainda não foram ligados porque o personagem ainda não possui uma habilidade melee executável. O sistema foi preparado para reutilização.
 - Geometria atual do Ashen Brute é um círculo ofensivo aproximado por progresso, não leitura de pixels nem rig tracking do malho. Ajustar offsets após validação visual.
 - Colisão dos projéteis passou a ser geométrica/manual; verificar especialmente colisão com paredes e inimigos em movimento no navegador.
+
+- APS alto: a janela ativa é amostrada mesmo quando um delta de atualização atravessa toda a janela; usa-se um ponto representativo do intervalo temporal atravessado.
