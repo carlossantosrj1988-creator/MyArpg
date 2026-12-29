@@ -26,13 +26,14 @@ const edges=new Set(initial.links.map(e=>[e.a,e.b].sort().join('|')));
 const has=(a,b)=>edges.has([a,b].sort().join('|'));
 for(const id of ['int','ides','des','fdes','for','ifor'])for(let i=1;i<=8;i++)assert.ok(map.has(id+'-'+i),'Falta atributo '+id+'-'+i);
 assert.ok(has('des-6','attribute-cross-1')&&has('attribute-cross-1','attribute-cross-2')&&has('attribute-cross-2','attribute-cross-3')&&has('attribute-cross-3','attribute-cross-4')&&has('attribute-cross-4','attribute-cross-5')&&has('attribute-cross-5','fdes-6'),'A rota alternativa entre atributos deve passar por pequenos e um médio.');
+const degree=new Map(initial.nodes.map(n=>[n.id,0]));
+for(const e of initial.links){assert.ok(map.has(e.a)&&map.has(e.b),'Ligação com nodo inexistente: '+JSON.stringify(e));degree.set(e.a,degree.get(e.a)+1);degree.set(e.b,degree.get(e.b)+1)}
+for(const n of initial.nodes)if(n.type==='small')assert.ok(degree.get(n.id)>=2,'Nodo pequeno terminal sem continuação: '+n.id);
 for(const id of ['int','ides','des','fdes','for','ifor'])for(let i=1;i<=2;i++){const node=map.get(id+'-'+i);assert.equal(node.role,'main');assert.equal(degree.get(node.id),2,'Os dois primeiros atributos não podem ramificar: '+node.id)}
 const branchMediums=initial.nodes.filter(n=>n.role==='branch-medium');assert.ok(branchMediums.length>=20,'A maioria dos galhos precisa terminar em um médio próprio.');
 for(const mid of branchMediums){const incoming=initial.links.filter(e=>e.a===mid.id||e.b===mid.id);assert.equal(incoming.length,1,'Cada fruto médio deve encerrar seu galho: '+mid.id)}
 for(const p of ['int','ides','des','fdes','for','ifor'])assert.ok(initial.nodes.some(n=>n.role==='branch-small'&&n.path===map.get(p+'-3').path),'Cada setor deve ramificar antes da extremidade: '+p);
-const degree=new Map(initial.nodes.map(n=>[n.id,0]));
-for(const e of initial.links){assert.ok(map.has(e.a)&&map.has(e.b),'Ligação com nodo inexistente: '+JSON.stringify(e));degree.set(e.a,degree.get(e.a)+1);degree.set(e.b,degree.get(e.b)+1)}
-for(const n of initial.nodes)if(n.type==='small')assert.ok(degree.get(n.id)>=2,'Nodo pequeno terminal sem continuação: '+n.id);
+
 const mediums=initial.nodes.filter(n=>n.type==='medium');
 assert.ok(mediums.filter(n=>degree.get(n.id)===1).length/mediums.length>=.7,'Pelo menos 70% dos médios devem terminar galhos.');
 assert.ok(initial.nodes.some(n=>n.role==='nested-branch-small'),'Precisa existir ramificação que nasce de outro galho.');
