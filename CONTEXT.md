@@ -469,6 +469,7 @@ Manter decisões anteriores válidas, sem apagar informação só para encurtar.
 - Após a janela ofensiva, o Ashen Brute encerra o ataque atual e pode voltar a perseguir, sem ficar preso a uma recuperação artificial. Se acertar, o golpe só registra dano uma vez.
 
 ### Sistema compartilhado de hitboxes
+- Novo `src/systems/AttackSpeedSystem.js`: fórmula compartilhada de APS e duração efetiva, reutilizável por jogador, monstros e habilidades.
 - Novo `src/systems/AnimationHitboxSystem.js`: fornece geometria circular derivada do progresso normalizado da animação e verificações de sobreposição contra círculos e retângulos. Não cria corpos físicos.
 - `src/entities/Enemy.js`: usa Strike direcionado, APS calculado por configuração, duração de animação escalada, hitbox ativa em uma janela temporal e cancelamento após a janela.
 - `src/config/enemies.js`: Ashen Brute/grunt configurado com Strike Range 38, APS-base 1, duração-base 1000 ms e hitbox por progresso da animação.
@@ -483,7 +484,7 @@ Manter decisões anteriores válidas, sem apagar informação só para encurtar.
 - A física de personagens e paredes continua independente das animações e hitboxes ofensivas.
 
 ### Arquivos alterados
-- Criado: `src/systems/AnimationHitboxSystem.js`.
+- Criados: `src/systems/AnimationHitboxSystem.js`, `src/systems/AttackSpeedSystem.js`.
 - Modificados: `src/config/enemies.js`, `src/entities/Enemy.js`, `src/systems/EnemySystem.js`, `src/systems/CharacterAnimationSystem.js`, `src/entities/Projectile.js`, `src/systems/CombatSystem.js`, `src/scenes/GameScene.js`, `CONTEXT.md`.
 
 ### Validação e pendências
