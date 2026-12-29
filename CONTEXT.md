@@ -375,3 +375,18 @@ Manter decisões anteriores válidas, sem apagar informação só para encurtar.
 - O workflow executa automaticamente quando os scripts da oficina mudam e salva os arquivos gerados no repositório.
 - Esta oficina não substitui o inimigo atual nem altera perseguição, combate, colisões ou dano. A integração será inicialmente como inimigo de teste, somente depois de validar os assets e a lógica de animação.
 - Regra: não produzir várias direções/animações de um modelo que ainda não foi aprovado visualmente.
+
+
+## 9. Primeiro inimigo visual e combate básico (29/12/2026)
+
+**Implementado no código; aguardando confirmação visual dentro do jogo.**
+
+- O protótipo Ashen Brute foi ligado ao inimigo único atual (grunt), substituindo o círculo vermelho por sua imagem estática existente. Se a textura não carregar, o círculo antigo permanece como fallback.
+- GameScene.preload() carrega public/assets/monsters/ashen_brute/ashen_brute_idle_preview.png.
+- Movimento: o inimigo continua perseguindo o jogador com a velocidade já configurada; o sprite recebe uma oscilação simples durante a caminhada e vira horizontalmente conforme a direção.
+- Ataque melee básico em estados: aproximação, preparação (windup), golpe (strike) e recuperação (recover). O inimigo avança durante o golpe.
+- Dano ao jogador agora ocorre somente durante a janela de impacto do golpe, em vez de dano contínuo por encostar.
+- Valores provisórios em src/config/enemies.js: alcance 38, preparação 520 ms, impacto 180 ms, recuperação 720 ms. HP, dano e velocidade anteriores foram preservados.
+- Arquivos modificados: src/entities/Enemy.js, src/systems/EnemySystem.js, src/systems/PlayerLifeSystem.js, src/scenes/GameScene.js, src/config/enemies.js.
+- Limitação intencional desta primeira integração: a imagem é um único quadro estático; a sensação de caminhada e golpe é simulada por movimento/rotação do sprite. Ainda não há animação articulada real, oito direções ou spritesheet.
+- Próximo passo: validar no jogo o tamanho, posição no chão, leitura do golpe, colisão e carregamento do PNG; corrigir antes de produzir quadros animados.
