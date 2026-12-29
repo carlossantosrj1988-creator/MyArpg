@@ -51,7 +51,6 @@ export class Enemy extends Phaser.GameObjects.Container {
         this.attackImpact = false;
         this.body.setVelocity(0, 0);
         this.animationSystem?.idle(this.sprite, 'ashen-brute', angle);
-        if (this.sprite) this.sprite.setFlipX(dx < 0);
         return;
       }
 
@@ -79,7 +78,6 @@ export class Enemy extends Phaser.GameObjects.Container {
     if (this.state === 'windup') {
       this.attackDirection = angle;
       if (this.sprite) {
-        this.sprite.setFlipX(dx < 0);
         const progress = 1 - Math.max(this.stateTimer, 0) / this.type.windup;
         this.sprite.setRotation(-Math.sin(progress * Math.PI) * 0.12);
       }
