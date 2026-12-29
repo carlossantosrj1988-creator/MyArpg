@@ -62,7 +62,7 @@ core_mat=emission("Núcleo luminoso",(0.28,0.72,1.0),2.4)
 sector_colors=[
     (0.30,0.78,1.00),(0.57,0.57,1.00),(0.45,0.91,0.82),
     (1.00,0.66,0.34),(1.00,0.46,0.35),(0.79,0.54,1.00)]
-sector_mats=[emission("Atributo_"+str(i+1,c),c,1.7) for i,c in enumerate(sector_colors)]
+sector_mats=[emission("Atributo_"+str(i+1),c,1.7) for i,c in enumerate(sector_colors)]
 sector_dim=[emission("Atributo_sombra_"+str(i+1),tuple(v*0.34 for v in c),0.8) for i,c in enumerate(sector_colors)]
 small_fill=emission("Miolo dos nodos",(0.045,0.09,0.16),1.0)
 medium_fill=emission("Miolo dos médios",(0.12,0.19,0.29),1.1)
