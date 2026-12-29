@@ -64,3 +64,7 @@ Testado em navegador com toque simulado (dano, morte, três reinícios, joystick
 ## Atualização 7: estrutura de Defesa (28/12/2026)
 
 - Calculada, limite (20%) e efetiva em `PlayerStats`, com redução por nível. Sem ligação com o combate.
+
+## Atualização 8: Força e Defesa (28/12/2026)
+
+- Cada 10 de Força passa a dar +0,2 de Defesa (antes 0,1).

@@ -18,7 +18,7 @@ export const BASE_STATS = {
 // A cada "every" pontos completos do atributo, soma "value" em "flat" ou "increased" (%)
 export const CONVERSIONS = [
   { from: 'strength', every: 5, stat: 'life', kind: 'flat', value: 1 },
-  { from: 'strength', every: 10, stat: 'defense', kind: 'flat', value: 0.1 },
+  { from: 'strength', every: 10, stat: 'defense', kind: 'flat', value: 0.2 },
   { from: 'strength', every: 100, stat: 'maxDefense', kind: 'flat', value: 1 },
   { from: 'dexterity', every: 10, stat: 'evasion', kind: 'increased', value: 0.1 },
   { from: 'dexterity', every: 100, stat: 'maxEvasionBonus', kind: 'flat', value: 1 },

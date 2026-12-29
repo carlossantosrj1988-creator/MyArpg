@@ -92,15 +92,16 @@ Alterar direto no GitHub sempre que possível. Se precisar entregar código manu
 
 | Atributo | A cada | Bônus |
 |---|---|---|
-| Força | 5 / 10 / 100 | +1 Vida / +0,1 Defesa / +1% limite máximo de Defesa |
+| Força | 5 / 10 / 100 | +1 Vida / +0,2 Defesa / +1% limite máximo de Defesa |
 | Destreza | 10 / 100 | +0,1% Evasão / +1% limite máximo de Evasão |
 | Inteligência | 5 / 10 / 100 | +1 Mana / +1% Escudo de Vida / +1% Aura |
 
 ### Defesa
 
-- Em %. Começa em 0; +0,1 a cada 10 de Força.
+- Em %. Começa em 0; +0,2 a cada 10 de Força (50 de Força = 1%).
 - Limite máximo inicial de 20%; +1% a cada 100 de Força, e modificadores futuros podem aumentar.
 - Cada nível acima do 1 reduz 1 ponto percentual (nível 1 não sofre redução), sem ficar abaixo de 0%.
+- Conceito: menos dano de **todo hit** (como o Fortify do PoE1); é a **primeira** camada de mitigação. Ainda não ligada ao combate.
 - A redução vem **antes** do limite: efetiva = `min(max(calculada − redução, 0), limite)`.
 
 ### Personagens
