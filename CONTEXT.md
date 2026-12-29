@@ -217,8 +217,7 @@ Verificado em 28/12/2026 (commit a3a2ee9) em Chromium com tela de celular 800×3
 | Game Over e reinício | Implementado, testado | `scenes/GameOverScene.js` |
 | Atributos e recursos (só estrutura): base, modificadores e calculados | Implementado, testado | `config/attributes.js`, `entities/PlayerStats.js` |
 | Vidas extras e Continue | **Apenas preparado** (`extraLives`, `revive()`) | `systems/PlayerLifeSystem.js` |
-| Poções de Vida e Mana | Implementado no código; teste em navegador pendente | `config/potions.js`, `systems/PotionSystem.js`, `ui/PotionButtons.js`, `scenes/GameScene.js`, `scenes/UIScene.js` |
-| HUD com acessos Status / Itens / Passivas | Status implementado; Itens e Passivas reservados | `scenes/UIScene.js`, `ui/StatusPanel.js` |
+| Poções de Vida e Mana | Implementado no código; teste em navegador pendente | `config/potions.js`, `systems/PotionSystem.js`, `ui/PotionButtons.js`, `scenes/GameScene.js`, `scenes/UIScene.js` || HUD com acessos Status / Itens / Passivas | Status implementado; Itens e Passivas reservados | `scenes/UIScene.js`, `ui/StatusPanel.js` |
 | Aura (capacidade e reservas) | Estrutura implementada, desligada por configuração | `config/spirit.js`, `systems/SpiritSystem.js`, `entities/PlayerStats.js` |
 
 ### Como funcionam os atributos
@@ -390,3 +389,10 @@ Manter decisões anteriores válidas, sem apagar informação só para encurtar.
 - Arquivos modificados: src/entities/Enemy.js, src/systems/EnemySystem.js, src/systems/PlayerLifeSystem.js, src/scenes/GameScene.js, src/config/enemies.js.
 - Limitação intencional desta primeira integração: a imagem é um único quadro estático; a sensação de caminhada e golpe é simulada por movimento/rotação do sprite. Ainda não há animação articulada real, oito direções ou spritesheet.
 - Próximo passo: validar no jogo o tamanho, posição no chão, leitura do golpe, colisão e carregamento do PNG; corrigir antes de produzir quadros animados.
+
+### Correções após o primeiro teste no celular (29/12/2026)
+
+- Corrigido o caminho do PNG do Ashen Brute: o arquivo está em `public/assets/...`, então o carregamento agora aponta para `public/assets/monsters/ashen_brute/ashen_brute_idle_preview.png`.
+- Corrigido o efeito de dano do inimigo de fallback: círculos Phaser usam `setFillStyle`, não `setTint`. O uso incorreto podia lançar erro quando o projétil acertava o ponto vermelho e interromper a partida.
+- Não foram alterados dano, vida, velocidade, alcance ou tempos do ataque.
+- Aguardando nova validação no navegador mobile após publicação.
