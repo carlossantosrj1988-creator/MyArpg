@@ -368,7 +368,10 @@ Manter decisões anteriores válidas, sem apagar informação só para encurtar.
 - Workflow: `.github/workflows/render-monster-assets.yml` (manual via Actions e automático quando scripts da oficina mudam).
 - Documentação: `tools/blender/README.md`.
 - Primeiro protótipo: Ashen Brute, criatura low-poly procedural, com câmera fixa em perspectiva isométrica de três quartos e PNG transparente.
-- **Produção dividida em etapas:** (1) uma imagem estática para validar modelo, proporções, materiais e câmera; (2) oito direções; (3) caminhada; (4) ataque; (5) spritesheets e integração. A etapa atual executa somente a imagem estática `ashen_brute_idle_preview.png`, em 128×160, e metadados. Não renderiza animações nem monta spritesheets.
-- Saída da etapa 1: `public/assets/monsters/ashen_brute/ashen_brute_idle_preview.png` e `sprite-metadata.json`.
-- Esta oficina não substitui o inimigo atual nem altera perseguição, combate, colisões ou dano. A integração no jogo só será feita depois de verificar e aprovar os assets.
-- Limitação conhecida: modelo inicial é feito de primitivas low-poly por script; serve para validar o pipeline, não é arte final.
+- **Produção dividida em etapas:** (1) modelo estático e refinamento visual; (2) oito direções; (3) caminhada; (4) ataque; (5) reações de impacto e morte; (6) spritesheets e integração de teste.
+- Etapa 1 inicial: primeiro render estático de 128×160, usado apenas para validar Blender/GitHub Actions. O visual foi considerado um protótipo muito rudimentar.
+- **Etapa 1B em produção:** script `tools/blender/create_first_monster.py` reconstruído com geometria procedural low-poly mais elaborada, silhueta assimétrica e pesada, placas de armadura, chifres, maul e detalhes incandescentes. Preview estático em 384×512. Ainda precisa ser visualmente conferido antes de avançar.
+- Saída: `public/assets/monsters/ashen_brute/ashen_brute_idle_preview.png` e `sprite-metadata.json`.
+- O workflow executa automaticamente quando os scripts da oficina mudam e salva os arquivos gerados no repositório.
+- Esta oficina não substitui o inimigo atual nem altera perseguição, combate, colisões ou dano. A integração será inicialmente como inimigo de teste, somente depois de validar os assets e a lógica de animação.
+- Regra: não produzir várias direções/animações de um modelo que ainda não foi aprovado visualmente.
