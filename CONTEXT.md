@@ -238,6 +238,10 @@ Verificado em 28/12/2026 (commit a3a2ee9) em Chromium com tela de celular 800×3
 
 ---
 
+### ⚠️ Ainda NÃO conectado ao combate
+
+Defesa, Evasão (geral e categorias), Resistências e absorção do EV: só os cálculos existem. Hoje o golpe do inimigo vai direto na Vida. Conectar quando o Carlos pedir.
+
 ## 4. Sistemas não implementados
 
 - Arquitetura definitiva de habilidades e primeira habilidade definitiva
@@ -331,6 +335,8 @@ O que precisa evoluir antes dos sistemas aprovados (análise, **não aprovado**)
 ## 8. Regras para o Claude
 
 Ao iniciar uma conversa: ler este arquivo; analisar o repositório; não presumir que o descrito continua funcionando sem verificar; identificar os arquivos afetados; fazer alterações localizadas; não inventar arquivos, sistemas ou regras; testar ou explicar como testar; informar arquivos criados, modificados e removidos.
+
+Em cada entrega, avisar o Carlos se o que foi feito **já tem efeito no jogo** ou é só estrutura.
 
 Ao terminar cada tarefa de desenvolvimento, atualizar este arquivo no GitHub com: o que foi implementado; arquivos criados e modificados; como cada sistema funciona; decisões técnicas; problemas encontrados e corrigidos; o que falta; como testar.
 
