@@ -19,15 +19,11 @@ jobs:
       - name: Instalar Blender e dependências gráficas
         run: |
           sudo apt-get update
-          sudo apt-get install -y blender imagemagick libegl1 libgl1
-      - name: Gerar modelo e animações
+          sudo apt-get install -y blender libegl1 libgl1
+      - name: Gerar modelo parado (etapa 1)
         run: |
           blender --background --factory-startup --python tools/blender/create_first_monster.py -- --output public/assets/monsters/ashen_brute
-          mkdir -p public/assets/monsters/ashen_brute/sheets
-          for animation in idle walk attack; do
-            montage public/assets/monsters/ashen_brute/${animation}_d*_f*.png -tile 6x8 -geometry 128x160+0+0 public/assets/monsters/ashen_brute/sheets/${animation}.png
-          done
-      - name: Salvar assets no repositório
+      - name: Salvar preview no repositório
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
@@ -35,8 +31,6 @@ jobs:
           if git diff --cached --quiet; then
             echo "Nenhum arquivo novo para salvar."
           else
-            git commit -m "Generate first 3D monster sprite prototype"
+            git commit -m "Generate static Ashen Brute model preview"
             git push
           fi
-
-# Blender compatibility: select the Eevee engine available in the installed version.
