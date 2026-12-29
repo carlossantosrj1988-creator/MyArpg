@@ -252,11 +252,10 @@ if bpy.app.version >= (5, 0, 0):
     scene.compositing_node_group=nt
     nt.interface.new_socket(name="Image",in_out="OUTPUT",socket_type="NodeSocketColor")
     rl=nt.nodes.new("CompositorNodeRLayers")
-    glare=nt.nodes.new("CompositorNodeGlare")
-    glare.glare_type="FOG_GLOW"; glare.quality="HIGH"; glare.threshold=1.4; glare.size=7
+    # Blender 5 removeu glare_type; mantemos a saída direta para renderizar
+    # sem depender do nó de brilho, que não é necessário para gerar o PNG.
     out=nt.nodes.new("NodeGroupOutput")
-    nt.links.new(rl.outputs["Image"],glare.inputs["Image"])
-    nt.links.new(glare.outputs["Image"],out.inputs["Image"])
+    nt.links.new(rl.outputs["Image"],out.inputs["Image"])
 else:
     scene.use_nodes=True
     nt=scene.node_tree; nt.nodes.clear()
