@@ -77,3 +77,7 @@ Testado em navegador com toque simulado (dano, morte, três reinícios, joystick
 ## Atualização 10: categorias de Evasão (28/12/2026)
 
 - Corpo a corpo, projéteis e área somadas à geral. Sem esquiva no combate.
+
+## Atualização 11: nerf da Evasão específica (28/12/2026)
+
+- Limite das categorias: 75% para 60%. Total (geral + categoria) com teto básico de 80%, até 100% com efeitos especiais.

@@ -51,12 +51,14 @@ export class PlayerStats {
     values.maxEvasion = Math.min(values.maxEvasion, EVASION_ABSOLUTE_CAP);
     values.effectiveEvasion = effective(values.evasion, EVASION_LOSS_PER_LEVEL, values.maxEvasion);
 
-    // Total = geral efetiva + categoria (limitada ao próprio teto), até 100
+    // Total = geral efetiva + categoria (limitada ao próprio teto), até o teto do total
     for (const category of EVASION_CATEGORIES) {
       const max = `maxEvasion${category}`;
       values[max] = Math.min(values[max], CATEGORY_ABSOLUTE_CAP);
       const own = Math.min(Math.max(values[`evasion${category}`], 0), values[max]);
-      values[`totalEvasion${category}`] = round(Math.min(values.effectiveEvasion + own, CATEGORY_ABSOLUTE_CAP));
+      const maxTotal = `maxTotalEvasion${category}`;
+      values[maxTotal] = Math.min(values[maxTotal], CATEGORY_ABSOLUTE_CAP);
+      values[`totalEvasion${category}`] = round(Math.min(values.effectiveEvasion + own, values[maxTotal]));
     }
     return values;
   }

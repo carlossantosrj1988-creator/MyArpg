@@ -2,7 +2,7 @@
 
 Documento central de contexto e continuidade do projeto.
 
-- Versão: 1.5 (28/12/2026)
+- Versão: 1.6 (28/12/2026)
 - Status: desenvolvimento inicial
 - Tipo: Action RPG Roguelite 2D
 - Engine: Phaser 4 (4.3.0 via CDN) · JavaScript em módulos, sem build
@@ -122,10 +122,10 @@ A sequência ainda **não** está implementada.
 
 **Categorias específicas** (corpo a corpo, projéteis, área):
 
-- Cada uma começa em 0%, com limite próprio de 75%; modificadores futuros podem aumentar até 100%.
-- Total = Evasão geral efetiva + categoria (já limitada ao seu teto). A soma não é presa aos 75%; limite absoluto de 100%.
+- Cada uma começa em 0%, com limite próprio de 60%; modificadores futuros podem aumentar até 100%.
+- Total = Evasão geral efetiva + categoria (já limitada ao seu teto). A soma não é presa aos 60%, mas tem **teto básico de 80%**; só efeitos especiais (difíceis de obter) sobem esse teto até 100% (imunidade).
 - Exemplo: 20% geral + 10% contra projéteis = 30% contra projéteis.
-- A redução por nível vale só para a geral.
+- As categorias **não** têm penalidade por nível; ela vale só para a geral.
 
 ### Personagens
 
@@ -202,7 +202,7 @@ Verificado em 28/12/2026 (commit a3a2ee9) em Chromium com tela de celular 800×3
 - Defesa: `values.defense` (calculada), `values.maxDefense` (limite), `values.effectiveDefense` (efetiva). `stats.level` começa em 1 e muda com `setLevel` (não há experiência ainda). Não está ligada ao combate nem aparece na tela.
 
 - Evasão: `values.evasion` (calculada), `values.maxEvasion` (limite, até 50), `values.effectiveEvasion` (efetiva). Sem esquiva no combate.
-- Categorias (`Melee`, `Projectile`, `Area`): `values.evasionX` (própria), `values.maxEvasionX` (limite), `values.totalEvasionX` (final).
+- Categorias (`Melee`, `Projectile`, `Area`): `values.evasionX` (própria), `values.maxEvasionX` (limite), `values.maxTotalEvasionX` (teto do total, 80), `values.totalEvasionX` (final).
 
 ### Limitações conhecidas
 

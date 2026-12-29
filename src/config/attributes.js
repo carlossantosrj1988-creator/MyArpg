@@ -4,7 +4,7 @@ export const EVASION_LOSS_PER_LEVEL = 1;
 export const EVASION_ABSOLUTE_CAP = 50; // nenhum modificador passa disso
 
 export const EVASION_CATEGORIES = ['Melee', 'Projectile', 'Area'];
-export const CATEGORY_ABSOLUTE_CAP = 100; // limite da categoria e da soma com a geral
+export const CATEGORY_ABSOLUTE_CAP = 100; // limite absoluto da categoria e do total
 
 // Valores-base do jogador. Flats de itens e passivas entram depois como modificadores.
 export const BASE_STATS = {
@@ -23,9 +23,13 @@ export const BASE_STATS = {
   evasionMelee: 0,
   evasionProjectile: 0,
   evasionArea: 0,
-  maxEvasionMelee: 75,
-  maxEvasionProjectile: 75,
-  maxEvasionArea: 75
+  maxEvasionMelee: 60,
+  maxEvasionProjectile: 60,
+  maxEvasionArea: 60,
+  // Teto do total (geral + categoria); só efeitos especiais sobem até 100
+  maxTotalEvasionMelee: 80,
+  maxTotalEvasionProjectile: 80,
+  maxTotalEvasionArea: 80
 };
 
 // A cada "every" pontos completos do atributo, soma "value" em "flat" ou "increased" (%)
