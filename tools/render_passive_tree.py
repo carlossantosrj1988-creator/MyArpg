@@ -246,13 +246,26 @@ scene.render.image_settings.file_format="PNG"; scene.render.image_settings.color
 scene.render.film_transparent=False; scene.render.filepath=PNG_PATH
 scene.view_settings.view_transform="Standard"; scene.view_settings.look="Medium High Contrast"; scene.view_settings.exposure=0; scene.view_settings.gamma=1
 scene.world.color=(0.008,0.012,0.03)
-# Glow suave nos elementos emissivos.
-scene.use_nodes=True
-nt=scene.node_tree; nt.nodes.clear()
-rl=nt.nodes.new("CompositorNodeRLayers"); glare=nt.nodes.new("CompositorNodeGlare")
-glare.glare_type="FOG_GLOW"; glare.quality="HIGH"; glare.threshold=1.4; glare.size=7
-comp=nt.nodes.new("CompositorNodeComposite")
-nt.links.new(rl.outputs["Image"],glare.inputs["Image"]); nt.links.new(glare.outputs["Image"],comp.inputs["Image"])
+# Glow suave nos elementos emissivos. Blender 5 mudou a API do compositor.
+if bpy.app.version >= (5, 0, 0):
+    nt=bpy.data.node_groups.new("Passive Tree Compositor","CompositorNodeTree")
+    scene.compositing_node_group=nt
+    nt.interface.new_socket(name="Image",in_out="OUTPUT",socket_type="NodeSocketColor")
+    rl=nt.nodes.new("CompositorNodeRLayers")
+    glare=nt.nodes.new("CompositorNodeGlare")
+    glare.glare_type="FOG_GLOW"; glare.quality="HIGH"; glare.threshold=1.4; glare.size=7
+    out=nt.nodes.new("NodeGroupOutput")
+    nt.links.new(rl.outputs["Image"],glare.inputs["Image"])
+    nt.links.new(glare.outputs["Image"],out.inputs["Image"])
+else:
+    scene.use_nodes=True
+    nt=scene.node_tree; nt.nodes.clear()
+    rl=nt.nodes.new("CompositorNodeRLayers")
+    glare=nt.nodes.new("CompositorNodeGlare")
+    glare.glare_type="FOG_GLOW"; glare.quality="HIGH"; glare.threshold=1.4; glare.size=7
+    comp=nt.nodes.new("CompositorNodeComposite")
+    nt.links.new(rl.outputs["Image"],glare.inputs["Image"])
+    nt.links.new(glare.outputs["Image"],comp.inputs["Image"])
 scene.render.image_settings.color_mode="RGBA"
 bpy.ops.render.render(write_still=True)
 
