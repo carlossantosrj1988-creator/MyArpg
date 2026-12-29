@@ -93,3 +93,7 @@ Testado em navegador com toque simulado (dano, morte, três reinícios, joystick
 ## Atualização 14: recarga do Escudo de Vida (28/12/2026)
 
 - Espera de 5 s e recuperação contínua de 10%/s. Novos: `config/energyShield.js`, `systems/EnergyShieldSystem.js`.
+
+## Atualização 15: barra do Escudo de Vida (28/12/2026)
+
+- Faixa azul em volta da vida. Parâmetro de teste `?ev=100`. Ainda sem absorção de dano.

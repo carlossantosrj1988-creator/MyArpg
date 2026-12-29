@@ -2,7 +2,7 @@
 
 Documento central de contexto e continuidade do projeto.
 
-- Versão: 1.9 (28/12/2026)
+- Versão: 1.10 (28/12/2026)
 - Status: desenvolvimento inicial
 - Tipo: Action RPG Roguelite 2D
 - Engine: Phaser 4 (4.3.0 via CDN) · JavaScript em módulos, sem build
@@ -224,7 +224,9 @@ Verificado em 28/12/2026 (commit a3a2ee9) em Chromium com tela de celular 800×3
 
 - Resistências (`Physical`, `Fire`, `Cold`, `Lightning`, `Chaos`): `values.resistX` (calculada), `values.maxResistX` (limite), `values.effectiveResistX` (efetiva). Sem efeito no combate.
 
-- EV: `values.energyShieldFlat`, `values.energyShieldIncreased`, `values.energyShield` (máximo); atual em `stats.energyShield.hp`. Sem absorção ou barra na tela.
+- EV: `values.energyShieldFlat`, `values.energyShieldIncreased`, `values.energyShield` (máximo); atual em `stats.energyShield.hp`. Sem absorção ainda.
+- Barra (`ui/ShieldBar.js`): faixa azul em volta da vida, com o número ao lado; some quando não há EV máximo.
+- Teste: abrir o jogo com `?ev=100` no fim do endereço.
 - Recarga (`systems/EnergyShieldSystem.js`, `config/energyShield.js`): modificadores `energyShieldRecharge` e `energyShieldRecovery` (`kind: 'increased'`). A contagem também começa no início do mapa.
 
 ### Limitações conhecidas

@@ -1,6 +1,7 @@
 import { VirtualJoystick } from '../ui/VirtualJoystick.js';
 import { TapToggle } from '../ui/TapToggle.js';
 import { HealthBar } from '../ui/HealthBar.js';
+import { ShieldBar } from '../ui/ShieldBar.js';
 
 export class UIScene extends Phaser.Scene {
   constructor() {
@@ -9,7 +10,8 @@ export class UIScene extends Phaser.Scene {
 
   create() {
     this.joystick = new VirtualJoystick(this);
-    const { life, mana } = this.scene.get('Game').player.stats;
+    const { life, mana, energyShield } = this.scene.get('Game').player.stats;
+    new ShieldBar(this, 16, 16, energyShield);
     new HealthBar(this, 16, 16, life);
     new HealthBar(this, 16, 38, mana, 0x3d7be0);
 

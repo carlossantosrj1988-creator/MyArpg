@@ -18,6 +18,9 @@ export class GameScene extends Phaser.Scene {
     const walls = createMap(this);
     this.player = new Player(this, MAP.width / 2, MAP.height / 2);
     this.physics.add.collider(this.player, walls);
+    // Só para testes: abrir o jogo com ?ev=100 dá esse Flat de Escudo de Vida
+    const testShield = Number(new URLSearchParams(location.search).get('ev'));
+    if (testShield > 0) this.player.stats.addModifier({ stat: 'energyShield', kind: 'flat', value: testShield });
     setupCamera(this, this.player);
     this.inputSystem = new InputSystem(this);
     this.enemySystem = new EnemySystem(this, this.player, walls);
