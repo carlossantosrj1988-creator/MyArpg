@@ -219,13 +219,14 @@ Verificado em 28/12/2026 (commit a3a2ee9) em Chromium com tela de celular 800×3
 | Vidas extras e Continue | **Apenas preparado** (`extraLives`, `revive()`) | `systems/PlayerLifeSystem.js` |
 | Poções de Vida e Mana | Implementado no código; teste em navegador pendente | `config/potions.js`, `systems/PotionSystem.js`, `ui/PotionButtons.js`, `scenes/GameScene.js`, `scenes/UIScene.js` |
 | HUD com acessos Status / Itens / Passivas | Status implementado; Itens e Passivas reservados | `scenes/UIScene.js`, `ui/StatusPanel.js` |
+| Espírito (capacidade e reservas) | Estrutura implementada, desligada por configuração | `config/spirit.js`, `systems/SpiritSystem.js`, `entities/PlayerStats.js` |
 
 ### Como funcionam os atributos
 
 - `player.stats.base` (valores-base) + `modifiers` (`{ stat, kind: 'flat'|'increased', value }`, via `addModifier`) → `values` (calculados: `(base + flat) × (1 + increased/100)`). O atributo interno `aura` representa a capacidade máxima de Espírito; bônus `aura` flat/increased alteram esse máximo.
 - Conversões dão bônus a cada bloco completo de pontos; estão em `CONVERSIONS`.
 - Vida, Mana e Escudo têm atual (`hp`) e máximo (`maxHp`) em `stats.life`, `stats.mana`, `stats.energyShield`. Ao recalcular, o atual é mantido e limitado ao máximo.
-- A Vida afeta o jogo e a Mana já pode ser recuperada pela poção; ainda não é consumida por habilidades. A Mana aparece na tela (barra azul abaixo da vida, `ui/HealthBar.js`). Escudo, Aura, Defesa e Evasão não têm efeito nem aparecem. Tudo recomeça ao reiniciar.
+- A Vida afeta o jogo e a Mana já pode ser recuperada pela poção; ainda não é consumida por habilidades. A Mana aparece na tela (barra azul abaixo da vida, `ui/HealthBar.js`). Escudo, Aura/Espírito, Defesa e Evasão ainda não têm efeito no combate. Espírito já tem estrutura de capacidade/reserva, mas permanece desligado. Tudo recomeça ao reiniciar.
 
 - Defesa: `values.defense` (calculada), `values.maxDefense` (limite), `values.effectiveDefense` (efetiva). `stats.level` começa em 1 e muda com `setLevel` (não há experiência ainda). Não está ligada ao combate; aparece no painel Status.
 
