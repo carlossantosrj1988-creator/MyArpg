@@ -22,7 +22,9 @@ export class CharacterAnimationSystem {
     if (!sprite?.active) return false;
     const key = `${prefix}-${state}-${DIRECTIONS_8[this.directionIndex(angle)]}`;
     if (!this.scene.anims.exists(key)) return false;
-    if (sprite.anims.currentAnim?.key !== key) sprite.play(key);
+    // Uma animação de ataque pode terminar mantendo sua chave atual.
+    // Nesse caso, comparar somente a chave impede que o próximo golpe reinicie.
+    if (sprite.anims.currentAnim?.key !== key || !sprite.anims.isPlaying) sprite.play(key);
     sprite.anims.timeScale = Math.max(0.01, timeScale);
     return true;
   }
