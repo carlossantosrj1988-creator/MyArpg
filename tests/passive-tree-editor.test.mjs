@@ -31,6 +31,8 @@ for(const n of initial.nodes.filter(n=>n.role==='main'&&n.order<=2)){const expec
 for(const dir of ['INT','INT + DES','DES','FOR + DES','FOR','INT + FOR'])assert.ok(initial.nodes.some(n=>n.path===dir),'Direção ausente: '+dir);
 
 await page.screenshot({path:'artifacts/passive-tree-desktop.png',fullPage:true});
+const desktopPreview=await page.locator('#canvas').screenshot({type:'jpeg',quality:28});
+console.log('TREE_DESKTOP_PREVIEW_B64:'+desktopPreview.toString('base64'));
 await page.locator('#zoomIn').click();
 assert.ok((await page.evaluate(()=>window.__MYARPG_TREE_DEBUG__.getSnapshot().view.k))>1,'Zoom + não aumentou a escala.');
 await page.locator('#fitBtn').click();
@@ -64,6 +66,8 @@ await mobile.goto('file://'+htmlPath);await mobile.waitForSelector('#world .node
 const mobileAudit=await mobile.evaluate(()=>window.__MYARPG_TREE_DEBUG__.auditGraph());
 assert.equal(mobileAudit.ok,true,'Auditoria mobile: '+mobileAudit.errors.join(' | '));
 await mobile.screenshot({path:'artifacts/passive-tree-mobile.png',fullPage:true});
+const mobilePreview=await mobile.locator('#canvas').screenshot({type:'jpeg',quality:24});
+console.log('TREE_MOBILE_PREVIEW_B64:'+mobilePreview.toString('base64'));
 await mobile.locator('#zoomIn').click();
 assert.ok((await mobile.evaluate(()=>window.__MYARPG_TREE_DEBUG__.getSnapshot().view.k))>1,'Zoom mobile não funcionou.');
 const cdp=await mobile.context().newCDPSession(mobile);
