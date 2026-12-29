@@ -4,15 +4,20 @@ Esta pasta contém scripts para gerar assets próprios usando Blender em modo he
 
 ## Primeiro protótipo: Ashen Brute
 
-A produção foi dividida em etapas para evitar renderizações longas e facilitar a validação:
+A produção é dividida em etapas para evitar renderizações longas e validar cada parte antes de avançar:
 
-1. **Modelo parado:** gera uma única imagem PNG transparente para conferir aparência, proporções, materiais e câmera.
-2. **Direções:** depois da aprovação do modelo, gera as oito direções.
-3. **Caminhada:** animação e quadros de caminhada.
+1. **Modelo parado:** validar silhueta, proporções, materiais e câmera.
+2. **Direções:** produzir as oito orientações.
+3. **Caminhada:** criar a animação de deslocamento.
 4. **Ataque:** preparação, golpe e recuperação.
-5. **Integração:** montagem dos spritesheets e preparação para o Phaser.
+5. **Reações:** impacto e morte.
+6. **Integração:** montar spritesheets e ligar ao Phaser como inimigo de teste, sem substituir o inimigo atual.
 
-A etapa atual executa somente o passo 1. Não gera caminhada, ataque nem spritesheets.
+### Etapa atual — refinamento visual estático
+
+O primeiro modelo era apenas uma prova do pipeline, feito com formas simples. A etapa 1B substitui esse conceito por uma criatura mais trabalhada: corpo assimétrico e pesado, placas de armadura, silhueta mais agressiva, chifres, maul, olhos e fissuras incandescentes. A renderização estática passa a 384×512 para permitir avaliar detalhes.
+
+A etapa 1B ainda não cria animações, spritesheets nem altera o jogo. A imagem só será considerada aprovada depois de ser conferida.
 
 ## Executar
 
@@ -25,6 +30,9 @@ O workflow também roda quando os scripts desta pasta ou seu próprio arquivo s�
 - `public/assets/monsters/ashen_brute/ashen_brute_idle_preview.png`
 - `public/assets/monsters/ashen_brute/sprite-metadata.json`
 
-## Estado e limitações
+## Regras da oficina
 
-O modelo é construído proceduralmente com formas low-poly; é um protótipo para validar o pipeline, não arte final. A geração não altera o jogo, não substitui o inimigo atual e não modifica combate, perseguição, colisões ou dano. Cada etapa posterior só será acrescentada depois de verificar a anterior.
+- Criar os modelos do zero por script no Blender; não depender de modelos prontos de biblioteca.
+- Não multiplicar animações ou direções antes de validar a aparência.
+- Não substituir o inimigo atual durante a produção do asset.
+- Manter separadas a validação do render e a validação dentro do jogo.
