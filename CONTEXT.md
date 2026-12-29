@@ -363,11 +363,12 @@ Manter decisões anteriores válidas, sem apagar informação só para encurtar.
 
 ## 8. Oficina de assets 3D → 2D (29/12/2026)
 
-- Criada a estrutura inicial de geração procedural de assets com Blender em modo headless via GitHub Actions.
+- Criada a estrutura de geração procedural de assets com Blender em modo headless via GitHub Actions.
 - Script: `tools/blender/create_first_monster.py`.
 - Workflow: `.github/workflows/render-monster-assets.yml` (manual via Actions e automático quando scripts da oficina mudam).
 - Documentação: `tools/blender/README.md`.
-- Primeiro protótipo: Ashen Brute, criatura low-poly procedural, renderizada em PNG transparente, câmera fixa em perspectiva isométrica de três quartos, 8 direções, quadros 128×160, animações idle/walk/attack a 12 FPS.
-- O workflow monta spritesheets em `public/assets/monsters/ashen_brute/sheets/` e salva os quadros individuais e metadados em `public/assets/monsters/ashen_brute/`.
-- Esta etapa é apenas a oficina e a geração do protótipo. Não substitui o inimigo atual nem altera perseguição, combate, colisões ou dano. A integração no jogo será feita depois de verificar a qualidade dos sprites gerados.
+- Primeiro protótipo: Ashen Brute, criatura low-poly procedural, com câmera fixa em perspectiva isométrica de três quartos e PNG transparente.
+- **Produção dividida em etapas:** (1) uma imagem estática para validar modelo, proporções, materiais e câmera; (2) oito direções; (3) caminhada; (4) ataque; (5) spritesheets e integração. A etapa atual executa somente a imagem estática `ashen_brute_idle_preview.png`, em 128×160, e metadados. Não renderiza animações nem monta spritesheets.
+- Saída da etapa 1: `public/assets/monsters/ashen_brute/ashen_brute_idle_preview.png` e `sprite-metadata.json`.
+- Esta oficina não substitui o inimigo atual nem altera perseguição, combate, colisões ou dano. A integração no jogo só será feita depois de verificar e aprovar os assets.
 - Limitação conhecida: modelo inicial é feito de primitivas low-poly por script; serve para validar o pipeline, não é arte final.
