@@ -39,3 +39,5 @@ jobs:
             git commit -m "Render original six-sector MyArpg passive tree"
             git push
           fi
+
+# Re-render after adding the inner connection hexagon layer.
