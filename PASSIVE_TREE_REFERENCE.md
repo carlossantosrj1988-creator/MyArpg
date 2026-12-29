@@ -34,3 +34,18 @@ A referência orienta a geometria e a leitura visual, não o conteúdo nem a có
 ## Correção de regras — 29/12/2026\n\nEste documento deve ser lido junto de [PASSIVE_TREE_STUDY.md](PASSIVE_TREE_STUDY.md), que registra as regras geométricas detalhadas e a auditoria do protótipo. As regras detalhadas mais recentes do usuário prevalecem sobre qualquer exemplo genérico deste arquivo. Em particular: não ramificar nos dois primeiros nodos básicos de cada caminho; o nodo 7 liga INT 2 a INT+DES 5; e a ligação superior longa deve passar por dois nodos pequenos intermediários.\n\n## Limitação do arquivo
 
 A integração GitHub disponível nesta etapa grava arquivos de texto e não oferece envio direto de bytes binários para anexar a imagem WebP ao repositório. Por isso, esta página incorpora a imagem pela URL original, em vez de criar uma cópia local. Se a URL externa mudar ou sair do ar, o embed poderá deixar de aparecer.
+
+
+## Atualização estrutural — 29/12/2026
+
+A revisão posterior separou explicitamente a rede principal dos galhos:
+
+- A rede que atravessa a árvore é uma malha contínua de **nodos de atributos conectados entre si**.
+- Nodos pequenos e médios não devem substituir essa malha nem formar a rede global.
+- Ramificações saem principalmente de atributos; os pequenos são o custo de percurso e o médio costuma ser o destino terminal.
+- A maioria dos médios é terminal. Convergências, pontes entre atributos e médios intermediários existem, mas são exceções.
+- Galhos podem oferecer rotas alternativas de 2/1, 2/2, 3/2, 3/3 ou 4 pequenos, conforme a distância e a recompensa.
+- Uma mesma origem pode gerar 2 ou 3 galhos diferentes; galhos existentes também podem gerar ramificações secundárias.
+- Em regiões periféricas podem existir percursos mais longos, inclusive quatro pequenos até um médio.
+
+A distribuição exata não deve seguir uma proporção rígida. A referência deve orientar a leitura e a hierarquia, enquanto a geometria deve manter variedade e conectividade verificável.
