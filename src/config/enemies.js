@@ -8,7 +8,9 @@ export const ENEMY_TYPES = {
     color: 0xd9534f,
     attackRange: 38,
     windup: 520,
-    strikeDuration: 180,
+    strikeDuration: 660,
+    impactWindow: 360,
+    impactWindowEnd: 220,
     recovery: 720
   }
 };
