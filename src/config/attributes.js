@@ -3,6 +3,9 @@ export const DEFENSE_LOSS_PER_LEVEL = 1; // pontos percentuais por nível acima 
 export const EVASION_LOSS_PER_LEVEL = 1;
 export const EVASION_ABSOLUTE_CAP = 50; // nenhum modificador passa disso
 
+export const EVASION_CATEGORIES = ['Melee', 'Projectile', 'Area'];
+export const CATEGORY_ABSOLUTE_CAP = 100; // limite da categoria e da soma com a geral
+
 // Valores-base do jogador. Flats de itens e passivas entram depois como modificadores.
 export const BASE_STATS = {
   strength: 0,
@@ -15,7 +18,14 @@ export const BASE_STATS = {
   defense: 0, // armadura, em %
   evasion: 0, // em %
   maxDefense: 20, // limite da Defesa efetiva, em %
-  maxEvasion: 20 // limite da Evasão efetiva, em %
+  maxEvasion: 20, // limite da Evasão efetiva, em %
+  // Categorias específicas, em %: valor próprio e limite
+  evasionMelee: 0,
+  evasionProjectile: 0,
+  evasionArea: 0,
+  maxEvasionMelee: 75,
+  maxEvasionProjectile: 75,
+  maxEvasionArea: 75
 };
 
 // A cada "every" pontos completos do atributo, soma "value" em "flat" ou "increased" (%)

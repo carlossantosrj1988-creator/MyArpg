@@ -73,3 +73,7 @@ Testado em navegador com toque simulado (dano, morte, três reinícios, joystick
 
 - Calculada, limite (20%, teto 50%) e efetiva. Sem ligação com o combate.
 - Removido `s.png`, captura de teste enviada por engano na atualização 5.
+
+## Atualização 10: categorias de Evasão (28/12/2026)
+
+- Corpo a corpo, projéteis e área somadas à geral. Sem esquiva no combate.

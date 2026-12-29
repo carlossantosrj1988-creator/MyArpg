@@ -1,4 +1,5 @@
-import { BASE_STATS, CONVERSIONS, DEFENSE_LOSS_PER_LEVEL, EVASION_LOSS_PER_LEVEL, EVASION_ABSOLUTE_CAP } from '../config/attributes.js';
+import { BASE_STATS, CONVERSIONS, DEFENSE_LOSS_PER_LEVEL, EVASION_LOSS_PER_LEVEL, EVASION_ABSOLUTE_CAP,
+  EVASION_CATEGORIES, CATEGORY_ABSOLUTE_CAP } from '../config/attributes.js';
 import { Health } from './Health.js';
 
 const ATTRIBUTES = ['strength', 'dexterity', 'intelligence'];
@@ -49,6 +50,14 @@ export class PlayerStats {
     values.effectiveDefense = effective(values.defense, DEFENSE_LOSS_PER_LEVEL, values.maxDefense);
     values.maxEvasion = Math.min(values.maxEvasion, EVASION_ABSOLUTE_CAP);
     values.effectiveEvasion = effective(values.evasion, EVASION_LOSS_PER_LEVEL, values.maxEvasion);
+
+    // Total = geral efetiva + categoria (limitada ao próprio teto), até 100
+    for (const category of EVASION_CATEGORIES) {
+      const max = `maxEvasion${category}`;
+      values[max] = Math.min(values[max], CATEGORY_ABSOLUTE_CAP);
+      const own = Math.min(Math.max(values[`evasion${category}`], 0), values[max]);
+      values[`totalEvasion${category}`] = round(Math.min(values.effectiveEvasion + own, CATEGORY_ABSOLUTE_CAP));
+    }
     return values;
   }
 

@@ -2,7 +2,7 @@
 
 Documento central de contexto e continuidade do projeto.
 
-- Versão: 1.4 (28/12/2026)
+- Versão: 1.5 (28/12/2026)
 - Status: desenvolvimento inicial
 - Tipo: Action RPG Roguelite 2D
 - Engine: Phaser 4 (4.3.0 via CDN) · JavaScript em módulos, sem build
@@ -119,7 +119,13 @@ A sequência ainda **não** está implementada.
 - Em %. Começa em 0; +0,1 a cada 10 de Destreza.
 - Limite inicial de 20%; +1 ponto a cada 100 de Destreza; modificadores futuros podem aumentar. **Teto absoluto de 50%.**
 - Cada nível acima do 1 reduz 1 ponto, antes do limite, sem ficar abaixo de 0%.
-- Haverá três categorias específicas de Evasão (ainda não definidas).
+
+**Categorias específicas** (corpo a corpo, projéteis, área):
+
+- Cada uma começa em 0%, com limite próprio de 75%; modificadores futuros podem aumentar até 100%.
+- Total = Evasão geral efetiva + categoria (já limitada ao seu teto). A soma não é presa aos 75%; limite absoluto de 100%.
+- Exemplo: 20% geral + 10% contra projéteis = 30% contra projéteis.
+- A redução por nível vale só para a geral.
 
 ### Personagens
 
@@ -196,6 +202,7 @@ Verificado em 28/12/2026 (commit a3a2ee9) em Chromium com tela de celular 800×3
 - Defesa: `values.defense` (calculada), `values.maxDefense` (limite), `values.effectiveDefense` (efetiva). `stats.level` começa em 1 e muda com `setLevel` (não há experiência ainda). Não está ligada ao combate nem aparece na tela.
 
 - Evasão: `values.evasion` (calculada), `values.maxEvasion` (limite, até 50), `values.effectiveEvasion` (efetiva). Sem esquiva no combate.
+- Categorias (`Melee`, `Projectile`, `Area`): `values.evasionX` (própria), `values.maxEvasionX` (limite), `values.totalEvasionX` (final).
 
 ### Limitações conhecidas
 
@@ -259,7 +266,7 @@ Enquanto não houver autorização: não implementar inventário, equipamentos n
 2. Mecânica definitiva do Continue e das vidas extras.
 3. Definição dos personagens (depois da base).
 4. Quando corrigir o desvio de obstáculos dos inimigos.
-5. Regras das três categorias específicas de Evasão e das Resistências.
+5. Regras das Resistências.
 6. O que acontece com o valor atual quando um máximo aumenta (hoje não sobe).
 
 ### Ordem geral prevista (ajustável)
