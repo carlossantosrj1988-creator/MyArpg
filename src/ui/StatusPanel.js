@@ -71,11 +71,10 @@ export class StatusPanel {
   buildSummary() {
     const stats = this.game.player.stats;
     const v = stats.values;
-    // Espírito ainda não existe no sistema de atributos; manter o espaço reservado sem inventar valores.
-    const spirit = '—';
+    const spirit = this.game.spirit?.getSnapshot() ?? { maximum: v.aura ?? 0, available: v.aura ?? 0 };
     return [
       `VIDA  ${this.resource(stats.life)}     MANA  ${this.resource(stats.mana)}`,
-      `EV    ${this.resource(stats.energyShield)}     ESPÍRITO  ${spirit}`,
+      `EV    ${this.resource(stats.energyShield)}     ESPÍRITO  ${this.number(spirit.available, 0)} / ${this.number(spirit.maximum, 0)}`,
       `DEFESA  ${this.number(v.effectiveDefense)}%     EVASÃO  ${this.number(v.effectiveEvasion)}%`
     ].join('\n');
   }
@@ -129,8 +128,7 @@ export class StatusPanel {
       `Raio: ${this.number(v.resistLightning)} → ${this.number(v.effectiveResistLightning)} / ${this.number(v.maxResistLightning)}%`,
       `Caos: ${this.number(v.resistChaos)} → ${this.number(v.effectiveResistChaos)} / ${this.number(v.maxResistChaos)}%`
     ];
-    const spiritMax = v.spiritMax ?? v.maxSpirit;
-    const spiritSpent = v.spiritSpent ?? v.reservedSpirit;
+    const spirit = this.game.spirit?.getSnapshot() ?? { maximum: v.aura ?? 0, spent: 0, available: v.aura ?? 0 };
     const right = [
       'VIDA',
       `Máxima: ${this.number(stats.life.maxHp)}`,
@@ -147,8 +145,9 @@ export class StatusPanel {
       `Recuperação: ${this.number(v.energyShieldRecovery)}% do máximo/s`,
       '',
       'ESPÍRITO',
-      `Máximo: ${this.number(spiritMax)}`,
-      `Gasto: ${this.number(spiritSpent)}`
+      `Máximo: ${this.number(spirit.maximum, 0)}`,
+      `Gasto/reservado: ${this.number(spirit.spent, 0)}`,
+      `Disponível: ${this.number(spirit.available, 0)}`
     ];
     return { left: left.join('\n'), right: right.join('\n') };
   }
