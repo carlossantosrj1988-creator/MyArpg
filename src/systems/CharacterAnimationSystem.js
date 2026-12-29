@@ -43,3 +43,5 @@ export class CharacterAnimationSystem {
     sprite.setRotation(0);
   }
 }
+
+// A arquitetura de animação é compartilhada por jogadores e criaturas.
