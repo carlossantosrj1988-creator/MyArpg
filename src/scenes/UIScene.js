@@ -4,6 +4,7 @@ import { HealthBar } from '../ui/HealthBar.js';
 import { ShieldBar } from '../ui/ShieldBar.js';
 import { PotionButtons } from '../ui/PotionButtons.js';
 import { StatusPanel } from '../ui/StatusPanel.js';
+import { MOBILITY_OPTIONS } from '../systems/MobilitySystem.js';
 
 export class UIScene extends Phaser.Scene {
   constructor() {
@@ -19,6 +20,7 @@ export class UIScene extends Phaser.Scene {
     new HealthBar(this, 16, 43, mana, 0x347bdc);
 
     this.potionButtons = new PotionButtons(this, game.potions);
+    this.mobilityButton = this.createMobilityButton(game);
     this.statusPanel = new StatusPanel(this, game, () => this.scene.resume('Game'));
 
     this.topButtons = {};
@@ -68,6 +70,35 @@ export class UIScene extends Phaser.Scene {
       inTopButtons(pointer) || this.statusPanel.visible);
   }
 
+  createMobilityButton(game) {
+    const bg = this.add.rectangle(0, 0, 112, 54, 0x273849, 0.72)
+      .setStrokeStyle(2, 0x8b9bab, 0.9).setDepth(105);
+    const label = this.add.text(0, 0, 'MOVIMENTO\\nNV. 10', {
+      fontFamily: 'sans-serif', fontSize: '13px', fontStyle: 'bold',
+      color: '#d4dce5', align: 'center', stroke: '#10151c', strokeThickness: 2
+    }).setOrigin(0.5).setDepth(106);
+    const layout = () => {
+      bg.setPosition(this.scale.width - 66, this.scale.height * 0.48);
+      label.setPosition(bg.x, bg.y);
+    };
+    layout();
+    this.scale.on('resize', layout);
+    this.events.once('shutdown', () => this.scale.off('resize', layout));
+    return { bg, label, update: () => {
+      const state = game.mobility?.getState();
+      if (!state?.unlocked) {
+        label.setText('MOVIMENTO\\nNV. 10');
+        bg.disableInteractive();
+      } else if (!state.selected) {
+        label.setText('ESCOLHER\\nMOVIMENTO');
+        bg.setInteractive({ useHandCursor: true });
+      } else {
+        label.setText(MOBILITY_OPTIONS[state.selected].label + '\\n' +
+          (state.cooldownRemaining > 0 ? Math.ceil(state.cooldownRemaining / 1000) + 's' : 'PRONTO'));
+      }
+    }};
+  }
+
   createTopButton(label, color, onClick) {
     const bg = this.add.rectangle(0, 0, 1, 1, color, onClick ? 0.98 : 0.78)
       .setStrokeStyle(2, 0xffffff, 0.8).setDepth(110);
@@ -84,6 +115,7 @@ export class UIScene extends Phaser.Scene {
 
   update() {
     this.potionButtons?.update();
+    this.mobilityButton?.update();
     this.statusPanel?.update();
   }
 }
