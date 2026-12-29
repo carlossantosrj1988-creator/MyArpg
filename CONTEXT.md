@@ -94,7 +94,7 @@ Alterar direto no GitHub sempre que possível. Se precisar entregar código manu
 |---|---|---|
 | Força | 5 / 10 / 100 | +1 Vida / +0,2 Defesa / +1% limite máximo de Defesa |
 | Destreza | 10 / 100 | +0,1% Evasão / +1 ponto no limite máximo de Evasão |
-| Inteligência | 5 / 10 / 100 | +1 Mana / +1% Escudo de Vida / +1% Aura (aumenta o Espírito máximo) |
+| Inteligência | 5 / 10 / 100 | +1 Mana / +1% Escudo de Vida / +1% Aura (aumenta a Aura máxima) |
 
 ### Defesa
 
@@ -219,14 +219,14 @@ Verificado em 28/12/2026 (commit a3a2ee9) em Chromium com tela de celular 800×3
 | Vidas extras e Continue | **Apenas preparado** (`extraLives`, `revive()`) | `systems/PlayerLifeSystem.js` |
 | Poções de Vida e Mana | Implementado no código; teste em navegador pendente | `config/potions.js`, `systems/PotionSystem.js`, `ui/PotionButtons.js`, `scenes/GameScene.js`, `scenes/UIScene.js` |
 | HUD com acessos Status / Itens / Passivas | Status implementado; Itens e Passivas reservados | `scenes/UIScene.js`, `ui/StatusPanel.js` |
-| Espírito (capacidade e reservas) | Estrutura implementada, desligada por configuração | `config/spirit.js`, `systems/SpiritSystem.js`, `entities/PlayerStats.js` |
+| Aura (capacidade e reservas) | Estrutura implementada, desligada por configuração | `config/spirit.js`, `systems/SpiritSystem.js`, `entities/PlayerStats.js` |
 
 ### Como funcionam os atributos
 
-- `player.stats.base` (valores-base) + `modifiers` (`{ stat, kind: 'flat'|'increased', value }`, via `addModifier`) → `values` (calculados: `(base + flat) × (1 + increased/100)`). O atributo interno `aura` representa a capacidade máxima de Espírito; bônus `aura` flat/increased alteram esse máximo.
+- `player.stats.base` (valores-base) + `modifiers` (`{ stat, kind: 'flat'|'increased', value }`, via `addModifier`) → `values` (calculados: `(base + flat) × (1 + increased/100)`). O atributo interno `aura` representa a capacidade máxima de Aura; bônus `aura` flat/increased alteram esse máximo.
 - Conversões dão bônus a cada bloco completo de pontos; estão em `CONVERSIONS`.
 - Vida, Mana e Escudo têm atual (`hp`) e máximo (`maxHp`) em `stats.life`, `stats.mana`, `stats.energyShield`. Ao recalcular, o atual é mantido e limitado ao máximo.
-- A Vida afeta o jogo e a Mana já pode ser recuperada pela poção; ainda não é consumida por habilidades. A Mana aparece na tela (barra azul abaixo da vida, `ui/HealthBar.js`). Escudo, Aura/Espírito, Defesa e Evasão ainda não têm efeito no combate. Espírito já tem estrutura de capacidade/reserva, mas permanece desligado. Tudo recomeça ao reiniciar.
+- A Vida afeta o jogo e a Mana já pode ser recuperada pela poção; ainda não é consumida por habilidades. A Mana aparece na tela (barra azul abaixo da vida, `ui/HealthBar.js`). Escudo, Aura/Aura, Defesa e Evasão ainda não têm efeito no combate. Aura já tem estrutura de capacidade/reserva, mas permanece desligado. Tudo recomeça ao reiniciar.
 
 - Defesa: `values.defense` (calculada), `values.maxDefense` (limite), `values.effectiveDefense` (efetiva). `stats.level` começa em 1 e muda com `setLevel` (não há experiência ainda). Não está ligada ao combate; aparece no painel Status.
 
@@ -240,8 +240,8 @@ Verificado em 28/12/2026 (commit a3a2ee9) em Chromium com tela de celular 800×3
 - Teste: abrir o jogo com `?ev=100` (Flat de EV) e/ou `?regen=2` (Vida por pulso) no fim do endereço.
 - Recarga (`systems/EnergyShieldSystem.js`, `config/energyShield.js`): modificadores `energyShieldRecharge` e `energyShieldRecovery` (`kind: 'increased'`). A contagem também começa no início do mapa.
 
-- Espírito (`config/spirit.js`, `systems/SpiritSystem.js`): estrutura de capacidade e reservas implementada, mas `SPIRIT.enabled` começa em `false`. O máximo vem do atributo interno `aura` (inicialmente 0; Inteligência concede +1% de Aura a cada 100 pontos). Reservas futuras são identificadas por ID e só podem ser feitas quando o sistema estiver habilitado; o sistema controla máximo, gasto/reservado e disponível. Não há habilidade/efeito reservando Espírito ainda, então permanece tudo em 0 e não altera o jogo.
-- Painel Status (`ui/StatusPanel.js`): aberto pelo botão superior direito; pausa a cena Game e mantém a UI ativa. Tem um resumo fixo superior com Vida, Mana, EV, Espírito, Defesa e Evasão; abaixo, duas abas: **Ofensiva** (dados das habilidades equipadas, dano por acerto, intervalo, alcance/velocidade quando disponíveis e DPS teórico calculado por dano ÷ intervalo) e **Defensiva** (Defesa, Evasão geral e por categoria, todas as resistências, Vida/Mana e regeneração, EV e Espírito máximo/gasto/disponível). Atualiza os valores enquanto aberto; fechar retoma a partida. Os botões Itens e Passivas seguem como acessos reservados, ainda sem ação.
+- Aura (`config/spirit.js`, `systems/SpiritSystem.js`): estrutura de capacidade e reservas implementada, mas `SPIRIT.enabled` começa em `false`. O máximo vem do atributo interno `aura` (inicialmente 0; Inteligência concede +1% de Aura a cada 100 pontos). Reservas futuras são identificadas por ID e só podem ser feitas quando o sistema estiver habilitado; o sistema controla máximo, gasto/reservado e disponível. Não há habilidade/efeito reservanda Aura ainda, então permanece tudo em 0 e não altera o jogo.
+- Painel Status (`ui/StatusPanel.js`): aberto pelo botão superior direito; pausa a cena Game e mantém a UI ativa. Tem um resumo fixo superior com Vida, Mana, EV, Aura, Defesa e Evasão; abaixo, duas abas: **Ofensiva** (dados das habilidades equipadas, dano por acerto, intervalo, alcance/velocidade quando disponíveis e DPS teórico calculado por dano ÷ intervalo) e **Defensiva** (Defesa, Evasão geral e por categoria, todas as resistências, Vida/Mana e regeneração, EV e Aura máxima/gasto/disponível). Atualiza os valores enquanto aberto; fechar retoma a partida. Os botões Itens e Passivas seguem como acessos reservados, ainda sem ação.
 - Regeneração (`systems/RegenerationSystem.js`, `config/regeneration.js`), ligada ao jogo. Modificadores: `lifeRegeneration` (flat), `lifeRegenerationPercent` (flat), `manaRegenerationPercent` (flat), `manaRegeneration` (increased), `regenerationSpeed` (increased). As barras mostram até uma casa decimal.
 - Poções (`systems/PotionSystem.js`, `config/potions.js`): dois recursos independentes; recarga individual de 20 s após o uso; recuperação contínua por 3 s. O sistema lê `stats.level` no momento da ativação e não injeta modificadores na regeneração natural. `ui/PotionButtons.js` mostra carga, recarga e estado ativo. Os botões são excluídos da captura do joystick e do toque geral que liga/desliga habilidades.
 
