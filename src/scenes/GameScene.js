@@ -13,7 +13,7 @@ import { PotionSystem } from '../systems/PotionSystem.js';
 import { SpiritSystem } from '../systems/SpiritSystem.js';
 export class GameScene extends Phaser.Scene {
   constructor(){super('Game');}
-  preload(){this.load.image('ashen-brute','assets/monsters/ashen_brute/ashen_brute_idle_preview.png');}
+  preload(){this.load.image('ashen-brute','public/assets/monsters/ashen_brute/ashen_brute_idle_preview.png');}
   create(){
     const walls=createMap(this);this.player=new Player(this,MAP.width/2,MAP.height/2);this.physics.add.collider(this.player,walls);
     const params=new URLSearchParams(location.search);
