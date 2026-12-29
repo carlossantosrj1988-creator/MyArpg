@@ -2,7 +2,7 @@
 
 Documento central de contexto e continuidade do projeto.
 
-- Versão: 1.3 (28/12/2026)
+- Versão: 1.4 (28/12/2026)
 - Status: desenvolvimento inicial
 - Tipo: Action RPG Roguelite 2D
 - Engine: Phaser 4 (4.3.0 via CDN) · JavaScript em módulos, sem build
@@ -93,7 +93,7 @@ Alterar direto no GitHub sempre que possível. Se precisar entregar código manu
 | Atributo | A cada | Bônus |
 |---|---|---|
 | Força | 5 / 10 / 100 | +1 Vida / +0,2 Defesa / +1% limite máximo de Defesa |
-| Destreza | 10 / 100 | +0,1% Evasão / +1% limite máximo de Evasão |
+| Destreza | 10 / 100 | +0,1% Evasão / +1 ponto no limite máximo de Evasão |
 | Inteligência | 5 / 10 / 100 | +1 Mana / +1% Escudo de Vida / +1% Aura |
 
 ### Defesa
@@ -103,6 +103,23 @@ Alterar direto no GitHub sempre que possível. Se precisar entregar código manu
 - Cada nível acima do 1 reduz 1 ponto percentual (nível 1 não sofre redução), sem ficar abaixo de 0%.
 - Conceito: menos dano de **todo hit** (como o Fortify do PoE1); é a **primeira** camada de mitigação. Ainda não ligada ao combate.
 - A redução vem **antes** do limite: efetiva = `min(max(calculada − redução, 0), limite)`.
+
+### Ordem de resolução das defesas (oficial)
+
+1. **Evasão:** se evitar o ataque, nenhum dano.
+2. **Defesa:** redução percentual do hit.
+3. **Resistências:** a do tipo de dano.
+4. **Escudo de Vida:** absorve o restante antes da Vida.
+5. **Vida:** recebe o que passar do Escudo.
+
+A sequência ainda **não** está implementada.
+
+### Evasão geral
+
+- Em %. Começa em 0; +0,1 a cada 10 de Destreza.
+- Limite inicial de 20%; +1 ponto a cada 100 de Destreza; modificadores futuros podem aumentar. **Teto absoluto de 50%.**
+- Cada nível acima do 1 reduz 1 ponto, antes do limite, sem ficar abaixo de 0%.
+- Haverá três categorias específicas de Evasão (ainda não definidas).
 
 ### Personagens
 
@@ -178,6 +195,8 @@ Verificado em 28/12/2026 (commit a3a2ee9) em Chromium com tela de celular 800×3
 
 - Defesa: `values.defense` (calculada), `values.maxDefense` (limite), `values.effectiveDefense` (efetiva). `stats.level` começa em 1 e muda com `setLevel` (não há experiência ainda). Não está ligada ao combate nem aparece na tela.
 
+- Evasão: `values.evasion` (calculada), `values.maxEvasion` (limite, até 50), `values.effectiveEvasion` (efetiva). Sem esquiva no combate.
+
 ### Limitações conhecidas
 
 - O inimigo anda em linha reta e pode ficar preso atrás de paredes.
@@ -240,7 +259,7 @@ Enquanto não houver autorização: não implementar inventário, equipamentos n
 2. Mecânica definitiva do Continue e das vidas extras.
 3. Definição dos personagens (depois da base).
 4. Quando corrigir o desvio de obstáculos dos inimigos.
-5. Valor do limite máximo-base de Evasão.
+5. Regras das três categorias específicas de Evasão e das Resistências.
 6. O que acontece com o valor atual quando um máximo aumenta (hoje não sobe).
 
 ### Ordem geral prevista (ajustável)

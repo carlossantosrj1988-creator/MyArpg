@@ -1,4 +1,4 @@
-import { BASE_STATS, CONVERSIONS, DEFENSE_LOSS_PER_LEVEL } from '../config/attributes.js';
+import { BASE_STATS, CONVERSIONS, DEFENSE_LOSS_PER_LEVEL, EVASION_LOSS_PER_LEVEL, EVASION_ABSOLUTE_CAP } from '../config/attributes.js';
 import { Health } from './Health.js';
 
 const ATTRIBUTES = ['strength', 'dexterity', 'intelligence'];
@@ -43,9 +43,12 @@ export class PlayerStats {
     for (const stat of Object.keys(this.base)) {
       if (!ATTRIBUTES.includes(stat)) values[stat] = total(stat, fromAttributes);
     }
-    // defense = calculada, maxDefense = limite. A redução por nível vem antes do limite.
-    const reduced = values.defense - (this.level - 1) * DEFENSE_LOSS_PER_LEVEL;
-    values.effectiveDefense = round(Math.min(Math.max(reduced, 0), values.maxDefense));
+    // Calculada -> redução por nível -> limite -> efetiva
+    const effective = (calculated, lossPerLevel, limit) =>
+      round(Math.min(Math.max(calculated - (this.level - 1) * lossPerLevel, 0), limit));
+    values.effectiveDefense = effective(values.defense, DEFENSE_LOSS_PER_LEVEL, values.maxDefense);
+    values.maxEvasion = Math.min(values.maxEvasion, EVASION_ABSOLUTE_CAP);
+    values.effectiveEvasion = effective(values.evasion, EVASION_LOSS_PER_LEVEL, values.maxEvasion);
     return values;
   }
 

@@ -68,3 +68,8 @@ Testado em navegador com toque simulado (dano, morte, três reinícios, joystick
 ## Atualização 8: Força e Defesa (28/12/2026)
 
 - Cada 10 de Força passa a dar +0,2 de Defesa (antes 0,1).
+
+## Atualização 9: estrutura de Evasão geral (28/12/2026)
+
+- Calculada, limite (20%, teto 50%) e efetiva. Sem ligação com o combate.
+- Removido `s.png`, captura de teste enviada por engano na atualização 5.

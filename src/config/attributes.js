@@ -1,5 +1,8 @@
 export const DEFENSE_LOSS_PER_LEVEL = 1; // pontos percentuais por nível acima do 1
 
+export const EVASION_LOSS_PER_LEVEL = 1;
+export const EVASION_ABSOLUTE_CAP = 50; // nenhum modificador passa disso
+
 // Valores-base do jogador. Flats de itens e passivas entram depois como modificadores.
 export const BASE_STATS = {
   strength: 0,
@@ -10,9 +13,9 @@ export const BASE_STATS = {
   energyShield: 0,
   aura: 0,
   defense: 0, // armadura, em %
-  evasion: 0,
+  evasion: 0, // em %
   maxDefense: 20, // limite da Defesa efetiva, em %
-  maxEvasionBonus: 0
+  maxEvasion: 20 // limite da Evasão efetiva, em %
 };
 
 // A cada "every" pontos completos do atributo, soma "value" em "flat" ou "increased" (%)
@@ -20,8 +23,8 @@ export const CONVERSIONS = [
   { from: 'strength', every: 5, stat: 'life', kind: 'flat', value: 1 },
   { from: 'strength', every: 10, stat: 'defense', kind: 'flat', value: 0.2 },
   { from: 'strength', every: 100, stat: 'maxDefense', kind: 'flat', value: 1 },
-  { from: 'dexterity', every: 10, stat: 'evasion', kind: 'increased', value: 0.1 },
-  { from: 'dexterity', every: 100, stat: 'maxEvasionBonus', kind: 'flat', value: 1 },
+  { from: 'dexterity', every: 10, stat: 'evasion', kind: 'flat', value: 0.1 },
+  { from: 'dexterity', every: 100, stat: 'maxEvasion', kind: 'flat', value: 1 },
   { from: 'intelligence', every: 5, stat: 'mana', kind: 'flat', value: 1 },
   { from: 'intelligence', every: 10, stat: 'energyShield', kind: 'increased', value: 1 },
   { from: 'intelligence', every: 100, stat: 'aura', kind: 'increased', value: 1 }
