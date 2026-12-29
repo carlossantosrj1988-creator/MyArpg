@@ -32,5 +32,7 @@ jobs:
             echo "Nenhum arquivo novo para salvar."
           else
             git commit -m "Generate static Ashen Brute model preview"
-            git push
+            # Integra commits feitos enquanto o Blender renderizava antes de enviar.
+            git pull --rebase origin main
+            git push origin HEAD:main
           fi
