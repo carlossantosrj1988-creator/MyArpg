@@ -74,7 +74,7 @@ export class StatusPanel {
     const spirit = this.game.spirit?.getSnapshot() ?? { maximum: v.aura ?? 0, available: v.aura ?? 0 };
     return [
       `VIDA  ${this.resource(stats.life)}     MANA  ${this.resource(stats.mana)}`,
-      `EV    ${this.resource(stats.energyShield)}     ESPÍRITO  ${this.number(spirit.available, 0)} / ${this.number(spirit.maximum, 0)}`,
+      `EV    ${this.resource(stats.energyShield)}     AURA  ${this.number(spirit.available, 0)} / ${this.number(spirit.maximum, 0)}`,
       `DEFESA  ${this.number(v.effectiveDefense)}%     EVASÃO  ${this.number(v.effectiveEvasion)}%`
     ].join('\n');
   }
@@ -145,7 +145,7 @@ export class StatusPanel {
       `Recarga: ${this.number(v.energyShieldDelay / 1000, 2)} s`,
       `Recuperação: ${this.number(v.energyShieldRecovery)}% do máximo/s`,
       '',
-      'ESPÍRITO',
+      'AURA',
       `Máximo: ${this.number(spirit.maximum, 0)}`,
       `Gasto/reservado: ${this.number(spirit.spent, 0)}`,
       `Disponível: ${this.number(spirit.available, 0)}`
