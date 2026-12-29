@@ -18,20 +18,25 @@ if isinstance(raw_nodes, list):
     raw_nodes = {str(n.get("id", i)): n for i, n in enumerate(raw_nodes)}
 nodes = []
 byid = {}
+key_to_id = {}
 for key, n in raw_nodes.items():
     if "x" not in n or "y" not in n:
         continue
     nid = str(n.get("id", key))
     item = dict(n)
     item["_id"] = nid
+    item["_source_key"] = str(key)
     nodes.append(item)
     byid[nid] = item
+    key_to_id[str(key)] = nid
 
 # Arestas dirigidas do export são convertidas em pares únicos não direcionados.
 edge_pairs = set()
 for n in nodes:
-    for target in n.get("out", []):
-        target = str(target)
+    raw_out = n.get("out", [])
+    targets = [raw_out] if isinstance(raw_out, (str, int)) else raw_out
+    for target in targets:
+        target = key_to_id.get(str(target), str(target))
         if target in byid and target != n["_id"]:
             edge_pairs.add(tuple(sorted((n["_id"], target))))
 edges = sorted(edge_pairs)
