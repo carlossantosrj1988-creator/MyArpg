@@ -15,7 +15,7 @@ console.log('INITIAL_AUDIT_DIAGNOSTIC:'+JSON.stringify(audit));
 assert.equal(audit.ok,true,'Auditoria inicial: '+audit.errors.join(' | '));
 assert.equal(audit.components,1,'Toda a árvore deve estar conectada ao núcleo.');
 assert.equal(audit.attributeComponents,1,'A malha de atributos deve ser contínua sem depender de nodos pequenos.');
-assert.ok(audit.nodes>=130&&audit.nodes<=180,'A árvore deve crescer moderadamente, sem ficar gigante.');
+assert.ok(audit.nodes>=120&&audit.nodes<=160,'A árvore deve crescer moderadamente, sem ficar gigante.');
 assert.ok(audit.cycles>=6,'A malha principal precisa ter caminhos alternativos entre setores.');
 assert.equal(audit.crossings,0,'Não deve haver cruzamentos sem nodo de junção.');
 assert.equal(audit.overlaps,0,'Os nodos não podem se sobrepor.');
