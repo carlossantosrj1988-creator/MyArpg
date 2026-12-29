@@ -1,0 +1,13 @@
+{
+  "name": "Ashen Brute",
+  "stage": "static-model-preview",
+  "camera": "fixed three-quarter isometric",
+  "frameSize": [
+    128,
+    160
+  ],
+  "directions": 1,
+  "animations": {},
+  "filename": "ashen_brute_idle_preview.png",
+  "note": "Etapa 1: imagem estática para validar o modelo. Direções e animações serão produzidas separadamente."
+}
