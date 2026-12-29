@@ -1,0 +1,43 @@
+name: Renderizar árvore passiva (Blender)
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - "tools/render_passive_tree.py"
+      - ".github/workflows/render-passive-tree.yml"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: passive-tree-render
+  cancel-in-progress: false
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Baixar repositório
+        uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Instalar Blender
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y blender
+      - name: Renderizar imagem e mapa de interação
+        run: |
+          mkdir -p assets/passive-tree
+          blender --background --python tools/render_passive_tree.py
+      - name: Salvar PNG e coordenadas no GitHub
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/passive-tree/passive-tree-v1.png assets/passive-tree/passive-tree-v1.json
+          if git diff --cached --quiet; then
+            echo "Nenhuma alteração na renderização."
+          else
+            git commit -m "Add Blender-rendered passive tree artwork"
+            git push
+          fi
