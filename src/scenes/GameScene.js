@@ -47,7 +47,7 @@ export class GameScene extends Phaser.Scene {
     this.inputSystem = new InputSystem(this);
 
     this.characterAnimations = new CharacterAnimationSystem(this);
-    this.characterAnimations.registerDirectional('ashen-brute', ['walk', 'attack'], 8, 12);
+    this.characterAnimations.registerDirectional('ashen-brute', ['walk', 'attack'], 8, { walk: 12, attack: 8 });
     this.enemyMovement = new EnemyMovementSystem(walls);
     this.enemySystem = new EnemySystem(
       this, this.player, walls, this.characterAnimations, this.enemyMovement
@@ -76,7 +76,7 @@ export class GameScene extends Phaser.Scene {
     this.regeneration.update(delta);
     this.potions.update(delta);
     this.skillSystem.update(delta);
-    this.combatSystem.update();
+    this.combatSystem.update(delta);
   }
 
   gameOver() {
