@@ -17,6 +17,8 @@ export class UIScene extends Phaser.Scene {
     new HealthBar(this, 16, 16, life);
     new HealthBar(this, 16, 38, mana, 0x3d7be0);
 
+    this.potionButtons = new PotionButtons(this, game.potions);
+
     // Só um aviso de estado, não é botão
     const status = this.add.text(0, 62, '', { fontFamily: 'sans-serif', fontSize: '16px' }).setOrigin(0.5, 0);
     const showStatus = (enabled) => {
