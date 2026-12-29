@@ -61,9 +61,9 @@ export class StatusPanel {
       'EVASÃO',
       `Geral: ${this.number(v.evasion)}% calculada`,
       `Efetiva: ${this.number(v.effectiveEvasion)}% / ${this.number(v.maxEvasion)}% limite`,
-      `Corpo a corpo: ${this.number(v.totalEvasionMelee)}% total`,
-      `Projéteis: ${this.number(v.totalEvasionProjectile)}% total`,
-      `Área: ${this.number(v.totalEvasionArea)}% total`
+      `Corpo a corpo: ${this.number(v.evasionMelee)} / ${this.number(v.maxEvasionMelee)} → ${this.number(v.totalEvasionMelee)}%`,
+      `Projéteis: ${this.number(v.evasionProjectile)} / ${this.number(v.maxEvasionProjectile)} → ${this.number(v.totalEvasionProjectile)}%`,
+      `Área: ${this.number(v.evasionArea)} / ${this.number(v.maxEvasionArea)} → ${this.number(v.totalEvasionArea)}%`
     ];
     const right = [
       'RESISTÊNCIAS',
