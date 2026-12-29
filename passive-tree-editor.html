@@ -39,20 +39,17 @@ function initial(){
  });
  directions.forEach((p,pi)=>{
   const next=directions[(pi+1)%directions.length];
-  let prev=p.prefix+'-6';
-  for(let step=1;step<=5;step++){
-   const angle=p.angle+step*10,pos=polar(285,angle),id='attribute-ring-'+pi+'-'+step;
-   add(id,pos.x,pos.y,'attribute','Rede de atributos · '+(pi+1)+'.'+step,{role:'attribute-network',path:'Rede de atributos'});
-   link(prev,id,step%2===0?.025:-.025,'attribute-network');prev=id;
-  }
-  link(prev,next.prefix+'-6',0,'attribute-network');
+  const pos=polar(250,p.angle+30),id='attribute-ring-'+pi;
+  add(id,pos.x,pos.y,'attribute','Rede de atributos · '+(pi+1),{role:'attribute-network',path:'Rede de atributos'});
+  link(p.prefix+'-6',id,-.12,'attribute-network');
+  link(id,next.prefix+'-6',-.12,'attribute-network');
  });
  // Ponte curta especial preservada entre INT 2 e INT + DES 5 (antigo nodo 7).
  const b7a=n.find(v=>v.id==='int-2'),b7b=n.find(v=>v.id==='ides-2');
  add('bridge-7',(b7a.x+b7b.x)/2,(b7a.y+b7b.y)/2,'small','Ponte 7 · INT / INT + DES',{role:'attribute-bridge'});
  link('int-2','bridge-7',.08,'bridge');link('bridge-7','ides-2',-.08,'bridge');
  // Ligação superior preservada: dois pequenos intermediários reais entre atributos.
- const upperA=polar(245,-72),upperB=polar(265,-49);
+ const upperA=polar(190,-78),upperB=polar(190,-42);
  add('upper-link-a',upperA.x,upperA.y,'small','Ligação superior · pequeno 1',{role:'connector'});
  add('upper-link-b',upperB.x,upperB.y,'small','Ligação superior · pequeno 2',{role:'connector'});
  link('int-5','upper-link-a',.06,'long');link('upper-link-a','upper-link-b',-.04,'long');link('upper-link-b','ides-6',.04,'long');
@@ -83,7 +80,7 @@ function initial(){
     link(previous,id,(k+bi)%2===0?.025:-.025,'branch');previous=id;
    }
    if(!n.some(v=>v.id===mediumId)){
-    const r=spec.join?437:285+38*(spec.count+1),pos=polar(r,anchorAngle);
+    const r=spec.join?437:285+38*(spec.count+1),pos=polar(r,spec.join?anchorAngle:angle);
     add(mediumId,pos.x,pos.y,'medium',p.name+' · destino médio '+(bi+1),{role:'branch-medium',path:p.name});
    }
    link(previous,mediumId,0,'branch-end');
@@ -92,7 +89,7 @@ function initial(){
  // Algumas extremidades têm uma segunda ramificação nascida de um pequeno já existente.
  // Ela cria outro destino sem transformar o médio original em passagem.
  [1,4].forEach((pi)=>{
-  const sourceId='branch-'+pi+'-1-small-2',source=n.find(v=>v.id===sourceId),angle=directions[pi].angle+14;
+  const sourceId='branch-'+pi+'-1-small-2',source=n.find(v=>v.id===sourceId),angle=directions[pi].angle-35;
   let previous=sourceId;
   for(let k=1;k<=2;k++){
    const pos=polar(285+38*(2+k),angle),id='nested-'+pi+'-small-'+k;
