@@ -2,7 +2,7 @@
 
 Documento central de contexto e continuidade do projeto.
 
-- Versão: 1.18 (29/12/2026)
+- Versão: 1.19 (29/12/2026)
 - Status: desenvolvimento inicial
 - Tipo: Action RPG Roguelite 2D
 - Engine: Phaser 4 (4.3.0 via CDN) · JavaScript em módulos, sem build
@@ -504,3 +504,9 @@ Manter decisões anteriores válidas, sem apagar informação só para encurtar.
 - A hitbox melee deixou de ser um círculo largo. Agora é um segmento/cápsula estreito orientado para a frente do golpe, com largura própria, ativo somente na janela temporal da animação.
 - A colisão física do corpo permanece separada e não causa dano. O dano só ocorre quando o colisor do jogador cruza o segmento ofensivo ativo.
 - Ainda é necessária validação visual/funcional no navegador, principalmente para conferir se a orientação das oito animações corresponde ao lado para o qual o Ashen está virado e calibrar o alcance visual do golpe.
+
+### Ajuste do mapeamento das direções horizontais e cardeais (29/12/2026)
+- Corrigida a conversão de ângulo para índice das spritesheets em `src/systems/CharacterAnimationSystem.js`: o vetor de movimento/olhar agora é convertido diretamente, sem a meia-volta de 180°.
+- O gerador Blender já orienta o modelo para cada direção nomeada (por exemplo, a folha `e` encara +X e `w` encara −X). A compensação de 180° invertia essas correspondências; ao mover para a direita, selecionava a folha `w`, que mostra o dorso em vez da frente.
+- O ajuste vale para caminhada, idle e ataque, preservando os nomes e a ordem das oito folhas. Não altera movimento físico, colisões, Strike Range, hitbox, dano ou velocidade de ataque.
+- Implementado no código. A checagem de sintaxe e a publicação precisam ser confirmadas; a leitura visual final depende do navegador.
