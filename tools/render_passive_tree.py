@@ -203,7 +203,7 @@ for n in nodes:
         "x": round(float(n["x"]), 5),
         "y": round(float(n["y"]), 5),
         "image_x": round((x / 23.0) + 0.5, 7),
-        "image_y": round(0.5 - (y / 23.0), 7),
+        "image_y": round(0.5 - (y / (23.0 * 2800.0 / 3200.0)), 7),
         "kind": ("keystone" if n.get("isKeystone") else "notable" if n.get("isNotable") else "jewel" if n.get("isJewelSocket") else "ascendancy" if n.get("ascendancyId") else "attribute" if marker_material(n) == 1 else "small"),
         "group": n.get("group"),
         "ascendancyId": n.get("ascendancyId"),
