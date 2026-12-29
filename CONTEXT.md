@@ -359,3 +359,15 @@ Em cada entrega, avisar o Carlos se o que foi feito **já tem efeito no jogo** o
 Ao terminar cada tarefa de desenvolvimento, atualizar este arquivo no GitHub com: o que foi implementado; arquivos criados e modificados; como cada sistema funciona; decisões técnicas; problemas encontrados e corrigidos; o que falta; como testar.
 
 Manter decisões anteriores válidas, sem apagar informação só para encurtar. Não marcar como concluído o que foi só planejado ou está parcial. Diferenciar: **Planejado, Implementado, Testado, Validado pelo desenvolvedor, Pendente**.
+
+
+## 8. Oficina de assets 3D → 2D (29/12/2026)
+
+- Criada a estrutura inicial de geração procedural de assets com Blender em modo headless via GitHub Actions.
+- Script: `tools/blender/create_first_monster.py`.
+- Workflow: `.github/workflows/render-monster-assets.yml` (manual via Actions e automático quando scripts da oficina mudam).
+- Documentação: `tools/blender/README.md`.
+- Primeiro protótipo: Ashen Brute, criatura low-poly procedural, renderizada em PNG transparente, câmera fixa em perspectiva isométrica de três quartos, 8 direções, quadros 128×160, animações idle/walk/attack a 12 FPS.
+- O workflow monta spritesheets em `public/assets/monsters/ashen_brute/sheets/` e salva os quadros individuais e metadados em `public/assets/monsters/ashen_brute/`.
+- Esta etapa é apenas a oficina e a geração do protótipo. Não substitui o inimigo atual nem altera perseguição, combate, colisões ou dano. A integração no jogo será feita depois de verificar a qualidade dos sprites gerados.
+- Limitação conhecida: modelo inicial é feito de primitivas low-poly por script; serve para validar o pipeline, não é arte final.
