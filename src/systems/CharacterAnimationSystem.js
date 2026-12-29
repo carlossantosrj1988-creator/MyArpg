@@ -23,7 +23,9 @@ export class CharacterAnimationSystem {
 
   directionIndex(angle) {
     const step = Math.PI / 4;
-    return ((Math.round(angle / step) % 8) + 8) % 8;
+    // Os renders do Blender ficaram com o eixo frontal oposto ao eixo de movimento do jogo.
+    // A meia-volta corrige caminhada, idle e ataque sem tocar na física.
+    return ((Math.round((angle + Math.PI) / step) % 8) + 8) % 8;
   }
 
   play(sprite, prefix, state, angle, timeScale = 1) {
