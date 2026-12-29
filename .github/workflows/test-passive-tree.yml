@@ -1,0 +1,46 @@
+name: Testar editor da árvore passiva
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "passive-tree-editor.html"
+      - "tests/passive-tree-editor.test.mjs"
+      - ".github/workflows/test-passive-tree.yml"
+  pull_request:
+    paths:
+      - "passive-tree-editor.html"
+      - "tests/passive-tree-editor.test.mjs"
+      - ".github/workflows/test-passive-tree.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  browser-test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Instalar Playwright
+        run: |
+          npm init -y
+          npm install --no-save playwright
+      - name: Instalar Chromium
+        run: npx playwright install --with-deps chromium
+      - name: Executar testes desktop e mobile
+        run: |
+          mkdir -p artifacts
+          node tests/passive-tree-editor.test.mjs
+      - name: Publicar capturas de teste
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: passive-tree-browser-screenshots
+          path: artifacts/*.png
+          if-no-files-found: ignore
+          retention-days: 7
