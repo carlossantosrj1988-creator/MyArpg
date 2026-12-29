@@ -10,6 +10,7 @@ import { PlayerLifeSystem } from '../systems/PlayerLifeSystem.js';
 import { EnergyShieldSystem } from '../systems/EnergyShieldSystem.js';
 import { RegenerationSystem } from '../systems/RegenerationSystem.js';
 import { PotionSystem } from '../systems/PotionSystem.js';
+import { SpiritSystem } from '../systems/SpiritSystem.js';
 
 export class GameScene extends Phaser.Scene {
   constructor() {
@@ -38,6 +39,7 @@ export class GameScene extends Phaser.Scene {
     this.energyShield = new EnergyShieldSystem(this.player.stats);
     this.regeneration = new RegenerationSystem(this.player.stats);
     this.potions = new PotionSystem(this.player.stats);
+    this.spirit = new SpiritSystem(this.player.stats);
     this.playerLife = new PlayerLifeSystem(this.player, this.enemySystem,
       () => this.gameOver(), () => this.energyShield.interrupt());
     this.scene.launch('UI');
