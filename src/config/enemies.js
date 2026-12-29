@@ -1,10 +1,20 @@
-// Cada tipo de inimigo é só dados. Para criar outro, adicione uma entrada aqui.
+// Cada tipo de inimigo é só dados. Valores de ataque em milissegundos.
 export const ENEMY_TYPES = {
-  grunt: { radius: 16, speed: 110, hp: 60, damage: 10, color: 0xd9534f }
+  grunt: {
+    radius: 16,
+    speed: 110,
+    hp: 60,
+    damage: 10,
+    color: 0xd9534f,
+    attackRange: 38,
+    windup: 520,
+    strikeDuration: 180,
+    recovery: 720
+  }
 };
 
 export const ENEMY_SPAWN = {
-  types: ['grunt'],   // um inimigo para cada item da lista
-  distance: 420,      // distância do jogador ao nascer
-  respawnDelay: 2000  // ms
+  types: ['grunt'],
+  distance: 420,
+  respawnDelay: 2000
 };
