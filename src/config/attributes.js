@@ -6,6 +6,9 @@ export const EVASION_ABSOLUTE_CAP = 50; // nenhum modificador passa disso
 export const EVASION_CATEGORIES = ['Melee', 'Projectile', 'Area'];
 export const CATEGORY_ABSOLUTE_CAP = 100; // limite absoluto da categoria e do total
 
+export const RESISTANCE_TYPES = ['Physical', 'Fire', 'Cold', 'Lightning', 'Chaos'];
+export const RESISTANCE_ABSOLUTE_CAP = 90;
+
 // Valores-base do jogador. Flats de itens e passivas entram depois como modificadores.
 export const BASE_STATS = {
   strength: 0,
@@ -29,7 +32,18 @@ export const BASE_STATS = {
   // Teto do total (geral + categoria); só efeitos especiais sobem até 100
   maxTotalEvasionMelee: 80,
   maxTotalEvasionProjectile: 80,
-  maxTotalEvasionArea: 80
+  maxTotalEvasionArea: 80,
+  // Resistências, em %: valor (pode ser negativo) e limite
+  resistPhysical: 0,
+  resistFire: 0,
+  resistCold: 0,
+  resistLightning: 0,
+  resistChaos: 0,
+  maxResistPhysical: 60,
+  maxResistFire: 60,
+  maxResistCold: 60,
+  maxResistLightning: 60,
+  maxResistChaos: 60
 };
 
 // A cada "every" pontos completos do atributo, soma "value" em "flat" ou "increased" (%)

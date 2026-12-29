@@ -1,5 +1,6 @@
 import { BASE_STATS, CONVERSIONS, DEFENSE_LOSS_PER_LEVEL, EVASION_LOSS_PER_LEVEL, EVASION_ABSOLUTE_CAP,
-  EVASION_CATEGORIES, CATEGORY_ABSOLUTE_CAP } from '../config/attributes.js';
+  EVASION_CATEGORIES, CATEGORY_ABSOLUTE_CAP,
+  RESISTANCE_TYPES, RESISTANCE_ABSOLUTE_CAP } from '../config/attributes.js';
 import { Health } from './Health.js';
 
 const ATTRIBUTES = ['strength', 'dexterity', 'intelligence'];
@@ -59,6 +60,13 @@ export class PlayerStats {
       const maxTotal = `maxTotalEvasion${category}`;
       values[maxTotal] = Math.min(values[maxTotal], CATEGORY_ABSOLUTE_CAP);
       values[`totalEvasion${category}`] = round(Math.min(values.effectiveEvasion + own, values[maxTotal]));
+    }
+
+    // Efetiva = calculada limitada ao máximo (sem piso: pode ser negativa)
+    for (const type of RESISTANCE_TYPES) {
+      const max = `maxResist${type}`;
+      values[max] = Math.min(values[max], RESISTANCE_ABSOLUTE_CAP);
+      values[`effectiveResist${type}`] = round(Math.min(values[`resist${type}`], values[max]));
     }
     return values;
   }

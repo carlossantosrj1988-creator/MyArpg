@@ -81,3 +81,7 @@ Testado em navegador com toque simulado (dano, morte, três reinícios, joystick
 ## Atualização 11: nerf da Evasão específica (28/12/2026)
 
 - Limite das categorias: 75% para 60%. Total (geral + categoria) com teto básico de 80%, até 100% com efeitos especiais.
+
+## Atualização 12: Resistências (28/12/2026)
+
+- Cinco resistências com calculada, limite (60%, absoluto 90%) e efetiva. Sem ligação com o combate.

@@ -2,7 +2,7 @@
 
 Documento central de contexto e continuidade do projeto.
 
-- Versão: 1.6 (28/12/2026)
+- Versão: 1.7 (28/12/2026)
 - Status: desenvolvimento inicial
 - Tipo: Action RPG Roguelite 2D
 - Engine: Phaser 4 (4.3.0 via CDN) · JavaScript em módulos, sem build
@@ -127,6 +127,13 @@ A sequência ainda **não** está implementada.
 - Exemplo: 20% geral + 10% contra projéteis = 30% contra projéteis.
 - As categorias **não** têm penalidade por nível; ela vale só para a geral.
 
+### Resistências
+
+- Cinco: Física, Fogo, Frio, Raio e Caos, independentes entre si.
+- Começam em 0%, podem ficar negativas.
+- Limite inicial de 60%; modificadores futuros podem aumentar até o absoluto de 90%.
+- Exemplo: 75% de Fogo calculada com limite 60% = 60% efetiva; com limite 70% = 70%.
+
 ### Personagens
 
 - Cada um tem identidade própria e uma habilidade principal exclusiva.
@@ -204,6 +211,8 @@ Verificado em 28/12/2026 (commit a3a2ee9) em Chromium com tela de celular 800×3
 - Evasão: `values.evasion` (calculada), `values.maxEvasion` (limite, até 50), `values.effectiveEvasion` (efetiva). Sem esquiva no combate.
 - Categorias (`Melee`, `Projectile`, `Area`): `values.evasionX` (própria), `values.maxEvasionX` (limite), `values.maxTotalEvasionX` (teto do total, 80), `values.totalEvasionX` (final).
 
+- Resistências (`Physical`, `Fire`, `Cold`, `Lightning`, `Chaos`): `values.resistX` (calculada), `values.maxResistX` (limite), `values.effectiveResistX` (efetiva). Sem efeito no combate.
+
 ### Limitações conhecidas
 
 - O inimigo anda em linha reta e pode ficar preso atrás de paredes.
@@ -266,7 +275,7 @@ Enquanto não houver autorização: não implementar inventário, equipamentos n
 2. Mecânica definitiva do Continue e das vidas extras.
 3. Definição dos personagens (depois da base).
 4. Quando corrigir o desvio de obstáculos dos inimigos.
-5. Regras das Resistências.
+5. Ligar Evasão, Defesa, Resistências e Escudo ao combate (seguindo a ordem oficial).
 6. O que acontece com o valor atual quando um máximo aumenta (hoje não sobe).
 
 ### Ordem geral prevista (ajustável)
