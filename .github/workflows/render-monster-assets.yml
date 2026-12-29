@@ -1,0 +1,40 @@
+name: Gerar primeiro monstro 3D
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - "tools/blender/**"
+      - ".github/workflows/render-monster-assets.yml"
+
+permissions:
+  contents: write
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Baixar projeto
+        uses: actions/checkout@v4
+      - name: Instalar Blender e ImageMagick
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y blender imagemagick
+      - name: Gerar modelo e animações
+        run: |
+          blender --background --factory-startup --python tools/blender/create_first_monster.py -- --output public/assets/monsters/ashen_brute
+          mkdir -p public/assets/monsters/ashen_brute/sheets
+          for animation in idle walk attack; do
+            montage public/assets/monsters/ashen_brute/${animation}_d*_f*.png -tile 6x8 -geometry 128x160+0+0 public/assets/monsters/ashen_brute/sheets/${animation}.png
+          done
+      - name: Salvar assets no repositório
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add public/assets/monsters/ashen_brute
+          if git diff --cached --quiet; then
+            echo "Nenhum arquivo novo para salvar."
+          else
+            git commit -m "Generate first 3D monster sprite prototype"
+            git push
+          fi
