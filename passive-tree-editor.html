@@ -153,12 +153,12 @@ function auditGraph(){
  }
  if(crossings)errors.push(crossings+' cruzamento(s) visual(is) entre ligações sem nodo de junção.');
  // Uma curva não pode passar por cima de um terceiro nodo sem estar conectada a ele.
+ const radius=n=>n.type==='core'?43:n.type==='medium'?16:10;
  const pointSegmentDistance=(p,a,b)=>{const dx=b.x-a.x,dy=b.y-a.y,len=dx*dx+dy*dy||1,t=Math.max(0,Math.min(1,((p.x-a.x)*dx+(p.y-a.y)*dy)/len)),x=a.x+t*dx,y=a.y+t*dy;return Math.hypot(p.x-x,p.y-y)};
  let nearMisses=0;
  links.forEach(e=>{const pts=samples(e);nodes.forEach(n=>{if(n.id===e.a||n.id===e.b)return;let min=Infinity;for(let i=0;i<pts.length-1;i++)min=Math.min(min,pointSegmentDistance(n,pts[i],pts[i+1]));if(min<radius(n)+4)nearMisses++})});
  if(nearMisses)errors.push(nearMisses+' ligação(ões) passam perto de nodos aos quais não estão conectadas.');
  // Verifica colisão entre os próprios nodos: não podem se sobrepor nem encostar halos.
- const radius=n=>n.type==='core'?43:n.type==='medium'?16:10;
  let overlaps=0;
  for(let i=0;i<nodes.length;i++)for(let j=i+1;j<nodes.length;j++){
   const a=nodes[i],b=nodes[j],dist=Math.hypot(a.x-b.x,a.y-b.y);
