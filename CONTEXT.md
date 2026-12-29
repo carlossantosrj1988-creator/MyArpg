@@ -321,7 +321,7 @@ Enquanto não houver autorização: não implementar inventário, equipamentos n
 ```
 index.html, css/style.css
 src/main.js
-src/config/    constants, gameConfig, skills, enemies, health, attributes, energyShield, regeneration
+src/config/    constants, gameConfig, skills, enemies, health, attributes, energyShield, regeneration, potions
 src/scenes/    Menu, Game, UI (sobreposta), GameOver
 src/systems/   Input, Camera, Map, Enemy, Combat, Skill, PlayerLife, EnergyShield, Regeneration
 src/entities/  Player, PlayerStats, Enemy, Projectile, Health
