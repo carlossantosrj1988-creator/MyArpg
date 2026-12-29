@@ -2,6 +2,7 @@ import { VirtualJoystick } from '../ui/VirtualJoystick.js';
 import { TapToggle } from '../ui/TapToggle.js';
 import { HealthBar } from '../ui/HealthBar.js';
 import { ShieldBar } from '../ui/ShieldBar.js';
+import { PotionButtons } from '../ui/PotionButtons.js';
 
 export class UIScene extends Phaser.Scene {
   constructor() {
