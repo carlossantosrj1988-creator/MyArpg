@@ -17,6 +17,10 @@ export class GameScene extends Phaser.Scene {
     super('Game');
   }
 
+  preload() {
+    this.load.image('ashen-brute', 'assets/monsters/ashen_brute/ashen_brute_idle_preview.png');
+  }
+
   create() {
     const walls = createMap(this);
     this.player = new Player(this, MAP.width / 2, MAP.height / 2);
@@ -47,7 +51,7 @@ export class GameScene extends Phaser.Scene {
 
   update(time, delta) {
     this.player.move(this.inputSystem.getDirection());
-    this.enemySystem.update();
+    this.enemySystem.update(delta);
     this.playerLife.update(delta);
     if (this.playerLife.health.isDead) return;
     this.energyShield.update(delta);
@@ -57,7 +61,6 @@ export class GameScene extends Phaser.Scene {
     this.combatSystem.update();
   }
 
-  // Pausar as cenas congela movimento, inimigos, ataques, timers e toques
   gameOver() {
     this.player.body.setVelocity(0, 0);
     this.scene.get('UI').joystick?.reset();
