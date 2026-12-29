@@ -2,7 +2,7 @@
 
 Documento central de contexto e continuidade do projeto.
 
-- Versão: 1.15 (29/12/2026)
+- Versão: 1.16 (29/12/2026)
 - Status: desenvolvimento inicial
 - Tipo: Action RPG Roguelite 2D
 - Engine: Phaser 4 (4.3.0 via CDN) · JavaScript em módulos, sem build
@@ -436,3 +436,14 @@ Manter decisões anteriores válidas, sem apagar informação só para encurtar.
 - A correção vale para caminhada, idle e ataque, sem alterar velocidade, hitbox, colisões, alcance, dano ou temporização do golpe.
 - Quando o mob fica parado por bloqueio/separação, continua orientado para o alvo.
 - Aguardando publicação e confirmação visual no navegador.
+
+
+### Hitbox ofensiva vinculada aos quadros da animação (29/12/2026)
+
+- O colisor corporal do inimigo permanece exclusivamente físico: movimentação, paredes e contato entre criaturas. Encostar no corpo do monstro não causa dano.
+- Cada tipo de inimigo pode definir `attackHitbox`: quadros ativos da animação, deslocamento da hitbox em cada quadro e raio próprio. O sensor é posicionado no mundo à frente do inimigo, seguindo a direção travada no início do golpe.
+- No Ashen Brute, os quadros 4 e 5 da animação de ataque ativam o sensor do malho, com offsets de 38 e 44 px e raio 16 px. A área do jogador continua sendo seu raio corporal (18 px).
+- O dano só ocorre quando o sensor ofensivo sobrepõe a área do jogador. Cada golpe só pode acertar uma vez; se os corpos encostarem fora dessa área ou fora dos quadros ativos, não há dano.
+- A hitbox é uma geometria de gameplay associada aos quadros da animação, não uma leitura pixel a pixel da mão/arma renderizada. A posição por quadro pode ser refinada conforme a animação visual for validada.
+- Arquivos: `src/entities/Enemy.js`, `src/systems/EnemySystem.js`, `src/config/enemies.js`, `src/systems/PlayerLifeSystem.js` (a lógica existente de aplicação de dano permanece), `CONTEXT.md`.
+- Implementado no código; depende da publicação e validação no navegador. A colisão física do corpo não foi alterada.
