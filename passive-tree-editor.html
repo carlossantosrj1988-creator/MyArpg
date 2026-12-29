@@ -82,7 +82,7 @@ function initial(){
  add('bridge-branch-a',895,325,'small','Nó 7 · ramificação 1');
  add('bridge-branch-b',940,285,'small','Nó 7 · ramificação 2');
  add('bridge-branch-medium',990,250,'medium','Nó 7 · convergência média');
- add('bridge-branch-join',1020,250,'small','Nó 7 · reconexão');
+ add('bridge-branch-join',1040,245,'small','Nó 7 · reconexão');
  link('bridge-7','bridge-branch-a',-.35);link('bridge-branch-a','bridge-branch-b',.2);link('bridge-branch-b','bridge-branch-medium',-.2);link('bridge-branch-medium','bridge-branch-join',.15);link('bridge-branch-join','ides-branch-a',-.2);
  // Arco superior alternativo: fecha um circuito entre a ramificação INT e a ligação longa.
  add('north-loop-a',675,85,'small','Arco superior · pequeno 1');
@@ -144,25 +144,25 @@ function auditGraph(){
  const pointOn=(a,b,c)=>{const dx=b.x-a.x,dy=b.y-a.y,d=Math.hypot(dx,dy)||1,o=(c||0)*Math.min(42,d*.22);return{x:(a.x+b.x)/2-dy/d*o,y:(a.y+b.y)/2+dx/d*o}};
  const samples=e=>{const a=nodes.find(n=>n.id===e.a),b=nodes.find(n=>n.id===e.b);if(!a||!b)return[];const c=pointOn(a,b,e.curve),out=[];for(let i=0;i<=20;i++){const t=i/20,u=1-t;out.push({x:u*u*a.x+2*u*t*c.x+t*t*b.x,y:u*u*a.y+2*u*t*c.y+t*t*b.y})}return out};
  const properCross=(a,b,c,d)=>{const cross=(p,q,r)=>(q.x-p.x)*(r.y-p.y)-(q.y-p.y)*(r.x-p.x),v1=cross(a,b,c),v2=cross(a,b,d),v3=cross(c,d,a),v4=cross(c,d,b);return v1*v2<-.001&&v3*v4<-.001};
- let crossings=0;
+ let crossings=0;const crossingPairs=[];
  for(let i=0;i<links.length;i++)for(let j=i+1;j<links.length;j++){
   const a=links[i],b=links[j];if(a.a===b.a||a.a===b.b||a.b===b.a||a.b===b.b)continue;
   const pa=samples(a),pb=samples(b);let hit=false;
   for(let x=0;x<pa.length-1&&!hit;x++)for(let y=0;y<pb.length-1;y++)if(properCross(pa[x],pa[x+1],pb[y],pb[y+1])){hit=true;break}
-  if(hit)crossings++;
+  if(hit){crossings++;crossingPairs.push([a.a,a.b,b.a,b.b])}
  }
  if(crossings)errors.push(crossings+' cruzamento(s) visual(is) entre ligações sem nodo de junção.');
  // Uma curva não pode passar por cima de um terceiro nodo sem estar conectada a ele.
  const radius=n=>n.type==='core'?43:n.type==='medium'?16:10;
  const pointSegmentDistance=(p,a,b)=>{const dx=b.x-a.x,dy=b.y-a.y,len=dx*dx+dy*dy||1,t=Math.max(0,Math.min(1,((p.x-a.x)*dx+(p.y-a.y)*dy)/len)),x=a.x+t*dx,y=a.y+t*dy;return Math.hypot(p.x-x,p.y-y)};
- let nearMisses=0;
- links.forEach(e=>{const pts=samples(e);nodes.forEach(n=>{if(n.id===e.a||n.id===e.b)return;let min=Infinity;for(let i=0;i<pts.length-1;i++)min=Math.min(min,pointSegmentDistance(n,pts[i],pts[i+1]));if(min<radius(n)+4)nearMisses++})});
+ let nearMisses=0;const nearMissPairs=[];
+ links.forEach(e=>{const pts=samples(e);nodes.forEach(n=>{if(n.id===e.a||n.id===e.b)return;let min=Infinity;for(let i=0;i<pts.length-1;i++)min=Math.min(min,pointSegmentDistance(n,pts[i],pts[i+1]));if(min<radius(n)+4){nearMisses++;nearMissPairs.push([e.a,e.b,n.id,Math.round(min)])}})});
  if(nearMisses)errors.push(nearMisses+' ligação(ões) passam perto de nodos aos quais não estão conectadas.');
  // Verifica colisão entre os próprios nodos: não podem se sobrepor nem encostar halos.
- let overlaps=0;
+ let overlaps=0;const overlapPairs=[];
  for(let i=0;i<nodes.length;i++)for(let j=i+1;j<nodes.length;j++){
   const a=nodes[i],b=nodes[j],dist=Math.hypot(a.x-b.x,a.y-b.y);
-  if(dist<radius(a)+radius(b)+6)overlaps++;
+  if(dist<radius(a)+radius(b)+6){overlaps++;overlapPairs.push([a.id,b.id,Math.round(dist)])}
  }
  if(overlaps)errors.push(overlaps+' par(es) de nodos estão próximos demais ou sobrepostos.');
  const ok=errors.length===0;
@@ -170,7 +170,7 @@ function auditGraph(){
  document.getElementById('nodeName').textContent=ok?'Rede conectada':'Auditoria encontrou problemas';
  document.getElementById('nodeMeta').textContent=summary+(errors.length?'\\n'+errors.join(' '):' · Sem nodos isolados, sobreposições, cruzamentos, passagens falsas ou ramificações prematuras.');
  document.getElementById('status').textContent='AUDITORIA: '+(ok?'ESTRUTURA CONECTADA':'REVISAR '+errors.length+' PONTO(S)');
- return{ok,nodes:nodes.length,links:links.length,components,crossings,nearMisses,overlaps,errors};
+ return{ok,nodes:nodes.length,links:links.length,components,crossings,crossingPairs,nearMisses,nearMissPairs,overlaps,overlapPairs,errors};
 }
 function exportTree(){const b=new Blob([JSON.stringify({version:1,nodes,links},null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='myarpg-arvore-passiva.json';a.click();URL.revokeObjectURL(a.href)}
 function del(){if(!selected)return;nodes=nodes.filter(n=>n.id!==selected.id);links=links.filter(l=>l.a!==selected.id&&l.b!==selected.id);selected=null;inspector();render();save()}
