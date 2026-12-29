@@ -2,7 +2,7 @@
 
 Documento central de contexto e continuidade do projeto.
 
-- Versão: 1.19 (29/12/2026)
+- Versão: 1.20 (29/12/2026)
 - Status: desenvolvimento inicial
 - Tipo: Action RPG Roguelite 2D
 - Engine: Phaser 4 (4.3.0 via CDN) · JavaScript em módulos, sem build
@@ -522,3 +522,15 @@ Manter decisões anteriores válidas, sem apagar informação só para encurtar.
 - Criado `src/systems/MobilitySystem.js` com catálogo das opções, escolha permanente por instância de personagem, recarga e estado de corrida/stun.
 - Adicionado botão de mobilidade à direita da HUD. Abaixo do nível 10, exibe “MOVIMENTO / NV. 10” e permanece bloqueado.
 - Limitação atual: o jogo ainda não possui experiência/subida de nível; o personagem permanece no nível 1. A execução física do rolamento/teletransporte/corrida, a tela de escolha interativa e a integração da queda com física/animação ainda precisam ser conectadas ao controlador de movimento. A conversão de metro para pixels também precisa ser definida antes de executar o rolamento. Portanto, esta etapa implementa a fundação e o botão bloqueado, não as três ações físicas completas.
+
+
+## 13. Referência visual da árvore de passivas (29/12/2026)
+
+- Criado `PASSIVE_TREE_REFERENCE.md` como página de consulta contínua para a árvore de passivas.
+- A página incorpora uma imagem de visão geral da árvore do PoE2, com crédito à publicação Onlyfarms e referência ao planner oficial.
+- A imagem é uma referência de composição e estrutura: núcleo central, distribuição radial, seis regiões, ramificações, agrupamentos, bifurcações e reconexões. Não copiar literalmente a arte ou os conteúdos.
+- A adaptação aprovada para MyArpg está descrita no arquivo: retrato substituível no centro, ascendência no núcleo, seis saídas comuns a todos, um caminho inicial por direção, seis nós genéricos por caminho e expansão por ramificações alternativas.
+- A progressão das ramificações terá profundidade inicial, intermediária e avançada; não haverá uma camada profunda adicional na primeira versão.
+- As rotas podem chegar ao mesmo nó médio com custos diferentes: rota mais curta com bônus pequenos mais fracos ou rota mais longa com bônus melhores.
+- **Limitação técnica:** a integração GitHub usada nesta etapa permite criar arquivos de texto, mas não anexar diretamente bytes binários. Portanto, a imagem é exibida por embed a partir da URL original, não armazenada como arquivo local no repositório. Se a origem externa mudar, o embed poderá deixar de funcionar.
+- Nenhuma mecânica da árvore foi implementada no jogo nesta etapa.
