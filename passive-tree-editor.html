@@ -110,12 +110,25 @@ function auditGraph(){
  if(missing)errors.push(missing+' ligação(ões) com extremidade inexistente.');
  if(duplicates)errors.push(duplicates+' ligação(ões) duplicadas.');
  if(deadSmall.length)errors.push('Nodos pequenos terminando sem continuidade: '+deadSmall.join(', ')+'.');
+ // Verificação geométrica: cruza as curvas em pequenos segmentos e ignora arestas
+ // que compartilham um nodo (junções legítimas).
+ const pointOn=(a,b,c)=>{const dx=b.x-a.x,dy=b.y-a.y,d=Math.hypot(dx,dy)||1,o=(c||0)*Math.min(42,d*.22);return{x:(a.x+b.x)/2-dy/d*o,y:(a.y+b.y)/2+dx/d*o}};
+ const samples=e=>{const a=nodes.find(n=>n.id===e.a),b=nodes.find(n=>n.id===e.b);if(!a||!b)return[];const c=pointOn(a,b,e.curve),out=[];for(let i=0;i<=20;i++){const t=i/20,u=1-t;out.push({x:u*u*a.x+2*u*t*c.x+t*t*b.x,y:u*u*a.y+2*u*t*c.y+t*t*b.y})}return out};
+ const properCross=(a,b,c,d)=>{const cross=(p,q,r)=>(q.x-p.x)*(r.y-p.y)-(q.y-p.y)*(r.x-p.x),v1=cross(a,b,c),v2=cross(a,b,d),v3=cross(c,d,a),v4=cross(c,d,b);return v1*v2<-.001&&v3*v4<-.001};
+ let crossings=0;
+ for(let i=0;i<links.length;i++)for(let j=i+1;j<links.length;j++){
+  const a=links[i],b=links[j];if(a.a===b.a||a.a===b.b||a.b===b.a||a.b===b.b)continue;
+  const pa=samples(a),pb=samples(b);let hit=false;
+  for(let x=0;x<pa.length-1&&!hit;x++)for(let y=0;y<pb.length-1;y++)if(properCross(pa[x],pa[x+1],pb[y],pb[y+1])){hit=true;break}
+  if(hit)crossings++;
+ }
+ if(crossings)errors.push(crossings+' cruzamento(s) visual(is) entre ligações sem nodo de junção.');
  const ok=errors.length===0;
  const summary=(ok?'APROVADA':'PENDÊNCIAS')+' · '+nodes.length+' nodos · '+links.length+' ligações · '+components+' componente(s)';
  document.getElementById('nodeName').textContent=ok?'Rede conectada':'Auditoria encontrou problemas';
- document.getElementById('nodeMeta').textContent=summary+(errors.length?'\\n'+errors.join(' '):' · Sem nodos isolados, ligações inválidas ou ramificações prematuras.');
+ document.getElementById('nodeMeta').textContent=summary+(errors.length?'\\n'+errors.join(' '):' · Sem nodos isolados, ligações inválidas, cruzamentos ou ramificações prematuras.');
  document.getElementById('status').textContent='AUDITORIA: '+(ok?'ESTRUTURA CONECTADA':'REVISAR '+errors.length+' PONTO(S)');
- return{ok,nodes:nodes.length,links:links.length,components,errors};
+ return{ok,nodes:nodes.length,links:links.length,components,crossings,errors};
 }
 function exportTree(){const b=new Blob([JSON.stringify({version:1,nodes,links},null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='myarpg-arvore-passiva.json';a.click();URL.revokeObjectURL(a.href)}
 function del(){if(!selected)return;nodes=nodes.filter(n=>n.id!==selected.id);links=links.filter(l=>l.a!==selected.id&&l.b!==selected.id);selected=null;inspector();render();save()}
@@ -134,5 +147,6 @@ document.getElementById('addSmall').onclick=()=>addNode('small');document.getEle
 document.getElementById('zoomIn').onclick=()=>zoom(1.2);document.getElementById('zoomOut').onclick=()=>zoom(1/1.2);document.getElementById('auditBtn').onclick=()=>auditGraph();document.getElementById('fitBtn').onclick=()=>{view={x:0,y:0,k:1};applyView()};document.getElementById('saveBtn').onclick=save;document.getElementById('exportBtn').onclick=exportTree;document.getElementById('deleteBtn').onclick=del;document.getElementById('clearSelect').onclick=()=>{selected=null;inspector();render()};
 document.getElementById('resetBtn').onclick=()=>{if(confirm('Reiniciar a árvore de demonstração? As alterações salvas neste navegador serão substituídas.')){localStorage.removeItem('myarpg-passive-tree-editor-v2');({nodes,links}=initial());selected=null;view={x:0,y:0,k:1};render();inspector();save()}};
 try{const old=JSON.parse(localStorage.getItem('myarpg-passive-tree-editor-v2'));if(old&&Array.isArray(old.nodes)&&Array.isArray(old.links)){nodes=old.nodes;links=old.links;view=old.view||view}else({nodes,links}=initial())}catch(e){({nodes,links}=initial())}render();inspector();save();
+window.__MYARPG_TREE_DEBUG__={getSnapshot:()=>JSON.parse(JSON.stringify({nodes,links,view})),auditGraph,reset:()=>{({nodes,links}=initial());selected=null;view={x:0,y:0,k:1};render();inspector();save()}};
 })();
 </script></body></html>
