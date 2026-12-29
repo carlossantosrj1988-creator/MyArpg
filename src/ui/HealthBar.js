@@ -11,7 +11,8 @@ export class HealthBar {
 
     const draw = (hp, maxHp) => {
       this.fill.scaleX = hp / maxHp;
-      this.label.setText(`${hp} / ${maxHp}`);
+      const shown = Math.floor(hp * 10 + 1e-6) / 10; // no máximo uma casa decimal
+      this.label.setText(`${shown} / ${maxHp}`);
     };
     draw(health.hp, health.maxHp);
     health.on('change', draw);

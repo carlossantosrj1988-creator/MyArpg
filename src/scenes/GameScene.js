@@ -8,6 +8,7 @@ import { CombatSystem } from '../systems/CombatSystem.js';
 import { SkillSystem } from '../systems/SkillSystem.js';
 import { PlayerLifeSystem } from '../systems/PlayerLifeSystem.js';
 import { EnergyShieldSystem } from '../systems/EnergyShieldSystem.js';
+import { RegenerationSystem } from '../systems/RegenerationSystem.js';
 
 export class GameScene extends Phaser.Scene {
   constructor() {
@@ -31,6 +32,7 @@ export class GameScene extends Phaser.Scene {
       combatSystem: this.combatSystem
     });
     this.energyShield = new EnergyShieldSystem(this.player.stats);
+    this.regeneration = new RegenerationSystem(this.player.stats);
     this.playerLife = new PlayerLifeSystem(this.player, this.enemySystem,
       () => this.gameOver(), () => this.energyShield.interrupt());
     this.scene.launch('UI');
@@ -42,6 +44,7 @@ export class GameScene extends Phaser.Scene {
     this.playerLife.update(delta);
     if (this.playerLife.health.isDead) return;
     this.energyShield.update(delta);
+    this.regeneration.update(delta);
     this.skillSystem.update(delta);
     this.combatSystem.update();
   }

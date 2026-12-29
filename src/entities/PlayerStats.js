@@ -2,6 +2,7 @@ import { BASE_STATS, CONVERSIONS, DEFENSE_LOSS_PER_LEVEL, EVASION_LOSS_PER_LEVEL
   EVASION_CATEGORIES, CATEGORY_ABSOLUTE_CAP,
   RESISTANCE_TYPES, RESISTANCE_ABSOLUTE_CAP } from '../config/attributes.js';
 import { ENERGY_SHIELD } from '../config/energyShield.js';
+import { REGENERATION } from '../config/regeneration.js';
 import { Health } from './Health.js';
 
 const ATTRIBUTES = ['strength', 'dexterity', 'intelligence'];
@@ -62,6 +63,19 @@ export class PlayerStats {
     // Recuperação do EV: os aumentos somam sobre os 10% base
     const recovery = sumOf('energyShieldRecovery', []).increased;
     values.energyShieldRecovery = round(ENERGY_SHIELD.recovery * (1 + recovery / 100));
+
+    // Regeneração: quantidade por pulso (sem arredondar, mana regenera frações)
+    values.lifeRegeneration = REGENERATION.lifeFlat + sumOf('lifeRegeneration', []).flat +
+      values.life * (REGENERATION.lifePercent + sumOf('lifeRegenerationPercent', []).flat) / 100;
+    values.manaRegeneration = values.mana *
+      (REGENERATION.manaPercent + sumOf('manaRegenerationPercent', []).flat) / 100 *
+      (1 + sumOf('manaRegeneration', []).increased / 100);
+    // Velocidade: só encurta o intervalo, dividindo por cada bônus, do maior para o menor
+    values.regenerationInterval = this.modifiers
+      .filter((m) => m.stat === 'regenerationSpeed')
+      .map((m) => m.value)
+      .sort((a, b) => b - a)
+      .reduce((interval, value) => interval / (1 + value / 100), REGENERATION.interval);
 
     // Calculada -> redução por nível -> limite -> efetiva
     const effective = (calculated, lossPerLevel, limit) =>

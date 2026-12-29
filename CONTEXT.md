@@ -2,7 +2,7 @@
 
 Documento central de contexto e continuidade do projeto.
 
-- Versão: 1.10 (28/12/2026)
+- Versão: 1.11 (28/12/2026)
 - Status: desenvolvimento inicial
 - Tipo: Action RPG Roguelite 2D
 - Engine: Phaser 4 (4.3.0 via CDN) · JavaScript em módulos, sem build
@@ -145,6 +145,14 @@ A sequência ainda **não** está implementada.
 - **Recuperação do EV:** 10% do máximo por segundo; aumentos somam sobre a base (+10% = 11%).
 - A recuperação é **contínua, como regeneração**, a partir do fim da espera (substitui a ideia inicial de pulsos de 1 s).
 
+### Regeneração de Vida e Mana
+
+- Em pulsos, a cada 1 s inicialmente; não passa do máximo.
+- **Vida:** começa em 0. Por pulso = Flat + % da Vida máxima.
+- **Mana:** por pulso = Mana máxima × (0,5% + Flat de %) × (1 + Increased).
+- **Velocidade de Regeneração:** só encurta o intervalo, do maior para o menor bônus: `T novo = T atual ÷ (1 + bônus)`. Ex.: 30% e 20% = 0,641 s. Não muda a quantidade por pulso.
+- Poções: não implementadas.
+
 ### Personagens
 
 - Cada um tem identidade própria e uma habilidade principal exclusiva.
@@ -229,6 +237,8 @@ Verificado em 28/12/2026 (commit a3a2ee9) em Chromium com tela de celular 800×3
 - Teste: abrir o jogo com `?ev=100` no fim do endereço.
 - Recarga (`systems/EnergyShieldSystem.js`, `config/energyShield.js`): modificadores `energyShieldRecharge` e `energyShieldRecovery` (`kind: 'increased'`). A contagem também começa no início do mapa.
 
+- Regeneração (`systems/RegenerationSystem.js`, `config/regeneration.js`), ligada ao jogo. Modificadores: `lifeRegeneration` (flat), `lifeRegenerationPercent` (flat), `manaRegenerationPercent` (flat), `manaRegeneration` (increased), `regenerationSpeed` (increased). As barras mostram até uma casa decimal.
+
 ### Limitações conhecidas
 
 - O inimigo anda em linha reta e pode ficar preso atrás de paredes.
@@ -309,9 +319,9 @@ Enquanto não houver autorização: não implementar inventário, equipamentos n
 ```
 index.html, css/style.css
 src/main.js
-src/config/    constants, gameConfig, skills, enemies, health, attributes, energyShield
+src/config/    constants, gameConfig, skills, enemies, health, attributes, energyShield, regeneration
 src/scenes/    Menu, Game, UI (sobreposta), GameOver
-src/systems/   Input, Camera, Map, Enemy, Combat, Skill, PlayerLife, EnergyShield
+src/systems/   Input, Camera, Map, Enemy, Combat, Skill, PlayerLife, EnergyShield, Regeneration
 src/entities/  Player, PlayerStats, Enemy, Projectile, Health
 src/skills/    projectileSkill
 src/ui/        VirtualJoystick, TapToggle, HealthBar

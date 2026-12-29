@@ -97,3 +97,7 @@ Testado em navegador com toque simulado (dano, morte, três reinícios, joystick
 ## Atualização 15: barra do Escudo de Vida (28/12/2026)
 
 - Faixa azul em volta da vida. Parâmetro de teste `?ev=100`. Ainda sem absorção de dano.
+
+## Atualização 16: regeneração de Vida e Mana (28/12/2026)
+
+- Pulsos com velocidade. Novos: `config/regeneration.js`, `systems/RegenerationSystem.js`.
