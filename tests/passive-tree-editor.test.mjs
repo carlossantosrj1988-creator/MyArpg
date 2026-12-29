@@ -4,7 +4,6 @@ import { fileURLToPath } from 'node:url';
 
 const htmlPath=fileURLToPath(new URL('../passive-tree-editor.html',import.meta.url));
 const browser=await chromium.launch({headless:true,args:['--no-sandbox']});
-const failures=[];
 const pageErrors=[];
 const page=await browser.newPage({viewport:{width:1440,height:1000},deviceScaleFactor:1});
 page.on('pageerror',e=>pageErrors.push(e.message));
@@ -14,25 +13,28 @@ const initial=await page.evaluate(()=>window.__MYARPG_TREE_DEBUG__.getSnapshot()
 const audit=await page.evaluate(()=>window.__MYARPG_TREE_DEBUG__.auditGraph());
 console.log('INITIAL_AUDIT_DIAGNOSTIC:'+JSON.stringify(audit));
 assert.equal(audit.ok,true,'Auditoria inicial: '+audit.errors.join(' | '));
-assert.equal(audit.components,1,'A árvore deve ter um único componente conectado.');
-assert.ok(audit.cycles>=10,'A árvore precisa ter reconexões entre rotas, não apenas ramificações em árvore.');
+assert.equal(audit.components,1,'Toda a árvore deve estar conectada ao núcleo.');
+assert.equal(audit.attributeComponents,1,'A malha de atributos deve ser contínua sem depender de nodos pequenos.');
+assert.ok(audit.nodes>=130&&audit.nodes<=180,'A árvore deve crescer moderadamente, sem ficar gigante.');
+assert.ok(audit.cycles>=6,'A malha principal precisa ter caminhos alternativos entre setores.');
 assert.equal(audit.crossings,0,'Não deve haver cruzamentos sem nodo de junção.');
 assert.equal(audit.overlaps,0,'Os nodos não podem se sobrepor.');
-assert.equal(audit.nearMisses,0,'Nenhuma ligação pode passar por um nodo sem se conectar a ele.');
+assert.equal(audit.nearMisses,0,'Nenhuma ligação pode passar perto de um nodo sem se conectar a ele.');
+assert.ok(audit.terminalMediumRatio>=.7,'A maioria dos nodos médios deve ser destino terminal.');
 const map=new Map(initial.nodes.map(n=>[n.id,n]));
 const edges=new Set(initial.links.map(e=>[e.a,e.b].sort().join('|')));
 const has=(a,b)=>edges.has([a,b].sort().join('|'));
-for(let i=1;i<=6;i++)assert.ok(map.has('int-'+i),'Falta INT '+i);
-for(let i=1;i<=6;i++)assert.ok(map.has('ides-'+i),'Falta INT+DES '+i);
-assert.ok(has('int-2','bridge-7')&&has('bridge-7','ides-2'),'A ponte 7 deve ligar INT 2 a INT+DES 5.');
-assert.ok(has('int-5','upper-link-a')&&has('upper-link-a','upper-link-b')&&has('upper-link-b','ides-6'),'A ligação superior longa deve conter dois pequenos em série.');
-assert.ok(!has('int-5','ides-6'),'A ligação longa não pode ignorar os nodos intermediários.');
+for(const id of ['int','ides','des','fdes','for','ifor'])for(let i=1;i<=6;i++)assert.ok(map.has(id+'-'+i),'Falta atributo '+id+'-'+i);
+assert.ok(has('int-2','bridge-7')&&has('bridge-7','ides-2'),'A ponte 7 deve ligar INT 2 a INT+DES 2.');
+assert.ok(has('int-5','upper-link-a')&&has('upper-link-a','upper-link-b')&&has('upper-link-b','ides-6'),'A ligação superior deve manter dois pequenos em série.');
+assert.ok(has('int-4','attribute-cross-1')&&has('attribute-cross-1','attribute-cross-2')&&has('attribute-cross-2','attribute-cross-3')&&has('attribute-cross-3','attribute-cross-4')&&has('attribute-cross-4','attribute-cross-5')&&has('attribute-cross-5','ides-4'),'A ponte longa entre atributos deve passar por pequenos e um médio.');
 const degree=new Map(initial.nodes.map(n=>[n.id,0]));
 for(const e of initial.links){assert.ok(map.has(e.a)&&map.has(e.b),'Ligação com nodo inexistente: '+JSON.stringify(e));degree.set(e.a,degree.get(e.a)+1);degree.set(e.b,degree.get(e.b)+1)}
 for(const n of initial.nodes)if(n.type==='small')assert.ok(degree.get(n.id)>=2,'Nodo pequeno terminal sem continuação: '+n.id);
-for(const n of initial.nodes.filter(n=>n.role==='main'&&n.order<=2)){const expected=(n.id==='int-2'||n.id==='ides-2')?3:2;assert.equal(degree.get(n.id),expected,'Ramificação prematura no nodo '+n.id)}
+const mediums=initial.nodes.filter(n=>n.type==='medium');
+assert.ok(mediums.filter(n=>degree.get(n.id)===1).length/mediums.length>=.7,'Pelo menos 70% dos médios devem terminar galhos.');
+assert.ok(initial.nodes.some(n=>n.role==='nested-branch-small'),'Precisa existir ramificação que nasce de outro galho.');
 for(const dir of ['INT','INT + DES','DES','FOR + DES','FOR','INT + FOR'])assert.ok(initial.nodes.some(n=>n.path===dir),'Direção ausente: '+dir);
-
 await page.screenshot({path:'artifacts/passive-tree-desktop.png',fullPage:true});
 const desktopPreview=await page.locator('#canvas').screenshot({type:'jpeg',quality:28});
 console.log('TREE_DESKTOP_PREVIEW_B64:'+desktopPreview.toString('base64'));
@@ -44,7 +46,6 @@ const beforePan=await page.evaluate(()=>window.__MYARPG_TREE_DEBUG__.getSnapshot
 await page.mouse.move(500,850);await page.mouse.down();await page.mouse.move(530,870,{steps:4});await page.mouse.up();
 const afterPan=await page.evaluate(()=>window.__MYARPG_TREE_DEBUG__.getSnapshot().view.x);
 assert.notEqual(afterPan,beforePan,'Arrastar o fundo deve mover a árvore.');
-
 const countBefore=initial.nodes.length;
 await page.locator('#addSmall').click();
 let snap=await page.evaluate(()=>window.__MYARPG_TREE_DEBUG__.getSnapshot());
@@ -62,7 +63,6 @@ await page.locator('#deleteBtn').click();
 assert.equal((await page.evaluate(()=>window.__MYARPG_TREE_DEBUG__.getSnapshot().nodes.length)),countBefore+1,'Excluir deve remover o nodo selecionado e suas ligações.');
 await page.evaluate(()=>window.__MYARPG_TREE_DEBUG__.reset());
 assert.equal((await page.evaluate(()=>window.__MYARPG_TREE_DEBUG__.auditGraph().ok)),true,'A árvore deve continuar válida após reiniciar.');
-
 const mobile=await browser.newPage({viewport:{width:390,height:844},deviceScaleFactor:1,isMobile:true,hasTouch:true});
 mobile.on('pageerror',e=>pageErrors.push(e.message));
 await mobile.goto('file://'+htmlPath);await mobile.waitForSelector('#world .node');
@@ -81,5 +81,5 @@ await cdp.send('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]});
 const afterPinch=await mobile.evaluate(()=>window.__MYARPG_TREE_DEBUG__.getSnapshot().view.k);
 assert.ok(afterPinch>beforePinch,'Pinça de dois dedos deve aproximar a árvore.');
 assert.deepEqual(pageErrors,[],'Erros JavaScript no navegador: '+pageErrors.join(' | '));
-console.log(JSON.stringify({status:'PASS',nodes:initial.nodes.length,links:initial.links.length,components:audit.components,cycles:audit.cycles,crossings:audit.crossings,overlaps:audit.overlaps,nearMisses:audit.nearMisses,desktop:'PASS',mobile:'PASS',pageErrors},null,2));
+console.log(JSON.stringify({status:'PASS',nodes:initial.nodes.length,links:initial.links.length,attributes:audit.attributes,mediums:audit.mediums,terminalMediums:audit.terminalMediums,terminalMediumRatio:audit.terminalMediumRatio,components:audit.components,attributeComponents:audit.attributeComponents,cycles:audit.cycles,crossings:audit.crossings,overlaps:audit.overlaps,nearMisses:audit.nearMisses,desktop:'PASS',mobile:'PASS',pageErrors},null,2));
 await browser.close();
