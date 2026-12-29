@@ -329,7 +329,7 @@ src/skills/    projectileSkill
 src/ui/        VirtualJoystick, TapToggle, HealthBar, PotionButtons
 ```
 
-Ciclo (`GameScene.update`): movimento → inimigos → vida do jogador → habilidades → projéteis.
+Ciclo (`GameScene.update`): movimento → inimigos → vida do jogador → EV → regeneração natural → poções → habilidades → projéteis.
 
 Pontos fortes: números separados em `config/`; um sistema por responsabilidade; novo inimigo é uma entrada de dados; novo tipo de habilidade é um arquivo registrado no `SkillSystem`.
 
