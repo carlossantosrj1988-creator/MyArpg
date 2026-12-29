@@ -2,7 +2,7 @@
 
 Documento central de contexto e continuidade do projeto.
 
-- Versão: 1.22 (29/12/2026)
+- Versão: 1.23 (29/12/2026)
 - Status: desenvolvimento inicial
 - Tipo: Action RPG Roguelite 2D
 - Engine: Phaser 4 (4.3.0 via CDN) · JavaScript em módulos, sem build
@@ -553,6 +553,18 @@ Manter decisões anteriores válidas, sem apagar informação só para encurtar.
 - Referência artística aprovada: fantasia sci-fi/cyberpunk colorida e psicodélica, com acabamento ilustrado e cenários com personalidade, inspirando-se na composição ambiental de Marvel Avengers Alliance sem copiar seus elementos.
 - A tela da árvore deve ter identidade própria, mas compartilhar materiais, iluminação, cores neon e acabamento com o restante do jogo.
 - O fundo da árvore deve parecer vivo: nebulosas coloridas difusas, partículas luminosas flutuantes, pulsação de brilho e anéis orbitais discretos. A animação deve ficar atrás dos nós e preservar legibilidade/interação.
-- Implementada uma primeira camada procedural animada em `src/ui/PassiveTreePanel.js`: campos de cor, partículas em movimento e pulsação de luminosidade, sem vídeo ou dependência externa.
-- Essa alteração afeta somente a ambientação visual da tela de passivas. Não altera o cenário principal, Status, combate, atributos ou regras da árvore. Nenhuma mecânica de compra/aplicação de passivas foi adicionada.
-- A animação é uma primeira aproximação técnica; a arte final e a composição completa da árvore ainda precisam de evolução visual e validação no navegador mobile.
+- A ambientação aprovada deve ser uma composição ilustrada de ficção científica psicodélica, com identidade própria, mas coerente com o universo visual do jogo; a referência de cenários é Marvel Avengers Alliance, sem cópia direta.
+- O cenário deve ter nebulosas, portais/estruturas cósmicas, cristais tecnológicos, plataformas e iluminação neon. O fundo recebe partículas e pulsos animados por código, mantendo a árvore legível.
+- A tela não inclui orbes de Vida/Mana, frascos nem HUD de combate. Não altera o cenário principal nem a tela Status.
+
+
+## 16. Cenário ilustrado e rede conectada da árvore (29/12/2026)
+
+- Criado o asset vetorial original `public/assets/ui/passive_tree_cosmos.svg`, um cenário cósmico/cyberpunk em tela cheia, com nebulosas, portais energéticos, cristais, estruturas futuristas e plataforma luminosa. É ambientação, não contém nós ou texto dinâmico.
+- `src/ui/PassiveTreePanel.js` carrega o cenário como textura e desenha a árvore funcional por cima. A tela usa toda a área do jogo, sem moldura de popup central.
+- O fundo recebe partículas móveis e pulsação de brilho. Os nós e as conexões permanecem interativos e em camada superior.
+- A topologia agora conecta as seis direções por anéis em níveis compartilhados e reconecta também os nós médios e avançados, além das rotas alternativas de cada especialização. Isso forma uma rede radial integrada em vez de seis trilhas isoladas.
+- Mantida a seleção apenas informativa: não há compra de pontos, aplicação de atributos, bônus ou persistência de escolhas.
+- Esta alteração é exclusiva da tela PASSIVAS. Não modifica o cenário principal, a tela Status, HUD de combate, inimigos ou regras de gameplay.
+- A arte foi criada como SVG vetorial dentro do repositório. A imagem raster gerada como estudo visual não foi anexada ao repositório; o asset usado pelo jogo é o SVG original.
+- Validação automática de sintaxe e renderização no navegador mobile ainda precisam ser confirmadas após o commit.

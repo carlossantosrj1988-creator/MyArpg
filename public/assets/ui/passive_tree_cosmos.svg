@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1920 1080">
+<defs>
+ <radialGradient id="space"><stop offset="0" stop-color="#26105b"/><stop offset=".42" stop-color="#101b55"/><stop offset="1" stop-color="#030817"/></radialGradient>
+ <radialGradient id="nebulaA"><stop stop-color="#ff48d2" stop-opacity=".72"/><stop offset=".42" stop-color="#7936df" stop-opacity=".28"/><stop offset="1" stop-color="#7936df" stop-opacity="0"/></radialGradient>
+ <radialGradient id="nebulaB"><stop stop-color="#19d9ff" stop-opacity=".65"/><stop offset=".48" stop-color="#2466d8" stop-opacity=".22"/><stop offset="1" stop-color="#2466d8" stop-opacity="0"/></radialGradient>
+ <linearGradient id="metal" x2="0" y2="1"><stop stop-color="#6c8acb" stop-opacity=".5"/><stop offset=".45" stop-color="#172c59" stop-opacity=".85"/><stop offset="1" stop-color="#090e28"/></linearGradient>
+ <linearGradient id="beam"><stop stop-color="#ff55dd" stop-opacity="0"/><stop offset=".5" stop-color="#59eaff" stop-opacity=".8"/><stop offset="1" stop-color="#ff55dd" stop-opacity="0"/></linearGradient>
+ <filter id="glow"><feGaussianBlur stdDeviation="18"/></filter>
+ <filter id="soft"><feGaussianBlur stdDeviation="5"/></filter>
+ <pattern id="grid" width="80" height="80" patternUnits="userSpaceOnUse"><path d="M80 0H0V80" fill="none" stroke="#54cfff" stroke-opacity=".12" stroke-width="2"/></pattern>
+</defs>
+<rect width="1920" height="1080" fill="url(#space)"/>
+<ellipse cx="330" cy="250" rx="570" ry="390" fill="url(#nebulaA)"/>
+<ellipse cx="1580" cy="290" rx="620" ry="430" fill="url(#nebulaB)"/>
+<ellipse cx="960" cy="730" rx="650" ry="330" fill="url(#nebulaA)" opacity=".55"/>
+<g fill="none" stroke-linecap="round">
+ <path d="M-80 410C250 30 470 50 720 290S1280 610 2020 160" stroke="#b44fff" stroke-opacity=".25" stroke-width="54" filter="url(#glow)"/>
+ <path d="M-80 410C250 30 470 50 720 290S1280 610 2020 160" stroke="#d5a0ff" stroke-opacity=".22" stroke-width="4"/>
+ <path d="M-60 760C260 470 520 460 780 650S1450 950 1980 620" stroke="#16d9ff" stroke-opacity=".24" stroke-width="48" filter="url(#glow)"/>
+ <path d="M-60 760C260 470 520 460 780 650S1450 950 1980 620" stroke="#7eeeff" stroke-opacity=".25" stroke-width="3"/>
+</g>
+<!-- colossal energy gates -->
+<g fill="none" stroke-linecap="round">
+ <path d="M-100 650V430A330 330 0 0 1 560 430V650" stroke="#253e88" stroke-width="72" opacity=".72"/>
+ <path d="M-100 650V430A330 330 0 0 1 560 430V650" stroke="#a84bff" stroke-width="8" opacity=".85" filter="url(#soft)"/>
+ <path d="M-100 650V430A330 330 0 0 1 560 430V650" stroke="#70eaff" stroke-width="3" opacity=".85"/>
+ <path d="M1360 630V390A330 330 0 0 1 2020 390V630" stroke="#1c4f8f" stroke-width="74" opacity=".7"/>
+ <path d="M1360 630V390A330 330 0 0 1 2020 390V630" stroke="#26dfff" stroke-width="8" opacity=".8" filter="url(#soft)"/>
+ <path d="M1360 630V390A330 330 0 0 1 2020 390V630" stroke="#a9f7ff" stroke-width="3" opacity=".8"/>
+</g>
+<!-- floating crystalline monoliths -->
+<g stroke="#9deaff" stroke-opacity=".55" stroke-width="3">
+ <path d="M230 220l75-170 78 175-78 68z" fill="#5833a6" fill-opacity=".8"/>
+ <path d="M305 50v218" stroke="#e17cff" stroke-width="5"/>
+ <path d="M1510 190l92-180 80 205-88 78z" fill="#164b9b" fill-opacity=".8"/>
+ <path d="M1602 10v283" stroke="#58eaff" stroke-width="5"/>
+ <path d="M790 210l55-130 62 144-58 45z" fill="#452c9b" fill-opacity=".65"/>
+ <path d="M845 80v189" stroke="#e17cff" stroke-width="4"/>
+ <path d="M1150 320l50-120 62 130-58 48z" fill="#174b93" fill-opacity=".7"/>
+ <path d="M1200 200v178" stroke="#58eaff" stroke-width="4"/>
+</g>
+<!-- luminous distant city -->
+<g fill="#142b64" stroke="#55cfff" stroke-opacity=".4" stroke-width="2">
+ <path d="M0 720l70-160 55 160v140H0z"/><path d="M100 760l80-230 90 230v110H100z"/>
+ <path d="M330 760l50-190 70 190v110H330z"/><path d="M1450 760l65-220 75 220v120h-140z"/>
+ <path d="M1640 750l85-270 92 270v140h-177z"/><path d="M1850 760l40-180 55 180v110h-95z"/>
+</g>
+<g stroke="#53e7ff" stroke-width="4" opacity=".7"><path d="M80 580v260M220 540v300M410 590v250M1515 545v300M1725 480v370M1890 580v270"/></g>
+<!-- floor platform, open central space reserved for the actual tree -->
+<path d="M0 830Q480 760 960 790Q1450 760 1920 830V1080H0Z" fill="url(#metal)"/>
+<path d="M0 830Q480 760 960 790Q1450 760 1920 830" fill="none" stroke="#64eaff" stroke-width="5" opacity=".7"/>
+<path d="M0 850Q480 790 960 820Q1450 790 1920 850V1080H0Z" fill="url(#grid)" opacity=".85"/>
+<g fill="none" stroke-width="3" opacity=".55">
+ <ellipse cx="960" cy="950" rx="760" ry="180" stroke="#9a52ff"/>
+ <ellipse cx="960" cy="950" rx="580" ry="130" stroke="#34dfff"/>
+ <ellipse cx="960" cy="950" rx="390" ry="86" stroke="#ff66d8"/>
+ <path d="M0 920Q960 790 1920 920M0 1000Q960 860 1920 1000" stroke="url(#beam)"/>
+</g>
+<!-- star field -->
+<g fill="#d7f8ff">
+ <circle cx="90" cy="110" r="3"/><circle cx="180" cy="370" r="2"/><circle cx="440" cy="95" r="3"/><circle cx="590" cy="330" r="2"/>
+ <circle cx="720" cy="80" r="2"/><circle cx="990" cy="150" r="3"/><circle cx="1100" cy="65" r="2"/><circle cx="1300" cy="140" r="3"/>
+ <circle cx="1770" cy="110" r="2"/><circle cx="1860" cy="300" r="3"/><circle cx="60" cy="570" r="2"/><circle cx="700" cy="520" r="2"/>
+ <circle cx="1260" cy="480" r="2"/><circle cx="1800" cy="570" r="2"/><circle cx="960" cy="610" r="3"/>
+</g>
+<g fill="#8defff" opacity=".5" filter="url(#soft)"><circle cx="90" cy="110" r="12"/><circle cx="990" cy="150" r="13"/><circle cx="1770" cy="110" r="11"/><circle cx="960" cy="610" r="14"/></g>
+</svg>
