@@ -37,6 +37,7 @@ export class GameScene extends Phaser.Scene {
     });
     this.energyShield = new EnergyShieldSystem(this.player.stats);
     this.regeneration = new RegenerationSystem(this.player.stats);
+    this.potions = new PotionSystem(this.player.stats);
     this.playerLife = new PlayerLifeSystem(this.player, this.enemySystem,
       () => this.gameOver(), () => this.energyShield.interrupt());
     this.scene.launch('UI');
