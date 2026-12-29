@@ -9,6 +9,7 @@ import { SkillSystem } from '../systems/SkillSystem.js';
 import { PlayerLifeSystem } from '../systems/PlayerLifeSystem.js';
 import { EnergyShieldSystem } from '../systems/EnergyShieldSystem.js';
 import { RegenerationSystem } from '../systems/RegenerationSystem.js';
+import { PotionSystem } from '../systems/PotionSystem.js';
 
 export class GameScene extends Phaser.Scene {
   constructor() {
