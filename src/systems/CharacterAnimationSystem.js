@@ -16,7 +16,7 @@ export class CharacterAnimationSystem {
   }
   directionIndex(angle) {
     const step = Math.PI / 4;
-    return ((Math.round((angle + Math.PI) / step) % 8) + 8) % 8;
+    return ((Math.round(angle / step) % 8) + 8) % 8;
   }
   play(sprite, prefix, state, angle, timeScale = 1) {
     if (!sprite?.active) return false;
