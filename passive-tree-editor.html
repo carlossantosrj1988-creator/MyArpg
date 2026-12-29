@@ -78,6 +78,35 @@ function initial(){
  // Alternativa longa em INT+FOR, com quatro pequenos antes do nodo médio.
  add('ifor-a',480,620,'small','INT + FOR · rota longa 1');add('ifor-b',435,595,'small','INT + FOR · rota longa 2');add('ifor-c',390,570,'small','INT + FOR · rota longa 3');add('ifor-d',345,535,'small','INT + FOR · rota longa 4');add('ifor-medium',295,500,'medium','INT + FOR · passiva média');
  link('ifor-3','ifor-a',-.25);link('ifor-a','ifor-b',.2);link('ifor-b','ifor-c',-.2);link('ifor-c','ifor-d',.25);link('ifor-d','ifor-medium',-.2);
+ // Rota que nasce no nodo intermediário 7 e se reconecta ao grupo INT+DES.
+ add('bridge-branch-a',895,325,'small','Nó 7 · ramificação 1');
+ add('bridge-branch-b',940,285,'small','Nó 7 · ramificação 2');
+ add('bridge-branch-medium',990,250,'medium','Nó 7 · convergência média');
+ add('bridge-branch-join',1020,250,'small','Nó 7 · reconexão');
+ link('bridge-7','bridge-branch-a',-.35);link('bridge-branch-a','bridge-branch-b',.2);link('bridge-branch-b','bridge-branch-medium',-.2);link('bridge-branch-medium','bridge-branch-join',.15);link('bridge-branch-join','ides-branch-a',-.2);
+ // Arco superior alternativo: fecha um circuito entre a ramificação INT e a ligação longa.
+ add('north-loop-a',675,85,'small','Arco superior · pequeno 1');
+ add('north-loop-b',770,45,'small','Arco superior · pequeno 2');
+ add('north-loop-c',870,55,'small','Arco superior · pequeno 3');
+ link('int-branch-medium','north-loop-a',-.25);link('north-loop-a','north-loop-b',.2);link('north-loop-b','north-loop-c',-.2);link('north-loop-c','upper-link-a',.25);
+ // Arco oeste: conecta a rota longa INT+FOR ao grupo de convergência oeste.
+ add('west-loop-a',360,430,'small','Arco oeste · pequeno 1');
+ add('west-loop-b',430,405,'small','Arco oeste · pequeno 2');
+ add('west-loop-c',500,390,'small','Arco oeste · pequeno 3');
+ link('ifor-medium','west-loop-a',-.2);link('west-loop-a','west-loop-b',.15);link('west-loop-b','west-loop-c',-.15);link('west-loop-c','west-medium',.2);
+ // Grande arco externo do lado direito: rota alternativa entre a convergência leste e DES.
+ add('east-loop-a',1190,420,'small','Arco externo · pequeno 1');
+ add('east-loop-b',1265,410,'small','Arco externo · pequeno 2');
+ add('east-loop-c',1330,455,'small','Arco externo · pequeno 3');
+ add('east-loop-d',1360,525,'small','Arco externo · pequeno 4');
+ add('east-loop-e',1340,595,'small','Arco externo · pequeno 5');
+ add('east-loop-f',1290,645,'small','Arco externo · pequeno 6');
+ link('east-medium','east-loop-a',-.2);link('east-loop-a','east-loop-b',.15);link('east-loop-b','east-loop-c',-.2);link('east-loop-c','east-loop-d',.2);link('east-loop-d','east-loop-e',-.2);link('east-loop-e','east-loop-f',.2);link('east-loop-f','des-medium',-.2);
+ // Arco inferior: aproxima as regiões FOR+DES e FOR sem cruzar a rota principal.
+ add('south-loop-a',840,845,'small','Arco inferior · pequeno 1');
+ add('south-loop-b',770,860,'small','Arco inferior · pequeno 2');
+ add('south-loop-c',700,860,'small','Arco inferior · pequeno 3');
+ link('fdes-medium','south-loop-a',.2);link('south-loop-a','south-loop-b',-.15);link('south-loop-b','south-loop-c',.15);link('south-loop-c','for-medium',-.2);
  return{nodes:n,links:l};
 }
 function el(tag,attrs={},parent=world){const e=document.createElementNS(NS,tag);Object.entries(attrs).forEach(([k,v])=>e.setAttribute(k,v));parent.appendChild(e);return e}
