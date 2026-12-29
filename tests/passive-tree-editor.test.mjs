@@ -43,7 +43,7 @@ assert.ok((await page.evaluate(()=>window.__MYARPG_TREE_DEBUG__.getSnapshot().vi
 await page.locator('#fitBtn').click();
 assert.equal(await page.evaluate(()=>window.__MYARPG_TREE_DEBUG__.getSnapshot().view.k),1,'Centralizar deve restaurar o zoom-base.');
 const beforePan=await page.evaluate(()=>window.__MYARPG_TREE_DEBUG__.getSnapshot().view.x);
-await page.mouse.move(500,850);await page.mouse.down();await page.mouse.move(530,870,{steps:4});await page.mouse.up();
+await page.mouse.move(1350,900);await page.mouse.down();await page.mouse.move(1380,920,{steps:4});await page.mouse.up();
 const afterPan=await page.evaluate(()=>window.__MYARPG_TREE_DEBUG__.getSnapshot().view.x);
 assert.notEqual(afterPan,beforePan,'Arrastar o fundo deve mover a árvore.');
 const countBefore=initial.nodes.length;
