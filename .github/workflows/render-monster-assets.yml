@@ -16,10 +16,10 @@ jobs:
     steps:
       - name: Baixar projeto
         uses: actions/checkout@v4
-      - name: Instalar Blender e ImageMagick
+      - name: Instalar Blender e dependências gráficas
         run: |
           sudo apt-get update
-          sudo apt-get install -y blender imagemagick
+          sudo apt-get install -y blender imagemagick libegl1 libgl1
       - name: Gerar modelo e animações
         run: |
           blender --background --factory-startup --python tools/blender/create_first_monster.py -- --output public/assets/monsters/ashen_brute
