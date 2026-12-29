@@ -72,7 +72,7 @@ export class PassiveTreePanel {
     const height = this.scene.scale.height;
     const compact = width < 560;
     const center = { x: width / 2, y: height * 0.48 };
-    const maxRadius = Math.min(width * 0.43, height * 0.69, 270);
+    const maxRadius = Math.min(width * 0.43, height * 0.44, 270);
     const scale = maxRadius / 270;
     const s = (n) => n * scale;
 
