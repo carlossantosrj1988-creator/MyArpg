@@ -38,3 +38,5 @@ jobs:
             git commit -m "Generate first 3D monster sprite prototype"
             git push
           fi
+
+# Blender compatibility: select the Eevee engine available in the installed version.
