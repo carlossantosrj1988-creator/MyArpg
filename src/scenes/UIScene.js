@@ -11,7 +11,8 @@ export class UIScene extends Phaser.Scene {
 
   create() {
     this.joystick = new VirtualJoystick(this);
-    const { life, mana, energyShield } = this.scene.get('Game').player.stats;
+    const game = this.scene.get('Game');
+    const { life, mana, energyShield } = game.player.stats;
     new ShieldBar(this, 16, 16, energyShield);
     new HealthBar(this, 16, 16, life);
     new HealthBar(this, 16, 38, mana, 0x3d7be0);
