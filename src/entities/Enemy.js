@@ -26,7 +26,7 @@ export class Enemy extends Phaser.GameObjects.Container {
         this.body.setVelocity(Math.cos(angle)*this.type.speed*1.9,Math.sin(angle)*this.type.speed*1.9);if(this.sprite)this.sprite.setRotation(0.30);}return;
     }
     if(this.state==='strike'&&this.stateTimer<=0){this.state='recover';this.stateTimer=this.type.recovery;this.attackImpact=false;this.body.setVelocity(0,0);if(this.sprite)this.sprite.setRotation(-0.12);return;}
-    if(this.state==='recover'&&this.stateTimer<=0){this.state='chase';this.attackImpact=false;if(this.sprite){this.sprite.setRotation(0);this.sprite.setScale(1);}}
+    if(this.state==='recover'&&this.stateTimer<=0){this.state='chase';this.attackImpact=false;if(this.sprite){this.sprite.setRotation(0);}}
   }
   animateWalk(delta){if(!this.sprite)return;this.walkClock+=delta*0.012;this.sprite.y=this.baseSpriteY-Math.abs(Math.sin(this.walkClock))*3;this.sprite.setRotation(Math.sin(this.walkClock)*0.035);}
   takeDamage(amount){
