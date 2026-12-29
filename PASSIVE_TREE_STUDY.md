@@ -124,3 +124,43 @@ Mas ela ainda não corresponde integralmente ao conceito aprovado. Pontos encont
 - A tela independente passa a conter a imagem de referência, link para o planner oficial e resumo das regras de conexão.
 - Estado: documentação incorporada; geometria ainda em correção.
 
+
+
+## 7. Ciclo 2 — reconstrução da arquitetura dos caminhos e galhos (29/12/2026)
+
+### Correção estrutural orientada pelo usuário
+
+A primeira distribuição misturava nodos pequenos e médios na própria malha de reconexões. A reconstrução separa duas camadas:
+
+1. **Malha principal de atributos:** os seis caminhos radiais continuam a partir do núcleo e se conectam por uma rota contínua formada por atributos. A conectividade entre setores não depende de uma rede de nodos pequenos.
+2. **Galhos secundários:** saem principalmente de atributos. Nodos pequenos formam o percurso; o nodo médio costuma ser o destino terminal do galho, como uma rua sem saída.
+
+### Regras de distribuição incorporadas
+
+- A maioria dos nodos médios termina uma ramificação; não funciona como rotatória.
+- Ramificações comuns variam entre dois, três e quatro pequenos antes do médio.
+- Algumas rotas alternativas chegam ao mesmo médio com quantidades diferentes de pequenos, criando custos de investimento diferentes.
+- Um atributo pode originar dois ou três galhos com destinos médios diferentes.
+- Alguns galhos podem originar ramificações secundárias.
+- Pontes entre atributos podem passar por pequenos e, excepcionalmente, por um médio no meio do percurso.
+- Pontes entre setores são exceções; a malha contínua de atributos é a estrutura que conecta o mapa.
+- A distribuição é orgânica: quantidades e formas não são fórmulas obrigatórias.
+
+### Estrutura da versão reconstruída
+
+- 125 nodos e 135 ligações.
+- 48 nodos de atributos na malha principal.
+- 17 nodos médios; 14 são destinos terminais (82,35%).
+- 1 componente conectado no grafo completo.
+- 1 componente na sub-rede formada exclusivamente por atributos.
+- 11 reconexões/ciclos.
+- 0 cruzamentos de ligações sem junção.
+- 0 ligações passando perto de nodo sem conexão.
+- 0 sobreposições de nodos.
+- 0 erros JavaScript nos testes de navegador.
+
+### Testes automatizados
+
+Playwright/Chromium passou em desktop e mobile. Foram verificados: auditoria geométrica e estrutural, pan, zoom, pinça de dois dedos, criação e conexão de nodos, exclusão, reinício e ausência de erros JavaScript.
+
+**Estado:** reconstrução estrutural validada nesta escala de protótipo. Continua sendo uma amostra de densidade moderada, não uma árvore completa com milhares de passivas. A tela permanece independente da interface de combate.
