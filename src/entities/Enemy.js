@@ -10,6 +10,10 @@ export class Enemy extends Phaser.GameObjects.Container {
     this.stateTimer = 0;
     this.attackImpact = false;
     this.attackDirection = 0;
+    this.attackElapsed = 0;
+    this.attackFrame = -1;
+    this.attackHitbox = null;
+    this.attackHitRegistered = false;
     this.walkClock = Math.random() * Math.PI * 2;
     this.baseSpriteY = 16;
 
@@ -85,19 +89,42 @@ export class Enemy extends Phaser.GameObjects.Container {
         this.state = 'strike';
         this.stateTimer = this.type.strikeDuration;
         this.attackImpact = false;
+        this.attackElapsed = 0;
+        this.attackFrame = -1;
+        this.attackHitbox = null;
+        this.attackHitRegistered = false;
         this.animationSystem?.play(this.sprite, 'ashen-brute', 'attack', this.attackDirection, 1);
       }
       return;
     }
 
     if (this.state === 'strike') {
-      // Janela de impacto sincronizada com o quadro 4 do golpe.
-      this.attackImpact = this.stateTimer <= this.type.impactWindow &&
-        this.stateTimer >= this.type.impactWindowEnd;
+      // O quadro da animação determina quando e onde existe a hitbox ofensiva.
+      this.attackElapsed += delta;
+      const fps = this.type.attackAnimationFps || 12;
+      this.attackFrame = Math.min(
+        Math.floor(this.attackElapsed / (1000 / fps)),
+        (this.type.attackAnimationFrames || 8) - 1
+      );
+      const hitbox = this.type.attackHitbox;
+      const offset = hitbox?.offsetByFrame?.[this.attackFrame];
+      const activeFrames = hitbox?.activeFrames || [];
+      this.attackImpact = !this.attackHitRegistered &&
+        activeFrames.includes(this.attackFrame) && Number.isFinite(offset);
+      if (this.attackImpact) {
+        this.attackHitbox = {
+          x: this.x + Math.cos(this.attackDirection) * offset,
+          y: this.y + Math.sin(this.attackDirection) * offset,
+          radius: hitbox.radius
+        };
+      } else {
+        this.attackHitbox = null;
+      }
       if (this.stateTimer <= 0) {
         this.state = 'recover';
         this.stateTimer = this.type.recovery;
         this.attackImpact = false;
+        this.attackHitbox = null;
         this.animationSystem?.idle(this.sprite, 'ashen-brute', this.attackDirection);
         if (this.sprite) this.sprite.setRotation(-0.08);
       }
