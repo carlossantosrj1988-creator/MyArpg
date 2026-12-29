@@ -40,7 +40,7 @@ function initial(){
  // atravessa dois nodos pequenos em série e chega a um atributo INT+DES mais alto.
  add('upper-link-a',925,105,'small','Ligação superior · pequeno 1',{role:'connector'});
  add('upper-link-b',1080,145,'small','Ligação superior · pequeno 2',{role:'connector'});
- link('int-5','upper-link-a',.48,'long');link('upper-link-a','upper-link-b',-.3,'long');link('upper-link-b','ides-6',.38,'long');
+ link('int-5','upper-link-a',.48,'long');link('upper-link-a','upper-link-b',-.3,'long');link('upper-link-b','ides-6',-.9,'long');
  // Ramo superior de INT: só começa depois dos dois primeiros nodos básicos.
  add('int-branch-a',748,245,'small','INT · rota curva 1');
  add('int-branch-b',700,207,'small','INT · rota curva 2');
@@ -103,10 +103,11 @@ function initial(){
  add('east-loop-f',1290,645,'small','Arco externo · pequeno 6');
  link('east-medium','east-loop-a',-.2);link('east-loop-a','east-loop-b',.15);link('east-loop-b','east-loop-c',-.2);link('east-loop-c','east-loop-d',.2);link('east-loop-d','east-loop-e',-.2);link('east-loop-e','east-loop-f',.2);link('east-loop-f','des-medium',-.2);
  // Arco inferior: aproxima as regiões FOR+DES e FOR sem cruzar a rota principal.
- add('south-loop-a',840,845,'small','Arco inferior · pequeno 1');
- add('south-loop-b',770,860,'small','Arco inferior · pequeno 2');
- add('south-loop-c',700,860,'small','Arco inferior · pequeno 3');
- link('fdes-medium','south-loop-a',.2);link('south-loop-a','south-loop-b',-.15);link('south-loop-b','south-loop-c',.15);link('south-loop-c','for-medium',-.2);
+ add('south-loop-a',880,880,'small','Arco inferior · pequeno 1');
+ add('south-loop-b',820,940,'small','Arco inferior · pequeno 2');
+ add('south-loop-c',720,950,'small','Arco inferior · pequeno 3');
+ add('south-loop-d',650,920,'small','Arco inferior · pequeno 4');
+ link('fdes-medium','south-loop-a',.2);link('south-loop-a','south-loop-b',-.15);link('south-loop-b','south-loop-c',.15);link('south-loop-c','south-loop-d',-.15);link('south-loop-d','for-medium',-.2);
  return{nodes:n,links:l};
 }
 function el(tag,attrs={},parent=world){const e=document.createElementNS(NS,tag);Object.entries(attrs).forEach(([k,v])=>e.setAttribute(k,v));parent.appendChild(e);return e}
