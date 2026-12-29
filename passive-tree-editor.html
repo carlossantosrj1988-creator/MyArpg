@@ -5,7 +5,7 @@
 
 #referencePanel{position:fixed;left:14px;bottom:14px;width:min(420px,calc(100vw - 28px));max-height:44vh;overflow:auto;z-index:6;border:1px solid #52698b;border-radius:10px;background:#091326f2;box-shadow:0 12px 36px #000b;color:#dceaff;font-size:11px}#referencePanel summary{cursor:pointer;padding:11px 13px;color:#f2d7a6;font-weight:750;letter-spacing:.7px;list-style:none}#referencePanel summary::-webkit-details-marker{display:none}#referenceBody{padding:0 13px 13px;line-height:1.55;color:#b7c9e2}#referenceBody h4{margin:10px 0 4px;color:#e9d5ad;font-size:11px}#referenceBody ul{padding-left:18px;margin:5px 0}#referenceBody img{display:block;width:100%;height:auto;border:1px solid #314565;border-radius:7px;margin:8px 0}#referenceBody a{color:#8fe5f1}#referenceBody .note{color:#91a8c7;font-size:10px}@media(max-width:700px){#referencePanel{left:8px;bottom:8px;width:min(330px,calc(100vw - 16px));max-height:37vh;font-size:10px}#referencePanel summary{padding:9px 10px}}
 </style></head><body><div id="app"><header><div class="brand"><div class="sigil">✧</div><div><strong>MY ARPG · ÁRVORE PASSIVA</strong><small>EDITOR INDEPENDENTE · PROTÓTIPO 01</small></div></div><div class="head-actions"><button class="btn" id="saveBtn">SALVAR</button><button class="btn" id="exportBtn">EXPORTAR</button></div></header>
-<main id="stage"><details id="referencePanel"><summary>REFERÊNCIA POE2 + NOSSO CONCEITO</summary><div id="referenceBody"><p><b>Referência visual:</b> observar a distribuição radial, a densidade, os grupos e a leitura das conexões — sem copiar a arte nem os efeitos do PoE2.</p><img src="https://assets.st-note.com/img/1765560176-6OajLRtCQ07k9NEpHuh5cSK4.png?fit=bounds&amp;height=2000&amp;quality=85&amp;width=2000" alt="Árvore completa de passivas do Path of Exile 2"><p class="note">Imagem: <a href="https://note.com/fre_d_/n/ncb7bb6cf8800" target="_blank" rel="noopener">referência visual da árvore completa</a>.</p><p><a href="https://www.poe2.dev/skill-tree" target="_blank" rel="noopener">Planner interativo PoE2 (árvore 1.0.1)</a> · <a href="https://pathofexile2.com/game/passive-skill-tree" target="_blank" rel="noopener">Site oficial do jogo</a> · <a href="PASSIVE_TREE_REFERENCE.md" target="_blank">Documento de referência</a></p><h4>Nosso conceito de conexão</h4><ul><li>O núcleo central tem seis saídas: INT, INT+DES, DES, FOR+DES, FOR e INT+FOR.</li><li>INT: nodos 1, 2 e 3 em sequência vertical. A partir do 3, o caminho principal continua e uma ramificação sobe por três nodos pequenos até um médio.</li><li>INT+DES: nodos 4, 5 e 6 em sequência nordeste. O nodo 7 é intermediário entre INT 2 e INT+DES 5: 2 → 7 → 5.</li><li>Uma ligação superior mais longa deve usar dois nodos pequenos intermediários antes de chegar ao nodo de atributo INT+DES.</li><li>Não ramificar nos dois primeiros nodos básicos de cada caminho principal. Depois, ramificações podem sair de nodos principais ou intermediários.</li><li>Rotas podem bifurcar, fazer curvas, convergir no mesmo nodo médio e oferecer caminhos alternativos de comprimentos diferentes.</li><li>Não impor quantidade fixa de nodos por direção nem repetir um molde. A geometria deve ser orgânica, densa e legível.</li><li>Nodo de atributo e passiva pequena têm o mesmo tamanho; nodo médio é maior. Conteúdos e bônus ainda não serão inventados.</li></ul><p class="note">Esta área é um guia de comparação permanente para o protótipo. A árvore será corrigida em ciclos; aparência semelhante não substitui validação das ligações reais.</p></div></details><svg id="canvas" viewBox="0 0 1600 1000" aria-label="Editor visual da árvore passiva"><defs><radialGradient id="space" cx="50%" cy="48%" r="70%"><stop offset="0" stop-color="#1b2a49"/><stop offset=".55" stop-color="#0c1730"/><stop offset="1" stop-color="#070c19"/></radialGradient><radialGradient id="nebula"><stop stop-color="#5c6eac" stop-opacity=".17"/><stop offset="1" stop-color="#5c6eac" stop-opacity="0"/></radialGradient><filter id="softGlow" x="-80%" y="-80%" width="260%" height="260%"><feGaussianBlur stdDeviation="3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter><filter id="strongGlow" x="-100%" y="-100%" width="300%" height="300%"><feGaussianBlur stdDeviation="7" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter><pattern id="stars" width="170" height="140" patternUnits="userSpaceOnUse"><circle cx="14" cy="22" r="1" fill="#a9dff5" opacity=".55"/><circle cx="88" cy="67" r=".8" fill="#f4d7a5" opacity=".5"/><circle cx="143" cy="119" r="1.2" fill="#a8a3ee" opacity=".42"/><circle cx="51" cy="111" r=".6" fill="#fff" opacity=".5"/></pattern></defs><rect width="1600" height="1000" fill="url(#space)"/><rect width="1600" height="1000" fill="url(#stars)" opacity=".8"/><g id="ambient"><ellipse cx="800" cy="500" rx="680" ry="430" fill="url(#nebula)"/><ellipse class="orbit" cx="800" cy="500" rx="570" ry="350" stroke="#5ad8ec"/><ellipse class="orbit" cx="800" cy="500" rx="650" ry="410" stroke="#b28df1" transform="rotate(-18 800 500)"/><ellipse class="orbit" cx="800" cy="500" rx="480" ry="300" stroke="#e8c18a" transform="rotate(22 800 500)"/></g><g id="world"></g></svg>
+<main id="stage"><details id="referencePanel"><summary>REFERÊNCIA POE2 + NOSSO CONCEITO</summary><div id="referenceBody"><p><b>Referência visual:</b> observar a distribuição radial, a densidade, os grupos e a leitura das conexões — sem copiar a arte nem os efeitos do PoE2.</p><img src="https://assets.st-note.com/img/1765560176-6OajLRtCQ07k9NEpHuh5cSK4.png?fit=bounds&amp;height=2000&amp;quality=85&amp;width=2000" alt="Árvore completa de passivas do Path of Exile 2"><p class="note">Imagem: <a href="https://note.com/fre_d_/n/ncb7bb6cf8800" target="_blank" rel="noopener">referência visual da árvore completa</a>.</p><p><a href="https://www.poe2.dev/skill-tree" target="_blank" rel="noopener">Planner interativo PoE2 (árvore 1.0.1)</a> · <a href="https://pathofexile2.com/game/passive-skill-tree" target="_blank" rel="noopener">Site oficial do jogo</a> · <a href="PASSIVE_TREE_REFERENCE.md" target="_blank">Documento de referência</a></p><h4>Nosso conceito de conexão</h4><ul><li>O núcleo central tem seis saídas: INT, INT+DES, DES, FOR+DES, FOR e INT+FOR.</li><li>INT: nodos 1, 2 e 3 em sequência vertical. A partir do 3, o caminho principal continua e uma ramificação sobe por três nodos pequenos até um médio.</li><li>INT+DES: nodos 4, 5 e 6 em sequência nordeste. O nodo 7 é intermediário entre INT 2 e INT+DES 5: 2 → 7 → 5.</li><li>Uma ligação superior mais longa deve usar dois nodos pequenos intermediários antes de chegar ao nodo de atributo INT+DES.</li><li>A rede principal é formada por nodos de atributos conectados entre si; ela atravessa e interliga os seis setores.</li><li>Ramificações saem principalmente de atributos. Nodos pequenos formam os galhos e nodos médios costumam ser destinos sem continuação.</li><li>Galhos variam entre dois, três ou quatro pequenos. Rotas alternativas podem chegar ao mesmo médio com custos diferentes.</li><li>Alguns galhos podem ligar dois atributos, inclusive passando por um médio; essas pontes são exceções, não a regra.</li><li>Uma origem ou um galho existente pode gerar duas ou três ramificações com destinos médios diferentes.</li><li>Nodo de atributo e passiva pequena têm o mesmo tamanho; nodo médio é maior. Conteúdos e bônus ainda não serão inventados.</li></ul><p class="note">Esta área é um guia de comparação permanente para o protótipo. A árvore será corrigida em ciclos; aparência semelhante não substitui validação das ligações reais.</p></div></details><svg id="canvas" viewBox="0 0 1600 1000" aria-label="Editor visual da árvore passiva"><defs><radialGradient id="space" cx="50%" cy="48%" r="70%"><stop offset="0" stop-color="#1b2a49"/><stop offset=".55" stop-color="#0c1730"/><stop offset="1" stop-color="#070c19"/></radialGradient><radialGradient id="nebula"><stop stop-color="#5c6eac" stop-opacity=".17"/><stop offset="1" stop-color="#5c6eac" stop-opacity="0"/></radialGradient><filter id="softGlow" x="-80%" y="-80%" width="260%" height="260%"><feGaussianBlur stdDeviation="3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter><filter id="strongGlow" x="-100%" y="-100%" width="300%" height="300%"><feGaussianBlur stdDeviation="7" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter><pattern id="stars" width="170" height="140" patternUnits="userSpaceOnUse"><circle cx="14" cy="22" r="1" fill="#a9dff5" opacity=".55"/><circle cx="88" cy="67" r=".8" fill="#f4d7a5" opacity=".5"/><circle cx="143" cy="119" r="1.2" fill="#a8a3ee" opacity=".42"/><circle cx="51" cy="111" r=".6" fill="#fff" opacity=".5"/></pattern></defs><rect width="1600" height="1000" fill="url(#space)"/><rect width="1600" height="1000" fill="url(#stars)" opacity=".8"/><g id="ambient"><ellipse cx="800" cy="500" rx="680" ry="430" fill="url(#nebula)"/><ellipse class="orbit" cx="800" cy="500" rx="570" ry="350" stroke="#5ad8ec"/><ellipse class="orbit" cx="800" cy="500" rx="650" ry="410" stroke="#b28df1" transform="rotate(-18 800 500)"/><ellipse class="orbit" cx="800" cy="500" rx="480" ry="300" stroke="#e8c18a" transform="rotate(22 800 500)"/></g><g id="world"></g></svg>
 <div id="toolbar"><div class="toolgroup"><button class="btn primary" id="addSmall">＋ NÓ PEQUENO</button><button class="btn primary" id="addMedium">＋ NÓ MÉDIO</button><button class="btn" id="connectBtn">CONECTAR</button><button class="btn" id="auditBtn">AUDITAR REDE</button></div><div class="toolgroup"><button class="btn" id="zoomIn">＋ ZOOM</button><button class="btn" id="zoomOut">－ ZOOM</button><button class="btn" id="fitBtn">CENTRALIZAR</button><button class="btn" id="resetBtn">REINICIAR</button></div></div>
 <aside id="inspector"><h3>ELEMENTO SELECIONADO</h3><div id="nodeName">Nenhum nodo</div><div id="nodeMeta">Selecione um nodo para inspecionar ou arraste-o para reorganizar a árvore.</div><div class="inspector-actions"><button class="btn" id="deleteBtn">EXCLUIR</button><button class="btn" id="clearSelect">DESMARCAR</button></div></aside><div class="hint" id="hint">Arraste o fundo para mover · use os botões para zoom · toque nos nodos para selecionar</div><div id="status">ALTERAÇÕES GUARDADAS NESTA SESSÃO</div></main></div>
 <script>
@@ -16,121 +16,93 @@ function initial(){
  const add=(id,x,y,type='small',label='',meta={})=>{const v={id:id||'n'+(++serial),x,y,type,label:label||({attribute:'Atributo',small:'Passiva pequena',medium:'Passiva média',core:'Núcleo'}[type]),...meta};n.push(v);return v.id};
  const link=(a,b,curve=0,kind='normal')=>l.push({a,b,curve,kind});
  const core=add('core',800,500,'core','Núcleo central');
- const paths=[
-  {name:'INT',points:[[800,420],[800,350],[800,280],[800,210],[800,140],[800,70]]},
-  {name:'INT + DES',points:[[870,460],[940,420],[1010,380],[1085,325],[1160,270],[1235,215]]},
-  {name:'DES',points:[[930,500],[1000,510],[1075,530],[1150,565],[1225,610]]},
-  {name:'FOR + DES',points:[[870,540],[940,585],[1010,640],[1080,700]]},
-  {name:'FOR',points:[[800,580],[800,660],[790,740],[760,820],[720,900]]},
-  {name:'INT + FOR',points:[[730,540],[660,585],[590,630],[520,675]]}
+ const polar=(r,deg)=>{const a=deg*Math.PI/180;return{x:800+Math.cos(a)*r,y:500+Math.sin(a)*r}};
+ const directions=[
+  {name:'INT',prefix:'int',angle:-90},
+  {name:'INT + DES',prefix:'ides',angle:-30},
+  {name:'DES',prefix:'des',angle:30},
+  {name:'FOR + DES',prefix:'fdes',angle:90},
+  {name:'FOR',prefix:'for',angle:150},
+  {name:'INT + FOR',prefix:'ifor',angle:210}
  ];
  const main={};
- paths.forEach((p,pi)=>{
-  let prev=core;main[p.name]=[];
-  p.points.forEach((pt,i)=>{
-   const id=['int','ides','des','fdes','for','ifor'][pi]+'-'+(i+1);
-   const v=add(id,pt[0],pt[1],'attribute',p.name+' · '+(i+1),{role:'main',path:p.name,order:i+1});
-   link(prev,v,((i+pi)%2===0?.12:-.12));prev=v;main[p.name].push(id);
+ // Rede principal: seis caminhos de atributos, conectados por um anel contínuo
+ // composto exclusivamente por nodos de atributos.
+ directions.forEach((p,pi)=>{
+  main[p.name]=[];
+  let prev=core;
+  [85,125,165,205,245,285].forEach((r,i)=>{
+   const pos=polar(r,p.angle),id=p.prefix+'-'+(i+1);
+   add(id,pos.x,pos.y,'attribute',p.name+' · '+(i+1),{role:'main',path:p.name,order:i+1});
+   link(prev,id,((i+pi)%2===0?.035:-.035));prev=id;main[p.name].push(id);
   });
  });
- // Nó 7: ponte explícita entre o segundo nodo INT e o segundo nodo INT+DES.
- add('bridge-7',870,382,'small','Nó 7 · ligação INT / INT + DES',{role:'bridge'});
- link('int-2','bridge-7',.42,'bridge');link('bridge-7','ides-2',-.42,'bridge');
- // Rota superior longa: sai do segundo dos três nodos novos acima de INT 3,
- // atravessa dois nodos pequenos em série e chega a um atributo INT+DES mais alto.
- add('upper-link-a',925,105,'small','Ligação superior · pequeno 1',{role:'connector'});
- add('upper-link-b',1080,145,'small','Ligação superior · pequeno 2',{role:'connector'});
- link('int-5','upper-link-a',.48,'long');link('upper-link-a','upper-link-b',-.3,'long');link('upper-link-b','ides-6',-.9,'long');
- // Ramo superior de INT: só começa depois dos dois primeiros nodos básicos.
- add('int-branch-a',748,245,'small','INT · rota curva 1');
- add('int-branch-b',700,207,'small','INT · rota curva 2');
- add('int-branch-c',655,174,'small','INT · rota curva 3');
- add('int-branch-medium',600,145,'medium','INT · passiva média');
- link('int-3','int-branch-a',.7);link('int-branch-a','int-branch-b',-.35);link('int-branch-b','int-branch-c',.4);link('int-branch-c','int-branch-medium',-.25);
- // Rota alternativa de INT+DES, iniciada depois do terceiro atributo.
- add('ides-branch-a',1050,270,'small','INT + DES · rota alternativa 1');
- add('ides-branch-b',1090,225,'small','INT + DES · rota alternativa 2');
- add('ides-branch-medium',1145,190,'medium','INT + DES · passiva média');
- link('ides-3','ides-branch-a',-.45);link('ides-branch-a','ides-branch-b',.3);link('ides-branch-b','ides-branch-medium',-.2);
- // Convergência oeste: duas rotas independentes chegam ao mesmo nodo médio.
- add('west-int-a',720,315,'small','Rota oeste · INT');
- add('west-int-b',660,350,'small','Rota oeste · INT');
- add('west-ifor-a',555,535,'small','Rota oeste · INT + FOR');
- add('west-ifor-b',540,455,'small','Rota oeste · INT + FOR');
- add('west-medium',575,385,'medium','Convergência oeste · passiva média');
- link('int-3','west-int-a',-.3);link('west-int-a','west-int-b',.2);link('west-int-b','west-medium',-.25);
- link('ifor-3','west-ifor-a',.35);link('west-ifor-a','west-ifor-b',-.25);link('west-ifor-b','west-medium',.3);
- // Convergência leste: duas rotas chegam ao mesmo nodo médio, sem cruzamento fictício.
- add('east-ides-a',1050,410,'small','Rota leste · INT + DES');
- add('east-ides-b',1090,435,'small','Rota leste · INT + DES');
- add('east-des-a',1105,505,'small','Rota leste · DES');
- add('east-des-b',1145,480,'small','Rota leste · DES');
- add('east-medium',1120,455,'medium','Convergência leste · passiva média');
- link('ides-3','east-ides-a',.25);link('east-ides-a','east-ides-b',-.2);link('east-ides-b','east-medium',.15);
- link('des-3','east-des-a',-.25);link('east-des-a','east-des-b',.2);link('east-des-b','east-medium',-.15);
- // Ramificações adicionais em FOR, FOR+DES e DES; todas partem após os dois primeiros atributos.
- add('des-a',1135,625,'small','DES · rota alternativa 1');add('des-b',1175,660,'small','DES · rota alternativa 2');add('des-medium',1230,680,'medium','DES · passiva média');
- link('des-4','des-a',.25);link('des-a','des-b',-.2);link('des-b','des-medium',.2);
- add('fdes-a',990,700,'small','FOR + DES · rota alternativa 1');add('fdes-b',955,750,'small','FOR + DES · rota alternativa 2');add('fdes-medium',910,790,'medium','FOR + DES · passiva média');
- link('fdes-3','fdes-a',-.3);link('fdes-a','fdes-b',.25);link('fdes-b','fdes-medium',-.2);
- add('for-a',735,765,'small','FOR · rota alternativa 1');add('for-b',690,790,'small','FOR · rota alternativa 2');add('for-c',650,825,'small','FOR · rota alternativa 3');add('for-medium',600,855,'medium','FOR · passiva média');
- link('for-3','for-a',.35);link('for-a','for-b',-.25);link('for-b','for-c',.3);link('for-c','for-medium',-.2);
- // Alternativa longa em INT+FOR, com quatro pequenos antes do nodo médio.
- add('ifor-a',480,620,'small','INT + FOR · rota longa 1');add('ifor-b',435,595,'small','INT + FOR · rota longa 2');add('ifor-c',390,570,'small','INT + FOR · rota longa 3');add('ifor-d',345,535,'small','INT + FOR · rota longa 4');add('ifor-medium',295,500,'medium','INT + FOR · passiva média');
- link('ifor-3','ifor-a',-.25);link('ifor-a','ifor-b',.2);link('ifor-b','ifor-c',-.2);link('ifor-c','ifor-d',.25);link('ifor-d','ifor-medium',-.2);
- // Rota que nasce no nodo intermediário 7 e se reconecta ao grupo INT+DES.
- add('bridge-branch-a',895,325,'small','Nó 7 · ramificação 1');
- add('bridge-branch-b',940,285,'small','Nó 7 · ramificação 2');
- add('bridge-branch-medium',990,250,'medium','Nó 7 · convergência média');
- add('bridge-branch-join',1040,245,'small','Nó 7 · reconexão');
- link('bridge-7','bridge-branch-a',-.35);link('bridge-branch-a','bridge-branch-b',.2);link('bridge-branch-b','bridge-branch-medium',-.2);link('bridge-branch-medium','bridge-branch-join',.15);link('bridge-branch-join','ides-branch-a',-.2);
- // Arco superior alternativo: fecha um circuito entre a ramificação INT e a ligação longa.
- add('north-loop-a',675,85,'small','Arco superior · pequeno 1');
- add('north-loop-b',770,45,'small','Arco superior · pequeno 2');
- add('north-loop-c',870,55,'small','Arco superior · pequeno 3');
- link('int-branch-medium','north-loop-a',-.25);link('north-loop-a','north-loop-b',.2);link('north-loop-b','north-loop-c',-.2);link('north-loop-c','upper-link-a',.25);
- // Arco oeste: conecta a rota longa INT+FOR ao grupo de convergência oeste.
- add('west-loop-a',360,430,'small','Arco oeste · pequeno 1');
- add('west-loop-b',430,405,'small','Arco oeste · pequeno 2');
- add('west-loop-c',500,390,'small','Arco oeste · pequeno 3');
- link('ifor-medium','west-loop-a',-.2);link('west-loop-a','west-loop-b',.15);link('west-loop-b','west-loop-c',-.15);link('west-loop-c','west-medium',.2);
- // Grande arco externo do lado direito: rota alternativa entre a convergência leste e DES.
- add('east-loop-a',1190,420,'small','Arco externo · pequeno 1');
- add('east-loop-b',1265,410,'small','Arco externo · pequeno 2');
- add('east-loop-c',1330,455,'small','Arco externo · pequeno 3');
- add('east-loop-d',1360,525,'small','Arco externo · pequeno 4');
- add('east-loop-e',1340,595,'small','Arco externo · pequeno 5');
- add('east-loop-f',1290,645,'small','Arco externo · pequeno 6');
- link('east-medium','east-loop-a',-.2);link('east-loop-a','east-loop-b',.15);link('east-loop-b','east-loop-c',-.2);link('east-loop-c','east-loop-d',.2);link('east-loop-d','east-loop-e',-.2);link('east-loop-e','east-loop-f',.2);link('east-loop-f','des-medium',-.2);
- // Arco inferior: aproxima as regiões FOR+DES e FOR sem cruzar a rota principal.
- add('south-loop-a',880,880,'small','Arco inferior · pequeno 1');
- add('south-loop-b',820,940,'small','Arco inferior · pequeno 2');
- add('south-loop-c',720,950,'small','Arco inferior · pequeno 3');
- add('south-loop-d',650,920,'small','Arco inferior · pequeno 4');
- link('fdes-medium','south-loop-a',.2);link('south-loop-a','south-loop-b',-.15);link('south-loop-b','south-loop-c',.15);link('south-loop-c','south-loop-d',-.15);link('south-loop-d','for-medium',-.2);
- // Circuito noroeste: une o grupo de INT ao conjunto de convergência oeste.
- add('nw-loop-a',505,185,'small','Circuito noroeste · pequeno 1');
- add('nw-loop-b',465,245,'small','Circuito noroeste · pequeno 2');
- add('nw-loop-c',480,310,'small','Circuito noroeste · pequeno 3');
- add('nw-loop-d',525,350,'small','Circuito noroeste · pequeno 4');
- link('int-branch-medium','nw-loop-a',-.2);link('nw-loop-a','nw-loop-b',.15);link('nw-loop-b','nw-loop-c',-.15);link('nw-loop-c','nw-loop-d',.2);link('nw-loop-d','west-medium',-.2);
- // Circuito sudoeste: aproxima INT+FOR de FOR por uma rota externa com vários passos.
- add('sw-loop-a',300,610,'small','Circuito sudoeste · pequeno 1');
- add('sw-loop-b',350,710,'small','Circuito sudoeste · pequeno 2');
- add('sw-loop-c',430,790,'small','Circuito sudoeste · pequeno 3');
- add('sw-loop-d',520,835,'small','Circuito sudoeste · pequeno 4');
- link('ifor-medium','sw-loop-a',.2);link('sw-loop-a','sw-loop-b',-.15);link('sw-loop-b','sw-loop-c',.15);link('sw-loop-c','sw-loop-d',-.15);link('sw-loop-d','for-medium',.2);
- // Circuito inferior direito: liga os grupos FOR+DES e DES por uma rota própria.
- add('se-loop-a',990,820,'small','Circuito sudeste · pequeno 1');
- add('se-loop-b',1080,830,'small','Circuito sudeste · pequeno 2');
- add('se-loop-c',1160,780,'small','Circuito sudeste · pequeno 3');
- link('fdes-medium','se-loop-a',-.15);link('se-loop-a','se-loop-b',.15);link('se-loop-b','se-loop-c',-.2);link('se-loop-c','des-medium',.2);
- // Ramificação externa superior de INT+DES, com saída depois dos dois nodos iniciais.
- add('ides-outer-a',1170,360,'small','INT + DES · ramo externo 1');
- add('ides-outer-b',1260,360,'small','INT + DES · ramo externo 2');
- add('ides-outer-c',1350,330,'small','INT + DES · ramo externo 3');
- add('ides-outer-medium',1430,280,'medium','INT + DES · passiva média externa');
- link('ides-4','ides-outer-a',.2);link('ides-outer-a','ides-outer-b',-.15);link('ides-outer-b','ides-outer-c',.15);link('ides-outer-c','ides-outer-medium',-.2);
+ directions.forEach((p,pi)=>{
+  const next=directions[(pi+1)%directions.length];
+  let prev=p.prefix+'-6';
+  for(let step=1;step<=5;step++){
+   const angle=p.angle+step*10,pos=polar(285,angle),id='attribute-ring-'+pi+'-'+step;
+   add(id,pos.x,pos.y,'attribute','Rede de atributos · '+(pi+1)+'.'+step,{role:'attribute-network',path:'Rede de atributos'});
+   link(prev,id,step%2===0?.025:-.025,'attribute-network');prev=id;
+  }
+  link(prev,next.prefix+'-6',0,'attribute-network');
+ });
+ // Ponte curta especial preservada entre INT 2 e INT + DES 5 (antigo nodo 7).
+ const b7a=n.find(v=>v.id==='int-2'),b7b=n.find(v=>v.id==='ides-2');
+ add('bridge-7',(b7a.x+b7b.x)/2,(b7a.y+b7b.y)/2,'small','Ponte 7 · INT / INT + DES',{role:'attribute-bridge'});
+ link('int-2','bridge-7',.08,'bridge');link('bridge-7','ides-2',-.08,'bridge');
+ // Ligação superior preservada: dois pequenos intermediários reais entre atributos.
+ const upperA=polar(245,-72),upperB=polar(265,-49);
+ add('upper-link-a',upperA.x,upperA.y,'small','Ligação superior · pequeno 1',{role:'connector'});
+ add('upper-link-b',upperB.x,upperB.y,'small','Ligação superior · pequeno 2',{role:'connector'});
+ link('int-5','upper-link-a',.06,'long');link('upper-link-a','upper-link-b',-.04,'long');link('upper-link-b','ides-6',.04,'long');
+ // Uma ponte mais longa e rara: atributo → pequenos → médio → pequenos → atributo.
+ const bridgeFrom=n.find(v=>v.id==='int-4'),bridgeTo=n.find(v=>v.id==='ides-4');
+ const bridgeIds=[];
+ for(let i=1;i<=5;i++){
+  const t=i/6,x=bridgeFrom.x+(bridgeTo.x-bridgeFrom.x)*t,y=bridgeFrom.y+(bridgeTo.y-bridgeFrom.y)*t;
+  const id='attribute-cross-'+i,type=i===3?'medium':'small';
+  add(id,x,y,type,i===3?'Ponte entre atributos · médio':'Ponte entre atributos · pequeno '+(i<3?i:i-3),{role:'attribute-crossing'});
+  bridgeIds.push(id);
+ }
+ let last='int-4';bridgeIds.forEach(id=>{link(last,id,0,'attribute-bridge');last=id});link(last,'ides-4',0,'attribute-bridge');
+ // Galhos periféricos: três destinos por setor. Cada ramo termina em um médio.
+ // Dois setores possuem uma convergência alternativa curta/longa; as demais frutas são terminais.
+ directions.forEach((p,pi)=>{
+  const anchorId=p.prefix+'-6',anchorAngle=p.angle;
+  const special=(pi===0||pi===3);
+  const specs=special?
+   [{offset:-20,count:2,join:'fruit-shared-'+pi},{offset:20,count:3,join:'fruit-shared-'+pi},{offset:34,count:4,join:null}]:
+   [{offset:-20,count:2,join:null},{offset:0,count:3,join:null},{offset:20,count:4,join:null}];
+  specs.forEach((spec,bi)=>{
+   const angle=anchorAngle+spec.offset,mediumId=spec.join||('fruit-'+pi+'-'+bi);
+   let previous=anchorId;
+   for(let k=1;k<=spec.count;k++){
+    const pos=polar(285+38*k,angle),id='branch-'+pi+'-'+bi+'-small-'+k;
+    add(id,pos.x,pos.y,'small',p.name+' · galho '+(bi+1)+' · pequeno '+k,{role:'branch-small',path:p.name,branch:'branch-'+pi+'-'+bi});
+    link(previous,id,(k+bi)%2===0?.025:-.025,'branch');previous=id;
+   }
+   if(!n.some(v=>v.id===mediumId)){
+    const r=spec.join?437:285+38*(spec.count+1),pos=polar(r,anchorAngle);
+    add(mediumId,pos.x,pos.y,'medium',p.name+' · destino médio '+(bi+1),{role:'branch-medium',path:p.name});
+   }
+   link(previous,mediumId,0,'branch-end');
+  });
+ });
+ // Algumas extremidades têm uma segunda ramificação nascida de um pequeno já existente.
+ // Ela cria outro destino sem transformar o médio original em passagem.
+ [1,4].forEach((pi)=>{
+  const sourceId='branch-'+pi+'-1-small-2',source=n.find(v=>v.id===sourceId),angle=directions[pi].angle+14;
+  let previous=sourceId;
+  for(let k=1;k<=2;k++){
+   const pos=polar(285+38*(2+k),angle),id='nested-'+pi+'-small-'+k;
+   add(id,pos.x,pos.y,'small',directions[pi].name+' · galho secundário · pequeno '+k,{role:'nested-branch-small',path:directions[pi].name});
+   link(previous,id,k===1?.035:-.035,'nested-branch');previous=id;
+  }
+  const pos=polar(475,angle),mid='nested-'+pi+'-medium';
+  add(mid,pos.x,pos.y,'medium',directions[pi].name+' · destino secundário',{role:'branch-medium',path:directions[pi].name});
+  link(previous,mid,0,'branch-end');
+ });
  return{nodes:n,links:l};
 }
 function el(tag,attrs={},parent=world){const e=document.createElementNS(NS,tag);Object.entries(attrs).forEach(([k,v])=>e.setAttribute(k,v));parent.appendChild(e);return e}
@@ -160,6 +132,17 @@ function auditGraph(){
  const deadSmall=nodes.filter(n=>n.type==='small'&&degree.get(n.id)===1).map(n=>n.id);
  const protectedNodes=nodes.filter(n=>n.role==='main'&&n.order<=2);
  protectedNodes.forEach(n=>{const expected=(n.order===2&&(n.id==='int-2'||n.id==='ides-2'))?3:2;if(degree.get(n.id)!==expected)errors.push('Ramificação indevida ou ligação ausente em '+n.id+' (grau '+degree.get(n.id)+', esperado '+expected+').')});
+ // A rede formada apenas por atributos também precisa ser contínua.
+ const attrs=nodes.filter(n=>n.type==='attribute'),attrIds=new Set(attrs.map(n=>n.id)),attrAdj=new Map(attrs.map(n=>[n.id,[]]));
+ links.forEach(e=>{if(attrIds.has(e.a)&&attrIds.has(e.b)){attrAdj.get(e.a).push(e.b);attrAdj.get(e.b).push(e.a)}});
+ const attrSeen=new Set(),attrStack=attrs.length?[attrs[0].id]:[];while(attrStack.length){const id=attrStack.pop();if(attrSeen.has(id))continue;attrSeen.add(id);(attrAdj.get(id)||[]).forEach(v=>{if(!attrSeen.has(v))attrStack.push(v)})}
+ const attributeComponents=attrs.length&&attrSeen.size===attrs.length?1:2;
+ if(attributeComponents!==1)errors.push('A rede de atributos não está totalmente conectada.');
+ const mediums=nodes.filter(n=>n.type==='medium'),terminalMediums=mediums.filter(n=>degree.get(n.id)===1);
+ const terminalMediumRatio=mediums.length?terminalMediums.length/mediums.length:0;
+ if(terminalMediumRatio<.7)errors.push('Menos de 70% dos nodos médios são destinos terminais.');
+ const attributeWithoutAttributeNeighbor=attrs.filter(n=>(attrAdj.get(n.id)||[]).length===0).map(n=>n.id);
+ if(attributeWithoutAttributeNeighbor.length)errors.push('Atributos sem ligação direta com outro atributo: '+attributeWithoutAttributeNeighbor.join(', ')+'.');
  if(components!==1)errors.push('A rede tem '+components+' componentes; deveria haver apenas uma.');
  if(missing)errors.push(missing+' ligação(ões) com extremidade inexistente.');
  if(duplicates)errors.push(duplicates+' ligação(ões) duplicadas.');
@@ -195,7 +178,7 @@ function auditGraph(){
  document.getElementById('nodeName').textContent=ok?'Rede conectada':'Auditoria encontrou problemas';
  document.getElementById('nodeMeta').textContent=summary+(errors.length?'\\n'+errors.join(' '):' · Sem nodos isolados, sobreposições, cruzamentos, passagens falsas ou ramificações prematuras.');
  document.getElementById('status').textContent='AUDITORIA: '+(ok?'ESTRUTURA CONECTADA':'REVISAR '+errors.length+' PONTO(S)');
- return{ok,nodes:nodes.length,links:links.length,components,cycles,crossings,crossingPairs,nearMisses,nearMissPairs,overlaps,overlapPairs,errors};
+ return{ok,nodes:nodes.length,links:links.length,components,cycles,attributeComponents,attributes:attrs.length,mediums:mediums.length,terminalMediums:terminalMediums.length,terminalMediumRatio,crossings,crossingPairs,nearMisses,nearMissPairs,overlaps,overlapPairs,errors};
 }
 function exportTree(){const b=new Blob([JSON.stringify({version:1,nodes,links},null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='myarpg-arvore-passiva.json';a.click();URL.revokeObjectURL(a.href)}
 function del(){if(!selected)return;nodes=nodes.filter(n=>n.id!==selected.id);links=links.filter(l=>l.a!==selected.id&&l.b!==selected.id);selected=null;inspector();render();save()}
