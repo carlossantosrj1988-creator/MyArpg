@@ -70,7 +70,9 @@ function initial(){
   const special=(pi===0||pi===3);
   const specs=special?
    [{offset:-20,count:2,join:'fruit-shared-'+pi},{offset:20,count:3,join:'fruit-shared-'+pi},{offset:34,count:4,join:null}]:
-   [{offset:-20,count:2,join:null},{offset:0,count:3,join:null},{offset:20,count:4,join:null}];
+   (pi===1?
+    [{offset:-20,count:2,join:null},{offset:20,count:3,join:null}]:
+    [{offset:-20,count:2,join:null},{offset:0,count:3,join:null},{offset:20,count:4,join:null}]);
   specs.forEach((spec,bi)=>{
    const angle=anchorAngle+spec.offset,mediumId=spec.join||('fruit-'+pi+'-'+bi);
    let previous=anchorId;
@@ -88,8 +90,8 @@ function initial(){
  });
  // Algumas extremidades têm uma segunda ramificação nascida de um pequeno já existente.
  // Ela cria outro destino sem transformar o médio original em passagem.
- [1,4].forEach((pi)=>{
-  const sourceId='branch-'+pi+'-1-small-2',source=n.find(v=>v.id===sourceId),angle=directions[pi].angle-70;
+ [1].forEach((pi)=>{
+  const sourceId='branch-'+pi+'-1-small-2',source=n.find(v=>v.id===sourceId),angle=directions[pi].angle+30;
   let previous=sourceId;
   for(let k=1;k<=2;k++){
    const pos=polar(285+38*(2+k),angle),id='nested-'+pi+'-small-'+k;
