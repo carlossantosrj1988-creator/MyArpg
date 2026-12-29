@@ -62,7 +62,9 @@ def light(name,loc,power,size):
     o.data.energy=power; o.data.shape="DISK"; o.data.size=size
     o.rotation_euler=(-o.location).to_track_quat("-Z","Y").to_euler()
 light("Key softbox",(1,-5,7),850,5); light("Rim light",(-4,2,5),1100,4)
-scene=bpy.context.scene; scene.render.engine="BLENDER_EEVEE_NEXT"
+scene=bpy.context.scene
+engine_items={item.identifier for item in bpy.types.RenderSettings.bl_rna.properties["engine"].enum_items}
+scene.render.engine="BLENDER_EEVEE_NEXT" if "BLENDER_EEVEE_NEXT" in engine_items else "BLENDER_EEVEE"
 scene.render.resolution_x=128; scene.render.resolution_y=160; scene.render.resolution_percentage=100
 scene.render.image_settings.file_format="PNG"; scene.render.image_settings.color_mode="RGBA"
 scene.render.film_transparent=True; scene.render.fps=12; scene.world.color=(.08,.08,.08)
@@ -86,10 +88,6 @@ def animate(action,frames):
         for f,swing,lean in ((1,0,0),(3,-.45,.18),(5,-1.35,-.12),(7,-.35,.12),(9,.25,0),(11,0,0)):
             key(arms[1],f,rot=(swing,0,0)); key(torso,f,(0,0,1.75),(lean,0,0))
             key(head,f,(0,0,2.55),(-lean*.5,0,0))
-    for o in [root,torso,head,*arms,*legs]:
-        if o.animation_data and o.animation_data.action:
-            for fc in o.animation_data.action.fcurves:
-                for kp in fc.keyframe_points: kp.interpolation="BEZIER"
 
 actions={"idle":[1,3,5,7,9,11],"walk":[1,3,5,7,9,11],"attack":[1,3,5,7,9,11]}
 for action,frames in actions.items():
