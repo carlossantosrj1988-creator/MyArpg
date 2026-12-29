@@ -323,7 +323,7 @@ index.html, css/style.css
 src/main.js
 src/config/    constants, gameConfig, skills, enemies, health, attributes, energyShield, regeneration, potions
 src/scenes/    Menu, Game, UI (sobreposta), GameOver
-src/systems/   Input, Camera, Map, Enemy, Combat, Skill, PlayerLife, EnergyShield, Regeneration
+src/systems/   Input, Camera, Map, Enemy, Combat, Skill, PlayerLife, EnergyShield, Regeneration, Potion
 src/entities/  Player, PlayerStats, Enemy, Projectile, Health
 src/skills/    projectileSkill
 src/ui/        VirtualJoystick, TapToggle, HealthBar
