@@ -8,7 +8,8 @@ export const ENEMY_TYPES = {
     moreAttackSpeed: [],
     attackAnimationDurationMs: 1000,
     attackAnimationFrames: 8,
-    attackHitbox: { activeProgress: [0.5, 0.75], offsetStart: 38, offsetEnd: 44, radius: 16 }
+    // Segmento estreito à frente do monstro: não é uma área circular ao redor dele.
+    attackHitbox: { activeProgress: [0.5, 0.75], offsetStart: 18, offsetEnd: 38, halfWidth: 8 }
   }
 };
 export const ENEMY_SPAWN = { types: ['grunt'], distance: 420, respawnDelay: 2000 };
