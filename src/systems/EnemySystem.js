@@ -63,10 +63,19 @@ export class EnemySystem {
   }
 
   findTouching(x, y, radius) {
-    return this.group.getChildren().find(enemy =>
-      enemy.attackImpact &&
-      Math.hypot(enemy.x - x, enemy.y - y) <= enemy.type.radius + radius + 14
-    );
+    for (const enemy of this.group.getChildren()) {
+      const hitbox = enemy.attackHitbox;
+      if (!enemy.attackImpact || enemy.attackHitRegistered || !hitbox) continue;
+      const distance = Math.hypot(hitbox.x - x, hitbox.y - y);
+      if (distance <= hitbox.radius + radius) {
+        // Um mesmo golpe só pode acertar uma vez, mesmo que a hitbox dure vários quadros.
+        enemy.attackHitRegistered = true;
+        enemy.attackImpact = false;
+        enemy.attackHitbox = null;
+        return enemy;
+      }
+    }
+    return null;
   }
 
   kill(enemy) {
