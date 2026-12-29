@@ -1,11 +1,12 @@
-// Primeira camada visual da árvore radial. A seleção é apenas informativa:
-// pontos, custos e aplicação de modificadores serão conectados quando forem definidos.
+// Tela visual da árvore radial. A seleção é apenas informativa; pontos e bônus ficam para etapa futura.
+// O fundo é procedural e animado para manter a identidade viva sem depender de vídeo ou asset externo.
 export class PassiveTreePanel {
   constructor(scene, onClose) {
     this.scene = scene;
     this.onClose = onClose;
     this.visible = false;
     this.selected = null;
+    this.ambientParticles = [];
     this.root = scene.add.container(0, 0).setScrollFactor(0).setDepth(240);
     this.layout = () => this.render();
     scene.scale.on('resize', this.layout);
@@ -76,9 +77,10 @@ export class PassiveTreePanel {
     const scale = maxRadius / 270;
     const s = (n) => n * scale;
 
-    this.add(this.scene.add.rectangle(0, 0, width, height, 0x050b13, 0.97)
+    this.add(this.scene.add.rectangle(0, 0, width, height, 0x050b13, 0.90)
       .setOrigin(0).setInteractive());
-    this.add(this.scene.add.rectangle(center.x, center.y, width - 12, height - 12, 0x101e2b, 0.98)
+    this.createLivingBackground(width, height, center);
+    this.add(this.scene.add.rectangle(center.x, center.y, width - 12, height - 12, 0x101e2b, 0.72)
       .setStrokeStyle(2, 0x617f96, 0.9));
     this.text(center.x, 19, 'ÁRVORE DE PASSIVAS', {
       fontSize: compact ? '15px' : '19px', color: '#ffd477', fontStyle: 'bold'
@@ -190,6 +192,41 @@ export class PassiveTreePanel {
     if (this.selected) this.select(this.selected);
   }
 
+  createLivingBackground(width, height, center) {
+    // Núcleos difusos de cor dão profundidade; partículas atravessam a tela em ritmos diferentes.
+    const nebulae = [
+      { x: width * 0.18, y: height * 0.28, radius: Math.max(width, height) * 0.34, color: 0x5426a8, alpha: 0.10 },
+      { x: width * 0.82, y: height * 0.68, radius: Math.max(width, height) * 0.38, color: 0x087b9b, alpha: 0.09 },
+      { x: center.x, y: center.y, radius: Math.max(width, height) * 0.25, color: 0x9a3d9e, alpha: 0.055 }
+    ];
+    nebulae.forEach((n) => this.add(this.scene.add.circle(n.x, n.y, n.radius, n.color, n.alpha)));
+
+    const colors = [0x5deaff, 0xb66cff, 0xffc65c, 0x58ffcf, 0xff6fcf];
+    const count = Math.max(34, Math.min(76, Math.floor(width * height / 8500)));
+    for (let i = 0; i < count; i++) {
+      const x = Math.random() * width;
+      const y = Math.random() * height;
+      const radius = 0.7 + Math.random() * 1.8;
+      const color = colors[i % colors.length];
+      const halo = this.add(this.scene.add.circle(x, y, radius * 3.2, color, 0.10));
+      const dot = this.add(this.scene.add.circle(x, y, radius, color, 0.65));
+      this.ambientParticles.push({
+        halo, dot, x, y, radius,
+        vx: (Math.random() - 0.5) * (5 + Math.random() * 12),
+        vy: -3 - Math.random() * 10,
+        phase: Math.random() * Math.PI * 2,
+        speed: 0.7 + Math.random() * 1.8
+      });
+    }
+
+    // Fios de energia orbitais discretos atrás da árvore.
+    const orbit = this.add(this.scene.add.graphics());
+    [0.31, 0.39, 0.47].forEach((factor, index) => {
+      orbit.lineStyle(1, [0x6d43c7, 0x1e9bb0, 0xb45cba][index], 0.18);
+      orbit.strokeEllipse(center.x, center.y, width * factor * 2, height * factor * 1.45);
+    });
+  }
+
   show() {
     this.visible = true;
     this.root.setVisible(true);
@@ -203,5 +240,21 @@ export class PassiveTreePanel {
     this.onClose?.();
   }
 
-  update() {}
+  update(time, delta) {
+    if (!this.visible || !this.ambientParticles.length) return;
+    const dt = Math.min((delta || 16) / 1000, 0.05);
+    const width = this.scene.scale.width;
+    const height = this.scene.scale.height;
+    const now = (time ?? this.scene.time.now) / 1000;
+    for (const p of this.ambientParticles) {
+      p.x += p.vx * dt;
+      p.y += p.vy * dt;
+      if (p.y < -8) { p.y = height + 8; p.x = Math.random() * width; }
+      if (p.x < -8) p.x = width + 8;
+      if (p.x > width + 8) p.x = -8;
+      const pulse = 0.45 + (Math.sin(now * p.speed + p.phase) + 1) * 0.25;
+      p.dot.setPosition(p.x, p.y).setAlpha(pulse).setScale(0.85 + pulse * 0.25);
+      p.halo.setPosition(p.x, p.y).setAlpha(pulse * 0.13);
+    }
+  }
 }
