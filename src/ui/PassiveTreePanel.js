@@ -69,6 +69,7 @@ export class PassiveTreePanel {
   render() {
     if (!this.root || !this.scene) return;
     this.root.removeAll(true);
+    this.ambientParticles = [];
     const width = this.scene.scale.width;
     const height = this.scene.scale.height;
     const compact = width < 560;
