@@ -14,8 +14,8 @@ export class StatusPanel {
       fontFamily: 'sans-serif', fontSize: '18px', fontStyle: 'bold', color: '#f2b441'
     }).setOrigin(0.5).setScrollFactor(0).setDepth(202);
     this.left = scene.add.text(0, 0, '', {
-      fontFamily: 'monospace', fontSize: '10px', color: '#e5edf5',
-      lineSpacing: 2, wordWrap: { width: 300 }
+      fontFamily: 'monospace', fontSize: '9px', color: '#e5edf5',
+      lineSpacing: 1, wordWrap: { width: 300 }
     }).setScrollFactor(0).setDepth(202);
     this.right = scene.add.text(0, 0, '', {
       fontFamily: 'monospace', fontSize: '10px', color: '#e5edf5',
@@ -43,6 +43,8 @@ export class StatusPanel {
     const v = stats.values;
     const current = (resource) => `${this.number(resource.hp)} / ${this.number(resource.maxHp)}`;
     const left = [
+      `NÍVEL: ${stats.level}`,
+      '',
       'ATRIBUTOS',
       `Força:       ${this.number(v.strength, 0)}`,
       `Destreza:    ${this.number(v.dexterity, 0)}`,
@@ -61,9 +63,9 @@ export class StatusPanel {
       'EVASÃO',
       `Geral: ${this.number(v.evasion)}% calculada`,
       `Efetiva: ${this.number(v.effectiveEvasion)}% / ${this.number(v.maxEvasion)}% limite`,
-      `Corpo a corpo: ${this.number(v.evasionMelee)} / ${this.number(v.maxEvasionMelee)} → ${this.number(v.totalEvasionMelee)}%`,
-      `Projéteis: ${this.number(v.evasionProjectile)} / ${this.number(v.maxEvasionProjectile)} → ${this.number(v.totalEvasionProjectile)}%`,
-      `Área: ${this.number(v.evasionArea)} / ${this.number(v.maxEvasionArea)} → ${this.number(v.totalEvasionArea)}%`
+      `Corpo a corpo: ${this.number(v.evasionMelee)} / ${this.number(v.maxEvasionMelee)} → ${this.number(v.totalEvasionMelee)}`,
+      `Projéteis: ${this.number(v.evasionProjectile)} / ${this.number(v.maxEvasionProjectile)} → ${this.number(v.totalEvasionProjectile)}`,
+      `Área: ${this.number(v.evasionArea)} / ${this.number(v.maxEvasionArea)} → ${this.number(v.totalEvasionArea)}`
     ];
     const right = [
       'RESISTÊNCIAS',
@@ -81,8 +83,6 @@ export class StatusPanel {
       'ESCUDO DE VIDA',
       `Recarga: ${this.number(v.energyShieldDelay / 1000, 2)} s`,
       `Recuperação: ${this.number(v.energyShieldRecovery)}% do máximo/s`,
-      '',
-      `NÍVEL: ${stats.level}`,
       '',
       'Calculada → efetiva. Limites exibidos separadamente.'
     ];
