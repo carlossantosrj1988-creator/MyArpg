@@ -396,3 +396,34 @@ Manter decisões anteriores válidas, sem apagar informação só para encurtar.
 - Corrigido o efeito de dano do inimigo de fallback: círculos Phaser usam `setFillStyle`, não `setTint`. O uso incorreto podia lançar erro quando o projétil acertava o ponto vermelho e interromper a partida.
 - Não foram alterados dano, vida, velocidade, alcance ou tempos do ataque.
 - Aguardando nova validação no navegador mobile após publicação.
+
+
+---
+
+## 10. Arquitetura universal de animação e movimentação dos mobs (29/12/2026)
+
+### Camada universal
+- `src/systems/CharacterAnimationSystem.js`: orientação em oito direções e reprodução padronizada de estados direcionais. Recebe estado, ângulo e velocidade; não contém regras particulares de cada criatura.
+- `src/systems/EnemyMovementSystem.js`: navegação básica compartilhada. Tenta rotas alternativas quando uma parede bloqueia a linha direta e aplica separação suave entre mobs.
+- `src/systems/EnemySystem.js`: mantém colisões físicas com paredes e adiciona colisão entre criaturas.
+- O movimento visual/animação permanece separado do corpo físico Arcade. Trocar quadro, pose ou direção não altera a hitbox.
+
+### Ashen Brute — primeiro mob usando a arquitetura
+- `tools/blender/create_ashen_brute_sprites.py` reutiliza o modelo procedural existente e cria pivôs articulados para pernas, braços, cabeça e corpo.
+- O Blender gera spritesheets independentes para caminhada e ataque, cada uma com oito direções reais (não apenas flip horizontal), oito quadros por direção e 12 FPS.
+- `GameScene.js` carrega as spritesheets e registra as animações no sistema universal.
+- `Enemy.js` usa caminhada direcional e um ataque básico com preparação, animação de golpe e recuperação.
+- O ataque não avança o corpo nem modifica a hitbox. A janela de impacto está sincronizada com o quadro de golpe; o sistema de vida só aplica dano se o inimigo estiver dentro da distância física de contato definida.
+- Parâmetros do ataque básico do grunt: preparação 520 ms; golpe 660 ms; janela de impacto entre 300 e 440 ms após o início do golpe (timer restante 360 a 220 ms); recuperação 720 ms.
+
+### IA e colisões — escopo atual
+- Perseguição tenta contornar paredes por desvio em direções candidatas.
+- Mobs possuem colisão física entre si e uma força de separação suave para evitar empilhamento.
+- Colisão com paredes e limites do mapa permanece no Arcade Physics; a navegação apenas escolhe a velocidade desejada.
+- Esta é uma navegação local básica, não pathfinding global. Labirintos, rotas longas e comportamentos especiais ainda exigirão evolução futura.
+- Não foram adicionadas diferenças de IA específicas além do ataque melee básico do Ashen Brute.
+
+### Validação
+- A alteração de código e os scripts foram enviados para `main`.
+- O workflow Blender precisa concluir para publicar as 16 spritesheets direcionais.
+- A checagem de sintaxe JavaScript é separada da validação real de animação e colisões no navegador. Não considerar o comportamento visual aprovado até o jogo ser aberto e observado.
