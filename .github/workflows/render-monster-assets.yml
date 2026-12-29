@@ -20,10 +20,10 @@ jobs:
         run: |
           sudo apt-get update
           sudo apt-get install -y blender libegl1 libgl1
-      - name: Gerar modelo parado (etapa 1)
+      - name: Gerar rig e spritesheets em oito direções
         run: |
-          blender --background --factory-startup --python tools/blender/create_first_monster.py -- --output public/assets/monsters/ashen_brute
-      - name: Salvar preview no repositório
+          blender --background --factory-startup --python tools/blender/create_ashen_brute_sprites.py -- --output public/assets/monsters/ashen_brute
+      - name: Salvar assets no repositório
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
@@ -31,8 +31,7 @@ jobs:
           if git diff --cached --quiet; then
             echo "Nenhum arquivo novo para salvar."
           else
-            git commit -m "Generate static Ashen Brute model preview"
-            # Integra commits feitos enquanto o Blender renderizava antes de enviar.
+            git commit -m "Generate Ashen Brute 8-direction animations"
             git pull --rebase origin main
             git push origin HEAD:main
           fi
