@@ -77,7 +77,7 @@ export class StatusPanel {
       `VIDA  ${this.resource(stats.life)}     MANA  ${this.resource(stats.mana)}`,
       `EV    ${this.resource(stats.energyShield)}     ESPÍRITO  ${spirit}`,
       `DEFESA  ${this.number(v.effectiveDefense)}%     EVASÃO  ${this.number(v.effectiveEvasion)}%`
-    ].join('\\n');
+    ].join('\n');
   }
 
   buildOffense() {
@@ -106,7 +106,7 @@ export class StatusPanel {
       right.push('Sem bônus de crítico ou modificadores.');
       right.push('');
     }
-    return { left: left.join('\\n'), right: right.join('\\n') };
+    return { left: left.join('\n'), right: right.join('\n') };
   }
 
   buildDefense() {
@@ -150,7 +150,7 @@ export class StatusPanel {
       `Máximo: ${this.number(spiritMax)}`,
       `Gasto: ${this.number(spiritSpent)}`
     ];
-    return { left: left.join('\\n'), right: right.join('\\n') };
+    return { left: left.join('\n'), right: right.join('\n') };
   }
 
   setTab(tab) {
