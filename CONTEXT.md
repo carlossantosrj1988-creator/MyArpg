@@ -217,6 +217,7 @@ Verificado em 28/12/2026 (commit a3a2ee9) em Chromium com tela de celular 800×3
 | Game Over e reinício | Implementado, testado | `scenes/GameOverScene.js` |
 | Atributos e recursos (só estrutura): base, modificadores e calculados | Implementado, testado | `config/attributes.js`, `entities/PlayerStats.js` |
 | Vidas extras e Continue | **Apenas preparado** (`extraLives`, `revive()`) | `systems/PlayerLifeSystem.js` |
+| Poções de Vida e Mana | Implementado no código; teste em navegador pendente | `config/potions.js`, `systems/PotionSystem.js`, `ui/PotionButtons.js`, `scenes/GameScene.js`, `scenes/UIScene.js` |
 
 ### Como funcionam os atributos
 
