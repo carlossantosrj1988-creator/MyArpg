@@ -15,7 +15,7 @@ function initial(){
  const n=[],l=[];
  const add=(id,x,y,type='small',label='',meta={})=>{const v={id,x,y,type,label:label||({attribute:'Atributo',small:'Passiva pequena',medium:'Passiva média',core:'Núcleo'}[type]),...meta};n.push(v);return id};
  const link=(a,b,curve=0,kind='normal')=>l.push({a,b,curve,kind});
- const core=add('core',800,500,'core','Núcleo central');
+ const core=add('core',800,500,'core','Núcleo central',{role:'core'});
  const polar=(r,deg)=>{const a=deg*Math.PI/180;return{x:800+Math.cos(a)*r,y:500+Math.sin(a)*r}};
  const directions=[
   {name:'INT',prefix:'int',angle:-90},
@@ -25,56 +25,58 @@ function initial(){
   {name:'FOR',prefix:'for',angle:150},
   {name:'INT + FOR',prefix:'ifor',angle:210}
  ];
+ // Seis saídas de personagem. O primeiro nodo após o núcleo é sempre atributo.
  const main={};
- // A espinha dorsal é formada por atributos conectados, mas não é uma fileira rígida.
- // Pequenas mudanças de ângulo dão organicidade sem quebrar a leitura dos seis setores.
  directions.forEach((p,pi)=>{
   main[p.name]=[];let prev=core;
-  const radii=[85,125,165,205,245,285,325,365],wiggle=[0,-1.5,1.8,-1.2,2.1,-1.7,1.4,0];
+  const radii=[88,132,178,226,278,336,398,466];
+  const offsets=[0,-2,2,-3,3,-2,2,0];
   radii.forEach((r,i)=>{
-   const pos=polar(r,p.angle+wiggle[i]),id=p.prefix+'-'+(i+1);
-   add(id,pos.x,pos.y,'attribute',p.name+' · '+(i+1),{role:'main',path:p.name,order:i+1});
-   link(prev,id,(i+pi)%2===0?.045:-.045,'attribute-spine');prev=id;main[p.name].push(id);
+   const pos=polar(r,p.angle+offsets[i]),id=p.prefix+'-'+(i+1);
+   add(id,pos.x,pos.y,'attribute',p.name+' · '+(i+1),{role:'main',path:p.name,order:i+1,sector:pi});
+   link(prev,id,(i+pi)%2===0?.035:-.035,'attribute-spine');prev=id;main[p.name].push(id);
   });
  });
- // A malha de atributos fecha os seis setores em uma rede contínua.
+ // Reconexões entre os seis setores: a malha global continua sendo de atributos.
  directions.forEach((p,pi)=>{
-  const next=directions[(pi+1)%6],angle=p.angle+30,pos=polar(470,angle),id='attribute-ring-'+pi;
-  add(id,pos.x,pos.y,'attribute','Conexão de atributos · '+(pi+1),{role:'attribute-network',path:'Rede de atributos'});
-  link(p.prefix+'-8',id,-.08,'attribute-network');
-  link(id,next.prefix+'-8',-.08,'attribute-network');
+  const next=directions[(pi+1)%6],a=p.prefix+'-8',b=next.prefix+'-8';
+  link(a,b,(pi%2===0?.11:-.11),'attribute-network');
  });
- // Galhos laterais distribuídos desde o terceiro atributo.
- // O deslocamento é tangencial: os galhos abrem espaço sem atravessar a espinha
- // de atributos nem tentar alcançar o anel externo como corredores.
- const branchPlan=[
-  [[2,1,2],[4,1,1],[2,-1,1]],
-  [[2,1,1],[4,1,2]],
-  [[2,1,2],[4,1,2],[2,-1,1]],
-  [[2,1,2],[4,1,1]],
-  [[2,1,1],[4,1,2],[2,-1,1]],
-  [[2,1,2],[4,1,2]]
+ // Grupos compactos em órbitas: cada grupo é uma pequena constelação,
+ // com dois nodos pequenos de percurso e um médio de destino.
+ const groupPlans=[
+  [3,5,7],[3,5,7],[3,5,7],[3,5,7],[3,5,7],[3,5,7]
  ];
  directions.forEach((p,pi)=>{
-  branchPlan[pi].forEach((spec,bi)=>{
-   const [anchorIndex,side,count,lane=1]=spec,anchorId=p.prefix+'-'+(anchorIndex+1),anchor=n.find(v=>v.id===anchorId);
-   const rad=p.angle*Math.PI/180,ux=Math.cos(rad),uy=Math.sin(rad),tx=-uy*side,ty=ux*side;
-   const branchId='branch-'+pi+'-'+bi;let prev=anchorId;
-   for(let k=1;k<=count;k++){
-    const x=anchor.x+ux*12*k+tx*43*lane*k,y=anchor.y+uy*12*k+ty*43*lane*k,id=branchId+'-small-'+k;
-    add(id,x,y,'small',p.name+' · galho '+(bi+1)+' · pequeno '+k,{role:'branch-small',path:p.name,branch:branchId});
-    link(prev,id,(k+bi)%2===0?.045:-.045,'branch');prev=id;
-   }
-   const k=count+1,x=anchor.x+ux*12*k+tx*43*lane*k,y=anchor.y+uy*12*k+ty*43*lane*k,mid=branchId+'-medium';
-   add(mid,x,y,'medium',p.name+' · destino médio '+(bi+1),{role:'branch-medium',path:p.name,branch:branchId});
-   link(prev,mid,0,'branch-end');
+  groupPlans[pi].forEach((anchorOrder,gi)=>{
+   const anchorId=p.prefix+'-'+anchorOrder,anchor=n.find(v=>v.id===anchorId);
+   const angle=p.angle+(gi-1)*27+(pi%2?5:-5),rad=angle*Math.PI/180;
+   const ux=Math.cos(rad),uy=Math.sin(rad),tx=-uy,ty=ux;
+   const distance=gi===0?145:gi===1?172:205;
+   const cx=anchor.x+ux*distance,cy=anchor.y+uy*distance;
+   const gid='group-'+pi+'-'+gi;
+   const orbitRadius=gi===2?48:42;
+   const positions=[
+    {a:angle+155,r:orbitRadius},
+    {a:angle+25,r:orbitRadius},
+    {a:angle-45,r:orbitRadius+9}
+   ];
+   let previous=anchorId;
+   positions.forEach((q,qi)=>{
+    const a=q.a*Math.PI/180,x=cx+Math.cos(a)*q.r,y=cy+Math.sin(a)*q.r,id=gid+'-small-'+(qi+1);
+    add(id,x,y,'small',p.name+' · grupo '+(gi+1)+' · pequeno '+(qi+1),{role:'branch-small',path:p.name,branch:gid,group:gid,groupX:cx,groupY:cy,orbit:1,orbitIndex:qi});
+    link(previous,id,(qi%2===0?.08:-.08),'group-orbit');previous=id;
+   });
+   const mx=cx+ux*(orbitRadius+27)+tx*8,my=cy+uy*(orbitRadius+27)+ty*8,mid=gid+'-medium';
+   add(mid,mx,my,'medium',p.name+' · médio '+(gi+1),{role:'branch-medium',path:p.name,branch:gid,group:gid,groupX:cx,groupY:cy,orbit:1,orbitIndex:3});
+   link(previous,mid,.04,'group-end');
   });
  });
  return{nodes:n,links:l};
 }
 function el(tag,attrs={},parent=world){const e=document.createElementNS(NS,tag);Object.entries(attrs).forEach(([k,v])=>e.setAttribute(k,v));parent.appendChild(e);return e}
 function pathFor(a,b,c){const dx=b.x-a.x,dy=b.y-a.y,d=Math.hypot(dx,dy)||1,o=(c||0)*Math.min(42,d*.22),mx=(a.x+b.x)/2-dy/d*o,my=(a.y+b.y)/2+dx/d*o;return 'M '+a.x+' '+a.y+' Q '+mx+' '+my+' '+b.x+' '+b.y}
-function render(){world.innerHTML='';const map=new Map(nodes.map(n=>[n.id,n]));const lg=el('g');links.forEach(l=>{const a=map.get(l.a),b=map.get(l.b);if(!a||!b)return;const d=pathFor(a,b,l.curve);el('path',{d,class:'link'},lg);el('path',{d,class:'link-hit'},lg)});nodes.forEach(n=>{const g=el('g',{class:'node '+n.type+(selected&&selected.id===n.id?' selected':''),transform:'translate('+n.x+' '+n.y+')','data-node-id':n.id});el('circle',{class:'halo',r:n.type==='core'?64:n.type==='medium'?27:20},g);el('circle',{class:'ring',r:n.type==='core'?43:n.type==='medium'?16:10},g);if(n.type==='core'){el('circle',{class:'inner',r:4},g);el('path',{d:'M -13 18 Q 0 5 13 18',stroke:'#c9e7f2','stroke-width':5,fill:'none','stroke-linecap':'round'},g);el('text',{y:61},g).textContent='PERSONAGEM'}else if(n.type==='medium'){el('path',{d:'M -5 -5 L 0 -10 L 5 -5 L 5 5 L 0 10 L -5 5 Z',class:'inner'},g)}else{el('circle',{class:'inner',r:2.2},g)}g.addEventListener('pointerdown',e=>nodeDown(e,n))});[['INT',800,28],['INT + DES',1290,240],['DES',1360,500],['FOR + DES',1280,800],['FOR',800,970],['INT + FOR',300,800]].forEach(([t,x,y])=>{el('text',{x,y,fill:'#9dbbd6','font-size':13,'font-weight':700,'letter-spacing':2,'text-anchor':'middle',opacity:.75}).textContent=t});applyView()}
+function render(){world.innerHTML='';const map=new Map(nodes.map(n=>[n.id,n]));const orbitGroups=new Map();nodes.forEach(n=>{if(n.group&&Number.isFinite(n.groupX)&&Number.isFinite(n.groupY))orbitGroups.set(n.group,{x:n.groupX,y:n.groupY})});const og=el('g');orbitGroups.forEach(c=>{el('circle',{cx:c.x,cy:c.y,r:47,class:'orbit',stroke:'#8fc9e8','stroke-dasharray':'3 7',opacity:'.42'},og);el('circle',{cx:c.x,cy:c.y,r:5,fill:'#8fc9e8',opacity:'.12'},og)});const lg=el('g');links.forEach(l=>{const a=map.get(l.a),b=map.get(l.b);if(!a||!b)return;const d=pathFor(a,b,l.curve);el('path',{d,class:'link'+(l.kind==='attribute-network'?' secondary':'')},lg);el('path',{d,class:'link-hit'},lg)});nodes.forEach(n=>{const g=el('g',{class:'node '+n.type+(selected&&selected.id===n.id?' selected':''),transform:'translate('+n.x+' '+n.y+')','data-node-id':n.id});el('circle',{class:'halo',r:n.type==='core'?64:n.type==='medium'?27:20},g);el('circle',{class:'ring',r:n.type==='core'?43:n.type==='medium'?16:10},g);if(n.type==='attribute'){el('circle',{class:'ring',r:10},g)}if(n.type==='core'){el('circle',{class:'inner',r:4},g);el('path',{d:'M -13 18 Q 0 5 13 18',stroke:'#c9e7f2','stroke-width':5,fill:'none','stroke-linecap':'round'},g);el('text',{y:61},g).textContent='PERSONAGEM'}else if(n.type==='medium'){el('path',{d:'M -5 -5 L 0 -10 L 5 -5 L 5 5 L 0 10 L -5 5 Z',class:'inner'},g)}else{el('circle',{class:'inner',r:2.2},g)}g.addEventListener('pointerdown',e=>nodeDown(e,n))});[['INT',800,28],['INT + DES',1290,240],['DES',1360,500],['FOR + DES',1280,800],['FOR',800,970],['INT + FOR',300,800]].forEach(([t,x,y])=>{el('text',{x,y,fill:'#9dbbd6','font-size':13,'font-weight':700,'letter-spacing':2,'text-anchor':'middle',opacity:.75}).textContent=t});applyView()}
 function applyView(){world.setAttribute('transform','translate('+view.x+' '+view.y+') scale('+view.k+')')}
 function toSvg(cx,cy){const p=svg.createSVGPoint();p.x=cx;p.y=cy;const q=p.matrixTransform(svg.getScreenCTM().inverse());return{x:q.x,y:q.y}}
 function toWorld(cx,cy){const q=toSvg(cx,cy);return{x:(q.x-view.x)/view.k,y:(q.y-view.y)/view.k}}
