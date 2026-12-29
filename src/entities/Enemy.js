@@ -31,7 +31,13 @@ export class Enemy extends Phaser.GameObjects.Container {
   animateWalk(delta){if(!this.sprite)return;this.walkClock+=delta*0.012;this.sprite.y=this.baseSpriteY-Math.abs(Math.sin(this.walkClock))*3;this.sprite.setRotation(Math.sin(this.walkClock)*0.035);}
   takeDamage(amount){
     this.hp=Math.max(this.hp-amount,0);this.barFill.scaleX=this.hp/this.type.hp;
-    const target=this.sprite||this.shape;if(target){target.setTint(0xffffff);this.scene.time.delayedCall(90,()=>{if(target.active)target.clearTint();});}
+    if(this.sprite){
+      const target=this.sprite;target.setTint(0xffffff);
+      this.scene.time.delayedCall(90,()=>{if(target.active)target.clearTint();});
+    }else if(this.shape){
+      const target=this.shape;target.setFillStyle(0xffffff);
+      this.scene.time.delayedCall(90,()=>{if(target.active)target.setFillStyle(this.type.color);});
+    }
     return this.hp===0;
   }
 }
