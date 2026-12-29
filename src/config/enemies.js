@@ -11,6 +11,15 @@ export const ENEMY_TYPES = {
     strikeDuration: 660,
     impactWindow: 360,
     impactWindowEnd: 220,
+    attackAnimationFps: 12,
+    attackAnimationFrames: 8,
+    // Quadros 4 e 5 representam o contato e a continuação do arco do malho.
+    // Offset medido a partir do centro corporal, na direção do golpe.
+    attackHitbox: {
+      activeFrames: [4, 5],
+      offsetByFrame: { 4: 38, 5: 44 },
+      radius: 16
+    },
     recovery: 720
   }
 };
