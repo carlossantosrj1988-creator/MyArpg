@@ -24,7 +24,8 @@ jobs:
           ref: main
       - name: Instalar Blender
         run: |
-          sudo apt-get install -y blender
+          sudo apt-get update
+          sudo apt-get install -y blender libegl1 libgl1
       - name: Renderizar imagem e mapa de interação
         run: |
           mkdir -p assets/passive-tree
