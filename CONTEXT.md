@@ -151,7 +151,7 @@ A sequência ainda **não** está implementada.
 - **Vida:** começa em 0. Por pulso = Flat + % da Vida máxima.
 - **Mana:** por pulso = Mana máxima × (0,5% + Flat de %) × (1 + Increased).
 - **Velocidade de Regeneração:** só encurta o intervalo, do maior para o menor bônus: `T novo = T atual ÷ (1 + bônus)`. Ex.: 30% e 20% = 0,641 s. Não muda a quantidade por pulso.
-- Poções: não implementadas.
+- **Poções (aprovadas e implementadas no protótipo):** uma poção de Vida e uma de Mana, independentes, cada uma com 1 carga inicial e capacidade máxima de 1. Ativação manual por dois botões touch no centro inferior da tela. Cada uso consome a carga e inicia recarga de 20 s; a carga retorna ao fim da recarga. O efeito recupera continuamente durante 3 s: 10% do recurso máximo por segundo no nível 1, +1 ponto percentual por segundo a cada 10 níveis completos (níveis 1/10/20/30/40/50 = 10/11/12/13/14/15% por segundo; total em 3 s = 30/33/36/39/42/45%). Não substitui nem altera a regeneração natural. Preparação para futuros modificadores de cargas, duração e velocidade de recarga fica reservada exclusivamente à árvore passiva; não criar mods de poção em equipamentos nem passivas agora.
 
 ### Personagens
 
