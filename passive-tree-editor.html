@@ -108,6 +108,29 @@ function initial(){
  add('south-loop-c',720,950,'small','Arco inferior · pequeno 3');
  add('south-loop-d',650,920,'small','Arco inferior · pequeno 4');
  link('fdes-medium','south-loop-a',.2);link('south-loop-a','south-loop-b',-.15);link('south-loop-b','south-loop-c',.15);link('south-loop-c','south-loop-d',-.15);link('south-loop-d','for-medium',-.2);
+ // Circuito noroeste: une o grupo de INT ao conjunto de convergência oeste.
+ add('nw-loop-a',505,185,'small','Circuito noroeste · pequeno 1');
+ add('nw-loop-b',465,245,'small','Circuito noroeste · pequeno 2');
+ add('nw-loop-c',480,310,'small','Circuito noroeste · pequeno 3');
+ add('nw-loop-d',525,350,'small','Circuito noroeste · pequeno 4');
+ link('int-branch-medium','nw-loop-a',-.2);link('nw-loop-a','nw-loop-b',.15);link('nw-loop-b','nw-loop-c',-.15);link('nw-loop-c','nw-loop-d',.2);link('nw-loop-d','west-medium',-.2);
+ // Circuito sudoeste: aproxima INT+FOR de FOR por uma rota externa com vários passos.
+ add('sw-loop-a',300,610,'small','Circuito sudoeste · pequeno 1');
+ add('sw-loop-b',350,710,'small','Circuito sudoeste · pequeno 2');
+ add('sw-loop-c',430,790,'small','Circuito sudoeste · pequeno 3');
+ add('sw-loop-d',520,835,'small','Circuito sudoeste · pequeno 4');
+ link('ifor-medium','sw-loop-a',.2);link('sw-loop-a','sw-loop-b',-.15);link('sw-loop-b','sw-loop-c',.15);link('sw-loop-c','sw-loop-d',-.15);link('sw-loop-d','for-medium',.2);
+ // Circuito inferior direito: liga os grupos FOR+DES e DES por uma rota própria.
+ add('se-loop-a',990,820,'small','Circuito sudeste · pequeno 1');
+ add('se-loop-b',1080,830,'small','Circuito sudeste · pequeno 2');
+ add('se-loop-c',1160,780,'small','Circuito sudeste · pequeno 3');
+ link('fdes-medium','se-loop-a',-.15);link('se-loop-a','se-loop-b',.15);link('se-loop-b','se-loop-c',-.2);link('se-loop-c','des-medium',.2);
+ // Ramificação externa superior de INT+DES, com saída depois dos dois nodos iniciais.
+ add('ides-outer-a',1170,360,'small','INT + DES · ramo externo 1');
+ add('ides-outer-b',1260,360,'small','INT + DES · ramo externo 2');
+ add('ides-outer-c',1350,330,'small','INT + DES · ramo externo 3');
+ add('ides-outer-medium',1430,280,'medium','INT + DES · passiva média externa');
+ link('ides-4','ides-outer-a',.2);link('ides-outer-a','ides-outer-b',-.15);link('ides-outer-b','ides-outer-c',.15);link('ides-outer-c','ides-outer-medium',-.2);
  return{nodes:n,links:l};
 }
 function el(tag,attrs={},parent=world){const e=document.createElementNS(NS,tag);Object.entries(attrs).forEach(([k,v])=>e.setAttribute(k,v));parent.appendChild(e);return e}
