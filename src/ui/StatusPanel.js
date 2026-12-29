@@ -90,7 +90,7 @@ export class StatusPanel {
     const right = ['CÁLCULOS', ''];
     for (const [index, skill] of skills.entries()) {
       const config = skill.config ?? skill;
-      const name = config.name ?? config.label ?? `Habilidade ${index + 1}`;
+      const name = config.name ?? config.label ?? `Habilidade ${index + 1} (${config.behavior ?? 'sem tipo'})`;
       const damage = Number.isFinite(config.damage) ? config.damage : null;
       const cooldown = Number.isFinite(config.cooldown) ? config.cooldown : null;
       const dps = damage !== null && cooldown > 0 ? damage / (cooldown / 1000) : null;
@@ -98,7 +98,7 @@ export class StatusPanel {
       left.push(`Dano base por acerto: ${this.number(damage)}`);
       left.push(`Intervalo: ${this.number(cooldown, 0)} ms`);
       if (Number.isFinite(config.range)) left.push(`Alcance: ${this.number(config.range, 0)}`);
-      if (Number.isFinite(config.speed)) left.push(`Velocidade do projétil: ${this.number(config.speed, 0)}`);
+      if (Number.isFinite(config.speed)) left.push(`Velocidade do projétil: ${this.number(config.speed, 0)}`);\n      if (Number.isFinite(config.radius)) left.push(`Raio do projétil: ${this.number(config.radius, 0)}`);
       left.push('');
       right.push(`${name}:`);
       right.push(`DPS teórico: ${this.number(dps)}`);
