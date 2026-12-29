@@ -8,7 +8,7 @@ export class TapToggle {
 
     scene.input.on('pointerdown', (pointer) => {
       // Metade esquerda é do joystick: nunca conta como toque de habilidade
-      if (pointer.id === joystick.pointerId || pointer.x <= scene.scale.width / 2) return;
+      if (pointer.id === joystick.pointerId || pointer.x <= scene.scale.width / 2 || isExcluded(pointer)) return;
       starts.set(pointer.id, { x: pointer.x, y: pointer.y, time: pointer.downTime });
     });
 
