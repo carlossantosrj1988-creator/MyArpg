@@ -510,3 +510,15 @@ Manter decisões anteriores válidas, sem apagar informação só para encurtar.
 - O gerador Blender já orienta o modelo para cada direção nomeada (por exemplo, a folha `e` encara +X e `w` encara −X). A compensação de 180° invertia essas correspondências; ao mover para a direita, selecionava a folha `w`, que mostra o dorso em vez da frente.
 - O ajuste vale para caminhada, idle e ataque, preservando os nomes e a ordem das oito folhas. Não altera movimento físico, colisões, Strike Range, hitbox, dano ou velocidade de ataque.
 - Implementado no código. A checagem de sintaxe e a publicação precisam ser confirmadas; a leitura visual final depende do navegador.
+
+
+## 12. Especialização de mobilidade (29/12/2026)
+
+- No nível 10, o personagem poderá escolher permanentemente uma única mobilidade: Rolamento, Teletransporte ou Corrida. Não existe troca para aquele personagem.
+- Todas têm recarga-base individual de 10 segundos. A árvore passiva poderá reduzir recargas e conceder melhorias específicas.
+- Rolamento: deslocamento máximo de 1 metro, ignora colisões durante o movimento e concede 1 frame de invencibilidade. A referência a Strike define somente o limite geométrico/distância; não causa dano.
+- Teletransporte: deslocamento instantâneo, inspirado na Feiticeira de Diablo II, podendo atravessar paredes quando houver destino válido.
+- Corrida: ativada/desativada por clique, multiplica a velocidade de movimento atual por 2. Receber dano enquanto corre encerra a corrida e aplica queda/stun de 3 segundos. A recarga começa ao desativar manualmente ou sofrer a queda.
+- Criado `src/systems/MobilitySystem.js` com catálogo das opções, escolha permanente por instância de personagem, recarga e estado de corrida/stun.
+- Adicionado botão de mobilidade à direita da HUD. Abaixo do nível 10, exibe “MOVIMENTO / NV. 10” e permanece bloqueado.
+- Limitação atual: o jogo ainda não possui experiência/subida de nível; o personagem permanece no nível 1. A execução física do rolamento/teletransporte/corrida, a tela de escolha interativa e a integração da queda com física/animação ainda precisam ser conectadas ao controlador de movimento. A conversão de metro para pixels também precisa ser definida antes de executar o rolamento. Portanto, esta etapa implementa a fundação e o botão bloqueado, não as três ações físicas completas.
