@@ -39,7 +39,7 @@ function initial(){
  });
  // A malha de atributos fecha os seis setores em uma rede contínua.
  directions.forEach((p,pi)=>{
-  const next=directions[(pi+1)%6],angle=p.angle+30,pos=polar(350,angle),id='attribute-ring-'+pi;
+  const next=directions[(pi+1)%6],angle=p.angle+30,pos=polar(470,angle),id='attribute-ring-'+pi;
   add(id,pos.x,pos.y,'attribute','Conexão de atributos · '+(pi+1),{role:'attribute-network',path:'Rede de atributos'});
   link(p.prefix+'-8',id,-.08,'attribute-network');
   link(id,next.prefix+'-8',-.08,'attribute-network');
@@ -48,12 +48,12 @@ function initial(){
  // O deslocamento é tangencial: os galhos abrem espaço sem atravessar a espinha
  // de atributos nem tentar alcançar o anel externo como corredores.
  const branchPlan=[
-  [[2,-1,2],[4,1,1],[2,1,1]],
-  [[2,1,1],[4,-1,2]],
-  [[2,-1,2],[4,1,3],[4,-1,1]],
-  [[2,1,2],[4,-1,1]],
-  [[2,-1,1],[4,1,2],[2,1,1]],
-  [[2,1,2],[4,-1,3]]
+  [[2,1,2],[4,1,1],[2,-1,1]],
+  [[2,1,1],[4,1,2]],
+  [[2,1,2],[4,1,2],[2,-1,1]],
+  [[2,1,2],[4,1,1]],
+  [[2,1,1],[4,1,2],[2,-1,1]],
+  [[2,1,2],[4,1,2]]
  ];
  directions.forEach((p,pi)=>{
   branchPlan[pi].forEach((spec,bi)=>{
