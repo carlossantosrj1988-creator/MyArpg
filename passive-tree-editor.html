@@ -44,43 +44,31 @@ function initial(){
   link(p.prefix+'-8',id,-.08,'attribute-network');
   link(id,next.prefix+'-8',-.08,'attribute-network');
  });
- // Galhos de verdade: saem de atributos a partir do terceiro nodo.
- // Cada rua tem uma fruta média terminal; alguns atributos oferecem duas opções.
+ // Galhos laterais distribuídos desde o terceiro atributo.
+ // O deslocamento é tangencial: os galhos abrem espaço sem atravessar a espinha
+ // de atributos nem tentar alcançar o anel externo como corredores.
  const branchPlan=[
-  [[2,-26,2],[4,26,1],[6,-26,3],[4,-44,2]],
-  [[2,26,1],[4,-26,2],[6,26,2]],
-  [[2,-26,2],[4,26,3],[6,-26,1],[4,44,2]],
-  [[2,26,2],[4,-26,1],[6,26,3]],
-  [[2,-26,1],[4,26,2],[6,-26,2],[4,-44,3]],
-  [[2,26,2],[4,-26,3],[6,26,1]]
+  [[2,-1,2],[4,1,1],[2,1,1]],
+  [[2,1,1],[4,-1,2]],
+  [[2,-1,2],[4,1,3],[4,-1,1]],
+  [[2,1,2],[4,-1,1]],
+  [[2,-1,1],[4,1,2],[2,1,1]],
+  [[2,1,2],[4,-1,3]]
  ];
  directions.forEach((p,pi)=>{
   branchPlan[pi].forEach((spec,bi)=>{
-   const [anchorIndex,offset,count]=spec,anchorId=p.prefix+'-'+(anchorIndex+1),anchor=n.find(v=>v.id===anchorId);
-   const angle=p.angle+offset,baseRadius=Math.hypot(anchor.x-800,anchor.y-500),branchId='branch-'+pi+'-'+bi;
-   let prev=anchorId;
+   const [anchorIndex,side,count]=spec,anchorId=p.prefix+'-'+(anchorIndex+1),anchor=n.find(v=>v.id===anchorId);
+   const rad=p.angle*Math.PI/180,ux=Math.cos(rad),uy=Math.sin(rad),tx=-uy*side,ty=ux*side;
+   const branchId='branch-'+pi+'-'+bi;let prev=anchorId;
    for(let k=1;k<=count;k++){
-    const pos=polar(baseRadius+43*k,angle),id=branchId+'-small-'+k;
-    add(id,pos.x,pos.y,'small',p.name+' · galho '+(bi+1)+' · pequeno '+k,{role:'branch-small',path:p.name,branch:branchId});
-    link(prev,id,(k+bi)%2===0?.035:-.035,'branch');prev=id;
+    const x=anchor.x+ux*12*k+tx*43*k,y=anchor.y+uy*12*k+ty*43*k,id=branchId+'-small-'+k;
+    add(id,x,y,'small',p.name+' · galho '+(bi+1)+' · pequeno '+k,{role:'branch-small',path:p.name,branch:branchId});
+    link(prev,id,(k+bi)%2===0?.045:-.045,'branch');prev=id;
    }
-   const midPos=polar(baseRadius+43*(count+1),angle),mid=branchId+'-medium';
-   add(mid,midPos.x,midPos.y,'medium',p.name+' · destino médio '+(bi+1),{role:'branch-medium',path:p.name,branch:branchId});
+   const k=count+1,x=anchor.x+ux*12*k+tx*43*k,y=anchor.y+uy*12*k+ty*43*k,mid=branchId+'-medium';
+   add(mid,x,y,'medium',p.name+' · destino médio '+(bi+1),{role:'branch-medium',path:p.name,branch:branchId});
    link(prev,mid,0,'branch-end');
   });
- });
- // Em alguns pontos, um galho também abre uma segunda rua — nunca uma passiva solta.
- [[0,0,2,-35],[2,0,2,-35]].forEach(([pi,bi,smallCount,offset],idx)=>{
-  const sourceId='branch-'+pi+'-'+bi+'-small-1',source=n.find(v=>v.id===sourceId),p=directions[pi];
-  const baseRadius=Math.hypot(source.x-800,source.y-500),angle=p.angle+offset;let prev=sourceId;
-  for(let k=1;k<=smallCount;k++){
-   const pos=polar(baseRadius+43*k,angle),id='nested-'+idx+'-small-'+k;
-   add(id,pos.x,pos.y,'small',p.name+' · galho secundário · pequeno '+k,{role:'nested-branch-small',path:p.name});
-   link(prev,id,k%2===0?.03:-.03,'nested-branch');prev=id;
-  }
-  const pos=polar(baseRadius+43*(smallCount+1),angle),mid='nested-'+idx+'-medium';
-  add(mid,pos.x,pos.y,'medium',p.name+' · destino secundário '+(idx+1),{role:'branch-medium',path:p.name});
-  link(prev,mid,0,'branch-end');
  });
  return{nodes:n,links:l};
 }
