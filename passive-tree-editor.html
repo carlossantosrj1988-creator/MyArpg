@@ -12,8 +12,8 @@
 (()=>{
 const svg=document.getElementById('canvas'),world=document.getElementById('world');if(window.matchMedia('(max-width:700px)').matches)svg.setAttribute('viewBox','270 0 1110 1000');const NS='http://www.w3.org/2000/svg';let nodes=[],links=[],selected=null,connectMode=false,connectFrom=null,view={x:0,y:0,k:1},gesture=null,dirty=false;
 function initial(){
- const n=[],l=[];let serial=0;
- const add=(id,x,y,type='small',label='',meta={})=>{const v={id:id||'n'+(++serial),x,y,type,label:label||({attribute:'Atributo',small:'Passiva pequena',medium:'Passiva média',core:'Núcleo'}[type]),...meta};n.push(v);return v.id};
+ const n=[],l=[];
+ const add=(id,x,y,type='small',label='',meta={})=>{const v={id,x,y,type,label:label||({attribute:'Atributo',small:'Passiva pequena',medium:'Passiva média',core:'Núcleo'}[type]),...meta};n.push(v);return id};
  const link=(a,b,curve=0,kind='normal')=>l.push({a,b,curve,kind});
  const core=add('core',800,500,'core','Núcleo central');
  const polar=(r,deg)=>{const a=deg*Math.PI/180;return{x:800+Math.cos(a)*r,y:500+Math.sin(a)*r}};
@@ -26,81 +26,78 @@ function initial(){
   {name:'INT + FOR',prefix:'ifor',angle:210}
  ];
  const main={};
- // Rede principal: seis caminhos de atributos, conectados por um anel contínuo
- // composto exclusivamente por nodos de atributos.
+ // A espinha dorsal é formada por atributos conectados, mas não é uma fileira rígida.
+ // Pequenas mudanças de ângulo dão organicidade sem quebrar a leitura dos seis setores.
  directions.forEach((p,pi)=>{
-  main[p.name]=[];
-  let prev=core;
-  [85,118,151,184,217,250,283].forEach((r,i)=>{
-   const pos=polar(r,p.angle),id=p.prefix+'-'+(i+1);
+  main[p.name]=[];let prev=core;
+  const radii=[85,125,165,205,245,285,325,365],wiggle=[0,-1.5,1.8,-1.2,2.1,-1.7,1.4,0];
+  radii.forEach((r,i)=>{
+   const pos=polar(r,p.angle+wiggle[i]),id=p.prefix+'-'+(i+1);
    add(id,pos.x,pos.y,'attribute',p.name+' · '+(i+1),{role:'main',path:p.name,order:i+1});
-   link(prev,id,((i+pi)%2===0?.035:-.035));prev=id;main[p.name].push(id);
+   link(prev,id,(i+pi)%2===0?.045:-.045,'attribute-spine');prev=id;main[p.name].push(id);
   });
  });
+ // A malha de atributos fecha os seis setores em uma rede contínua.
  directions.forEach((p,pi)=>{
-  const next=directions[(pi+1)%directions.length];
-  const pos=polar(230,p.angle+30),id='attribute-ring-'+pi;
-  add(id,pos.x,pos.y,'attribute','Rede de atributos · '+(pi+1),{role:'attribute-network',path:'Rede de atributos'});
-  link(p.prefix+'-7',id,-.12,'attribute-network');
-  link(id,next.prefix+'-7',-.12,'attribute-network');
+  const next=directions[(pi+1)%6],angle=p.angle+30,pos=polar(350,angle),id='attribute-ring-'+pi;
+  add(id,pos.x,pos.y,'attribute','Conexão de atributos · '+(pi+1),{role:'attribute-network',path:'Rede de atributos'});
+  link(p.prefix+'-8',id,-.08,'attribute-network');
+  link(id,next.prefix+'-8',-.08,'attribute-network');
  });
- // Ponte curta especial preservada entre INT 2 e INT + DES 5 (antigo nodo 7).
- const b7a=n.find(v=>v.id==='int-2'),b7b=n.find(v=>v.id==='ides-2');
- add('bridge-7',(b7a.x+b7b.x)/2,(b7a.y+b7b.y)/2,'small','Ponte 7 · INT / INT + DES',{role:'attribute-bridge'});
- link('int-2','bridge-7',.08,'bridge');link('bridge-7','ides-2',-.08,'bridge');
- // Ligação superior preservada: dois pequenos intermediários reais entre atributos.
- const upperA=polar(190,-78),upperB=polar(190,-42);
- add('upper-link-a',upperA.x,upperA.y,'small','Ligação superior · pequeno 1',{role:'connector'});
- add('upper-link-b',upperB.x,upperB.y,'small','Ligação superior · pequeno 2',{role:'connector'});
- link('int-5','upper-link-a',.06,'long');link('upper-link-a','upper-link-b',-.04,'long');link('upper-link-b','ides-6',.04,'long');
- // Uma ponte mais longa e rara: atributo → pequenos → médio → pequenos → atributo.
- const bridgeFrom=n.find(v=>v.id==='des-5'),bridgeTo=n.find(v=>v.id==='fdes-5');
- const bridgeIds=[];
- for(let i=1;i<=5;i++){
-  const t=i/6,x=bridgeFrom.x+(bridgeTo.x-bridgeFrom.x)*t,y=bridgeFrom.y+(bridgeTo.y-bridgeFrom.y)*t;
-  const id='attribute-cross-'+i,type=i===3?'medium':'small';
-  add(id,x,y,type,i===3?'Ponte entre atributos · médio':'Ponte entre atributos · pequeno '+(i<3?i:i-3),{role:'attribute-crossing'});
-  bridgeIds.push(id);
- }
- let last='des-5';bridgeIds.forEach(id=>{link(last,id,0,'attribute-bridge');last=id});link(last,'fdes-5',0,'attribute-bridge');
- // Galhos periféricos: três destinos por setor. Cada ramo termina em um médio.
- // Dois setores possuem uma convergência alternativa curta/longa; as demais frutas são terminais.
+ // Uma ligação especial entre setores: atributos conectados por um percurso real,
+ // com um médio no meio — não uma sequência de pequenos usada como corredor genérico.
+ const from=n.find(v=>v.id==='des-6'),to=n.find(v=>v.id==='fdes-6');
+ const crossPoints=[
+  {t:.19,off:-34,type:'small'},{t:.36,off:-50,type:'small'},
+  {t:.53,off:-55,type:'medium'},{t:.70,off:-48,type:'small'},
+  {t:.86,off:-28,type:'small'}
+ ];
+ let previous='des-6';
+ crossPoints.forEach((q,i)=>{
+  const x=from.x+(to.x-from.x)*q.t,y=from.y+(to.y-from.y)*q.t;
+  const dx=to.x-from.x,dy=to.y-from.y,d=Math.hypot(dx,dy),px=-dy/d,py=dx/d;
+  const id='attribute-cross-'+(i+1);
+  add(id,x+px*q.off,y+py*q.off,q.type,q.type==='medium'?'Passiva média · ligação entre atributos':'Passiva pequena · ligação entre atributos',{role:'attribute-crossing'});
+  link(previous,id,i%2===0?.035:-.035,'attribute-bridge');previous=id;
+ });
+ link(previous,'fdes-6',.035,'attribute-bridge');
+ // Galhos de verdade: saem de atributos a partir do terceiro nodo.
+ // Cada rua tem uma fruta média terminal; alguns atributos oferecem duas opções.
+ const branchPlan=[
+  [[2,-23,2],[4,0,1],[6,22,3],[6,-22,2]],
+  [[2,-22,1],[4,0,2],[6,22,2]],
+  [[2,-22,2],[4,0,3],[6,22,1],[4,22,2]],
+  [[2,-22,2],[4,0,1],[6,22,3],[6,-22,2]],
+  [[2,-22,1],[4,0,2],[6,22,2],[4,-22,3]],
+  [[2,-22,2],[4,0,3],[6,22,1]]
+ ];
  directions.forEach((p,pi)=>{
-  const anchorId=p.prefix+'-7',anchorAngle=p.angle;
-  const special=(pi===0||pi===3);
-  const specs=special?
-   [{offset:-20,count:2,join:'fruit-shared-'+pi},{offset:20,count:3,join:'fruit-shared-'+pi},{offset:34,count:4,join:null}]:
-   (pi===1?
-    [{offset:-20,count:2,join:null},{offset:20,count:3,join:null}]:
-    [{offset:-20,count:2,join:null},{offset:0,count:3,join:null},{offset:20,count:4,join:null}]);
-  specs.forEach((spec,bi)=>{
-   const angle=anchorAngle+spec.offset,mediumId=spec.join||('fruit-'+pi+'-'+bi);
-   let previous=anchorId;
-   for(let k=1;k<=spec.count;k++){
-    const pos=polar(285+38*k,angle),id='branch-'+pi+'-'+bi+'-small-'+k;
-    add(id,pos.x,pos.y,'small',p.name+' · galho '+(bi+1)+' · pequeno '+k,{role:'branch-small',path:p.name,branch:'branch-'+pi+'-'+bi});
-    link(previous,id,(k+bi)%2===0?.025:-.025,'branch');previous=id;
+  branchPlan[pi].forEach((spec,bi)=>{
+   const [anchorIndex,offset,count]=spec,anchorId=p.prefix+'-'+(anchorIndex+1),anchor=n.find(v=>v.id===anchorId);
+   const angle=p.angle+offset,baseRadius=Math.hypot(anchor.x-800,anchor.y-500),branchId='branch-'+pi+'-'+bi;
+   let prev=anchorId;
+   for(let k=1;k<=count;k++){
+    const pos=polar(baseRadius+43*k,angle),id=branchId+'-small-'+k;
+    add(id,pos.x,pos.y,'small',p.name+' · galho '+(bi+1)+' · pequeno '+k,{role:'branch-small',path:p.name,branch:branchId});
+    link(prev,id,(k+bi)%2===0?.035:-.035,'branch');prev=id;
    }
-   if(!n.some(v=>v.id===mediumId)){
-    const r=spec.join?437:285+38*(spec.count+1),pos=polar(r,spec.join?anchorAngle:angle);
-    add(mediumId,pos.x,pos.y,'medium',p.name+' · destino médio '+(bi+1),{role:'branch-medium',path:p.name});
-   }
-   link(previous,mediumId,0,'branch-end');
+   const midPos=polar(baseRadius+43*(count+1),angle),mid=branchId+'-medium';
+   add(mid,midPos.x,midPos.y,'medium',p.name+' · destino médio '+(bi+1),{role:'branch-medium',path:p.name,branch:branchId});
+   link(prev,mid,0,'branch-end');
   });
  });
- // Algumas extremidades têm uma segunda ramificação nascida de um pequeno já existente.
- // Ela cria outro destino sem transformar o médio original em passagem.
- [1].forEach((pi)=>{
-  const sourceId='branch-'+pi+'-1-small-2',source=n.find(v=>v.id===sourceId),angle=directions[pi].angle+30;
-  let previous=sourceId;
-  for(let k=1;k<=2;k++){
-   const pos=polar(285+38*(2+k),angle),id='nested-'+pi+'-small-'+k;
-   add(id,pos.x,pos.y,'small',directions[pi].name+' · galho secundário · pequeno '+k,{role:'nested-branch-small',path:directions[pi].name});
-   link(previous,id,k===1?.035:-.035,'nested-branch');previous=id;
+ // Em alguns pontos, um galho também abre uma segunda rua — nunca uma passiva solta.
+ [[0,2,2,18],[2,1,1,-18],[4,2,2,18],[5,1,2,-18]].forEach(([pi,bi,smallCount,offset],idx)=>{
+  const sourceId='branch-'+pi+'-'+bi+'-small-1',source=n.find(v=>v.id===sourceId),p=directions[pi];
+  const baseRadius=Math.hypot(source.x-800,source.y-500),angle=p.angle+offset;let prev=sourceId;
+  for(let k=1;k<=smallCount;k++){
+   const pos=polar(baseRadius+43*k,angle),id='nested-'+idx+'-small-'+k;
+   add(id,pos.x,pos.y,'small',p.name+' · galho secundário · pequeno '+k,{role:'nested-branch-small',path:p.name});
+   link(prev,id,k%2===0?.03:-.03,'nested-branch');prev=id;
   }
-  const pos=polar(475,angle),mid='nested-'+pi+'-medium';
-  add(mid,pos.x,pos.y,'medium',directions[pi].name+' · destino secundário',{role:'branch-medium',path:directions[pi].name});
-  link(previous,mid,0,'branch-end');
+  const pos=polar(baseRadius+43*(smallCount+1),angle),mid='nested-'+idx+'-medium';
+  add(mid,pos.x,pos.y,'medium',p.name+' · destino secundário '+(idx+1),{role:'branch-medium',path:p.name});
+  link(prev,mid,0,'branch-end');
  });
  return{nodes:n,links:l};
 }
