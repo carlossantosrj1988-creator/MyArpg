@@ -35,4 +35,8 @@ export class UIScene extends Phaser.Scene {
       showStatus(this.scene.get('Game').skillSystem.toggle());
     }, (pointer) => this.potionButtons.contains(pointer.x, pointer.y));
   }
+
+  update() {
+    this.potionButtons?.update();
+  }
 }
