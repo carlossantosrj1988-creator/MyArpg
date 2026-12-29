@@ -239,6 +239,7 @@ Verificado em 28/12/2026 (commit a3a2ee9) em Chromium com tela de celular 800×3
 - Recarga (`systems/EnergyShieldSystem.js`, `config/energyShield.js`): modificadores `energyShieldRecharge` e `energyShieldRecovery` (`kind: 'increased'`). A contagem também começa no início do mapa.
 
 - Regeneração (`systems/RegenerationSystem.js`, `config/regeneration.js`), ligada ao jogo. Modificadores: `lifeRegeneration` (flat), `lifeRegenerationPercent` (flat), `manaRegenerationPercent` (flat), `manaRegeneration` (increased), `regenerationSpeed` (increased). As barras mostram até uma casa decimal.
+- Poções (`systems/PotionSystem.js`, `config/potions.js`): dois recursos independentes; recarga individual de 20 s após o uso; recuperação contínua por 3 s. O sistema lê `stats.level` no momento da ativação e não injeta modificadores na regeneração natural. `ui/PotionButtons.js` mostra carga, recarga e estado ativo. Os botões são excluídos da captura do joystick e do toque geral que liga/desliga habilidades.
 
 ### Limitações conhecidas
 
