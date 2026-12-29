@@ -23,14 +23,14 @@ A referência orienta a geometria e a leitura visual, não o conteúdo nem a có
 
 - Nosso núcleo terá retrato substituível do personagem e nós da ascendência dentro do círculo.
 - Todos os personagens terão as mesmas seis saídas iniciais: cima INT; cima-direita INT+DES; baixo-direita DES; baixo FOR+DES; baixo-esquerda FOR; cima-esquerda INT+FOR.
-- Cada direção terá uma única saída inicial e seis nós genéricos no caminho principal.
-- A estrutura deve ser menor que a árvore de PoE2 inicialmente, mas preparada para expansão.
-- As ramificações podem variar entre grupos de 2 ou 3 nós pequenos antes de um nó médio.
-- Em regiões mais distantes, a profundidade avançada pode exigir rotas de 3 ou 4 nós pequenos até o mesmo nó médio.
+- Cada direção terá uma saída inicial, mas **não existe quantidade fixa de nós por caminho**. A árvore cresce de forma orgânica conforme as ramificações e reconexões.
+- A estrutura inicial será menor que a árvore de PoE2, mas preparada para expansão.
+- As ramificações podem ter quantidades diferentes de nós pequenos antes de chegar a um nó médio; não há molde obrigatório de 2, 3 ou 4 nós.
+- Rotas alternativas podem convergir para o mesmo nó médio, inclusive com comprimentos diferentes.
 - Rotas alternativas para o mesmo nó médio podem trocar custo em pontos por força dos bônus intermediários: caminho curto/fraco ou caminho longo/forte.
 - A fronteira entre a região genérica e os bônus fixos por atributo deve ficar visualmente delimitada.
 - Os conteúdos dos nós serão nossos; esta imagem serve apenas como referência de organização, escala, densidade, conexões e hierarquia visual.
 
-## Limitação do arquivo
+## Correção de regras — 29/12/2026\n\nEste documento deve ser lido junto de [PASSIVE_TREE_STUDY.md](PASSIVE_TREE_STUDY.md), que registra as regras geométricas detalhadas e a auditoria do protótipo. As regras detalhadas mais recentes do usuário prevalecem sobre qualquer exemplo genérico deste arquivo. Em particular: não ramificar nos dois primeiros nodos básicos de cada caminho; o nodo 7 liga INT 2 a INT+DES 5; e a ligação superior longa deve passar por dois nodos pequenos intermediários.\n\n## Limitação do arquivo
 
 A integração GitHub disponível nesta etapa grava arquivos de texto e não oferece envio direto de bytes binários para anexar a imagem WebP ao repositório. Por isso, esta página incorpora a imagem pela URL original, em vez de criar uma cópia local. Se a URL externa mudar ou sair do ar, o embed poderá deixar de aparecer.
