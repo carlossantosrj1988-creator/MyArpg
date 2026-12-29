@@ -2,7 +2,7 @@
 
 Documento central de contexto e continuidade do projeto.
 
-- Versão: 1.14 (29/12/2026)
+- Versão: 1.15 (29/12/2026)
 - Status: desenvolvimento inicial
 - Tipo: Action RPG Roguelite 2D
 - Engine: Phaser 4 (4.3.0 via CDN) · JavaScript em módulos, sem build
@@ -427,3 +427,12 @@ Manter decisões anteriores válidas, sem apagar informação só para encurtar.
 - A alteração de código e os scripts foram enviados para `main`.
 - O workflow Blender precisa concluir para publicar as 16 spritesheets direcionais.
 - A checagem de sintaxe JavaScript é separada da validação real de animação e colisões no navegador. Não considerar o comportamento visual aprovado até o jogo ser aberto e observado.
+
+
+### Correção da orientação direcional (29/12/2026)
+
+- O teste no navegador confirmou que a animação e a colisão funcionam, mas o Ashen Brute caminhava e atacava com o dorso voltado ao jogador.
+- Corrigido o mapeamento universal de direção com uma meia-volta (180°) entre o ângulo de movimento/olhar e a orientação dos sprites renderizados no Blender.
+- A correção vale para caminhada, idle e ataque, sem alterar velocidade, hitbox, colisões, alcance, dano ou temporização do golpe.
+- Quando o mob fica parado por bloqueio/separação, continua orientado para o alvo.
+- Aguardando publicação e confirmação visual no navegador.
