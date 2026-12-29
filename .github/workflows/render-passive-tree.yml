@@ -1,6 +1,4 @@
 name: Renderizar árvore passiva (Blender)
-# Compatibilidade com o Blender instalado no runner
-
 on:
   workflow_dispatch:
   push:
@@ -23,22 +21,31 @@ jobs:
         uses: actions/checkout@v4
         with:
           ref: main
+      - name: Baixar dados oficiais da árvore PoE2
+        env:
+          POE2_TREE_COMMIT: 1a72b08b75823aae3110523a81f164a99511e7e7
+        run: |
+          curl -fL "https://raw.githubusercontent.com/grindinggear/poe2-skilltree-export/$POE2_TREE_COMMIT/data.json" -o /tmp/poe2-tree-data.json
+          echo "Dados oficiais baixados:"
+          python3 -c "import json; d=json.load(open('/tmp/poe2-tree-data.json')); print('Nós:', len(d['nodes']), '| Grupos:', len(d['groups']), '| Classes:', len(d['classes']))"
       - name: Instalar Blender
         run: |
           sudo apt-get update
           sudo apt-get install -y blender libegl1 libgl1
       - name: Renderizar imagem e mapa de interação
+        env:
+          POE2_TREE_DATA: /tmp/poe2-tree-data.json
+          POE2_TREE_COMMIT: 1a72b08b75823aae3110523a81f164a99511e7e7
         run: |
-          mkdir -p assets/passive-tree
           blender --background --python tools/render_passive_tree.py
       - name: Salvar PNG e coordenadas no GitHub
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add assets/passive-tree/passive-tree-v1.png assets/passive-tree/passive-tree-v1.json
+          git add assets/passive-tree/passive-tree-v2.png assets/passive-tree/passive-tree-v2.json
           if git diff --cached --quiet; then
             echo "Nenhuma alteração na renderização."
           else
-            git commit -m "Add Blender-rendered passive tree artwork"
+            git commit -m "Render official PoE2 passive tree structure in Blender"
             git push
           fi
