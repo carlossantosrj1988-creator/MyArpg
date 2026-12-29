@@ -3,7 +3,7 @@ import { TAP } from '../config/skills.js';
 // Detecta toques curtos fora da área do joystick.
 // Precisa ser criado depois do VirtualJoystick, para saber qual dedo ele pegou.
 export class TapToggle {
-  constructor(scene, joystick, onTap) {
+  constructor(scene, joystick, onTap, isExcluded = () => false) {
     const starts = new Map();
 
     scene.input.on('pointerdown', (pointer) => {
