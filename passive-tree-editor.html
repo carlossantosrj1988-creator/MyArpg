@@ -10,7 +10,7 @@
 <aside id="inspector"><h3>ELEMENTO SELECIONADO</h3><div id="nodeName">Nenhum nodo</div><div id="nodeMeta">Selecione um nodo para inspecionar ou arraste-o para reorganizar a árvore.</div><div class="inspector-actions"><button class="btn" id="deleteBtn">EXCLUIR</button><button class="btn" id="clearSelect">DESMARCAR</button></div></aside><div class="hint" id="hint">Arraste o fundo para mover · use os botões para zoom · toque nos nodos para selecionar</div><div id="status">ALTERAÇÕES GUARDADAS NESTA SESSÃO</div></main></div>
 <script>
 (()=>{
-const svg=document.getElementById('canvas'),world=document.getElementById('world');const NS='http://www.w3.org/2000/svg';let nodes=[],links=[],selected=null,connectMode=false,connectFrom=null,view={x:0,y:0,k:1},gesture=null,dirty=false;
+const svg=document.getElementById('canvas'),world=document.getElementById('world');if(window.matchMedia('(max-width:700px)').matches)svg.setAttribute('viewBox','270 0 1110 1000');const NS='http://www.w3.org/2000/svg';let nodes=[],links=[],selected=null,connectMode=false,connectFrom=null,view={x:0,y:0,k:1},gesture=null,dirty=false;
 function initial(){
  const n=[],l=[];let serial=0;
  const add=(id,x,y,type='small',label='',meta={})=>{const v={id:id||'n'+(++serial),x,y,type,label:label||({attribute:'Atributo',small:'Passiva pequena',medium:'Passiva média',core:'Núcleo'}[type]),...meta};n.push(v);return v.id};
