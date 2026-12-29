@@ -86,7 +86,7 @@ export class StatusPanel {
       '',
       'Calculada → efetiva. Limites exibidos separadamente.'
     ];
-    return { left: left.join('\\n'), right: right.join('\\n') };
+    return { left: left.join('\n'), right: right.join('\n') };
   }
 
   refresh() {
