@@ -50,6 +50,7 @@ export class GameScene extends Phaser.Scene {
     if (this.playerLife.health.isDead) return;
     this.energyShield.update(delta);
     this.regeneration.update(delta);
+    this.potions.update(delta);
     this.skillSystem.update(delta);
     this.combatSystem.update();
   }
