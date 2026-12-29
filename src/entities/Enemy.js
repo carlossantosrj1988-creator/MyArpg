@@ -59,7 +59,7 @@ export class Enemy extends Phaser.GameObjects.Container {
       AnimationHitboxSystem.circleAtProgress(this.x, this.y, this.attackDirection, progress, this.type.attackHitbox);
     // Se a janela de impacto passou sem contato, abandona o restante da animação
     // e volta a perseguir, em vez de ficar preso a uma sequência inútil.
-    if (progress >= this.type.attackHitbox.activeProgress[1] && !this.attackHitRegistered) {
+    if (progress >= this.type.attackHitbox.activeProgress[1]) {
       this.state = 'chase'; this.attackHitbox = null;
       this.animationSystem?.idle(this.sprite, 'ashen-brute', angle);
     } else if (progress >= 1) {
