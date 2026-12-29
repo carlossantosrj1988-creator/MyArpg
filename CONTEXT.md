@@ -2,7 +2,7 @@
 
 Documento central de contexto e continuidade do projeto.
 
-- Versão: 1.7 (28/12/2026)
+- Versão: 1.8 (28/12/2026)
 - Status: desenvolvimento inicial
 - Tipo: Action RPG Roguelite 2D
 - Engine: Phaser 4 (4.3.0 via CDN) · JavaScript em módulos, sem build
@@ -135,6 +135,12 @@ A sequência ainda **não** está implementada.
 - Exemplo: 75% de Fogo calculada com limite 60% = 60% efetiva; com limite 70% = 70%.
 - Sem penalidade por nível. **Futuro (não implementado):** monstros poderão ter modificadores de redução, penetração e afins.
 
+### Escudo de Vida (EV)
+
+- Começa em 0. Máximo = Flat × (1 + % aumentado / 100); ex.: 1.000 com 50% = 1.500.
+- +1% aumentado a cada 10 de Inteligência. Percentual sem Flat não gera EV.
+- O EV atual é preservado e nunca passa do máximo.
+
 ### Personagens
 
 - Cada um tem identidade própria e uma habilidade principal exclusiva.
@@ -213,6 +219,8 @@ Verificado em 28/12/2026 (commit a3a2ee9) em Chromium com tela de celular 800×3
 - Categorias (`Melee`, `Projectile`, `Area`): `values.evasionX` (própria), `values.maxEvasionX` (limite), `values.maxTotalEvasionX` (teto do total, 80), `values.totalEvasionX` (final).
 
 - Resistências (`Physical`, `Fire`, `Cold`, `Lightning`, `Chaos`): `values.resistX` (calculada), `values.maxResistX` (limite), `values.effectiveResistX` (efetiva). Sem efeito no combate.
+
+- EV: `values.energyShieldFlat`, `values.energyShieldIncreased`, `values.energyShield` (máximo); atual em `stats.energyShield.hp`. Sem recarga, absorção ou barra na tela.
 
 ### Limitações conhecidas
 

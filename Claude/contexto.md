@@ -85,3 +85,7 @@ Testado em navegador com toque simulado (dano, morte, três reinícios, joystick
 ## Atualização 12: Resistências (28/12/2026)
 
 - Cinco resistências com calculada, limite (60%, absoluto 90%) e efetiva. Sem ligação com o combate.
+
+## Atualização 13: cálculo do Escudo de Vida (28/12/2026)
+
+- Flat, % aumentado e máximo separados. Sem recarga nem absorção.

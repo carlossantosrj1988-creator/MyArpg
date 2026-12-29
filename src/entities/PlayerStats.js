@@ -26,11 +26,15 @@ export class PlayerStats {
 
   calculate() {
     const values = {};
-    const total = (stat, extra) => {
+    const sumOf = (stat, extra) => {
       const sum = { flat: 0, increased: 0 };
       for (const m of [...this.modifiers, ...extra]) {
         if (m.stat === stat) sum[m.kind] += m.value;
       }
+      return sum;
+    };
+    const total = (stat, extra) => {
+      const sum = sumOf(stat, extra);
       return round((this.base[stat] + sum.flat) * (1 + sum.increased / 100));
     };
 
@@ -45,6 +49,11 @@ export class PlayerStats {
     for (const stat of Object.keys(this.base)) {
       if (!ATTRIBUTES.includes(stat)) values[stat] = total(stat, fromAttributes);
     }
+    // EV: flat e % aumentado separados; o máximo é values.energyShield
+    const shield = sumOf('energyShield', fromAttributes);
+    values.energyShieldFlat = round(this.base.energyShield + shield.flat);
+    values.energyShieldIncreased = round(shield.increased);
+
     // Calculada -> redução por nível -> limite -> efetiva
     const effective = (calculated, lossPerLevel, limit) =>
       round(Math.min(Math.max(calculated - (this.level - 1) * lossPerLevel, 0), limit));
