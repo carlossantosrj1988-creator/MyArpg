@@ -4,6 +4,8 @@ import { createMap } from '../systems/MapSystem.js';
 import { setupCamera } from '../systems/CameraSystem.js';
 import { InputSystem } from '../systems/InputSystem.js';
 import { EnemySystem } from '../systems/EnemySystem.js';
+import { EnemyMovementSystem } from '../systems/EnemyMovementSystem.js';
+import { CharacterAnimationSystem } from '../systems/CharacterAnimationSystem.js';
 import { CombatSystem } from '../systems/CombatSystem.js';
 import { SkillSystem } from '../systems/SkillSystem.js';
 import { PlayerLifeSystem } from '../systems/PlayerLifeSystem.js';
@@ -11,19 +13,77 @@ import { EnergyShieldSystem } from '../systems/EnergyShieldSystem.js';
 import { RegenerationSystem } from '../systems/RegenerationSystem.js';
 import { PotionSystem } from '../systems/PotionSystem.js';
 import { SpiritSystem } from '../systems/SpiritSystem.js';
+
+const DIRECTIONS = ['e', 'se', 's', 'sw', 'w', 'nw', 'n', 'ne'];
+
 export class GameScene extends Phaser.Scene {
-  constructor(){super('Game');}
-  preload(){this.load.image('ashen-brute','public/assets/monsters/ashen_brute/ashen_brute_idle_preview.png');}
-  create(){
-    const walls=createMap(this);this.player=new Player(this,MAP.width/2,MAP.height/2);this.physics.add.collider(this.player,walls);
-    const params=new URLSearchParams(location.search);
-    for(const[name,stat]of[['ev','energyShield'],['regen','lifeRegeneration']]){const value=Number(params.get(name));if(value>0)this.player.stats.addModifier({stat,kind:'flat',value});}
-    setupCamera(this,this.player);this.inputSystem=new InputSystem(this);this.enemySystem=new EnemySystem(this,this.player,walls);
-    this.combatSystem=new CombatSystem(this,this.enemySystem,walls);this.skillSystem=new SkillSystem({player:this.player,enemySystem:this.enemySystem,combatSystem:this.combatSystem});
-    this.energyShield=new EnergyShieldSystem(this.player.stats);this.regeneration=new RegenerationSystem(this.player.stats);this.potions=new PotionSystem(this.player.stats);this.spirit=new SpiritSystem(this.player.stats);
-    this.playerLife=new PlayerLifeSystem(this.player,this.enemySystem,()=>this.gameOver(),()=>this.energyShield.interrupt());this.scene.launch('UI');
+  constructor() { super('Game'); }
+
+  preload() {
+    this.load.image('ashen-brute', 'public/assets/monsters/ashen_brute/ashen_brute_idle_preview.png');
+    for (const state of ['walk', 'attack']) {
+      for (const direction of DIRECTIONS) {
+        this.load.spritesheet(
+          `ashen-brute-${state}-${direction}`,
+          `public/assets/monsters/ashen_brute/${state}-${direction}.png`,
+          { frameWidth: 192, frameHeight: 256 }
+        );
+      }
+    }
   }
-  update(time,delta){this.player.move(this.inputSystem.getDirection());this.enemySystem.update(delta);this.playerLife.update(delta);if(this.playerLife.health.isDead)return;
-    this.energyShield.update(delta);this.regeneration.update(delta);this.potions.update(delta);this.skillSystem.update(delta);this.combatSystem.update();}
-  gameOver(){this.player.body.setVelocity(0,0);this.scene.get('UI').joystick?.reset();this.scene.pause('UI');this.scene.pause();this.scene.launch('GameOver');}
+
+  create() {
+    const walls = createMap(this);
+    this.player = new Player(this, MAP.width / 2, MAP.height / 2);
+    this.physics.add.collider(this.player, walls);
+
+    const params = new URLSearchParams(location.search);
+    for (const [name, stat] of [['ev', 'energyShield'], ['regen', 'lifeRegeneration']]) {
+      const value = Number(params.get(name));
+      if (value > 0) this.player.stats.addModifier({ stat, kind: 'flat', value });
+    }
+
+    setupCamera(this, this.player);
+    this.inputSystem = new InputSystem(this);
+
+    this.characterAnimations = new CharacterAnimationSystem(this);
+    this.characterAnimations.registerDirectional('ashen-brute', ['walk', 'attack'], 8, 12);
+    this.enemyMovement = new EnemyMovementSystem(walls);
+    this.enemySystem = new EnemySystem(
+      this, this.player, walls, this.characterAnimations, this.enemyMovement
+    );
+
+    this.combatSystem = new CombatSystem(this, this.enemySystem, walls);
+    this.skillSystem = new SkillSystem({
+      player: this.player, enemySystem: this.enemySystem, combatSystem: this.combatSystem
+    });
+    this.energyShield = new EnergyShieldSystem(this.player.stats);
+    this.regeneration = new RegenerationSystem(this.player.stats);
+    this.potions = new PotionSystem(this.player.stats);
+    this.spirit = new SpiritSystem(this.player.stats);
+    this.playerLife = new PlayerLifeSystem(
+      this.player, this.enemySystem, () => this.gameOver(), () => this.energyShield.interrupt()
+    );
+    this.scene.launch('UI');
+  }
+
+  update(time, delta) {
+    this.player.move(this.inputSystem.getDirection());
+    this.enemySystem.update(delta);
+    this.playerLife.update(delta);
+    if (this.playerLife.health.isDead) return;
+    this.energyShield.update(delta);
+    this.regeneration.update(delta);
+    this.potions.update(delta);
+    this.skillSystem.update(delta);
+    this.combatSystem.update();
+  }
+
+  gameOver() {
+    this.player.body.setVelocity(0, 0);
+    this.scene.get('UI').joystick?.reset();
+    this.scene.pause('UI');
+    this.scene.pause();
+    this.scene.launch('GameOver');
+  }
 }
