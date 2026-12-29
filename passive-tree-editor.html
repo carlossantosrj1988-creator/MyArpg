@@ -64,7 +64,7 @@ function initial(){
  add('east-ides-a',1050,410,'small','Rota leste · INT + DES');
  add('east-ides-b',1090,435,'small','Rota leste · INT + DES');
  add('east-des-a',1105,505,'small','Rota leste · DES');
- add('east-des-b',1120,475,'small','Rota leste · DES');
+ add('east-des-b',1145,480,'small','Rota leste · DES');
  add('east-medium',1120,455,'medium','Convergência leste · passiva média');
  link('ides-3','east-ides-a',.25);link('east-ides-a','east-ides-b',-.2);link('east-ides-b','east-medium',.15);
  link('des-3','east-des-a',-.25);link('east-des-a','east-des-b',.2);link('east-des-b','east-medium',-.15);
@@ -123,12 +123,20 @@ function auditGraph(){
   if(hit)crossings++;
  }
  if(crossings)errors.push(crossings+' cruzamento(s) visual(is) entre ligações sem nodo de junção.');
+ // Verifica colisão entre os próprios nodos: não podem se sobrepor nem encostar halos.
+ const radius=n=>n.type==='core'?43:n.type==='medium'?16:10;
+ let overlaps=0;
+ for(let i=0;i<nodes.length;i++)for(let j=i+1;j<nodes.length;j++){
+  const a=nodes[i],b=nodes[j],dist=Math.hypot(a.x-b.x,a.y-b.y);
+  if(dist<radius(a)+radius(b)+6)overlaps++;
+ }
+ if(overlaps)errors.push(overlaps+' par(es) de nodos estão próximos demais ou sobrepostos.');
  const ok=errors.length===0;
  const summary=(ok?'APROVADA':'PENDÊNCIAS')+' · '+nodes.length+' nodos · '+links.length+' ligações · '+components+' componente(s)';
  document.getElementById('nodeName').textContent=ok?'Rede conectada':'Auditoria encontrou problemas';
  document.getElementById('nodeMeta').textContent=summary+(errors.length?'\\n'+errors.join(' '):' · Sem nodos isolados, ligações inválidas, cruzamentos ou ramificações prematuras.');
  document.getElementById('status').textContent='AUDITORIA: '+(ok?'ESTRUTURA CONECTADA':'REVISAR '+errors.length+' PONTO(S)');
- return{ok,nodes:nodes.length,links:links.length,components,crossings,errors};
+ return{ok,nodes:nodes.length,links:links.length,components,crossings,overlaps,errors};
 }
 function exportTree(){const b=new Blob([JSON.stringify({version:1,nodes,links},null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='myarpg-arvore-passiva.json';a.click();URL.revokeObjectURL(a.href)}
 function del(){if(!selected)return;nodes=nodes.filter(n=>n.id!==selected.id);links=links.filter(l=>l.a!==selected.id&&l.b!==selected.id);selected=null;inspector();render();save()}
