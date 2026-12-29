@@ -2,7 +2,7 @@
 
 Documento central de contexto e continuidade do projeto.
 
-- Versão: 1.17 (29/12/2026)
+- Versão: 1.18 (29/12/2026)
 - Status: desenvolvimento inicial
 - Tipo: Action RPG Roguelite 2D
 - Engine: Phaser 4 (4.3.0 via CDN) · JavaScript em módulos, sem build
@@ -495,3 +495,12 @@ Manter decisões anteriores válidas, sem apagar informação só para encurtar.
 - Colisão dos projéteis passou a ser geométrica/manual; verificar especialmente colisão com paredes e inimigos em movimento no navegador.
 
 - APS alto: a janela ativa é amostrada mesmo quando um delta de atualização atravessa toda a janela; usa-se um ponto representativo do intervalo temporal atravessado.
+
+
+### Correção do ciclo e direção do ataque melee (29/12/2026)
+- `CharacterAnimationSystem.play` reinicia a animação quando a chave é a mesma, mas a reprodução anterior já terminou. Isso corrige o ataque que tocava uma única vez e depois ficava estático.
+- O Ashen mantém a direção travada durante cada golpe, como um ataque físico comprometido: ele não gira a hitbox para perseguir o jogador no meio do impacto.
+- Ao terminar ou errar o golpe, volta a perseguir e adquire novamente a posição atual do jogador; o próximo ataque usa a nova direção.
+- A hitbox melee deixou de ser um círculo largo. Agora é um segmento/cápsula estreito orientado para a frente do golpe, com largura própria, ativo somente na janela temporal da animação.
+- A colisão física do corpo permanece separada e não causa dano. O dano só ocorre quando o colisor do jogador cruza o segmento ofensivo ativo.
+- Ainda é necessária validação visual/funcional no navegador, principalmente para conferir se a orientação das oito animações corresponde ao lado para o qual o Ashen está virado e calibrar o alcance visual do golpe.
