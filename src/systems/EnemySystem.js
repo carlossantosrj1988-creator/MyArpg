@@ -2,7 +2,7 @@ import { MAP, PLAYER } from '../config/constants.js';
 import { ENEMY_TYPES, ENEMY_SPAWN } from '../config/enemies.js';
 import { Enemy } from '../entities/Enemy.js';
 
-// Cria, movimenta e faz renascer os inimigos
+// Cria, movimenta e controla os ataques dos inimigos
 export class EnemySystem {
   constructor(scene, player, walls) {
     this.scene = scene;
@@ -22,7 +22,6 @@ export class EnemySystem {
     enemy.setupBody();
   }
 
-  // Ponto ao redor do jogador, dentro do mapa e fora das paredes
   findSpawnPoint(radius) {
     for (let attempt = 0; attempt < 30; attempt++) {
       const angle = Math.random() * Math.PI * 2;
@@ -38,8 +37,10 @@ export class EnemySystem {
     return { x: radius * 2, y: radius * 2 };
   }
 
-  update() {
-    for (const enemy of this.group.getChildren()) enemy.chase(this.player, PLAYER.radius);
+  update(delta = 16) {
+    for (const enemy of this.group.getChildren()) {
+      enemy.updateAI(this.player, delta, PLAYER.radius);
+    }
   }
 
   findNearest(x, y, range) {
@@ -55,10 +56,11 @@ export class EnemySystem {
     return nearest;
   }
 
-  // Primeiro inimigo encostado num círculo de raio "radius"
+  // O jogador só recebe dano quando o golpe do inimigo está na fase de impacto.
   findTouching(x, y, radius) {
-    return this.group.getChildren().find(
-      (enemy) => Math.hypot(enemy.x - x, enemy.y - y) <= enemy.type.radius + radius
+    return this.group.getChildren().find((enemy) =>
+      enemy.attackImpact &&
+      Math.hypot(enemy.x - x, enemy.y - y) <= enemy.type.radius + radius + 14
     );
   }
 
@@ -68,7 +70,10 @@ export class EnemySystem {
     enemy.destroy();
 
     const burst = this.scene.add.circle(x, y, type.radius, type.color, 0.6).setDepth(8);
-    this.scene.tweens.add({ targets: burst, scale: 2.5, alpha: 0, duration: 250, onComplete: () => burst.destroy() });
+    this.scene.tweens.add({
+      targets: burst, scale: 2.5, alpha: 0, duration: 250,
+      onComplete: () => burst.destroy()
+    });
 
     this.scene.time.delayedCall(ENEMY_SPAWN.respawnDelay, () => this.spawn(typeName));
   }
