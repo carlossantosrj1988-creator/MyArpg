@@ -1,4 +1,4 @@
-// Painel de status com resumo fixo e abas Ofensiva/Defensiva.
+// Painel de status: atributos em destaque, recursos e abas de combate.
 export class StatusPanel {
   constructor(scene, game, onClose) {
     this.scene = scene;
@@ -7,39 +7,53 @@ export class StatusPanel {
     this.visible = false;
     this.activeTab = 'offense';
 
-    this.backdrop = scene.add.rectangle(0, 0, 1, 1, 0x080c12, 0.94)
-      .setOrigin(0).setScrollFactor(0).setDepth(200).setInteractive();
-    this.frame = scene.add.rectangle(0, 0, 1, 1, 0x172330, 1)
-      .setStrokeStyle(2, 0x64798d, 1).setScrollFactor(0).setDepth(201);
-    this.title = scene.add.text(0, 0, 'STATUS DO PERSONAGEM', {
-      fontFamily: 'sans-serif', fontSize: '20px', fontStyle: 'bold', color: '#f2b441'
-    }).setOrigin(0.5).setScrollFactor(0).setDepth(202);
+    const fixed = (object, depth) => object.setScrollFactor(0).setDepth(depth);
+    this.backdrop = fixed(scene.add.rectangle(0, 0, 1, 1, 0x050a10, 0.94)
+      .setOrigin(0).setInteractive(), 200);
+    this.frame = fixed(scene.add.rectangle(0, 0, 1, 1, 0x142231, 1)
+      .setStrokeStyle(2, 0x8196a9, 1), 201);
+    this.headerFrame = fixed(scene.add.rectangle(0, 0, 1, 1, 0x26394b, 1)
+      .setStrokeStyle(1, 0xf2b441, 0.95), 202);
+    this.title = fixed(scene.add.text(0, 0, 'STATUS DO PERSONAGEM', {
+      fontFamily: 'sans-serif', fontSize: '19px', fontStyle: 'bold',
+      color: '#ffd477', stroke: '#101923', strokeThickness: 3
+    }).setOrigin(0.5), 203);
 
-    this.summaryFrame = scene.add.rectangle(0, 0, 1, 1, 0x0d1721, 1)
-      .setStrokeStyle(1, 0x536779, 1).setScrollFactor(0).setDepth(202);
-    this.summary = scene.add.text(0, 0, '', {
-      fontFamily: 'monospace', fontSize: '13px', fontStyle: 'bold', color: '#f0f4f8',
-      lineSpacing: 3, wordWrap: { width: 340 }
-    }).setScrollFactor(0).setDepth(203);
+    this.attributeFrame = fixed(scene.add.rectangle(0, 0, 1, 1, 0x0b1723, 1)
+      .setStrokeStyle(1, 0x668096, 1), 202);
+    this.attributes = fixed(scene.add.text(0, 0, '', {
+      fontFamily: 'sans-serif', fontSize: '15px', fontStyle: 'bold',
+      color: '#ffffff', align: 'center', lineSpacing: 2
+    }).setOrigin(0.5), 203);
+
+    this.summaryFrame = fixed(scene.add.rectangle(0, 0, 1, 1, 0x101d29, 1)
+      .setStrokeStyle(1, 0x526b80, 1), 202);
+    this.summary = fixed(scene.add.text(0, 0, '', {
+      fontFamily: 'sans-serif', fontSize: '12px', fontStyle: 'bold',
+      color: '#edf4fa', lineSpacing: 4
+    }).setOrigin(0, 0), 203);
 
     this.tabs = {
       offense: this.createTab('OFENSIVA'),
       defense: this.createTab('DEFENSIVA')
     };
 
-    this.left = scene.add.text(0, 0, '', {
-      fontFamily: 'monospace', fontSize: '11px', color: '#f1f5f9',
-      lineSpacing: 2, wordWrap: { width: 300 }
-    }).setScrollFactor(0).setDepth(202);
-    this.right = scene.add.text(0, 0, '', {
-      fontFamily: 'monospace', fontSize: '9px', color: '#e5edf5',
-      lineSpacing: 2, wordWrap: { width: 300 }
-    }).setScrollFactor(0).setDepth(202);
+    this.contentFrame = fixed(scene.add.rectangle(0, 0, 1, 1, 0x0b1621, 0.96)
+      .setStrokeStyle(1, 0x40576b, 1), 201);
+    this.left = fixed(scene.add.text(0, 0, '', {
+      fontFamily: 'sans-serif', fontSize: '12px', color: '#f0f5fa',
+      lineSpacing: 4, wordWrap: { width: 300 }
+    }), 203);
+    this.right = fixed(scene.add.text(0, 0, '', {
+      fontFamily: 'sans-serif', fontSize: '12px', color: '#f0f5fa',
+      lineSpacing: 4, wordWrap: { width: 300 }
+    }), 203);
 
-    this.close = scene.add.text(0, 0, 'FECHAR  ✕', {
-      fontFamily: 'sans-serif', fontSize: '15px', fontStyle: 'bold', color: '#ffffff',
-      backgroundColor: '#75413f', padding: { x: 12, y: 7 }
-    }).setOrigin(0.5).setScrollFactor(0).setDepth(203).setInteractive({ useHandCursor: true });
+    this.close = fixed(scene.add.text(0, 0, 'FECHAR  ✕', {
+      fontFamily: 'sans-serif', fontSize: '14px', fontStyle: 'bold',
+      color: '#ffffff', backgroundColor: '#8a4542',
+      padding: { x: 16, y: 7 }
+    }).setOrigin(0.5).setInteractive({ useHandCursor: true }), 204);
     this.close.on('pointerdown', () => this.hide());
 
     this.layout = () => this.position();
@@ -50,11 +64,12 @@ export class StatusPanel {
   }
 
   createTab(label) {
-    const bg = this.scene.add.rectangle(0, 0, 1, 1, 0x34495b, 1)
-      .setStrokeStyle(1, 0x8295a6, 1).setScrollFactor(0).setDepth(202)
+    const bg = this.scene.add.rectangle(0, 0, 1, 1, 0x30465a, 1)
+      .setStrokeStyle(1, 0x91a7ba, 1).setScrollFactor(0).setDepth(202)
       .setInteractive({ useHandCursor: true });
     const text = this.scene.add.text(0, 0, label, {
-      fontFamily: 'sans-serif', fontSize: '12px', fontStyle: 'bold', color: '#ffffff'
+      fontFamily: 'sans-serif', fontSize: '13px', fontStyle: 'bold',
+      color: '#ffffff'
     }).setOrigin(0.5).setScrollFactor(0).setDepth(203);
     bg.on('pointerdown', () => this.setTab(label === 'OFENSIVA' ? 'offense' : 'defense'));
     return { bg, text };
@@ -68,42 +83,53 @@ export class StatusPanel {
     return resource ? `${this.number(resource.hp)} / ${this.number(resource.maxHp)}` : '—';
   }
 
+  buildAttributes() {
+    const v = this.game.player.stats.values;
+    return [
+      { label: 'FOR', value: this.number(v.strength, 0), color: '#ffb36b' },
+      { label: 'DES', value: this.number(v.dexterity, 0), color: '#83e3a5' },
+      { label: 'INT', value: this.number(v.intelligence, 0), color: '#83c8ff' }
+    ];
+  }
+
   buildSummary() {
     const stats = this.game.player.stats;
     const v = stats.values;
-    const spirit = this.game.spirit?.getSnapshot() ?? { maximum: v.aura ?? 0, available: v.aura ?? 0 };
+    const aura = this.game.spirit?.getSnapshot() ?? { maximum: v.aura ?? 0, available: v.aura ?? 0 };
     return [
-      `VIDA  ${this.resource(stats.life)}     MANA  ${this.resource(stats.mana)}`,
-      `EV    ${this.resource(stats.energyShield)}     AURA  ${this.number(spirit.available, 0)} / ${this.number(spirit.maximum, 0)}`,
-      `DEFESA  ${this.number(v.effectiveDefense)}%     EVASÃO  ${this.number(v.effectiveEvasion)}%`
+      `VIDA   ${this.resource(stats.life)}       MANA   ${this.resource(stats.mana)}`,
+      `EV     ${this.resource(stats.energyShield)}       AURA   ${this.number(aura.available, 0)} / ${this.number(aura.maximum, 0)}`,
+      `DEFESA   ${this.number(v.effectiveDefense)}%       EVASÃO   ${this.number(v.effectiveEvasion)}%`
     ].join('\n');
   }
 
   buildOffense() {
     const skills = this.game.skillSystem?.skills ?? [];
     if (!skills.length) {
-      return { left: 'NENHUMA HABILIDADE EQUIPADA', right: 'Os dados ofensivos aparecerão aqui quando houver uma habilidade equipada.' };
+      return {
+        left: 'HABILIDADES EQUIPADAS\n\nNenhuma habilidade equipada.',
+        right: 'DETALHES\n\nOs dados ofensivos aparecerão aqui quando houver uma habilidade equipada.'
+      };
     }
-
     const left = ['HABILIDADES EQUIPADAS', ''];
-    const right = ['CÁLCULOS', ''];
+    const right = ['DESEMPENHO', ''];
     for (const [index, skill] of skills.entries()) {
       const config = skill.config ?? skill;
-      const name = config.name ?? config.label ?? `Habilidade ${index + 1} (${config.behavior ?? 'sem tipo'})`;
+      const name = config.name ?? config.label ?? `Habilidade ${index + 1}`;
       const damage = Number.isFinite(config.damage) ? config.damage : null;
       const cooldown = Number.isFinite(config.cooldown) ? config.cooldown : null;
       const dps = damage !== null && cooldown > 0 ? damage / (cooldown / 1000) : null;
-      left.push(name);
-      left.push(`Dano base por acerto: ${this.number(damage)}`);
+      left.push(name.toUpperCase());
+      left.push(`Dano por acerto: ${this.number(damage)}`);
       left.push(`Intervalo: ${this.number(cooldown, 0)} ms`);
       if (Number.isFinite(config.range)) left.push(`Alcance: ${this.number(config.range, 0)}`);
-      if (Number.isFinite(config.speed)) left.push(`Velocidade do projétil: ${this.number(config.speed, 0)}`);
-      if (Number.isFinite(config.radius)) left.push(`Raio do projétil: ${this.number(config.radius, 0)}`);
+      if (Number.isFinite(config.speed)) left.push(`Velocidade: ${this.number(config.speed, 0)}`);
+      if (Number.isFinite(config.radius)) left.push(`Raio: ${this.number(config.radius, 0)}`);
       left.push('');
-      right.push(`${name}:`);
+      right.push(name.toUpperCase());
       right.push(`DPS teórico: ${this.number(dps)}`);
       right.push('Dano ÷ intervalo');
-      right.push('Sem bônus de crítico ou modificadores.');
+      right.push('Sem crítico ou modificadores.');
       right.push('');
     }
     return { left: left.join('\n'), right: right.join('\n') };
@@ -112,25 +138,28 @@ export class StatusPanel {
   buildDefense() {
     const stats = this.game.player.stats;
     const v = stats.values;
+    const aura = this.game.spirit?.getSnapshot() ?? {
+      maximum: v.aura ?? 0, spent: 0, available: v.aura ?? 0
+    };
     const left = [
       'DEFESA E EVASÃO',
       `Defesa: ${this.number(v.defense)}% calculada`,
-      `Efetiva: ${this.number(v.effectiveDefense)}% / limite ${this.number(v.maxDefense)}%`,
-      `Evasão geral: ${this.number(v.evasion)}% calculada`,
-      `Efetiva: ${this.number(v.effectiveEvasion)}% / limite ${this.number(v.maxEvasion)}%`,
-      `Corpo a corpo: ${this.number(v.totalEvasionMelee)}% total`,
-      `Projéteis: ${this.number(v.totalEvasionProjectile)}% total`,
-      `Área: ${this.number(v.totalEvasionArea)}% total`,
+      `Efetiva: ${this.number(v.effectiveDefense)}%  |  Limite: ${this.number(v.maxDefense)}%`,
+      `Evasão: ${this.number(v.evasion)}% calculada`,
+      `Efetiva: ${this.number(v.effectiveEvasion)}%  |  Limite: ${this.number(v.maxEvasion)}%`,
+      `Corpo a corpo: ${this.number(v.totalEvasionMelee)}%`,
+      `Projéteis: ${this.number(v.totalEvasionProjectile)}%`,
+      `Área: ${this.number(v.totalEvasionArea)}%`,
       '',
-      'RESISTÊNCIAS (calculada → efetiva / limite)',
-      `Física: ${this.number(v.resistPhysical)} → ${this.number(v.effectiveResistPhysical)} / ${this.number(v.maxResistPhysical)}%`,
-      `Fogo: ${this.number(v.resistFire)} → ${this.number(v.effectiveResistFire)} / ${this.number(v.maxResistFire)}%`,
-      `Frio: ${this.number(v.resistCold)} → ${this.number(v.effectiveResistCold)} / ${this.number(v.maxResistCold)}%`,
-      `Raio: ${this.number(v.resistLightning)} → ${this.number(v.effectiveResistLightning)} / ${this.number(v.maxResistLightning)}%`,
-      `Caos: ${this.number(v.resistChaos)} → ${this.number(v.effectiveResistChaos)} / ${this.number(v.maxResistChaos)}%`
+      'RESISTÊNCIAS  |  CALCULADA → EFETIVA',
+      `Física: ${this.number(v.resistPhysical)} → ${this.number(v.effectiveResistPhysical)}%`,
+      `Fogo: ${this.number(v.resistFire)} → ${this.number(v.effectiveResistFire)}%`,
+      `Frio: ${this.number(v.resistCold)} → ${this.number(v.effectiveResistCold)}%`,
+      `Raio: ${this.number(v.resistLightning)} → ${this.number(v.effectiveResistLightning)}%`,
+      `Caos: ${this.number(v.resistChaos)} → ${this.number(v.effectiveResistChaos)}%`
     ];
-    const spirit = this.game.spirit?.getSnapshot() ?? { maximum: v.aura ?? 0, spent: 0, available: v.aura ?? 0 };
     const right = [
+      'RECURSOS',
       'VIDA',
       `Máxima: ${this.number(stats.life.maxHp)}`,
       `Regeneração: ${this.number(v.lifeRegeneration)} por pulso`,
@@ -143,12 +172,12 @@ export class StatusPanel {
       'ESCUDO DE VIDA',
       `Máximo: ${this.number(stats.energyShield.maxHp)}`,
       `Recarga: ${this.number(v.energyShieldDelay / 1000, 2)} s`,
-      `Recuperação: ${this.number(v.energyShieldRecovery)}% do máximo/s`,
+      `Recuperação: ${this.number(v.energyShieldRecovery)}%/s`,
       '',
       'AURA',
-      `Máximo: ${this.number(spirit.maximum, 0)}`,
-      `Gasto/reservado: ${this.number(spirit.spent, 0)}`,
-      `Disponível: ${this.number(spirit.available, 0)}`
+      `Máxima: ${this.number(aura.maximum, 0)}`,
+      `Reservada: ${this.number(aura.spent, 0)}`,
+      `Disponível: ${this.number(aura.available, 0)}`
     ];
     return { left: left.join('\n'), right: right.join('\n') };
   }
@@ -161,58 +190,78 @@ export class StatusPanel {
 
   refresh() {
     if (!this.visible) return;
+    const attributes = this.buildAttributes();
+    this.attributes.setText(attributes.map(a => `${a.label}   ${a.value}`).join('          '));
     this.summary.setText(this.buildSummary());
     const content = this.activeTab === 'offense' ? this.buildOffense() : this.buildDefense();
     this.left.setText(content.left);
     this.right.setText(content.right);
     for (const key of ['offense', 'defense']) {
       const selected = key === this.activeTab;
-      this.tabs[key].bg.setFillStyle(selected ? 0x9a6b25 : 0x34495b, 1);
-      this.tabs[key].bg.setStrokeStyle(1, selected ? 0xf2b441 : 0x8295a6, 1);
-      this.tabs[key].text.setColor(selected ? '#fff2d5' : '#ffffff');
+      this.tabs[key].bg.setFillStyle(selected ? 0x916522 : 0x30465a, 1);
+      this.tabs[key].bg.setStrokeStyle(2, selected ? 0xffd477 : 0x91a7ba, 1);
+      this.tabs[key].text.setColor(selected ? '#fff1ce' : '#ffffff');
     }
   }
 
   position() {
     const width = this.scene.scale.width;
     const height = this.scene.scale.height;
-    const panelWidth = Math.min(width - 16, 760);
-    const panelHeight = Math.min(height - 10, 760);
+    const panelWidth = Math.min(width - 12, 780);
+    const panelHeight = Math.min(height - 8, 760);
     const x = width / 2;
     const y = height / 2;
+    const compact = width < 560;
     this.backdrop.setPosition(0, 0).setSize(width, height);
     this.frame.setPosition(x, y).setSize(panelWidth, panelHeight);
-    this.title.setPosition(x, y - panelHeight / 2 + 22);
+    const top = y - panelHeight / 2;
+    this.headerFrame.setPosition(x, top + 22).setSize(panelWidth - 12, 40);
+    this.title.setPosition(x, top + 22);
 
-    const summaryTop = y - panelHeight / 2 + 42;
-    const summaryHeight = 82;
-    this.summaryFrame.setPosition(x, summaryTop + summaryHeight / 2).setSize(panelWidth - 16, summaryHeight);
-    this.summary.setPosition(x - panelWidth / 2 + 16, summaryTop + 7);
-    this.summary.setWordWrapWidth(panelWidth - 32);
+    const attrY = top + 68;
+    this.attributeFrame.setPosition(x, attrY).setSize(panelWidth - 20, 42);
+    this.attributes.setPosition(x, attrY);
 
-    const tabY = summaryTop + summaryHeight + 15;
-    const tabWidth = Math.min(132, (panelWidth - 28) / 2);
+    const summaryTop = top + 94;
+    const summaryHeight = 78;
+    this.summaryFrame.setPosition(x, summaryTop + summaryHeight / 2)
+      .setSize(panelWidth - 20, summaryHeight);
+    this.summary.setPosition(x - panelWidth / 2 + 18, summaryTop + 8);
+
+    const tabY = summaryTop + summaryHeight + 17;
+    const tabWidth = Math.min(150, (panelWidth - 28) / 2);
     for (const key of ['offense', 'defense']) {
       const tab = this.tabs[key];
       const tabX = key === 'offense' ? x - tabWidth / 2 - 4 : x + tabWidth / 2 + 4;
-      tab.bg.setPosition(tabX, tabY).setSize(tabWidth, 32);
+      tab.bg.setPosition(tabX, tabY).setSize(tabWidth, 31);
       tab.text.setPosition(tabX, tabY);
     }
 
-    const contentTop = tabY + 22;
-    const columnGap = 14;
-    const columnWidth = (panelWidth - 3 * columnGap) / 2;
-    this.left.setPosition(x - panelWidth / 2 + columnGap, contentTop);
-    this.left.setWordWrapWidth(columnWidth);
-    this.right.setPosition(x + columnGap / 2, contentTop);
-    this.right.setWordWrapWidth(columnWidth);
-    this.close.setPosition(x, y + panelHeight / 2 - 22);
+    const contentTop = tabY + 24;
+    const closeY = y + panelHeight / 2 - 21;
+    const contentBottom = closeY - 25;
+    const contentHeight = Math.max(70, contentBottom - contentTop);
+    this.contentFrame.setPosition(x, contentTop + contentHeight / 2)
+      .setSize(panelWidth - 20, contentHeight);
+    const gap = compact ? 10 : 16;
+    const colWidth = (panelWidth - 20 - gap * 3) / 2;
+    this.left.setPosition(x - panelWidth / 2 + gap + 2, contentTop + 9);
+    this.right.setPosition(x + gap / 2 + 2, contentTop + 9);
+    this.left.setWordWrapWidth(colWidth);
+    this.right.setWordWrapWidth(colWidth);
+    const fontSize = compact ? '11px' : '12px';
+    this.left.setFontSize(fontSize);
+    this.right.setFontSize(fontSize);
+    this.close.setPosition(x, closeY);
   }
 
   setVisible(value) {
     this.visible = value;
-    const objects = [this.backdrop, this.frame, this.title, this.summaryFrame, this.summary,
-      this.left, this.right, this.close];
+    const objects = [
+      this.backdrop, this.frame, this.headerFrame, this.title,
+      this.attributeFrame, this.attributes, this.summaryFrame, this.summary,
+      this.contentFrame, this.left, this.right, this.close
+    ];
     for (const tab of Object.values(this.tabs)) objects.push(tab.bg, tab.text);
     for (const object of objects) object.setVisible(value);
     if (value) this.refresh();
