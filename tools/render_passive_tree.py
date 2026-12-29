@@ -239,7 +239,7 @@ bpy.ops.object.camera_add(location=(0,0,30))
 cam=bpy.context.object; cam.name="Câmera frontal"; cam.data.type="ORTHO"; cam.data.ortho_scale=21.0
 cam.rotation_euler=(0,0,0); bpy.context.scene.camera=cam
 scene=bpy.context.scene
-scene.render.engine="BLENDER_EEVEE_NEXT"
+scene.render.engine="BLENDER_EEVEE"
 scene.eevee.taa_render_samples=64
 scene.render.resolution_x=2800; scene.render.resolution_y=2800; scene.render.resolution_percentage=100
 scene.render.image_settings.file_format="PNG"; scene.render.image_settings.color_mode="RGBA"; scene.render.image_settings.color_depth="8"
