@@ -91,7 +91,7 @@ def animate(action,frames):
             for fc in o.animation_data.action.fcurves:
                 for kp in fc.keyframe_points: kp.interpolation="BEZIER"
 
-actions={"idle":[1,3,5,7],"walk":[1,3,5,7,9,11],"attack":[1,3,5,7,9,11]}
+actions={"idle":[1,3,5,7,9,11],"walk":[1,3,5,7,9,11],"attack":[1,3,5,7,9,11]}
 for action,frames in actions.items():
     animate(action,frames)
     for d in range(8):
