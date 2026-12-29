@@ -70,7 +70,7 @@ for s in range(6):
     p = add_node(key,
         inner_bridge_radius*math.cos(boundary_angle),
         inner_bridge_radius*math.sin(boundary_angle),
-        "medium", s)
+        "hexbridge", s)
     link(p, f"s{s+1}-attribute-3")
     link(p, f"s{(s+1)%6+1}-attribute-3")
 
@@ -105,6 +105,7 @@ line_mat=mat("Conexões azul-prata",(0.20,0.36,0.52),1.0)
 small_mat=mat("Passivas pequenas",(0.48,0.68,0.82),1.2)
 attr_mat=mat("Atributos",(1.0,0.72,0.32),1.5)
 medium_mat=mat("Passivas médias",(0.35,0.82,0.90),1.6)
+hexbridge_mat=mat("Pontes hexagonais",(0.22,0.88,1.0),2.2)
 arch_mat=mat("Arquétipos centrais",(0.78,0.48,1.0),1.8)
 core_mat=mat("Personagem central",(1.0,0.86,0.52),2.0)
 # Living but restrained cosmic background.
@@ -137,6 +138,17 @@ for kind,(material,radius) in groups.items():
             ang=2*math.pi*i/seg; p.co=(n["x"]+radius*math.cos(ang),n["y"]+radius*math.sin(ang),0.04,1)
         sp.use_cyclic_u=True
     o=bpy.data.objects.new("Nós "+kind,c); bpy.context.collection.objects.link(o); c.materials.append(material)
+# Draw the six inner bridges as unmistakable hexagonal connectors.
+hex_curve=bpy.data.curves.new("Pontes hexagonais internas","CURVE"); hex_curve.dimensions="3D"; hex_curve.bevel_depth=0.035; hex_curve.bevel_resolution=3
+for n in nodes:
+    if n["kind"]!="hexbridge": continue
+    sp=hex_curve.splines.new("POLY"); sp.points.add(5)
+    radius=0.22
+    for i,p in enumerate(sp.points):
+        ang=2*math.pi*i/6 + math.pi/6
+        p.co=(n["x"]+radius*math.cos(ang),n["y"]+radius*math.sin(ang),0.12,1)
+    sp.use_cyclic_u=True
+hex_obj=bpy.data.objects.new("Seis hexágonos da terceira camada",hex_curve); bpy.context.collection.objects.link(hex_obj); hex_curve.materials.append(hexbridge_mat)
 # Camera and render.
 bpy.ops.object.camera_add(location=(0,0,35)); cam=bpy.context.object; cam.data.type="ORTHO"; cam.data.ortho_scale=23; cam.rotation_euler=(0,0,0); bpy.context.scene.camera=cam
 scene=bpy.context.scene; scene.render.engine="BLENDER_EEVEE"; scene.render.resolution_x=2400; scene.render.resolution_y=2400; scene.render.resolution_percentage=100
