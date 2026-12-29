@@ -2,7 +2,7 @@
 
 Documento central de contexto e continuidade do projeto.
 
-- Versão: 1.21 (29/12/2026)
+- Versão: 1.22 (29/12/2026)
 - Status: desenvolvimento inicial
 - Tipo: Action RPG Roguelite 2D
 - Engine: Phaser 4 (4.3.0 via CDN) · JavaScript em módulos, sem build
@@ -546,3 +546,13 @@ Manter decisões anteriores válidas, sem apagar informação só para encurtar.
 - Esta etapa é somente visual/interativa para leitura da estrutura. Não altera atributos, não compra nós, não salva escolhas e não cria economia de pontos.
 - A referência visual permanece em `PASSIVE_TREE_REFERENCE.md`; consultar a imagem ao evoluir a composição e ornamentação.
 - Validação pendente: checagem automática de sintaxe e abertura no navegador mobile. A estrutura foi enviada ao GitHub, mas ainda não foi confirmada visualmente no jogo.
+
+
+## 15. Direção visual animada da árvore de passivas (29/12/2026)
+
+- Referência artística aprovada: fantasia sci-fi/cyberpunk colorida e psicodélica, com acabamento ilustrado e cenários com personalidade, inspirando-se na composição ambiental de Marvel Avengers Alliance sem copiar seus elementos.
+- A tela da árvore deve ter identidade própria, mas compartilhar materiais, iluminação, cores neon e acabamento com o restante do jogo.
+- O fundo da árvore deve parecer vivo: nebulosas coloridas difusas, partículas luminosas flutuantes, pulsação de brilho e anéis orbitais discretos. A animação deve ficar atrás dos nós e preservar legibilidade/interação.
+- Implementada uma primeira camada procedural animada em `src/ui/PassiveTreePanel.js`: campos de cor, partículas em movimento e pulsação de luminosidade, sem vídeo ou dependência externa.
+- Essa alteração afeta somente a ambientação visual da tela de passivas. Não altera o cenário principal, Status, combate, atributos ou regras da árvore. Nenhuma mecânica de compra/aplicação de passivas foi adicionada.
+- A animação é uma primeira aproximação técnica; a arte final e a composição completa da árvore ainda precisam de evolução visual e validação no navegador mobile.
