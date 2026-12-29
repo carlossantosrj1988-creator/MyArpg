@@ -1,40 +1,37 @@
 import { Projectile } from '../entities/Projectile.js';
-
-// Projéteis em voo, acertos e dano
+import { AnimationHitboxSystem } from './AnimationHitboxSystem.js';
 export class CombatSystem {
   constructor(scene, enemySystem, walls) {
-    this.scene = scene;
-    this.enemySystem = enemySystem;
-    this.projectiles = scene.physics.add.group();
-
-    scene.physics.add.overlap(this.projectiles, enemySystem.group, (a, b) => {
-      const projectile = a instanceof Projectile ? a : b;
-      const enemy = projectile === a ? b : a;
-      this.hit(projectile, enemy);
-    });
-    scene.physics.add.collider(this.projectiles, walls, (a, b) => {
-      (a instanceof Projectile ? a : b).destroy();
-    });
+    this.scene = scene; this.enemySystem = enemySystem; this.walls = walls;
+    this.projectiles = new Set();
   }
-
   fireProjectile(from, target, skill) {
-    const projectile = new Projectile(this.scene, from.x, from.y, skill);
-    this.projectiles.add(projectile);
-    projectile.body.setCircle(skill.radius);
     const angle = Math.atan2(target.y - from.y, target.x - from.x);
-    projectile.body.setVelocity(Math.cos(angle) * skill.speed, Math.sin(angle) * skill.speed);
+    this.projectiles.add(new Projectile(this.scene, from.x, from.y, skill, angle));
   }
-
   hit(projectile, enemy) {
     if (!projectile.active || !enemy.active) return;
-    const { damage } = projectile;
-    projectile.destroy();
+    const damage = projectile.damage; this.projectiles.delete(projectile); projectile.destroy();
     if (enemy.takeDamage(damage)) this.enemySystem.kill(enemy);
   }
-
-  update() {
-    for (const projectile of [...this.projectiles.getChildren()]) {
-      if (projectile.isOutOfRange()) projectile.destroy();
+  hitsWall(hitbox) {
+    return this.walls.getChildren().some(wall => AnimationHitboxSystem.overlapsRectangle(hitbox, wall.getBounds()));
+  }
+  update(delta = 16) {
+    for (const projectile of [...this.projectiles]) {
+      if (!projectile.active) { this.projectiles.delete(projectile); continue; }
+      projectile.advance(delta);
+      const hitbox = projectile.getHitbox();
+      let hitEnemy = false;
+      for (const enemy of this.enemySystem.group.getChildren()) {
+        if (enemy.active && AnimationHitboxSystem.overlapsCircle(hitbox, enemy.x, enemy.y, enemy.type.radius)) {
+          this.hit(projectile, enemy); hitEnemy = true; break;
+        }
+      }
+      if (hitEnemy) continue;
+      if (this.hitsWall(hitbox) || projectile.isOutOfRange()) {
+        this.projectiles.delete(projectile); projectile.destroy();
+      }
     }
   }
 }
