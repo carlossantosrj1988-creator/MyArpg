@@ -31,7 +31,7 @@ function initial(){
  directions.forEach((p,pi)=>{
   main[p.name]=[];
   let prev=core;
-  [85,125,165,205,245,285].forEach((r,i)=>{
+  [85,118,151,184,217,250,283].forEach((r,i)=>{
    const pos=polar(r,p.angle),id=p.prefix+'-'+(i+1);
    add(id,pos.x,pos.y,'attribute',p.name+' · '+(i+1),{role:'main',path:p.name,order:i+1});
    link(prev,id,((i+pi)%2===0?.035:-.035));prev=id;main[p.name].push(id);
@@ -39,10 +39,10 @@ function initial(){
  });
  directions.forEach((p,pi)=>{
   const next=directions[(pi+1)%directions.length];
-  const pos=polar(250,p.angle+30),id='attribute-ring-'+pi;
+  const pos=polar(230,p.angle+30),id='attribute-ring-'+pi;
   add(id,pos.x,pos.y,'attribute','Rede de atributos · '+(pi+1),{role:'attribute-network',path:'Rede de atributos'});
-  link(p.prefix+'-6',id,-.12,'attribute-network');
-  link(id,next.prefix+'-6',-.12,'attribute-network');
+  link(p.prefix+'-7',id,-.12,'attribute-network');
+  link(id,next.prefix+'-7',-.12,'attribute-network');
  });
  // Ponte curta especial preservada entre INT 2 e INT + DES 5 (antigo nodo 7).
  const b7a=n.find(v=>v.id==='int-2'),b7b=n.find(v=>v.id==='ides-2');
@@ -54,7 +54,7 @@ function initial(){
  add('upper-link-b',upperB.x,upperB.y,'small','Ligação superior · pequeno 2',{role:'connector'});
  link('int-5','upper-link-a',.06,'long');link('upper-link-a','upper-link-b',-.04,'long');link('upper-link-b','ides-6',.04,'long');
  // Uma ponte mais longa e rara: atributo → pequenos → médio → pequenos → atributo.
- const bridgeFrom=n.find(v=>v.id==='int-4'),bridgeTo=n.find(v=>v.id==='ides-4');
+ const bridgeFrom=n.find(v=>v.id==='des-4'),bridgeTo=n.find(v=>v.id==='fdes-4');
  const bridgeIds=[];
  for(let i=1;i<=5;i++){
   const t=i/6,x=bridgeFrom.x+(bridgeTo.x-bridgeFrom.x)*t,y=bridgeFrom.y+(bridgeTo.y-bridgeFrom.y)*t;
@@ -66,7 +66,7 @@ function initial(){
  // Galhos periféricos: três destinos por setor. Cada ramo termina em um médio.
  // Dois setores possuem uma convergência alternativa curta/longa; as demais frutas são terminais.
  directions.forEach((p,pi)=>{
-  const anchorId=p.prefix+'-6',anchorAngle=p.angle;
+  const anchorId=p.prefix+'-7',anchorAngle=p.angle;
   const special=(pi===0||pi===3);
   const specs=special?
    [{offset:-20,count:2,join:'fruit-shared-'+pi},{offset:20,count:3,join:'fruit-shared-'+pi},{offset:34,count:4,join:null}]:
@@ -89,7 +89,7 @@ function initial(){
  // Algumas extremidades têm uma segunda ramificação nascida de um pequeno já existente.
  // Ela cria outro destino sem transformar o médio original em passagem.
  [1,4].forEach((pi)=>{
-  const sourceId='branch-'+pi+'-1-small-2',source=n.find(v=>v.id===sourceId),angle=directions[pi].angle-35;
+  const sourceId='branch-'+pi+'-1-small-2',source=n.find(v=>v.id===sourceId),angle=directions[pi].angle-45;
   let previous=sourceId;
   for(let k=1;k<=2;k++){
    const pos=polar(285+38*(2+k),angle),id='nested-'+pi+'-small-'+k;
