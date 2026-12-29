@@ -70,37 +70,22 @@ scene.render.image_settings.file_format="PNG"; scene.render.image_settings.color
 scene.render.film_transparent=True; scene.render.fps=12; scene.world.color=(.08,.08,.08)
 scene.view_settings.view_transform="Standard"
 
-def key(o,f,loc=None,rot=None):
-    if loc is not None: o.location=loc; o.keyframe_insert(data_path="location",frame=f)
-    if rot is not None: o.rotation_euler=rot; o.keyframe_insert(data_path="rotation_euler",frame=f)
-def animate(action,frames):
-    for o in [root,torso,head,*arms,*legs]: o.animation_data_clear()
-    if action=="idle":
-        for f,bob in ((1,0),(3,.035),(5,0),(7,-.02),(9,0)):
-            key(torso,f,(0,0,1.75+bob),(0,0,0)); key(head,f,(0,0,2.55+bob),(.025*math.sin(f),0,0))
-    elif action=="walk":
-        for f in range(1,13,2):
-            phase=(f-1)/12*math.tau
-            for i,p in enumerate(legs): key(p,f,rot=(.55*math.sin(phase+i*math.pi),0,0))
-            for i,p in enumerate(arms): key(p,f,rot=(-.45*math.sin(phase+i*math.pi),0,0))
-            key(torso,f,(0,0,1.75+.045*(1+math.cos(phase*2))),(.035*math.sin(phase),0,0))
-    elif action=="attack":
-        for f,swing,lean in ((1,0,0),(3,-.45,.18),(5,-1.35,-.12),(7,-.35,.12),(9,.25,0),(11,0,0)):
-            key(arms[1],f,rot=(swing,0,0)); key(torso,f,(0,0,1.75),(lean,0,0))
-            key(head,f,(0,0,2.55),(-lean*.5,0,0))
+# Etapa 1: somente uma imagem estática para validar o modelo.
+# Direções e animações serão geradas em etapas posteriores.
+scene.frame_set(1)
+root.rotation_euler[2]=0
+scene.render.filepath=os.path.join(OUT,"ashen_brute_idle_preview.png")
+bpy.ops.render.render(write_still=True)
 
-actions={"idle":[1,3,5,7,9,11],"walk":[1,3,5,7,9,11],"attack":[1,3,5,7,9,11]}
-for action,frames in actions.items():
-    animate(action,frames)
-    for d in range(8):
-        root.rotation_euler[2]=d*math.tau/8
-        for fi,frame in enumerate(frames):
-            scene.frame_set(frame); root.rotation_euler[2]=d*math.tau/8
-            scene.render.filepath=os.path.join(OUT,f"{action}_d{d:02d}_f{fi:02d}.png")
-            bpy.ops.render.render(write_still=True)
 with open(os.path.join(OUT,"sprite-metadata.json"),"w",encoding="utf-8") as f:
-    json.dump({"name":"Ashen Brute","camera":"fixed three-quarter isometric","frameSize":[128,160],
-      "directions":8,"animations":{a:{"frames":len(fs),"fps":12} for a,fs in actions.items()},
-      "filenamePattern":"{animation}_d{direction:02d}_f{frame:02d}.png",
-      "note":"Procedural prototype; combat integration intentionally separate."},f,indent=2)
-print("Generated Ashen Brute sprites in",OUT)
+    json.dump({
+      "name":"Ashen Brute",
+      "stage":"static-model-preview",
+      "camera":"fixed three-quarter isometric",
+      "frameSize":[128,160],
+      "directions":1,
+      "animations":{},
+      "filename":"ashen_brute_idle_preview.png",
+      "note":"Etapa 1: imagem estática para validar o modelo. Direções e animações serão produzidas separadamente."
+    },f,indent=2,ensure_ascii=False)
+print("Generated static Ashen Brute preview in",OUT)
