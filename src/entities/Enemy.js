@@ -1,18 +1,14 @@
 import { AnimationHitboxSystem } from '../systems/AnimationHitboxSystem.js';
+import { AttackSpeedSystem } from '../systems/AttackSpeedSystem.js';
 const BAR = { width: 42, height: 5 };
-function calculateAPS(type) {
-  const increased = 1 + (type.increasedAttackSpeed || 0) / 100;
-  const more = (type.moreAttackSpeed || []).reduce((value, modifier) => value * (1 + modifier / 100), 1);
-  return Math.max(0.05, (type.baseAttackSpeed || 1) * increased * more);
-}
 export class Enemy extends Phaser.GameObjects.Container {
   constructor(scene, x, y, type, animationSystem) {
     super(scene, x, y);
     this.type = type; this.animationSystem = animationSystem; this.hp = type.hp;
     this.state = 'chase'; this.attackElapsed = 0; this.attackDirection = 0;
     this.attackHitbox = null; this.attackHitRegistered = false;
-    this.attackSpeed = calculateAPS(type);
-    this.attackDuration = (type.attackAnimationDurationMs || 1000) / this.attackSpeed;
+    this.attackSpeed = AttackSpeedSystem.calculate(type.baseAttackSpeed || 1, type.increasedAttackSpeed || 0, type.moreAttackSpeed || []);
+    this.attackDuration = AttackSpeedSystem.durationMs(type.attackAnimationDurationMs || 1000, this.attackSpeed);
     this.walkClock = Math.random() * Math.PI * 2; this.baseSpriteY = 16;
     if (scene.textures.exists('ashen-brute')) {
       this.sprite = scene.add.sprite(0, this.baseSpriteY, 'ashen-brute').setOrigin(0.5, 1).setDisplaySize(78, 104);
@@ -30,8 +26,8 @@ export class Enemy extends Phaser.GameObjects.Container {
   beginStrike(angle) {
     this.state = 'strike'; this.attackDirection = angle; this.attackElapsed = 0;
     this.attackHitRegistered = false; this.attackHitbox = null;
-    this.attackSpeed = calculateAPS(this.type);
-    this.attackDuration = (this.type.attackAnimationDurationMs || 1000) / this.attackSpeed;
+    this.attackSpeed = AttackSpeedSystem.calculate(this.type.baseAttackSpeed || 1, this.type.increasedAttackSpeed || 0, this.type.moreAttackSpeed || []);
+    this.attackDuration = AttackSpeedSystem.durationMs(this.type.attackAnimationDurationMs || 1000, this.attackSpeed);
     this.animationSystem?.play(this.sprite, 'ashen-brute', 'attack', angle, this.attackSpeed);
   }
   updateAI(target, delta, targetRadius, movementSystem, allEnemies) {
