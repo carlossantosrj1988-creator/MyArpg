@@ -48,12 +48,12 @@ function initial(){
  // O deslocamento é tangencial: os galhos abrem espaço sem atravessar a espinha
  // de atributos nem tentar alcançar o anel externo como corredores.
  const branchPlan=[
-  [[2,1,2],[4,1,1],[2,-1,1]],
-  [[2,1,1],[4,1,2]],
-  [[2,1,2],[4,1,2],[2,-1,1]],
-  [[2,1,2],[4,1,1]],
-  [[2,1,1],[4,1,2],[2,-1,1]],
-  [[2,1,2],[4,1,2]]
+  [[2,1,2],[4,1,1],[2,-1,1],[4,-1,2]],
+  [[2,1,1],[4,1,2],[2,-1,2],[4,-1,2]],
+  [[2,1,2],[4,1,2],[2,-1,1],[4,-1,2]],
+  [[2,1,2],[4,1,1],[2,-1,2],[4,-1,2]],
+  [[2,1,1],[4,1,2],[2,-1,1],[4,-1,2]],
+  [[2,1,2],[4,1,2],[2,-1,2],[4,-1,2]]
  ];
  directions.forEach((p,pi)=>{
   branchPlan[pi].forEach((spec,bi)=>{
