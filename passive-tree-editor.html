@@ -155,6 +155,7 @@ function auditGraph(){
  });
  let components=0;const visited=new Set();
  nodes.forEach(n=>{if(visited.has(n.id))return;components++;const stack=[n.id];visited.add(n.id);while(stack.length){const cur=stack.pop();(adj.get(cur)||[]).forEach(next=>{if(!visited.has(next)){visited.add(next);stack.push(next)}})}});
+ const cycles=Math.max(0,links.length-nodes.length+components);
  const disconnected=nodes.filter(n=>!visited.has(n.id)||!degree.get(n.id)).map(n=>n.id);
  const deadSmall=nodes.filter(n=>n.type==='small'&&degree.get(n.id)===1).map(n=>n.id);
  const protectedNodes=nodes.filter(n=>n.role==='main'&&n.order<=2);
@@ -190,11 +191,11 @@ function auditGraph(){
  }
  if(overlaps)errors.push(overlaps+' par(es) de nodos estão próximos demais ou sobrepostos.');
  const ok=errors.length===0;
- const summary=(ok?'APROVADA':'PENDÊNCIAS')+' · '+nodes.length+' nodos · '+links.length+' ligações · '+components+' componente(s)';
+ const summary=(ok?'APROVADA':'PENDÊNCIAS')+' · '+nodes.length+' nodos · '+links.length+' ligações · '+components+' componente(s) · '+cycles+' reconexões';
  document.getElementById('nodeName').textContent=ok?'Rede conectada':'Auditoria encontrou problemas';
  document.getElementById('nodeMeta').textContent=summary+(errors.length?'\\n'+errors.join(' '):' · Sem nodos isolados, sobreposições, cruzamentos, passagens falsas ou ramificações prematuras.');
  document.getElementById('status').textContent='AUDITORIA: '+(ok?'ESTRUTURA CONECTADA':'REVISAR '+errors.length+' PONTO(S)');
- return{ok,nodes:nodes.length,links:links.length,components,crossings,crossingPairs,nearMisses,nearMissPairs,overlaps,overlapPairs,errors};
+ return{ok,nodes:nodes.length,links:links.length,components,cycles,crossings,crossingPairs,nearMisses,nearMissPairs,overlaps,overlapPairs,errors};
 }
 function exportTree(){const b=new Blob([JSON.stringify({version:1,nodes,links},null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='myarpg-arvore-passiva.json';a.click();URL.revokeObjectURL(a.href)}
 function del(){if(!selected)return;nodes=nodes.filter(n=>n.id!==selected.id);links=links.filter(l=>l.a!==selected.id&&l.b!==selected.id);selected=null;inspector();render();save()}
