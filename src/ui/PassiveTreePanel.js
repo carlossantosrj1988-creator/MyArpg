@@ -1,4 +1,4 @@
-import treeData from '../../teste-arvore/arvore.json';
+import { PASSIVE_TREE as treeData } from '../config/passiveTreeData.js';
 
 // Integra a árvore real do editor ao painel do jogo.
 // Bônus de nós pequenos/médios ficam neutros até serem definidos no GDD.
