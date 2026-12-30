@@ -23,7 +23,7 @@ export class UIScene extends Phaser.Scene {
     this.potionButtons = new PotionButtons(this, game.potions);
     this.mobilityButton = this.createMobilityButton(game);
     this.statusPanel = new StatusPanel(this, game, () => this.scene.resume('Game'));
-    this.passiveTreePanel = new PassiveTreePanel(this, () => this.scene.resume('Game'));
+    this.passiveTreePanel = new PassiveTreePanel(this, () => this.scene.resume('Game'), game.player);
 
     this.topButtons = {};
     this.topButtons.status = this.createTopButton('STATUS', 0xf2b441, () => {
