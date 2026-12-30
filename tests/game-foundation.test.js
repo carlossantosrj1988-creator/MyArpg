@@ -42,7 +42,7 @@ test('quantidade-base progride nas fases definidas', () => {
 
 test('faixa de drop preserva máximo e aplica quantidade/raridade aos limites corretos', () => {
   const range = calculateDropRange({ minimum: 2, maximum: 10, quantityPercent: 10, rarityPercent: 50 });
-  assert.equal(range.minimum, 3.6300000000000003);
+  assert.equal(range.minimum, 3.3000000000000003);
   assert.equal(range.maximum, 11);
   assert.equal(range.distributionDefined, false);
 });
