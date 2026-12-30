@@ -202,7 +202,7 @@ Os valores abaixo são XP necessária para aquele avanço, não XP acumulada.
 | 98 → 99 | 1800% | 3.819.200 |
 | 99 → 100 | 2000% | 4.025.000 |
 
-**XP acumulada do nível 1 ao 100:** 111.693.900 XP.
+**XP acumulada do nível 1 ao 100:** 92.616.700 XP.
 
 ---
 

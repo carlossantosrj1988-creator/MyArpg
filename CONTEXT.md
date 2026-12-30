@@ -618,3 +618,43 @@ Preparar a arquitetura de código desses sistemas para desenvolvimento posterior
 5. Validar que a preparação não ativou funcionalidades nem prejudicou o jogo existente.
 
 Este registro descreve o escopo e o plano aprovados; não significa que os dez sistemas já estejam implementados.
+
+## 18. Fundação técnica de XP e drops — preparação isolada (30/12/2026)
+
+**Código criado na branch `feature/xp-drops-foundation`; ainda não integrado ao gameplay.**
+
+- `src/config/progression.js`: curva de XP aprovada, níveis 1–100, Increased por avanço e funções para consultar XP por avanço e XP acumulada.
+- `src/systems/ExperienceSystem.js`: estado isolado de nível/XP com limite 100. Começa desligado (`enabled = false`) e não é conectado ao PlayerStats nem ao combate.
+- `src/config/monsterExperience.js`: fórmulas de XP para comuns, mágicos, raros e únicos, contando modificadores individuais. Não consulta afixos globais das Pedras de Fase.
+- `src/config/dropRules.js`: quantidade-base por fase, ordem universal das etapas, cálculo dos limites de quantidade/raridade e helpers das promoções já definidas. Não implementa distribuição probabilística ainda indefinida.
+- `src/config/phaseStones.js`: tiers e inícios de drop T1–T6, retiradas explicitamente confirmadas, bônus a tiers inferiores, combinação garantida de três pedras e cálculo de nível solicitado/teto. Não escolhe qual nível controla a tabela; isso continua pendente.
+- `src/systems/DropGenerationPipeline.js`: orquestrador de etapas com handlers injetáveis. Começa desligado e não gera/concede itens; interrompe com erro explícito se faltar uma etapa.
+- `tests/game-foundation.test.js`: testes unitários para curva, XP de monstros, estado desligado, faixa de drops, promoção, combinação e teto.
+- `.github/workflows/validate-game.yml`: passa a executar os testes unitários junto com a checagem de sintaxe.
+
+### Correção matemática importante
+
+Ao converter a curva em função executável e somar os 99 avanços individualmente, a XP acumulada correta do nível 1 ao 100 é **92.616.700 XP**, não 111.693.900 XP como constava no primeiro documento. Os valores individuais da tabela de avanços permanecem iguais; foi corrigido somente o total acumulado e o teste correspondente.
+
+### Estado e limites desta etapa
+
+- Estruturas de cálculo criadas; gameplay atual não usa esses sistemas.
+- XP do personagem e geração de drops permanecem desligados.
+- Não foi criada probabilidade para categorias de itens, distribuição final de quantidade, pesos de afixos ou rolagem de grupos.
+- Não foi criada XP de boss.
+- O comportamento de promoção sucessiva permanece pendente.
+- O nível de referência que determina drops de Pedras de Fase permanece pendente.
+- A política para pedras que ultrapassam nível 100 permanece pendente; o helper informa o valor solicitado e o valor limitado, mas não decide se o uso deve ser bloqueado.
+- Nenhuma alteração foi feita no combate, inimigos existentes, movimentação, animações, interface ou salvamento.
+- Validar a execução completa pelo GitHub Actions antes de integrar ou ativar qualquer sistema.
+
+## 19. Junção da fundação de XP/drops com os módulos preparados (30/12/2026, Claude)
+
+**Só estrutura: nada disto tem efeito no jogo.** A seção 18 (cálculos) e os 26 arquivos preparados da `main` foram unidos, resolvendo o conflito do pull request nº 4.
+
+- `src/systems/ExperienceSystem.js` e `src/config/phaseStones.js`: ficou a versão com cálculos. `PHASE_STONE_CONFIG` foi mantido e lê os dados desse mesmo arquivo.
+- `src/systems/DropGenerator.js`: aponta para `DropGenerationPipeline.js`. Havia duas listas de etapas de drop com nomes diferentes; vale só a de `config/dropRules.js`.
+- `src/config/experience.js` e `src/config/drops.js`: leem o nível máximo e o estado ligado/desligado de `progression.js` e `dropRules.js`, sem repetir valores.
+- `tests/game-foundation.test.js`: novo teste confere que todos os sistemas seguem desligados e que não há listas repetidas.
+- Testado: sintaxe e testes unitários. Não testado em celular; o jogo não importa estes arquivos.
+- Pendente: ligar `ExperienceSystem` ao `PlayerStats` (hoje a fonte do nível é `PlayerStats.level`) e as decisões abertas da seção 18.
