@@ -105,3 +105,12 @@ Testado em navegador com toque simulado (dano, morte, três reinícios, joystick
 ## Atualização 17: correções de interface (29/12/2026)
 
 - Quebras de linha, botões do topo em tela estreita e rolagem no Status. Arquivos: `scenes/UIScene.js`, `ui/StatusPanel.js`, `ui/PassiveTreePanel.js`. Detalhes no `CONTEXT.md`.
+
+## Atualização 18: árvore de passivas de teste aprovada (30/12/2026)
+
+- Árvore com 481 nós, aceita pelo Carlos, em `teste-arvore/` (**não integrada ao jogo**). Regras em `teste-arvore/LEIA.md`, que valem sobre o `CONTEXT.md`.
+- Atributos: centro, 6 caminhos e 3 anéis hexagonais. Galhos distribuídos por setor e faixa; até a média são 2, 3, 4 ou 5 pequenas, de dentro para fora.
+- 6 trilhas ligam hexágonos vizinhos, sem atalho de preço.
+- Página de teste `teste-arvore/index.html`: zoom, arrastar, ativar nós ligados, remover, escolher atributo, soma e neon por atributo.
+- Arquivos: `gerar_dados.py`, `ramos.py`, `render.py`, `modelo.html`, `pagina.py`.
+- Pendente: bônus das passivas pequenas e médias, pontos por nível e integração ao jogo.
