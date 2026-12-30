@@ -4,6 +4,7 @@ on:
   push:
     paths:
       - "src/**/*.js"
+      - "tests/**/*.js"
       - ".github/workflows/validate-game.yml"
   workflow_dispatch:
 
