@@ -1,340 +1,227 @@
 import { PASSIVE_TREE as treeData } from '../config/passiveTreeData.js';
 
-// Integra a árvore real do editor ao painel do jogo.
-// Bônus de nós pequenos/médios ficam neutros até serem definidos no GDD.
-const ATTR_COLORS = { for: 0xff1433, des: 0x1fff3c, int: 0x2875ff };
+const ATTR_COLORS = { for: 0xff1433, des: 0x1fff3c, int: 0x1466ff };
 const ATTR_NAMES = { for: 'FOR', des: 'DES', int: 'INT' };
+const NEUTRAL = 0x8e9ac8;
 const CENTER = treeData.lado / 2;
-
+const rgb = (c) => [(c >> 16) & 255, (c >> 8) & 255, c & 255];
+const colorInt = (r,g,b) => (Math.round(r)<<16)|(Math.round(g)<<8)|Math.round(b);
 function mixColors(colors) {
-  if (!colors.length) return 0x8793b8;
-  const channels = colors.map((color) => [
-    (color >> 16) & 255, (color >> 8) & 255, color & 255
-  ]);
-  const average = [0, 1, 2].map((channel) =>
-    Math.round(channels.reduce((sum, rgb) => sum + rgb[channel], 0) / channels.length)
-  );
-  return (average[0] << 16) | (average[1] << 8) | average[2];
+  if (!colors.length) return NEUTRAL;
+  const a=colors.map(rgb);
+  return colorInt(...[0,1,2].map(k=>a.reduce((s,c)=>s+c[k],0)/a.length));
+}
+function blend(a,b,t) {
+  const x=rgb(a),y=rgb(b);
+  return colorInt(x[0]+(y[0]-x[0])*t,x[1]+(y[1]-x[1])*t,x[2]+(y[2]-x[2])*t);
 }
 
 export class PassiveTreePanel {
-  constructor(scene, onClose, player) {
-    this.scene = scene;
-    this.onClose = onClose;
-    this.player = player;
-    this.visible = false;
-    this.selected = new Map([['centro', -1]]);
-    this.nodes = new Map(treeData.nos.map((node) => [node.id, node]));
-    this.neighbors = new Map(treeData.nos.map((node) => [node.id, []]));
-    for (const [a, b] of treeData.ligacoes) {
-      this.neighbors.get(a)?.push(b);
-      this.neighbors.get(b)?.push(a);
-    }
-    this.root = scene.add.container(0, 0).setScrollFactor(0).setDepth(240);
-    this.zoom = 1;
-    this.drag = null;
-    this.pan = { x: 0, y: 0 };
-    this.layout = () => this.render(true);
-    scene.scale.on('resize', this.layout);
-    scene.events.once('shutdown', () => scene.scale.off('resize', this.layout));
-    this.render(true);
-    this.root.setVisible(false);
+  constructor(scene,onClose,player) {
+    this.scene=scene; this.onClose=onClose; this.player=player; this.visible=false;
+    this.selected=new Map([['centro',-1]]);
+    this.nodes=new Map(treeData.nos.map(n=>[n.id,n]));
+    this.neighbors=new Map(treeData.nos.map(n=>[n.id,[]]));
+    for(const [a,b] of treeData.ligacoes){this.neighbors.get(a)?.push(b);this.neighbors.get(b)?.push(a);}
+    this.root=scene.add.container(0,0).setScrollFactor(0).setDepth(240);
+    this.zoom=1; this.drag=null; this.pan={x:0,y:0}; this.elapsed=0; this.resetConfirmUntil=0;
+    this.layout=()=>this.render(true); scene.scale.on('resize',this.layout);
+    scene.events.once('shutdown',()=>scene.scale.off('resize',this.layout));
+    this.render(true); this.root.setVisible(false);
   }
-
-  add(object) {
-    this.root.add(object.setScrollFactor?.(0) ?? object);
-    return object;
-  }
-
-  text(x, y, value, style = {}) {
-    return this.add(this.scene.add.text(x, y, value, {
-      fontFamily: 'sans-serif', fontSize: '12px', color: '#eaf5ff',
-      stroke: '#07111d', strokeThickness: 3, align: 'center',
-      ...style
+  add(o){this.root.add(o.setScrollFactor?.(0)??o);return o;}
+  text(x,y,value,style={}) {
+    return this.add(this.scene.add.text(x,y,value,{
+      fontFamily:'system-ui, sans-serif',fontSize:'12px',color:'#e8ecff',
+      stroke:'#070818',strokeThickness:3,align:'center',...style
     }).setOrigin(0.5));
   }
-
-  colorFor(node) {
-    if (node.tipo === 'centro') return 0x9cf4ff;
-    if (node.tipo === 'pequena') return 0xff55d8;
-    if (node.tipo === 'maior') return 0xffd23f;
-    const choice = this.selected.get(node.id);
-    const attrs = node.escolha
-      ? (choice >= 0 ? node.escolha[choice] : null)
-      : node.atributos;
-    const keys = attrs ? Object.keys(attrs).filter((key) => attrs[key] > 0) :
-      (node.caminho || '').toLowerCase().split('+');
-    return mixColors(keys.map((key) => ATTR_COLORS[key]).filter(Boolean));
+  attrs(n) {
+    const choice=this.selected.get(n.id);
+    return n.escolha?(choice>=0?n.escolha[choice]:null):n.atributos;
   }
-
-  render(resetView = false) {
-    if (!this.root || !this.scene) return;
-    this.root.removeAll(true);
-    this.info = null;
-    const width = this.scene.scale.width;
-    const height = this.scene.scale.height;
-    const compact = width < 560 || height < 430;
-
-    const bg = this.add(this.scene.add.rectangle(0, 0, width, height, 0x050817, 0.97)
-      .setOrigin(0).setInteractive());
-    bg.on('pointerdown', (pointer) => {
-      this.drag = { x: pointer.x, y: pointer.y, startX: pointer.x, startY: pointer.y, moved: false };
+  colors(n){const a=this.attrs(n);return a?Object.keys(a).filter(k=>a[k]>0).map(k=>ATTR_COLORS[k]):[];}
+  color(n,t=this.elapsed) {
+    if(n.tipo==='centro')return 0x21e6ff;
+    if(n.tipo==='pequena')return 0xff3fd0;
+    if(n.tipo==='maior')return 0xffd23f;
+    const c=this.colors(n); if(!c.length)return NEUTRAL;if(c.length===1)return c[0];
+    const p=(t*.7+n.x*.003)%1,i=Math.floor(p*c.length);
+    return blend(c[i],c[(i+1)%c.length],(p*c.length)%1);
+  }
+  render(reset=false) {
+    this.root.removeAll(true); this.info=null; this.headerStats=null;
+    const w=this.scene.scale.width,h=this.scene.scale.height,compact=w<560||h<430;
+    const bg=this.add(this.scene.add.rectangle(0,0,w,h,0x070818,.99).setOrigin(0).setInteractive());
+    bg.on('pointerdown',p=>{this.drag={x:p.x,y:p.y,sx:p.x,sy:p.y,moved:false};});
+    const top=compact?76:90,bottom=h-72,viewH=Math.max(120,bottom-top);
+    const base=Math.min((w-24)/treeData.lado,viewH/treeData.lado);
+    if(reset||!this.pan.initialized){
+      this.zoom=Math.min(1,Math.max(.45,base));
+      this.pan={x:w/2-CENTER*this.zoom,y:(top+bottom)/2-CENTER*this.zoom,initialized:true};
+    }
+    this.treeLayer=this.scene.add.container(this.pan.x,this.pan.y).setScale(this.zoom);
+    this.root.add(this.treeLayer);
+    this.edgeGraphics=this.scene.add.graphics(); this.nodeGraphics=this.scene.add.graphics();
+    this.treeLayer.add([this.edgeGraphics,this.nodeGraphics]);
+    const regionLabels=['INT','DES + INT','DES','FOR + DES','FOR','FOR + INT'];
+    const regionColors=['#1466ff','#28b6a0','#1fff3c','#b4a52b','#ff1433','#9a3f99'];
+    regionLabels.forEach((label,i)=>{
+      const angle=(-90+60*i)*Math.PI/180, distance=CENTER-48;
+      const x=CENTER+distance*Math.cos(angle), y=CENTER+distance*Math.sin(angle);
+      const tag=this.scene.add.text(x,y,label,{
+        fontFamily:'system-ui, sans-serif',fontSize:'54px',fontStyle:'bold',
+        color:regionColors[i],stroke:'#070818',strokeThickness:5
+      }).setOrigin(.5).setAlpha(.9);
+      this.treeLayer.add(tag);
     });
-
-    this.add(this.scene.add.rectangle(0, 0, width, compact ? 66 : 78, 0x0b1029, 0.98)
-      .setOrigin(0).setStrokeStyle(1, 0x21e6ff, 0.55));
-    this.text(width / 2, 17, 'ÁRVORE DE PASSIVAS', {
-      fontSize: compact ? '14px' : '18px', color: '#fff0bd', fontStyle: 'bold'
-    });
-    const stats = this.player?.stats?.values || {};
-    this.text(width / 2, compact ? 43 : 49,
-      `FOR ${stats.strength ?? 0}     DES ${stats.dexterity ?? 0}     INT ${stats.intelligence ?? 0}     NÓS ${this.selected.size - 1}/480`,
-      { fontSize: compact ? '10px' : '12px', color: '#d9eaff' });
-
-    const close = this.add(this.scene.add.text(width - 25, 18, '✕', {
-      fontSize: '23px', color: '#ffffff', backgroundColor: '#713d42',
-      padding: { x: 8, y: 3 }
-    }).setOrigin(0.5).setInteractive({ useHandCursor: true }));
-    close.on('pointerdown', () => this.hide());
-
-    const controlsY = height - 30;
-    const makeButton = (x, label, action, buttonWidth = 66) => {
-      const box = this.add(this.scene.add.rectangle(x, controlsY, buttonWidth, 42, 0x121638, 0.98)
-        .setStrokeStyle(1.5, 0x21e6ff, 0.9).setInteractive({ useHandCursor: true }));
-      this.text(x, controlsY, label, { fontSize: '12px', fontStyle: 'bold' });
-      box.on('pointerdown', action);
-    };
-    makeButton(48, '−', () => this.setZoom(this.zoom / 1.25), 48);
-    makeButton(105, '+', () => this.setZoom(this.zoom * 1.25), 48);
-    makeButton(185, 'CENTRAR', () => this.fitTree(), 86);
-    makeButton(width - 58, 'ZERAR', () => this.resetTree(), 82);
-
-    const viewTop = compact ? 70 : 84;
-    const viewBottom = height - 62;
-    const viewHeight = Math.max(120, viewBottom - viewTop);
-    const baseScale = Math.min((width - 24) / treeData.lado, viewHeight / treeData.lado);
-    if (resetView || !this.pan.initialized) {
-      this.zoom = baseScale;
-      this.pan = {
-        x: width / 2 - CENTER * this.zoom,
-        y: (viewTop + viewBottom) / 2 - CENTER * this.zoom,
-        initialized: true
-      };
-    }
-    this.treeLayer = this.scene.add.container(this.pan.x, this.pan.y).setScale(this.zoom);
-    // Mantém a árvore atrás do cabeçalho e dos controles fixos.
-    this.root.addAt(this.treeLayer, 1);
-
-    const lines = this.scene.add.graphics();
-    this.treeLayer.add(lines);
-    lines.lineStyle(3, 0x647399, 0.42);
-    for (const [a, b] of treeData.ligacoes) {
-      const na = this.nodes.get(a);
-      const nb = this.nodes.get(b);
-      const active = this.selected.has(a) && this.selected.has(b);
-      lines.lineStyle(active ? 7 : 3, active ? 0x4deaff : 0x647399, active ? 0.92 : 0.35);
-      lines.beginPath().moveTo(na.x, na.y).lineTo(nb.x, nb.y).strokePath();
-    }
-
-    for (const node of treeData.nos) {
-      const active = this.selected.has(node.id);
-      const radius = node.tipo === 'centro' ? 52 : node.tipo === 'maior' ? 22 :
-        node.tipo === 'pequena' ? 13 : 14;
-      const color = this.colorFor(node);
-      const circle = this.scene.add.circle(node.x, node.y, radius,
-        active ? color : 0x0b1027, active ? 1 : 0.95)
-        .setStrokeStyle(active ? 5 : 3, color, active ? 1 : 0.82);
-      this.treeLayer.add(circle);
-      if (active) {
-        const glow = this.scene.add.circle(node.x, node.y, radius + 8, color, 0.16);
-        this.treeLayer.addAt(glow, Math.max(0, this.treeLayer.length - 1));
-      }
-    }
-
-    this.info = this.text(width / 2, height - 69,
-      'Toque em um nó conectado para ativá-lo. Arraste o fundo para navegar.',
-      { fontSize: compact ? '9px' : '11px', color: '#e5f6ff' });
+    this.add(this.scene.add.rectangle(0,0,w,compact?70:78,0x0b0f26,.95).setOrigin(0).setStrokeStyle(1,0x21e6ff,.35));
+    this.add(this.scene.add.rectangle(0,h-57,w,57,0x0b0f26,.95).setOrigin(0).setStrokeStyle(1,0xff3fd0,.55));
+    this.text(w/2,compact?13:16,'ÁRVORE DE PASSIVAS',{fontSize:compact?'13px':'16px',fontStyle:'bold'});
+    this.headerStats=this.text(w/2,compact?43:49,'',{fontSize:compact?'8px':'10px'});
     this.refreshStats();
+    const close=this.add(this.scene.add.text(w-24,15,'✕',{fontSize:'21px',color:'#fff',backgroundColor:'#342039',padding:{x:7,y:3}}).setOrigin(.5).setInteractive());
+    close.on('pointerdown',()=>this.hide());
+    const y=h-29,btn=(x,label,fn,bw=58)=>{
+      const r=this.add(this.scene.add.rectangle(x,y,bw,39,0x121638,1).setStrokeStyle(1.3,0x21e6ff,.9).setInteractive());
+      this.text(x,y,label,{fontSize:'11px',fontStyle:'bold'});r.on('pointerdown',fn);
+    };
+    btn(w-216,'+',()=>this.setZoom(this.zoom*1.4),38);
+    btn(w-171,'−',()=>this.setZoom(this.zoom/1.4),38);
+    btn(w-108,'VER TUDO',()=>this.fitTree(),70);
+    btn(w-39,'ZERAR',()=>this.resetTree(),68);
+    this.info=this.text(w/2,h-68,'Toque em um nó ligado para ativar. Arraste para explorar.',{fontSize:compact?'9px':'10px'});
+    this.drawTree();
   }
-
   refreshStats() {
-    const values = this.player?.stats?.values || {};
-    const header = this.root.list.find((item) =>
-      item.type === 'Text' && String(item.text || '').startsWith('FOR ')
-    );
-    if (header) header.setText(
-      `FOR ${values.strength ?? 0}     DES ${values.dexterity ?? 0}     INT ${values.intelligence ?? 0}     NÓS ${this.selected.size - 1}/480`
-    );
+    if(!this.headerStats?.active)return;
+    const v=this.player?.stats?.values||{};let small=0,medium=0,points=0;
+    for(const id of this.selected.keys()){if(id==='centro')continue;points++;const t=this.nodes.get(id)?.tipo;if(t==='pequena')small++;if(t==='maior')medium++;}
+    this.headerStats.setText(`FOR ${v.strength??0}  DES ${v.dexterity??0}  INT ${v.intelligence??0}  •  PONTOS ${points}  •  PEQ. ${small}  •  MÉD. ${medium}`);
   }
-
+  polygon(g,n,r,sides) {
+    g.beginPath();
+    for(let i=0;i<sides;i++){const a=Math.PI/6+i*Math.PI*2/sides,x=n.x+Math.cos(a)*r,y=n.y+Math.sin(a)*r;if(i===0)g.moveTo(x,y);else g.lineTo(x,y);}
+    g.closePath();
+  }
+  drawTree() {
+    if(!this.edgeGraphics||!this.nodeGraphics)return;
+    const e=this.edgeGraphics,g=this.nodeGraphics,t=this.elapsed;e.clear();g.clear();
+    for(const [ai,bi] of treeData.ligacoes){
+      const a=this.nodes.get(ai),b=this.nodes.get(bi);if(!a||!b)continue;
+      const on=this.selected.has(ai)&&this.selected.has(bi);
+      const special=a.tipo==='pequena'||a.tipo==='maior'?a:(b.tipo==='pequena'||b.tipo==='maior'?b:null);
+      const base=special?this.color(special,t):NEUTRAL;
+      if(!on){e.lineStyle(3,base,.34);e.lineBetween(a.x,a.y,b.x,b.y);continue;}
+      const glow=this.color(a,t);
+      e.lineStyle(15,glow,.16);e.lineBetween(a.x,a.y,b.x,b.y);
+      e.lineStyle(6,glow,.95);e.lineBetween(a.x,a.y,b.x,b.y);
+      e.lineStyle(2,0xffffff,.9);
+      const len=Math.hypot(b.x-a.x,b.y-a.y),dx=(b.x-a.x)/len,dy=(b.y-a.y)/len,step=43,offset=(t*42)%step;
+      for(let p=-offset;p<len;p+=step){const s=Math.max(0,p),q=Math.min(len,p+15);if(q>s)e.lineBetween(a.x+dx*s,a.y+dy*s,a.x+dx*q,a.y+dy*q);}
+    }
+    for(const n of treeData.nos){
+      const on=this.selected.has(n.id),available=!on&&this.neighbors.get(n.id)?.some(id=>this.selected.has(id));
+      const c=this.color(n,t),r=n.tipo==='centro'?60:n.tipo==='maior'?24:n.tipo==='pequena'?13:15;
+      const sides=n.tipo==='centro'?0:n.tipo==='pequena'?16:n.tipo==='maior'?8:6;
+      if(on||available){
+        if(sides)this.polygon(g,n,r+(on?9:5+3*Math.sin(t*4)),sides);
+        else {g.fillStyle(c,.2);g.fillCircle(n.x,n.y,r+9);}
+        if(sides){g.fillStyle(c,on?.28:.16);g.fillPath();}
+      }
+      if(sides)this.polygon(g,n,r,sides);else{g.beginPath();g.arc(n.x,n.y,r,0,Math.PI*2);g.closePath();}
+      g.fillStyle(on?c:0x0b0f26,1);g.fillPath();
+      g.lineStyle(3.5,c,on||available?1:.65);g.strokePath();
+      if(sides)this.polygon(g,n,r*.34,sides);else{g.beginPath();g.arc(n.x,n.y,r*.34,0,Math.PI*2);g.closePath();}
+      g.fillStyle(on?0xffffff:c,1);g.fillPath();
+      if(n.tipo==='centro'){
+        g.fillStyle(0x0b0f26,1);g.fillCircle(n.x,n.y-14,14);g.fillRect(n.x-28,n.y+2,56,26);
+        g.fillStyle(0x21e6ff,1);g.fillCircle(n.x,n.y-14,9);g.fillRoundedRect(n.x-19,n.y+9,38,21,9);
+      }
+    }
+  }
   setZoom(next) {
-    const width = this.scene.scale.width;
-    const height = this.scene.scale.height;
-    const old = this.zoom;
-    this.zoom = Phaser.Math.Clamp(next, 0.08, 2.4);
-    const cx = width / 2;
-    const cy = height / 2;
-    this.pan.x = cx - (cx - this.pan.x) * this.zoom / old;
-    this.pan.y = cy - (cy - this.pan.y) * this.zoom / old;
-    this.render(false);
+    const w=this.scene.scale.width,h=this.scene.scale.height,old=this.zoom;
+    this.zoom=Phaser.Math.Clamp(next,.08,3);
+    this.pan.x=w/2-(w/2-this.pan.x)*this.zoom/old;
+    this.pan.y=h/2-(h/2-this.pan.y)*this.zoom/old;this.render(false);
   }
-
-  fitTree() {
-    this.render(true);
+  fitTree(){this.render(true);}
+  resetTree(){
+    if(Date.now()>this.resetConfirmUntil){this.resetConfirmUntil=Date.now()+2500;this.showInfo('Toque em ZERAR novamente para confirmar.');return;}
+    this.resetConfirmUntil=0;this.selected=new Map([['centro',-1]]);this.applyAttributes();this.render(false);
   }
-
-  resetTree() {
-    this.selected = new Map([['centro', -1]]);
-    this.applyAttributes();
-    this.render(false);
+  activateNode(n) {
+    if(!n||n.id==='centro')return;
+    if(this.selected.has(n.id)){
+      if(!this.canRemove(n.id)){this.showInfo('Remova primeiro os nós seguintes deste caminho.');return;}
+      this.selected.delete(n.id);this.applyAttributes();this.render(false);return;
+    }
+    if(!this.neighbors.get(n.id).some(id=>this.selected.has(id))){this.showInfo('Ative primeiro um nó vizinho ligado.');return;}
+    if(n.escolha?.length){this.openAttributeChoices(n);return;}
+    this.selected.set(n.id,-1);this.applyAttributes();this.render(false);
   }
-
-  activateNode(node) {
-    if (node.id === 'centro') return;
-    if (this.selected.has(node.id)) {
-      if (!this.canRemove(node.id)) {
-        this.showInfo('Remova primeiro os nós que dependem deste caminho.');
-        return;
-      }
-      this.selected.delete(node.id);
-      this.applyAttributes();
-      this.render(false);
-      return;
-    }
-    if (!this.neighbors.get(node.id).some((id) => this.selected.has(id))) {
-      this.showInfo('Ative primeiro um nó vizinho conectado.');
-      return;
-    }
-    if (node.escolha?.length) {
-      this.openAttributeChoices(node);
-      return;
-    }
-    this.selected.set(node.id, -1);
-    this.applyAttributes();
-    this.render(false);
-    if (node.tipo === 'pequena' || node.tipo === 'maior') {
-      this.showInfo('Nó liberado. O bônus desta passiva será aplicado quando estiver definido no GDD.');
-    }
-  }
-
-  openAttributeChoices(node) {
-    this.showInfo('Escolha o atributo deste nó.');
-    const width = this.scene.scale.width;
-    const height = this.scene.scale.height;
-    const panel = this.add(this.scene.add.container(width / 2, height / 2).setDepth(20));
-    const shade = this.scene.add.rectangle(0, 0, width, height, 0x02040d, 0.78).setInteractive();
-    panel.add(shade);
-    const card = this.scene.add.rectangle(0, 0, Math.min(width - 28, 340), 250, 0x101936, 1)
-      .setStrokeStyle(2, 0x21e6ff, 0.95);
-    panel.add(card);
-    const title = this.scene.add.text(0, -96, 'ESCOLHA O ATRIBUTO', {
-      fontSize: '16px', fontStyle: 'bold', color: '#fff0bd'
-    }).setOrigin(0.5);
-    panel.add(title);
-    const options = node.escolha;
-    options.forEach((attrs, index) => {
-      const label = Object.entries(attrs).map(([key, value]) => `+${value} ${ATTR_NAMES[key]}`).join('  ');
-      const y = -48 + index * 48;
-      const button = this.scene.add.rectangle(0, y, Math.min(width - 58, 292), 39, 0x18264a, 1)
-        .setStrokeStyle(1.5, mixColors(Object.keys(attrs).map((key) => ATTR_COLORS[key])), 1)
-        .setInteractive({ useHandCursor: true });
-      const text = this.scene.add.text(0, y, label, {
-        fontSize: '14px', fontStyle: 'bold', color: '#ffffff'
-      }).setOrigin(0.5);
-      button.on('pointerdown', () => {
-        panel.destroy();
-        this.selected.set(node.id, index);
-        this.applyAttributes();
-        this.render(false);
-      });
-      panel.add([button, text]);
+  openAttributeChoices(n) {
+    const w=this.scene.scale.width,h=this.scene.scale.height,compact=w<560;
+    const panel=this.add(this.scene.add.container(0,0).setDepth(30));
+    panel.add(this.scene.add.rectangle(0,0,w,h,0x02040d,.72).setOrigin(0).setInteractive());
+    const ph=Math.min(300,compact?260:290),y=h-ph;
+    panel.add(this.scene.add.rectangle(0,y,w,ph,0x0b0f26,1).setOrigin(0).setStrokeStyle(2,0xff3fd0,.95));
+    panel.add(this.scene.add.text(w/2,y+24,'ESCOLHA O ATRIBUTO',{fontSize:'15px',fontStyle:'bold',color:'#e8ecff'}).setOrigin(.5));
+    n.escolha.forEach((a,i)=>{
+      const label=Object.entries(a).map(([k,v])=>`+${v} ${ATTR_NAMES[k]}`).join('  ');
+      const x=w*(i%2?.75:.25),by=y+66+Math.floor(i/2)*48,c=mixColors(Object.keys(a).map(k=>ATTR_COLORS[k]));
+      const b=this.scene.add.rectangle(x,by,w*.44,39,0x121638,1).setStrokeStyle(2,c,1).setInteractive();
+      const tx=this.scene.add.text(x,by,label,{fontSize:compact?'11px':'13px',fontStyle:'bold',color:'#fff'}).setOrigin(.5);
+      b.on('pointerdown',()=>{panel.destroy();this.selected.set(n.id,i);this.applyAttributes();this.render(false);});
+      panel.add([b,tx]);
     });
-    this.choicePanel = panel;
+    const close=this.scene.add.text(w/2,h-18,'FECHAR',{fontSize:'11px',color:'#21e6ff',fontStyle:'bold'}).setOrigin(.5).setInteractive();
+    close.on('pointerdown',()=>panel.destroy());panel.add(close);this.choicePanel=panel;
   }
-
-  showInfo(message) {
-    if (this.info?.active) this.info.setText(message);
-  }
-
+  showInfo(message){if(this.info?.active)this.info.setText(message);}
   canRemove(id) {
-    const remaining = new Set(this.selected.keys());
-    remaining.delete(id);
-    const visited = new Set(['centro']);
-    const queue = ['centro'];
-    while (queue.length) {
-      const current = queue.shift();
-      for (const next of this.neighbors.get(current) || []) {
-        if (remaining.has(next) && !visited.has(next)) {
-          visited.add(next);
-          queue.push(next);
-        }
-      }
-    }
-    return visited.size === remaining.size;
+    const remaining=new Set(this.selected.keys());remaining.delete(id);
+    const visited=new Set(['centro']),queue=['centro'];
+    while(queue.length){const current=queue.shift();for(const next of this.neighbors.get(current)||[])if(remaining.has(next)&&!visited.has(next)){visited.add(next);queue.push(next);}}
+    return visited.size===remaining.size;
   }
-
   applyAttributes() {
-    const totals = { for: 0, des: 0, int: 0 };
-    for (const [id, choice] of this.selected) {
-      const node = this.nodes.get(id);
-      const attrs = node?.escolha ? node.escolha[choice] : node?.atributos;
-      if (!attrs) continue;
-      for (const key of Object.keys(totals)) totals[key] += attrs[key] || 0;
-    }
-    this.player?.stats?.setModifiers?.('passive-tree', [
-      { stat: 'strength', kind: 'flat', value: totals.for },
-      { stat: 'dexterity', kind: 'flat', value: totals.des },
-      { stat: 'intelligence', kind: 'flat', value: totals.int }
+    const totals={for:0,des:0,int:0};
+    for(const [id,choice] of this.selected){const n=this.nodes.get(id),a=n?.escolha?n.escolha[choice]:n?.atributos;if(a)for(const k of Object.keys(totals))totals[k]+=a[k]||0;}
+    this.player?.stats?.setModifiers?.('passive-tree',[
+      {stat:'strength',kind:'flat',value:totals.for},
+      {stat:'dexterity',kind:'flat',value:totals.des},
+      {stat:'intelligence',kind:'flat',value:totals.int}
     ]);
   }
-
   show() {
-    this.visible = true;
-    this.root.setVisible(true);
-    this.render(true);
-    this.scene.input.on('pointermove', this.handleDragMove, this);
-    this.scene.input.on('pointerup', this.handleDragEnd, this);
-    this.scene.input.on('pointerupoutside', this.handleDragEnd, this);
+    this.visible=true;this.root.setVisible(true);this.render(true);
+    this.scene.input.on('pointermove',this.handleDragMove,this);
+    this.scene.input.on('pointerup',this.handleDragEnd,this);
+    this.scene.input.on('pointerupoutside',this.handleDragEnd,this);
   }
-
-  handleDragMove(pointer) {
-    if (!this.visible || !this.drag || !pointer.isDown) return;
-    const dx = pointer.x - this.drag.x;
-    const dy = pointer.y - this.drag.y;
-    this.drag.x = pointer.x;
-    this.drag.y = pointer.y;
-    if (Math.hypot(pointer.x - this.drag.startX, pointer.y - this.drag.startY) > 9) this.drag.moved = true;
-    this.pan.x += dx;
-    this.pan.y += dy;
-    this.treeLayer?.setPosition(this.pan.x, this.pan.y);
+  handleDragMove(p) {
+    if(!this.visible||!this.drag||!p.isDown)return;
+    const dx=p.x-this.drag.x,dy=p.y-this.drag.y;this.drag.x=p.x;this.drag.y=p.y;
+    if(Math.hypot(p.x-this.drag.sx,p.y-this.drag.sy)>9)this.drag.moved=true;
+    this.pan.x+=dx;this.pan.y+=dy;this.treeLayer?.setPosition(this.pan.x,this.pan.y);
   }
-
-  handleDragEnd(pointer) {
-    if (!this.visible || !this.drag) return;
-    const wasTap = !this.drag.moved;
-    this.drag = null;
-    if (!wasTap || !pointer) return;
-    const worldX = (pointer.x - this.pan.x) / this.zoom;
-    const worldY = (pointer.y - this.pan.y) / this.zoom;
-    let nearest = null;
-    let distance = Infinity;
-    for (const node of treeData.nos) {
-      const current = Math.hypot(node.x - worldX, node.y - worldY);
-      if (current < distance) { distance = current; nearest = node; }
-    }
-    if (nearest && distance <= Math.max(26, 26 / this.zoom)) this.activateNode(nearest);
+  handleDragEnd(p) {
+    if(!this.visible||!this.drag)return;const tap=!this.drag.moved;this.drag=null;if(!tap||!p)return;
+    const wx=(p.x-this.pan.x)/this.zoom,wy=(p.y-this.pan.y)/this.zoom;
+    let nearest=null,distance=Infinity;
+    for(const n of treeData.nos){const d=Math.hypot(n.x-wx,n.y-wy);if(d<distance){distance=d;nearest=n;}}
+    if(nearest&&distance<=Math.max(26,26/this.zoom))this.activateNode(nearest);
   }
-
   hide() {
-    if (!this.visible) return;
-    this.visible = false;
-    this.drag = null;
-    this.scene.input.off('pointermove', this.handleDragMove, this);
-    this.scene.input.off('pointerup', this.handleDragEnd, this);
-    this.scene.input.off('pointerupoutside', this.handleDragEnd, this);
-    this.root.setVisible(false);
-    this.onClose?.();
+    if(!this.visible)return;this.visible=false;this.drag=null;
+    this.scene.input.off('pointermove',this.handleDragMove,this);
+    this.scene.input.off('pointerup',this.handleDragEnd,this);
+    this.scene.input.off('pointerupoutside',this.handleDragEnd,this);
+    this.root.setVisible(false);this.onClose?.();
   }
-
-  update() {}
+  update(time,delta=16) {
+    if(!this.visible)return;this.elapsed+=Math.min(delta,50)/1000;this.drawTree();
+  }
 }
