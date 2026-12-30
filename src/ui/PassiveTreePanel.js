@@ -122,7 +122,8 @@ export class PassiveTreePanel {
       };
     }
     this.treeLayer = this.scene.add.container(this.pan.x, this.pan.y).setScale(this.zoom);
-    this.root.add(this.treeLayer);
+    // Mantém a árvore atrás do cabeçalho e dos controles fixos.
+    this.root.addAt(this.treeLayer, 1);
 
     const lines = this.scene.add.graphics();
     this.treeLayer.add(lines);
