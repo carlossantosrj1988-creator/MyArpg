@@ -64,3 +64,9 @@ export function getPhaseMonsterLevel(phaseDifficulty, stoneTier = 0) {
     overCapPolicyConfirmed: false
   };
 }
+
+// Resumo para os demais módulos; lê as regras acima, sem repetir valores.
+export const PHASE_STONE_CONFIG = Object.freeze({
+  enabled: PHASE_STONES_ENABLED,
+  tiers: Object.freeze(Object.keys(PHASE_STONE_DROP_START_LEVEL).map(Number))
+});

@@ -579,8 +579,47 @@ Manter decisões anteriores válidas, sem apagar informação só para encurtar.
 - Fechar Status e Passivas age ao soltar o toque, para não ligar/desligar as habilidades.
 - Testado em navegador com toque simulado (800x360 e 360x740); não testado em celular real.
 
+## 17. Escopo aprovado para a próxima etapa de arquitetura (30/12/2026)
 
-## 11. Fundação técnica de XP e drops — preparação isolada (30/12/2026)
+O usuário definiu que a próxima etapa deve ficar limitada **exclusivamente** aos dez blocos abaixo. Não acrescentar outros sistemas ao escopo sem nova autorização.
+
+1. Arquitetura de itens e equipamentos.
+2. Gerador universal de drops.
+3. Currency e crafting.
+4. Pedras de Fase.
+5. Suportes.
+6. Inventário e stash.
+7. Progressão e XP.
+8. Fases e modos de jogo.
+9. Salvamento e regras roguelite.
+10. Integração entre esses sistemas.
+
+### Objetivo desta etapa
+
+Preparar a arquitetura de código desses sistemas para desenvolvimento posterior, respeitando a estrutura e os sistemas que já existem no repositório. A arquitetura deve ser modular, simples de manter e expandir, sem duplicar funcionalidades existentes.
+
+### Restrições obrigatórias
+
+- Esta etapa é de arquitetura/preparação, não de implementação completa das mecânicas.
+- Os novos módulos devem permanecer desligados/inativos e não alterar o gameplay atual.
+- Não criar telas, HUD, interfaces ou conteúdo visual para esses sistemas nesta etapa.
+- Não preencher cadastros com conteúdo inventado ou valores provisórios; usar estruturas vazias/desligadas quando os dados ainda não estiverem definidos.
+- Preservar os sistemas existentes e integrar por conexões claras, sem reescrever partes funcionais desnecessariamente.
+- Não incluir cenários/ambientes nesta etapa.
+- Não incluir movimentação, câmera, mapas, controles, animações, áudio, efeitos visuais ou outros sistemas fora dos dez blocos aprovados.
+- Não começar a alterar arquivos antes de apresentar ao usuário uma proposta concreta da estrutura de arquivos, responsabilidades dos módulos e conexões previstas, e receber aprovação.
+
+### Sequência de trabalho acordada
+
+1. Consultar novamente a estrutura e os arquivos atuais do repositório/branch principal.
+2. Mapear o que já existe e o que precisa ser criado ou conectado, evitando duplicações.
+3. Apresentar a proposta de arquitetura e a lista de arquivos novos/alterados para aprovação.
+4. Somente após aprovação, implementar a estrutura preparada e desligada.
+5. Validar que a preparação não ativou funcionalidades nem prejudicou o jogo existente.
+
+Este registro descreve o escopo e o plano aprovados; não significa que os dez sistemas já estejam implementados.
+
+## 18. Fundação técnica de XP e drops — preparação isolada (30/12/2026)
 
 **Código criado na branch `feature/xp-drops-foundation`; ainda não integrado ao gameplay.**
 
@@ -608,3 +647,14 @@ Ao converter a curva em função executável e somar os 99 avanços individualme
 - A política para pedras que ultrapassam nível 100 permanece pendente; o helper informa o valor solicitado e o valor limitado, mas não decide se o uso deve ser bloqueado.
 - Nenhuma alteração foi feita no combate, inimigos existentes, movimentação, animações, interface ou salvamento.
 - Validar a execução completa pelo GitHub Actions antes de integrar ou ativar qualquer sistema.
+
+## 19. Junção da fundação de XP/drops com os módulos preparados (30/12/2026, Claude)
+
+**Só estrutura: nada disto tem efeito no jogo.** A seção 18 (cálculos) e os 26 arquivos preparados da `main` foram unidos, resolvendo o conflito do pull request nº 4.
+
+- `src/systems/ExperienceSystem.js` e `src/config/phaseStones.js`: ficou a versão com cálculos. `PHASE_STONE_CONFIG` foi mantido e lê os dados desse mesmo arquivo.
+- `src/systems/DropGenerator.js`: aponta para `DropGenerationPipeline.js`. Havia duas listas de etapas de drop com nomes diferentes; vale só a de `config/dropRules.js`.
+- `src/config/experience.js` e `src/config/drops.js`: leem o nível máximo e o estado ligado/desligado de `progression.js` e `dropRules.js`, sem repetir valores.
+- `tests/game-foundation.test.js`: novo teste confere que todos os sistemas seguem desligados e que não há listas repetidas.
+- Testado: sintaxe e testes unitários. Não testado em celular; o jogo não importa estes arquivos.
+- Pendente: ligar `ExperienceSystem` ao `PlayerStats` (hoje a fonte do nível é `PlayerStats.level`) e as decisões abertas da seção 18.

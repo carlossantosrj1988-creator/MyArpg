@@ -114,3 +114,7 @@ Testado em navegador com toque simulado (dano, morte, três reinícios, joystick
 - Página de teste `teste-arvore/index.html`: zoom, arrastar, ativar nós ligados, remover, escolher atributo, soma e neon por atributo.
 - Arquivos: `gerar_dados.py`, `ramos.py`, `render.py`, `modelo.html`, `pagina.py`.
 - Pendente: bônus das passivas pequenas e médias, pontos por nível e integração ao jogo.
+
+## Atualização 19: junção da fundação de XP/drops (30/12/2026)
+
+- Conflito do pull request nº 4 resolvido: cálculos do PR + módulos preparados da `main`. Tudo desligado, sem efeito no jogo. Detalhes no `CONTEXT.md`, seção 19.
