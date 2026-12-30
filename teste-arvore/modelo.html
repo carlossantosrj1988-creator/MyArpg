@@ -14,9 +14,10 @@ button{font:inherit;font-weight:700;color:#e8ecff;background:#121638;border:1px 
 #folha b{grid-column:1/-1;text-align:center}
 #folha button.sel{background:#21e6ff;color:#070818}
 button:disabled{opacity:.4}
+#folha button{border-width:2px}
 </style></head><body>
 <canvas id="c"></canvas>
-<div id="topo"><span style="color:#ff6b6b">FOR <i id="vf">0</i></span><span style="color:#5dffc8">DES <i id="vd">0</i></span><span style="color:#5aa9ff">INT <i id="vi">0</i></span><span>Pontos <i id="vp">0</i></span><span style="color:#ff3fd0">Pequenas <i id="vs">0</i></span><span style="color:#ffd23f">Médias <i id="vm">0</i></span></div>
+<div id="topo"><span style="color:#ff1433">FOR <i id="vf">0</i></span><span style="color:#1fff3c">DES <i id="vd">0</i></span><span style="color:#4d8dff">INT <i id="vi">0</i></span><span>Pontos <i id="vp">0</i></span><span style="color:#ff3fd0">Pequenas <i id="vs">0</i></span><span style="color:#ffd23f">Médias <i id="vm">0</i></span></div>
 <div class="bts"><button id="mais" aria-label="Aproximar">+</button><button id="menos" aria-label="Afastar">−</button><button id="ver">Ver tudo</button><button id="zerar">Zerar</button></div>
 <div id="folha"></div>
 <script>
@@ -24,7 +25,7 @@ const D=/*DADOS*/null;
 const $=i=>document.getElementById(i),cv=$('c'),x=cv.getContext('2d');
 const N=new Map(D.nos.map(n=>[n.id,n])),V=new Map(D.nos.map(n=>[n.id,[]]));
 for(const[a,b]of D.ligacoes){V.get(a).push(b);V.get(b).push(a)}
-const C=D.lado/2,CHAVE='myarpg-arvore-teste-v1';
+const C=D.lado/2,CHAVE='myarpg-arvore-teste-v2';
 let tem=new Map([['centro',-1]]);               // id -> escolha
 try{for(const[i,e]of JSON.parse(localStorage.getItem(CHAVE))||[])if(N.has(i))tem.set(i,e)}catch(_){}
 let z=1,ox=0,oy=0,W=0,H=0,aviso=null;
@@ -40,8 +41,8 @@ const fechar=()=>$('folha').style.display='none';
 function botao(txt,fn,cls){const b=document.createElement('button');b.textContent=txt;b.className=cls||'';b.onclick=fn;$('folha').append(b);return b}
 const nomeAt=a=>a.for&&a.des&&a.int?'+2 em todos':Object.entries(a).map(([k,v])=>'+'+v+' '+k.toUpperCase()).join(' ');
 function abrir(n){const f=$('folha'),ativo=tem.has(n.id);f.innerHTML='';f.style.display='grid';
-const t=document.createElement('b');t.textContent=n.tipo==='atributo'?'Nó '+n.rotulo+(n.atributos?': '+nomeAt(n.atributos):': escolha o atributo'):(n.tipo==='maior'?'Passiva média':'Passiva pequena')+' (bônus a definir)';f.append(t);
-(n.escolha||[]).forEach((a,i)=>botao(nomeAt(a),()=>{tem.set(n.id,i);somar();fechar()},tem.get(n.id)===i?'sel':''));
+const t=document.createElement('b');t.textContent=n.tipo==='atributo'?(n.atributos?'Atributo '+nomeAt(n.atributos):'Escolha o atributo'):(n.tipo==='maior'?'Passiva média':'Passiva pequena')+' (bônus a definir)';f.append(t);
+(n.escolha||[]).forEach((a,i)=>botao(nomeAt(a),()=>{tem.set(n.id,i);somar();fechar()},tem.get(n.id)===i?'sel':'').style.borderColor=a.for&&a.des&&a.int?'#fff':NEON[Object.keys(a)[0]]);
 if(ativo){const r=botao('Remover',()=>{tem.delete(n.id);somar();fechar()});if(ligado(n.id)!==tem.size-1){r.disabled=true;r.textContent='Remova os nós seguintes antes'}}
 botao('Fechar',fechar)}
 function tocar(px,py){const wx=(px-ox)/z,wy=(py-oy)/z;let m=null,d=Math.max(24/z,26);
@@ -69,7 +70,13 @@ $('mais').onclick=()=>zoom(1.4);$('menos').onclick=()=>zoom(1/1.4);$('ver').oncl
 let confirmar=0;$('zerar').onclick=()=>{const b=$('zerar');if(!confirmar){b.textContent='Confirmar?';confirmar=setTimeout(()=>{confirmar=0;b.textContent='Zerar'},2500);return}
 clearTimeout(confirmar);confirmar=0;b.textContent='Zerar';tem=new Map([['centro',-1]]);somar();fechar()};
 
-const cor=n=>n.tipo==='maior'?'#ffd23f':n.tipo==='pequena'?'#ff3fd0':n.anel==='m'?'#8b7bff':n.anel==='e'?'#2f9bff':n.atributos?'#5dffc8':'#21e6ff';
+const NEON={for:'#ff1433',des:'#1fff3c',int:'#1466ff'},NEUTRA='#8e9ac8';
+const attr=n=>n.escolha?(tem.has(n.id)?n.escolha[tem.get(n.id)]:null):n.atributos;
+const cores=n=>{const a=attr(n);return a?['for','des','int'].filter(k=>a[k]).map(k=>NEON[k]):null};
+const cor=n=>n.tipo==='maior'?'#ffd23f':n.tipo==='pequena'?'#ff3fd0':cores(n)?.[0]||NEUTRA;
+// uma cor: fixa; duas ou três: mistura girando
+function tinta(n,t){const c=cores(n);if(!c||c.length<2||!x.createConicGradient)return cor(n);
+const g=x.createConicGradient(t*2.2+n.x*.01,n.x,n.y),v=[...c,...c,c[0]];v.forEach((k,i)=>g.addColorStop(i/(v.length-1),k));return g}
 function forma(n,r){x.beginPath();const l=n.tipo==='pequena'?16:n.tipo==='maior'?8:6;for(let i=0;i<l;i++){const a=Math.PI/6+i*2*Math.PI/l;x.lineTo(n.x+r*Math.cos(a),n.y+r*Math.sin(a))}x.closePath()}
 const calmo=matchMedia('(prefers-reduced-motion:reduce)').matches;
 function desenhar(agora){const t=calmo?0:agora/1000,r=devicePixelRatio||1;
@@ -77,17 +84,20 @@ x.setTransform(r,0,0,r,0,0);x.fillStyle='#070818';x.fillRect(0,0,W,H);x.setTrans
 x.lineCap='round';
 for(const[i,j]of D.ligacoes){const a=N.get(i),b=N.get(j),on=tem.has(i)&&tem.has(j);
 x.beginPath();x.moveTo(a.x,a.y);x.lineTo(b.x,b.y);
-const c=cor(a.tipo==='pequena'||a.tipo==='maior'?a:b.id==='centro'?a:b);
+const p=a.tipo==='pequena'||a.tipo==='maior'?a:b.tipo==='pequena'||b.tipo==='maior'?b:null;
+let c=p?cor(p):NEUTRA;
+if(!p&&on){const mix=[...new Set([...(cores(a)||[]),...(cores(b)||[])])];
+if(mix.length===1)c=mix[0];else if(mix.length){c=x.createLinearGradient(a.x,a.y,b.x,b.y);const f=(t*.6)%1,v=[...mix,...mix,...mix];
+for(let k=0;k<=8;k++){const q=k/8;c.addColorStop(q,v[Math.floor((q+1-f)*mix.length)%mix.length])}}}
 if(on){x.strokeStyle=c;x.globalAlpha=.3;x.lineWidth=15;x.stroke();x.globalAlpha=1;x.lineWidth=6;x.stroke();
 x.strokeStyle='#fff';x.lineWidth=2.5;x.setLineDash([8,18]);x.lineDashOffset=-t*40;x.stroke();x.setLineDash([])}
 else{x.strokeStyle=c;x.globalAlpha=.35;x.lineWidth=3;x.stroke();x.globalAlpha=1}}
 for(const n of D.nos){const c=cor(n),R=n.tipo==='maior'?24:n.tipo==='centro'?60:13,on=tem.has(n.id),disp=!on&&pode(n.id);
-if(on||disp){forma(n,R+(on?9:5+3*Math.sin(t*4)));x.fillStyle=on?c:'#fff';x.globalAlpha=on?.3:.18;x.fill();x.globalAlpha=1}
-forma(n,R);x.fillStyle=on?c:'#0b0f26';x.fill();x.lineWidth=3.5;x.strokeStyle=disp?'#fff':c;x.globalAlpha=on||disp?1:.65;x.stroke();
-forma(n,R*.34);x.fillStyle=on?'#fff':c;x.fill();x.globalAlpha=1;
+if(on||disp){forma(n,R+(on?9:5+3*Math.sin(t*4)));x.fillStyle=on?tinta(n,t):'#fff';x.globalAlpha=on?.4:.18;x.fill();x.globalAlpha=1}
+const tc=tinta(n,t);forma(n,R);x.fillStyle=on?tc:'#0b0f26';x.fill();x.lineWidth=3.5;x.strokeStyle=disp&&!cores(n)?'#fff':tc;x.globalAlpha=on||disp?1:.65;x.stroke();
+forma(n,R*.34);x.fillStyle=on?'#fff':tc;x.fill();x.globalAlpha=1;
 if(n.id==='centro'){x.fillStyle='#0b0f26';x.beginPath();x.arc(n.x,n.y-14,14,0,7);x.fill();x.beginPath();x.arc(n.x,n.y+28,28,Math.PI,0);x.fill()}
-if(n.rotulo&&z>.4){const d=Math.hypot(n.x-C,n.y-C),ux=(n.x-C)/d,uy=(n.y-C)/d;x.fillStyle='#c5cdf5';x.font='18px system-ui';x.textAlign='center';x.textBaseline='middle';
-x.fillText(n.rotulo,n.x+(n.anel?ux*28:-uy*27),n.y+(n.anel?uy*28:ux*27))}}
+}
 x.fillStyle='#21e6ff';x.font='700 54px system-ui';x.textAlign='center';
 ['INT','DES + INT','DES','FOR + DES','FOR','FOR + INT'].forEach((s,i)=>{const a=(-90+60*i)*Math.PI/180,q=C-48;x.fillText(s,C+q*Math.cos(a),C+q*Math.sin(a))});
 if(aviso&&agora-aviso.t<1600){const n=aviso.n;x.font=`700 ${15/z}px system-ui`;x.fillStyle='#fff';x.fillText('Ative antes um nó vizinho',n.x,n.y-28-10/z)}

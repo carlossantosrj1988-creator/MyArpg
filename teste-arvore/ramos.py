@@ -23,16 +23,16 @@ for n in nodes.values():
         else:
             rotulos.append((n['x']-uy*27, n['y']+ux*27))
 
-def cabe(novos, ligs, origem):
+def cabe(novos, ligs, origem, folga=58):
     pos = lambda i: (nodes[origem]['x'], nodes[origem]['y']) if i == -1 else novos[i]
-    existentes = [(n['x'], n['y'], n['tipo']) for n in nodes.values()]
+    existentes = [(n['x'], n['y'], n['tipo']) for n in nodes.values() if not (n['id'] == origem and n['tipo'] == 'maior')]
     linhas = [((nodes[a]['x'], nodes[a]['y']), (nodes[b]['x'], nodes[b]['y']), a, b) for a, b in edges]
     for i, p in enumerate(novos):
         if not (50 < p[0] < LADO-50 and 50 < p[1] < LADO-50): return False
         r = math.hypot(p[0]-CX, p[1]-CY)
         if r < 130 or r > R[9] + 300: return False
         if r > R[9]-40 and abs(((math.degrees(math.atan2(p[1]-CY, p[0]-CX))+90+30) % 60)-30) < 5: return False
-        if any(math.hypot(p[0]-x, p[1]-y) < (72 if t == 'maior' else 46 if t == 'atributo' else 58) for x, y, t in existentes): return False
+        if any(math.hypot(p[0]-x, p[1]-y) < (folga+14 if t == 'maior' else 46 if t == 'atributo' else folga) for x, y, t in existentes): return False
         if any(math.hypot(p[0]-x, p[1]-y) < 27 for x, y in rotulos): return False
         if any(_d(p, a, b) < 36 for a, b, _, _ in linhas): return False
         if any(math.hypot(p[0]-q[0], p[1]-q[1]) < 40 for q in novos[:i]): return False
@@ -60,12 +60,11 @@ def cotovelo(n, s):return linha([0]*(n//2+1) + [1.35]*(n-n//2), s)
 def caracol(n, s): return linha([0, .5, 1.3, 2.2, 3.2, 4.4][:n+1], s)
 
 def escolha(n, s):
-    haste = max(0, n-2)                                   # n=2: 0, n=3: 1, n=4 ou 5: 2
-    haste = min(haste, 2)
+    k = rnd.choice((1, 2, 3)) if n < 5 else 2              # outro lado (nunca passa de 5 pequenas)
+    haste = n - min(2, k)                                 # o caminho mais barato custa sempre n
     pts = [(PASSO*(i+1), 0) for i in range(haste)]
     lig = [(i-1, i) for i in range(haste)]
     u0 = PASSO*haste
-    k = 1 if n == 2 else rnd.choice((1, 3))               # outro lado da escolha
     comp = PASSO*.8*(max(2, k)+1)
     fim_de_rota = []
     for lado, q in ((s, 2), (-s, k)):
@@ -124,52 +123,131 @@ def tenta(forma, n, origem):
     usos[origem] += 1
     return True
 
-# ligações entre regiões: anel do meio -> média -> anel externo (3 pequenas de cada lado)
-def ponte(a, b):
+def celula(x, y):
+    """(setor, faixa): 0 dentro do 1º hexágono, 1 entre 1º e 2º, 2 entre 2º e 3º, 3 fora."""
+    ang = (math.degrees(math.atan2(y-CY, x-CX)) + 90) % 360
+    h = math.hypot(x-CX, y-CY) * math.cos(math.radians(ang % 60 - 30)) / math.cos(math.radians(30))
+    return int(ang//60), sum(h > R[k] for k in (3, 6, 9))
+
+caracois = 0
+def candidato(forma, n, origem, alvo):
+    o = nodes[origem]
+    radial = math.atan2(o['y']-CY, o['x']-CX)
+    if o.get('anel'):
+        lado = int((math.degrees(radial)+90) % 360 // 60)
+        base = math.radians(-60 + 60*lado) + rnd.choice((0, math.pi))
+    else:
+        base = radial + rnd.choice((-1, 1))*math.pi/2
+    a = base + rnd.uniform(-1.1, 1.1)
+    pts, ligs, medias = forma(n, rnd.choice((-1, 1)))
+    c, s = math.cos(a), math.sin(a)
+    novos = [(o['x']+u*c-v*s, o['y']+u*s+v*c) for u, v in pts]
+    if any(celula(*p) != alvo for p in novos) or not cabe(novos, ligs, origem, 52): return None
+    soltos = [(m['x'], m['y']) for m in nodes.values() if m['tipo'] != 'atributo']
+    folga = sum(min(170, min((math.dist(p, q) for q in soltos), default=170)) for p in novos) / len(novos)
+    return folga, novos, ligs, medias
+
+# mesma quantidade e mesmo preço em todos os setores de cada faixa
+PLANO = {0: (2, 1), 1: (3, 3), 2: (4, 3), 3: (5, 2)}     # faixa: (pequenas até a média, galhos)
+FORMAS = {2: [escolha, curva, reta, zigue], 3: [escolha, forquilha, curva, zigue, onda],
+          4: [escolha, forquilha, onda, cotovelo, curva], 5: [escolha, forquilha, caracol, onda, cotovelo]}
+baralhos = {}
+def sorteia(n):
+    b = baralhos.setdefault(n, [])
+    if not b:
+        b.extend(FORMAS[n] + [escolha]); rnd.shuffle(b)
+    return b.pop()
+for faixa in (3, 0, 1, 2):
+    n, qtd = PLANO[faixa]
+    for k in range(qtd):
+        for d in range(6):
+            forma = sorteia(n)
+            if forma is caracol and caracois >= 3: forma = onda
+            escolhido = None
+            for f in (forma, escolha if forma is not escolha else curva, curva, reta):
+                livres = [i for i in ancoras if not usos[i]]
+                op = [c + (i,) for i in livres for _ in range(14) if (c := candidato(f, n, i, (d, faixa)))]
+                if op:
+                    escolhido = max(op, key=lambda c: c[0]); forma = f
+                    break
+            if not escolhido:
+                print('sem espaço: setor', d, 'faixa', faixa); continue
+            _, novos, ligs, medias, origem = escolhido
+            poe(novos, ligs, medias, origem); usos[origem] += 1
+            caracois += forma is caracol
+
+# trilhas entre hexágonos: uma média já existente segue por pequenas até um nó do hexágono vizinho
+def nivel(i):
+    n = nodes[i]
+    if n.get('anel'): return 'ime'.index(n['anel'])
+    return {'3': 0, '6': 1, '9': 2}.get(n.get('rotulo'))
+def raiz(i):                                             # nó de atributo de onde o galho saiu
+    fila, visto = [i], {i}
+    for u in fila:
+        if nodes[u]['tipo'] == 'atributo': return u
+        for a, b in edges:
+            if u in (a, b):
+                v = b if a == u else a
+                if v not in visto: visto.add(v); fila.append(v)
+
+def custo(origem):
+    """Menor número de pequenas do nó de atributo `origem` até cada média (sem passar por outro atributo)."""
+    viz_ = {}
+    for a, b in edges:
+        viz_.setdefault(a, []).append(b); viz_.setdefault(b, []).append(a)
+    melhor, fila = {origem: 0}, [origem]
+    for u in fila:
+        for v in viz_.get(u, []):
+            if nodes[v]['tipo'] == 'atributo': continue
+            c = melhor[u] + (nodes[v]['tipo'] == 'pequena')
+            if c < melhor.get(v, 99): melhor[v] = c; fila.append(v)
+    return {v: c for v, c in melhor.items() if nodes[v]['tipo'] == 'maior'}
+
+def trilha(a, b, k, curva_, ondas):
+    """k pequenas entre a média a e o atributo b, com o desvio necessário para caber."""
     A, B = (nodes[a]['x'], nodes[a]['y']), (nodes[b]['x'], nodes[b]['y'])
     dx, dy = B[0]-A[0], B[1]-A[1]; d = math.hypot(dx, dy)
-    if not 6*46 < d < 7*66: return False
-    for curva_ in (45, -45):
-        novos = [(A[0]+dx*t - dy/d*curva_*math.sin(math.pi*t), A[1]+dy*t + dx/d*curva_*math.sin(math.pi*t)) for t in (i/8 for i in range(1, 8))]
-        # o último trecho liga no nó de destino
-        ligs = [(i-1, i) for i in range(7)]
-        if cabe(novos, ligs, a) and not any(_cruza(novos[-1], B, (nodes[p]['x'], nodes[p]['y']), (nodes[q]['x'], nodes[q]['y'])) for p, q in edges):
-            poe(novos, ligs, [3], a); link(f'g{g[0]}', b)
-            usos[a] += 1; usos[b] += 1
-            return True
-    return False
-for d in (0, 2, 4):
-    pares = [(a, b) for a in ancoras for b in ancoras if setor(a) == setor(b) == d
-             and nodes[a].get('anel') == 'm' and nodes[b].get('anel') == 'e']
-    rnd.shuffle(pares)
-    any(ponte(a, b) for a, b in pares)
+    def ponto(t):
+        v = curva_*math.sin(math.pi*t*ondas)
+        return A[0]+dx*t - dy/d*v, A[1]+dy*t + dx/d*v
+    linha_ = [ponto(i/200) for i in range(201)]
+    soma = [0]
+    for p, q in zip(linha_, linha_[1:]): soma.append(soma[-1] + math.dist(p, q))
+    passo = soma[-1]/(k+1)
+    if not 46 <= passo <= 68: return None
+    novos = [linha_[next(i for i, v in enumerate(soma) if v >= passo*(n+1))] for n in range(k)]
+    ligs = [(i-1, i) for i in range(k)]
+    fim = novos[-1]
+    if not cabe(novos, ligs, a, 44): return None
+    if any(b not in (p, q) and _cruza(fim, B, (nodes[p]['x'], nodes[p]['y']), (nodes[q]['x'], nodes[q]['y'])) for p, q in edges): return None
+    if any(i not in (a, b) and _d((n['x'], n['y']), fim, B) < 28 for i, n in nodes.items()): return None
+    return novos, ligs
 
-# cota por setor e zona, para a árvore ficar equilibrada
-baralho = []
-def sorteia(zona_):
-    while True:
-        if not baralho:
-            baralho.extend([escolha]*4 + [curva]*2 + [forquilha]*2 + [onda, zigue, cotovelo, reta]); rnd.shuffle(baralho)
-        return baralho.pop()
-caracois = 0
-for z, cota, tamanhos in ((2, 4, (4, 5)), (1, 4, (3,)), (0, 2, (2,))):
-    for d in range(6):
-        feitos = 0
-        while feitos < cota:
-            forma, n = sorteia(z), rnd.choice(tamanhos)
-            if z == 2 and feitos == 0 and d % 2 == 0 and caracois < 3:
-                forma, n = caracol, 5
-            if z == 0 and forma in (onda, cotovelo): forma = curva
-            livres = [i for i in ancoras if zona(i) == z and setor(i) == d and not usos[i]]
-            ok = any(tenta(forma, n, rnd.choice(livres)) for _ in range(400)) if livres else False
-            if not ok:
-                reserva = [i for i in ancoras if zona(i) == z and setor(i) == d and not usos[i]]
-                ok = bool(reserva) and any(tenta(rnd.choice((curva, reta)), n, rnd.choice(reserva)) for _ in range(600))
-                if not ok: break
-            else:
-                caracois += forma is caracol
-            feitos += 1
-        if feitos < cota: print('setor', d, 'zona', z, 'só', feitos)
+trilhas, usados = 0, set()
+curvas = [(c*s, o) for o in (1, 2) for c in range(0, 170, 10) for s in (1, -1)]
+medias_ = [(i, raiz(i)) for i, n in nodes.items() if n['tipo'] == 'maior']
+for d in range(6):
+    pares = ((1, 2), (0, 1)) if d % 2 == 0 else ((0, 1), (1, 2))      # só algumas: uma por setor
+    feito = False
+    for de, para in pares:
+        opcoes = []
+        for m, r in medias_:
+            if m in usados or setor(r) != d or nivel(r) not in (de, para): continue
+            k = custo(r)[m]                                  # mesmo preço pelos dois lados
+            outro = para if nivel(r) == de else de
+            for b in ancoras:
+                if nivel(b) == outro and b not in usados:
+                    dist = math.hypot(nodes[m]['x']-nodes[b]['x'], nodes[m]['y']-nodes[b]['y'])
+                    if dist <= (k+1)*68: opcoes.append((abs(dist-(k+1)*55), m, b, k))
+        for _, m, b, k in sorted(opcoes):
+            t = next((t for c, o in curvas if (t := trilha(m, b, k, c, o))), None)
+            if t:
+                poe(t[0], t[1], [], m); link(f'g{g[0]}', b)
+                usados |= {m, b}; trilhas += 1; feito = True
+                break
+        if feito: break
+    if not feito: print('sem trilha no setor', d)
+print('trilhas:', trilhas)
 
 # conferência: no máximo 5 pequenas seguidas até uma média
 viz = {i: [] for i in nodes}
