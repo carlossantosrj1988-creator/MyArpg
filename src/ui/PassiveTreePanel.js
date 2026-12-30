@@ -54,7 +54,7 @@ export class PassiveTreePanel {
     const w=this.scene.scale.width,h=this.scene.scale.height,compact=w<560||h<430;
     const bg=this.add(this.scene.add.rectangle(0,0,w,h,0x070818,.99).setOrigin(0).setInteractive());
     bg.on('pointerdown',p=>{this.drag={x:p.x,y:p.y,sx:p.x,sy:p.y,moved:false};});
-    const top=compact?76:90,bottom=h-72,viewH=Math.max(120,bottom-top);
+    const top=compact?94:102,bottom=h-72,viewH=Math.max(120,bottom-top);
     const base=Math.min((w-24)/treeData.lado,viewH/treeData.lado);
     if(reset||!this.pan.initialized){
       this.zoom=Math.min(1,Math.max(.45,base));
@@ -75,10 +75,19 @@ export class PassiveTreePanel {
       }).setOrigin(.5).setAlpha(.9);
       this.treeLayer.add(tag);
     });
-    this.add(this.scene.add.rectangle(0,0,w,compact?70:78,0x0b0f26,.95).setOrigin(0).setStrokeStyle(1,0x21e6ff,.35));
+    this.add(this.scene.add.rectangle(0,0,w,compact?88:96,0x0b0f26,.97).setOrigin(0).setStrokeStyle(1,0x21e6ff,.4));
     this.add(this.scene.add.rectangle(0,h-57,w,57,0x0b0f26,.95).setOrigin(0).setStrokeStyle(1,0xff3fd0,.55));
-    this.text(w/2,compact?13:16,'ÁRVORE DE PASSIVAS',{fontSize:compact?'13px':'16px',fontStyle:'bold'});
-    this.headerStats=this.text(w/2,compact?43:49,'',{fontSize:compact?'8px':'10px'});
+    this.text(w/2,compact?12:14,'ÁRVORE DE PASSIVAS',{fontSize:compact?'12px':'15px',fontStyle:'bold',color:'#f1f4ff'});
+    this.statBadges=[];
+    const badgeWidth=Math.min(compact?112:170,w*(compact?.29:.28));
+    const badgeY=compact?43:47;
+    [['strength','FORÇA',ATTR_COLORS.for],['dexterity','DES',ATTR_COLORS.des],['intelligence','INT',ATTR_COLORS.int]].forEach(([key,label,color],i)=>{
+      const x=w/2+(i-1)*(badgeWidth+8);
+      this.add(this.scene.add.rectangle(x,badgeY,badgeWidth,compact?25:29,0x151b39,.98).setStrokeStyle(1.4,color,.95));
+      const tx=this.text(x,badgeY,label+' 0',{fontSize:compact?'10px':'13px',fontStyle:'bold',color:'#'+color.toString(16).padStart(6,'0')});
+      this.statBadges.push({key,label,color,text:tx});
+    });
+    this.headerCounts=this.text(w/2,compact?72:81,'',{fontSize:compact?'8px':'10px',fontStyle:'bold',color:'#cbd3f4'});
     this.refreshStats();
     const close=this.add(this.scene.add.text(w-24,15,'✕',{fontSize:'21px',color:'#fff',backgroundColor:'#342039',padding:{x:7,y:3}}).setOrigin(.5).setInteractive());
     close.on('pointerdown',()=>this.hide());
@@ -94,10 +103,15 @@ export class PassiveTreePanel {
     this.drawTree();
   }
   refreshStats() {
-    if(!this.headerStats?.active)return;
-    const v=this.player?.stats?.values||{};let small=0,medium=0,points=0;
+    if(!this.statBadges?.length)return;
+    const v=this.player?.stats?.values||{};
+    for(const badge of this.statBadges){
+      const value=badge.key==='strength'?(v.strength??0):badge.key==='dexterity'?(v.dexterity??0):(v.intelligence??0);
+      badge.text.setText(`${badge.label}  ${value}`);
+    }
+    let small=0,medium=0,points=0;
     for(const id of this.selected.keys()){if(id==='centro')continue;points++;const t=this.nodes.get(id)?.tipo;if(t==='pequena')small++;if(t==='maior')medium++;}
-    this.headerStats.setText(`FOR ${v.strength??0}  DES ${v.dexterity??0}  INT ${v.intelligence??0}  •  PONTOS ${points}  •  PEQ. ${small}  •  MÉD. ${medium}`);
+    this.headerCounts?.setText(`PONTOS ${points}   •   PEQUENAS ${small}   •   MÉDIAS ${medium}`);
   }
   polygon(g,n,r,sides) {
     g.beginPath();
