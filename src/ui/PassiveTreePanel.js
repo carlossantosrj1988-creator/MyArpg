@@ -84,7 +84,7 @@ export class PassiveTreePanel {
     [['strength','FORÇA',ATTR_COLORS.for],['dexterity','DES',ATTR_COLORS.des],['intelligence','INT',ATTR_COLORS.int]].forEach(([key,label,color],i)=>{
       const x=w/2+(i-1)*(badgeWidth+8);
       this.add(this.scene.add.rectangle(x,badgeY,badgeWidth,compact?25:29,0x151b39,.98).setStrokeStyle(1.4,color,.95));
-      const tx=this.text(x,badgeY,label+' 0',{fontSize:compact?'10px':'13px',fontStyle:'bold',color:'#ffffff'});
+      const tx=this.text(x,badgeY,label+' 0',{fontSize:compact?'10px':'13px',fontStyle:'bold',color:'#'+color.toString(16).padStart(6,'0')});
       this.statBadges.push({key,label,color,text:tx});
     });
     this.headerCounts=this.text(w/2,compact?72:81,'',{fontSize:compact?'8px':'10px',fontStyle:'bold',color:'#cbd3f4'});
