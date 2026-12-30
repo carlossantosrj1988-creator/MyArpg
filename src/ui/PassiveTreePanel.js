@@ -1,27 +1,43 @@
-// Cenário próprio da árvore: arte ambiental em tela cheia + grafo radial interativo.
+import { PASSIVE_TREE as treeData } from '../config/passiveTreeData.js';
+
+// Integra a árvore real do editor ao painel do jogo.
+// Bônus de nós pequenos/médios ficam neutros até serem definidos no GDD.
+const ATTR_COLORS = { for: 0xff1433, des: 0x1fff3c, int: 0x2875ff };
+const ATTR_NAMES = { for: 'FOR', des: 'DES', int: 'INT' };
+const CENTER = treeData.lado / 2;
+
+function mixColors(colors) {
+  if (!colors.length) return 0x8793b8;
+  const channels = colors.map((color) => [
+    (color >> 16) & 255, (color >> 8) & 255, color & 255
+  ]);
+  const average = [0, 1, 2].map((channel) =>
+    Math.round(channels.reduce((sum, rgb) => sum + rgb[channel], 0) / channels.length)
+  );
+  return (average[0] << 16) | (average[1] << 8) | average[2];
+}
+
 export class PassiveTreePanel {
-  constructor(scene, onClose) {
+  constructor(scene, onClose, player) {
     this.scene = scene;
     this.onClose = onClose;
+    this.player = player;
     this.visible = false;
-    this.selected = null;
-    this.ambientParticles = [];
+    this.selected = new Map([['centro', -1]]);
+    this.nodes = new Map(treeData.nos.map((node) => [node.id, node]));
+    this.neighbors = new Map(treeData.nos.map((node) => [node.id, []]));
+    for (const [a, b] of treeData.ligacoes) {
+      this.neighbors.get(a)?.push(b);
+      this.neighbors.get(b)?.push(a);
+    }
     this.root = scene.add.container(0, 0).setScrollFactor(0).setDepth(240);
-    this.backgroundKey = 'passive-tree-cosmos';
-    this.layout = () => this.render();
+    this.zoom = 1;
+    this.drag = null;
+    this.pan = { x: 0, y: 0 };
+    this.layout = () => this.render(true);
     scene.scale.on('resize', this.layout);
     scene.events.once('shutdown', () => scene.scale.off('resize', this.layout));
-
-    if (!scene.textures.exists(this.backgroundKey)) {
-      scene.load.svg(this.backgroundKey, 'public/assets/ui/passive_tree_cosmos.svg', {
-        width: 1920, height: 1080
-      });
-      scene.load.once('complete', () => {
-        if (this.root && this.root.active) this.render();
-      });
-      scene.load.start();
-    }
-    this.render();
+    this.render(true);
     this.root.setVisible(false);
   }
 
@@ -32,245 +48,293 @@ export class PassiveTreePanel {
 
   text(x, y, value, style = {}) {
     return this.add(this.scene.add.text(x, y, value, {
-      fontFamily: 'sans-serif', fontSize: '11px', color: '#eaf5ff',
-      stroke: '#07111d', strokeThickness: 3, align: 'center', ...style
+      fontFamily: 'sans-serif', fontSize: '12px', color: '#eaf5ff',
+      stroke: '#07111d', strokeThickness: 3, align: 'center',
+      ...style
     }).setOrigin(0.5));
   }
 
-  line(graphics, a, b, color = 0x65c9ed, alpha = 0.82, width = 2) {
-    graphics.lineStyle(width, color, alpha).beginPath()
-      .moveTo(a.x, a.y).lineTo(b.x, b.y).strokePath();
+  colorFor(node) {
+    if (node.tipo === 'centro') return 0x9cf4ff;
+    if (node.tipo === 'pequena') return 0xff55d8;
+    if (node.tipo === 'maior') return 0xffd23f;
+    const choice = this.selected.get(node.id);
+    const attrs = node.escolha
+      ? (choice >= 0 ? node.escolha[choice] : null)
+      : node.atributos;
+    const keys = attrs ? Object.keys(attrs).filter((key) => attrs[key] > 0) :
+      (node.caminho || '').toLowerCase().split('+');
+    return mixColors(keys.map((key) => ATTR_COLORS[key]).filter(Boolean));
   }
 
-  point(center, radius, angle) {
-    return { x: center.x + Math.cos(angle) * radius, y: center.y + Math.sin(angle) * radius };
-  }
-
-  node(position, kind, id, label, scale = 1) {
-    const style = {
-      main: { radius: 6.2, fill: 0x237cbd, stroke: 0x9eeaff },
-      small: { radius: 4.0, fill: 0x7650b8, stroke: 0xd8baff },
-      medium: { radius: 9.0, fill: 0xc06a37, stroke: 0xffd99b },
-      core: { radius: 23, fill: 0x172f55, stroke: 0x7ff3ff }
-    }[kind];
-    const circle = this.add(this.scene.add.circle(position.x, position.y,
-      style.radius * scale, style.fill, 0.98)
-      .setStrokeStyle(kind === 'medium' ? 2.5 : 1.7, style.stroke, 1)
-      .setInteractive({ useHandCursor: true }));
-    circle.on('pointerdown', () => this.select({ id, label, kind }));
-    return circle;
-  }
-
-  select(node) {
-    this.selected = node;
-    if (!this.info) return;
-    const description = node.kind === 'medium'
-      ? node.label + '\nNó médio • especialização principal\nConteúdo e bônus serão definidos depois.'
-      : node.kind === 'core'
-        ? 'NÚCLEO CENTRAL\nEspaço reservado para retrato e ascendência.'
-        : node.label + '\nNó pequeno • seleção apenas informativa nesta etapa.';
-    this.info.setText(description);
-  }
-
-  render() {
+  render(resetView = false) {
     if (!this.root || !this.scene) return;
     this.root.removeAll(true);
-    this.ambientParticles = [];
     this.info = null;
-
     const width = this.scene.scale.width;
     const height = this.scene.scale.height;
     const compact = width < 560 || height < 430;
-    const center = { x: width / 2, y: height * 0.49 };
-    const maxRadius = Math.min(width * 0.43, height * 0.43, 270);
-    const scale = maxRadius / 270;
-    const s = n => n * scale;
 
-    // O SVG é o cenário ilustrado em tela inteira. A árvore é desenhada por cima.
-    if (this.scene.textures.exists(this.backgroundKey)) {
-      this.add(this.scene.add.image(0, 0, this.backgroundKey)
-        .setOrigin(0).setDisplaySize(width, height));
-    } else {
-      this.add(this.scene.add.rectangle(0, 0, width, height, 0x080d27).setOrigin(0));
-    }
-    this.add(this.scene.add.rectangle(0, 0, width, height, 0x050817, 0.22)
+    const bg = this.add(this.scene.add.rectangle(0, 0, width, height, 0x050817, 0.97)
       .setOrigin(0).setInteractive());
-    this.createLivingAtmosphere(width, height, center);
-
-    this.text(center.x, compact ? 15 : 24, 'ÁRVORE DE PASSIVAS', {
-      fontSize: compact ? '14px' : '19px', color: '#fff0bd', fontStyle: 'bold'
+    bg.on('pointerdown', (pointer) => {
+      this.drag = { x: pointer.x, y: pointer.y, startX: pointer.x, startY: pointer.y, moved: false };
     });
-    const close = this.add(this.scene.add.text(width - 22, 19, '✕', {
-      fontFamily: 'sans-serif', fontSize: '22px', color: '#ffffff',
-      backgroundColor: '#713d42', padding: { x: 8, y: 3 }
+
+    this.add(this.scene.add.rectangle(0, 0, width, compact ? 66 : 78, 0x0b1029, 0.98)
+      .setOrigin(0).setStrokeStyle(1, 0x21e6ff, 0.55));
+    this.text(width / 2, 17, 'ÁRVORE DE PASSIVAS', {
+      fontSize: compact ? '14px' : '18px', color: '#fff0bd', fontStyle: 'bold'
+    });
+    const stats = this.player?.stats?.values || {};
+    this.text(width / 2, compact ? 43 : 49,
+      `FOR ${stats.strength ?? 0}     DES ${stats.dexterity ?? 0}     INT ${stats.intelligence ?? 0}     NÓS ${this.selected.size - 1}/480`,
+      { fontSize: compact ? '10px' : '12px', color: '#d9eaff' });
+
+    const close = this.add(this.scene.add.text(width - 25, 18, '✕', {
+      fontSize: '23px', color: '#ffffff', backgroundColor: '#713d42',
+      padding: { x: 8, y: 3 }
     }).setOrigin(0.5).setInteractive({ useHandCursor: true }));
-    close.on('pointerup', () => this.hide());
+    close.on('pointerdown', () => this.hide());
 
-    const directions = [
-      { name: 'INT', angle: -Math.PI / 2 },
-      { name: 'INT + DES', angle: -Math.PI / 6 },
-      { name: 'DES', angle: Math.PI / 6 },
-      { name: 'FOR + DES', angle: Math.PI / 2 },
-      { name: 'FOR', angle: Math.PI * 5 / 6 },
-      { name: 'INT + FOR', angle: Math.PI * 7 / 6 }
-    ];
-    const mainRadii = [44, 72, 100, 128, 156, 184];
-    const mainNodes = [];
-    const mediumNodes = [];
-    const advancedNodes = [];
-    const graphics = this.add(this.scene.add.graphics());
+    const controlsY = height - 30;
+    const makeButton = (x, label, action, buttonWidth = 66) => {
+      const box = this.add(this.scene.add.rectangle(x, controlsY, buttonWidth, 42, 0x121638, 0.98)
+        .setStrokeStyle(1.5, 0x21e6ff, 0.9).setInteractive({ useHandCursor: true }));
+      this.text(x, controlsY, label, { fontSize: '12px', fontStyle: 'bold' });
+      box.on('pointerdown', action);
+    };
+    makeButton(48, '−', () => this.setZoom(this.zoom / 1.25), 48);
+    makeButton(105, '+', () => this.setZoom(this.zoom * 1.25), 48);
+    makeButton(185, 'CENTRAR', () => this.fitTree(), 86);
+    makeButton(width - 58, 'ZERAR', () => this.resetTree(), 82);
 
-    // Seis linhas principais, cada uma com seis nós genéricos.
-    for (let d = 0; d < directions.length; d++) {
-      const { name, angle } = directions[d];
-      const positions = mainRadii.map(radius => this.point(center, s(radius), angle));
-      mainNodes.push(positions);
-      const start = this.point(center, s(28), angle);
-      this.line(graphics, start, positions[0], 0x9beeff, 0.98, s(3));
-      for (let i = 0; i < positions.length - 1; i++) {
-        this.line(graphics, positions[i], positions[i + 1], 0x8bd8f4, 0.92, s(2.5));
-      }
+    const viewTop = compact ? 70 : 84;
+    const viewBottom = height - 62;
+    const viewHeight = Math.max(120, viewBottom - viewTop);
+    const baseScale = Math.min((width - 24) / treeData.lado, viewHeight / treeData.lado);
+    if (resetView || !this.pan.initialized) {
+      this.zoom = baseScale;
+      this.pan = {
+        x: width / 2 - CENTER * this.zoom,
+        y: (viewTop + viewBottom) / 2 - CENTER * this.zoom,
+        initialized: true
+      };
+    }
+    this.treeLayer = this.scene.add.container(this.pan.x, this.pan.y).setScale(this.zoom);
+    // Mantém a árvore atrás do cabeçalho e dos controles fixos.
+    this.root.addAt(this.treeLayer, 1);
 
-      positions.forEach((p, i) => this.node(p, 'main', 'main-' + d + '-' + i,
-        'Caminho ' + name + ' • nó ' + (i + 1) + '/6', scale));
-
-      // Ramificações intermediárias alternativas (2 ou 3 nós) até o mesmo nó médio.
-      const anchor = positions[2];
-      const medium = this.point(center, s(151), angle);
-      mediumNodes.push(medium);
-      const routes = [
-        { count: 2, side: -1, offsets: [0.16, 0.075] },
-        { count: 3, side: 1, offsets: [0.28, 0.18, 0.075] }
-      ];
-      routes.forEach((route, routeIndex) => {
-        let previous = anchor;
-        for (let j = 0; j < route.count; j++) {
-          const t = (j + 1) / (route.count + 1);
-          const p = this.point(center, s(100 + t * 45),
-            angle + route.offsets[j] * route.side);
-          this.line(graphics, previous, p, 0xc18cff, 0.86, s(1.8));
-          this.node(p, 'small', 'mid-' + d + '-' + routeIndex + '-' + j,
-            'Rota intermediária • nó pequeno', scale);
-          previous = p;
-        }
-        this.line(graphics, previous, medium, 0xffc77d, 0.95, s(2));
-      });
-      this.node(medium, 'medium', 'medium-' + d,
-        'Especialização intermediária • ' + name, scale);
-
-      // Ramificações avançadas alternativas (3 ou 4 nós) até o mesmo nó médio.
-      const advancedMedium = this.point(center, s(246), angle);
-      advancedNodes.push(advancedMedium);
-      const advancedRoutes = [
-        { count: 3, side: -1, offsets: [0.28, 0.18, 0.075] },
-        { count: 4, side: 1, offsets: [0.39, 0.28, 0.17, 0.07] }
-      ];
-      advancedRoutes.forEach((route, routeIndex) => {
-        let previous = positions[5];
-        for (let j = 0; j < route.count; j++) {
-          const t = (j + 1) / (route.count + 1);
-          const p = this.point(center, s(184 + t * 62),
-            angle + route.offsets[j] * route.side);
-          this.line(graphics, previous, p, 0xb28cff, 0.82, s(1.6));
-          this.node(p, 'small', 'adv-' + d + '-' + routeIndex + '-' + j,
-            'Rota avançada • nó pequeno', scale);
-          previous = p;
-        }
-        this.line(graphics, previous, advancedMedium, 0xffc77d, 0.95, s(2));
-      });
-      this.node(advancedMedium, 'medium', 'advanced-' + d,
-        'Especialização avançada • ' + name, scale);
-
-      const labelPoint = this.point(center, s(215), angle);
-      this.text(labelPoint.x, labelPoint.y, name, {
-        fontSize: compact ? '7px' : '10px', color: '#c5f2ff', fontStyle: 'bold'
-      });
+    const lines = this.scene.add.graphics();
+    this.treeLayer.add(lines);
+    lines.lineStyle(3, 0x647399, 0.42);
+    for (const [a, b] of treeData.ligacoes) {
+      const na = this.nodes.get(a);
+      const nb = this.nodes.get(b);
+      const active = this.selected.has(a) && this.selected.has(b);
+      lines.lineStyle(active ? 7 : 3, active ? 0x4deaff : 0x647399, active ? 0.92 : 0.35);
+      lines.beginPath().moveTo(na.x, na.y).lineTo(nb.x, nb.y).strokePath();
     }
 
-    // Reconexões circulares reais: os seis caminhos vizinhos se unem em anéis.
-    // Isso transforma os seis raios numa rede única, em vez de trilhas isoladas.
-    const ringLevels = [1, 3, 5];
-    ringLevels.forEach((level, ringIndex) => {
-      for (let d = 0; d < 6; d++) {
-        const next = (d + 1) % 6;
-        this.line(graphics, mainNodes[d][level], mainNodes[next][level],
-          [0x5deaff, 0xa87aff, 0xff83d7][ringIndex], 0.66, s(1.8));
+    for (const node of treeData.nos) {
+      const active = this.selected.has(node.id);
+      const radius = node.tipo === 'centro' ? 52 : node.tipo === 'maior' ? 22 :
+        node.tipo === 'pequena' ? 13 : 14;
+      const color = this.colorFor(node);
+      const circle = this.scene.add.circle(node.x, node.y, radius,
+        active ? color : 0x0b1027, active ? 1 : 0.95)
+        .setStrokeStyle(active ? 5 : 3, color, active ? 1 : 0.82);
+      this.treeLayer.add(circle);
+      if (active) {
+        const glow = this.scene.add.circle(node.x, node.y, radius + 8, color, 0.16);
+        this.treeLayer.addAt(glow, Math.max(0, this.treeLayer.length - 1));
       }
-    });
-    for (let d = 0; d < 6; d++) {
-      const next = (d + 1) % 6;
-      this.line(graphics, mediumNodes[d], mediumNodes[next], 0xffbd75, 0.58, s(1.5));
-      this.line(graphics, advancedNodes[d], advancedNodes[next], 0x8d83ff, 0.62, s(1.7));
     }
 
-    // Núcleo central sem HUD de combate: apenas retrato reservado e ascendência.
-    graphics.lineStyle(s(2.4), 0x9cf4ff, 0.9).strokeCircle(center.x, center.y, s(34));
-    graphics.lineStyle(s(1.2), 0xff8de1, 0.7).strokeCircle(center.x, center.y, s(29));
-    this.node(center, 'core', 'core', 'Núcleo central', scale);
-    this.add(this.scene.add.circle(center.x, center.y - s(5), s(7), 0xe6c28c, 1));
-    this.add(this.scene.add.ellipse(center.x, center.y + s(9), s(22), s(14), 0x83a9c2, 1));
-    this.text(center.x, center.y + s(43), 'ASCENDÊNCIA', {
-      fontSize: compact ? '7px' : '8px', color: '#fff0bd', fontStyle: 'bold'
-    });
-
-    const infoY = height - (compact ? 27 : 35);
-    this.info = this.text(center.x, infoY,
-      'Toque em um nó para inspecionar • sem pontos ou bônus aplicados nesta etapa.',
-      { fontSize: compact ? '7px' : '10px', color: '#e5f6ff' });
-    if (this.selected) this.select(this.selected);
+    this.info = this.text(width / 2, height - 69,
+      'Toque em um nó conectado para ativá-lo. Arraste o fundo para navegar.',
+      { fontSize: compact ? '9px' : '11px', color: '#e5f6ff' });
+    this.refreshStats();
   }
 
-  createLivingAtmosphere(width, height, center) {
-    const colors = [0x5deaff, 0xb66cff, 0xffc65c, 0x58ffcf, 0xff6fcf];
-    const count = Math.max(38, Math.min(82, Math.floor(width * height / 7600)));
-    for (let i = 0; i < count; i++) {
-      const x = Math.random() * width;
-      const y = Math.random() * height;
-      const radius = 0.7 + Math.random() * 1.7;
-      const color = colors[i % colors.length];
-      const halo = this.add(this.scene.add.circle(x, y, radius * 3.6, color, 0.13));
-      const dot = this.add(this.scene.add.circle(x, y, radius, color, 0.72));
-      this.ambientParticles.push({
-        halo, dot, x, y, vx: (Math.random() - 0.5) * (5 + Math.random() * 13),
-        vy: -2 - Math.random() * 9, phase: Math.random() * Math.PI * 2,
-        speed: 0.55 + Math.random() * 1.6
-      });
+  refreshStats() {
+    const values = this.player?.stats?.values || {};
+    const header = this.root.list.find((item) =>
+      item.type === 'Text' && String(item.text || '').startsWith('FOR ')
+    );
+    if (header) header.setText(
+      `FOR ${values.strength ?? 0}     DES ${values.dexterity ?? 0}     INT ${values.intelligence ?? 0}     NÓS ${this.selected.size - 1}/480`
+    );
+  }
+
+  setZoom(next) {
+    const width = this.scene.scale.width;
+    const height = this.scene.scale.height;
+    const old = this.zoom;
+    this.zoom = Phaser.Math.Clamp(next, 0.08, 2.4);
+    const cx = width / 2;
+    const cy = height / 2;
+    this.pan.x = cx - (cx - this.pan.x) * this.zoom / old;
+    this.pan.y = cy - (cy - this.pan.y) * this.zoom / old;
+    this.render(false);
+  }
+
+  fitTree() {
+    this.render(true);
+  }
+
+  resetTree() {
+    this.selected = new Map([['centro', -1]]);
+    this.applyAttributes();
+    this.render(false);
+  }
+
+  activateNode(node) {
+    if (node.id === 'centro') return;
+    if (this.selected.has(node.id)) {
+      if (!this.canRemove(node.id)) {
+        this.showInfo('Remova primeiro os nós que dependem deste caminho.');
+        return;
+      }
+      this.selected.delete(node.id);
+      this.applyAttributes();
+      this.render(false);
+      return;
     }
-    const orbit = this.add(this.scene.add.graphics());
-    [0.31, 0.39, 0.47].forEach((factor, index) => {
-      orbit.lineStyle(1, [0x9d5cff, 0x26dcff, 0xe95fd0][index], 0.23);
-      orbit.strokeEllipse(center.x, center.y, width * factor * 2, height * factor * 1.45);
+    if (!this.neighbors.get(node.id).some((id) => this.selected.has(id))) {
+      this.showInfo('Ative primeiro um nó vizinho conectado.');
+      return;
+    }
+    if (node.escolha?.length) {
+      this.openAttributeChoices(node);
+      return;
+    }
+    this.selected.set(node.id, -1);
+    this.applyAttributes();
+    this.render(false);
+    if (node.tipo === 'pequena' || node.tipo === 'maior') {
+      this.showInfo('Nó liberado. O bônus desta passiva será aplicado quando estiver definido no GDD.');
+    }
+  }
+
+  openAttributeChoices(node) {
+    this.showInfo('Escolha o atributo deste nó.');
+    const width = this.scene.scale.width;
+    const height = this.scene.scale.height;
+    const panel = this.add(this.scene.add.container(width / 2, height / 2).setDepth(20));
+    const shade = this.scene.add.rectangle(0, 0, width, height, 0x02040d, 0.78).setInteractive();
+    panel.add(shade);
+    const card = this.scene.add.rectangle(0, 0, Math.min(width - 28, 340), 250, 0x101936, 1)
+      .setStrokeStyle(2, 0x21e6ff, 0.95);
+    panel.add(card);
+    const title = this.scene.add.text(0, -96, 'ESCOLHA O ATRIBUTO', {
+      fontSize: '16px', fontStyle: 'bold', color: '#fff0bd'
+    }).setOrigin(0.5);
+    panel.add(title);
+    const options = node.escolha;
+    options.forEach((attrs, index) => {
+      const label = Object.entries(attrs).map(([key, value]) => `+${value} ${ATTR_NAMES[key]}`).join('  ');
+      const y = -48 + index * 48;
+      const button = this.scene.add.rectangle(0, y, Math.min(width - 58, 292), 39, 0x18264a, 1)
+        .setStrokeStyle(1.5, mixColors(Object.keys(attrs).map((key) => ATTR_COLORS[key])), 1)
+        .setInteractive({ useHandCursor: true });
+      const text = this.scene.add.text(0, y, label, {
+        fontSize: '14px', fontStyle: 'bold', color: '#ffffff'
+      }).setOrigin(0.5);
+      button.on('pointerdown', () => {
+        panel.destroy();
+        this.selected.set(node.id, index);
+        this.applyAttributes();
+        this.render(false);
+      });
+      panel.add([button, text]);
     });
+    this.choicePanel = panel;
+  }
+
+  showInfo(message) {
+    if (this.info?.active) this.info.setText(message);
+  }
+
+  canRemove(id) {
+    const remaining = new Set(this.selected.keys());
+    remaining.delete(id);
+    const visited = new Set(['centro']);
+    const queue = ['centro'];
+    while (queue.length) {
+      const current = queue.shift();
+      for (const next of this.neighbors.get(current) || []) {
+        if (remaining.has(next) && !visited.has(next)) {
+          visited.add(next);
+          queue.push(next);
+        }
+      }
+    }
+    return visited.size === remaining.size;
+  }
+
+  applyAttributes() {
+    const totals = { for: 0, des: 0, int: 0 };
+    for (const [id, choice] of this.selected) {
+      const node = this.nodes.get(id);
+      const attrs = node?.escolha ? node.escolha[choice] : node?.atributos;
+      if (!attrs) continue;
+      for (const key of Object.keys(totals)) totals[key] += attrs[key] || 0;
+    }
+    this.player?.stats?.setModifiers?.('passive-tree', [
+      { stat: 'strength', kind: 'flat', value: totals.for },
+      { stat: 'dexterity', kind: 'flat', value: totals.des },
+      { stat: 'intelligence', kind: 'flat', value: totals.int }
+    ]);
   }
 
   show() {
     this.visible = true;
     this.root.setVisible(true);
-    this.render();
+    this.render(true);
+    this.scene.input.on('pointermove', this.handleDragMove, this);
+    this.scene.input.on('pointerup', this.handleDragEnd, this);
+    this.scene.input.on('pointerupoutside', this.handleDragEnd, this);
+  }
+
+  handleDragMove(pointer) {
+    if (!this.visible || !this.drag || !pointer.isDown) return;
+    const dx = pointer.x - this.drag.x;
+    const dy = pointer.y - this.drag.y;
+    this.drag.x = pointer.x;
+    this.drag.y = pointer.y;
+    if (Math.hypot(pointer.x - this.drag.startX, pointer.y - this.drag.startY) > 9) this.drag.moved = true;
+    this.pan.x += dx;
+    this.pan.y += dy;
+    this.treeLayer?.setPosition(this.pan.x, this.pan.y);
+  }
+
+  handleDragEnd(pointer) {
+    if (!this.visible || !this.drag) return;
+    const wasTap = !this.drag.moved;
+    this.drag = null;
+    if (!wasTap || !pointer) return;
+    const worldX = (pointer.x - this.pan.x) / this.zoom;
+    const worldY = (pointer.y - this.pan.y) / this.zoom;
+    let nearest = null;
+    let distance = Infinity;
+    for (const node of treeData.nos) {
+      const current = Math.hypot(node.x - worldX, node.y - worldY);
+      if (current < distance) { distance = current; nearest = node; }
+    }
+    if (nearest && distance <= Math.max(26, 26 / this.zoom)) this.activateNode(nearest);
   }
 
   hide() {
     if (!this.visible) return;
     this.visible = false;
+    this.drag = null;
+    this.scene.input.off('pointermove', this.handleDragMove, this);
+    this.scene.input.off('pointerup', this.handleDragEnd, this);
+    this.scene.input.off('pointerupoutside', this.handleDragEnd, this);
     this.root.setVisible(false);
     this.onClose?.();
   }
 
-  update(time, delta) {
-    if (!this.visible || !this.ambientParticles.length) return;
-    const dt = Math.min((delta || 16) / 1000, 0.05);
-    const width = this.scene.scale.width;
-    const height = this.scene.scale.height;
-    const now = (time ?? this.scene.time.now) / 1000;
-    for (const p of this.ambientParticles) {
-      p.x += p.vx * dt;
-      p.y += p.vy * dt;
-      if (p.y < -8) { p.y = height + 8; p.x = Math.random() * width; }
-      if (p.x < -8) p.x = width + 8;
-      if (p.x > width + 8) p.x = -8;
-      const pulse = 0.42 + (Math.sin(now * p.speed + p.phase) + 1) * 0.27;
-      p.dot.setPosition(p.x, p.y).setAlpha(pulse).setScale(0.82 + pulse * 0.28);
-      p.halo.setPosition(p.x, p.y).setAlpha(pulse * 0.15);
-    }
-  }
+  update() {}
 }

@@ -26,6 +26,13 @@ export class PlayerStats {
     this.recalculate();
   }
 
+  // Substitui em conjunto os modificadores de uma fonte (ex.: árvore de passivas).
+  setModifiers(source, modifiers) {
+    this.modifiers = this.modifiers.filter((modifier) => modifier.source !== source);
+    this.modifiers.push(...modifiers.map((modifier) => ({ ...modifier, source })));
+    this.recalculate();
+  }
+
   calculate() {
     const values = {};
     const sumOf = (stat, extra) => {
