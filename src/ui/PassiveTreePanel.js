@@ -78,7 +78,7 @@ export class PassiveTreePanel {
     const bg = this.add(this.scene.add.rectangle(0, 0, width, height, 0x050817, 0.97)
       .setOrigin(0).setInteractive());
     bg.on('pointerdown', (pointer) => {
-      this.drag = { x: pointer.x, y: pointer.y, moved: false };
+      this.drag = { x: pointer.x, y: pointer.y, startX: pointer.x, startY: pointer.y, moved: false };
     });
 
     this.add(this.scene.add.rectangle(0, 0, width, compact ? 66 : 78, 0x0b1029, 0.98)
@@ -143,9 +143,7 @@ export class PassiveTreePanel {
       const color = this.colorFor(node);
       const circle = this.scene.add.circle(node.x, node.y, radius,
         active ? color : 0x0b1027, active ? 1 : 0.95)
-        .setStrokeStyle(active ? 5 : 3, color, active ? 1 : 0.82)
-        .setInteractive({ useHandCursor: true });
-      circle.on('pointerdown', () => this.activateNode(node));
+        .setStrokeStyle(active ? 5 : 3, color, active ? 1 : 0.82);
       this.treeLayer.add(circle);
       if (active) {
         const glow = this.scene.add.circle(node.x, node.y, radius + 8, color, 0.16);
@@ -305,13 +303,26 @@ export class PassiveTreePanel {
     const dy = pointer.y - this.drag.y;
     this.drag.x = pointer.x;
     this.drag.y = pointer.y;
+    if (Math.hypot(pointer.x - this.drag.startX, pointer.y - this.drag.startY) > 9) this.drag.moved = true;
     this.pan.x += dx;
     this.pan.y += dy;
     this.treeLayer?.setPosition(this.pan.x, this.pan.y);
   }
 
-  handleDragEnd() {
+  handleDragEnd(pointer) {
+    if (!this.visible || !this.drag) return;
+    const wasTap = !this.drag.moved;
     this.drag = null;
+    if (!wasTap || !pointer) return;
+    const worldX = (pointer.x - this.pan.x) / this.zoom;
+    const worldY = (pointer.y - this.pan.y) / this.zoom;
+    let nearest = null;
+    let distance = Infinity;
+    for (const node of treeData.nos) {
+      const current = Math.hypot(node.x - worldX, node.y - worldY);
+      if (current < distance) { distance = current; nearest = node; }
+    }
+    if (nearest && distance <= Math.max(26, 26 / this.zoom)) this.activateNode(nearest);
   }
 
   hide() {
