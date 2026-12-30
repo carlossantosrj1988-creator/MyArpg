@@ -101,3 +101,7 @@ Testado em navegador com toque simulado (dano, morte, três reinícios, joystick
 ## Atualização 16: regeneração de Vida e Mana (28/12/2026)
 
 - Pulsos com velocidade. Novos: `config/regeneration.js`, `systems/RegenerationSystem.js`.
+
+## Atualização 17: correções de interface (29/12/2026)
+
+- Quebras de linha, botões do topo em tela estreita e rolagem no Status. Arquivos: `scenes/UIScene.js`, `ui/StatusPanel.js`, `ui/PassiveTreePanel.js`. Detalhes no `CONTEXT.md`.

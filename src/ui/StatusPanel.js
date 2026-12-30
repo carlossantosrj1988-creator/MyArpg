@@ -54,7 +54,25 @@ export class StatusPanel {
       color: '#ffffff', backgroundColor: '#8a4542',
       padding: { x: 16, y: 7 }
     }).setOrigin(0.5).setInteractive({ useHandCursor: true }), 204);
-    this.close.on('pointerdown', () => this.hide());
+    // pointerup: o toque que fecha não pode ligar/desligar as habilidades
+    this.close.on('pointerup', () => this.hide());
+
+    this.scroll = 0;
+    this.scrollHint = fixed(scene.add.text(0, 0, 'arraste para ver mais ↕', {
+      fontFamily: 'sans-serif', fontSize: '10px', color: '#ffd477'
+    }).setOrigin(0.5), 204);
+    let dragY = null;
+    this.contentFrame.setInteractive();
+    this.contentFrame.on('pointerdown', (pointer) => { dragY = pointer.y; });
+    scene.input.on('pointerup', () => { dragY = null; });
+    scene.input.on('pointermove', (pointer) => {
+      if (!this.visible || dragY === null || !pointer.isDown) return;
+      const step = Math.trunc((dragY - pointer.y) / 16); // uma linha a cada 16 px
+      if (!step) return;
+      dragY = pointer.y;
+      this.scroll = Math.max(0, this.scroll + step);
+      this.refresh();
+    });
 
     this.layout = () => this.position();
     scene.scale.on('resize', this.layout);
@@ -185,6 +203,7 @@ export class StatusPanel {
   setTab(tab) {
     if (tab !== 'offense' && tab !== 'defense') return;
     this.activeTab = tab;
+    this.scroll = 0;
     this.refresh();
   }
 
@@ -194,14 +213,37 @@ export class StatusPanel {
     this.attributes.setText(attributes.map(a => `${a.label}   ${a.value}`).join('          '));
     this.summary.setText(this.buildSummary());
     const content = this.activeTab === 'offense' ? this.buildOffense() : this.buildDefense();
-    this.left.setText(content.left);
-    this.right.setText(content.right);
+    this.showLines(content);
     for (const key of ['offense', 'defense']) {
       const selected = key === this.activeTab;
       this.tabs[key].bg.setFillStyle(selected ? 0x916522 : 0x30465a, 1);
       this.tabs[key].bg.setStrokeStyle(2, selected ? 0xffd477 : 0x91a7ba, 1);
       this.tabs[key].text.setColor(selected ? '#fff1ce' : '#ffffff');
     }
+  }
+
+  // Mostra só as linhas que cabem no quadro, a partir da posição de rolagem
+  showLines(content) {
+    const columns = [[this.left, content.left], [this.right, content.right]]
+      .map(([object, value]) => [object, value]);
+    const key = [content.left, content.right, this.scroll, this.contentFrame.width,
+      this.contentFrame.height].join('|');
+    if (key === this.drawnKey) return;
+    for (const column of columns) column[1] = column[0].getWrappedText(column[1]);
+    this.left.setText('X');
+    const one = this.left.height;
+    this.left.setText('X\nX');
+    const lineHeight = this.left.height - one;
+    const room = this.contentFrame.height - 22;
+    const visible = Math.max(1, Math.floor((room - one) / lineHeight) + 1);
+    const total = Math.max(...columns.map(([, lines]) => lines.length));
+    this.scroll = Math.min(this.scroll, Math.max(0, total - visible));
+    for (const [object, lines] of columns) {
+      object.setText(lines.slice(this.scroll, this.scroll + visible).join('\n'));
+    }
+    this.scrollHint.setVisible(total > visible);
+    this.drawnKey = [content.left, content.right, this.scroll, this.contentFrame.width,
+      this.contentFrame.height].join('|');
   }
 
   position() {
@@ -212,21 +254,22 @@ export class StatusPanel {
     const x = width / 2;
     const y = height / 2;
     const compact = width < 560;
+    const short = height < 500; // celular deitado
     this.backdrop.setPosition(0, 0).setSize(width, height);
     this.frame.setPosition(x, y).setSize(panelWidth, panelHeight);
     const top = y - panelHeight / 2;
     this.headerFrame.setPosition(x, top + 22).setSize(panelWidth - 12, 40);
     this.title.setPosition(x, top + 22);
 
-    const attrY = top + 68;
-    this.attributeFrame.setPosition(x, attrY).setSize(panelWidth - 20, 42);
+    const attrY = top + (short ? 56 : 68);
+    this.attributeFrame.setPosition(x, attrY).setSize(panelWidth - 20, short ? 26 : 42);
     this.attributes.setPosition(x, attrY);
 
-    const summaryTop = top + 94;
-    const summaryHeight = 78;
+    const summaryTop = top + (short ? 72 : 94);
+    const summaryHeight = short ? 62 : 78;
     this.summaryFrame.setPosition(x, summaryTop + summaryHeight / 2)
       .setSize(panelWidth - 20, summaryHeight);
-    this.summary.setPosition(x - panelWidth / 2 + 18, summaryTop + 8);
+    this.summary.setPosition(x - panelWidth / 2 + 18, summaryTop + (short ? 3 : 8));
 
     const tabY = summaryTop + summaryHeight + 17;
     const tabWidth = Math.min(150, (panelWidth - 28) / 2);
@@ -238,8 +281,8 @@ export class StatusPanel {
     }
 
     const contentTop = tabY + 24;
-    const closeY = y + panelHeight / 2 - 21;
-    const contentBottom = closeY - 25;
+    const closeY = short ? top + 22 : y + panelHeight / 2 - 21;
+    const contentBottom = short ? y + panelHeight / 2 - 8 : closeY - 25;
     const contentHeight = Math.max(70, contentBottom - contentTop);
     this.contentFrame.setPosition(x, contentTop + contentHeight / 2)
       .setSize(panelWidth - 20, contentHeight);
@@ -252,7 +295,10 @@ export class StatusPanel {
     const fontSize = compact ? '11px' : '12px';
     this.left.setFontSize(fontSize);
     this.right.setFontSize(fontSize);
-    this.close.setPosition(x, closeY);
+    this.close.setPosition(short ? x + panelWidth / 2 - 62 : x, closeY);
+    this.title.setX(short ? x - 50 : x);
+    this.scrollHint.setPosition(x, contentTop + contentHeight - 7);
+    this.refresh();
   }
 
   setVisible(value) {
@@ -260,7 +306,7 @@ export class StatusPanel {
     const objects = [
       this.backdrop, this.frame, this.headerFrame, this.title,
       this.attributeFrame, this.attributes, this.summaryFrame, this.summary,
-      this.contentFrame, this.left, this.right, this.close
+      this.contentFrame, this.left, this.right, this.close, this.scrollHint
     ];
     for (const tab of Object.values(this.tabs)) objects.push(tab.bg, tab.text);
     for (const object of objects) object.setVisible(value);
@@ -269,6 +315,8 @@ export class StatusPanel {
 
   show() {
     if (this.visible) return;
+    this.scroll = 0;
+    this.drawnKey = null;
     this.setVisible(true);
   }
 

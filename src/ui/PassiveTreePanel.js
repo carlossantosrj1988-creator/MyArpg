@@ -65,10 +65,10 @@ export class PassiveTreePanel {
     this.selected = node;
     if (!this.info) return;
     const description = node.kind === 'medium'
-      ? node.label + '\\nNó médio • especialização principal\\nConteúdo e bônus serão definidos depois.'
+      ? node.label + '\nNó médio • especialização principal\nConteúdo e bônus serão definidos depois.'
       : node.kind === 'core'
-        ? 'NÚCLEO CENTRAL\\nEspaço reservado para retrato e ascendência.'
-        : node.label + '\\nNó pequeno • seleção apenas informativa nesta etapa.';
+        ? 'NÚCLEO CENTRAL\nEspaço reservado para retrato e ascendência.'
+        : node.label + '\nNó pequeno • seleção apenas informativa nesta etapa.';
     this.info.setText(description);
   }
 
@@ -104,7 +104,7 @@ export class PassiveTreePanel {
       fontFamily: 'sans-serif', fontSize: '22px', color: '#ffffff',
       backgroundColor: '#713d42', padding: { x: 8, y: 3 }
     }).setOrigin(0.5).setInteractive({ useHandCursor: true }));
-    close.on('pointerdown', () => this.hide());
+    close.on('pointerup', () => this.hide());
 
     const directions = [
       { name: 'INT', angle: -Math.PI / 2 },

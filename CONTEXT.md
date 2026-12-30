@@ -568,3 +568,11 @@ Manter decisões anteriores válidas, sem apagar informação só para encurtar.
 - Esta alteração é exclusiva da tela PASSIVAS. Não modifica o cenário principal, a tela Status, HUD de combate, inimigos ou regras de gameplay.
 - A arte foi criada como SVG vetorial dentro do repositório. A imagem raster gerada como estudo visual não foi anexada ao repositório; o asset usado pelo jogo é o SVG original.
 - Validação automática de sintaxe e renderização no navegador mobile ainda precisam ser confirmadas após o commit.
+
+## Correções de interface (29/12/2026, Claude)
+
+- Textos com `\n` aparecendo na tela (mobilidade e nós da árvore) corrigidos.
+- Em telas com menos de 600 px de largura, STATUS/ITENS/PASSIVAS ficam abaixo das barras.
+- Status: com altura menor que 500 px o cabeçalho é compacto e FECHAR vai para o topo; o texto que não cabe rola arrastando o dedo.
+- Fechar Status e Passivas age ao soltar o toque, para não ligar/desligar as habilidades.
+- Testado em navegador com toque simulado (800x360 e 360x740); não testado em celular real.

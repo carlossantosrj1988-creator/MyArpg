@@ -49,7 +49,10 @@ export class UIScene extends Phaser.Scene {
     const layout = () => {
       status.setX(this.scale.width / 2);
       const compact = this.scale.width < 520;
-      const y = 18;
+      // Em tela estreita os botões descem para não cobrir Vida, Mana e EV
+      const narrow = this.scale.width < 600;
+      const y = narrow ? 86 : 18;
+      status.setY(narrow ? 112 : 70);
       const gap = compact ? 4 : 6;
       const widths = compact
         ? { status: 66, items: 56, passives: 78 }
@@ -69,7 +72,8 @@ export class UIScene extends Phaser.Scene {
     this.events.once('shutdown', () => this.scale.off('resize', layout));
     showStatus(false);
 
-    const inTopButtons = (pointer) => pointer.y <= 42 && pointer.x >= this.scale.width - 250;
+    const inTopButtons = (pointer) => Object.values(this.topButtons)
+      .some(({ bg }) => bg.getBounds().contains(pointer.x, pointer.y));
     new TapToggle(this, this.joystick, () => {
       showStatus(this.scene.get('Game').skillSystem.toggle());
     }, (pointer) => this.potionButtons.contains(pointer.x, pointer.y) ||
@@ -79,7 +83,7 @@ export class UIScene extends Phaser.Scene {
   createMobilityButton(game) {
     const bg = this.add.rectangle(0, 0, 112, 54, 0x273849, 0.72)
       .setStrokeStyle(2, 0x8b9bab, 0.9).setDepth(105);
-    const label = this.add.text(0, 0, 'MOVIMENTO\\nNV. 10', {
+    const label = this.add.text(0, 0, 'MOVIMENTO\nNV. 10', {
       fontFamily: 'sans-serif', fontSize: '13px', fontStyle: 'bold',
       color: '#d4dce5', align: 'center', stroke: '#10151c', strokeThickness: 2
     }).setOrigin(0.5).setDepth(106);
@@ -93,15 +97,15 @@ export class UIScene extends Phaser.Scene {
     return { bg, label, update: () => {
       const state = game.mobility?.getState();
       if (!state?.unlocked) {
-        label.setText('MOVIMENTO\\nNV. 10');
+        label.setText('MOVIMENTO\nNV. 10');
         bg.disableInteractive();
       } else if (!state.selected) {
-        label.setText('ESCOLHER\\nMOVIMENTO');
+        label.setText('ESCOLHER\nMOVIMENTO');
         bg.setInteractive({ useHandCursor: true });
         bg.removeAllListeners('pointerdown');
         bg.on('pointerdown', () => this.showMobilityChoices(game));
       } else {
-        label.setText(MOBILITY_OPTIONS[state.selected].label + '\\n' +
+        label.setText(MOBILITY_OPTIONS[state.selected].label + '\n' +
           (state.cooldownRemaining > 0 ? Math.ceil(state.cooldownRemaining / 1000) + 's' : 'PRONTO'));
       }
     }};
@@ -125,7 +129,7 @@ export class UIScene extends Phaser.Scene {
       const y = -65 + index * 82;
       const button = this.add.rectangle(0, y, 310, 66, 0x263b50, 1)
         .setStrokeStyle(2, 0x7edcff, 0.9).setInteractive({ useHandCursor: true });
-      const text = this.add.text(0, y, name + '\\n' + description, {
+      const text = this.add.text(0, y, name + '\n' + description, {
         fontFamily: 'sans-serif', fontSize: '13px', color: '#ffffff', align: 'center'
       }).setOrigin(0.5);
       button.on('pointerdown', () => {
