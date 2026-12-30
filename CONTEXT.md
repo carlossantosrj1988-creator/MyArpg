@@ -12,6 +12,8 @@ Documento central de contexto e continuidade do projeto.
 
 Seções: 1 Projeto · 2 Regras aprovadas · 3 Implementado · 4 Não implementado · 5 Valores de referência · 6 Decisões pendentes · 7 Arquitetura · 8 Regras para o Claude
 
+Documento complementar de design: [GDD_SYSTEMS_FOUNDATION.md](GDD_SYSTEMS_FOUNDATION.md) — fundação de progressão das fases, XP do personagem e monstros, geração de drops, raridade, Item Level, Pedras de Fase e decisões pendentes. O documento descreve regras de design; não significa que os sistemas estejam implementados.
+
 ---
 
 ## 1. Projeto
@@ -264,11 +266,11 @@ Defesa, Evasão (geral e categorias), Resistências e absorção do EV: só os c
 - Arquitetura definitiva de habilidades e primeira habilidade definitiva
 - Suportes (2 espaços) e combinações
 - Personagens
-- Nível, experiência e distribuição de atributos
+- Nível, experiência e distribuição de atributos (regras de design documentadas em `GDD_SYSTEMS_FOUNDATION.md`; sistema ainda não implementado)
 - Efeito de mana, escudo, aura, defesa e evasão no jogo
-- Drops e itens
-- Inventário e equipamentos, modificadores, raridades
-- Currency e crafting
+- Drops e itens (regras de design documentadas em `GDD_SYSTEMS_FOUNDATION.md`; sistema ainda não implementado)
+- Inventário e equipamentos, modificadores, raridades (geração de drops e regras-base documentadas; sistema ainda não implementado)
+- Currency e crafting (categorias e promoção de nível de moeda previstas; tabelas e crafting ainda pendentes)
 - Sistema de pontos, compra, reembolso e aplicação de passivas
 - Objetivos de mapa, raros e chefes
 - Vidas extras fraca e forte, Continue
