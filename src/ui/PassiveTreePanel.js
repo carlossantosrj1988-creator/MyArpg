@@ -64,6 +64,17 @@ export class PassiveTreePanel {
     this.root.add(this.treeLayer);
     this.edgeGraphics=this.scene.add.graphics(); this.nodeGraphics=this.scene.add.graphics();
     this.treeLayer.add([this.edgeGraphics,this.nodeGraphics]);
+    const regionLabels=['INT','DES + INT','DES','FOR + DES','FOR','FOR + INT'];
+    const regionColors=['#1466ff','#28b6a0','#1fff3c','#b4a52b','#ff1433','#9a3f99'];
+    regionLabels.forEach((label,i)=>{
+      const angle=(-90+60*i)*Math.PI/180, distance=CENTER-48;
+      const x=CENTER+distance*Math.cos(angle), y=CENTER+distance*Math.sin(angle);
+      const tag=this.scene.add.text(x,y,label,{
+        fontFamily:'system-ui, sans-serif',fontSize:'54px',fontStyle:'bold',
+        color:regionColors[i],stroke:'#070818',strokeThickness:5
+      }).setOrigin(.5).setAlpha(.9);
+      this.treeLayer.add(tag);
+    });
     this.add(this.scene.add.rectangle(0,0,w,compact?70:78,0x0b0f26,.95).setOrigin(0).setStrokeStyle(1,0x21e6ff,.35));
     this.add(this.scene.add.rectangle(0,h-57,w,57,0x0b0f26,.95).setOrigin(0).setStrokeStyle(1,0xff3fd0,.55));
     this.text(w/2,compact?13:16,'ÁRVORE DE PASSIVAS',{fontSize:compact?'13px':'16px',fontStyle:'bold'});
