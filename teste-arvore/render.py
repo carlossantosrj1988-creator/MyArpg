@@ -3,7 +3,8 @@ import bpy, json, math, os, random
 AQUI = os.path.dirname(os.path.abspath(__file__))
 dados = json.load(open(os.path.join(AQUI, 'arvore.json')))
 nos = {n['id']: n for n in dados['nos']}
-LADO = 1800
+LADO = dados['lado']
+C = LADO / 2
 random.seed(7)
 bpy.ops.wm.read_factory_settings(use_empty=True)
 cena = bpy.context.scene
@@ -38,10 +39,10 @@ def texto(s, x, y, tam, hexa):
     o = bpy.data.objects.new('t', c); o.location = P(x, y, 6); cena.collection.objects.link(o)
 
 # fundo: grade de circuito e poeira de luz
-poli(900, 900, 1600, 4, '070818', -10, math.pi / 4)
+poli(C, C, LADO, 4, '070818', -10, math.pi / 4)
 for k in range(0, LADO + 1, 60):
     traco(k, 0, k, LADO, 1.2, '10122b', -9); traco(0, k, LADO, k, 1.2, '10122b', -9)
-for _ in range(420):
+for _ in range(1300):
     poli(random.uniform(0, LADO), random.uniform(0, LADO), random.uniform(0.8, 2.4), 6,
          random.choice(['1d6f8f', '7a2a86', '3a3f8f', '8a6a1f']), -8)
 
@@ -79,19 +80,19 @@ for n in nos.values():
     if not n.get('rotulo'): continue
     x, y = n['x'], n['y']
     if n.get('anel'):
-        d = math.hypot(x - 900, y - 900); ux, uy = (x - 900) / d, (y - 900) / d
+        d = math.hypot(x - C, y - C); ux, uy = (x - C) / d, (y - C) / d
         k = -29 if n['id'] in ('m-H', 'm-T', 'i-L') else 30   # do lado de dentro onde há galho
         texto(n['rotulo'], x + ux * k, y + uy * k, 18, 'aab4e8')
     else:
-        d = math.hypot(x - 900, y - 900); ux, uy = (x - 900) / d, (y - 900) / d
+        d = math.hypot(x - C, y - C); ux, uy = (x - C) / d, (y - C) / d
         texto(n['rotulo'], x - uy * 27, y + ux * 27, 20, 'ffffff')
 for i, nome in enumerate(['INT', 'DES + INT', 'DES', 'FOR + DES', 'FOR', 'FOR + INT']):
     a = math.radians(-90 + 60 * i)
-    r = 852 if i in (0, 3) else 872
-    x = 900 + r * math.cos(a); y = 900 + r * math.sin(a)
+    r = C - 48 if i in (0, 3) else C - 28
+    x = C + r * math.cos(a); y = C + r * math.sin(a)
     if i in (1, 2): x += 0; y += (-42 if i == 1 else 42)
     if i in (4, 5): y += (42 if i == 4 else -42)
-    texto(nome, x, y, 34, '21e6ff')
+    texto(nome, x, y, 54, '21e6ff')
 
 cam = bpy.data.cameras.new('c'); cam.type = 'ORTHO'; cam.ortho_scale = LADO
 co = bpy.data.objects.new('c', cam); co.location = (0, 0, 1000); cena.collection.objects.link(co); cena.camera = co
@@ -99,7 +100,7 @@ cam.clip_end = 3000
 cena.render.engine = 'CYCLES'; cena.cycles.device = 'CPU'; cena.cycles.samples = 12
 cena.cycles.max_bounces = 0; cena.cycles.use_denoising = False
 cena.view_settings.view_transform = 'Standard'
-cena.render.resolution_x = cena.render.resolution_y = 2400
+cena.render.resolution_x = cena.render.resolution_y = 3600
 cena.render.image_settings.file_format = 'PNG'; cena.render.image_settings.color_mode = 'RGB'
 cena.render.filepath = os.path.join(AQUI, 'arvore-base.png')
 bpy.ops.render.render(write_still=True)

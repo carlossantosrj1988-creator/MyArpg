@@ -1,8 +1,10 @@
 """Gera arvore.json: nós, endereços, atributos e ligações. Coordenadas em pixels (y para baixo)."""
 import json, math, os
 
-CX, CY = 900, 900
-R = [0, 92, 178, 265, 350, 434, 520, 610, 700, 792]   # distância do centro por nível
+ESC = 1.45                                            # espaço para os galhos
+LADO = 2800
+CX, CY = LADO // 2, LADO // 2
+R = [ESC * r for r in (0, 92, 178, 265, 350, 434, 520, 610, 700, 792)]   # distância do centro por nível
 DIRS = [('INT', {'int': 5}), ('DES+INT', {'des': 2, 'int': 2}), ('DES', {'des': 5}),
         ('FOR+DES', {'for': 2, 'des': 2}), ('FOR', {'for': 5}), ('FOR+INT', {'for': 2, 'int': 2})]
 ESCOLHA = [{'for': 5}, {'des': 5}, {'int': 5}, {'for': 2, 'des': 2, 'int': 2}]
@@ -53,56 +55,12 @@ for anel, nivel, qtd in (('i', 3, 3), ('m', 6, 5), ('e', 9, 7)):
             anterior, k = atual, k + 1
         link(anterior, f'c{(d + 1) % 6}-{nivel}')
 
-# Galhos (desenhados a partir da imagem-base). 'p' = passiva pequena, 'M' = passiva maior.
+# Galhos: ver ramos.py
 g = [0]
-def galho(origem, *pontos):
-    anterior = origem
-    for x, y, t in pontos:
-        g[0] += 1
-        atual = add(f'g{g[0]}', x, y, 'maior' if t == 'M' else 'pequena')
-        link(anterior, atual)
-        anterior = atual
-    return anterior
-p, M = 'p', 'M'
-# externo D: três braços
-h = galho('e-D', (1242, 252, p), (1242, 196, p))
-galho(h, (1185, 174, p), (1130, 141, p), (1075, 108, M))
-galho(h, (1242, 141, p), (1242, 84, M))
-galho(h, (1299, 174, p), (1356, 141, p), (1413, 108, M))
-# caminho INT, nível 6
-h = galho('c0-6', (931, 343, p), (962, 303, p), (993, 263, p))
-galho(h, (1024, 222, M))
-galho(h, (1047, 274, p), (1101, 285, M))
-# meio A
-galho('m-A', (1022, 397, p), (1071, 368, p), (1120, 339, M))
-# caminho INT, nível 3: dois braços
-galho('c0-3', (861, 614, p), (819, 590, p), (772, 563, M))
-galho('c0-3', (939, 614, p), (981, 590, p), (1028, 563, M))
-# interno C: laço que se reconecta
-h = galho('i-C', (1036, 768, p), (1002, 768, p))
-fim = galho(h, (972, 744, p), (942, 768, M))
-h2 = galho(h, (983, 800, p))
-link(h2, fim)
-# interno F
-galho('i-F', (1184, 962, p), (1238, 962, p), (1292, 962, M))
-# interno L: bifurcação
-h = galho('i-L', (706, 1094, p), (688, 1128, p), (668, 1163, p))
-galho(h, (630, 1158, p), (592, 1150, M))
-galho(h, (676, 1201, p), (686, 1243, M))
-# meio H: duas pontas
-h = galho('m-H', (1394, 900, p), (1442, 900, p), (1490, 900, p))
-galho(h, (1529, 856, M))
-galho(h, (1529, 944, M))
-# externo M
-galho('e-M', (1635, 1064, p), (1686, 1031, p), (1736, 998, p), (1773, 965, M))
-# caminho FOR, nível 6
-galho('c4-6', (484, 1210, p), (517, 1257, p), (550, 1305, p), (583, 1352, M))
-# ponte do anel do meio (N) ao externo (Q), passando por uma passiva maior
-fim = galho('m-N', (1097, 1360, p), (1145, 1393, p), (1196, 1427, M), (1240, 1434, p), (1284, 1438, p))
-link(fim, 'e-Q')
+exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'ramos.py')).read())
 
 out = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'arvore.json')
-json.dump({'nos': list(nodes.values()), 'ligacoes': edges}, open(out, 'w'), ensure_ascii=False, separators=(',', ':'))
+json.dump({'lado': LADO, 'nos': list(nodes.values()), 'ligacoes': edges}, open(out, 'w'), ensure_ascii=False, separators=(',', ':'))
 
 # --- conferência ---
 adj = {i: set() for i in nodes}

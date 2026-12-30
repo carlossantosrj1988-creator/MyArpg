@@ -1,9 +1,9 @@
 # Árvore de passivas — teste (separado do jogo)
 
-Situação em 30/12/2026: primeira imagem (`arvore.png`) enviada ao Carlos, **aguardando aprovação**.
-Próximo passo depois de aprovada: página de teste com zoom, arrastar, tocar nos nós ligados, escolher atributo e somar (pontos ilimitados). Integrar ao jogo só após aprovação.
+Situação em 30/12/2026: terceira imagem (`arvore.png`), 468 nós (galhos em `ramos.py`), **aprovada pelo Carlos**.
+Página de teste: `index.html` (gerada por `python3 pagina.py`): zoom, arrastar, tocar nos nós ligados, escolher atributo e somar (pontos ilimitados). Integrar ao jogo só após aprovação.
 
-Refazer: `python3 gerar_dados.py` e `python3 render.py` (precisa de `pip install bpy pillow`).
+Refazer: `python3 gerar_dados.py`, `python3 pagina.py` e `python3 render.py` (precisa de `pip install bpy pillow`).
 
 ## Regras definidas pelo Carlos (valem sobre textos antigos e sobre o CONTEXT.md)
 - Jogo inspirado no PoE1; só a árvore vem do PoE2. Visual futurista/cyberpunk, colorido e animado.
@@ -13,7 +13,10 @@ Refazer: `python3 gerar_dados.py` e `python3 render.py` (precisa de `pip install
 - Anéis (A–R, A–AD, A–AP) também são nós de atributo. Interno e do meio: escolha.
 - Anel externo: metade de cada lado por ponta; o ponto do meio pende para o híbrido.
 - Galhos saem dos caminhos (só do nó 3 em diante) e de qualquer letra.
-- Formas de galho: reto, divisão em 2 ou mais, reconexão, ligação entre regiões; 1–3 pequenos até um nó maior. Sem corredores só para encher.
+- Cerca de 500 nós no total; sem formas repetitivas (poucos caracóis).
+- Perto do centro: 2 passivas pequenas e 1 média; cresce até 3 a 5 pequenas, mais nas bordas.
+- Escolhas: 2 rotas até a mesma média no mesmo galho (um lado 2 pequenas, outro 1, 2 ou 3).
+- Formas de galho: reto, curva, ziguezague, divisão, reconexão, ligação entre regiões.
 - As cores da imagem-base dele eram só guia.
 - Blender faz a imagem parada; o movimento e os toques ficam no código.
 

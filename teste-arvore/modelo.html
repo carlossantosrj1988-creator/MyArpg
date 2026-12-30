@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no">
+<title>Árvore de Passivas MyArpg</title>
+<meta name="claude:search" content="Teste interativo da árvore de passivas do MyArpg, no estilo Path of Exile 2 com visual neon. Dá para arrastar, dar zoom, ativar nós ligados, escolher atributos e ver a soma de FOR, DES e INT.">
+<style>
+html,body{margin:0;height:100%;overflow:hidden;background:#070818;color:#e8ecff;font:14px system-ui,sans-serif}
+canvas{display:block;width:100%;height:100%;touch-action:none}
+#topo{position:fixed;top:0;left:0;right:0;display:flex;gap:10px;justify-content:center;flex-wrap:wrap;padding:8px;background:#0b0f26e6;border-bottom:1px solid #21e6ff55;font-weight:700}
+#topo span{white-space:nowrap}
+.bts{position:fixed;right:8px;bottom:12px;display:flex;gap:6px}
+button{font:inherit;font-weight:700;color:#e8ecff;background:#121638;border:1px solid #21e6ff;border-radius:8px;padding:11px 14px}
+#folha{position:fixed;left:0;right:0;bottom:0;background:#0b0f26;border-top:2px solid #ff3fd0;padding:12px;display:none;gap:8px;grid-template-columns:1fr 1fr}
+#folha b{grid-column:1/-1;text-align:center}
+#folha button.sel{background:#21e6ff;color:#070818}
+button:disabled{opacity:.4}
+</style></head><body>
+<canvas id="c"></canvas>
+<div id="topo"><span style="color:#ff6b6b">FOR <i id="vf">0</i></span><span style="color:#5dffc8">DES <i id="vd">0</i></span><span style="color:#5aa9ff">INT <i id="vi">0</i></span><span>Pontos <i id="vp">0</i></span><span style="color:#ff3fd0">Pequenas <i id="vs">0</i></span><span style="color:#ffd23f">Médias <i id="vm">0</i></span></div>
+<div class="bts"><button id="mais" aria-label="Aproximar">+</button><button id="menos" aria-label="Afastar">−</button><button id="ver">Ver tudo</button><button id="zerar">Zerar</button></div>
+<div id="folha"></div>
+<script>
+const D=/*DADOS*/null;
+const $=i=>document.getElementById(i),cv=$('c'),x=cv.getContext('2d');
+const N=new Map(D.nos.map(n=>[n.id,n])),V=new Map(D.nos.map(n=>[n.id,[]]));
+for(const[a,b]of D.ligacoes){V.get(a).push(b);V.get(b).push(a)}
+const C=D.lado/2,CHAVE='myarpg-arvore-teste-v1';
+let tem=new Map([['centro',-1]]);               // id -> escolha
+try{for(const[i,e]of JSON.parse(localStorage.getItem(CHAVE))||[])if(N.has(i))tem.set(i,e)}catch(_){}
+let z=1,ox=0,oy=0,W=0,H=0,aviso=null;
+
+function ligado(semId){const v=new Set(['centro']),f=['centro'];for(const u of f)for(const w of V.get(u))if(w!==semId&&tem.has(w)&&!v.has(w)){v.add(w);f.push(w)}return v.size}
+const pode=id=>!tem.has(id)&&V.get(id).some(v=>tem.has(v));
+function somar(){const t={for:0,des:0,int:0};let s=0,m=0;
+for(const[id,e]of tem){const n=N.get(id),a=n.escolha?n.escolha[e]:n.atributos;if(a)for(const k in a)t[k]+=a[k];if(n.tipo==='pequena')s++;if(n.tipo==='maior')m++}
+$('vf').textContent=t.for;$('vd').textContent=t.des;$('vi').textContent=t.int;$('vp').textContent=tem.size-1;$('vs').textContent=s;$('vm').textContent=m;
+try{localStorage.setItem(CHAVE,JSON.stringify([...tem]))}catch(_){}}
+
+const fechar=()=>$('folha').style.display='none';
+function botao(txt,fn,cls){const b=document.createElement('button');b.textContent=txt;b.className=cls||'';b.onclick=fn;$('folha').append(b);return b}
+const nomeAt=a=>a.for&&a.des&&a.int?'+2 em todos':Object.entries(a).map(([k,v])=>'+'+v+' '+k.toUpperCase()).join(' ');
+function abrir(n){const f=$('folha'),ativo=tem.has(n.id);f.innerHTML='';f.style.display='grid';
+const t=document.createElement('b');t.textContent=n.tipo==='atributo'?'Nó '+n.rotulo+(n.atributos?': '+nomeAt(n.atributos):': escolha o atributo'):(n.tipo==='maior'?'Passiva média':'Passiva pequena')+' (bônus a definir)';f.append(t);
+(n.escolha||[]).forEach((a,i)=>botao(nomeAt(a),()=>{tem.set(n.id,i);somar();fechar()},tem.get(n.id)===i?'sel':''));
+if(ativo){const r=botao('Remover',()=>{tem.delete(n.id);somar();fechar()});if(ligado(n.id)!==tem.size-1){r.disabled=true;r.textContent='Remova os nós seguintes antes'}}
+botao('Fechar',fechar)}
+function tocar(px,py){const wx=(px-ox)/z,wy=(py-oy)/z;let m=null,d=Math.max(24/z,26);
+for(const n of D.nos){const q=Math.hypot(n.x-wx,n.y-wy);if(q<d){d=q;m=n}}
+aviso=null;fechar();if(!m||m.id==='centro')return;
+if(tem.has(m.id))return abrir(m);
+if(!pode(m.id)){aviso={n:m,t:performance.now()};return}
+if(m.escolha)return abrir(m);
+tem.set(m.id,-1);somar()}
+
+function zoom(f,px=W/2,py=H/2){const n=Math.min(3,Math.max(Math.min(W,H)/D.lado*.8,z*f));ox=px-(px-ox)*n/z;oy=py-(py-oy)*n/z;z=n}
+function verTudo(){z=Math.min(W,H-90)/D.lado;ox=W/2-C*z;oy=H/2-C*z}
+function inicio(){z=Math.min(1,Math.max(.45,W/800));ox=W/2-C*z;oy=H/2-C*z}
+function medir(){const r=devicePixelRatio||1,w=innerWidth,h=innerHeight;ox+=(w-W)/2;oy+=(h-H)/2;W=w;H=h;cv.width=w*r;cv.height=h*r}
+const P=new Map();let andou=0,multi=false;
+cv.onpointerdown=e=>{cv.setPointerCapture(e.pointerId);if(!P.size){andou=0;multi=false}else multi=true;P.set(e.pointerId,[e.clientX,e.clientY])};
+cv.onpointermove=e=>{const a=P.get(e.pointerId);if(!a)return;const b=[e.clientX,e.clientY];andou+=Math.hypot(b[0]-a[0],b[1]-a[1]);
+if(P.size===1){ox+=b[0]-a[0];oy+=b[1]-a[1]}else{const o=[...P].find(([i])=>i!==e.pointerId)[1];
+ox+=(b[0]-a[0])/2;oy+=(b[1]-a[1])/2;zoom(Math.hypot(b[0]-o[0],b[1]-o[1])/(Math.hypot(a[0]-o[0],a[1]-o[1])||1),(b[0]+o[0])/2,(b[1]+o[1])/2)}
+P.set(e.pointerId,b)};
+cv.onpointerup=e=>{if(P.delete(e.pointerId)&&!P.size&&!multi&&andou<10)tocar(e.clientX,e.clientY)};
+cv.onpointercancel=e=>P.delete(e.pointerId);
+cv.addEventListener('wheel',e=>{e.preventDefault();zoom(Math.exp(-e.deltaY*.0015),e.clientX,e.clientY)},{passive:false});
+$('mais').onclick=()=>zoom(1.4);$('menos').onclick=()=>zoom(1/1.4);$('ver').onclick=verTudo;
+let confirmar=0;$('zerar').onclick=()=>{const b=$('zerar');if(!confirmar){b.textContent='Confirmar?';confirmar=setTimeout(()=>{confirmar=0;b.textContent='Zerar'},2500);return}
+clearTimeout(confirmar);confirmar=0;b.textContent='Zerar';tem=new Map([['centro',-1]]);somar();fechar()};
+
+const cor=n=>n.tipo==='maior'?'#ffd23f':n.tipo==='pequena'?'#ff3fd0':n.anel==='m'?'#8b7bff':n.anel==='e'?'#2f9bff':n.atributos?'#5dffc8':'#21e6ff';
+function forma(n,r){x.beginPath();const l=n.tipo==='pequena'?16:n.tipo==='maior'?8:6;for(let i=0;i<l;i++){const a=Math.PI/6+i*2*Math.PI/l;x.lineTo(n.x+r*Math.cos(a),n.y+r*Math.sin(a))}x.closePath()}
+const calmo=matchMedia('(prefers-reduced-motion:reduce)').matches;
+function desenhar(agora){const t=calmo?0:agora/1000,r=devicePixelRatio||1;
+x.setTransform(r,0,0,r,0,0);x.fillStyle='#070818';x.fillRect(0,0,W,H);x.setTransform(r*z,0,0,r*z,r*ox,r*oy);
+x.lineCap='round';
+for(const[i,j]of D.ligacoes){const a=N.get(i),b=N.get(j),on=tem.has(i)&&tem.has(j);
+x.beginPath();x.moveTo(a.x,a.y);x.lineTo(b.x,b.y);
+const c=cor(a.tipo==='pequena'||a.tipo==='maior'?a:b.id==='centro'?a:b);
+if(on){x.strokeStyle=c;x.globalAlpha=.3;x.lineWidth=15;x.stroke();x.globalAlpha=1;x.lineWidth=6;x.stroke();
+x.strokeStyle='#fff';x.lineWidth=2.5;x.setLineDash([8,18]);x.lineDashOffset=-t*40;x.stroke();x.setLineDash([])}
+else{x.strokeStyle=c;x.globalAlpha=.35;x.lineWidth=3;x.stroke();x.globalAlpha=1}}
+for(const n of D.nos){const c=cor(n),R=n.tipo==='maior'?24:n.tipo==='centro'?60:13,on=tem.has(n.id),disp=!on&&pode(n.id);
+if(on||disp){forma(n,R+(on?9:5+3*Math.sin(t*4)));x.fillStyle=on?c:'#fff';x.globalAlpha=on?.3:.18;x.fill();x.globalAlpha=1}
+forma(n,R);x.fillStyle=on?c:'#0b0f26';x.fill();x.lineWidth=3.5;x.strokeStyle=disp?'#fff':c;x.globalAlpha=on||disp?1:.65;x.stroke();
+forma(n,R*.34);x.fillStyle=on?'#fff':c;x.fill();x.globalAlpha=1;
+if(n.id==='centro'){x.fillStyle='#0b0f26';x.beginPath();x.arc(n.x,n.y-14,14,0,7);x.fill();x.beginPath();x.arc(n.x,n.y+28,28,Math.PI,0);x.fill()}
+if(n.rotulo&&z>.4){const d=Math.hypot(n.x-C,n.y-C),ux=(n.x-C)/d,uy=(n.y-C)/d;x.fillStyle='#c5cdf5';x.font='18px system-ui';x.textAlign='center';x.textBaseline='middle';
+x.fillText(n.rotulo,n.x+(n.anel?ux*28:-uy*27),n.y+(n.anel?uy*28:ux*27))}}
+x.fillStyle='#21e6ff';x.font='700 54px system-ui';x.textAlign='center';
+['INT','DES + INT','DES','FOR + DES','FOR','FOR + INT'].forEach((s,i)=>{const a=(-90+60*i)*Math.PI/180,q=C-48;x.fillText(s,C+q*Math.cos(a),C+q*Math.sin(a))});
+if(aviso&&agora-aviso.t<1600){const n=aviso.n;x.font=`700 ${15/z}px system-ui`;x.fillStyle='#fff';x.fillText('Ative antes um nó vizinho',n.x,n.y-28-10/z)}
+requestAnimationFrame(desenhar)}
+addEventListener('resize',medir);medir();inicio();somar();requestAnimationFrame(desenhar);
+</script></body></html>
