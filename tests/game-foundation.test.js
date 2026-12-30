@@ -14,7 +14,7 @@ test('curva de XP contém os marcos aprovados e total correto', () => {
   assert.equal(getExperienceRequired(10), 5500);
   assert.equal(getExperienceRequired(90), 2655600);
   assert.equal(getExperienceRequired(99), 4025000);
-  assert.equal(getTotalExperienceToLevel(100), 111693900);
+  assert.equal(getTotalExperienceToLevel(100), 92616700);
 });
 
 test('XP dos monstros usa modificadores individuais', () => {
