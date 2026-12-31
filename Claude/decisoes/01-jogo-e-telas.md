@@ -28,7 +28,8 @@
    - Estilo Final Fight. Em cima: imagem do personagem, tipo, o que ele faz, habilidades e descrições.
    - Embaixo: o personagem andando, animado, às vezes mostrando uma habilidade.
    - Trocar de personagem é como trocar de carro no Need for Speed: um por vez, e a cena toda muda.
-   - **[TESTE]** Primeira versão no jogo, a pedido do Carlos, "só pra ver como fica": `src/title/CharacterScreen.js`, `src/title/skillDemo.js` (o palco) e `src/config/characters.js` (textos). Um plano por personagem; os cinco sem dono são sombras com "???" e EM BREVE.
+   - **[DECIDIDO]** O Carlos aprovou a tela ("ficou muito bom"). O personagem que aparece nela é provisório.
+   - No código: `src/title/CharacterScreen.js`, `src/title/skillDemo.js` (o palco) e `src/config/characters.js` (textos). Um plano por personagem; os cinco sem dono são sombras com "???" e EM BREVE.
    - **[TESTE]** NOVO JOGO abre esta tela, e o registro só é criado ao tocar em JOGAR. Parado, o personagem mostra uma habilidade por vez.
    - As habilidades aqui são só animação: na arena ele ainda usa o ataque básico. Esta tela ainda não tem música.
    - **[TESTE]** Tocar numa habilidade faz o personagem usá-la embaixo. Descrição curta, por causa do tamanho da tela.
