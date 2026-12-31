@@ -83,7 +83,7 @@ Números de nível 1.
 | Nº | Suporte | Tags | O que faz | Virou |
 |---|---|---|---|---|
 | 1 | Added Cold Damage | Gelo | Soma 4 a 6 de dano de gelo ao golpe. | **Passiva**, com **15% do dano** (Carlos). Descrição: *Projéteis ganham 15% do dano como dano de gelo extra*. Vale sobre todo o dano, não só o físico |
-| 2 | Advanced Traps | Armadilha | Armadilhas recarregam 50% mais rápido e são jogadas 15% mais rápido. | **Passiva**, sem mudar número, **bem longe** na árvore (Carlos). Descrição: *Suas armadilhas recarregam 50% mais rápido e são jogadas 15% mais rápido* |
+| 2 | Advanced Traps | Armadilha | Armadilhas recarregam 50% mais rápido e são jogadas 15% mais rápido. | **Descartada**: armadilhas e minas só num futuro muito distante (Carlos) |
 | 3 | Arrow Nova | Arco, Ataque, Projétil | A flecha sobe e, onde cai, solta 4 flechas a mais em círculo, com 30% menos dano. Só arco. | |
 | 4 | Barrage Support | Arco, Ataque, Projétil | Os projéteis saem em rajada, um atrás do outro, com mais 4 e 50% menos dano. Arco e varinha. | |
 | 5 | Blind | nenhuma | 10% de chance de cegar: o inimigo cego erra mais. | |
@@ -256,7 +256,7 @@ O que cada uma faz entra quando chegar a vez do grupo.
 
 | Nº | Suporte | Tags | Virou |
 |---|---|---|---|
-| 1 | Blastchain Mine | Mina | |
+| 1 | Blastchain Mine | Mina | **Descartada**: armadilhas e minas só num futuro muito distante (Carlos) |
 | 2 | Block Chance Reduction | Duração | |
 | 3 | Bonechill | Gelo | |
 | 4 | Cast On Critical Strike | Crítico, Magia, Gatilho | |
@@ -265,9 +265,9 @@ O que cada uma faz entra quando chegar a vez do grupo.
 | 7 | Cast when Stunned | Magia, Gatilho | |
 | 8 | Cast while Channelling | Canalização, Magia, Gatilho | |
 | 9 | Chance to Flee | nenhuma | |
-| 10 | Charged Mines | Crítico, Mina | |
-| 11 | Charged Traps | Crítico, Armadilha | |
-| 12 | Cluster Traps | Armadilha | |
+| 10 | Charged Mines | Crítico, Mina | **Descartada**: armadilhas e minas só num futuro muito distante (Carlos) |
+| 11 | Charged Traps | Crítico, Armadilha | **Descartada**: armadilhas e minas só num futuro muito distante (Carlos) |
+| 12 | Cluster Traps | Armadilha | **Descartada**: armadilhas e minas só num futuro muito distante (Carlos) |
 | 13 | Companionship | Excepcional, Invocação | |
 | 14 | Cooldown Recovery | Excepcional | |
 | 15 | Deadly Ailments | nenhuma | |
@@ -277,21 +277,21 @@ O que cada uma faz entra quando chegar a vez do grupo.
 | 19 | Foulgrasp | Excepcional, Selo, Área, Magia, Raio, Gatilho | |
 | 20 | Gluttony | Excepcional, Projétil, Magia, Duração | |
 | 21 | Greater Devour | Excepcional | **Descartada**: sem versões Greater (Carlos) |
-| 22 | High-Impact Mine | Mina, Área, Aura | |
+| 22 | High-Impact Mine | Mina, Área, Aura | **Descartada**: armadilhas e minas só num futuro muito distante (Carlos) |
 | 23 | Infused Channelling | Canalização | |
-| 24 | Invention | Excepcional, Armadilha, Mina | |
-| 25 | Locus Mine | Arco, Ataque, Projétil, Mina | |
+| 24 | Invention | Excepcional, Armadilha, Mina | **Descartada**: armadilhas e minas só num futuro muito distante (Carlos) |
+| 25 | Locus Mine | Arco, Ataque, Projétil, Mina | **Descartada**: armadilhas e minas só num futuro muito distante (Carlos) |
 | 26 | Machinations | Excepcional, Físico, Caos | |
 | 27 | Manaforged Arrows | Arco, Gatilho | |
-| 28 | Minefield | Mina | |
-| 29 | Multiple Traps | Armadilha | |
+| 28 | Minefield | Mina | **Descartada**: armadilhas e minas só num futuro muito distante (Carlos) |
+| 29 | Multiple Traps | Armadilha | **Descartada**: armadilhas e minas só num futuro muito distante (Carlos) |
 | 30 | Nightblade | Ataque, Crítico | |
 | 31 | Pinpoint | Projétil, Magia | |
 | 32 | Prismatic Burst | Magia, Área, Fogo, Gelo, Raio, Prismático, Gatilho | |
 | 33 | Second Wind | nenhuma | |
-| 34 | Swift Assembly | Armadilha, Mina | |
-| 35 | Trap | Armadilha | |
-| 36 | Trap and Mine Damage | Armadilha, Mina | |
+| 34 | Swift Assembly | Armadilha, Mina | **Descartada**: armadilhas e minas só num futuro muito distante (Carlos) |
+| 35 | Trap | Armadilha | **Descartada**: armadilhas e minas só num futuro muito distante (Carlos) |
+| 36 | Trap and Mine Damage | Armadilha, Mina | **Descartada**: armadilhas e minas só num futuro muito distante (Carlos) |
 | 37 | Trinity | nenhuma | |
 | 38 | Unbound Ailments | nenhuma | |
 | 39 | Unholy Trinity | Excepcional, Físico, Caos, Raio | |
