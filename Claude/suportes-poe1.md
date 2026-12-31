@@ -47,7 +47,7 @@ Pedido do Carlos (0.20): ver as suportes do PoE 1 **uma por uma**, começando pe
 | 22 | Knockback | nenhuma | 25% de chance de empurrar o inimigo, 50% mais longe. | **Descartada**: empurrão só num futuro distante (Carlos) |
 | 23 | Less Duration | Duração | A habilidade dura 40% menos e dá 10% mais dano. | **Passiva**, sem mudar número. Descrição: *Suas habilidades duram 40% menos e dão 10% mais dano*. Vale para habilidade com duração |
 | 24 | Life Gain on Hit | Ataque | Cada alvo acertado devolve 6 de Vida. | **Passiva**, com **3 de Vida** (nerf do Carlos; era 6). Descrição: *Seus ataques recuperam 3 de Vida por inimigo acertado* |
-| 25 | Life Leech | nenhuma | Rouba 2% do dano como Vida. | |
+| 25 | Life Leech | nenhuma | Rouba 2% do dano como Vida. | **Descartada**: não existe roubo de Vida em % (decisão antiga, mantida) |
 | 26 | Lifetap | Duração | A habilidade custa Vida. Depois de gastar um pouco, dá 10% mais dano por 4 s. | |
 | 27 | Maim | Ataque, Físico | 30% de chance de mutilar: o alvo fica lento e recebe 10% mais dano físico. 10% mais dano físico. | |
 | 28 | Melee Physical Damage | Corpo a corpo, Físico, Ataque | 30% mais dano físico corpo a corpo, com 10% menos velocidade de ataque. | |
