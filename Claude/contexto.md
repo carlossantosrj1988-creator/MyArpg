@@ -246,3 +246,10 @@ Testado em navegador com toque simulado (dano, morte, três reinícios, joystick
 ## 31/12/2026: música na tela inicial
 
 - Tema do título tocando de longe, com repetição sem emenda, e a tela "TOQUE PARA LIGAR". Testado no Chrome nas duas posições, sem erros. Falta o Carlos ouvir no celular e aprovar volume e distância.
+
+## 31/12/2026: tela de save e salvamento
+
+- Depois da ficha vem a tela de save, cinza e muda. O Errante aparece andando, de frente (`PlaneRenderer.walkSheet`).
+- O jogo agora salva sozinho: nível, XP, mochila, equipamento, moedas, árvore, mobilidade, vida, mana, tempo e abates. Grava a cada 5 s, ao abrir e fechar painel e ao sair do navegador. Inimigos e itens no chão não são salvos.
+- O baú já existe no save (`chests`), mas ainda não tem tela.
+- `tests/save.test.js`. Testado no Chrome nas duas posições: criar, recarregar, morrer, apagar e NOVO JOGO +, sem erros.

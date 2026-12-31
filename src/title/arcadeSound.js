@@ -37,6 +37,8 @@ export class ArcadeSound {
     source.start(context.currentTime + at);
   }
 
+  // Tum-tum
+  heart() { for (const [at, volume] of [[0, 0.6], [0.2, 0.42]]) this.tone(95, at, 0.32, { type: 'sine', to: 42, volume }); }
   coin() { [[784, 0], [1175, 0.07], [1568, 0.14]].forEach(([note, at]) => this.tone(note, at, 0.28)); }
   crack() { this.noise(0, 0.25, 0.2); this.tone(180, 0, 0.3, { type: 'sawtooth', to: 50 }); }
   warp() { this.tone(140, 0, 0.7, { type: 'sawtooth', to: 1400, volume: 0.05 }); this.noise(0.45, 0.4); }

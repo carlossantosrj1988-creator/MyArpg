@@ -18,6 +18,21 @@ export class PassiveTree {
 
   reset() { this.active = new Map([[TREE_CENTER, -1]]); } // id -> escolha (-1 = sem escolha)
 
+  // Volta com os nós salvos. O que não existe mais ou ficou solto do centro devolve o ponto.
+  load(entries) {
+    this.reset();
+    const saved = new Map(entries.filter(([id]) => this.nodes.has(id)));
+    const queue = [TREE_CENTER];
+    for (const current of queue) {
+      for (const next of this.neighbors.get(current)) {
+        if (!saved.has(next) || this.active.has(next)) continue;
+        const { escolha } = this.nodes.get(next);
+        this.active.set(next, escolha ? Math.min(Math.max(saved.get(next), 0), escolha.length - 1) : -1);
+        queue.push(next);
+      }
+    }
+  }
+
   get used() { return this.active.size - 1; } // o centro não custa ponto
 
   isActive(id) { return this.active.has(id); }

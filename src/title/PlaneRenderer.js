@@ -1,4 +1,4 @@
-import { buildPlanes, bake } from './planes.js';
+import { buildPlanes, buildHero, bake } from './planes.js';
 
 const MAX_COLORS = 16;
 const HERO_CELL = { width: 48, height: 60 };
@@ -50,9 +50,27 @@ export class PlaneRenderer {
     return new PlaneRenderer(three);
   }
 
-  constructor(three) {
+  // O herói andando, de frente: um canvas com os quadros lado a lado. Desenha uma vez e desliga o 3D.
+  static async walkSheet(frames = 8, turn = Math.PI - 0.55) {
+    const three = await import('../vendor/three.js');
+    const hero = buildHero(three);
+    hero.body.rotation.y = turn;
+    const painter = new PlaneRenderer(three, { planes: [], hero });
+    painter.resize(1, 1, 0);
+    const sheet = document.createElement('canvas');
+    sheet.width = HERO_CELL.width * frames;
+    sheet.height = HERO_CELL.height;
+    const context = sheet.getContext('2d');
+    for (let i = 0; i < frames; i++) {
+      painter.render(i / frames, 'walk');
+      painter.copy(context, 0, i * HERO_CELL.width, 0);
+    }
+    painter.dispose();
+    return { sheet, frames, ...HERO_CELL };
+  }
+
+  constructor(three, { planes, hero } = buildPlanes(three)) {
     this.three = three;
-    const { planes, hero } = buildPlanes(three);
     planes.forEach(bake);
     this.views = [...planes, hero];
     this.renderer = new three.WebGLRenderer({ alpha: true, antialias: false, powerPreference: 'low-power' });

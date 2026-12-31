@@ -16,11 +16,14 @@
    - **[DECIDIDO]** É a única tela **sem música** e a única **menos colorida**, com traços cinzas. O contraste com o resto do jogo é de propósito.
    - **[DECIDIDO]** O Carlos quer as ideias daquela tela: NOVO JOGO e NOVO JOGO + em cima, espaços numerados com o nome do lugar no meio, e os detalhes do espaço escolhido embaixo.
    - Homenagem na organização e no clima, sem copiar o desenho: moldura, letra, textura e cursor são nossos (o Carlos pode publicar o jogo).
-   - **[PENDENTE]** O que faz o NOVO JOGO +. Sugestão do Claude: NOVO JOGO começa do zero, com baú vazio; NOVO JOGO + cria um personagem novo que já usa o baú guardado.
+   - **[DECIDIDO]** NOVO JOGO começa do zero, com baú vazio. NOVO JOGO + cria um personagem no nível 1 que usa o baú que já existe (o do último registro usado).
    - Espaço com personagem mostra o bonequinho dele e o registro. Tocar nele entra no jogo com ele.
    - NOVO JOGO leva à seleção de personagem.
    - O progresso fica gravado dentro do jogo, como o baú, que continua lá quando vem uma conta nova. Esta tela é a porta de entrada.
-   - **[PENDENTE]** Se o baú é um só para todos os espaços (como o Claude entendeu) ou um por espaço. Quantos espaços.
+   - **[TESTE]** Três registros. O primeiro toque escolhe e o segundo entra. APAGAR pede confirmação, e o baú fica.
+   - **[TESTE]** Na arena, que é um teste, morrer não apaga o personagem. A regra de perder tudo entra com as fases.
+   - **[PENDENTE]** Botão de copiar o save: ele fica só no navegador do celular, e limpar os dados apaga tudo.
+   - No código: `src/title/SaveScreen.js`, `src/systems/SaveSystem.js` (registros e baús) e `src/systems/heroState.js` (o personagem).
 3. **Seleção de personagem.** **[DECIDIDO]**
    - Estilo Final Fight. Em cima: imagem do personagem, tipo, o que ele faz, habilidades e descrições.
    - Embaixo: o personagem andando, animado, às vezes mostrando uma habilidade.

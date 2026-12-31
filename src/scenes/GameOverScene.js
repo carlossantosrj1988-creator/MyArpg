@@ -15,23 +15,37 @@ export class GameOverScene extends Phaser.Scene {
       backgroundColor: '#f2b441', padding: { x: 28, y: 14 }
     }).setOrigin(0.5).setAlpha(0.4);
 
+    // Na arena de teste, morrer não apaga o personagem
+    const saves = this.add.text(0, 0, 'Tela de save', {
+      fontFamily: 'sans-serif', fontSize: '18px', color: '#e8ecff', padding: { x: 24, y: 12 }
+    }).setOrigin(0.5).setAlpha(0.4);
+
     const layout = () => {
       const { width, height } = this.scale;
       shade.setSize(width, height);
       title.setPosition(width / 2, height * 0.35);
-      button.setPosition(width / 2, height * 0.62);
+      button.setPosition(width / 2, height * 0.58);
+      saves.setPosition(width / 2, height * 0.58 + 62);
     };
     layout();
     this.scale.on('resize', layout);
     this.events.once('shutdown', () => this.scale.off('resize', layout));
 
     this.time.delayedCall(INPUT_DELAY, () => {
-      let pressed = false; // só vale um toque que começou no botão
-      button.setAlpha(1).setInteractive();
-      button.on('pointerdown', () => { pressed = true; });
-      button.on('pointerup', () => { if (pressed) this.restart(); });
+      for (const [target, action] of [[button, () => this.restart()], [saves, () => this.openSaves()]]) {
+        let pressed = false; // só vale um toque que começou no botão
+        target.setAlpha(1).setInteractive();
+        target.on('pointerdown', () => { pressed = true; });
+        target.on('pointerup', () => { if (pressed) action(); });
+      }
       this.input.keyboard?.once('keydown-ENTER', () => this.restart());
     });
+  }
+
+  openSaves() {
+    this.scene.stop('UI');
+    this.scene.stop('Game');
+    this.scene.start('Menu', { skipTitle: true });
   }
 
   restart() {

@@ -399,6 +399,8 @@ function neonCity() {
 }
 
 // O Errante, de costas, olhando os planos.
+const WALK_SPEED = Math.PI * 2; // um ciclo de passos por segundo
+
 function wanderer() {
   const { scene, camera } = stage({
     sky: 0x000000, sun: [0xffffff, 2.4], sunFrom: [-4, 6, 5], ambient: [0x9ab0ff, 0x30204a, 1.7], position: [0, 1.25, 6.4], target: [0, 1.05, 0], fov: 27
@@ -433,6 +435,9 @@ function wanderer() {
   hood.position.set(0, 1.62, 0);
   put(hood, ball(0.31, 1), 0xb01830, 0, 0.12, 0).scale.set(1, 1.1, 1);
   put(hood, cone(0.22, 0.4, 6), 0xb01830, 0, 0.38, 0.1, 0.5);
+  // De frente só aparecem o escuro do capuz e os olhos
+  put(hood, box(0.36, 0.36, 0.12), glow(0x140a1c), 0, 0.09, -0.27);
+  for (const side of [-1, 1]) put(hood, box(0.08, 0.09, 0.05), glow(0x21e6ff), side * 0.09, 0.12, -0.33);
   body.add(hood);
   const cape = new T.PlaneGeometry(1.02, 1.3, 5, 6);
   const rest = cape.attributes.position.array.slice();
@@ -441,7 +446,7 @@ function wanderer() {
   return {
     scene, camera, hero: true, body, legs,
     palette: [0x140a1c, 0x20243a, 0x2a2a4a, 0x3a3f66, 0x6a7498, 0x9aa8c8, 0xe8f0ff, 0x5a3a2a, 0x9a6a3a, 0xd79a2b, 0x6a1024, 0xa01830, 0xd42a40, 0xff6a60, 0x21e6ff],
-    // pose: 'stand' | 'air'
+    // pose: 'stand' | 'air' | 'walk'
     update(t, pose = 'stand') {
       const air = pose === 'air';
       const position = cape.attributes.position;
@@ -459,8 +464,19 @@ function wanderer() {
       legs[0].rotation.x = air ? 0.7 : 0;
       legs[1].rotation.x = air ? -0.4 : 0;
       arms.forEach((arm, i) => { arm.rotation.z = (i ? 1 : -1) * (air ? 1.1 : 0.12 + Math.sin(t * 2) * 0.02); });
+      if (pose !== 'walk') return;
+      const step = Math.sin(t * WALK_SPEED);
+      legs.forEach((leg, i) => { leg.rotation.x = (i ? -1 : 1) * step * 0.65; });
+      arms.forEach((arm, i) => { arm.rotation.x = (i ? 1 : -1) * step * 0.4; });
+      body.position.y = Math.abs(step) * -0.05;
+      hood.rotation.y = 0;
     }
   };
+}
+
+export function buildHero(three) {
+  T = three;
+  return wanderer();
 }
 
 export function buildPlanes(three) {

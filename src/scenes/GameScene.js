@@ -27,8 +27,10 @@ import { ExperienceSystem } from '../systems/ExperienceSystem.js';
 import { EXPERIENCE_CONFIG } from '../config/experience.js';
 import { getMonsterExperience } from '../config/monsterExperience.js';
 import { MobilityEffects } from '../ui/MobilityEffects.js';
+import { captureHero, restoreHero, restoreResources } from '../systems/heroState.js';
 import { showExperienceGain, showLevelUp } from '../ui/ExperienceEffects.js';
 
+const AUTOSAVE = 5000;
 const DIRECTIONS = ['e', 'se', 's', 'sw', 'w', 'nw', 'n', 'ne'];
 
 export class GameScene extends Phaser.Scene {
@@ -74,9 +76,16 @@ export class GameScene extends Phaser.Scene {
     this.dropGenerator = new DropGenerator(this);
     this.dropMultiplier = 50; // teste: na regra real o comum quase não solta
     this.ground = new GroundItemSystem(this, this.player, walls, (drop) => this.collect(drop));
-    const weapon = generateItem({ monsterLevel: 1, force: { baseId: STARTER_WEAPON, rarity: 'normal' } });
-    this.inventory.add(weapon);
-    this.equipment.equip(weapon);
+    this.save = this.registry.get('save');
+    this.slot = this.save?.slots[this.registry.get('slot')] ?? null;
+    this.loaded = false; // só grava depois de ler tudo, árvore inclusive
+    this.sinceSave = 0;
+    if (this.slot?.hero) restoreHero(this, this.slot.hero);
+    else {
+      const weapon = generateItem({ monsterLevel: 1, force: { baseId: STARTER_WEAPON, rarity: 'normal' } });
+      this.inventory.add(weapon);
+      this.equipment.equip(weapon);
+    }
     this.attacks = new AttackSystem({ stats: this.player.stats, equipment: this.equipment });
     this.combatEffects = new CombatEffects(this);
 
@@ -108,6 +117,42 @@ export class GameScene extends Phaser.Scene {
       }, (result) => this.combatEffects.defended(this.player, result)
     );
     this.scene.launch('UI');
+    this.watchSave();
+  }
+
+  // Chamado pela UIScene, onde mora a árvore
+  finishLoading(treePanel) {
+    this.treePanel = treePanel;
+    if (this.slot?.hero) {
+      treePanel.load(this.slot.hero.tree);
+      restoreResources(this, this.slot.hero);
+    }
+    this.loaded = true;
+    this.saveNow();
+  }
+
+  // Grava de tempos em tempos, ao abrir e fechar painel e ao sair do navegador
+  watchSave() {
+    const save = () => this.saveNow();
+    const hidden = () => { if (document.hidden) save(); };
+    this.events.on('pause', save);
+    this.events.on('resume', save);
+    document.addEventListener('visibilitychange', hidden);
+    window.addEventListener('pagehide', save);
+    this.events.once('shutdown', () => {
+      this.events.off('pause', save);
+      this.events.off('resume', save);
+      document.removeEventListener('visibilitychange', hidden);
+      window.removeEventListener('pagehide', save);
+      this.loaded = false;
+    });
+  }
+
+  saveNow() {
+    if (!this.loaded || !this.slot) return;
+    this.sinceSave = 0;
+    const hero = captureHero(this, this.treePanel.tree);
+    this.save.update(this.registry.get('slot'), { hero, level: hero.level });
   }
 
   update(time, delta) {
@@ -122,6 +167,8 @@ export class GameScene extends Phaser.Scene {
     if (!this.mobility.isStunned) this.skillSystem.update(delta); // caído não ataca
     this.combatSystem.update(delta);
     this.ground.update(delta);
+    if (this.slot) this.slot.playedMs += delta;
+    if ((this.sinceSave += delta) >= AUTOSAVE) this.saveNow();
   }
 
   onEnemyKilled(enemy) {
@@ -130,6 +177,7 @@ export class GameScene extends Phaser.Scene {
       level: type.level, category: type.category,
       rarityPercent: this.player.stats.sum('itemRarity'), chanceMultiplier: this.dropMultiplier
     }));
+    if (this.slot) this.slot.kills++;
     this.gainExperience(enemy);
   }
 

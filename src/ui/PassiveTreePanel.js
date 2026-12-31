@@ -94,6 +94,12 @@ export class PassiveTreePanel {
     this.buildStatic();
   }
 
+  // Árvore vinda do save
+  load(entries) {
+    this.tree.load(entries);
+    this.changed();
+  }
+
   freePoints() { return getPassivePoints(this.player.stats.level) - this.tree.used; }
 
   // ---- Toque ----

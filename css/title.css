@@ -4,3 +4,5 @@
 .title-screen.leaving { background: #fff; pointer-events: none; animation: title-leave .45s ease-out forwards; }
 .title-screen.leaving canvas { visibility: hidden; }
 @keyframes title-leave { to { opacity: 0; } }
+.save-screen { z-index: 19; background: #050507; }
+.save-screen.fading { pointer-events: none; opacity: 0; transition: opacity .3s; }

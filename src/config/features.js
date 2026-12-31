@@ -13,7 +13,7 @@ export const SYSTEM_FEATURES = Object.freeze({
   ExperienceSystem: true,
   StageProgressionSystem: false,
   GameModeSystem: false,
-  SaveSystem: false,
+  SaveSystem: true,
   RunStateSystem: false,
   RewardBankingSystem: false
 });
