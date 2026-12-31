@@ -65,3 +65,7 @@ Regra: uma etapa por vez. O Claude faz, o Carlos testa no celular, e só com o o
 - O Claude é o principal, e o GPT continua ajudando.
 - Antes de mexer: ler a `main` atualizada e esta pasta.
 - Forma de trabalhar pedida pelo Carlos: plano na conversa → ele aprova → plano por escrito aqui → conversa → só então aplica.
+
+## Listas de apoio
+
+- `../suportes-poe1.md`: suportes do PoE 1 por atributo, que o Carlos está vendo uma por uma para definir as **passivas** da árvore. A coluna "Virou" mostra onde parou.
