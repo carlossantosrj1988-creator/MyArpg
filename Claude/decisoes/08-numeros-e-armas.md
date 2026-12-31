@@ -113,10 +113,29 @@ Crítico (+4 pontos em cada uma) e velocidade 1 em todas **[DECIDIDO]** pelo Car
 
 - **[TESTE]** Afixos de cajado valem de 2 a 2,5 vezes os de uma mão. Como ele ocupa dois espaços e tem só 2 prefixos e 2 sufixos, o dobro apenas empata com duas armas de uma mão.
 
-### Outras, só os nomes **[TESTE]**
+### Pistolas (1 mão, projétil)
 
-- **Pistola:** Garrucha, Revólver, Pistola de Pregos, Pistola de Choque, Pistola a Laser
-- **Rifle:** Espingarda, Rifle de Caça, Rifle de Assalto, Canhão Elétrico, Rifle a Laser
+**[DECIDIDO]** Aprovadas pelo Carlos.
+
+| Base | Dano | Crítico | Por seg. |
+|---|---:|---:|---:|
+| Garrucha | 1–3 | 1,5% | 1,6 |
+| Revólver | 2–5 | 1,5% | 1,6 |
+| Pistola de Pregos | 6–10 | 1,5% | 1,6 |
+| Pistola de Choque | 12–19 | 2% | 1,6 |
+| Pistola a Laser | 19–29 | 2% | 1,6 |
+
+### Rifles (2 mãos, projétil)
+
+**[DECIDIDO]** Aprovados pelo Carlos. "Rifle de Assalto" virou "Rifle de Precisão", porque atira devagar.
+
+| Base | Dano | Crítico | Por seg. |
+|---|---:|---:|---:|
+| Espingarda | 4–10 | 2% | 0,8 |
+| Rifle de Caça | 6–15 | 2% | 0,8 |
+| Rifle de Precisão | 14–36 | 2% | 0,8 |
+| Canhão Elétrico | 28–67 | 2,5% | 0,8 |
+| Rifle a Laser | 42–103 | 2,5% | 0,8 |
 
 ## Famílias de armadura
 
