@@ -12,5 +12,10 @@
 ## Abertura
 
 - **[DECIDIDO]** Estilo arcade: ficha, "INSIRA A FICHA" e crédito (`01-jogo-e-telas.md`).
-- **[TESTE]** Céu rachado em portais, cada um mostrando um plano. O & é o portal principal, com uma espada atravessada. "DIMENSÕES" em pedra e "PLANOS" em neon.
-- **[PENDENTE]** Estilo do desenho e se o jogo é pensado para o celular deitado.
+- **[DECIDIDO]** Tela limpa, com o logo pequeno. A primeira versão ficou poluída.
+- **[DECIDIDO]** Logo em **escada**: "Dimensões" em cima à esquerda, "&" no meio, "Planos" embaixo à direita. **Sem espada no &**, porque entrega a piada.
+- **[DECIDIDO]** Vários planos aparecem na tela, simbolizando as fases. O Carlos pediu um **cemitério eterno**, um no clima de **Star Wars** e um no clima de **GTA** (tudo com desenho nosso).
+- **[TESTE]** Seis janelas inclinadas, lado a lado: reino medieval, cemitério eterno, guerra espacial, cidade do crime, vila do queijo (Orvalho) e cidade neon. Os planos vão trocando.
+- **[TESTE]** "DIMENSÕES" em pedra e "PLANOS" em neon falhando. O herói, pequeno, olha para as janelas. Ao tocar, a ficha cai, uma janela racha e puxa o herói para dentro.
+- **[TESTE]** Mais tarde: planos por onde o jogador já passou aparecem destruídos.
+- **[PENDENTE]** Confirmar o estilo desenhado (e não pixel) e o jogo deitado.
