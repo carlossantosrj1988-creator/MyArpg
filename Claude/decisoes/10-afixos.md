@@ -290,8 +290,8 @@ Máximos **[DECIDIDO]** pelo Carlos, com um nível por tier. O ilv de cada tier 
 | % de velocidade de regeneração (Vida ou Mana) | — | — | 8–12 | 13–18 | 19–25 |
 | % de **recarga** do Escudo (encurta a espera de 5 s) | — | — | 10–15 | 16–22 | 23–30 |
 | % de **recuperação** do Escudo (enche mais rápido que 10% por segundo) | — | — | 10–15 | 16–22 | 23–30 |
-| % de velocidade de movimento nas pernas | 4–6 | 7–10 | 11–15 | 16–20 | 21–25 |
-| % de velocidade de movimento no escudo DES + INT | 2–3 | 4–5 | 6–8 | 9–11 | 12–15 |
+| % de velocidade de movimento nas pernas (teto de 35 **[DECIDIDO]**) | 5–9 | 10–15 | 16–22 | 23–29 | 30–35 |
+| % de velocidade de movimento no escudo DES + INT (teto de 10 **[DECIDIDO]**) | 1–2 | 3–4 | 5–6 | 7–8 | 9–10 |
 | % de evasão corpo a corpo, projétil ou área | — | 3–4 | 5–6 | 7–9 | 10–12 |
 | % de bloqueio da própria peça | — | 10–15 | 16–22 | 23–30 | 31–40 |
 | % de velocidade de projétil | — | 8–12 | 13–18 | 19–25 | 26–34 |
