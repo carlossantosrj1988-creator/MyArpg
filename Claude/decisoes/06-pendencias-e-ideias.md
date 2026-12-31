@@ -30,7 +30,7 @@ Não inventar resposta para nada desta lista. Perguntar ao Carlos, uma coisa por
 | Drops exclusivos dos únicos | depois |
 | XP dos bosses | depois |
 | Mecânica definitiva de vidas extras e do Continue | depois |
-| História e cenário | depois |
+| Final da fase 40, nome dos viajantes de planos e textos das fases (ver `07-historia.md`) | depois |
 
 ## Ideias guardadas
 

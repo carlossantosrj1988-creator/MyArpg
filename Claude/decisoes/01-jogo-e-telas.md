@@ -6,7 +6,7 @@
 - **[DECIDIDO]** Futurista, cyberpunk e bem animado, em vez de sombrio. Ação no estilo Vampire Survivors e The Duel.
 - **[DECIDIDO]** Nomes e textos do jogo em português.
 - **[DECIDIDO]** O jogo é "meio uma heist" (um assalto): entrou na fase, só sai quando termina. Se perder, já era. Vida extra e Continue ajudam.
-- **[PENDENTE]** História e cenário.
+- História e cenário: ver `07-historia.md`.
 
 ## Caminho das telas
 

@@ -140,3 +140,8 @@ Testado em navegador com toque simulado (dano, morte, três reinícios, joystick
 - O HUD some quando a árvore, a escolha de mobilidade ou o Game Over abrem, porque esses são desenhados no canvas.
 - Só visual: regras de poção, escudo e mobilidade não mudaram. ITENS continua desativado, e o botão de movimento ainda não executa o movimento.
 - Testado no Chrome com toque simulado (800x360 e 360x740), inclusive poção com o joystick pressionado. Falta validar no celular do Carlos.
+
+## Atualização 23: história registrada (30/12/2026)
+
+- Nova `Claude/decisoes/07-historia.md`, com a história contada pelo Carlos e Orvalho como modelo de tom. Contém o segredo do Game Over: nada no jogo pode entregar antes.
+- Só texto: nenhum arquivo do jogo mudou.

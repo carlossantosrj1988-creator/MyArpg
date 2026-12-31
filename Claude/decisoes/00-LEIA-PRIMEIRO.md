@@ -18,6 +18,7 @@ Registro da conversa entre o Carlos e o Claude em 30/12/2026.
 4. `04-monstros.md`: grupos, modificadores e força
 5. `05-drops-itens-e-moedas.md`: sorteio, equipamentos e currency
 6. `06-pendencias-e-ideias.md`: o que falta decidir e o que fica para depois
+7. `07-historia.md`: a história (**contém o segredo do jogo**)
 
 ## O que mudou em relação aos textos antigos
 
