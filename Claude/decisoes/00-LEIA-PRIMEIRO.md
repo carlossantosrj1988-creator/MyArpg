@@ -19,7 +19,8 @@ Registro da conversa entre o Carlos e o Claude em 30/12/2026.
 5. `05-drops-itens-e-moedas.md`: sorteio, equipamentos e currency
 6. `06-pendencias-e-ideias.md`: o que falta decidir e o que fica para depois
 7. `07-historia.md`: a história (**contém o segredo do jogo**)
-8. `08-numeros-e-armas.md`: base e extremo de cada recurso, conta do DPS e lista de armas
+8. `08-numeros-e-armas.md`: números de referência, DPS, crítico, 30 armas e 120 armaduras
+9. `09-acessorios.md`: anéis, amuletos e cintos
 
 ## O que mudou em relação aos textos antigos
 
