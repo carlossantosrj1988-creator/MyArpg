@@ -6,12 +6,12 @@ Item raro tem até 2 prefixos e 2 sufixos (`05-drops-itens-e-moedas.md`). Primei
 
 - **[DECIDIDO]** Não existe leech (roubo de vida em % do dano). No lugar dele há **Vida ao acertar** e **Mana ao acertar**, com valor fixo. São afixos **raros**.
 - **[DECIDIDO]** Não há afixo de poção (`09-acessorios.md`).
-- **[DECIDIDO]** Existe afixo de + Aura fixo em itens. **[PENDENTE]** em quais.
+- **[DECIDIDO]** Existe afixo de + Aura fixo em itens: peitoral, amuleto e cajado (**[TESTE]**). O cetro dá pelo implícito.
 - **[DECIDIDO]** + dano crítico flat como afixo está na **faca** e no **cajado**. Nas outras armas fica só nos implícitos.
 
 ## Espada
 
-**[DECIDIDO]** Lista revisada pelo Carlos. Valores e pesos: **[PENDENTE]**.
+**[DECIDIDO]** Lista revisada pelo Carlos. Valores e pesos no fim deste arquivo.
 
 | Prefixos | Sufixos |
 |---|---|
@@ -310,3 +310,11 @@ Máximos **[DECIDIDO]** pelo Carlos, com um nível por tier. O ilv de cada tier 
 | Projétil adicional na pistola | — | — | — | +1 | +1 |
 | Projétil adicional no rifle | — | — | — | +1 | +2 |
 | % de Defesa, Evasão ou Escudo total no amuleto | — | 5–8 | 9–13 | 14–19 | 20–26 |
+
+## No código
+
+Os dados estão em `src/config/items/` (`bases.js`, `armourRows.js`, `affixes.js`, `dropWeights.js`, `statLabels.js`), em `currency.js` e em `phaseStones.js`, conferidos por `tests/item-data.test.js`. **Ainda nada gera item no jogo.** Ajustes feitos ao passar para o código, todos **[TESTE]**:
+
+- Armadura mista: + Defesa, + Evasão e + Escudo têm peso 50 cada, para os dois juntos valerem um.
+- Afixos que começam no ilv 11 perderam o T5 da tabela (ex.: resistência a caos e % da defesa da peça).
+- **[PENDENTE]** Requisito de atributo das bases: só as espadas têm.

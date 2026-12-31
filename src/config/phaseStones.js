@@ -1,16 +1,30 @@
-// Regras de Pedras de Fase confirmadas. Nenhuma tabela probabilística foi inventada.
+// Regras de Pedras de Fase confirmadas. Fonte: Claude/decisoes/03-modos-fases-e-pedras.md.
 export const PHASE_STONES_ENABLED = false;
 export const MONSTER_LEVEL_CAP = 100;
 
-export const PHASE_STONE_DROP_START_LEVEL = Object.freeze({
-  1: 5, 2: 7, 3: 9, 4: 11, 5: 13, 6: 15
-});
+export const PHASE_STONE_MAX_TIER = 20;
 
-// Retiradas explicitamente confirmadas; níveis posteriores aguardam validação da tabela.
-export const PHASE_STONE_REMOVALS = Object.freeze({
-  13: [1],
-  15: [2]
-});
+// Peso de cada tipo de pedra e nível do monstro em que começa a cair.
+export const STONE_TYPES = Object.freeze([
+  Object.freeze({ id: 'phase', name: 'Pedra de Fase', weight: 60, level: 5 }),
+  Object.freeze({ id: 'survival', name: 'Pedra de Sobrevivência', weight: 20, level: 5 }),
+  Object.freeze({ id: 'infinite', name: 'Pedra do Infinito', weight: 12, level: 20 }),
+  Object.freeze({ id: 'boss', name: 'Pedra de Chefe', weight: 8, level: 30 })
+]);
+
+// T1 no nível 5 e um tier novo a cada 4 níveis.
+export const getPhaseStoneStartLevel = (tier) => 5 + 4 * (tier - 1);
+
+// Chance (%) de cada tier: 70 do atual e 30 dos três abaixo, do mais fraco ao mais forte.
+export function getPhaseStoneTierWeights(monsterLevel) {
+  if (!Number.isInteger(monsterLevel) || monsterLevel < 1) throw new RangeError('Nível de referência inválido.');
+  const current = Math.min(PHASE_STONE_MAX_TIER, Math.floor((monsterLevel - 5) / 4) + 1);
+  if (current < 1) return {};
+  if (current === 1) return { 1: 100 };
+  const lower = current === 2 ? { 1: 30 } : current === 3 ? { 1: 19, 2: 11 }
+    : { [current - 3]: 15, [current - 2]: 9, [current - 1]: 6 };
+  return { ...lower, [current]: 70 };
+}
 
 export const LOWER_TIER_DROP_BONUSES = Object.freeze({
   1: [],
@@ -20,21 +34,6 @@ export const LOWER_TIER_DROP_BONUSES = Object.freeze({
   5: [2, 3, 4],
   6: [3, 4, 5]
 });
-
-export function getPhaseStoneTierAvailability(dropLevel) {
-  if (!Number.isInteger(dropLevel) || dropLevel < 1) throw new RangeError('Nível de referência inválido.');
-  const availableTiers = Object.entries(PHASE_STONE_DROP_START_LEVEL)
-    .filter(([, start]) => dropLevel >= start)
-    .map(([tier]) => Number(tier));
-  const removedTiers = Object.entries(PHASE_STONE_REMOVALS)
-    .filter(([level]) => dropLevel >= Number(level))
-    .flatMap(([, tiers]) => tiers);
-  return {
-    availableTiers: availableTiers.filter((tier) => !removedTiers.includes(tier)),
-    removedTiers,
-    sourceLevelSemanticsConfirmed: false
-  };
-}
 
 export function getLowerTierBonusTargets(usedTier) {
   const tiers = LOWER_TIER_DROP_BONUSES[usedTier];
@@ -68,5 +67,5 @@ export function getPhaseMonsterLevel(phaseDifficulty, stoneTier = 0) {
 // Resumo para os demais módulos; lê as regras acima, sem repetir valores.
 export const PHASE_STONE_CONFIG = Object.freeze({
   enabled: PHASE_STONES_ENABLED,
-  tiers: Object.freeze(Object.keys(PHASE_STONE_DROP_START_LEVEL).map(Number))
+  tiers: Object.freeze(Array.from({ length: PHASE_STONE_MAX_TIER }, (_, index) => index + 1))
 });

@@ -174,3 +174,11 @@ Testado em navegador com toque simulado (dano, morte, três reinícios, joystick
 ## Atualização 28: Defesa por Força volta a 0,1 (30/12/2026)
 
 - **Já tem efeito no Status.** Cada 10 de FOR dá +0,1 de Defesa (era 0,2), por decisão do Carlos. A Defesa ainda não está ligada ao combate.
+
+## 31/12/2026: dados dos itens no código
+
+- Todas as bases (35 armas, 120 armaduras, 30 escudos, 13 anéis, 13 amuletos, 5 cintos), afixos, tiers, pesos, moedas e tipos de pedra viraram tabelas em `src/config/`. Fonte: `Claude/decisoes/`.
+- Nada muda na tela: os sistemas de item e de drop seguem desligados.
+- `phaseStones.js` passou a usar T1 a T20 com a regra 70/30; a tabela antiga, de 6 tiers, saiu.
+- Próximo: gerador de itens; depois, a tela Itens.
+

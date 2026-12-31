@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { buildExperienceCurve, getExperienceRequired, getTotalExperienceToLevel } from '../src/config/progression.js';
 import { getMonsterExperience } from '../src/config/monsterExperience.js';
 import { getPhaseBaseDropRange, calculateDropRange, getEquipmentRarityUpgradeChance, getGuaranteedLevelPromotions } from '../src/config/dropRules.js';
-import { getPhaseStoneCombinedTier, getPhaseStoneTierAvailability, getPhaseMonsterLevel } from '../src/config/phaseStones.js';
+import { getPhaseStoneCombinedTier, getPhaseStoneTierWeights, getPhaseStoneStartLevel, getPhaseMonsterLevel } from '../src/config/phaseStones.js';
 import { ExperienceSystem } from '../src/systems/ExperienceSystem.js';
 import { DropGenerationPipeline } from '../src/systems/DropGenerationPipeline.js';
 
@@ -56,7 +56,10 @@ test('promoções parciais não inventam encadeamento', () => {
 
 test('Pedras de Fase preservam combinação garantida e pendências de teto', () => {
   assert.equal(getPhaseStoneCombinedTier([3, 3, 3]), 4);
-  assert.deepEqual(getPhaseStoneTierAvailability(13).availableTiers, [2, 3, 4, 5]);
+  assert.deepEqual([1, 5, 10, 15, 19, 20].map(getPhaseStoneStartLevel), [5, 21, 41, 61, 77, 81]);
+  assert.deepEqual(getPhaseStoneTierWeights(4), {});
+  assert.deepEqual(getPhaseStoneTierWeights(17), { 1: 15, 2: 9, 3: 6, 4: 70 });
+  assert.equal(getPhaseStoneTierWeights(100)[20], 70);
   assert.deepEqual(getPhaseMonsterLevel(99, 3), {
     requestedLevel: 102, cappedLevel: 100, exceedsCap: true, overCapPolicyConfirmed: false
   });
