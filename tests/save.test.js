@@ -29,27 +29,26 @@ const makeGame = () => {
   };
 };
 
-test('NOVO JOGO cria baú vazio e NOVO JOGO + usa o baú que já existe', () => {
+test('três registros, e o quarto não cabe', () => {
   const save = new SaveSystem(storage());
-  assert.equal(save.create({ keepChest: true }), -1); // ainda não há baú
-  assert.equal(save.create(), 0);
-  assert.equal(save.create(), 1);
-  assert.notEqual(save.slots[0].chest, save.slots[1].chest);
-  save.use(0);
-  assert.equal(save.create({ keepChest: true }), 2);
-  assert.equal(save.slots[2].chest, save.slots[0].chest);
-  assert.equal(save.create(), -1); // cheio
+  assert.deepEqual([save.create(), save.create(), save.create(), save.create()], [0, 1, 2, -1]);
 });
 
-test('apagar o personagem mantém o baú para o NOVO JOGO +', () => {
-  const save = new SaveSystem(storage());
+test('o baú é um só: apagar um personagem não mexe nele', () => {
+  const disk = storage();
+  const save = new SaveSystem(disk);
   save.create();
-  const { chest } = save.slots[0];
-  save.data.chests[chest].push({ teste: true });
+  save.data.chest.push({ teste: true });
   save.erase(0);
-  assert.equal(save.slots[0], null);
-  save.create({ keepChest: true });
-  assert.deepEqual(save.data.chests[save.slots[0].chest], [{ teste: true }]);
+  save.create();
+  assert.deepEqual(new SaveSystem(disk).data.chest, [{ teste: true }]);
+});
+
+test('save da versão 1 continua valendo, com os baús juntos', () => {
+  const old = { version: 1, slots: [{ chest: '1', level: 9 }, null, null], chests: { 1: ['a'], 2: ['b'] }, lastChest: '1', nextChest: 3 };
+  const save = new SaveSystem(storage({ [SAVE_KEY]: JSON.stringify(old) }));
+  assert.equal(save.slots[0].level, 9);
+  assert.deepEqual(save.data.chest, ['a', 'b']);
 });
 
 test('o progresso volta ao abrir de novo', () => {

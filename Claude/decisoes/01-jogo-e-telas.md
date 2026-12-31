@@ -14,9 +14,9 @@
 2. **Tela de save.** **[DECIDIDO]** Vem depois da ficha e antes da seleção de personagem.
    - Homenagem declarada à tela de save / new game do **Chrono Trigger**: espaços de save um embaixo do outro e um de NOVO JOGO. A arte e os textos são nossos.
    - **[DECIDIDO]** É a única tela **sem música** e a única **menos colorida**, com traços cinzas. O contraste com o resto do jogo é de propósito.
-   - **[DECIDIDO]** O Carlos quer as ideias daquela tela: NOVO JOGO e NOVO JOGO + em cima, espaços numerados com o nome do lugar no meio, e os detalhes do espaço escolhido embaixo.
+   - **[DECIDIDO]** O Carlos quer as ideias daquela tela: NOVO JOGO em cima, espaços numerados com o nome do lugar no meio, e os detalhes do espaço escolhido embaixo.
    - Homenagem na organização e no clima, sem copiar o desenho: moldura, letra, textura e cursor são nossos (o Carlos pode publicar o jogo).
-   - **[DECIDIDO]** NOVO JOGO começa do zero, com baú vazio. NOVO JOGO + cria um personagem no nível 1 que usa o baú que já existe (o do último registro usado).
+   - **[DECIDIDO]** Sem NOVO JOGO + (o Carlos viu e tirou). Só NOVO JOGO, que cria um personagem no nível 1. O baú é **um só para todos os registros**, como na primeira ideia dele.
    - Espaço com personagem mostra o bonequinho dele e o registro. Tocar nele entra no jogo com ele.
    - NOVO JOGO leva à seleção de personagem.
    - O progresso fica gravado dentro do jogo, como o baú, que continua lá quando vem uma conta nova. Esta tela é a porta de entrada.

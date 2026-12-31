@@ -24,9 +24,9 @@ export class SaveScreen {
     this.sound = new ArcadeSound();
     this.lastFrame = 0;
     this.erasing = false;
-    const { slots } = save;
-    const recent = slots.findIndex((slot) => slot && slot.chest === save.data.lastChest);
-    this.selected = recent >= 0 ? recent + 2 : save.hasChest ? 1 : 0; // 0 e 1 = os dois NOVO JOGO
+    const { last } = save.data;
+    // 0 = NOVO JOGO; de 1 em diante, os registros
+    this.selected = 1 + (last ?? save.slots.findIndex(Boolean));
 
     this.root = document.createElement('div');
     this.root.className = 'title-screen save-screen';
@@ -71,13 +71,12 @@ export class SaveScreen {
     const total = h * 4 + gap * 5 + details + 14;
     const x = Math.round((width - w) / 2) + 3;
     const y = Math.max(3, Math.round((height - total) / 2));
-    const half = Math.floor((w - 3) / 2) - 4;
     const line = (i) => y + i * (h + gap) + (i ? gap : 0);
     const figure = Math.round(w * 0.36);
     this.layout = {
       width, height, h,
       rows: [
-        { x, y, w: half, h }, { x: x + half + 3, y, w: w - half - 3, h },
+        { x, y, w, h },
         ...this.save.slots.map((_, i) => ({ x, y: line(i + 1), w, h }))
       ],
       figure: { x, y: line(4) + gap, w: figure, h: details },
@@ -92,7 +91,7 @@ export class SaveScreen {
     this.layout.no = { x: d.x + Math.round(d.w / 2) + 4, y: by, w: 34, h: 15 };
   }
 
-  get slot() { return this.selected > 1 ? this.save.slots[this.selected - 2] : null; }
+  get slot() { return this.save.slots[this.selected - 1] ?? null; }
 
   touch(x, y) {
     if (this.leaving !== undefined) return;
@@ -102,8 +101,8 @@ export class SaveScreen {
     if (this.slot) {
       if (this.erasing) {
         if (inside(this.layout.yes, 4)) {
-          this.save.erase(this.selected - 2);
-          this.selected = 1;
+          this.save.erase(this.selected - 1);
+          this.selected = 0;
         } else if (!inside(this.layout.no, 4)) return;
         this.erasing = false;
         this.describe();
@@ -117,8 +116,7 @@ export class SaveScreen {
 
   // Por que não dá para usar a linha escolhida. Vazio = dá.
   get problem() {
-    if (this.selected > 1) return this.slot ? '' : 'VAZIO';
-    if (this.selected === 1 && !this.save.hasChest) return 'SEM BAÚ AINDA';
+    if (this.selected) return this.slot ? '' : 'VAZIO';
     return this.save.freeSlot < 0 ? 'APAGUE UM ANTES' : '';
   }
 
@@ -130,8 +128,8 @@ export class SaveScreen {
       return;
     }
     if (this.problem) { this.refusedAt = this.time; return; }
-    if (row > 1) this.save.use(row - 2);
-    this.target = row > 1 ? row - 2 : this.save.create({ keepChest: row === 1 });
+    if (row) this.save.use(row - 1);
+    this.target = row ? row - 1 : this.save.create();
     if (this.target < 0) return;
     this.leaving = this.time;
     this.sound.start();
@@ -141,7 +139,7 @@ export class SaveScreen {
   // Para leitor de tela: o canvas não tem texto de verdade
   describe() {
     const { slot } = this;
-    const name = ['Novo jogo', 'Novo jogo mais'][this.selected] ?? `Registro ${this.selected - 1}: ${slot ? `${slot.place}, nível ${slot.level}` : 'vazio'}`;
+    const name = this.selected ? `Registro ${this.selected}: ${slot ? `${slot.place}, nível ${slot.level}` : 'vazio'}` : 'Novo jogo';
     this.root.setAttribute('aria-label', `Tela de save. ${name}. Toque de novo para entrar.`);
   }
 
@@ -163,18 +161,17 @@ export class SaveScreen {
 
     rows.forEach((row, i) => {
       const look = i === this.selected ? ON : OFF;
-      if (i < 2) {
+      if (!i) {
         this.panel(row, look);
-        const usable = i === 0 || this.save.hasChest;
-        this.center(['NOVO JOGO', 'NOVO JOGO +'][i], row, usable ? look.text : FAINT);
+        this.center('NOVO JOGO', row, look.text);
         return;
       }
-      const slot = this.save.slots[i - 2];
+      const slot = this.save.slots[i - 1];
       const number = { ...row, w: 26 };
       const name = { ...row, x: row.x + 25, w: row.w - 25 };
       this.panel(number, look);
       this.panel(name, look);
-      this.center(String(i - 1), number, look.text);
+      this.center(String(i), number, look.text);
       this.center(slot?.place ?? 'VAZIO', name, slot ? look.text : FAINT);
     });
 
@@ -197,8 +194,8 @@ export class SaveScreen {
   drawDetails(t) {
     const { layout: { details, figure, erase, yes, no }, slot } = this;
     if (!slot) {
-      const text = this.selected > 1 ? ['SEM REGISTRO'] : this.selected ? ['OUTRO HERÓI', 'MESMO BAÚ'] : ['TUDO', 'DO ZERO'];
-      text.forEach((line, i) => this.text(line, details.x + Math.round((details.w - textWidth(line)) / 2), details.y + Math.round(details.h / 2) - 4 + Math.round((i - (text.length - 1) / 2) * 14), this.selected > 1 ? FAINT : OFF.text));
+      const text = this.selected ? ['SEM REGISTRO'] : ['PERSONAGEM', 'NOVO'];
+      text.forEach((line, i) => this.text(line, details.x + Math.round((details.w - textWidth(line)) / 2), details.y + Math.round(details.h / 2) - 4 + Math.round((i - (text.length - 1) / 2) * 14), this.selected ? FAINT : OFF.text));
       return;
     }
     if (this.walk) {

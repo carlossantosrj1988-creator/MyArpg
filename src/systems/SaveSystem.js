@@ -1,12 +1,19 @@
-// Guarda o progresso no aparelho: três registros e os baús.
-// Um baú pode servir a mais de um registro: NOVO JOGO cria um vazio; NOVO JOGO + usa o último usado.
+// Guarda o progresso no aparelho: três registros e um baú só, de todos eles.
+// O baú não pertence a personagem nenhum: quem chega depois encontra tudo lá.
 export const SAVE_KEY = 'dimensoes-e-planos';
-export const SAVE_VERSION = 1;
+export const SAVE_VERSION = 2;
 export const SLOT_COUNT = 3;
 
-const empty = () => ({ version: SAVE_VERSION, slots: Array(SLOT_COUNT).fill(null), chests: {}, lastChest: null, nextChest: 1 });
-const valid = (data) => data?.version === SAVE_VERSION && Array.isArray(data.slots) && data.slots.length === SLOT_COUNT &&
-  data.slots.every((slot) => slot === null || (typeof slot === 'object' && slot.chest in (data.chests ?? {})));
+const empty = () => ({ version: SAVE_VERSION, slots: Array(SLOT_COUNT).fill(null), chest: [], last: null });
+const valid = (data) => data?.version === SAVE_VERSION && Array.isArray(data.chest) && Array.isArray(data.slots) &&
+  data.slots.length === SLOT_COUNT && data.slots.every((slot) => slot === null || typeof slot === 'object');
+
+// Versão 1 tinha um baú por NOVO JOGO: junta todos num só
+function upgrade(data) {
+  if (data?.version !== 1) return data;
+  const { chests, lastChest, nextChest, ...rest } = data;
+  return { ...rest, version: 2, chest: Object.values(chests ?? {}).flat(), last: null };
+}
 
 export class SaveSystem {
   // adapter: algo como o localStorage. Sem ele, o progresso dura só enquanto o jogo está aberto.
@@ -29,7 +36,7 @@ export class SaveSystem {
     try { text = this.adapter.getItem(SAVE_KEY); } catch { this.working = false; }
     if (!text) return empty();
     try {
-      const data = JSON.parse(text);
+      const data = upgrade(JSON.parse(text));
       if (valid(data)) return data;
     } catch { /* estragado: tratado abaixo */ }
     // Não apaga o que não entende: guarda uma cópia antes de começar outro
@@ -48,25 +55,19 @@ export class SaveSystem {
 
   get slots() { return this.data.slots; }
   get freeSlot() { return this.slots.indexOf(null); }
-  get hasChest() { return this.data.lastChest !== null; }
 
-  // Devolve o número do registro criado, ou -1 se não houver espaço (ou baú, no caso do +).
-  create({ keepChest = false } = {}) {
+  // Devolve o número do registro criado, ou -1 se não houver espaço.
+  create() {
     const index = this.freeSlot;
-    if (index < 0 || (keepChest && !this.hasChest)) return -1;
-    let chest = this.data.lastChest;
-    if (!keepChest) {
-      chest = String(this.data.nextChest++);
-      this.data.chests[chest] = [];
-    }
-    this.slots[index] = { chest, place: 'ARENA', level: 1, playedMs: 0, kills: 0, hero: null };
+    if (index < 0) return -1;
+    this.slots[index] = { place: 'ARENA', level: 1, playedMs: 0, kills: 0, hero: null };
     this.use(index);
     return index;
   }
 
-  // Marca o registro como o último usado, para o NOVO JOGO + saber qual é o baú.
+  // Lembra o último usado, para a tela de save já abrir nele.
   use(index) {
-    this.data.lastChest = this.slots[index].chest;
+    this.data.last = index;
     this.write();
   }
 
@@ -76,11 +77,11 @@ export class SaveSystem {
     return this.write();
   }
 
-  // O baú fica: é dele que vem o NOVO JOGO +.
+  // Só o personagem sai. O baú fica.
   erase(index) {
     if (!this.slots[index]) return false;
-    this.data.lastChest = this.slots[index].chest;
     this.slots[index] = null;
+    if (this.data.last === index) this.data.last = null;
     return this.write();
   }
 }
