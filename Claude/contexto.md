@@ -295,3 +295,5 @@ Testado em navegador com toque simulado (dano, morte, três reinícios, joystick
 - Tela cheia e deitada automáticas no celular, pausa ao virar em pé (sensor) e jogo instalável na tela inicial.
 
 - App Android: `app/dimensoes-e-planos.apk` (fonte e `montar.sh` em `tools/app-android/`). É uma janela para o site: publicar no site atualiza o jogo; só refazer o APK se o app em si mudar, sempre com a mesma chave (fora do repositório, com o Carlos).
+
+- Atualização dentro do jogo (`src/update/`, `sw.js`, `versao.json`): ao abrir, a cada 3 min e ao voltar para o app, procura versão nova. Só fora da luta aparece NOVA VERSÃO com BAIXAR E REINICIAR ou DEPOIS. Baixa só o que mudou, confere pelo sha do git e troca tudo de uma vez; o save não é tocado. **Publicar = push na `main`, nada mais.** Mudança só em documentos não avisa. Pasta nova usada pelo jogo precisa entrar em `isGameFile`. **Não criar `.nojekyll`**: quem preenche `versao.json` é o Jekyll do Pages.

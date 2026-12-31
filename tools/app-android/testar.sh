@@ -4,6 +4,11 @@ set -ex
 P=br.dimensoes.planos
 foto() { adb exec-out screencap -p > $1.png; { set +x; } 2>/dev/null; echo "FOTO $1 $(base64 -w0 $1.png)"; set -x; }
 [ -n "$SEM_ESPERA" ] || sleep 60 # o site publica junto
+for i in $(seq 1 20); do # o Pages preencheu versao.json com este commit?
+  curl -s "https://carlossantosrj1988-creator.github.io/MyArpg/versao.json?$RANDOM" > versao-no-ar.json; head -c 200 versao-no-ar.json
+  grep -q "${GITHUB_SHA:-versao}" versao-no-ar.json && break; sleep 10
+done
+python3 -c "import json,os; d=json.load(open('versao-no-ar.json')); print('::notice::no ar', d['versao'], len(d['arquivos'])); assert d['versao']==os.environ['GITHUB_SHA'] and '/src/main.js' in d['arquivos']"
 adb install app/dimensoes-e-planos.apk
 adb logcat -c
 adb shell am start -W -n $P/.Jogo
@@ -18,6 +23,7 @@ adb shell am start -W -n $P/.Jogo; sleep 5
 foto volta
 adb shell dumpsys window | grep mCurrentFocus | grep $P
 adb logcat -d | grep -E "CONSOLE|AndroidRuntime" | cut -c1-300 | tail -30 || true
+adb logcat -d | grep -q 'versão guardada'
 ! adb logcat -d | grep -q "FATAL EXCEPTION"
 pip install -q pillow 2>/dev/null || pip install -q --break-system-packages pillow
 set +x

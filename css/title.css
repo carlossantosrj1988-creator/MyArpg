@@ -20,3 +20,8 @@
 .buttons-screen div { position: absolute; pointer-events: auto; }
 .buttons-screen.fading { pointer-events: none; opacity: 0; }
 .hud.editing { z-index: 13; background: #0c0e20; }
+/* Aviso de versão nova: por cima de tudo, menos do "vire o celular" */
+.update-notice { position: absolute; inset: 0; z-index: 50; overflow: hidden; touch-action: none; }
+.update-notice[hidden] { display: none; }
+.update-notice.passing { pointer-events: none; }
+.update-notice canvas { image-rendering: pixelated; }

@@ -2,7 +2,7 @@ name: Testar app Android
 on:
   workflow_dispatch:
   push:
-    paths: ["app/**", "tools/app-android/testar.sh", ".github/workflows/testar-app.yml"]
+    paths: ["app/**", "tools/app-android/testar.sh", "src/update/**", "sw.js", "versao.json", ".github/workflows/testar-app.yml"]
 permissions:
   contents: read
 jobs:

@@ -8,3 +8,4 @@ import { GameOverScene } from './scenes/GameOverScene.js';
 
 const game = new Phaser.Game(createGameConfig([MenuScene, CampScene, GameScene, UIScene, GameOverScene]));
 new RotateNotice(game);
+window.jogo = game; // o aviso de versão nova confere se há luta
