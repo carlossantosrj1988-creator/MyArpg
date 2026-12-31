@@ -221,7 +221,8 @@ O sorteio tem dois passos: primeiro **qual afixo**, pelo peso dele, e depois **q
 
 - Armas de 2 mãos (rifle e cajado): o dobro no + dano e no % de magia.
 - Anel e luvas: uns 40% do + dano da arma.
-- Conferência: Sabre de Plasma puro = 44,8 de DPS. Com + físico, % físico e velocidade T1 perfeitos = uns 141 (3,1 vezes), antes de árvore e suportes.
+- Conferência: Sabre de Plasma puro (29–48) = 53,9 de DPS. Com + físico, % físico e velocidade T1 perfeitos = uns 160 (3 vezes), antes de árvore e suportes.
+- **[TESTE]** A espada é de 2 mãos, mas usa a tabela de 1 mão, porque o ganho dela é na base e porque dá para usar duas com a Keystone.
 - **[DECIDIDO]** O jogo é frenético: a velocidade fica alta. Se o DPS passar do ponto, reduzimos o **dano**, e não a velocidade.
 
 ### Dano crítico (sufixo da faca e do cajado)

@@ -54,17 +54,19 @@
 - **[DECIDIDO]** Nome de item não leva "elétrico" nem "elétrica", porque lembra o elemento. Katana Elétrica virou **Katana de Neon**, Canhão Elétrico virou **Canhão de Trilho**, e a Pistola de Choque virou **Pistola Dupla** (nomes novos do Claude, **[TESTE]**).
 - Nomes de brinquedo ou de coisa da infância **são bem-vindos** (ver "Itens fora de contexto" em `07-historia.md`), desde que o texto não explique nada. Substitui a regra antiga, que evitava esses nomes.
 
-### Espadas (1 mão)
+### Espadas (2 mãos)
+
+**[DECIDIDO]** A espada é **sempre de 2 mãos**. Duas Keystones da árvore mudam isso (ver `02-personagens-e-suportes.md`). O dano base subiu uns 20% para dar a sensação de arma de 2 mãos, com autorização do Carlos; os números novos são **[TESTE]**.
 
 Dano, crítico e velocidade **[DECIDIDO]** pelo Carlos. **[DECIDIDO]** Só a Cavaleiro e a Katana têm implícito. Atributos, frases e o valor da Vida são **[TESTE]**.
 
 | Base | Dano | Crítico | Por seg. | FOR / DES | Implícito |
 |---|---:|---:|---:|---:|---|
-| Espada Enferrujada | 2–4 | 1% | 1,35 | — | — |
-| Espada de Cavaleiro | 3–7 | 1% | 1,3 | 12 / 12 | +5 a 8 de Vida |
-| Lâmina Serrilhada | 8–15 | 1% | 1,3 | 30 / 30 | — |
-| Katana de Neon | 14–25 | 2,5% | 1,5 | 50 / 50 | +1 de bônus de crítico (x2 vira x3) |
-| Sabre de Plasma | 24–40 | 2% | 1,4 | 75 / 75 | — |
+| Espada Enferrujada | 2–5 | 1% | 1,35 | — | — |
+| Espada de Cavaleiro | 4–8 | 1% | 1,3 | 12 / 12 | +5 a 8 de Vida |
+| Lâmina Serrilhada | 10–18 | 1% | 1,3 | 30 / 30 | — |
+| Katana de Neon | 17–30 | 2,5% | 1,5 | 50 / 50 | +1 de bônus de crítico (x2 vira x3) |
+| Sabre de Plasma | 29–48 | 2% | 1,4 | 75 / 75 | — |
 
 - Enferrujada: "Já foi de alguém. Esse alguém também achou que ia dar certo."
 - Cavaleiro: "Jurou proteger os inocentes. Não especificou quais."

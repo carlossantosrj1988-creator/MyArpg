@@ -106,3 +106,10 @@ Regra antiga que continua: no nível 10 o personagem escolhe uma para sempre (ro
 - **[DECIDIDO]** O círculo **não fica desenhado** o tempo todo, mas o jogador precisa ter um jeito claro de ver a área dele. O PoE 1 não tem, e o PoE 2 faz mal.
 - **[DECIDIDO]** Como mostrar: segurar o dedo no personagem mostra o círculo; ele pisca por 2 s ao ligar uma aura ou quando a área muda; a criatura dentro da área tem um brilho nos pés, que apaga quando ela sai.
 - **[PENDENTE]** Tamanho inicial, e o que depende dela (sugestão do Claude: auras só valem para criaturas e inimigos dentro do círculo).
+
+## Keystones de espada
+
+- **[DECIDIDO]** **Espada + escudo:** permite usar escudo com a espada. **Sem penalidade.**
+- **[DECIDIDO]** **Duas espadas:** permite uma espada em cada mão, com a penalidade do PoE 2 (Giant's Blood): requisito de atributo das armas **x3**, e a Vida que vem da Força cai pela **metade**.
+- Exemplo: o Sabre de Plasma pede 75 / 75 e passaria a pedir 225 / 225.
+- **[PENDENTE]** Com duas armas, os golpes alternam entre as mãos (como no PoE) ou as duas batem juntas?
