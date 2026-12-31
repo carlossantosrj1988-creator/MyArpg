@@ -113,6 +113,6 @@ Regra antiga que continua: no nível 10 o personagem escolhe uma para sempre (ro
 - **[DECIDIDO]** **Duas espadas:** permite uma espada em cada mão, com a penalidade do PoE 2 (Giant's Blood): requisito de atributo das armas **x3**, e a Vida que vem da Força cai pela **metade**.
 - Exemplo: o Sabre de Plasma pede 75 / 75 e passaria a pedir 225 / 225.
 - **[DECIDIDO]** Com duas armas (espadas, facas ou pistolas), os golpes **alternam** entre as mãos, como no PoE. Cada golpe usa o dano, o crítico e a velocidade da arma daquela mão.
-- **[DECIDIDO]** Haverá um **suporte** que muda isso: as duas armas **batem juntas**, no mesmo golpe, **somando os valores**. **[TESTE]** Nome "Golpe Gêmeo", com 30% menos velocidade de ataque para não virar obrigatório.
+- **[DECIDIDO]** Haverá um **suporte** que muda isso: as duas armas **batem juntas**, no mesmo golpe, **somando os valores**. Nome provisório: "Golpe Gêmeo". **[PENDENTE]** Penalidade: só se decide depois que o suporte existir, junto com a lista de suportes.
 - **[TESTE]** Sem o suporte, cada mão usa o próprio dano crítico; com ele, os bônus somam (duas facas com +3 = x8). O nível de habilidade soma as duas mãos sempre.
 - Ideia citada pelo Carlos: existe também mecânica de bater com **uma mão só**. Detalhar depois.
