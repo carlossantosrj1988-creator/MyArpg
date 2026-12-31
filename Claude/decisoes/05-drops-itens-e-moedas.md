@@ -197,5 +197,5 @@ Vai ter mais moedas depois: com peso, a chance das outras cai sozinha.
 | Calibrador | Divine | sorteia de novo os valores | 4 | 0,9% |
 
 - Os pesos 100, 55,5, 34,3 e 18,1 são do Carlos. Os outros são **[TESTE]**.
-- Nível em que começa a cair **[TESTE]**: Faísca 1, Módulo Extra 10, Upgrade 40, Núcleo Puro 60. As outras: **[PENDENTE]**.
+- Nível do monstro em que começa a cair **[TESTE]**: Faísca 1, Reinício 5, Módulo Extra 10, Desfazer 10, Formatação 15, Sobrecarga 20, Curto-Circuito 30, Upgrade 40, Vírus 50, Núcleo Puro 60, Apagador 65, Calibrador 70. As % da tabela valem com todas liberadas.
 - **Continue** é uma moeda especial, à parte.
