@@ -105,6 +105,18 @@ Dano, crítico e velocidade **[DECIDIDO]** pelo Carlos. **[DECIDIDO]** Só a Cav
 - **[TESTE]** O suporte que transforma magia em ataque é um desses casos: a magia passa a usar a arma, inclusive o crítico.
 - **[PENDENTE]** Crítico próprio de cada magia, como no PoE.
 
+### Cetros (1 mão)
+
+**[DECIDIDO]** Sétimo tipo de arma, com a ideia dos cetros do PoE 2: dá **Aura** para auras e invocações. A lista abaixo é **[TESTE]**, proposta do Claude. Como no PoE 2, o cetro não bate: não tem dano, crítico nem velocidade.
+
+| Base | Nível | Implícito |
+|---|---:|---|
+| Cetro Rachado | 1 | +20 de Aura |
+| Cetro de Osso | 11 | +25 de Aura |
+| Cetro Real | 31 | +30 de Aura |
+| Controle Remoto | 51 | +35 de Aura |
+| Cetro do Soberano | 71 | +40 de Aura |
+
 ### Cajados (2 mãos)
 
 **[DECIDIDO]** A base é fraquinha de propósito, porque o cajado vai ter **afixos brutais**. Implícitos **[DECIDIDO]** pelo Carlos: bloqueio na 1, na 3 e na 5; +2 de bônus de crítico na 2; 5% de dano dobrado na 4. Dano, crítico, velocidade e valores do bloqueio são **[TESTE]**.

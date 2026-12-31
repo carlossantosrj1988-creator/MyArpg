@@ -73,3 +73,7 @@ Regra antiga que continua: no nível 10 o personagem escolhe uma para sempre (ro
 - **[PENDENTE]** Quais itens podem ter + Aura, e quanto cada aura reserva por nível.
 - **[TESTE]** Poder ligar a aura num nível menor que o comprado, para caber na reserva.
 - **[PENDENTE]** Lista de auras e as passivas de cada uma.
+
+## Invocador
+
+- **[DECIDIDO]** Haverá um personagem invocador. As criaturas dele **reservam Aura**, como o Espírito do PoE 2, e disputam o mesmo total com as auras.
