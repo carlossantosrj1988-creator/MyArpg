@@ -54,9 +54,9 @@
 
 - **[DECIDIDO]** Vida e mana nossas pequenas. Itens, Status e Passivas são **ícones**, e há um ícone de **Opções** com volume.
 - **[DECIDIDO]** Um **botão liga e desliga as habilidades**. **[TESTE]** Ele substitui o toque na tela, que saiu para não ligar sem querer.
-- **[DECIDIDO]** Nas Opções dá para regular o **tamanho de cada botão**, porque cada mão é de um jeito. **[TESTE]** De 50% a 160%, um por um ou todos juntos, vendo os botões no lugar deles; **[DECIDIDO]** mudar um não mexe nos outros: cada um tem o lugar fixo e cresce até encostar no vizinho (`src/title/ButtonsScreen.js`, `src/ui/hudLayout.js`).
+- **[DECIDIDO]** Nas Opções dá para regular o **tamanho de cada botão**, porque cada mão é de um jeito. **[TESTE]** De 50% a 160%, um por um ou todos juntos, vendo os botões no lugar deles; **[DECIDIDO]** mudar um não mexe nos outros; eles só abrem espaço se ele encostar, e ao sair da tela tudo se junta (`src/title/ButtonsScreen.js`, `src/ui/hudLayout.js`).
 - **[DECIDIDO]** O direcional só dá a **direção**: encostou, anda na velocidade cheia, esteja o dedo perto ou longe do centro. Saiu o andar devagar.
-- **[TESTE]** Arrumação: polegar esquerdo anda, direito luta. No canto direito, a habilidade; em volta dela, movimento e as duas seringas. O alvo e o chefe ficam no alto, entre a vida e os ícones.
+- **[TESTE]** Arrumação: polegar esquerdo anda, direito luta. **[DECIDIDO]** No canto direito, em fila: vida, mana, movimento e ataque, com PEGAR em cima do ataque. O alvo e o chefe ficam no alto, entre a vida e os ícones.
 - **[TESTE]** Opções (`src/title/OptionsScreen.js`, `src/systems/Settings.js`): música, efeitos, avisos de combate, tela cheia e VOLTAR À BASE. Na base há a mesma engrenagem. A partida ainda não tem som nem música.
 
 - **[DECIDIDO]** A partida usa a mesma arquitetura de pixel das telas: barras, botões e textos.

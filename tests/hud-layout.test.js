@@ -1,34 +1,39 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { layoutButtons, buttonFits, HUD_BUTTONS } from '../src/ui/hudLayout.js';
+import { layoutButtons, buttonsFit, packButtons, HUD_BUTTONS } from '../src/ui/hudLayout.js';
 
 const area = { left: 4, top: 4, right: 395, bottom: 180 };
 const ids = Object.keys(HUD_BUTTONS);
-const small = { left: 4, top: 4, right: 365, bottom: 156 };
+const at = (sizes) => (id) => sizes[id] ?? 100;
 
-test('mudar um botão não mexe em nenhum outro', () => {
-  const normal = layoutButtons(area, () => 100);
-  for (const id of ids) for (const size of [50, 160]) {
-    const spots = layoutButtons(area, (one) => (one === id ? size : 100));
-    for (const other of ids) if (other !== id) assert.deepEqual(spots[other], normal[other], `${id} mexeu em ${other}`);
+test('a fila é vida, mana, movimento e ataque, com PEGAR em cima do ataque', () => {
+  for (const size of [50, 70, 100, 130]) {
+    const { life, mana, move, skills, pick } = layoutButtons(area, () => size);
+    assert.ok(life.x < mana.x && mana.x < move.x && move.x < skills.x);
+    for (const one of [life, mana, move, skills]) assert.ok(Math.abs(one.y + one.h - 172) < 1e-6);
+    assert.ok(pick.y + pick.h < skills.y);
+    assert.ok(Math.abs(pick.x + pick.w - (skills.x + skills.w)) < 1e-6);
   }
 });
 
-test('no tamanho normal ninguém se encosta, e dá para crescer antes do limite', () => {
-  for (const id of ids) {
-    assert.ok(buttonFits(id, () => 100), id);
-    assert.ok(buttonFits(id, (one) => (one === id ? 120 : 100)), `${id} não cresce`);
-    assert.ok(buttonFits(id, (one) => (one === id ? 100 : 50)), id);
-  }
-});
-
-test('nenhum tamanho sai da tela', () => {
-  for (const place of [area, small]) for (const size of [50, 100, 160]) {
-    const spots = layoutButtons(place, () => size);
-    for (const id of ids) {
-      const { x, y, w, h } = spots[id];
-      assert.ok(x >= 0 && y >= 0 && x + w <= place.right + 13 && y + h <= place.bottom, `${id} ${size}`);
-      if (size <= 100) assert.ok(x + w <= place.right + 0.01, id);
+test('ficam juntos em qualquer tamanho, sem se encostar', () => {
+  for (const size of [50, 70, 100, 130, 'misturado']) {
+    const sizeOf = size === 'misturado' ? at({ skills: 70, move: 110, mana: 70, life: 60 }) : () => size;
+    const { life, mana, move, skills } = layoutButtons(area, sizeOf);
+    assert.ok(buttonsFit(sizeOf, packButtons(sizeOf)), String(size));
+    for (const [one, next] of [[life, mana], [mana, move], [move, skills]]) {
+      const gap = next.x - one.x - one.w;
+      assert.ok(Math.abs(gap - 4) < 1e-6, `${size}: ${gap}`);
     }
+  }
+});
+
+test('ao diminuir um, os outros ficam onde estão', () => {
+  const places = packButtons(at({}));
+  const before = layoutButtons(area, at({}), places);
+  for (const id of ids) {
+    const sizeOf = at({ [id]: 60 });
+    const after = layoutButtons(area, sizeOf, packButtons(sizeOf, places));
+    for (const other of ids) if (other !== id) assert.deepEqual(after[other], before[other], `${id} mexeu em ${other}`);
   }
 });

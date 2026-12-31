@@ -16,7 +16,7 @@ export const wrap = (text, columns) => text.split(' ').reduce((lines, word) => {
 }, ['']);
 
 // Quantos pontos do celular vale um pixel do jogo. A mesma conta para as telas e para o HUD.
-export const getPixelSize = (width, height) => Math.max(1, Math.round(Math.min(width, height) / 190));
+export const getPixelSize = (width, height) => Math.max(1, Math.round(Math.min(width, height) / 170));
 
 // Base das telas em pixel: canvas de baixa resolução esticado, 20 quadros por segundo, toque e teclado.
 // Quem herda faz arrange(largura, altura, deitado), touch(x, y), key(tecla) e draw(segundos).

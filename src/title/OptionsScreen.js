@@ -24,15 +24,17 @@ export class OptionsScreen extends PixelScreen {
     const x = Math.round((width - w) / 2);
     const h = Math.min(height - 8, 168);
     const y = Math.round((height - h) / 2);
-    const line = (i) => y + 24 + i * 25;
+    const step = Math.min(25, Math.floor((h - 58) / 4)); // tela baixa: linhas mais juntas
+    const tall = Math.min(20, step - 2);
+    const line = (i) => y + 24 + i * step;
     const volume = (i) => ({
-      y: line(i), less: { x: x + 72, y: line(i), w: 24, h: 20 }, bar: { x: x + 100, y: line(i) + 3, w: w - 138, h: 14 }, more: { x: x + w - 34, y: line(i), w: 24, h: 20 }
+      y: line(i), less: { x: x + 72, y: line(i), w: 24, h: tall }, bar: { x: x + 100, y: line(i) + (tall - 14) / 2, w: w - 138, h: 14 }, more: { x: x + w - 34, y: line(i), w: 24, h: tall }
     });
     const half = Math.round((w - 20) / Math.max(1, this.exits.length));
     this.layout = {
       width, height, box: { x, y, w, h }, close: { x: x + w - 34, y: y + 4, w: 24, h: 16 },
       music: volume(0), effects: volume(1),
-      numbers: { x: x + w - 74, y: line(2), w: 64, h: 20 }, screen: { x: x + w - 74, y: line(3), w: 64, h: 20 },
+      numbers: { x: x + w - 74, y: line(2), w: 64, h: tall }, screen: { x: x + w - 74, y: line(3), w: 64, h: tall },
       exits: this.exits.map((_, i) => ({ x: x + 10 + i * half, y: y + h - 30, w: half - 2, h: 24 }))
     };
   }
@@ -89,13 +91,13 @@ export class OptionsScreen extends PixelScreen {
     this.center('X', close, '#ffffff');
     for (const [name, label, color] of [['music', 'MÚSICA', '#ff3fd0'], ['effects', 'EFEITOS', '#ffd23f']]) {
       const { y, less, bar, more } = this.layout[name];
-      this.text(label, box.x + 12, y + 7, '#ffffff');
+      this.text(label, box.x + 12, y + ((less.h - 7) >> 1), '#ffffff');
       for (const [button, sign] of [[less, '-'], [more, '+']]) { this.panel(button, LOOK, 3); this.center(sign, button, '#ffffff'); }
       const step = bar.w / 10;
       for (let i = 0; i < 10; i++) this.rect(bar.x + i * step, bar.y + (9 - i) * 0.8, step - 2, bar.h - (9 - i) * 0.8, i < settings[name] ? color : '#2a2850');
     }
     for (const [button, label, on] of [[numbers, 'AVISOS DE COMBATE', settings.numbers], [screen, 'TELA CHEIA', isFullscreen()]]) {
-      this.text(label, box.x + 12, button.y + 7, '#ffffff');
+      this.text(label, box.x + 12, button.y + ((button.h - 7) >> 1), '#ffffff');
       this.panel(button, on ? { ...ON, line: '#1fff3c' } : OFF, 4);
       this.center(on ? 'LIGADO' : 'DESLIGADO', button, on ? '#ffffff' : OFF.text);
     }

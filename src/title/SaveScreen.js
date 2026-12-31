@@ -58,6 +58,17 @@ export class SaveScreen extends PixelScreen {
       details: { x: x + figure - 3, y: line(4) + gap, w: w - figure + 3, h: details },
       hint: line(4) + gap + details + 5
     };
+    if (wide && height < 170) { // barra do navegador aberta: a lista de um lado e o registro do outro
+      const list = Math.min(200, Math.round(width * 0.52));
+      const tall = Math.min(30, Math.floor((height - 26) / 4) - 3);
+      const left = Math.round((width - list - 150) / 2) + 2;
+      const from = Math.round((height - 12 - (tall + 3) * 4) / 2);
+      this.layout.rows = [0, 1, 2, 3].map((i) => ({ x: left, y: from + i * (tall + 3), w: list, h: tall }));
+      const side = { x: left + list + 4, y: from, h: (tall + 3) * 4 - 3 };
+      this.layout.figure = { ...side, w: 54 };
+      this.layout.details = { ...side, x: side.x + 50, w: 96 };
+      this.layout.hint = from + (tall + 3) * 4 + 2;
+    }
     // Botões de apagar, dentro dos detalhes
     const d = this.layout.details;
     const by = d.y + d.h - 19;

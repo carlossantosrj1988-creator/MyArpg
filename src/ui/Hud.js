@@ -44,6 +44,7 @@ export class Hud extends PixelPen {
     this.lastDraw = 0;
     this.trails = {}; // rastro do dano em cada barra
     this.pressed = null;
+    this.places = undefined; // só a tela de tamanhos segura os lugares
 
     this.root = document.createElement('div');
     this.root.className = 'hud';
@@ -165,7 +166,7 @@ export class Hud extends PixelPen {
     const low = height - bottom;
     // Em cima: a vida à esquerda, os ícones à direita, e o alvo ou o chefe no meio.
     // Embaixo, à direita: o canto é a habilidade, e o resto cerca o polegar.
-    const spots = layoutButtons({ left: x, top: y, right: edge, bottom: low }, sizeOf);
+    const spots = layoutButtons({ left: x, top: y, right: edge, bottom: low }, sizeOf, this.places);
     const start = x + 24 + 78;
     const end = Math.max(start + 150, spots.iconsLeft);
     const middle = Math.round(Math.min(Math.max(width / 2, start + 70), end - 70));

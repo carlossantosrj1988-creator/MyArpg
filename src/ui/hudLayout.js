@@ -1,5 +1,6 @@
-// Onde fica cada botão do HUD, em pixels do jogo. O lugar de cada um é fixo:
-// mudar o tamanho de um não mexe em nenhum outro.
+// Onde fica cada botão do HUD, em pixels do jogo. No canto do polegar, em fila:
+//                    PEGAR
+// VIDA  MANA  MOVIMENTO  ATAQUE
 export const HUD_BUTTONS = Object.freeze({
   skills: { name: 'HABILIDADES', w: 44, h: 44 }, move: { name: 'MOVIMENTO', w: 38, h: 38 },
   life: { name: 'SERINGA DE VIDA', w: 42, h: 29 }, mana: { name: 'SERINGA DE MANA', w: 42, h: 29 },
@@ -8,34 +9,48 @@ export const HUD_BUTTONS = Object.freeze({
   passives: { name: 'PASSIVAS', w: 21, h: 20 }, options: { name: 'OPÇÕES', w: 21, h: 20 }
 });
 
-// Quanto o ponto de apoio fica da direita (x) e de baixo ou de cima (y). grow: para que lado cresce a partir dele
-// (1 = para a esquerda ou para cima, 0,5 = para os dois lados, 0 = para baixo).
-const SPOTS = {
-  skills: { x: 0, y: 8, growX: 1, growY: 1 }, move: { x: 75, y: 8, growX: 0.5, growY: 1 },
-  life: { x: 0, y: 79, growX: 1, growY: 0.5 }, mana: { x: 75, y: 73, growX: 0.5, growY: 0.5 },
-  pick: { x: 108, y: 8, growX: 1, growY: 1 },
-  options: { x: 0, top: 0, growX: 1, growY: 0 }, passives: { x: 38, top: 0, growX: 0.5, growY: 0 },
-  status: { x: 66, top: 0, growX: 0.5, growY: 0 }, items: { x: 94, top: 0, growX: 0.5, growY: 0 }
-};
+const ROWS = { hand: ['skills', 'move', 'mana', 'life'], icons: ['options', 'passives', 'status', 'items'] }; // da direita para a esquerda
+const IDS = Object.keys(HUD_BUTTONS);
+const EDGE = 8;
+const GAP = 4;
+const SMALLEST = { left: 0, top: 4, right: 355, bottom: 142 }; // celular pequeno, com as barras do navegador
 
-// area: { left, top, right, bottom } livre. sizeOf(id): tamanho em %
-export function layoutButtons({ left, top, right, bottom }, sizeOf) {
+// Quanto o meio de cada botão fica da direita, encostando um no outro. pick: a altura dele, acima do ataque.
+// from: lugares que já valem; só se abre o que for preciso.
+export function packButtons(sizeOf, from = {}) {
+  const half = (id) => HUD_BUTTONS[id].w * sizeOf(id) / 200;
+  const places = {};
+  for (const row of Object.values(ROWS)) {
+    let edge = 0; // onde o anterior termina
+    row.forEach((id, i) => {
+      const nearest = edge + (i ? GAP : 0) + half(id);
+      places[id] = i ? Math.max(nearest, from[id] ?? 0) : nearest;
+      edge = places[id] + half(id);
+    });
+  }
+  const tall = (id) => HUD_BUTTONS[id].h * sizeOf(id) / 100;
+  // PEGAR é largo e passa por cima do movimento também
+  places.pick = Math.max(tall('skills'), tall('move'), from.pick ? from.pick - GAP : 0) + GAP;
+  return places;
+}
+
+// area: { left, top, right, bottom } livre. sizeOf(id): tamanho em %. Sem places, ficam o mais juntos que dá.
+export function layoutButtons({ left, top, right, bottom }, sizeOf, places = packButtons(sizeOf)) {
   const result = {};
-  for (const [id, spot] of Object.entries(SPOTS)) {
+  for (const id of IDS) {
     const scale = sizeOf(id) / 100;
     const w = HUD_BUTTONS[id].w * scale;
     const h = HUD_BUTTONS[id].h * scale;
-    const y = spot.top === undefined ? bottom - spot.y : top + spot.top;
-    result[id] = { scale, w, h, x: right - spot.x - w * spot.growX, y: y - h * spot.growY };
+    const x = id === 'pick' ? right - w : right - places[id] - w / 2;
+    const y = ROWS.icons.includes(id) ? top : bottom - EDGE - h - (id === 'pick' ? places.pick : 0);
+    result[id] = { scale, w, h, x, y };
   }
   return { ...result, iconsLeft: Math.max(left, result.items.x) };
 }
 
-const touching = (a, b) => a.x < b.x + b.w && b.x < a.x + a.w && a.y < b.y + b.h && b.y < a.y + a.h;
-
-// O botão cabe nesse tamanho sem encostar em outro?
-export function buttonFits(id, sizeOf) {
-  const spots = layoutButtons({ left: 0, top: 4, right: 395, bottom: 156 }, sizeOf); // a menor tela que atendemos
-  const spot = spots[id];
-  return spot.y >= 0 && Object.keys(SPOTS).every((other) => other === id || !touching(spot, spots[other]));
+// Cabe até num celular pequeno, sem um botão em cima do outro?
+export function buttonsFit(sizeOf, places) {
+  const spots = layoutButtons(SMALLEST, sizeOf, places);
+  const apart = (a, b) => a.x >= b.x + b.w || b.x >= a.x + a.w || a.y >= b.y + b.h || b.y >= a.y + a.h;
+  return IDS.every((id, i) => spots[id].x >= 0 && spots[id].y >= 0 && IDS.slice(i + 1).every((other) => apart(spots[id], spots[other])));
 }

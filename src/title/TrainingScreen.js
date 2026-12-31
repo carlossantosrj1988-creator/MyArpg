@@ -27,9 +27,9 @@ export class TrainingScreen extends PixelScreen {
 
   arrange(width, height, wide) {
     const w = wide ? 118 : Math.min(width - 12, 230);
-    const h = wide ? 86 : 92;
+    const h = wide ? Math.min(86, height - 58) : 92;
     const x = wide ? width - w - 6 : Math.round((width - w) / 2);
-    const buttonH = wide ? 22 : 28;
+    const buttonH = wide ? Math.min(22, Math.floor((height - h - 22) / 2)) : 28;
     const y = wide ? Math.max(6, Math.round((height - h - buttonH * 2 - 8) / 2)) : height - h - buttonH - 16;
     const half = Math.round(w / 2) - 1;
     this.layout = {

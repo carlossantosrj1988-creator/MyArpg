@@ -60,10 +60,11 @@ export class CharacterScreen extends PixelScreen {
   arrange(width, height, wide) {
     const w = wide ? Math.min(206, Math.round(width * 0.5) - 8) : Math.min(width - 12, 230);
     const x = wide ? Math.max(6, Math.round(width / 2 - w - 4 - Math.max(0, width - 420) / 8)) : Math.round((width - w) / 2);
+    const low = wide && height < 170; // barra do navegador aberta: sobra pouca altura
     const top = wide ? 6 : Math.max(6, Math.min(16, Math.round((height - 340) / 2)));
-    const face = { x, y: top + 19, w: wide ? 62 : 70, h: wide ? 62 : 84 };
+    const face = { x, y: top + 19, w: wide ? 62 : 70, h: low ? 41 : wide ? 62 : 84 };
     const skillY = face.y + face.h + 4;
-    const skillH = wide ? 23 : 28;
+    const skillH = low ? 17 : wide ? 23 : 28;
     const step = (w + 3) / 5;
     const skills = Array.from({ length: 5 }, (_, i) => ({ x: Math.round(x + i * step), y: skillY, w: Math.round(step - 1), h: skillH }));
     const info = { x, y: skillY + skillH + 4, w, h: wide ? Math.min(58, height - skillY - skillH - 8) : 54 };
@@ -219,8 +220,9 @@ export class CharacterScreen extends PixelScreen {
     const size = textWidth(name) * 2 <= room ? 2 : 1;
     this.text(name, x, face.y + 4, character.color, size);
     if (character.style) this.text(character.style, x, face.y + 22, '#ffe14a');
-    wrap(character.phrase ?? 'AINDA ESTÁ EM OUTRO PLANO.', Math.floor((room + 1) / 6)).slice(0, Math.floor((face.h - 32) / 9))
-      .forEach((line, i) => this.text(line, x, face.y + 34 + i * 9, look.text));
+    const phrase = wrap(character.phrase ?? 'AINDA ESTÁ EM OUTRO PLANO.', Math.floor((room + 1) / 6));
+    // Ou cabe inteira, ou não aparece
+    if (phrase.length <= Math.floor((face.h - 32) / 9)) phrase.forEach((line, i) => this.text(line, x, face.y + 34 + i * 9, look.text));
   }
 
   big(value, middle, y, color, size) { this.text(value, Math.round(middle - textWidth(value) * size / 2), Math.round(y), color, size); }
@@ -248,7 +250,8 @@ export class CharacterScreen extends PixelScreen {
     const x = info.x + 7;
     const kinds = tags.length > columns ? tags.replaceAll(', ', ',') : tags;
     const lines = [[name, '#ffffff'], [kinds, '#ffe14a'], ...wrap(text, columns).map((line) => [line, look.text])];
-    lines.slice(0, Math.floor((info.h - 5) / 11)).forEach(([line, color], i) => this.text(line, x, info.y + 6 + i * 11 + (i > 1 ? 2 : 0), color));
+    const step = info.h < 52 ? 10 : 11;
+    lines.slice(0, Math.floor((info.h - 3) / step)).forEach(([line, color], i) => this.text(line, x, info.y + (step - 5) + i * step + (i > 1 ? step - 9 : 0), color));
   }
 
   drawScene(t, open) {

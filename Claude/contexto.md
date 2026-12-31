@@ -287,3 +287,5 @@ Testado em navegador com toque simulado (dano, morte, três reinícios, joystick
 - Tela de tamanho dos botões nas Opções. Cada botão do HUD tem o próprio canvas para poder mudar de tamanho.
 
 - Direcional sempre na velocidade cheia; botões do HUD com lugar fixo, cada um cresce sozinho.
+
+- HUD: fila vida, mana, movimento e ataque no canto direito, PEGAR em cima. Telas ajustadas para altura baixa (barra do navegador aberta, uns 285 px). Corrigido o risco ao lado dos nomes no chão.

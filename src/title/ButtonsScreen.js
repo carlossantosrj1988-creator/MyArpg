@@ -1,7 +1,7 @@
 import { PixelScreen, OFF, ON, inside } from './PixelScreen.js';
 import { ArcadeSound } from './arcadeSound.js';
 import { Hud } from '../ui/Hud.js';
-import { HUD_BUTTONS, buttonFits } from '../ui/hudLayout.js';
+import { HUD_BUTTONS, buttonsFit, packButtons } from '../ui/hudLayout.js';
 import { settings, changeSetting, sizeOf, limitSize, SIZE_LIMITS } from '../systems/Settings.js';
 
 const LOOK = { line: '#21e6ff', side: '#1a6a8a', a: '#12153a', b: '#0e102e' };
@@ -35,6 +35,8 @@ export class ButtonsScreen extends PixelScreen {
       status: pick('status'), items: pick('items'), passives: pick('passives'), options: pick('options'),
       skills: pick('skills'), pickUp: pick('pick'), useMobility: pick('move'), chooseMobility: pick('move')
     });
+    // Enquanto regula, ninguém sai do lugar à toa; ao sair, tudo se junta
+    this.hud.places = packButtons(sizeOf);
     this.hud.root.classList.add('editing');
     for (const id of ['life', 'mana']) this.hud.buttons[id].addEventListener('pointerdown', pick(id));
     this.select('skills', true);
@@ -48,10 +50,11 @@ export class ButtonsScreen extends PixelScreen {
     const p = this.pixel;
     Object.assign(this.area.style, { left: `${x * p}px`, top: `${y * p}px`, width: `${w * p}px`, height: `${h * p}px` });
     const half = (w - 22) / 2;
-    const button = (column, row) => ({ x: Math.round(x + 9 + column * (half + 3)), y: y + 26 + row * 29, w: Math.round(half), h: 24 });
+    const step = Math.floor((h - 26) / 3);
+    const button = (column, row) => ({ x: Math.round(x + 9 + column * (half + 3)), y: y + 22 + row * step, w: Math.round(half), h: step - 4 });
     this.layout = {
       width, height, box: { x, y, w, h },
-      less: { ...button(0, 0), w: 34 }, more: { x: x + w - 46, y: y + 26, w: 34, h: 24 }, value: { x: x + 44, y: y + 26, w: w - 92, h: 24 },
+      less: { ...button(0, 0), w: 34 }, more: { ...button(0, 0), x: x + w - 46, w: 34 }, value: { ...button(0, 0), x: x + 44, w: w - 92 },
       allLess: button(0, 1), allMore: button(1, 1), reset: button(0, 2), done: button(1, 2)
     };
   }
@@ -66,11 +69,15 @@ export class ButtonsScreen extends PixelScreen {
     let changed = false;
     for (const id of ids) {
       const size = limitSize(sizes[id] + step);
-      // Crescer até encostar no vizinho; os outros não saem do lugar
-      if (size === sizes[id] || (step > 0 && !buttonFits(id, (one) => (one === id ? size : sizes[one])))) continue;
+      const next = (one) => (one === id ? size : sizes[one]);
+      // Os outros só abrem espaço se este encostar neles
+      const places = packButtons(next, this.hud.places);
+      if (size === sizes[id] || (step > 0 && !buttonsFit(next, places))) continue;
       sizes[id] = size;
+      this.hud.places = places;
       changed = true;
     }
+    if (ids.length > 1) this.hud.places = packButtons((id) => sizes[id]);
     if (!changed) { this.fullAt = this.time; this.sound.refuse(); return; }
     changeSetting('sizes', sizes);
     this.sound.tap();
@@ -84,7 +91,7 @@ export class ButtonsScreen extends PixelScreen {
     else if (inside(x, y, more, 3)) this.resizeBy([this.selected], SIZE_LIMITS.step);
     else if (inside(x, y, allLess, 1)) this.resizeBy(every, -SIZE_LIMITS.step);
     else if (inside(x, y, allMore, 1)) this.resizeBy(every, SIZE_LIMITS.step);
-    else if (inside(x, y, reset, 1)) { changeSetting('sizes', {}); this.sound.tap(); }
+    else if (inside(x, y, reset, 1)) { this.hud.places = undefined; changeSetting('sizes', {}); this.hud.places = packButtons(sizeOf); this.sound.tap(); }
     else if (inside(x, y, done, 1)) this.leave();
   }
 
@@ -109,7 +116,7 @@ export class ButtonsScreen extends PixelScreen {
     const { width, height, box, less, more, value, allLess, allMore, reset, done } = this.layout;
     this.context.clearRect(0, 0, width, height);
     this.panel(box, LOOK, 5);
-    this.center(this.selected ? HUD_BUTTONS[this.selected].name : '', { ...box, y: box.y + 4, h: 18 }, '#21e6ff');
+    this.center(this.selected ? HUD_BUTTONS[this.selected].name : '', { ...box, y: box.y + 2, h: 18 }, '#21e6ff');
     for (const [button, label] of [[less, '-'], [more, '+']]) { this.panel(button, { ...ON, line: '#ffe14a' }, 4); this.center(label, button, '#ffffff', 2); }
     if (this.selected) this.center(this.time - (this.fullAt ?? -9) < 0.9 ? 'LIMITE' : `${sizeOf(this.selected)}%`, value, '#ffffff');
     for (const [button, label] of [[allLess, 'TODOS -'], [allMore, 'TODOS +']]) { this.panel(button, LOOK, 4); this.center(label, button, '#ffffff'); }

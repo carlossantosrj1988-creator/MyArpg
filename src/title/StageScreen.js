@@ -56,8 +56,9 @@ export class StageScreen extends PixelScreen {
       return box;
     });
     const viewY = top + tabH + 4;
-    const sideW = wide ? 146 : w;
-    const buttonH = wide ? 24 : 27;
+    const low = wide && height < 170; // barra do navegador aberta: sobra pouca altura
+    const sideW = low ? 172 : wide ? 146 : w;
+    const buttonH = low ? 18 : wide ? 24 : 27;
     const view = { x, y: viewY, w: wide ? w - sideW - 4 : w, h: wide ? height - viewY - 14 : Math.max(110, Math.min(height - viewY - buttonH * 2 - 122, 215)) };
     const infoX = wide ? x + w - sideW : x;
     const stripY = view.y + view.h + 3;
