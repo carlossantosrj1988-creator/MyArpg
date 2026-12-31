@@ -92,7 +92,7 @@ Proposta do Claude revisada pelo Carlos. O que ele pediu está marcado com **[DE
 | Prefixos | Sufixos |
 |---|---|
 | + Vida | resistência a fogo, gelo, raio, caos ou física (5 afixos) **[DECIDIDO]** |
-| + Mana **[DECIDIDO]** | + regeneração de Vida **[DECIDIDO]** |
+| + Mana **[DECIDIDO]** | + regeneração de Vida; regeneração de Mana (2 afixos) **[DECIDIDO]** |
 | + Defesa, Evasão ou Escudo, conforme a família | + FOR, DES ou INT |
 | % de Defesa, Evasão ou Escudo da própria peça | evasão corpo a corpo, projétil ou área, **só em peça com base de Evasão** (DES e misturas com DES) **[DECIDIDO]** |
 
