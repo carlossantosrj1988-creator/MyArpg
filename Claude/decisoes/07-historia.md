@@ -82,6 +82,7 @@
 ## Itens fora de contexto
 
 - **[DECIDIDO]** Ideia do Carlos: cada tier de item (níveis 1, 11, 31, 51 e 71) tem pelo menos um item que destoa do mundo: um brinquedo, ou algo real que a criança lembra.
+- **[DECIDIDO]** Vale para **todos os tipos de item** (armas, armaduras, anéis, amuletos, cintos, escudos). A tabela abaixo é só o começo; falta fazer o resto.
 - O texto do item trata aquilo como normal. Nunca explica, porque nada no jogo revela a história.
 - **[TESTE]** Proposta do Claude, a trocar por bases que já existem:
 
