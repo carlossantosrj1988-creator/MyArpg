@@ -36,8 +36,8 @@
 
 ## Tela e som
 
-- **[DECIDIDO]** O jogo é **100% deitado**.
-- **[DECIDIDO]** Música 8-bit, feita por código e composta para o jogo. Clima **frenético**, no estilo de Vampire Survivors, só que **mais rápido**, com **contrastes**.
+- **[PENDENTE]** Se o jogo é só deitado ou funciona também em pé (hoje funciona nos dois).
+- **[DECIDIDO]** Música 8-bit, feita por código e composta para o jogo. Som **100% fritado** e **frenético**, no estilo de Vampire Survivors, só que **mais rápido**, com **contrastes**.
 - **[PENDENTE]** O Carlos vai mandar mais exemplos e referências.
 - **[TESTE]** Cada plano com a sua música, que cresce com a quantidade de monstros e muda no boss. Tela preta com "TOQUE PARA LIGAR" antes da abertura, porque o navegador só libera som depois do primeiro toque.
 
