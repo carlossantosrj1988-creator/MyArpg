@@ -16,7 +16,7 @@
 - **[DECIDIDO]** A história vai dando a entender que ele só faz merda nos planos, como uma criança jogando GTA.
 - **[DECIDIDO]** Tom de Rick and Morty e Smiling Friends.
 - **[TESTE]** Os monstros moram ali e estão se defendendo. O boss é o guardião do lugar.
-- **[PENDENTE]** Nome próprio para esses viajantes ("planeswalker" é do Magic). Sugestões: Andarilho, Saltador, Intruso.
+- **[TESTE]** Os viajantes se chamam **Errantes** (ver `12-cenarios-e-visual.md`).
 
 ## Começa sério e perde o sentido
 

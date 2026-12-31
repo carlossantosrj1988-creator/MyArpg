@@ -23,6 +23,7 @@ Registro da conversa entre o Carlos e o Claude em 30/12/2026.
 9. `09-acessorios.md`: anéis, amuletos e cintos
 10. `10-afixos.md`: afixos de cada item
 11. `11-nomes-dos-afixos.md`: a palavra de cada tier e o nome do item
+12. `12-cenarios-e-visual.md`: nome do jogo, abertura e direção de design
 
 ## O que mudou em relação aos textos antigos
 
