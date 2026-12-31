@@ -95,7 +95,9 @@ Crítico (+4 pontos em cada uma) e velocidade 1 em todas **[DECIDIDO]** pelo Car
 | Varinha Quântica | 18–32 | 6,5% | 1 | +30 a 35% |
 
 - **[PENDENTE]** Com +300% de increased a varinha passa de 20% de chance. Definir se 15% é um teto que trava ou só referência.
-- **[PENDENTE]** Se o crítico da varinha vale para magia. No PoE a magia usa o crítico próprio dela.
+- **[DECIDIDO]** Magia **não** usa o crítico da varinha, a não ser que algo no futuro faça isso. O crítico da varinha vale quando ela ataca.
+- **[TESTE]** O suporte que transforma magia em ataque é um desses casos: a magia passa a usar a arma, inclusive o crítico.
+- **[PENDENTE]** Crítico próprio de cada magia, como no PoE.
 
 ### Outras, só os nomes **[TESTE]**
 
