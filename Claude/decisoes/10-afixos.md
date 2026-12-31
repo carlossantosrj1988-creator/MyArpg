@@ -127,11 +127,13 @@ As evasões secundárias funcionam como as resistências da Evasão.
 
 **[TESTE]** Proposta do Claude.
 
+**[DECIDIDO]** No anel, % de dano de magia e % de dano de um tipo podem vir **juntos**, como magia + fogo. São increased e somam.
+
 **Nos quatro:** + Vida e + Mana (prefixos); as 5 resistências, + FOR, DES ou INT, e regeneração de Vida e de Mana (sufixos).
 
 | Item | Prefixo a mais | Sufixo a mais |
 |---|---|---|
-| Anel (revisado pelo Carlos) | + Escudo; + dano físico, fogo, gelo, raio ou caos em ataques; **% de dano elemental em ataques** | % de velocidade de ataque; % de velocidade de conjuração; **% de chance de crítico**; **evasão corpo a corpo, projétil ou área**; % de raridade; Vida ou Mana ao acertar (raro) |
+| Anel (revisado pelo Carlos) | + Escudo; + dano físico, fogo, gelo, raio ou caos em ataques; **% de dano elemental em ataques**; **% de dano de magia**; **% de dano de um tipo** (físico, fogo, gelo, raio ou caos) | % de velocidade de ataque; % de velocidade de conjuração; **% de chance de crítico**; **evasão corpo a corpo, projétil ou área**; % de raridade; Vida ou Mana ao acertar (raro) |
 | Amuleto | + Escudo; + Aura; % de Defesa, Evasão ou Escudo total; % de dano corpo a corpo, projétil ou magia | + nível de habilidades de um tipo (muito raro); % de chance de crítico; % de raridade |
 | Cinto | + Escudo; + Defesa; + Evasão | recarga do Escudo |
 | Escudo | % de bloqueio da própria peça; % de dano de magia (só tipos com INT) | evasão corpo a corpo, projétil ou área (só tipos com DES); recuperação do Escudo de Vida (só tipos com INT) |
