@@ -149,7 +149,7 @@ Dano, crítico e velocidade **[DECIDIDO]** pelo Carlos. **[DECIDIDO]** Só a Cav
 
 ## Famílias de armadura
 
-**[TESTE]** FOR (Defesa), DES (Evasão), INT (Escudo), FOR+DES, FOR+INT e DES+INT.
+FOR (Defesa), DES (Evasão), INT (Escudo), FOR+DES, FOR+INT e DES+INT. Tabelas no fim deste arquivo.
 
 ## Nova ordem do plano
 
@@ -196,3 +196,43 @@ Dano, crítico e velocidade **[DECIDIDO]** pelo Carlos. **[DECIDIDO]** Só a Cav
 | 31 | de Cientista | 27–37 | 14–18 | 10–14 | 17–23 | 68–92 |
 | 51 | de Fibra Óptica | 48–64 | 24–32 | 18–24 | 30–40 | 120–160 |
 | 71 | Quântico | 74–100 | 37–50 | 28–38 | 46–62 | 185–250 |
+
+## Armaduras: famílias misturadas
+
+**[DECIDIDO]** Cada lado de Defesa ou de Evasão vale **80%** da família pura, e o de Escudo vale **50%**. Nomes das linhas e das peças são **[TESTE]**.
+
+### FOR + DES (Defesa / Evasão)
+
+Peças: Colete, Capacete, Luvas e Calça.
+
+| Nível | Linha | Corpo | Cabeça | Luvas | Pernas | Conjunto |
+|---:|---|---:|---:|---:|---:|---:|
+| 1 | de Recruta | 2–3 / 1–2 | 1–2 / 1 | 1–2 / 1 | 1–2 / 1–2 | 5–9 / 4–6 |
+| 11 | de Gladiador | 6–10 / 5–7 | 3–5 / 2–4 | 2–4 / 2–3 | 4–6 / 3–5 | 15–25 / 12–19 |
+| 31 | de Piloto | 12–17 / 10–15 | 6–8 / 6–7 | 5–6 / 4–6 | 7–10 / 6–10 | 30–41 / 26–38 |
+| 51 | de Mercenário | 18–24 / 16–22 | 9–12 / 8–11 | 6–10 / 6–9 | 10–15 / 10–14 | 43–61 / 40–56 |
+| 71 | de Ciborgue | 24–32 / 22–30 | 11–16 / 10–15 | 9–12 / 8–11 | 15–20 / 14–19 | 59–80 / 54–75 |
+
+### FOR + INT (Defesa / Escudo)
+
+Peças: Couraça, Capacete, Luvas e Calça.
+
+| Nível | Linha | Corpo | Cabeça | Luvas | Pernas | Conjunto |
+|---:|---|---:|---:|---:|---:|---:|
+| 1 | de Coroinha | 2–3 / 2–3 | 1–2 / 1 | 1–2 / 1 | 1–2 / 1–2 | 5–9 / 5–7 |
+| 11 | de Templário | 6–10 / 6–8 | 3–5 / 3–4 | 2–4 / 2–3 | 4–6 / 4–5 | 15–25 / 15–20 |
+| 31 | de Bombeiro | 12–17 / 14–19 | 6–8 / 7–9 | 5–6 / 5–7 | 7–10 / 9–12 | 30–41 / 35–47 |
+| 51 | de Astronauta | 18–24 / 24–32 | 9–12 / 12–16 | 6–10 / 9–12 | 10–15 / 15–20 | 43–61 / 60–80 |
+| 71 | de Androide | 24–32 / 37–50 | 11–16 / 19–25 | 9–12 / 14–19 | 15–20 / 23–31 | 59–80 / 93–125 |
+
+### DES + INT (Evasão / Escudo)
+
+Peças: Casaco, Capuz, Luvas e Calça.
+
+| Nível | Linha | Corpo | Cabeça | Luvas | Pernas | Conjunto |
+|---:|---|---:|---:|---:|---:|---:|
+| 1 | de Andarilho | 1–2 / 2–3 | 1 / 1 | 1 / 1 | 1–2 / 1–2 | 4–6 / 5–7 |
+| 11 | de Bruxo | 5–7 / 6–8 | 2–4 / 3–4 | 2–3 / 2–3 | 3–5 / 4–5 | 12–19 / 15–20 |
+| 31 | de Detetive | 10–15 / 14–19 | 6–7 / 7–9 | 4–6 / 5–7 | 6–10 / 9–12 | 26–38 / 35–47 |
+| 51 | de Hacker | 16–22 / 24–32 | 8–11 / 12–16 | 6–9 / 9–12 | 10–14 / 15–20 | 40–56 / 60–80 |
+| 71 | de Espectro | 22–30 / 37–50 | 10–15 / 19–25 | 8–11 / 14–19 | 14–19 / 23–31 | 54–75 / 93–125 |
