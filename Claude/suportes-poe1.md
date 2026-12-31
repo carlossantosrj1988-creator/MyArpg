@@ -8,6 +8,7 @@ Pedido do Carlos (0.20): ver as suportes do PoE 1 **uma por uma**, começando pe
 - Coluna **Virou**: cada uma vai para uma de três caixas: **passiva**, **suporte** ou **descartada**. Algumas viram **Keystone** e ficam guardadas. Na ordem da lista. Nesta etapa só se separa e já se ajusta o número (nerf ou buff). **Quem fala nerf ou buff é o Carlos:** se ele não falar de número, fica o original. Constelação e divisão entre pequenas e médias ficam para depois.
 - As de Força são para **corpo a corpo** no nosso jogo, mesmo que no PoE sirvam para outros golpes. Não vão para o Titã.
 - Coluna **Tags**: as do PoE, traduzidas. Servem para saber em qual habilidade a **suporte** encaixa. Se virar **passiva**, a tag não manda: vale o que a descrição da passiva disser.
+- **[TESTE]** Passivas de "ganha X% do dano como extra" contam sobre o dano original do golpe. O extra de uma não alimenta a outra: com fogo e gelo, um golpe de 100 dá 100 + 15 + 15.
 - **Sem versões "Greater"** (Carlos): são só a mesma suporte melhorada. A exceção é a Greater Multiple Projectiles, que é uma gema normal e será vista na vez dela.
 - As versões **Awakened** são a mesma suporte mais forte, então ficam só listadas.
 
@@ -24,7 +25,7 @@ Pedido do Carlos (0.20): ver as suportes do PoE 1 **uma por uma**, começando pe
 
 | Nº | Suporte | Tags | O que faz | Virou |
 |---|---|---|---|---|
-| 1 | Added Fire Damage | Fogo, Físico | Ganha 25% do dano físico como fogo extra. | **Passiva**, com **15%** (nerf do Carlos). Descrição: *Ataques corpo a corpo ganham 15% do dano físico como dano de fogo extra* |
+| 1 | Added Fire Damage | Fogo, Físico | Ganha 25% do dano físico como fogo extra. | **Passiva**, com **15% do dano** (nerf do Carlos). Descrição: *Ataques corpo a corpo ganham 15% do dano como dano de fogo extra*. Vale sobre todo o dano, não só o físico (mudança dele) |
 | 2 | Ancestral Call | Corpo a corpo, Ataque, Golpe direto | O golpe acerta 2 alvos a mais ao mesmo tempo, com 19% menos dano neles. | **Suporte**, sem mudar número |
 | 3 | Arrogance | Aura | Auras 10% mais fortes, mas reservam Vida no lugar de Mana. | **Descartada** |
 | 4 | Behead | Corpo a corpo, Ataque, Golpe direto | Mais alcance e 30% mais dano em inimigo com pouca Vida. Ao matar um raro, rouba um modificador dele por 20 s. | **Passiva**, com **25%** (nerf do Carlos). Descrição: *Ataques corpo a corpo dão 25% mais dano em inimigos com pouca Vida. Ao matar um monstro raro, você rouba um modificador dele por 20 segundos*. O roubo fica (Carlos); o alcance extra saiu |
@@ -81,7 +82,7 @@ Números de nível 1.
 
 | Nº | Suporte | Tags | O que faz | Virou |
 |---|---|---|---|---|
-| 1 | Added Cold Damage | Gelo | Soma 4 a 6 de dano de gelo ao golpe. | |
+| 1 | Added Cold Damage | Gelo | Soma 4 a 6 de dano de gelo ao golpe. | **Passiva**, com **15% do dano** (Carlos). Descrição: *Projéteis ganham 15% do dano como dano de gelo extra*. Vale sobre todo o dano, não só o físico |
 | 2 | Advanced Traps | Armadilha | Armadilhas recarregam 50% mais rápido e são jogadas 15% mais rápido. | |
 | 3 | Arrow Nova | Arco, Ataque, Projétil | A flecha sobe e, onde cai, solta 4 flechas a mais em círculo, com 30% menos dano. Só arco. | |
 | 4 | Barrage Support | Arco, Ataque, Projétil | Os projéteis saem em rajada, um atrás do outro, com mais 4 e 50% menos dano. Arco e varinha. | |
