@@ -174,7 +174,7 @@ O sorteio tem dois passos: primeiro **qual afixo**, pelo peso dele, e depois **q
 | Raro | 10 | Vida e Mana ao acertar, dupla física + caos | 31 |
 | Muito raro | 3 | projétil adicional, nível de habilidades no amuleto | 51 |
 
-- **[DECIDIDO]** O sufixo **% de raridade** existe em **todos os itens**, a partir do ilv 51. **[TESTE]** Anel, amuleto e cabeça continuam a ter desde o ilv 11, com peso 50; nos outros o peso é 20.
+- **[DECIDIDO]** O sufixo **% de raridade** existe em **todos os itens, menos os das mãos** (armas e escudos), a partir do ilv 51. **[TESTE]** Anel, amuleto e cabeça continuam a ter desde o ilv 11, com peso 50; nos outros o peso é 20.
 - Um afixo que começa mais tarde não tem os tiers de baixo. Exemplo: a tripla elemental só tem T3, T2 e T1.
 
 ### Defesa e recursos
@@ -195,3 +195,4 @@ O sorteio tem dois passos: primeiro **qual afixo**, pelo peso dele, e depois **q
 | % resistência física | 2–3 | 4–5 | 6–7 | 8–9 | 10–12 |
 | % tripla elemental | 2–3 | 4–5 | 6–7 | 8–9 | 10–12 |
 | % dupla física + caos | 2 | 3–4 | 5–6 | 7–8 | 9–10 |
+| % de raridade | — | 4–6 | 7–10 | 11–14 | 15–20 |
