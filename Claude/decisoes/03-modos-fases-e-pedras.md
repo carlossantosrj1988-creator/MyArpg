@@ -36,7 +36,8 @@
 - **[DECIDIDO]** 40 lutas estilo Uber, inventadas na hora de fazer cada uma.
 - **[TESTE]** Criar uns 10 chefes bem diferentes e repetir em versões mais difíceis.
 
-### Infinito
+### O Infinito
+- **[DECIDIDO]** O nome do modo é **"O Infinito"**, em português como todo o resto. Combina com a história (`07-historia.md`).
 - **[DECIDIDO]** Ideia da Delve: um mapa sem fim, e o jogador escolhe por onde passa. Pode ficar até o nível 100.
 - **[DECIDIDO]** Terminou um lugar, pode sair livremente.
 - **[DECIDIDO]** Tem um **baú de lá**, infinito, só para liberar espaço. Não identifica nada ali.
