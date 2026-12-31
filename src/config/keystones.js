@@ -69,5 +69,14 @@ export const KEYSTONES = [
       { stat: 'evasionToShieldPerShroud', kind: 'flat', value: 3 },
       { stat: 'shieldLimitedByEvasion', kind: 'flat', value: 1 }
     ]
+  },
+  {
+    // Iron Reflexes do PoE, na ponta do FOR + DES, ao lado da Espada. A conta está em PlayerStats.calculate
+    id: 'ks-aco', name: 'CORPO DE AÇO', from: 'c3-9', x: 1615, y: 3140, radius: 60, art: 'iron', color: '#c4d0e4',
+    effects: [
+      { good: true, text: 'CONVERTE TODA A EVASÃO EM DEFESA.' },
+      { good: false, text: 'VOCÊ NÃO PODE EVADIR.' }
+    ],
+    modifiers: [{ stat: 'evasionToDefense', kind: 'flat', value: 1 }]
   }
 ];

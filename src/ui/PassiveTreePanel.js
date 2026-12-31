@@ -677,8 +677,8 @@ export class PassiveTreePanel extends PixelPen {
     REGIONS.forEach(([label, color], index) => {
       const angle = (-90 + 60 * index) * Math.PI / 180;
       const [x, y] = place(middle + (middle - 175) * Math.cos(angle), middle + (middle - 175) * Math.sin(angle));
-      // O nome dá lugar ao que estiver depois da ponta: o planeta no FOR, o Arco no DES
-      const taken = index === 4 || index === 2;
+      // O nome dá lugar ao que estiver depois da ponta: os planetas no FOR e no FOR + DES, o Arco no DES
+      const taken = index >= 2 && index <= 4;
       const push = taken ? Math.max(26, 330 * scale) : Math.max(9, 34 * scale);
       this.text(label, Math.round(x + Math.cos(angle) * (push + textWidth(label) / 2) - textWidth(label) / 2), Math.round(y + Math.sin(angle) * push - 3), color);
     });

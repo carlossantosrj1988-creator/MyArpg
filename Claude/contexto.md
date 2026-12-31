@@ -322,3 +322,5 @@ Testado em navegador com toque simulado (dano, morte, três reinícios, joystick
 - 0.15: Keystone Valsa dos Mortos (`GhostShroudSystem`, `GhostEffects`). Mudanças na forma da árvore ficam em `src/config/passiveTreeEdits.js`; `passiveTreeData.js` continua sendo o original. O Arco mudou de lugar e cresceu.
 
 - 0.16: o Arco foi para a quina do DES (c2-9), à direita do Lobo. O Corvo voltou ao lugar original.
+
+- 0.17: Keystone Corpo de Aço (`evasionToDefense`, em `PlayerStats.calculate`).

@@ -77,6 +77,17 @@ export class PlayerStats {
     for (const stat of Object.keys(this.base)) {
       if (!ATTRIBUTES.includes(stat)) values[stat] = total(stat, fromAttributes);
     }
+    // Keystone Corpo de Aço (Iron Reflexes): todo o valor de Evasão vira valor de Defesa, inclusive o que vem da DES.
+    // O valor convertido aproveita os dois aumentos somados, o de Evasão e o de Defesa, como no PoE:
+    //   Defesa = fixo de Defesa × (1 + % de Defesa) + fixo de Evasão × (1 + % de Evasão + % de Defesa)
+    // O teto da Defesa em % continua o mesmo. As evasões por tipo de golpe não são valores: não convertem, só deixam de funcionar.
+    const steel = sumOf('evasionToDefense', []).flat > 0;
+    if (steel) {
+      const [defense, evasion] = [sumOf('defense', fromAttributes), sumOf('evasion', fromAttributes)];
+      values.defense = round((this.base.defense + defense.flat) * (1 + defense.increased / 100) +
+        (this.base.evasion + evasion.flat) * (1 + (evasion.increased + defense.increased) / 100));
+      values.evasion = 0;
+    }
     // EV: flat e % aumentado separados; o máximo é values.energyShield
     const shield = sumOf('energyShield', fromAttributes);
     values.energyShieldFlat = converted ? 0 : round(this.base.energyShield + shield.flat);
@@ -117,7 +128,7 @@ export class PlayerStats {
       const own = Math.min(Math.max(values[`evasion${category}`], 0), values[max]);
       const maxTotal = `maxTotalEvasion${category}`;
       values[maxTotal] = Math.min(values[maxTotal], CATEGORY_ABSOLUTE_CAP);
-      values[`totalEvasion${category}`] = round(Math.min(values.effectiveEvasion + own, values[maxTotal]));
+      values[`totalEvasion${category}`] = steel ? 0 : round(Math.min(values.effectiveEvasion + own, values[maxTotal]));
     }
 
     // Efetiva = calculada limitada ao máximo (sem piso: pode ser negativa)

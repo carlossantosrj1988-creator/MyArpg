@@ -170,6 +170,18 @@ Conversada em 31/12/2026. Base: Divine Shield do **PoE 1**. Nome provisório do 
 - **[DECIDIDO]** O **Arco** foi para a **quina do DES** (a ponta do hexágono), à direita do Lobo, e ganhou mais 2 caminhos e 2 médias: agora são 3 caminhos e 3 médias, cada caminho com 4 pequenas e 1 média contando o começo em comum (`src/config/passiveTreeEdits.js`). Na 0.15 ele ficou no quinto nó por engano do Claude.
 - Nome escolhido pelo Claude **[TESTE]**.
 
+## Keystone Corpo de Aço
+
+**Feita na 0.17.** O Iron Reflexes do PoE. Texto do Carlos: **converte toda a Evasão em Defesa; não pode evadir** (**[DECIDIDO]**).
+
+- Vale para **toda** a Evasão em número, inclusive a que vem da DES (no PoE 1 essa parte não converte).
+- **[TESTE]** O valor convertido aproveita o % de Evasão e o % de Defesa somados, como no PoE.
+- As evasões por tipo de golpe (corpo a corpo, projétil e área) são % e não convertem: só param de funcionar.
+- O teto de 20% da Defesa continua. Passando dele, a Defesa extra só ajuda no limite do **Escudo da Fé**.
+- Não combina com a **Valsa dos Mortos**: sem Evasão, o Escudo dela fica travado em 0.
+- **[DECIDIDO]** Lugar: ao lado da **Espada**, na ponta do FOR + DES. 10 pontos do centro.
+- Nome escolhido pelo Claude **[TESTE]**.
+
 ## Keystone Bateria Arcana
 
 - **Feito (0.11):** o Eldritch Battery do **PoE 2** (**[DECIDIDO]** pelo Carlos). Todo o Escudo de Vida **fixo** (flat) vira Mana, e só o fixo. O % de Escudo não entra na conta; o % de Mana vale sobre o total. O personagem fica sem Escudo de Vida.

@@ -162,3 +162,22 @@ test('Bateria Arcana: só o Escudo fixo vira Mana; o % de Escudo não entra, o %
   stats.setModifiers('passive-tree', []);
   assert.equal(stats.values.energyShield, 150);
 });
+
+test('Corpo de Aço: toda a Evasão vira Defesa, com os dois aumentos somados, e não dá para evadir', async () => {
+  const { receiveHit } = await import('../src/systems/DefenseSystem.js');
+  const { stats } = setup(0);
+  const steel = KEYSTONES.find(({ id }) => id === 'ks-aco').modifiers;
+  stats.setModifiers('gear', [
+    { stat: 'defense', kind: 'flat', value: 100 }, { stat: 'evasion', kind: 'flat', value: 80 },
+    { stat: 'defense', kind: 'increased', value: 50 }, { stat: 'evasion', kind: 'increased', value: 20 },
+    { stat: 'dexterity', kind: 'flat', value: 100 }, { stat: 'evasionMelee', kind: 'flat', value: 30 }
+  ]);
+  assert.deepEqual([stats.values.defense, stats.values.evasion], [150, 108]); // 80 + 10 da DES, com 20%
+  assert.ok(stats.values.totalEvasionMelee > 30);
+  stats.setModifiers('passive-tree', steel);
+  assert.deepEqual([stats.values.defense, stats.values.evasion], [303, 0]); // 100 × 1,5 + 90 × 1,7
+  for (const kind of ['Melee', 'Projectile', 'Area']) assert.equal(stats.values[`totalEvasion${kind}`], 0);
+  assert.equal(receiveHit(stats, { amount: 10 }, () => 0).result, 'hit'); // o melhor sorteio possível, e mesmo assim acerta
+  stats.setModifiers('passive-tree', []);
+  assert.deepEqual([stats.values.defense, stats.values.evasion], [150, 108]);
+});
