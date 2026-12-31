@@ -172,7 +172,15 @@ Dano, crítico e velocidade **[DECIDIDO]** pelo Carlos. **[DECIDIDO]** Só a Cav
 
 ## Armaduras: família DES (Evasão)
 
-**[DECIDIDO]** Aprovada pelo Carlos. Mesmos números da família FOR, só que em Evasão.
+**[DECIDIDO]** Mesma lógica da Defesa (mínimo e máximo, perda de 1 por nível, teto), mas dá **menos** que ela, porque a Evasão é mais forte: evita o golpe inteiro. Linhas e peças aprovadas; os números são **[TESTE]**.
 
-- **Linhas, por nível:** 1 de Trapo, 11 de Ladino, 31 de Motoqueiro, 51 de Camuflagem, 71 de Holograma.
-- **Peças:** Jaqueta, Capuz, Luvas e Calça.
+| Nível | Linha | Jaqueta | Capuz | Luvas | Calça | Conjunto |
+|---:|---|---:|---:|---:|---:|---:|
+| 1 | de Trapo | 1–3 | 1 | 1 | 1–2 | 4–7 |
+| 11 | de Ladino | 6–9 | 3–5 | 2–4 | 4–6 | 15–24 |
+| 31 | de Motoqueiro | 13–19 | 7–9 | 5–7 | 8–12 | 33–47 |
+| 51 | de Camuflagem | 20–28 | 10–14 | 8–11 | 12–18 | 50–71 |
+| 71 | de Holograma | 28–37 | 13–19 | 10–14 | 18–24 | 69–94 |
+
+- No nível em que a peça é liberada, o conjunto médio dá de 9 a 12% de Evasão efetiva a partir do nível 11 (a Defesa dá de 14 a 17%).
+- No nível 100, o conjunto de Holograma médio precisa de +21% de increased para sair do zero e de +46% para o teto.
