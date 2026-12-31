@@ -84,16 +84,17 @@ Velocidade 1,5 **[DECIDIDO]** pelo Carlos. Dano e crítico são **[TESTE]**, com
 
 ### Varinhas (1 mão)
 
-Crítico de 4% e velocidade 1 em todas **[DECIDIDO]** pelo Carlos. O resto é **[TESTE]**.
+Crítico (+4 pontos em cada uma) e velocidade 1 em todas **[DECIDIDO]** pelo Carlos. O resto é **[TESTE]**.
 
 | Base | Dano | Crítico | Por seg. | Implícito: dano de magia |
 |---|---:|---:|---:|---:|
-| Graveto | 1–3 | 4% | 1 | +8 a 12% |
-| Varinha de Osso | 2–6 | 4% | 1 | +12 a 16% |
-| Antena | 6–12 | 4% | 1 | +18 a 22% |
-| Caneta Laser | 10–20 | 4% | 1 | +24 a 28% |
-| Varinha Quântica | 18–32 | 4% | 1 | +30 a 35% |
+| Graveto | 1–3 | 5,5% | 1 | +8 a 12% |
+| Varinha de Osso | 2–6 | 5,5% | 1 | +12 a 16% |
+| Antena | 6–12 | 6% | 1 | +18 a 22% |
+| Caneta Laser | 10–20 | 6,5% | 1 | +24 a 28% |
+| Varinha Quântica | 18–32 | 6,5% | 1 | +30 a 35% |
 
+- **[PENDENTE]** Com +300% de increased a varinha passa de 20% de chance. Definir se 15% é um teto que trava ou só referência.
 - **[PENDENTE]** Se o crítico da varinha vale para magia. No PoE a magia usa o crítico próprio dela.
 
 ### Outras, só os nomes **[TESTE]**
