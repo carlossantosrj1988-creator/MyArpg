@@ -106,7 +106,15 @@ Dentro de cada categoria a chance é igual, a não ser quando houver peso defini
 
 **Qual armadura:** primeiro a peça (peitoral, cabeça, luvas ou pernas, 25% cada), depois a família (FOR, DES, INT, FOR+DES, FOR+INT ou DES+INT, 1/6 cada), e por fim a base pelo nível. O escudo sorteia a família do mesmo jeito. O drop não olha o personagem.
 
-Base de arma, armadura e escudo: a mais nova liberada tem peso 100, a anterior 40 e a mais velha 15.
+Base de arma, armadura e escudo: entram só as que aceitam aquele nível do item (tabela "Faixas até o nível 100"). A mais nova tem peso 100 e as anteriores, 40.
+
+### Nível do item (ilv) no drop
+
+**[DECIDIDO]** Regra do Carlos, que já estava no `GDD_SYSTEMS_FOUNDATION.md` (4.1 e 4.2):
+
+- O ilv nunca passa do nível do monstro.
+- A cada nível de monstro, o ilv mais baixo sai do sorteio. Na prática é uma **janela de 10 níveis**: monstro 11 solta ilv 2–11, monstro 71 solta 62–71, monstro 100 solta 91–100.
+- **[TESTE]** Dentro da janela, todos têm a mesma chance. A raridade empurra para cima.
 
 ### Faixas até o nível 100
 
