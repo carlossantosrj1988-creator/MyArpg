@@ -167,4 +167,12 @@ Dano, crítico e velocidade **[DECIDIDO]** pelo Carlos. **[DECIDIDO]** Só a Cav
 | 51 | de Exoesqueleto | 22–30 | 11–15 | 8–12 | 13–19 | 54–76 |
 | 71 | de Plasma | 30–40 | 14–20 | 11–15 | 19–25 | 74–100 |
 
-- A perda de 1 ponto de Defesa e de Evasão por nível continua, como já está no jogo. Foi perguntado ao Carlos duas vezes, sem resposta. Com ela, o conjunto do nível 71 zera entre os níveis 75 e 100, conforme a sorte e sem contar afixos.
+- **[DECIDIDO]** A perda de 1 ponto por nível fica para **testar**: no nível 100 o personagem tem −99, e o increased compensa. O increased multiplica antes da perda. Com o conjunto médio de Plasma (87), +14% sai do zero e +37% chega no teto de 20%.
+- Se a subida ficar brusca demais no teste, a alternativa é perder 0,5 por nível.
+
+## Armaduras: família DES (Evasão)
+
+**[DECIDIDO]** Aprovada pelo Carlos. Mesmos números da família FOR, só que em Evasão.
+
+- **Linhas, por nível:** 1 de Trapo, 11 de Ladino, 31 de Motoqueiro, 51 de Camuflagem, 71 de Holograma.
+- **Peças:** Jaqueta, Capuz, Luvas e Calça.
