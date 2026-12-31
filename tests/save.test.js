@@ -137,3 +137,20 @@ test('a conta mostrada bate com o dano por segundo', async () => {
   assert.equal(flat, 6);
   assert.ok(Math.abs((base + flat) * increased * level * critical * double * attack.rate - attacks.getDps()) < 1e-9);
 });
+
+test('o treino mede o mesmo DPS da conta', async () => {
+  const { AttackSystem } = await import('../src/systems/AttackSystem.js');
+  const { DamageMeter } = await import('../src/systems/DamageMeter.js');
+  const { giveStarter } = await import('../src/systems/heroState.js');
+  const game = makeGame();
+  giveStarter(game);
+  for (const [stat, value] of [['attackPhysicalDamageMin', 40], ['attackPhysicalDamageMax', 90], ['criticalChance', 300], ['attackSpeed', 40]]) {
+    game.player.stats.addModifier({ stat, kind: 'flat', value });
+  }
+  const attacks = new AttackSystem({ stats: game.player.stats, equipment: game.equipment });
+  let seed = 7;
+  const meter = new DamageMeter(attacks, () => (seed = seed * 16807 % 2147483647) / 2147483647);
+  for (let i = 0; i < 200000; i++) meter.update(50);
+  assert.ok(meter.hits > 10000);
+  assert.ok(Math.abs(meter.dps / attacks.getDps() - 1) < 0.02, `${meter.dps} x ${attacks.getDps()}`);
+});

@@ -1,4 +1,4 @@
-import { buildPlanes, buildHero, buildScenery, buildCamp, bake } from './planes.js';
+import { buildPlanes, buildHero, buildScenery, buildCamp, buildTraining, bake } from './planes.js';
 
 const MAX_COLORS = 16;
 const HERO_CELL = { width: 48, height: 60 };
@@ -84,9 +84,12 @@ export class PlaneRenderer {
     return new PlaneRenderer(three, { planes: buildScenery(three), hero: null });
   }
 
-  static async camp(wide) {
+  static camp(wide) { return PlaneRenderer.single(buildCamp, wide); }
+  static training(wide) { return PlaneRenderer.single(buildTraining, wide); }
+
+  static async single(build, wide) {
     const three = await import('../vendor/three.js');
-    const painter = new PlaneRenderer(three, { planes: [buildCamp(three, wide)], hero: null });
+    const painter = new PlaneRenderer(three, { planes: [build(three, wide)], hero: null });
     painter.open = [1];
     return painter;
   }

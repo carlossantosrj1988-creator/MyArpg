@@ -1,4 +1,3 @@
-import { CHARACTERS } from '../config/characters.js';
 import { PlayerStats } from '../entities/PlayerStats.js';
 import { ExperienceSystem } from '../systems/ExperienceSystem.js';
 import { EXPERIENCE_CONFIG } from '../config/experience.js';
@@ -13,6 +12,7 @@ import { StatusPanel } from '../ui/StatusPanel.js';
 import { ItemsPanel } from '../ui/ItemsPanel.js';
 import { PassiveTreePanel } from '../ui/PassiveTreePanel.js';
 import { CampScreen } from '../title/CampScreen.js';
+import { TrainingScreen } from '../title/TrainingScreen.js';
 import { StageScreen } from '../title/StageScreen.js';
 
 // A base. Monta o personagem sem luta nenhuma e usa os mesmos painéis da partida.
@@ -46,12 +46,11 @@ export class CampScene extends Phaser.Scene {
     restoreResources(this.hero, {}); // na base ele descansa: vida e mana cheias
 
     this.stash = new StashSystem({ items: this.save.data.chest, inventory });
-    this.status = new StatusPanel(this, this.hero, closed);
+    this.status = new StatusPanel(this, this.hero, () => { this.training.busy = false; });
     this.items = new ItemsPanel(this, this.hero, closed, { stash: this.stash });
 
-    const { name } = CHARACTERS.find(({ id }) => id === this.slot.character) ?? CHARACTERS[0];
     this.camp = new CampScreen({
-      info: () => ({ name, level: this.hero.experience.level, points: this.tree.freePoints() }),
+      hasPoints: () => this.tree.freePoints() > 0,
       onOpen: (spot) => this.open(spot),
       onExit: () => { this.saveNow(); this.scene.start('Menu', { skipTitle: true }); }
     });
@@ -72,9 +71,17 @@ export class CampScene extends Phaser.Scene {
     this.camp.busy = true;
     if (spot === 'portal') this.openStages();
     if (spot === 'tree') this.tree.show();
-    if (spot === 'dummy') this.status.show('offense');
+    if (spot === 'post') this.openTraining();
     const mode = { forge: 'craft', rack: 'equip', chest: 'chest' }[spot];
     if (mode) this.items.show(mode);
+  }
+
+  openTraining() {
+    this.training = new TrainingScreen({
+      attacks: this.hero.attacks,
+      onDetails: () => this.status.show('offense'),
+      onBack: () => { this.camp.busy = false; }
+    });
   }
 
   openStages() {

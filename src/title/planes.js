@@ -483,6 +483,12 @@ function wanderer() {
         arms.forEach((arm, i) => { arm.rotation.x = lift * (i ? 1.6 : 0.3); });
         hood.rotation.y = 0;
       }
+      if (pose === 'sit') {
+        legs.forEach((leg, i) => { leg.rotation.x = 1.25 + i * 0.12; });
+        arms.forEach((arm, i) => { arm.rotation.x = i ? 0.75 : 0.35; });
+        body.position.y = -0.42 + Math.sin(t * 1.6) * 0.012;
+        hood.rotation.set(-0.12, 0, 0);
+      }
       if (pose !== 'walk') return;
       const step = Math.sin(t * WALK_SPEED);
       legs.forEach((leg, i) => { leg.rotation.x = (i ? -1 : 1) * step * 0.65; });
@@ -501,152 +507,200 @@ export function buildScenery(three) {
   return PLANES.map((build) => build({ clear: true }));
 }
 
-// A base: um pedaço de chão solto entre os planos. wide = celular deitado.
-// spots diz onde fica cada ponto de toque.
-function camp(wide) {
-  const random = seeded(4242);
+// Noite, mar parado e uma luz só: a da fogueira. Usado na base e no treino.
+const NIGHT = [0x070a14, 0x0e1524, 0x18223a, 0x263350, 0x3c4c6c, 0x6a7c98, 0xb4c4d6, 0x1c1412, 0x38231a, 0x5c3820, 0x8e5426, 0xc87c34, 0xf0b050, 0xfff0b0, 0x8a1c34, 0x6fd8e8];
+
+function night({ position, target, light }) {
   const { scene, camera } = stage({
-    sky: 0x160c38, fog: [0x160c38, 30, 70], sun: [0xfff2dc, 2.9], sunFrom: [5, 9, 8], ambient: [0xe6deff, 0x4a3a70, 1.9],
-    position: wide ? [0, 7.4, 13.6] : [0, 17.4, 19.6], target: wide ? [0, 0.9, 0] : [0, 0.4, -0.3]
+    sky: 0x0b1120, fog: [0x0e1728, 26, 62], sun: [0x9ab4e8, 1.5], sunFrom: [-7, 9, 3], ambient: [0x7f94c4, 0x1a1c2c, 1.25], position, target
+  });
+  const random = seeded(4242);
+  put(scene, box(160, 0.1, 120), 0x142036, 0, -1.7, -20);
+  put(scene, ball(2.6, 2), glow(0xb4c4d6), -3, 15, -44);
+  for (let i = 0; i < 46; i++) put(scene, box(0.16, 0.16, 0.16), glow(random() < 0.3 ? 0xb4c4d6 : 0x3c4c6c), (random() - 0.5) * 90, 5 + random() * 26, -46);
+  // Ilhas longe, só contorno
+  for (const [x, z, r] of [[-26, -38, 7], [21, -42, 9], [34, -34, 5]]) put(scene, ball(r, 1), 0x101a2c, x, -r * 0.55, z).scale.y = 0.7;
+  const glints = Array.from({ length: 26 }, () => {
+    const glint = put(scene, box(0.9 + random() * 1.6, 0.02, 0.12), glow(0x3c4c6c), (random() - 0.5) * 46, -1.6, -30 + random() * 40);
+    return [glint, random() * 6];
+  });
+  const lamp = new T.PointLight(0xff9448, light, 30, 1.25);
+  scene.add(lamp);
+  return {
+    scene, camera, random, lamp,
+    waves(t) {
+      glints.forEach(([glint, phase]) => { glint.scale.x = Math.max(0.05, Math.sin(t * 0.7 + phase)); });
+      lamp.intensity = light * (0.92 + Math.sin(t * 11) * 0.05 + Math.sin(t * 7.3) * 0.06);
+    }
+  };
+}
+
+// Chão de pedra e mato seco
+function island(scene, random, across, deep) {
+  put(scene, tube(1, 1.12, 1.6, 13), 0x3a3c48, 0, -0.95, 0).scale.set(across, 1, deep);
+  put(scene, tube(0.94, 1, 0.24, 13), 0x4c5048, 0, -0.1, 0).scale.set(across, 1, deep);
+  for (let i = 0; i < 34; i++) {
+    const angle = random() * Math.PI * 2;
+    const reach = Math.sqrt(random()) * 0.86;
+    put(scene, box(0.4 + random() * 0.9, 0.05, 0.3 + random() * 0.6), random() < 0.5 ? 0x5e6256 : 0x34383a, Math.cos(angle) * across * reach, 0.03, Math.sin(angle) * deep * reach, 0, random() * 3);
+  }
+  for (let i = 0; i < 15; i++) {
+    const angle = i / 15 * Math.PI * 2 + random() * 0.3;
+    put(scene, ball(0.3 + random() * 0.5, 0), 0x4a4e5c, Math.cos(angle) * across * 0.98, -0.1, Math.sin(angle) * deep * 0.98, random(), random());
+  }
+}
+
+function campfire(parent) {
+  for (let i = 0; i < 4; i++) put(parent, tube(0.1, 0.12, 1.2, 5), 0x5a3a22, 0, 0.14, 0, 0, i * 0.8, Math.PI / 2 - 0.12);
+  for (let i = 0; i < 9; i++) put(parent, ball(0.17, 0), 0x6a6e7c, Math.cos(i * 0.7) * 0.82, 0.08, Math.sin(i * 0.7) * 0.82);
+  const flames = Array.from({ length: 7 }, (_, i) => put(parent, cone(0.3 - i * 0.02, 0.85, 5), glow([0xc87c34, 0xf0b050, 0xfff0b0][i % 3])));
+  const sparks = Array.from({ length: 5 }, () => put(parent, box(0.07, 0.07, 0.07), glow(0xf0b050)));
+  return (t) => {
+    flames.forEach((flame, i) => {
+      const p = (t * 1.4 + i / 7) % 1;
+      flame.position.set(Math.sin(i * 2.1 + t * 3) * 0.18, 0.35 + p * 1.05, Math.cos(i * 1.7) * 0.15);
+      flame.scale.setScalar(1.2 - p * 1.05);
+    });
+    sparks.forEach((spark, i) => {
+      const p = (t * 0.45 + i / 5) % 1;
+      spark.position.set(Math.sin(i * 2.6 + t) * (0.2 + p * 0.5), 0.8 + p * 3.2, Math.cos(i * 4) * 0.3);
+      spark.scale.setScalar(1.2 - p);
+    });
+  };
+}
+
+// Tronco de treino, marcado de tanto apanhar
+function trainingPost(parent) {
+  const post = new T.Group();
+  put(post, tube(0.3, 0.36, 2.5, 8), 0x6e4a2c, 0, 1.25, 0);
+  put(post, box(1.7, 0.22, 0.24), 0x7e5634, 0, 1.75, 0);
+  for (const y of [0.95, 1.4, 2.15]) put(post, tube(0.38, 0.38, 0.16, 8), 0x9a8c74, 0, y, 0);
+  for (const [y, tilt] of [[1.15, 0.5], [1.6, -0.6], [1.95, 0.3]]) put(post, box(0.5, 0.06, 0.1), 0x24160e, 0, y, 0.33, 0, 0, tilt);
+  parent.add(post);
+  put(parent, ball(0.55, 0), 0x5a5e6a, 0.2, 0, -0.1).scale.y = 0.4;
+  return post;
+}
+
+// A base: uma ilha à noite, a fogueira e quem descansa ao lado dela. Séria de propósito:
+// no começo nada pode entregar a história. wide = celular deitado.
+function camp(wide) {
+  const { scene, camera, random, lamp, waves } = night({
+    position: wide ? [0, 7, 14] : [0, 16, 20.5], target: wide ? [0, 1, -0.4] : [0, 0.8, -0.6], light: wide ? 26 : 34
   });
   const places = wide
-    ? { tree: [-6.9, -3.4], portal: [0, -4.4], forge: [6.7, -3], chest: [-7.2, 2.7], rack: [-2.6, 2.4], dummy: [7, 2.8], fire: [3.7, 3.4] }
-    : { tree: [-2.8, -4], portal: [0, -8.6], forge: [2.7, -3.9], chest: [-2.7, 6.6], rack: [-2.5, 1.5], dummy: [2.7, 6.6], fire: [3, 1.9] };
+    ? { tree: [-7.2, -2.2], rack: [-3.9, -3], portal: [0.4, -4.7], forge: [5, -2.6], post: [7.5, 1.6], chest: [-5.4, 2.6], fire: [0.9, 1.5] }
+    : { tree: [-2.9, -4.1], rack: [-2.9, 3], portal: [0, -8.3], forge: [2.5, -4], post: [3, 3], chest: [0.1, 6.6], fire: [0.9, 0.2] };
   const at = (name) => {
     const group = new T.Group();
     group.position.set(places[name][0], 0, places[name][1]);
     scene.add(group);
     return group;
   };
-  // Chão rachado, com pedras flutuando em volta
-  const [across, deep] = wide ? [10.6, 6.6] : [5, 11];
-  const ground = put(scene, tube(1, 0.86, 1.1, 14), 0x2f9a78, 0, -0.55, 0);
-  ground.scale.set(across, 1, deep);
-  const under = put(scene, tube(0.86, 0.3, 3, 9), 0x2c2050, 0, -2.6, 0);
-  under.scale.set(across, 1, deep);
-  for (let i = 0; i < 26; i++) {
-    const angle = random() * Math.PI * 2;
-    const reach = Math.sqrt(random()) * 0.88;
-    put(scene, box(0.5 + random() * 0.9, 0.06, 0.4 + random() * 0.7), random() < 0.5 ? 0x6fd08a : 0x1f6a5e, Math.cos(angle) * across * reach, 0.02, Math.sin(angle) * deep * reach, 0, random() * 3);
-  }
-  for (let i = 0; i < 70; i++) put(scene, box(0.14, 0.14, 0.14), glow([0xffffff, 0xb7a8ff, 0x21e6ff][Math.floor(random() * 3)]), (random() - 0.5) * 60, random() * 34 - 18, -22 - random() * 10);
-  const rocks = Array.from({ length: 7 }, (_, i) => {
-    const side = i % 2 ? 1 : -1;
-    const rock = put(scene, ball(0.35 + random() * 0.5, 0), 0x9a8ad0, side * (across + 0.6 + random() * 2), 0, (random() - 0.6) * deep);
-    return { rock, y: random() * 3 - 1, speed: 0.5 + random() * 0.6 };
-  });
+  island(scene, random, ...(wide ? [10.4, 6.6] : [4.9, 10.6]));
 
-  // Portal: saída para as fases
+  // Arco em ruínas: saída para as fases
   const portal = at('portal');
-  for (let i = 0; i < 12; i++) {
-    const angle = i / 12 * Math.PI * 2;
-    put(portal, box(0.75, 0.6, 0.6), i % 3 ? 0x9a8ad0 : 0xd0c4ff, Math.cos(angle) * 1.75, 2.1 + Math.sin(angle) * 1.95, 0, 0, 0, angle);
+  for (let i = 0; i < 11; i++) {
+    if (i === 7) continue; // falta uma pedra
+    const angle = -0.35 + i / 10 * (Math.PI + 0.7);
+    put(portal, box(0.8, 0.62, 0.75), i % 2 ? 0x7c8294 : 0x686e80, Math.cos(angle) * 1.8, 1.7 + Math.sin(angle) * 2, 0, 0, 0.1 * (i % 3), angle);
   }
-  put(portal, box(3.6, 0.3, 1.8), 0x5a4a8a, 0, 0.15, 0.2);
-  put(portal, tube(1.6, 1.6, 0.05, 20), glow(0x2a0f7a), 0, 2.1, -0.05, Math.PI / 2);
-  const swirl = Array.from({ length: 14 }, (_, i) => put(portal, box(0.34, 0.14, 0.06), glow([0x21e6ff, 0xff3fd0, 0xffffff, 0x9a4bff][i % 4])));
+  for (const x of [-1.75, 1.75]) put(portal, box(1, 1.1, 1), 0x686e80, x, 0.5, 0);
+  put(portal, box(4.8, 0.24, 1.9), 0x565b6a, 0, 0.1, 0.2);
+  put(portal, box(0.7, 0.5, 0.6), 0x7c8294, 2.9, 0.2, 0.9, 0.3, 0.6, 0.4);
+  const mist = Array.from({ length: 12 }, (_, i) => put(portal, box(0.5, 0.16, 0.05), glow([0x263350, 0x3c4c6c, 0x6fd8e8][i % 3])));
 
-  // Árvore de luz: passivas
+  // Árvore seca com brasas nos galhos: passivas
   const tree = at('tree');
-  put(tree, tube(0.2, 0.42, 2.2, 6), 0x8a5a30, 0, 1.1, 0);
-  for (const [x, z] of [[-0.6, 0.1], [0.6, -0.1]]) put(tree, tube(0.08, 0.14, 1.2, 5), 0x8a5a30, x, 2.2, z, 0, 0, x < 0 ? 0.8 : -0.8);
-  const nodes = [[0, 3.6, 0, 0x21e6ff], [-1.15, 2.9, 0.1, 0xff1433], [1.15, 2.9, -0.1, 0x1fff3c], [-0.6, 3.5, 0.4, 0xff3fd0], [0.65, 3.6, 0.3, 0xffd23f], [0, 2.7, 0.5, 0x1466ff]]
-    .map(([x, y, z, color]) => put(tree, ball(0.34, 1), glow(color), x, y, z));
+  put(tree, tube(0.2, 0.5, 2.6, 6), 0x54463e, 0, 1.3, 0, 0, 0, 0.06);
+  const tips = [];
+  for (const [y, turn, tilt, long] of [[2.4, 0, 0.7, 1.7], [2.3, 0.4, -0.8, 1.6], [1.7, 0.8, 1, 1.2], [2.6, 1.5, -0.15, 1.5], [1.9, 2.4, -1.1, 1.1]]) {
+    const branch = new T.Group();
+    branch.position.set(-0.08, y, 0);
+    branch.rotation.set(0, turn, tilt);
+    put(branch, tube(0.05, 0.13, long, 5), 0x54463e, 0, long / 2, 0);
+    put(branch, tube(0.03, 0.07, 0.7, 4), 0x54463e, 0.18, long * 0.75, 0, 0, 0, -0.7);
+    tips.push(put(branch, ball(0.17, 0), glow(0x6fd8e8), 0, long + 0.08, 0));
+    tree.add(branch);
+  }
 
-  // Oficina: bigorna, fornalha e martelo que bate sozinho
+  // Forja: fornalha acesa e bigorna
   const forge = at('forge');
-  put(forge, box(1.7, 1.9, 1.3), 0x9a8ad0, 0.75, 0.95, -0.7);
-  put(forge, box(0.7, 1.5, 0.7), 0x5a4a8a, 0.95, 2.5, -0.8);
-  const ember = put(forge, box(0.9, 0.8, 0.1), glow(0xff8a3c), 0.7, 0.75, -0.02);
-  put(forge, box(0.7, 0.55, 0.5), 0x6b3f22, -0.95, 0.28, 0.5);
-  put(forge, box(1.2, 0.32, 0.55), 0xaab4c8, -0.95, 0.72, 0.5);
-  put(forge, cone(0.2, 0.5, 5), 0xaab4c8, -1.75, 0.72, 0.5, 0, 0, Math.PI / 2);
-  const hammer = new T.Group();
-  put(hammer, box(0.1, 1, 0.1), 0x8a5a30, 0, 0.5, 0);
-  put(hammer, box(0.5, 0.3, 0.3), 0xe8f0ff, 0, 1, 0);
-  hammer.position.set(0, 0.8, 0.5);
-  forge.add(hammer);
+  put(forge, box(1.8, 1.7, 1.4), 0x5e6474, 0.7, 0.85, -0.6);
+  put(forge, box(2, 0.25, 1.6), 0x737a8c, 0.7, 1.8, -0.6);
+  put(forge, box(0.7, 1.5, 0.7), 0x5e6474, 0.95, 2.6, -0.8);
+  const ember = put(forge, box(0.95, 0.7, 0.1), glow(0xc87c34), 0.7, 0.65, 0.12);
+  put(forge, box(0.7, 0.25, 0.12), glow(0xf0b050), 0.7, 0.45, 0.15);
+  put(forge, tube(0.4, 0.45, 0.6, 7), 0x5a3a22, -1.05, 0.3, 0.7);
+  put(forge, box(1.15, 0.3, 0.5), 0x9aa6b8, -1.05, 0.78, 0.7);
+  put(forge, cone(0.17, 0.5, 5), 0x9aa6b8, -1.8, 0.8, 0.7, 0, 0, Math.PI / 2);
+  put(forge, box(0.08, 0.8, 0.08), 0x7e5634, -0.8, 1.15, 0.75, 0, 0, -0.9);
+  put(forge, box(0.24, 0.4, 0.24), 0x9aa6b8, -1.12, 1.05, 0.75, 0, 0, -0.9);
 
-  // Manequim com armadura e armas: equipar
+  // Armadura no suporte: equipar
   const rack = at('rack');
-  put(rack, tube(0.45, 0.5, 0.15, 8), 0x6b3f22, 0, 0.08, 0);
-  put(rack, box(0.14, 1.2, 0.14), 0x8a5a30, 0, 0.6, 0);
-  put(rack, box(1, 1, 0.55), 0xd8e0f0, 0, 1.45, 0);
-  put(rack, box(0.5, 0.7, 0.1), glow(0xffd23f), 0, 1.45, 0.3);
-  for (const x of [-0.65, 0.65]) put(rack, ball(0.3, 1), 0xe8f0ff, x, 1.85, 0);
-  put(rack, box(0.55, 0.55, 0.5), 0xd8e0f0, 0, 2.3, 0);
-  put(rack, box(0.4, 0.1, 0.1), glow(0x140a1c), 0, 2.3, 0.26);
-  put(rack, box(0.12, 1.9, 0.1), 0xe8f0ff, 1.15, 1.15, 0, 0, 0, -0.18);
-  put(rack, box(0.5, 0.12, 0.2), glow(0xffd23f), 1.02, 0.5, 0, 0, 0, -0.18);
-  put(rack, tube(0.55, 0.55, 0.14, 8), 0xc4213a, -1.1, 0.7, 0.2, Math.PI / 2 - 0.2);
+  put(rack, tube(0.5, 0.55, 0.14, 8), 0x5a3a22, 0, 0.07, 0);
+  put(rack, box(0.14, 1.2, 0.14), 0x6e4a2c, 0, 0.6, 0);
+  put(rack, tube(0.58, 0.42, 1.05, 7), 0x8c98ac, 0, 1.4, 0);
+  for (const x of [-0.68, 0.68]) put(rack, ball(0.3, 1), 0xa8b4c6, x, 1.8, 0).scale.y = 0.75;
+  put(rack, tube(0.2, 0.32, 0.55, 7), 0xa8b4c6, 0, 2.3, 0);
+  put(rack, box(0.36, 0.08, 0.1), glow(0x070a14), 0, 2.3, 0.28);
+  put(rack, box(0.11, 1.9, 0.08), 0xc4d0e0, 1.2, 1.1, 0.1, 0, 0, -0.14);
+  put(rack, box(0.5, 0.1, 0.16), 0x8e6a30, 1.1, 0.42, 0.1, 0, 0, -0.14);
+  put(rack, tube(0.6, 0.6, 0.12, 8), 0x7a2a34, -1.15, 0.66, 0.2, Math.PI / 2 - 0.25);
+  put(rack, ball(0.17, 1), 0xa8b4c6, -1.15, 0.7, 0.3);
 
-  // Baú
+  // Baú de ferro
   const chest = at('chest');
-  put(chest, box(1.9, 0.8, 1.1), 0x8a5a30, 0, 0.4, 0);
-  for (const x of [-0.8, 0.8]) put(chest, box(0.16, 0.86, 1.16), glow(0xffd23f), x, 0.41, 0);
+  put(chest, box(1.8, 0.75, 1.05), 0x5e4028, 0, 0.38, 0);
+  for (const x of [-0.75, 0, 0.75]) put(chest, box(0.14, 0.8, 1.1), 0x747c8c, x, 0.39, 0);
   const lid = new T.Group();
-  put(lid, box(1.9, 0.45, 1.1), 0xa86a34, 0, 0.22, 0.55);
-  for (const x of [-0.8, 0.8]) put(lid, box(0.16, 0.5, 1.16), glow(0xffd23f), x, 0.23, 0.55);
-  put(lid, box(0.3, 0.35, 0.1), 0xffe89a, 0, 0.05, 1.12);
-  lid.position.set(0, 0.8, -0.55);
+  put(lid, tube(0.52, 0.52, 1.8, 8), 0x6e4a2c, 0, 0, 0.52, 0, 0, Math.PI / 2).scale.x = 0.7;
+  for (const x of [-0.75, 0.75]) put(lid, tube(0.55, 0.55, 0.14, 8), 0x747c8c, x, 0, 0.52, 0, 0, Math.PI / 2).scale.x = 0.7;
+  lid.position.set(0, 0.76, -0.52);
   chest.add(lid);
-  const gold = put(chest, box(1.6, 0.1, 0.8), glow(0xffe89a), 0, 0.82, 0);
+  const gleam = put(chest, box(1.5, 0.06, 0.8), glow(0xf0b050), 0, 0.77, 0);
 
-  // Boneco de treino: DPS e contas
-  const dummy = at('dummy');
-  put(dummy, tube(0.5, 0.6, 0.15, 8), 0x6b3f22, 0, 0.08, 0);
-  const straw = new T.Group();
-  put(straw, box(0.16, 1.2, 0.16), 0x8a5a30, 0, 0.6, 0);
-  put(straw, tube(0.42, 0.5, 1.1, 8), 0xffd870, 0, 1.4, 0);
-  put(straw, box(1.9, 0.22, 0.22), 0xffd870, 0, 1.65, 0);
-  put(straw, ball(0.4, 1), 0xffe48a, 0, 2.3, 0);
-  put(straw, tube(0.36, 0.36, 0.08, 12), 0xffffff, 0, 1.4, 0.46, Math.PI / 2);
-  put(straw, tube(0.24, 0.24, 0.1, 12), 0xc4213a, 0, 1.4, 0.48, Math.PI / 2);
-  for (const x of [-0.15, 0.15]) put(straw, box(0.09, 0.14, 0.06), glow(0x140a1c), x, 2.36, 0.38);
-  dummy.add(straw);
+  const post = trainingPost(at('post'));
 
-  // Fogueira, e o Errante ao lado
+  // Fogueira, e ele sentado num tronco
   const fire = at('fire');
-  for (let i = 0; i < 3; i++) put(fire, tube(0.1, 0.1, 1.1, 5), 0x6b3f22, 0, 0.12, 0, 0, i * 1.05, Math.PI / 2);
-  const flames = Array.from({ length: 6 }, (_, i) => put(fire, cone(0.24 - i * 0.02, 0.7, 5), glow([0xff5a3c, 0xff8a3c, 0xffd23f][i % 3])));
+  const burn = campfire(fire);
+  lamp.position.set(places.fire[0], 1.7, places.fire[1] + 0.2);
   const hero = wanderer();
-  hero.body.scale.setScalar(wide ? 1.15 : 1.25);
-  hero.body.rotation.y = Math.PI + (wide ? 0.6 : 0.5);
-  const standing = new T.Group();
-  standing.position.set(places.fire[0] - (wide ? 1.7 : 1.5), 0, places.fire[1] - 0.5);
-  standing.add(hero.body);
-  scene.add(standing);
-  // A luz dele é a da cena; só o corpo vem junto
+  const seat = new T.Group();
+  seat.position.set(places.fire[0] - 1.95, 0, places.fire[1] - 0.25);
+  put(seat, tube(0.3, 0.32, 1.7, 7), 0x5a3a22, 0.05, 0.3, 0.1, 0, 0.75, Math.PI / 2);
+  hero.body.scale.setScalar(1.15);
+  hero.body.rotation.y = Math.PI + 0.85; // de lado para nós, olhando o fogo
+  seat.add(hero.body);
+  scene.add(seat);
 
-  const height = { portal: 4.2, tree: 4, forge: 3, rack: 2.7, chest: 1.4, dummy: 2.8 };
+  const touched = new T.PointLight(0xffe0b0, 0, 6, 1); // acende o objeto tocado
+  scene.add(touched);
+  const height = { portal: 4.1, tree: 4.2, forge: 3.3, rack: 2.7, chest: 1.4, post: 2.6 };
   return {
-    scene, camera,
-    palette: [0x160c38, 0x2c2050, 0x5a4a8a, 0x9a8ad0, 0xffffff, 0x1f6a5e, 0x2f9a78, 0x6fd08a, 0x21e6ff, 0xff3fd0, 0xc4213a, 0xff8a3c, 0xffd23f, 0x7a4a28, 0xaab4c8, 0x3a3f66],
+    scene, camera, palette: NIGHT,
     spots: Object.fromEntries(Object.entries(height).map(([name, tall]) => [name, { x: places[name][0], z: places[name][1], tall }])),
-    // active: ponto tocado, que se mexe mais
-    update(t, active) {
-      hero.update(t, 'stand');
-      const busy = (name) => (active === name ? 3 : 1);
-      rocks.forEach(({ rock, y, speed }, i) => { rock.position.y = y + Math.sin(t * speed + i) * 0.4; rock.rotation.y = t * 0.3 + i; });
-      swirl.forEach((piece, i) => {
-        const p = (t * 0.22 * busy('portal') + i / 14) % 1;
-        const angle = i * 2.4 + p * 7;
-        piece.position.set(Math.cos(angle) * 1.45 * (1 - p), 2.1 + Math.sin(angle) * 1.45 * (1 - p), 0.06);
+    // active: ponto tocado. bright: há pontos de passiva para gastar
+    update(t, { active = null, bright = false } = {}) {
+      waves(t);
+      burn(t);
+      hero.update(t, 'sit');
+      if (active) touched.position.set(places[active][0], height[active] * 0.6, places[active][1] + 2);
+      touched.intensity = active ? 9 : 0;
+      mist.forEach((piece, i) => {
+        const p = (t * (active === 'portal' ? 0.5 : 0.12) + i / 12) % 1;
+        const angle = i * 2.4 + p * 5;
+        piece.position.set(Math.cos(angle) * 1.25 * (1 - p), 1.9 + Math.sin(angle) * 1.5 * (1 - p), 0);
         piece.rotation.z = angle + Math.PI / 2;
-        piece.scale.setScalar(1.3 - p);
+        piece.scale.setScalar(1.4 - p);
       });
-      nodes.forEach((node, i) => node.scale.setScalar(1 + Math.sin(t * 2.2 * busy('tree') + i) * 0.16));
-      hammer.rotation.z = 0.35 + Math.abs(Math.sin(t * 2.4 * busy('forge'))) * 0.95;
-      ember.scale.y = 0.9 + Math.sin(t * 9) * 0.1;
-      rack.rotation.y = active === 'rack' ? Math.sin(t * 14) * 0.2 : Math.sin(t * 0.5) * 0.04;
-      lid.rotation.x = active === 'chest' ? -0.9 : -0.12 - Math.max(0, Math.sin(t * 0.9)) * 0.12;
-      gold.scale.y = 1 + Math.sin(t * 5) * 0.2;
-      straw.rotation.z = active === 'dummy' ? Math.sin(t * 22) * 0.3 : Math.sin(t * 1.3) * 0.05;
-      flames.forEach((flame, i) => {
-        const p = (t * 1.5 + i / 6) % 1;
-        flame.position.set(Math.sin(i * 2.1 + t * 3) * 0.16, 0.3 + p * 0.9, Math.cos(i * 1.7) * 0.14);
-        flame.scale.setScalar(1.15 - p);
-      });
+      tips.forEach((tip, i) => tip.scale.setScalar(bright || active === 'tree' ? 1.5 + Math.sin(t * 3 + i) * 0.4 : 0.55 + Math.sin(t * 1.2 + i) * 0.12));
+      ember.scale.y = 0.95 + Math.sin(t * 6) * 0.08;
+      lid.rotation.x = active === 'chest' ? -0.8 : 0;
+      gleam.scale.x = active === 'chest' ? 1 : 0.9;
+      post.rotation.z = active === 'post' ? Math.sin(t * 24) * 0.06 : 0;
     }
   };
 }
@@ -654,6 +708,33 @@ function camp(wide) {
 export function buildCamp(three, wide) {
   T = three;
   return camp(wide);
+}
+
+// Canto da ilha onde ele treina. O personagem é desenhado por cima, em 2D.
+export function buildTraining(three, wide) {
+  T = three;
+  const { scene, camera, random, lamp, waves } = night({
+    position: wide ? [0, 2.6, 8.6] : [0, 3.6, 17.4], target: wide ? [0, 1.5, 0] : [0, 0.2, 0], light: 20
+  });
+  island(scene, random, 9.5, 4.2);
+  const spot = new T.Group();
+  spot.position.set(1.5, 0, 0);
+  scene.add(spot);
+  const post = trainingPost(spot);
+  const fire = new T.Group();
+  fire.position.set(wide ? -5.2 : -2.6, 0, -2.4);
+  scene.add(fire);
+  const burn = campfire(fire);
+  lamp.position.set(fire.position.x + 1.2, 1.8, -0.6);
+  return {
+    scene, camera, palette: NIGHT, target: { x: 1.5, y: 1.5, z: 0 },
+    // shake: 0 a 1, logo depois de cada golpe
+    update(t, { shake = 0 } = {}) {
+      waves(t);
+      burn(t);
+      post.rotation.z = -Math.sin(shake * 9) * shake * 0.12;
+    }
+  };
 }
 
 export function buildHero(three) {

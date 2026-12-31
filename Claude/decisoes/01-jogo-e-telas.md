@@ -36,11 +36,15 @@
 4. **Base.** **[DECIDIDO]** Tela de gerenciamento como a do Darkest Dungeon: imagem parada, e cada ponto tocado abre uma coisa.
    - Pontos: baú, personagem (equipamentos e inventário), habilidades e suportes, árvore de passivas, oficina (craft e combinar pedras) e saída para as fases.
    - **[DECIDIDO]** O Carlos pediu quatro coisas ali: craftar, ver o DPS com as contas, equipar e escolher a fase. O personagem da cena é o Errante, por enquanto.
-   - **[TESTE]** Visual: uma ilha solta entre os planos, com o Errante na fogueira. Portal = fases, árvore de luz = passivas, bigorna = oficina, manequim = equipar, baú = baú, boneco de treino = DPS. O objeto reage ao toque antes de abrir.
+   - **[DECIDIDO]** Não é uma vila: é uma ilha com uma fogueira e o personagem ao lado dela. Só imagens para tocar, sem nomes escritos, no estilo do Darkest Dungeon.
+   - **[DECIDIDO]** A base é **séria**. No começo nada pode entregar a história, então nada engraçado ali (a primeira versão, colorida e com boneco de palha, foi recusada).
+   - **[DECIDIDO]** Tocar no DPS leva a um cenário onde se vê o dano saindo de verdade, com botão de voltar.
+   - **[TESTE]** Arco em ruínas = fases, árvore seca = passivas (brilha quando há ponto), forja = oficina, armadura no suporte = equipar, baú = baú, tronco de treino = DPS. O objeto acende e o nome aparece só no instante do toque. Tocar no vazio mostra onde dá para tocar.
+   - **[TESTE]** No treino ele usa a arma equipada, com os mesmos golpes e crítico da partida; mostra o DPS medido ao lado do DPS da conta. CONTAS abre o passo a passo.
    - Habilidades e suportes ainda não têm lugar na base: entram quando existirem. Na base a vida e a mana enchem.
    - A regra "identificar, equipar e craftar só na base" está valendo. Para testar, a partida tem um botão BASE que sai na hora.
    - O baú guarda equipamentos. **[PENDENTE]** Se moedas e pedras também vão para o baú, porque quem morre perde o que carregava.
-   - No código: `src/scenes/CampScene.js`, `src/title/CampScreen.js`, `src/systems/StashSystem.js`.
+   - No código: `src/scenes/CampScene.js`, `src/title/CampScreen.js`, `src/title/TrainingScreen.js`, `src/systems/DamageMeter.js`, `src/systems/StashSystem.js`.
 5. **Escolha da fase:** modo, fase, dificuldade e pedra (ver parte 3).
    - **[TESTE]** Tela pronta: 40 fases, Normal e Difícil, 1 a 3 abertas. TEMPO, CHEFE e INFINITO aparecem fechados. O botão TESTE abre todas. Todas as fases ainda usam a mesma arena; só muda o nível dos monstros.
    - **[TESTE]** A fase 1 ficou com a Vila de Orvalho. No código: `src/title/StageScreen.js` e `src/config/stages.js`.

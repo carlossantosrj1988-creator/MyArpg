@@ -47,6 +47,7 @@ export class ArcadeSound {
     if (id === 'meteor') { this.tone(1100, 0, 0.45, { type: 'sawtooth', to: 120, volume: 0.05 }); this.noise(0.48, 0.5, 0.3); this.tone(120, 0.48, 0.5, { type: 'sine', to: 35, volume: 0.4 }); }
     if (id === 'rift') { this.tone(60, 0, 1, { type: 'sawtooth', to: 260, volume: 0.07 }); this.noise(1, 0.5, 0.28); this.tone(160, 1, 0.5, { type: 'sine', to: 32, volume: 0.4 }); }
   }
+  thud(critical) { this.tone(critical ? 190 : 140, 0, 0.12, { type: 'sine', to: 55, volume: critical ? 0.4 : 0.22 }); this.noise(0, 0.05, critical ? 0.14 : 0.07); }
   tap() { this.tone(660, 0, 0.06, { volume: 0.05 }); this.tone(990, 0.05, 0.09, { volume: 0.05 }); }
   // Tum-tum
   heart() { for (const [at, volume] of [[0, 0.6], [0.2, 0.42]]) this.tone(95, at, 0.32, { type: 'sine', to: 42, volume }); }

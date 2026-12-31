@@ -5,8 +5,8 @@
 .title-screen.leaving canvas { visibility: hidden; }
 @keyframes title-leave { to { opacity: 0; } }
 .save-screen, .character-screen { z-index: 19; background: #050507; }
-.camp-screen, .stage-screen { background: #050507; }
+.camp-screen, .stage-screen, .training-screen { background: #050507; }
 .character-screen { z-index: 18; }
-.stage-screen { z-index: 9; }
+.stage-screen, .training-screen { z-index: 9; }
 .camp-screen { z-index: 6; }
-.save-screen.fading, .character-screen.fading, .camp-screen.fading, .stage-screen.fading { pointer-events: none; opacity: 0; transition: opacity .3s; }
+.save-screen.fading, .character-screen.fading, .camp-screen.fading, .stage-screen.fading, .training-screen.fading { pointer-events: none; opacity: 0; transition: opacity .3s; }

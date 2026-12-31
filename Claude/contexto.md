@@ -265,3 +265,5 @@ Testado em navegador com toque simulado (dano, morte, três reinícios, joystick
 - O painel de Status mostra a conta do DPS passo a passo (`attack.steps`), com teste que confere o resultado.
 - Sumiu o botão "Arena nv" da tela Itens: o nível vem da fase escolhida.
 - Testado no Chrome nas duas posições: todos os pontos, guardar e pegar do baú, oficina, entrar na fase, voltar e girar o celular, sem erros.
+
+- Base refeita a pedido do Carlos: noite, luz só da fogueira, sem placas. Novo cenário de treino para o DPS.
