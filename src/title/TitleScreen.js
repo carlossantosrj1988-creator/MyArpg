@@ -1,3 +1,4 @@
+import { VERSION } from '../config/version.js';
 import { PlaneRenderer } from './PlaneRenderer.js';
 import { ArcadeSound } from './arcadeSound.js';
 import { TitleMusic } from './TitleMusic.js';
@@ -122,6 +123,7 @@ export class TitleScreen {
     const { context: c, layout: { width, height } } = this;
     c.fillStyle = '#000000';
     c.fillRect(0, 0, width, height);
+    this.drawVersion();
     const label = 'TOQUE PARA LIGAR';
     if (this.time % 1.1 < 0.7) this.text(label, Math.round((width - textWidth(label)) / 2), (height >> 1) - 4, '#21e6ff');
   }
@@ -170,6 +172,7 @@ export class TitleScreen {
       this.drawHero(landed, coin);
     }
     this.drawLogo(t);
+    if (coin < COIN.jump) this.drawVersion();
     if (t > TIMES.ready && coin < COIN.jump) this.drawFooter(t, coin);
     if (coin > COIN.zoom) {
       c.setTransform(1, 0, 0, 1, 0, 0);
@@ -323,6 +326,12 @@ export class TitleScreen {
     eachPixel(value, (column, row) => c.fillRect(x + column * size - 1, y + row * size - 1, size + 2, size + 2));
     c.fillStyle = color;
     eachPixel(value, (column, row) => c.fillRect(x + column * size, y + row * size, size, size));
+  }
+
+  // No cantinho de cima, à direita
+  drawVersion() {
+    const label = `V${VERSION}`;
+    this.text(label, this.canvas.width - textWidth(label) - 12, 8, '#8e86c8');
   }
 
   drawFooter(t, coin) {

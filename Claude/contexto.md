@@ -15,6 +15,7 @@ ARPG para celular em Phaser 4.3.0 (CDN), JavaScript em módulos, sem build.
 
 ## Regras a preservar
 
+- **Toda publicação sobe o número em `src/config/version.js`** (0.1, 0.2 ... 0.9, 0.10). Vale para quem publicar, Claude ou GPT. O Carlos usa esse número para saber que chegou versão nova.
 - Não recriar o projeto nem mudar a estrutura existente.
 - Joystick analógico com velocidade variável e câmera atual.
 - Habilidades começam desligadas; um toque liga todas, outro desliga. Sem botão. Toque do joystick não conta.
@@ -297,3 +298,5 @@ Testado em navegador com toque simulado (dano, morte, três reinícios, joystick
 - App Android: `app/dimensoes-e-planos.apk` (fonte e `montar.sh` em `tools/app-android/`). É uma janela para o site: publicar no site atualiza o jogo; só refazer o APK se o app em si mudar, sempre com a mesma chave (fora do repositório, com o Carlos).
 
 - Atualização dentro do jogo (`src/update/`, `sw.js`, `versao.json`): ao abrir, a cada 3 min e ao voltar para o app, procura versão nova. Só fora da luta aparece NOVA VERSÃO com BAIXAR E REINICIAR ou DEPOIS. Baixa só o que mudou, confere pelo sha do git e troca tudo de uma vez; o save não é tocado. **Publicar = push na `main`, nada mais.** Mudança só em documentos não avisa. Pasta nova usada pelo jogo precisa entrar em `isGameFile`. **Não criar `.nojekyll`**: quem preenche `versao.json` é o Jekyll do Pages.
+
+- 0.1: começa a numeração. Aparece no canto de cima da tela inicial e no aviso de versão nova.

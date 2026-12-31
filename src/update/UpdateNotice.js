@@ -1,5 +1,6 @@
 import { PixelPen } from '../title/PixelPen.js';
 import { getPixelSize, inside, OFF, ON } from '../title/PixelScreen.js';
+import { VERSION } from '../config/version.js';
 import { Updater } from './Updater.js';
 
 // Aviso de versão nova. Roda à parte do jogo: se uma versão sair quebrada, ainda dá para baixar o conserto.
@@ -34,7 +35,7 @@ class UpdateNotice extends PixelPen {
 
   async start() {
     try {
-      if (sessionStorage.getItem(FLAG)) { sessionStorage.removeItem(FLAG); this.say('JOGO ATUALIZADO!'); }
+      if (sessionStorage.getItem(FLAG)) { sessionStorage.removeItem(FLAG); this.say(`ATUALIZADO: VERSÃO ${VERSION}`); }
     } catch { /* sem o recado */ }
     await this.updater.clean().catch(() => {});
     this.look();
@@ -117,19 +118,19 @@ class UpdateNotice extends PixelPen {
     this.context.clearRect(0, 0, width, height);
     const t = performance.now() / 1000;
     if (this.state === 'done') {
-      const box = { x: Math.round(width / 2 - 62), y: 8, w: 124, h: 20 };
+      const box = { x: Math.round(width / 2 - 78), y: 8, w: 156, h: 20 };
       this.panel(box, LOOK);
       this.center(this.message, box, '#7dff9a');
       return;
     }
     this.context.fillStyle = 'rgba(5, 5, 12, 0.72)';
     this.context.fillRect(0, 0, width, height);
-    const w = Math.min(212, width - 8);
+    const w = Math.min(236, width - 8);
     const x = Math.round((width - w) / 2);
     const y = Math.round(height / 2 - 44);
     this.panel({ x, y, w, h: 88 }, LOOK, 8);
     const line = (value, top, color, size) => this.center(value, { x, y: y + top, w, h: 8 * (size ?? 1) }, color, size);
-    line(this.state === 'fail' ? 'NÃO BAIXOU' : 'NOVA VERSÃO', 10, this.state === 'fail' ? '#ff6a5a' : '#ffe14a', 2);
+    line(this.state === 'fail' ? 'NÃO BAIXOU' : `NOVA VERSÃO ${this.next.number}`.trim(), 10, this.state === 'fail' ? '#ff6a5a' : '#ffe14a', 2);
     if (this.state === 'down') {
       line(`BAIXANDO ${Math.floor(this.progress * 100)}%`, 36, '#ffffff');
       const bar = { x: x + 20, y: y + 52, w: w - 40, h: 12 };

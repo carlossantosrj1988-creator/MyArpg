@@ -20,6 +20,9 @@ export async function getSha(bytes) {
   return [...new Uint8Array(await crypto.subtle.digest('SHA-1', all))].map((byte) => byte.toString(16).padStart(2, '0')).join('');
 }
 
+// O número que a pessoa vê, de dentro de src/config/version.js
+export const readNumber = (code) => code.match(/VERSION = '([^']+)'/)?.[1] ?? '';
+
 const getJson = async (url) => {
   const response = await fetch(url, { cache: 'no-store' });
   if (!response.ok) throw new Error(`${response.status} ${url}`);
@@ -34,7 +37,7 @@ export class Updater {
     return saved ? saved.json() : null;
   }
 
-  // null: nada novo. Senão { versao, arquivos, changes, bytes, first }
+  // null: nada novo. Senão { versao, arquivos, changes, number, bytes, first }
   async check() {
     const site = await getJson(new URL('versao.json', this.base));
     const current = await this.readCurrent();
@@ -45,7 +48,7 @@ export class Updater {
     const changes = getChanges(current?.arquivos ?? {}, arquivos);
     const next = { versao: site.versao, arquivos };
     if (!changes.length) { await this.use(next); return null; } // só mudaram documentos
-    return { ...next, changes, bytes: changes.reduce((sum, path) => sum + (arquivos[path].size ?? 0), 0), first: !current };
+    return { ...next, changes, number: await this.readNumber(arquivos), bytes: changes.reduce((sum, path) => sum + (arquivos[path].size ?? 0), 0), first: !current };
   }
 
   async list(site) {
@@ -57,6 +60,10 @@ export class Updater {
       return Object.fromEntries(site.arquivos.map((path) => path.replace(/^\//, '')).filter(isGameFile)
         .map((path) => [path, { sha: `${encodeURIComponent(site.versao)}/${path}`, unchecked: true }]));
     }
+  }
+
+  async readNumber(arquivos) {
+    try { return readNumber(await (await fetch(this.address('src/config/version.js', arquivos['src/config/version.js']), { cache: 'no-store' })).text()); } catch { return ''; }
   }
 
   // O Phaser vem de outro site: o endereço está no index.html
