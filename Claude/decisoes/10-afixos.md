@@ -25,7 +25,7 @@ Item raro tem até 2 prefixos e 2 sufixos (`05-drops-itens-e-moedas.md`). Primei
 
 O Carlos tirou FOR e DES da espada.
 
-**[PENDENTE]** "Ao acertar": conta por monstro acertado (sugestão do Claude, valor 1 a 3) ou uma vez por golpe?
+**[TESTE]** "Ao acertar" conta por monstro acertado, com valor 1 a 3 (mostrado ao Carlos, sem objeção). Já no jogo.
 
 ## Outras armas
 

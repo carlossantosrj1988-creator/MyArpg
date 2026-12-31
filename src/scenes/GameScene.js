@@ -16,6 +16,10 @@ import { SpiritSystem } from '../systems/SpiritSystem.js';
 import { MobilitySystem } from '../systems/MobilitySystem.js';
 import { InventorySystem } from '../systems/InventorySystem.js';
 import { EquipmentSystem } from '../systems/EquipmentSystem.js';
+import { AttackSystem } from '../systems/AttackSystem.js';
+import { STARTER_WEAPON } from '../config/attack.js';
+import { generateItem } from '../items/generateItem.js';
+import { CombatEffects } from '../ui/CombatEffects.js';
 import { ExperienceSystem } from '../systems/ExperienceSystem.js';
 import { EXPERIENCE_CONFIG } from '../config/experience.js';
 import { getMonsterExperience } from '../config/monsterExperience.js';
@@ -63,6 +67,11 @@ export class GameScene extends Phaser.Scene {
 
     this.inventory = new InventorySystem(this);
     this.equipment = new EquipmentSystem({ inventory: this.inventory, stats: this.player.stats });
+    const weapon = generateItem({ monsterLevel: 1, force: { baseId: STARTER_WEAPON, rarity: 'normal' } });
+    this.inventory.add(weapon);
+    this.equipment.equip(weapon);
+    this.attacks = new AttackSystem({ stats: this.player.stats, equipment: this.equipment });
+    this.combatEffects = new CombatEffects(this);
 
     setupCamera(this, this.player);
     this.inputSystem = new InputSystem(this);
@@ -75,9 +84,11 @@ export class GameScene extends Phaser.Scene {
       (enemy) => this.gainExperience(enemy)
     );
 
-    this.combatSystem = new CombatSystem(this, this.enemySystem, walls);
+    this.combatSystem = new CombatSystem(this, this.enemySystem, walls, {
+      effects: this.combatEffects, onHit: () => this.recover('OnHit')
+    });
     this.skillSystem = new SkillSystem({
-      player: this.player, enemySystem: this.enemySystem, combatSystem: this.combatSystem
+      player: this.player, enemySystem: this.enemySystem, combatSystem: this.combatSystem, attacks: this.attacks
     });
     this.energyShield = new EnergyShieldSystem(this.player.stats);
     this.regeneration = new RegenerationSystem(this.player.stats);
@@ -87,7 +98,7 @@ export class GameScene extends Phaser.Scene {
       this.player, this.enemySystem, () => this.gameOver(), () => {
         this.energyShield.interrupt();
         this.mobility.onDamage();
-      }
+      }, (result) => this.combatEffects.defended(this.player, result)
     );
     this.scene.launch('UI');
   }
@@ -105,15 +116,27 @@ export class GameScene extends Phaser.Scene {
     this.combatSystem.update(delta);
   }
 
+  // Vida e Mana ao acertar ou ao matar, por monstro
+  recover(moment) {
+    const { stats } = this.player;
+    if (stats.life.isDead) return;
+    for (const name of ['life', 'mana']) {
+      const amount = stats.sum(`${name}${moment}`);
+      if (amount) stats[name].set(stats[name].hp + amount);
+    }
+  }
+
   gainExperience({ x, y, type }) {
+    this.recover('OnKill');
     const amount = getMonsterExperience({
-      phaseBaseExperience: EXPERIENCE_CONFIG.stageLevel, category: type.category
+      phaseBaseExperience: type.level, category: type.category
     }) * this.experienceMultiplier;
     const result = this.experience.addExperience(amount);
     if (result.disabled) return;
     showExperienceGain(this, x, y, amount);
     if (!result.levelsGained) return;
     this.player.stats.setLevel(result.level);
+    this.equipment.refresh();
     this.mobility.setLevel(result.level);
     showLevelUp(this, this.player);
     this.events.emit('level-up', result.level);

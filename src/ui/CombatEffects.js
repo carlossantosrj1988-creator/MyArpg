@@ -1,0 +1,25 @@
+// Avisos curtos do combate: só o que importa ver (crítico, evasão e bloqueio) e o corte da arma.
+export class CombatEffects {
+  constructor(scene) { this.scene = scene; }
+
+  text(x, y, value, color, size = 16) {
+    const text = this.scene.add.text(x, y, value, {
+      fontFamily: 'system-ui, sans-serif', fontSize: `${size}px`, fontStyle: 'bold', color, stroke: '#070818', strokeThickness: 4
+    }).setOrigin(0.5).setDepth(31);
+    this.scene.tweens.add({ targets: text, y: y - 34, alpha: { from: 1, to: 0 }, duration: 700, ease: 'Quad.easeIn', onComplete: () => text.destroy() });
+  }
+
+  critical(enemy, amount) { this.text(enemy.x, enemy.y - 60, `${amount.toLocaleString('pt-BR')}!`, '#ffd23f', 24); }
+
+  defended(player, result) {
+    if (result === 'evaded') this.text(player.x, player.y - 34, 'EVADIU', '#4dff65');
+    if (result === 'blocked') this.text(player.x, player.y - 34, 'BLOQUEOU', '#ffffff');
+  }
+
+  swing(player, angle, { range, arc, color }) {
+    const slash = this.scene.add.graphics().setDepth(12).setPosition(player.x, player.y);
+    slash.fillStyle(color, 0.55);
+    slash.slice(0, 0, range + 14, angle - arc / 2, angle + arc / 2, false).fillPath();
+    this.scene.tweens.add({ targets: slash, alpha: 0, duration: 150, onUpdate: () => slash.setPosition(player.x, player.y), onComplete: () => slash.destroy() });
+  }
+}

@@ -85,7 +85,8 @@ export class ItemsPanel {
     if (action === 'discard') {
       if (wasConfirming) { this.inventory.remove(item); this.select(null); } else this.confirming = true;
     }
-    if (action === 'level') this.testLevel = (this.testLevel + 1) % (TEST_LEVELS.length + 1);
+    if (action === 'level') this.testLevel = (this.testLevel + 1) % TEST_LEVELS.length;
+    if (action === 'level') this.game.enemySystem.setLevel(this.getTestLevel());
     if (action === 'give') this.give(Number(index));
     this.render();
   }
@@ -98,8 +99,8 @@ export class ItemsPanel {
 
   report({ ok, reason }) { if (!ok) this.message = reason; }
 
-  // Só para teste, enquanto os monstros não soltam itens.
-  getTestLevel() { return TEST_LEVELS[this.testLevel - 1] ?? this.game.player.stats.level; }
+  // Só para teste: vale para os itens dados e para os monstros da arena.
+  getTestLevel() { return TEST_LEVELS[this.testLevel]; }
 
   give(amount) {
     for (let i = 0; i < amount; i++) {
@@ -110,7 +111,7 @@ export class ItemsPanel {
 
   tile(item, attributes, label = '') {
     const base = getItemBase(item);
-    const usable = !this.equipment.getMissing(item).length;
+    const usable = this.equipment.getSlotOf(item) ? this.equipment.isActive(item) : !this.equipment.getMissing(item).length;
     return `<button type="button" class="it-tile ${item.rarity} ${item === this.selected ? 'on' : ''} ${usable ? '' : 'locked'}" ${attributes}>` +
       `<i>${itemIcon(base.item)}${item.identified ? '' : '<em>?</em>'}</i>${label}</button>`;
   }
@@ -134,10 +135,14 @@ export class ItemsPanel {
   buildHero() {
     const { slots } = this.equipment;
     const shape = (slot) => slots[slot] && getItemBase(slots[slot]).item;
-    const level = this.game.player.stats.level;
-    return `<div class="it-hero">${heroArt(shape('hand1'), shape('hand2'))}<p>NÍVEL <b>${level}</b></p></div>
+    const { stats } = this.game.player;
+    const show = (value) => formatNumber(Math.round(value * 10) / 10);
+    const numbers = [['VIDA', show(stats.life.maxHp)], ['DANO/S', show(this.game.attacks.getDps())],
+      ['DEFESA', `${show(stats.values.effectiveDefense)}%`], ['EVASÃO', `${show(stats.values.effectiveEvasion)}%`]];
+    return `<div class="it-hero">${heroArt(shape('hand1'), shape('hand2'))}<p>NÍVEL <b>${stats.level}</b></p>
+        <dl>${numbers.map(([name, value]) => `<div><dt>${name}</dt><dd>${value}</dd></div>`).join('')}</dl></div>
       <div class="it-actions test"><small>TESTE</small>
-        <button type="button" data-do="level">Nível ${this.getTestLevel()}</button>
+        <button type="button" data-do="level">Arena nv ${this.getTestLevel()}</button>
         <button type="button" data-do="give" data-index="1">+1 item</button>
         <button type="button" data-do="give" data-index="5">+5</button>
       </div>`;
@@ -147,6 +152,7 @@ export class ItemsPanel {
     const base = getItemBase(item);
     const slot = this.equipment.getSlotOf(item);
     const missing = this.equipment.getMissing(item);
+    const sleeping = slot && !this.equipment.isActive(item);
     const { stats } = this.game.player;
     const hands = base.hands ? ` · ${base.hands === 2 ? '2 mãos' : '1 mão'}` : '';
     const need = [[`Nível ${item.requiredLevel}`, stats.level >= item.requiredLevel],
@@ -171,6 +177,7 @@ export class ItemsPanel {
         <ul class="stats">${statLines(item)}</ul>
         ${item.implicits.length ? `<ul class="implicits">${item.implicits.map((mod) => `<li>${describeMod(mod)}</li>`).join('')}</ul>` : ''}
         ${mods}
+        ${sleeping ? '<p class="unknown">Sem o requisito: não está valendo</p>' : ''}
         <p class="need">Requer ${need.map(([text, met]) => `<b class="${met ? '' : 'miss'}">${text}</b>`).join(', ')}</p>
       </article>
       <div class="it-actions">${actions}</div>`;
@@ -195,6 +202,7 @@ export class ItemsPanel {
     this.selected = null;
     this.message = '';
     this.confirming = false;
+    this.equipment.refresh();
     this.render();
   }
 

@@ -256,6 +256,7 @@ export class PassiveTreePanel {
 
   changed() {
     this.player.stats.setModifiers('passive-tree', this.tree.getModifiers());
+    this.onChange?.(); // requisito de item depende destes atributos
     this.buildStatic();
     this.open(null);
   }

@@ -209,3 +209,14 @@ Testado em navegador com toque simulado (dano, morte, três reinícios, joystick
 - As passivas pequenas e médias ainda não têm bônus: o cartão avisa. ZERAR é grátis até a moeda Desfazer entrar.
 - Testado no Chrome com toque simulado (800x360 e 360x740), sem erros. Falta o celular do Carlos.
 
+## 31/12/2026: o item vale de verdade (parte 3)
+
+- `src/items/itemModifiers.js` traduz os mods do item para o personagem; `EquipmentSystem.refresh()` aplica, e desliga o item que perdeu o requisito.
+- `AttackSystem.js`: conta do dano (base + flat, increased, more, crítico, dobrado), duas armas alternando, projéteis e perfurar. `DefenseSystem.js`: ordem oficial das defesas, agora com Bloqueio.
+- Ataque básico no lugar do tiro fixo (`config/attack.js`): espada e faca cortam em arco, pistola e rifle atiram, varinha e cajado lançam uma magia de teste. Começa com uma Garrucha.
+- Regeneração de Vida e de Mana com relógios separados; efeito de poção, velocidade de movimento e ganhos ao acertar e ao matar funcionando.
+- **[TESTE]** Magia de teste: dano próprio que cresce com o nível do personagem, 5% de crítico. Cada nível de habilidade dado por item: 10% a mais.
+- Botão TESTE "Arena nv": muda o nível dos monstros e dos itens dados.
+- Continua a proteção de 0,8 s depois de levar dano. Não têm efeito ainda: raridade (nada cai), Aura, presença e bônus das criaturas.
+- `tests/equipment-stats.test.js`. Testado no Chrome, sem erros.
+

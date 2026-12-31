@@ -1,4 +1,4 @@
-import { BASE_STATS, STATS_PER_LEVEL, CONVERSIONS, DEFENSE_LOSS_PER_LEVEL, EVASION_LOSS_PER_LEVEL, EVASION_ABSOLUTE_CAP,
+import { BASE_STATS, STATS_PER_LEVEL, CONVERSIONS, getRatingPercent, EVASION_ABSOLUTE_CAP,
   EVASION_CATEGORIES, CATEGORY_ABSOLUTE_CAP,
   RESISTANCE_TYPES, RESISTANCE_ABSOLUTE_CAP } from '../config/attributes.js';
 import { ENERGY_SHIELD } from '../config/energyShield.js';
@@ -31,6 +31,20 @@ export class PlayerStats {
     this.modifiers = this.modifiers.filter((modifier) => modifier.source !== source);
     this.modifiers.push(...modifiers.map((modifier) => ({ ...modifier, source })));
     this.recalculate();
+  }
+
+  // Soma direta de um modificador que não é atributo-base (ex.: dano, bloqueio, raridade).
+  sum(stat, kind = 'flat') {
+    return this.modifiers.reduce((total, m) => m.stat === stat && m.kind === kind ? total + m.value : total, 0);
+  }
+
+  // FOR, DES e INT se uma fonte tivesse outros modificadores, sem mexer em nada.
+  previewAttributes(source, modifiers) {
+    const all = [...this.modifiers.filter((m) => m.source !== source), ...modifiers];
+    return Object.fromEntries(ATTRIBUTES.map((stat) => {
+      const sum = (kind) => all.reduce((total, m) => m.stat === stat && m.kind === kind ? total + m.value : total, 0);
+      return [stat, round((this.base[stat] + sum('flat')) * (1 + sum('increased') / 100))];
+    }));
   }
 
   calculate() {
@@ -78,19 +92,18 @@ export class PlayerStats {
     values.manaRegeneration = values.mana *
       (REGENERATION.manaPercent + sumOf('manaRegenerationPercent', []).flat) / 100 *
       (1 + sumOf('manaRegeneration', []).increased / 100);
-    // Velocidade: só encurta o intervalo, dividindo por cada bônus, do maior para o menor
-    values.regenerationInterval = this.modifiers
-      .filter((m) => m.stat === 'regenerationSpeed')
-      .map((m) => m.value)
-      .sort((a, b) => b - a)
-      .reduce((interval, value) => interval / (1 + value / 100), REGENERATION.interval);
+    // Velocidade: só encurta o intervalo, dividindo por cada bônus. Vida e Mana são separadas
+    for (const name of ['life', 'mana']) {
+      values[`${name}RegenerationInterval`] = this.modifiers
+        .filter((m) => m.stat === `${name}RegenerationSpeed`)
+        .reduce((interval, m) => interval / (1 + m.value / 100), REGENERATION.interval);
+    }
 
-    // Calculada -> redução por nível -> limite -> efetiva
-    const effective = (calculated, lossPerLevel, limit) =>
-      round(Math.min(Math.max(calculated - (this.level - 1) * lossPerLevel, 0), limit));
-    values.effectiveDefense = effective(values.defense, DEFENSE_LOSS_PER_LEVEL, values.maxDefense);
+    // Número -> % pelo nível -> limite -> efetiva
+    const effective = (value, limit) => round(Math.min(getRatingPercent(value, this.level), limit));
+    values.effectiveDefense = effective(values.defense, values.maxDefense);
     values.maxEvasion = Math.min(values.maxEvasion, EVASION_ABSOLUTE_CAP);
-    values.effectiveEvasion = effective(values.evasion, EVASION_LOSS_PER_LEVEL, values.maxEvasion);
+    values.effectiveEvasion = effective(values.evasion, values.maxEvasion);
 
     // Total = geral efetiva + categoria (limitada ao próprio teto), até o teto do total
     for (const category of EVASION_CATEGORIES) {

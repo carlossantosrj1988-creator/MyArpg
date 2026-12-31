@@ -1,10 +1,11 @@
 // Projétil visual com hitbox lógica independente; não possui Arcade Body.
 export class Projectile extends Phaser.GameObjects.Arc {
-  constructor(scene, x, y, skill, angle) {
-    super(scene, x, y, skill.radius, 0, 360, false, skill.color);
-    this.damage = skill.damage; this.range = skill.range; this.hitboxRadius = skill.radius;
+  constructor(scene, x, y, attack, angle) {
+    super(scene, x, y, attack.radius, 0, 360, false, attack.color);
+    this.attack = attack; this.range = attack.range; this.hitboxRadius = attack.radius;
+    this.hits = new Set(); // quem já foi acertado, para perfurar sem bater duas vezes
     this.startX = x; this.startY = y;
-    this.velocityX = Math.cos(angle) * skill.speed; this.velocityY = Math.sin(angle) * skill.speed;
+    this.velocityX = Math.cos(angle) * attack.speed; this.velocityY = Math.sin(angle) * attack.speed;
     scene.add.existing(this); this.setDepth(11);
   }
   advance(delta) {

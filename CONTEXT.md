@@ -103,7 +103,7 @@ Alterar direto no GitHub sempre que possível. Se precisar entregar código manu
 
 ### Defesa
 
-> **Vai mudar na etapa dos itens (31/12/2026):** Defesa e Evasão passam a ser um número que gera a %, no lugar da perda de 1 ponto por nível. Ver `Claude/decisoes/08-numeros-e-armas.md`. O jogo ainda usa a regra abaixo.
+> **Mudou em 31/12/2026, já no jogo:** Defesa e Evasão são um número que gera a % (`valor ÷ (valor + 10 × nível + 30)`), e 10 de FOR ou DES dão +1. As linhas abaixo que falam em % por atributo e em perda por nível não valem mais. A ordem das defesas está ligada ao combate, com o Bloqueio entre a Evasão e a Defesa (`systems/DefenseSystem.js`).
 
 - Em %. Começa em 0; +0,1 a cada 10 de Força (100 de Força = 1%), igual à Evasão com Destreza.
 - Limite máximo inicial de 20%; +1% a cada 100 de Força, e modificadores futuros podem aumentar.

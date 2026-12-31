@@ -1,8 +1,8 @@
 import { SKILLS, EQUIPPED_SKILLS } from '../config/skills.js';
-import { castProjectile } from '../skills/projectileSkill.js';
+import { castBasicAttack } from '../skills/basicAttack.js';
 
-// Um novo tipo de habilidade entra aqui
-const BEHAVIORS = { projectile: castProjectile };
+// Um novo tipo de habilidade entra aqui. Cada um devolve o intervalo até o próximo uso (0 = não usou).
+const BEHAVIORS = { basicAttack: castBasicAttack };
 
 // Liga/desliga as habilidades equipadas e controla o intervalo de cada uma
 export class SkillSystem {
@@ -22,8 +22,7 @@ export class SkillSystem {
       // O intervalo corre mesmo desligado, então ligar e desligar não o reinicia
       skill.remaining = Math.max(skill.remaining - delta, 0);
       if (!this.enabled || skill.remaining > 0) continue;
-      const cast = BEHAVIORS[skill.config.behavior];
-      if (cast(skill.config, this.context)) skill.remaining = skill.config.cooldown;
+      skill.remaining = BEHAVIORS[skill.config.behavior](this.context);
     }
   }
 }

@@ -1,9 +1,10 @@
 import { MAP, PLAYER } from '../config/constants.js';
-import { ENEMY_TYPES, ENEMY_SPAWN } from '../config/enemies.js';
+import { ENEMY_TYPES, ENEMY_SPAWN, getMonsterStrength } from '../config/enemies.js';
 import { Enemy } from '../entities/Enemy.js';
 import { AnimationHitboxSystem } from './AnimationHitboxSystem.js';
 export class EnemySystem {
   constructor(scene, player, walls, animationSystem, movementSystem, onKill) {
+    this.level = 1;
     this.onKill = onKill; this.scene = scene; this.player = player; this.walls = walls;
     this.animationSystem = animationSystem; this.movementSystem = movementSystem;
     this.group = scene.physics.add.group();
@@ -11,9 +12,15 @@ export class EnemySystem {
     for (let i = 0; i < ENEMY_SPAWN.count; i++) this.spawn(ENEMY_SPAWN.types[i % ENEMY_SPAWN.types.length]);
   }
   spawn(typeName) {
-    const type = ENEMY_TYPES[typeName], { x, y } = this.findSpawnPoint(type.radius);
+    const type = { ...ENEMY_TYPES[typeName], level: this.level, ...getMonsterStrength(this.level) }, { x, y } = this.findSpawnPoint(type.radius);
     const enemy = new Enemy(this.scene, x, y, type, this.animationSystem);
     enemy.typeName = typeName; this.group.add(enemy); enemy.setupBody();
+  }
+  // Troca o nível de toda a arena (botão de teste da tela Itens)
+  setLevel(level) {
+    if (level === this.level) return;
+    this.level = level;
+    for (const enemy of [...this.group.getChildren()]) { const { typeName } = enemy; this.group.remove(enemy); enemy.destroy(); this.spawn(typeName); }
   }
   findSpawnPoint(radius) {
     for (let attempt = 0; attempt < 30; attempt++) {

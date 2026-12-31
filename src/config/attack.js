@@ -1,0 +1,27 @@
+// Ataque básico da arena, enquanto as 5 habilidades de cada personagem não existem.
+// A arma decide o jeito de bater. Valores de teste.
+export const WEAPON_DELIVERY = Object.freeze({
+  sword: 'melee', knife: 'melee', pistol: 'projectile', rifle: 'projectile', wand: 'spell', staff: 'spell'
+});
+
+export const UNARMED = Object.freeze({ damage: [1, 2], criticalChance: 1, attacksPerSecond: 1.2 });
+
+export const DELIVERY = Object.freeze({
+  melee: Object.freeze({ range: 62, arc: Math.PI * 0.7, color: 0xfff2c4 }),
+  projectile: Object.freeze({ range: 340, speed: 620, radius: 5, color: 0xffd98a, spread: 0.16 }),
+  spell: Object.freeze({ range: 340, speed: 460, radius: 8, color: 0xb98cff, spread: 0.16 })
+});
+
+// Magia usa o próprio dano, e não o da arma. Cresce com o nível do personagem
+// só até existirem os níveis de habilidade comprados com ponto.
+export const TEST_SPELL = Object.freeze({ criticalChance: 5, castsPerSecond: 1 });
+export const getSpellDamage = (level) => [2 + level * 0.28, 4 + level * 0.52].map(Math.round);
+
+// Cada nível de habilidade dado por item: 10% a mais, multiplicando.
+export const MORE_PER_SKILL_LEVEL = 10;
+
+export const BASE_CRITICAL_MULTIPLIER = 2;
+export const BLOCK_CAP = 50; // %
+
+// Arma com que todo personagem começa.
+export const STARTER_WEAPON = 'pistol-garrucha';

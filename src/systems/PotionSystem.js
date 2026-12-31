@@ -20,8 +20,8 @@ export class PotionSystem {
     potion.charges--;
     potion.cooldown = POTIONS.rechargeTime;
     potion.remaining = POTIONS.duration;
-    potion.recoveryPerSecond = POTIONS.baseRecoveryPerSecond +
-      Math.floor(this.stats.level / 10) * POTIONS.recoveryPerTenLevels;
+    potion.recoveryPerSecond = (POTIONS.baseRecoveryPerSecond +
+      Math.floor(this.stats.level / 10) * POTIONS.recoveryPerTenLevels) * (1 + this.stats.sum('potionEffect') / 100);
     return true;
   }
 

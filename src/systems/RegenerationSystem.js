@@ -1,17 +1,21 @@
-// Pulsos de regeneração de Vida e Mana
+// Pulsos de regeneração. Vida e Mana têm cada uma o próprio relógio, porque a velocidade é separada.
 export class RegenerationSystem {
   constructor(stats) {
     this.stats = stats;
-    this.elapsed = 0;
+    this.elapsed = { life: 0, mana: 0 };
   }
 
   update(delta) {
-    const { regenerationInterval, lifeRegeneration, manaRegeneration } = this.stats.values;
-    this.elapsed += delta;
-    while (this.elapsed >= regenerationInterval) {
-      this.elapsed -= regenerationInterval;
-      this.restore(this.stats.life, lifeRegeneration);
-      this.restore(this.stats.mana, manaRegeneration);
+    const { values } = this.stats;
+    this.pulse('life', delta, values.lifeRegenerationInterval, values.lifeRegeneration);
+    this.pulse('mana', delta, values.manaRegenerationInterval, values.manaRegeneration);
+  }
+
+  pulse(name, delta, interval, amount) {
+    this.elapsed[name] += delta;
+    while (this.elapsed[name] >= interval) {
+      this.elapsed[name] -= interval;
+      this.restore(this.stats[name], amount);
     }
   }
 

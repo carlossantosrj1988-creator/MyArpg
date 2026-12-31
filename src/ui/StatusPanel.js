@@ -1,3 +1,6 @@
+import { BLOCK_CAP } from '../config/attack.js';
+import { getItemName } from '../items/itemStats.js';
+
 // Painel de Status no visual da árvore de passivas.
 // É HTML sobre o jogo: o texto usa a resolução real da tela e a rolagem é a do celular.
 const ATTRIBUTES = [
@@ -14,6 +17,9 @@ const RESISTANCES = [
   ['Física', 'Physical', 'phys'], ['Fogo', 'Fire', 'fire'], ['Frio', 'Cold', 'cold'],
   ['Raio', 'Lightning', 'light'], ['Caos', 'Chaos', 'chaos']
 ];
+
+const DAMAGE_NAMES = { physical: 'físico', fire: 'de fogo', cold: 'de gelo', lightning: 'de raio', chaos: 'de caos' };
+const DAMAGE_CSS = { physical: '', fire: 'fire', cold: 'cold', lightning: 'light', chaos: 'chaos' };
 
 const number = (value, digits = 1) =>
   Number.isFinite(value) ? Number(value.toFixed(digits)).toLocaleString('pt-BR') : '—';
@@ -88,25 +94,25 @@ export class StatusPanel {
         row('Nível', number(level, 0)) +
         (next > 0 ? bar('Experiência', xp.experience, next, 'xp') : row('Experiência', 'Nível máximo')) +
         row('Defesa', `${number(v.effectiveDefense)}%`) +
-        row('Evasão', `${number(v.effectiveEvasion)}%`));
+        row('Evasão', `${number(v.effectiveEvasion)}%`) +
+        row('Bloqueio', `${number(Math.min(this.game.player.stats.sum('block'), BLOCK_CAP))}%`) +
+        row('Velocidade de movimento', `+${number(this.game.player.stats.sum('movementSpeed'))}%`) +
+        row('Raridade de itens', `+${number(this.game.player.stats.sum('itemRarity'))}%`));
   }
 
   buildOffense() {
-    const skills = this.game.skillSystem?.skills ?? [];
-    if (!skills.length) return card('HABILIDADES', '<p>Nenhuma habilidade equipada.</p>');
-    return skills.map((skill, index) => {
-      const config = skill.config ?? skill;
-      const name = config.name ?? config.label ?? `Habilidade ${index + 1}`;
-      const dps = config.cooldown > 0 ? config.damage / (config.cooldown / 1000) : NaN;
-      const optional = [['Alcance', config.range], ['Velocidade', config.speed], ['Raio', config.radius]]
-        .filter(([, value]) => Number.isFinite(value))
-        .map(([label, value]) => row(label, number(value, 0))).join('');
-      return card(escape(name).toUpperCase(),
-        row('Dano por acerto', number(config.damage)) +
-        row('Intervalo', `${number(config.cooldown / 1000, 2)} s`) + optional) +
-        card('DESEMPENHO', row('Dano por segundo', number(dps), 'big') +
-          '<p>Dano ÷ intervalo, sem crítico nem modificadores.</p>');
-    }).join('');
+    const attacks = this.game.attacks.getAttacks();
+    return card('DANO POR SEGUNDO', row('Num alvo só', number(this.game.attacks.getDps()), 'big') +
+      '<p>Já com crítico, itens e árvore. Com duas armas, os golpes alternam.</p>') +
+      attacks.map((attack) => card(escape(attack.item ? getItemName(attack.item) : 'Punhos').toUpperCase(),
+        Object.entries(attack.damage).map(([type, [min, max]]) =>
+          row(`Dano ${DAMAGE_NAMES[type]}`, `${number(min)} a ${number(max)}`, DAMAGE_CSS[type])).join('') +
+        row(attack.spell ? 'Magias por segundo' : 'Golpes por segundo', number(attack.rate, 2)) +
+        row('Chance de crítico', `${number(attack.criticalChance, 2)}%`) +
+        row('Dano crítico', `x${attack.criticalMultiplier}`) +
+        (attack.doubleChance ? row('Chance de dano dobrado', `${attack.doubleChance}%`) : '') +
+        (attack.mode === 'melee' ? '' : row('Projéteis', attack.projectiles)) +
+        (attack.spell ? '<p>Magia de teste: usa o próprio dano, e não o da arma.</p>' : ''))).join('');
   }
 
   buildDefense() {
@@ -114,9 +120,11 @@ export class StatusPanel {
     const aura = this.aura();
     const limited = (calculated, effective, limit) =>
       `${number(effective)}% <small>calculada ${number(calculated)}% · limite ${number(limit)}%</small>`;
+    const rated = (value, effective, limit) =>
+      `${number(effective)}% <small>valor ${number(value)} · limite ${number(limit)}%</small>`;
     return card('DEFESA E EVASÃO',
-      row('Defesa', limited(v.defense, v.effectiveDefense, v.maxDefense), 'stack') +
-      row('Evasão', limited(v.evasion, v.effectiveEvasion, v.maxEvasion), 'stack') +
+      row('Defesa', rated(v.defense, v.effectiveDefense, v.maxDefense), 'stack') +
+      row('Evasão', rated(v.evasion, v.effectiveEvasion, v.maxEvasion), 'stack') +
       row('Contra corpo a corpo', `${number(v.totalEvasionMelee)}%`) +
       row('Contra projéteis', `${number(v.totalEvasionProjectile)}%`) +
       row('Contra área', `${number(v.totalEvasionArea)}%`)) +
@@ -126,9 +134,10 @@ export class StatusPanel {
       card('VIDA E MANA',
         row('Vida máxima', number(life.maxHp)) +
         row('Regeneração de Vida', `${number(v.lifeRegeneration)} por pulso`) +
+        row('Intervalo da Vida', `${number(v.lifeRegenerationInterval / 1000, 2)} s`) +
         row('Mana máxima', number(mana.maxHp)) +
         row('Regeneração de Mana', `${number(v.manaRegeneration)} por pulso`) +
-        row('Intervalo do pulso', `${number(v.regenerationInterval / 1000, 3)} s`)) +
+        row('Intervalo da Mana', `${number(v.manaRegenerationInterval / 1000, 2)} s`)) +
       card('ESCUDO E AURA',
         row('Escudo máximo', number(energyShield.maxHp)) +
         row('Espera da recarga', `${number(v.energyShieldDelay / 1000, 2)} s`) +

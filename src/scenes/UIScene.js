@@ -17,6 +17,7 @@ export class UIScene extends Phaser.Scene {
     this.statusPanel = new StatusPanel(this, game, () => this.scene.resume('Game'));
     this.passiveTreePanel = new PassiveTreePanel(this, () => this.scene.resume('Game'), game.player);
 
+    this.passiveTreePanel.onChange = () => game.equipment.refresh();
     this.itemsPanel = new ItemsPanel(this, game, () => this.scene.resume('Game'));
     this.mobilityPanel = new MobilityPanel(this, game.mobility, () => this.scene.resume('Game'));
 

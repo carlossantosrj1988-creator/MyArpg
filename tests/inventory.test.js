@@ -1,5 +1,10 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+globalThis.Phaser = {
+  Events: { EventEmitter: class { emit() {} on() {} } },
+  Math: { Clamp: (value, min, max) => Math.min(Math.max(value, min), max) }
+};
+const { PlayerStats } = await import('../src/entities/PlayerStats.js');
 import { InventorySystem } from '../src/systems/InventorySystem.js';
 import { EquipmentSystem } from '../src/systems/EquipmentSystem.js';
 import { generateItem } from '../src/items/generateItem.js';
@@ -7,14 +12,17 @@ import { ITEM_BASES } from '../src/config/items/bases.js';
 
 function setup(level = 100, attribute = 100) {
   const inventory = new InventorySystem({});
-  const stats = { level, values: { strength: attribute, dexterity: attribute, intelligence: attribute } };
+  const stats = new PlayerStats();
+  stats.setLevel(level);
+  Object.assign(stats.base, { strength: attribute, dexterity: attribute, intelligence: attribute });
+  stats.recalculate();
   const equipment = new EquipmentSystem({ inventory, stats });
   const give = (name) => {
     const item = generateItem({ monsterLevel: 100, force: { baseId: ITEM_BASES.find((base) => base.name === name).id, rarity: 'normal' } });
     assert.equal(inventory.add(item), true);
     return item;
   };
-  return { inventory, equipment, give };
+  return { inventory, equipment, give, stats };
 }
 
 test('mochila tem 20 espaços e recusa o 21º', () => {

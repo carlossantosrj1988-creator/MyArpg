@@ -20,7 +20,7 @@
 **[DECIDIDO]** O **Power LV é baixo**. Os extremos são surreais, coisa de build lendária, e não a meta do fim do jogo. Cada ponto conta.
 
 - **[PENDENTE]** Vida máxima de boss: a métrica diz 100.000, e depois o Carlos citou 10.000. Confirmar.
-- **[TESTE]** Vida dos comuns precisa acompanhar as armas: de uns 6 no nível 1 a uns 300 no nível 100. Os valores de `04-monstros.md` (30 de vida, +5% por nível) ficaram altos demais. **Mudar no jogo só junto com as armas**, porque o tiro atual ainda bate 15.
+- **[TESTE]** Vida dos comuns precisa acompanhar as armas: de uns 6 no nível 1 a uns 300 no nível 100. Já no jogo: comum com 4 de Vida e 6 de dano no nível 1, até 300 e 60 no nível 100 (`config/enemies.js`).
 
 ## Conta do DPS
 
@@ -198,7 +198,7 @@ FOR (Defesa), DES (Evasão), INT (Escudo), FOR+DES, FOR+INT e DES+INT. Tabelas n
 - O item mostra o número, e o Status mostra a %.
 - **[TESTE]** Atributos no novo formato: 10 de FOR = +1 de Defesa e 10 de DES = +1 de Evasão. No nível 100 rende quase o mesmo que os 0,1% de antes.
 - **[TESTE]** As categorias de Evasão (corpo a corpo, projétil e área) continuam em % direta.
-- **Ainda não está no jogo.** O código usa a regra antiga até a etapa dos itens.
+- Já no jogo desde 31/12/2026.
 
 ## Armaduras: família DES (Evasão)
 

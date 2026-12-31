@@ -1,16 +1,18 @@
 import { EQUIPMENT_SLOTS, ATTRIBUTE_NAMES } from '../config/items/slots.js';
 import { getItemBase } from '../items/generateItem.js';
+import { getItemModifiers } from '../items/itemModifiers.js';
 
 const isTwoHanded = (item) => Boolean(item) && getItemBase(item).hands === 2;
 const isSceptre = (item) => Boolean(item) && getItemBase(item).item === 'sceptre';
 
-// Quem veste o quê. Os bônus ainda não chegam ao personagem: é a próxima etapa.
+// Quem veste o quê, e o que isso dá ao personagem.
 export class EquipmentSystem {
   // context: { inventory, stats }
   constructor(context = null) {
     this.context = context;
     this.enabled = context !== null;
     this.slots = Object.fromEntries(EQUIPMENT_SLOTS.map(({ id }) => [id, null]));
+    this.active = new Set(); // vestidos cujo requisito está cumprido
   }
 
   // Espaços em que o item cabe, sem olhar requisito.
@@ -23,11 +25,11 @@ export class EquipmentSystem {
   }
 
   // O que falta para usar: ['nível 71', '75 DES']. Vazio = pode.
-  getMissing(item) {
+  getMissing(item, attributes = this.context.stats.values) {
     const { stats } = this.context;
     const missing = stats.level < item.requiredLevel ? [`nível ${item.requiredLevel}`] : [];
     for (const [attribute, value] of Object.entries(getItemBase(item).requirements)) {
-      if ((stats.values[attribute] ?? 0) < value) missing.push(`${value} ${ATTRIBUTE_NAMES[attribute]}`);
+      if ((attributes[attribute] ?? 0) < value) missing.push(`${value} ${ATTRIBUTE_NAMES[attribute]}`);
     }
     return missing;
   }
@@ -58,7 +60,31 @@ export class EquipmentSystem {
       inventory.add(old);
     }
     this.slots[slot] = item;
+    this.refresh();
     return { ok: true };
+  }
+
+  isActive(item) { return this.active.has(item); }
+
+  // Item que perdeu o requisito (ex.: tirou o anel que dava DES) continua vestido, mas para de valer.
+  // Um item pode cumprir o requisito de outro, então repete até ninguém mais entrar.
+  refresh() {
+    const { stats } = this.context;
+    const waiting = new Set(Object.values(this.slots).filter(Boolean));
+    const modifiers = [];
+    this.active = new Set();
+    for (let changed = true; changed;) {
+      changed = false;
+      const attributes = stats.previewAttributes('equipment', modifiers);
+      for (const item of waiting) {
+        if (this.getMissing(item, attributes).length) continue;
+        waiting.delete(item);
+        this.active.add(item);
+        modifiers.push(...getItemModifiers(item));
+        changed = true;
+      }
+    }
+    stats.setModifiers('equipment', modifiers);
   }
 
   unequip(slot) {
@@ -66,6 +92,7 @@ export class EquipmentSystem {
     if (!item) return { ok: false, reason: 'Espaço vazio.' };
     if (!this.context.inventory.add(item)) return { ok: false, reason: 'Mochila cheia: libere um espaço.' };
     this.slots[slot] = null;
+    this.refresh();
     return { ok: true };
   }
 

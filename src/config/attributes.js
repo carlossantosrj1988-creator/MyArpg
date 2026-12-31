@@ -1,6 +1,6 @@
-export const DEFENSE_LOSS_PER_LEVEL = 1; // pontos percentuais por nível acima do 1
+// Defesa e Evasão são números que geram a %: o mesmo valor protege menos a cada nível.
+export const getRatingPercent = (value, level) => value > 0 ? 100 * value / (value + 10 * level + 30) : 0;
 
-export const EVASION_LOSS_PER_LEVEL = 1;
 export const EVASION_ABSOLUTE_CAP = 50; // nenhum modificador passa disso
 
 export const EVASION_CATEGORIES = ['Melee', 'Projectile', 'Area'];
@@ -18,8 +18,8 @@ export const BASE_STATS = {
   mana: 20,
   energyShield: 0,
   aura: 0, // Aura máxima: capacidade de reserva; escalada por aumentos de Aura
-  defense: 0, // armadura, em %
-  evasion: 0, // em %
+  defense: 0, // valor numérico; a % sai de getRatingPercent
+  evasion: 0, // valor numérico, igual à Defesa
   maxDefense: 20, // limite da Defesa efetiva, em %
   maxEvasion: 20, // limite da Evasão efetiva, em %
   // Categorias específicas, em %: valor próprio e limite
@@ -52,9 +52,9 @@ export const STATS_PER_LEVEL = { life: 1, mana: 0.5 };
 // A cada "every" pontos completos do atributo, soma "value" em "flat" ou "increased" (%)
 export const CONVERSIONS = [
   { from: 'strength', every: 5, stat: 'life', kind: 'flat', value: 1 },
-  { from: 'strength', every: 10, stat: 'defense', kind: 'flat', value: 0.1 },
+  { from: 'strength', every: 10, stat: 'defense', kind: 'flat', value: 1 },
   { from: 'strength', every: 100, stat: 'maxDefense', kind: 'flat', value: 1 },
-  { from: 'dexterity', every: 10, stat: 'evasion', kind: 'flat', value: 0.1 },
+  { from: 'dexterity', every: 10, stat: 'evasion', kind: 'flat', value: 1 },
   { from: 'dexterity', every: 100, stat: 'maxEvasion', kind: 'flat', value: 1 },
   { from: 'intelligence', every: 5, stat: 'mana', kind: 'flat', value: 1 },
   { from: 'intelligence', every: 10, stat: 'energyShield', kind: 'increased', value: 1 },
