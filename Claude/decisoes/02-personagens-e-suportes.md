@@ -51,3 +51,12 @@
 ## Mobilidade
 
 Regra antiga que continua: no nível 10 o personagem escolhe uma para sempre (rolamento, teletransporte ou corrida). Funcionando desde 30/12/2026.
+
+## Nível das habilidades
+
+- **[DECIDIDO]** As 5 habilidades já vêm liberadas no nível 1 do personagem.
+- **[DECIDIDO]** A cada 5 níveis do personagem, ganha 1 ponto de habilidade. São 20 pontos no nível 100.
+- **[DECIDIDO]** Cada habilidade vai até o nível 10.
+- Conta: levar uma habilidade do 1 ao 10 custa 9 pontos. Com 20, dá para ter duas no 10 e sobram 2. Todas no 10 custariam 45.
+- Existe o afixo "+ nível de habilidades corpo a corpo" na espada (`10-afixos.md`).
+- **[PENDENTE]** O nível dado por item passa do 10? O que cada nível aumenta?
