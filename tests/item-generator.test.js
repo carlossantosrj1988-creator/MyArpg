@@ -1,9 +1,10 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { generateItem, getItemBase } from '../src/items/generateItem.js';
-import { getLocalStats, describeMod } from '../src/items/itemStats.js';
+import { getLocalStats, describeMod, getItemName } from '../src/items/itemStats.js';
 import { ITEM_BASES } from '../src/config/items/bases.js';
 import { ITEM_AFFIXES } from '../src/config/items/affixes.js';
+import { AFFIX_NAMES, getAffixName } from '../src/config/items/affixNames.js';
 
 // Sorteio repetível: o teste dá sempre o mesmo resultado.
 function seeded(seed) {
@@ -107,4 +108,25 @@ test('a peça mostra o valor final dos próprios mods', () => {
   assert.equal(getLocalStats(plasma).stats.block, 35);
   assert.equal(describeMod({ stat: 'attackFireDamage', values: [2, 5] }), 'Adiciona 2 a 5 de dano de fogo em ataques');
   assert.equal(describeMod({ stat: 'lifeRegeneration', values: [2.4] }), '+2,4 de Vida regenerada por pulso');
+});
+
+test('todo tier de todo afixo tem nome, e nenhum nome serve a dois bônus', () => {
+  for (const affix of ITEM_AFFIXES) for (const { tier } of affix.tiers) assert.ok(getAffixName(affix.stat, tier), `${affix.id} T${tier}`);
+  const owner = new Map();
+  for (const names of new Set(Object.values(AFFIX_NAMES))) for (const name of names) {
+    assert.match(name, /^(do|da|dos|das) /);
+    assert.equal(owner.has(name), false, name);
+    owner.set(name, true);
+  }
+});
+
+test('o nome do item junta o melhor prefixo e o melhor sufixo', () => {
+  const knife = generateItem({ monsterLevel: 35, force: { baseId: ITEM_BASES.find((base) => base.name === 'Faca Tática').id, rarity: 'normal' } });
+  assert.equal(getItemName(knife), 'Faca Tática');
+  knife.affixes = [
+    { kind: 'prefix', stat: 'localFireDamage', tier: 5 }, { kind: 'prefix', stat: 'localPhysicalDamage', tier: 2 }, { kind: 'suffix', stat: 'localAttackSpeed', tier: 3 }
+  ];
+  assert.equal(getItemName(knife), 'Faca Tática do Punho de Ferro e do Açúcar');
+  knife.identified = false;
+  assert.equal(getItemName(knife), 'Faca Tática');
 });

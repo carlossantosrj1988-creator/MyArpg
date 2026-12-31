@@ -1,5 +1,6 @@
 // Lê um item gerado: valores finais da própria peça e as linhas do cartão.
 import { STAT_LABELS } from '../config/items/statLabels.js';
+import { getAffixName } from '../config/items/affixNames.js';
 import { getItemBase } from './generateItem.js';
 
 const DAMAGE_TYPES = ['physical', 'fire', 'cold', 'lightning', 'chaos'];
@@ -54,3 +55,12 @@ export function describeMod({ stat, values }) {
 }
 
 export const RARITY_NAMES = Object.freeze({ normal: 'Normal', magic: 'Mágico', rare: 'Raro', unique: 'Único' });
+
+// "Faca Tática do Vigor e da Pressa": o melhor prefixo e o melhor sufixo dão o nome.
+export function getItemName(item) {
+  const base = getItemBase(item).name;
+  if (!item.identified) return base;
+  const best = (kind) => item.affixes.filter((affix) => affix.kind === kind).sort((a, b) => a.tier - b.tier)[0];
+  const words = [best('prefix'), best('suffix')].filter(Boolean).map((affix) => getAffixName(affix.stat, affix.tier));
+  return [base, words.join(' e ')].filter(Boolean).join(' ');
+}
