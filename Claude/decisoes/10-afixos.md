@@ -120,3 +120,8 @@ As evasões secundárias funcionam como as resistências da Evasão.
 | Pernas | % de velocidade de movimento | |
 
 **% de dano na luva [DECIDIDO]:** FOR dá corpo a corpo, DES dá projétil e INT dá magia. **[TESTE]** A luva mista pode sortear qualquer um dos seus dois tipos, mas só um por vez.
+
+## Ideias para itens únicos
+
+- + fixo na base da regeneração de Mana (0,5% para 0,6%). **[DECIDIDO]** que é só de único, e talvez da árvore.
+- **[PENDENTE]** + % da Vida máxima por pulso: item comum com valor baixo, ou só único?
