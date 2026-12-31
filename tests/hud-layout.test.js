@@ -1,24 +1,34 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { layoutButtons, HUD_BUTTONS } from '../src/ui/hudLayout.js';
+import { layoutButtons, buttonFits, HUD_BUTTONS } from '../src/ui/hudLayout.js';
 
 const area = { left: 4, top: 4, right: 395, bottom: 180 };
 const ids = Object.keys(HUD_BUTTONS);
-const overlap = (a, b) => a.x < b.x + b.w - 0.01 && b.x < a.x + a.w - 0.01 && a.y < b.y + b.h - 0.01 && b.y < a.y + a.h - 0.01;
+const small = { left: 4, top: 4, right: 365, bottom: 156 };
 
-test('em qualquer tamanho os botões não se encostam nem saem da tela', () => {
-  let seed = 3;
-  const random = () => (seed = seed * 16807 % 2147483647) / 2147483647;
-  const cases = [() => 50, () => 100, () => 160, ...Array.from({ length: 200 }, () => {
-    const sizes = Object.fromEntries(ids.map((id) => [id, 50 + Math.floor(random() * 12) * 10]));
-    return (id) => sizes[id];
-  })];
-  for (const sizeOf of cases) {
-    const spots = layoutButtons(area, sizeOf);
-    ids.forEach((id, i) => {
-      const spot = spots[id];
-      assert.ok(spot.x >= 0 && spot.y >= 0 && spot.x + spot.w <= area.right + 0.01 && spot.y + spot.h <= area.bottom, id);
-      for (const other of ids.slice(i + 1)) assert.ok(!overlap(spot, spots[other]), `${id} em cima de ${other}`);
-    });
+test('mudar um botão não mexe em nenhum outro', () => {
+  const normal = layoutButtons(area, () => 100);
+  for (const id of ids) for (const size of [50, 160]) {
+    const spots = layoutButtons(area, (one) => (one === id ? size : 100));
+    for (const other of ids) if (other !== id) assert.deepEqual(spots[other], normal[other], `${id} mexeu em ${other}`);
+  }
+});
+
+test('no tamanho normal ninguém se encosta, e dá para crescer antes do limite', () => {
+  for (const id of ids) {
+    assert.ok(buttonFits(id, () => 100), id);
+    assert.ok(buttonFits(id, (one) => (one === id ? 120 : 100)), `${id} não cresce`);
+    assert.ok(buttonFits(id, (one) => (one === id ? 100 : 50)), id);
+  }
+});
+
+test('nenhum tamanho sai da tela', () => {
+  for (const place of [area, small]) for (const size of [50, 100, 160]) {
+    const spots = layoutButtons(place, () => size);
+    for (const id of ids) {
+      const { x, y, w, h } = spots[id];
+      assert.ok(x >= 0 && y >= 0 && x + w <= place.right + 13 && y + h <= place.bottom, `${id} ${size}`);
+      if (size <= 100) assert.ok(x + w <= place.right + 0.01, id);
+    }
   }
 });

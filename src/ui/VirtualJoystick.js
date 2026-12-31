@@ -37,13 +37,12 @@ export class VirtualJoystick {
     const distance = Math.hypot(dx, dy);
     const angle = Math.atan2(dy, dx);
     const clamped = Math.min(distance, JOYSTICK.radius);
-    const strength = clamped / JOYSTICK.radius;
 
     this.view.knobX = this.view.x + Math.cos(angle) * clamped;
     this.view.knobY = this.view.y + Math.sin(angle) * clamped;
-    this.value = strength < JOYSTICK.deadZone
-      ? { x: 0, y: 0 }
-      : { x: Math.cos(angle) * strength, y: Math.sin(angle) * strength };
+    // Só a direção conta: saiu do centro, anda na velocidade cheia, esteja o dedo perto ou longe
+    this.value = distance < JOYSTICK.radius * JOYSTICK.deadZone
+      ? { x: 0, y: 0 } : { x: Math.cos(angle), y: Math.sin(angle) };
   }
 
   end(pointer) {

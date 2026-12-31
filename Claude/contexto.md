@@ -285,3 +285,5 @@ Testado em navegador com toque simulado (dano, morte, três reinícios, joystick
 - Jogo só deitado, HUD arrumado para os dois polegares, botão de habilidades, ícones e tela de Opções com volume. `TapToggle.js` saiu.
 
 - Tela de tamanho dos botões nas Opções. Cada botão do HUD tem o próprio canvas para poder mudar de tamanho.
+
+- Direcional sempre na velocidade cheia; botões do HUD com lugar fixo, cada um cresce sozinho.

@@ -1,7 +1,7 @@
 import { PixelScreen, OFF, ON, inside } from './PixelScreen.js';
 import { ArcadeSound } from './arcadeSound.js';
 import { Hud } from '../ui/Hud.js';
-import { HUD_BUTTONS } from '../ui/hudLayout.js';
+import { HUD_BUTTONS, buttonFits } from '../ui/hudLayout.js';
 import { settings, changeSetting, sizeOf, limitSize, SIZE_LIMITS } from '../systems/Settings.js';
 
 const LOOK = { line: '#21e6ff', side: '#1a6a8a', a: '#12153a', b: '#0e102e' };
@@ -62,8 +62,16 @@ export class ButtonsScreen extends PixelScreen {
   }
 
   resizeBy(ids, step) {
-    const sizes = { ...settings.sizes };
-    for (const id of ids) sizes[id] = limitSize(sizeOf(id) + step);
+    const sizes = Object.fromEntries(Object.keys(HUD_BUTTONS).map((id) => [id, sizeOf(id)]));
+    let changed = false;
+    for (const id of ids) {
+      const size = limitSize(sizes[id] + step);
+      // Crescer até encostar no vizinho; os outros não saem do lugar
+      if (size === sizes[id] || (step > 0 && !buttonFits(id, (one) => (one === id ? size : sizes[one])))) continue;
+      sizes[id] = size;
+      changed = true;
+    }
+    if (!changed) { this.fullAt = this.time; this.sound.refuse(); return; }
     changeSetting('sizes', sizes);
     this.sound.tap();
   }
@@ -103,7 +111,7 @@ export class ButtonsScreen extends PixelScreen {
     this.panel(box, LOOK, 5);
     this.center(this.selected ? HUD_BUTTONS[this.selected].name : '', { ...box, y: box.y + 4, h: 18 }, '#21e6ff');
     for (const [button, label] of [[less, '-'], [more, '+']]) { this.panel(button, { ...ON, line: '#ffe14a' }, 4); this.center(label, button, '#ffffff', 2); }
-    if (this.selected) this.center(`${sizeOf(this.selected)}%`, value, '#ffffff');
+    if (this.selected) this.center(this.time - (this.fullAt ?? -9) < 0.9 ? 'LIMITE' : `${sizeOf(this.selected)}%`, value, '#ffffff');
     for (const [button, label] of [[allLess, 'TODOS -'], [allMore, 'TODOS +']]) { this.panel(button, LOOK, 4); this.center(label, button, '#ffffff'); }
     this.panel(reset, OFF, 4);
     this.center('NORMAL', reset, '#ffffff');
