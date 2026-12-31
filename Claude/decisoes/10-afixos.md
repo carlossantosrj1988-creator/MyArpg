@@ -123,7 +123,20 @@ As evasões secundárias funcionam como as resistências da Evasão.
 
 **% de dano na luva [DECIDIDO]:** FOR dá corpo a corpo, DES dá projétil e INT dá magia. **[TESTE]** A luva mista pode sortear qualquer um dos seus dois tipos, mas só um por vez.
 
+## Anéis, amuletos, cintos e escudos
+
+**[TESTE]** Proposta do Claude.
+
+**Nos quatro:** + Vida e + Mana (prefixos); as 5 resistências, + FOR, DES ou INT, e regeneração de Vida e de Mana (sufixos).
+
+| Item | Prefixo a mais | Sufixo a mais |
+|---|---|---|
+| Anel | + Escudo; + dano físico, fogo, gelo, raio ou caos em ataques; % de dano de um elemento | % de velocidade de ataque; % de velocidade de conjuração; % de raridade; Vida ou Mana ao acertar (raro) |
+| Amuleto | + Escudo; + Aura; % de Defesa, Evasão ou Escudo total; % de dano corpo a corpo, projétil ou magia | + nível de habilidades de um tipo (muito raro); % de chance de crítico; % de raridade |
+| Cinto | + Escudo; + Defesa; + Evasão | recarga do Escudo |
+| Escudo | % de bloqueio da própria peça; % de dano de magia (só tipos com INT) | evasão corpo a corpo, projétil ou área (só tipos com DES); recuperação do Escudo de Vida (só tipos com INT) |
+
 ## Ideias para itens únicos
 
 - + fixo na base da regeneração de Mana (0,5% para 0,6%). **[DECIDIDO]** que é só de único, e talvez da árvore.
-- **[TESTE]** + % da Vida máxima por pulso fica em item comum, com valor baixo (sugestão do Claude, ainda sem resposta).
+- A Vida tem os dois em item comum: + fixo e + % da Vida máxima **[DECIDIDO]**. Não é ideia de único.
