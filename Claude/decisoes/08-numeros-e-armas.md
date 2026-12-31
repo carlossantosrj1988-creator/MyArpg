@@ -52,7 +52,7 @@
 - **[TESTE]** Cajado segue a mesma regra da varinha.
 - Cada tipo tem 5 bases, com o nível para usar 1, 11, 31, 51 e 71.
 - **[DECIDIDO]** Nome de item não leva "elétrico" nem "elétrica", porque lembra o elemento. Katana Elétrica virou **Katana de Neon**, Canhão Elétrico virou **Canhão de Trilho**, e a Pistola de Choque virou **Pistola Dupla** (nomes novos do Claude, **[TESTE]**).
-- Não usar nome de brinquedo ou de quarto de criança, para não entregar o segredo da história.
+- Nomes de brinquedo ou de coisa da infância **são bem-vindos** (ver "Itens fora de contexto" em `07-historia.md`), desde que o texto não explique nada. Substitui a regra antiga, que evitava esses nomes.
 
 ### Espadas (1 mão)
 

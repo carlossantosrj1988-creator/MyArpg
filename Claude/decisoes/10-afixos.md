@@ -31,7 +31,7 @@ O Carlos tirou FOR e DES da espada.
 
 **[TESTE]** Proposta do Claude, a partir da espada.
 
-- **Faca [DECIDIDO]:** igual à espada, mas **sem** nível de habilidades corpo a corpo e **com + dano crítico** flat no sufixo. **[PENDENTE]** valor, tiers e raridade: o Carlos ainda não definiu.
+- **Faca [DECIDIDO]:** igual à espada, mas **sem** nível de habilidades corpo a corpo e **com + dano crítico** flat no sufixo. O valor segue a regra de crítico do Carlos: bônus de **+1** (x2 vira x3), nunca em %. **[TESTE]** Faca: +1. Cajado: +1, ou +2 no T1, por ser de 2 mãos.
 - **Pistola e rifle:** igual à espada, trocando "nível de habilidades corpo a corpo" por **nível de habilidades de projétil**, e com **% de velocidade de projétil** como sufixo a mais. **[DECIDIDO]** Também têm **projétil adicional**, muito raro: a pistola dá **+1**, e o rifle dá **+1 até +2**, porque a pistola pode vir uma em cada mão.
 - **Varinha [DECIDIDO]:** sem Aura, porque ela pode ser usada junto com o cetro.
 
