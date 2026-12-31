@@ -1,0 +1,44 @@
+# 1. O jogo e as telas
+
+## Inspiração e tema
+
+- **[DECIDIDO]** Base no PoE 1 e no PoE 2: frenético como o 1, mais simples em algumas coisas como o 2.
+- **[DECIDIDO]** Futurista, cyberpunk e bem animado, em vez de sombrio. Ação no estilo Vampire Survivors e The Duel.
+- **[DECIDIDO]** Nomes e textos do jogo em português.
+- **[DECIDIDO]** O jogo é "meio uma heist" (um assalto): entrou na fase, só sai quando termina. Se perder, já era. Vida extra e Continue ajudam.
+- **[PENDENTE]** História e cenário.
+
+## Caminho das telas
+
+1. **Ficha.** **[DECIDIDO]** Abertura de fliperama clássico (Street Fighter 2, Final Fight), como se a pessoa colocasse uma ficha para jogar.
+2. **Seleção de personagem.** **[DECIDIDO]**
+   - Estilo Final Fight. Em cima: imagem do personagem, tipo, o que ele faz, habilidades e descrições.
+   - Embaixo: o personagem andando, animado, às vezes mostrando uma habilidade.
+   - Trocar de personagem é como trocar de carro no Need for Speed: um por vez, e a cena toda muda.
+   - **[TESTE]** Tocar numa habilidade faz o personagem usá-la embaixo. Descrição curta, por causa do tamanho da tela.
+3. **Base.** **[DECIDIDO]** Tela de gerenciamento como a do Darkest Dungeon: imagem parada, e cada ponto tocado abre uma coisa.
+   - Pontos: baú, personagem (equipamentos e inventário), habilidades e suportes, árvore de passivas, oficina (craft e combinar pedras) e saída para as fases.
+4. **Escolha da fase:** modo, fase, dificuldade e pedra (ver parte 3).
+5. **Partida**, e volta para a base com o que conseguiu.
+
+## O que se faz em cada lugar
+
+| Ação | Na base | Na partida |
+|---|---|---|
+| Equipar e trocar itens | sim | não |
+| Craftar | sim | não |
+| Identificar (mágico ou acima) | sim | só no modo Sobrevivência |
+| Abrir a mochila e jogar item fora | sim | sim |
+| Pôr ponto na árvore | sim | sim, ao ganhar nível |
+
+Tudo **[DECIDIDO]**. O motivo da árvore na partida: um ponto na hora certa pode salvar o jogador.
+
+- **[TESTE]** Suportes também só trocam na base.
+- **[PENDENTE]** Se na partida dá para devolver pontos da árvore ou só colocar novos (sugestão do Claude: só colocar).
+
+## Morte e salvamento
+
+- **[DECIDIDO]** Terminou a fase: leva tudo para a base.
+- **[DECIDIDO]** Morreu de vez: perde o personagem e o que carregava. O baú da base fica.
+- **[DECIDIDO]** Se o jogo fechar no meio da fase, volta de onde parou.
+- **[TESTE]** Salvar o tempo todo, com vida e inimigos como estavam, para ninguém fechar o jogo fugindo da morte.
