@@ -139,6 +139,19 @@ Regra antiga que continua: no nível 10 o personagem escolhe uma para sempre (ro
 - Fica **entre a Balança e a Ampulheta**, a 6 pontos do centro. As duas constelações andaram um pouco para abrir espaço; o Carlos liberou criar espaço quando precisar, mantendo a árvore como está.
 - Nome escolhido pelo Claude, a pedido, parecido com o do PoE **[TESTE]**.
 
+## Keystone Escudo da Fé (ainda não está no jogo)
+
+Conversada em 31/12/2026. Base: Divine Shield do **PoE 1**. Nome provisório do Claude.
+
+- **[DECIDIDO]** De cada golpe, **3% do que a Defesa segurou** volta como **Escudo de Vida por segundo, durante 4 segundos**.
+- **[DECIDIDO]** Só a **Defesa** conta, porque aqui ela é a mitigação. Resistência, evasão e bloqueio não entram.
+- **[DECIDIDO]** Vale para **qualquer golpe**, de qualquer tipo de dano. No PoE é só físico.
+- **[DECIDIDO]** Cada golpe cria a própria pilha, sem limite, e elas somam. É uma recuperação separada, exclusiva da Keystone: não depende da recarga normal nem é parada por ela, e funciona apanhando.
+- **[DECIDIDO]** O preço: o Escudo de Vida **não se recupera acima do valor da Defesa** (200 de Defesa, 200 de Escudo). Obriga a investir em Defesa junto.
+- Conta: golpe de 100 com 20% de Defesa segura 20, e dá 0,6 por segundo; 5 golpes dão 3 por segundo, 12 no total.
+- **[TESTE]** O número de 3%: ver jogando se precisa subir.
+- **[PENDENTE]** Lugar na árvore: o Carlos vai dizer.
+
 ## Keystone Bateria Arcana
 
 - **Feito (0.11):** o Eldritch Battery do **PoE 2** (**[DECIDIDO]** pelo Carlos). Todo o Escudo de Vida **fixo** (flat) vira Mana, e só o fixo. O % de Escudo não entra na conta; o % de Mana vale sobre o total. O personagem fica sem Escudo de Vida.
