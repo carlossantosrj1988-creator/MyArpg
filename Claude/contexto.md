@@ -310,3 +310,5 @@ Testado em navegador com toque simulado (dano, morte, três reinícios, joystick
 - 0.5: ascendência funcionando: `src/systems/Ascendancy.js` (regras, dentro de `tree.ascendancy`), salva em `hero.ascendancy`. Ainda sem efeito nos atributos. Para definir uma passiva: `name` e `text` em `src/config/ascendancies.js`.
 
 - 0.6: primeira Keystone, Duas Espadas. Para criar outra: uma entrada em `KEYSTONES` (nó de origem, ângulo, distância, efeitos em texto e modificadores) e um desenho em `planets.js`. Mãos e requisitos ficam em `EquipmentSystem` (`getHands`, `canPair`, `getRequirements`).
+
+- 0.7: Keystone Espada e Escudo (`shieldWithSword`). `planets.js` agora escolhe o desenho por `art`: `swords` ou `shield`.

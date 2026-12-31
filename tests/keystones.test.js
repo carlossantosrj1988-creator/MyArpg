@@ -88,11 +88,30 @@ test('perdeu a Keystone: a segunda espada para de valer, sem sumir, e volta com 
   assert.equal(attacks.getAttacks().length, 2);
 });
 
-test('escudo com espada ainda não: é outra Keystone', () => {
-  const { equipment, make, key } = setup();
-  key(true);
+test('Espada e Escudo: as três combinações de Keystones', () => {
+  const { stats, equipment, make } = setup();
   const [sword, other] = [make('Sabre de Plasma'), make(shield)];
+  const keys = (...ids) => { stats.setModifiers('passive-tree', KEYSTONES.filter(({ id }) => ids.includes(id)).flatMap(({ modifiers }) => modifiers)); equipment.refresh(); };
   equipment.equip(sword, 'hand1');
-  assert.ok(equipment.equip(other, 'hand2').ok);
-  assert.equal(equipment.slots.hand1, null); // a espada saiu
+  equipment.equip(other, 'hand2');
+  assert.equal(equipment.slots.hand1, null); // sem ela, a espada sai
+  keys('ks-espada-escudo');
+  equipment.equip(sword, 'hand1');
+  assert.deepEqual([equipment.slots.hand1, equipment.slots.hand2], [sword, other]);
+  assert.ok(equipment.isActive(sword) && equipment.isActive(other));
+  assert.equal(equipment.isBlocked('hand2'), false);
+  assert.deepEqual(equipment.getSlotsFor(sword), ['hand1']); // só ela não dá duas espadas
+  assert.deepEqual(equipment.getRequirements(sword), { strength: 75, dexterity: 75 }); // sem penalidade
+  keys('ks-duas-espadas');
+  assert.equal(equipment.isActive(other), false);
+  assert.ok(equipment.getMissing(other).includes('a Keystone Espada e Escudo'));
+  keys('ks-duas-espadas', 'ks-espada-escudo');
+  assert.ok(equipment.isActive(other));
+});
+
+test('o planeta do escudo fica no vão ao lado da Coroa, a 5 pontos do centro', () => {
+  const tree = new PassiveTree();
+  assert.equal(tree.getPath('ks-espada-escudo').length, 5);
+  const key = tree.nodes.get('ks-espada-escudo');
+  for (const node of tree.nodes.values()) if (node !== key && node.id !== 'centro') assert.ok(Math.hypot(node.x - key.x, node.y - key.y) > 95, node.id);
 });

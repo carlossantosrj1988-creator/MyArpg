@@ -41,8 +41,8 @@ function addKeystones(data) {
   const middle = data.lado / 2;
   return {
     ...data,
-    nos: [...data.nos, ...KEYSTONES.map(({ id, degrees, far }) => ({
-      id, tipo: 'keystone', x: middle + Math.cos(degrees * Math.PI / 180) * far, y: middle + Math.sin(degrees * Math.PI / 180) * far
+    nos: [...data.nos, ...KEYSTONES.map(({ id, degrees, far, radius }) => ({
+      id, tipo: 'keystone', radius, x: middle + Math.cos(degrees * Math.PI / 180) * far, y: middle + Math.sin(degrees * Math.PI / 180) * far
     }))],
     ligacoes: [...data.ligacoes, ...KEYSTONES.map(({ id, from }) => [from, id])]
   };

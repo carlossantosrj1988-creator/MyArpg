@@ -136,7 +136,7 @@ Regra antiga que continua: no nível 10 o personagem escolhe uma para sempre (ro
 - **Feito (0.6):** Duas Espadas, depois da **ponta do FOR** (**[DECIDIDO]** pelo Carlos), custa 10 pontos vindo do centro. Regra em `src/config/keystones.js`, planeta em `src/ui/tree/planets.js`: morto quando apagado; aceso, vira um mundo em brasa atravessado por duas espadas.
 - **[TESTE]** Com ela a espada conta como arma de 1 mão, então também dá para usar **espada + faca, pistola ou varinha**. O triplo de atributo vale para **todas** as armas, e não para armadura nem para o nível.
 - Sem a Keystone, a espada da mão 2 continua vestida, mas para de valer.
-- **[PENDENTE]** Lugar da Keystone de escudo na árvore: o Carlos vai escolher. Até lá, escudo com espada não pode.
+- **Feito (0.7):** Espada e Escudo, no vão **entre o começo do FOR e do FOR + DES**, ao lado da Coroa (**[DECIDIDO]** pelo Carlos). Custa 5 pontos vindo do centro. Planeta azul no brasão de um escudo de energia. As duas Keystones funcionam juntas.
 
 - **[DECIDIDO]** **Espada + escudo:** permite usar escudo com a espada. **Sem penalidade.**
 - **[DECIDIDO]** **Duas espadas:** permite uma espada em cada mão, com a penalidade do PoE 2 (Giant's Blood): requisito de atributo das armas **x3**, e a Vida que vem da Força cai pela **metade**.

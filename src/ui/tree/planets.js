@@ -1,13 +1,20 @@
 import { toRgb } from './Raster.js';
 
-// Os planetas das Keystones. Apagado: um mundo morto, na sombra. Aceso: em brasa, iluminando o céu em volta.
+// Os planetas das Keystones. Apagado: um mundo morto, na sombra. Aceso: cada um do seu jeito (art), iluminando o céu em volta.
 const DEAD = ['#0a0810', '#15101c', '#231a2a', '#352736', '#4a3642', '#5e464e'].map(toRgb);
 const MAGMA = ['#1a0508', '#3c0a10', '#7a1614', '#c4321a', '#ff7a2c', '#ffd060', '#fff6d0'].map(toRgb);
 const DITHER = [0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5];
 const WHITE = [255, 255, 255];
 const STEEL = toRgb('#c8d4ec');
 const GOLD = toRgb('#ffc860');
-const RADIUS = 70; // na medida da árvore
+const OCEAN = ['#04101e', '#08264a', '#0e4a86', '#1c7cc0', '#4cb8e8', '#b0ecff', '#ffffff'].map(toRgb);
+const LAND = ['#0a1a10', '#163a24', '#2a6a3a', '#5a9a4a', '#a8c868', '#e8f0b0', '#ffffff'].map(toRgb);
+const LOOKS = {
+  swords: { aura: '#ff3c1e', ray: '#ff9a4a', air: '#ff8a4a', belt: '#ffb070', dust: '#ff7a3c' },
+  shield: { aura: '#2a8cff', ray: '#8fdcff', air: '#8fe0ff', belt: '#ffe0a0', dust: '#ffc860' }
+};
+// Escudo atrás do planeta, que fica no lugar do brasão. Quadro de -1 a 1
+const SHIELD = [[-0.86, -0.86], [0, -1.02], [0.86, -0.86], [0.84, 0.1], [0.56, 0.66], [0, 1.08], [-0.56, 0.66], [-0.84, 0.1]];
 
 // Espada de pé, com a ponta para baixo e o meio no planeta: x e y em pontos da árvore
 const SWORD = {
@@ -36,8 +43,9 @@ function drawSword(raster, [cx, cy], scale, tilt, lit, t) {
 }
 
 // clouds: manchas de 256×256 do céu, para a superfície
-function drawSphere(raster, [cx, cy], radius, clouds, t, lit) {
-  const shades = lit ? MAGMA : DEAD;
+function drawSphere(raster, [cx, cy], radius, clouds, t, lit, art) {
+  let shades = lit ? MAGMA : DEAD;
+  const { air } = LOOKS[art];
   const size = radius + 0.5;
   for (let y = Math.max(-radius, -cy); y <= Math.min(radius, raster.height - 1 - cy); y++) {
     const ny = y / size;
@@ -52,7 +60,11 @@ function drawSphere(raster, [cx, cy], radius, clouds, t, lit) {
       const light = Math.max(0, -nx * 0.62 - ny * 0.5 + nz * 0.6);
       const noise = DITHER[((cy + y) & 3) * 4 + ((cx + x) & 3)] / 16 - 0.5;
       let level = light * 2.6 + (ground - 128) / 90;
-      if (lit) {
+      if (lit && art === 'shield') { // mar, terra e nuvens
+        const cloud = clouds[((row + 90) & 255) * 256 + ((column + t * 4) & 255)];
+        shades = cloud > 172 || ground <= 138 ? OCEAN : LAND;
+        level = cloud > 172 ? 3.4 + light * 3 : 0.6 + light * 3.6;
+      } else if (lit) {
         const crack = Math.abs(ground - 118); // rios de lava onde a mancha passa por este valor
         level = crack < 9 ? 5.4 + 0.6 * Math.sin(t * 2 + ground) : crack < 18 ? 3.9 : level + 0.7;
       }
@@ -60,11 +72,11 @@ function drawSphere(raster, [cx, cy], radius, clouds, t, lit) {
     }
   }
   // Atmosfera
-  for (let i = 0; i < 3; i++) raster.ring(cx, cy, radius + 1 + i, lit ? toRgb('#ff8a4a') : toRgb('#6a5a78'), (lit ? 0.75 : 0.22) / (i + 1));
+  for (let i = 0; i < 3; i++) raster.ring(cx, cy, radius + 1 + i, lit ? toRgb(air) : toRgb('#6a5a78'), (lit ? 0.75 : 0.22) / (i + 1));
 }
 
 // Pedaços em órbita: metade passa por trás, metade pela frente
-function drawBelt(raster, [cx, cy], radius, t, lit, front) {
+function drawBelt(raster, [cx, cy], radius, t, lit, front, { belt, dust }) {
   const amount = lit ? 46 : 26;
   for (let i = 0; i < amount; i++) {
     const angle = i * 2.399 + t * (0.35 + i % 3 * 0.06);
@@ -73,31 +85,64 @@ function drawBelt(raster, [cx, cy], radius, t, lit, front) {
     const far = radius * (1.42 + i % 5 * 0.07);
     const [ox, oy] = [Math.cos(angle) * far, depth * far * 0.3];
     const [x, y] = [Math.round(cx + ox * 0.97 - oy * 0.24), Math.round(cy + ox * 0.24 + oy * 0.97)];
-    raster.add(x, y, lit ? (i % 4 ? toRgb('#ffb070') : WHITE) : toRgb('#a898b0'), (lit ? 0.95 : 0.4) * (front ? 1 : 0.55));
-    if (lit && i % 5 === 0) raster.add(x + 1, y, toRgb('#ff7a3c'), 0.7);
+    raster.add(x, y, lit ? (i % 4 ? toRgb(belt) : WHITE) : toRgb('#a898b0'), (lit ? 0.95 : 0.4) * (front ? 1 : 0.55));
+    if (lit && i % 5 === 0) raster.add(x + 1, y, toRgb(dust), 0.7);
   }
 }
 
-export function drawPlanet(raster, spot, scale, clouds, t, lit) {
-  const radius = Math.max(2, Math.round(RADIUS * scale));
-  const far = 330 * scale;
+// Escudo de energia: placa com favos, borda dourada e uma onda que passa por ela
+function drawShield(raster, [cx, cy], size, lit, t) {
+  const place = (points, by) => points.map(([x, y]) => [cx + x * size * by, cy + y * size * by]);
+  const outline = (path, color, light) => { let step = 0; path.forEach((point, index) => { step = raster.line(...point, ...path[(index + 1) % path.length], color, light, step); }); };
+  const blue = toRgb('#5ab8ff');
+  const outer = place(SHIELD, 1);
+  raster.fill(outer, lit ? blue : STEEL, lit ? 0.34 : 0.07);
+  const run = (at) => (lit ? 0.85 : 0.28) + (((at - t * 30) % 90 + 90) % 90 < 10 ? (lit ? 0.9 : 0.2) : 0);
+  outline(outer, lit ? GOLD : STEEL, run);
+  if (size > 14) outline(place(SHIELD, 0.88), lit ? blue : STEEL, lit ? 0.75 : 0.16);
+  if (size > 22) for (const [x, y] of SHIELD) for (const dx of [0, 1]) raster.add(Math.round(cx + x * size * 0.94) + dx, Math.round(cy + y * size * 0.94), lit ? WHITE : STEEL, lit ? 0.9 : 0.3); // cravos
+  if (!lit || size < 14) return;
+  // Favos que acendem quando a onda passa
+  const cell = Math.max(5, size * 0.17);
+  const wave = (t * 0.45 % 1.6) * size * 1.5;
+  const inside = (x, y) => Math.abs(x) < size * 0.68 && y > -size * 0.8 && y < size * (y > size * 0.1 ? 0.92 - Math.abs(x) / size * 0.95 : 1);
+  for (let row = -7; row <= 7; row++) for (let column = -6; column <= 6; column++) {
+    const [x, y] = [(column + (row & 1) / 2) * cell * 1.732, row * cell * 1.5];
+    if (!inside(x, y)) continue;
+    const near = Math.max(0, 1 - Math.abs(Math.hypot(x, y) - wave) / (cell * 2));
+    const light = 0.13 + near * 0.8;
+    for (let i = 0; i < 3; i++) {
+      const [a, b] = [i * Math.PI / 3 + Math.PI / 6, (i + 1) * Math.PI / 3 + Math.PI / 6];
+      raster.line(cx + x + Math.cos(a) * cell, cy + y + Math.sin(a) * cell, cx + x + Math.cos(b) * cell, cy + y + Math.sin(b) * cell, toRgb('#a8e8ff'), light);
+    }
+  }
+}
+
+export function drawPlanet(raster, { art, radius: wide }, spot, scale, clouds, t, lit) {
+  const radius = Math.max(2, Math.round(wide * scale));
+  const far = wide * 4.7 * scale;
   if (spot[0] < -far || spot[1] < -far || spot[0] > raster.width + far || spot[1] > raster.height + far) return;
+  const look = LOOKS[art];
   const beat = 0.5 + 0.5 * Math.sin(t * 1.4);
   if (lit) {
-    raster.glow(...spot, Math.min(150, Math.round(310 * scale)), toRgb('#ff3c1e'), 0.5 + beat * 0.12);
+    raster.glow(...spot, Math.min(150, Math.round(wide * 4.4 * scale)), toRgb(look.aura), 0.5 + beat * 0.12);
     // Raios que giram devagar
     for (let i = 0; i < 12; i++) {
       const angle = i * Math.PI / 6 + t * 0.08;
       const long = radius * (2.7 + 0.5 * Math.sin(t * 1.1 + i * 1.9));
-      raster.line(spot[0] + Math.cos(angle) * radius * 1.2, spot[1] + Math.sin(angle) * radius * 1.2, spot[0] + Math.cos(angle) * long, spot[1] + Math.sin(angle) * long, toRgb('#ff9a4a'), (at) => 0.34 * Math.max(0, 1 - at / (long - radius)));
+      raster.line(spot[0] + Math.cos(angle) * radius * 1.2, spot[1] + Math.sin(angle) * radius * 1.2, spot[0] + Math.cos(angle) * long, spot[1] + Math.sin(angle) * long, toRgb(look.ray), (at) => 0.34 * Math.max(0, 1 - at / (long - radius)));
     }
   }
-  if (scale > 0.06) for (const tilt of [0.72, -0.72]) drawSword(raster, spot, scale, tilt, lit, t + (tilt > 0 ? 1.4 : 0));
-  if (radius > 5) drawBelt(raster, spot, radius, t, lit, false);
-  drawSphere(raster, spot, radius, clouds, t, lit);
-  if (radius > 5) drawBelt(raster, spot, radius, t, lit, true);
-  if (lit && radius > 5) for (let i = 0; i < 14; i++) { // brasas subindo
+  if (scale > 0.06) {
+    if (art === 'swords') for (const tilt of [0.72, -0.72]) drawSword(raster, spot, scale, tilt, lit, t + (tilt > 0 ? 1.4 : 0));
+    if (art === 'shield') drawShield(raster, spot, wide * 2.15 * scale, lit, t);
+  }
+  if (radius > 5) drawBelt(raster, spot, radius, t, lit, false, look);
+  if (art === 'shield' && radius > 3) raster.darken(...spot, radius + 2, 0.25); // o brasão se destaca do escudo
+  drawSphere(raster, spot, radius, clouds, t, lit, art);
+  if (radius > 5) drawBelt(raster, spot, radius, t, lit, true, look);
+  if (lit && radius > 5) for (let i = 0; i < 14; i++) { // faíscas subindo
     const life = (t * 0.35 + i * 0.173) % 1;
-    raster.add(Math.round(spot[0] + ((i * 37) % 100 / 50 - 1) * radius * 1.5 + Math.sin(t * 2 + i) * 2), Math.round(spot[1] + radius * (1 - life * 3.4)), toRgb(i % 3 ? '#ff9a4a' : '#ffe09a'), Math.sin(life * Math.PI));
+    raster.add(Math.round(spot[0] + ((i * 37) % 100 / 50 - 1) * radius * 1.5 + Math.sin(t * 2 + i) * 2), Math.round(spot[1] + radius * (1 - life * 3.4)), toRgb(i % 3 ? look.ray : '#ffe09a'), Math.sin(life * Math.PI));
   }
 }

@@ -20,12 +20,12 @@ export class EquipmentSystem {
     return type === 'sword' && this.context.stats.sum('oneHandedSwords') > 0 ? 1 : hands;
   }
 
-  // As duas mãos aceitam estes dois juntos? O escudo com espada depende de outra Keystone, que ainda não existe.
+  // As duas mãos aceitam estes dois juntos? Escudo com espada depende da Keystone Espada e Escudo.
   canPair(first, second) {
     if (!first || !second) return true;
-    if (this.getHands(first) === 2 || this.getHands(second) === 2) return false;
     const types = [first, second].map((item) => getItemBase(item).item);
-    if (types.includes('sword') && types.includes('shield')) return false;
+    if (types.includes('sword') && types.includes('shield')) return this.context.stats.sum('shieldWithSword') > 0;
+    if (this.getHands(first) === 2 || this.getHands(second) === 2) return false;
     return !(isSceptre(first) && isSceptre(second)); // só um cetro
   }
 
@@ -57,7 +57,7 @@ export class EquipmentSystem {
     for (const [attribute, value] of Object.entries(this.getRequirements(item))) {
       if ((attributes[attribute] ?? 0) < value) missing.push(`${value} ${ATTRIBUTE_NAMES[attribute]}`);
     }
-    if (this.isMisplaced(item)) missing.push('a Keystone Duas Espadas');
+    if (this.isMisplaced(item)) missing.push(`a Keystone ${getItemBase(item).item === 'shield' ? 'Espada e Escudo' : 'Duas Espadas'}`);
     return missing;
   }
 
@@ -125,6 +125,10 @@ export class EquipmentSystem {
 
   getSlotOf(item) { return Object.keys(this.slots).find((slot) => this.slots[slot] === item) ?? null; }
 
-  // A arma de 2 mãos trava a mão 2.
-  isBlocked(slot) { return slot === 'hand2' && Boolean(this.slots.hand1) && this.getHands(this.slots.hand1) === 2; }
+  // A arma de 2 mãos trava a mão 2, menos a espada de quem pode usar escudo.
+  isBlocked(slot) {
+    const { hand1 } = this.slots;
+    if (slot !== 'hand2' || !hand1 || this.getHands(hand1) !== 2) return false;
+    return !(getItemBase(hand1).item === 'sword' && this.context.stats.sum('shieldWithSword') > 0);
+  }
 }

@@ -18,7 +18,7 @@ const NEUTRAL = '#8e9ac8';
 const MIXED = { 'des,int': '#28d6bf', 'for,des': '#d8c533', 'for,int': '#d05bd0', 'for,des,int': '#ffffff' };
 const TYPES = {
   centro: { radius: CENTER_RADIUS, color: '#21e6ff' },
-  keystone: { radius: 70, color: '#ff8a4a' },
+  keystone: { color: '#ff8a4a' }, // tamanho e cor de cada uma em keystones.js
   ascendencia: { radius: 25, color: '#ffe0a0' },
   atributo: { radius: 12 },
   pequena: { radius: 12, name: 'PASSIVA PEQUENA' },
@@ -37,6 +37,7 @@ const WINDOW = { line: '#4a5cae', side: '#2c3878', a: '#0c1030', b: '#0a0d28' };
 const WHITE = [255, 255, 255];
 const DARK = [9, 11, 30];
 const rgb = new Map();
+const sizeOf = (node) => node.radius ?? TYPES[node.tipo].radius;
 const getRgb = (color) => rgb.get(color) ?? rgb.set(color, toRgb(color)).get(color);
 
 const describe = (attributes) => attributes.for && attributes.des && attributes.int
@@ -195,7 +196,7 @@ export class PassiveTreePanel extends PixelPen {
     for (const node of [...this.tree.data.nos, ...this.ascended]) {
       if (node.id === TREE_CENTER) continue;
       const gap = Math.hypot(node.x - world.x, node.y - world.y);
-      if (gap < Math.max(26 / view.zoom, 26, TYPES[node.tipo].radius) && gap < distance) { distance = gap; best = node; }
+      if (gap < Math.max(26 / view.zoom, 26, sizeOf(node)) && gap < distance) { distance = gap; best = node; }
     }
     this.open(best !== this.focus ? best : null);
   }
@@ -242,7 +243,7 @@ export class PassiveTreePanel extends PixelPen {
 
   // Se o cartão cobrir a estrela, o céu anda até ela aparecer
   reveal(node) {
-    const edge = this.layoutCard().x * this.pixel - Math.max(40, TYPES[node.tipo].radius * this.view.zoom + 14);
+    const edge = this.layoutCard().x * this.pixel - Math.max(40, sizeOf(node) * this.view.zoom + 14);
     const x = node.x * this.view.zoom + this.view.x;
     if (x > edge) this.pan(edge - x, 0);
   }
@@ -413,7 +414,7 @@ export class PassiveTreePanel extends PixelPen {
     for (const figure of this.constellations) figure.lit = figure.ids.filter((id) => tree.isActive(id)).length;
   }
 
-  starColor(node) { return node.tipo === 'ascendencia' ? node.color : node.tipo === 'pequena' ? this.homes.get(node.id).color : this.nodeColor(node); }
+  starColor(node) { return KEYSTONE.get(node.id)?.color ?? (node.tipo === 'ascendencia' ? node.color : node.tipo === 'pequena' ? this.homes.get(node.id).color : this.nodeColor(node)); }
 
   draw(t) {
     const { raster, view, pixel } = this;
@@ -429,7 +430,7 @@ export class PassiveTreePanel extends PixelPen {
     near.forEach((figure) => this.drawFigure(figure, place, scale, t));
     this.drawLinks(place, t);
     if (this.focus) this.drawPath(place, t);
-    for (const node of this.keystones) drawPlanet(raster, place(node.x, node.y), scale, this.sky.near, t, this.tree.isActive(node.id) && !this.births.some((birth) => birth.node === node && t < birth.at));
+    for (const node of this.keystones) drawPlanet(raster, KEYSTONE.get(node.id), place(node.x, node.y), scale, this.sky.near, t, this.tree.isActive(node.id) && !this.births.some((birth) => birth.node === node && t < birth.at));
     for (const node of this.tree.data.nos) {
       const spot = place(node.x, node.y);
       if (seen(spot, 14)) this.drawStar(node, spot, scale, t);
@@ -648,11 +649,11 @@ export class PassiveTreePanel extends PixelPen {
     const { raster } = this;
     if (this.freePoints() > 0) {
       const wave = Math.round((t * 3) % 3);
-      for (const node of this.openNodes) if (scale < 0.1) { if (t % 1 < 0.5) raster.add(...place(node.x, node.y), WHITE, 0.8); } else raster.ring(...place(node.x, node.y), Math.max(1, Math.round(TYPES[node.tipo].radius * scale)) + 1 + wave, WHITE, 0.95 - wave * 0.27);
+      for (const node of this.openNodes) if (scale < 0.1) { if (t % 1 < 0.5) raster.add(...place(node.x, node.y), WHITE, 0.8); } else raster.ring(...place(node.x, node.y), Math.max(1, Math.round(sizeOf(node) * scale)) + 1 + wave, WHITE, 0.95 - wave * 0.27);
     }
     if (this.focus) {
       const [x, y] = place(this.focus.x, this.focus.y);
-      const far = Math.round(TYPES[this.focus.tipo].radius * scale) + 5 + Math.round(Math.sin(t * 5));
+      const far = Math.round(sizeOf(this.focus) * scale) + 5 + Math.round(Math.sin(t * 5));
       for (const [sx, sy] of [[-1, -1], [1, -1], [-1, 1], [1, 1]]) for (let i = 0; i < 4; i++) { raster.set(x + sx * (far - i), y + sy * far, WHITE); raster.set(x + sx * far, y + sy * (far - i), WHITE); }
     }
     this.births = this.births.filter(({ at }) => t < at + BIRTH);
@@ -683,8 +684,8 @@ export class PassiveTreePanel extends PixelPen {
     for (const node of this.keystones) {
       const active = this.tree.isActive(node.id);
       if (scale < (active ? 0.1 : 0.16)) continue;
-      const { name, color } = KEYSTONE.get(node.id);
-      const [x, y] = place(node.x, node.y + 165);
+      const { name, color, label } = KEYSTONE.get(node.id);
+      const [x, y] = place(node.x, node.y + label);
       this.text(name, x - (textWidth(name) >> 1), y, active ? '#ffe0a0' : this.focus === node ? '#ffffff' : color);
     }
     // De perto, a constelação que já tem estrela acesa mostra o nome
