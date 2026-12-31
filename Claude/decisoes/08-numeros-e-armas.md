@@ -291,3 +291,17 @@ Peças: Casaco, Capuz, Luvas e Calça.
 - Resistência elemental vale para fogo, gelo e raio ao mesmo tempo.
 
 - Bloqueio: anula o golpe inteiro, vem depois da Evasão, com teto de 50% (**[TESTE]**).
+
+## Golpe, dano por segundo e perda de Vida
+
+Conversado em 31/12/2026, com base no PoE. O texto do efeito diz como ele se comporta:
+
+| Texto | O que segura |
+|---|---|
+| **RECEBE X DE DANO** (golpe) | tudo: Evasão, Bloqueio, Defesa, Resistência, Escudo de Vida |
+| **X DE DANO POR SEGUNDO** (contínuo) | **só a Resistência** reduz **[DECIDIDO]** |
+| **PERDE X DE VIDA** (direto, não é dano) | nada |
+
+- As três frases como padrão de item, habilidade e passiva são sugestão do Claude **[TESTE]**; o Carlos não foi contra.
+- Só o **golpe** cria pilha na Keystone Escudo da Fé, inclusive o golpe que o personagem dá em si mesmo.
+- **Ainda não existe dano por segundo no jogo.** **[PENDENTE]** Se o Escudo de Vida absorve o que passar da Resistência.
