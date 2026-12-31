@@ -103,4 +103,6 @@ Regra antiga que continua: no nível 10 o personagem escolhe uma para sempre (ro
 ## Área de presença
 
 - **[DECIDIDO]** O jogo tem **área de presença**, como no PoE 2: um círculo em volta do personagem. É importante, e o cetro pode aumentar.
+- **[DECIDIDO]** O círculo **não fica desenhado** o tempo todo, mas o jogador precisa ter um jeito claro de ver a área dele. O PoE 1 não tem, e o PoE 2 faz mal.
+- **[TESTE]** Como mostrar: segurar o dedo no personagem mostra o círculo; ele pisca por 2 s ao ligar uma aura ou quando a área muda; a criatura dentro da área tem um brilho nos pés, que apaga quando ela sai.
 - **[PENDENTE]** Tamanho inicial, e o que depende dela (sugestão do Claude: auras só valem para criaturas e inimigos dentro do círculo).
