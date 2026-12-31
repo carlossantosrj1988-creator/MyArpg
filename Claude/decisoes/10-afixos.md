@@ -32,7 +32,7 @@ O Carlos tirou FOR e DES da espada.
 **[TESTE]** Proposta do Claude, a partir da espada.
 
 - **Faca [DECIDIDO]:** igual à espada, mas **sem** nível de habilidades corpo a corpo e **com + dano crítico** flat no sufixo. **[PENDENTE]** valor, tiers e raridade: o Carlos ainda não definiu.
-- **Pistola e rifle:** igual à espada, trocando "nível de habilidades corpo a corpo" por **nível de habilidades de projétil**, e com **% de velocidade de projétil** como sufixo a mais. **[DECIDIDO]** Também têm **+1 projétil adicional**, muito raro.
+- **Pistola e rifle:** igual à espada, trocando "nível de habilidades corpo a corpo" por **nível de habilidades de projétil**, e com **% de velocidade de projétil** como sufixo a mais. **[DECIDIDO]** Também têm **projétil adicional**, muito raro: a pistola dá **+1**, e o rifle dá **+1 até +2**, porque a pistola pode vir uma em cada mão.
 - **Varinha e cajado:** (o Carlos ainda vai explicar a varinha e o cetro)
 
 | Prefixos | Sufixos |
