@@ -18,3 +18,11 @@ test('cada nível dá 1 de Vida e 0,5 de Mana, escalados pelos aumentos', () => 
   stats.addModifier({ stat: 'life', kind: 'increased', value: 100 });
   assert.equal(stats.life.maxHp, 298);
 });
+
+test('Força e Destreza dão 0,1 de Defesa e de Evasão a cada 10 pontos', () => {
+  const stats = new PlayerStats();
+  stats.addModifier({ stat: 'strength', kind: 'flat', value: 100 });
+  stats.addModifier({ stat: 'dexterity', kind: 'flat', value: 100 });
+  assert.deepEqual([stats.values.defense, stats.values.evasion], [1, 1]);
+  assert.deepEqual([stats.values.maxDefense, stats.values.maxEvasion], [21, 21]);
+});

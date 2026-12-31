@@ -170,3 +170,7 @@ Testado em navegador com toque simulado (dano, morte, três reinícios, joystick
 
 - **Já tem efeito no jogo.** +1 de Vida e +0,5 de Mana por nível (`STATS_PER_LEVEL` em `config/attributes.js`). O valor atual não sobe junto com o máximo, como já era a regra.
 - Testes em `tests/player-stats.test.js`. Régua de base e extremo em `Claude/decisoes/08-numeros-e-armas.md`.
+
+## Atualização 28: Defesa por Força volta a 0,1 (30/12/2026)
+
+- **Já tem efeito no Status.** Cada 10 de FOR dá +0,1 de Defesa (era 0,2), por decisão do Carlos. A Defesa ainda não está ligada ao combate.

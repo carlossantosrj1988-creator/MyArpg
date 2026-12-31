@@ -52,7 +52,7 @@ export const STATS_PER_LEVEL = { life: 1, mana: 0.5 };
 // A cada "every" pontos completos do atributo, soma "value" em "flat" ou "increased" (%)
 export const CONVERSIONS = [
   { from: 'strength', every: 5, stat: 'life', kind: 'flat', value: 1 },
-  { from: 'strength', every: 10, stat: 'defense', kind: 'flat', value: 0.2 },
+  { from: 'strength', every: 10, stat: 'defense', kind: 'flat', value: 0.1 },
   { from: 'strength', every: 100, stat: 'maxDefense', kind: 'flat', value: 1 },
   { from: 'dexterity', every: 10, stat: 'evasion', kind: 'flat', value: 0.1 },
   { from: 'dexterity', every: 100, stat: 'maxEvasion', kind: 'flat', value: 1 },

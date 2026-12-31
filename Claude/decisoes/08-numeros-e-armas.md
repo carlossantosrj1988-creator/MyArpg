@@ -14,7 +14,7 @@
 | Vida de boss | — | 100.000 |
 
 - Conversões, regeneração e recarga continuam as do `CONTEXT.md`.
-- **[PENDENTE]** Defesa por Força: a métrica diz +0,1 a cada 10 de FOR; o jogo e o `CONTEXT.md` usam +0,2.
+- **[DECIDIDO]** Defesa por Força: **+0,1 a cada 10 de FOR**, por causa da lógica da defesa. Já no jogo (antes era +0,2).
 - **[DECIDIDO]** Por nível: **+1 de Vida e +0,5 de Mana**. Já no jogo. No nível 100 são +99 e +49,5.
 
 **[TESTE]** Um caminho até 2.000 de Vida: (50 base + 99 de nível + 99 de FOR + 480 de itens) × 2,75. Uma build comum ficaria perto de 700.
