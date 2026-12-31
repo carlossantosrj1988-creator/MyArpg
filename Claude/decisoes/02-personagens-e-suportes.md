@@ -190,7 +190,8 @@ Conversada em 31/12/2026. Base: Divine Shield do **PoE 1**. Nome provisório do 
 - **[TESTE]** "Evasão base" é a Evasão geral em número (itens, DES e %). As evasões por tipo de golpe dos itens continuam nos outros dois tipos.
 - **[TESTE]** Escolha: a primeira é de graça; trocar custa 1 Desfazer. Enquanto não escolhe, a Keystone não faz nada, nem cobra o preço.
 - Com o **Corpo de Aço**, não evade nada. Com a **Valsa dos Mortos**, o limite do Escudo vira 0.
-- **[PENDENTE]** Hoje todos os monstros só batem corpo a corpo: essa opção deixa imortal até existirem projéteis e áreas. Rever também contra chefes.
+- **[PENDENTE]** Hoje todos os monstros só batem corpo a corpo: essa opção deixa imortal até existirem projéteis e áreas.
+- **[DECIDIDO]** Os 100% **valem contra chefe também**. O que fura são os **ataques de acerto garantido** dos chefes (ver 04).
 - **[DECIDIDO]** Lugar: o mesmo atributo do **Arco**, na quina do DES. 10 pontos do centro.
 - Nome escolhido pelo Claude **[TESTE]**.
 - No código, `options` em `keystones.js` serve para qualquer Keystone com escolha.
