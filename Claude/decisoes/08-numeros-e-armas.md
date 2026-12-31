@@ -154,3 +154,19 @@ Dano, crítico e velocidade **[DECIDIDO]** pelo Carlos. **[DECIDIDO]** Só a Cav
 ## Nova ordem do plano
 
 **[DECIDIDO]** Itens → defesas no combate → modo Fase junto com a história de cada lugar.
+
+## Armaduras: família FOR (Defesa)
+
+**[DECIDIDO]** O peitoral tem Defesa mínima e máxima, sorteada quando o item cai. Nomes e números são **[TESTE]**.
+
+| Peitoral | Nível | Defesa |
+|---|---:|---:|
+| Cota Remendada | 1 | 2–4 |
+| Peitoral de Cavaleiro | 11 | 8–12 |
+| Placa de Tanque | 31 | 15–21 |
+| Exoesqueleto | 51 | 22–30 |
+| Armadura de Plasma | 71 | 30–40 |
+
+**[TESTE]** Demais peças, na média, por nível (1 / 11 / 31 / 51 / 71): cabeça 2 / 5 / 9 / 13 / 17; luvas 1 / 4 / 7 / 10 / 13; pernas 2 / 6 / 11 / 16 / 22.
+
+- **[PENDENTE]** A perda de 1 ponto de Defesa e de Evasão por nível define estes números. O conjunto do nível 71, sem afixo, zera no nível 88. Confirmar se a perda fica assim.
