@@ -28,7 +28,7 @@ Pedido do Carlos (0.20): ver as suportes do PoE 1 **uma por uma**, começando pe
 | 3 | Arrogance | Aura | Auras 10% mais fortes, mas reservam Vida no lugar de Mana. | **Descartada** |
 | 4 | Behead | Corpo a corpo, Ataque, Golpe direto | Mais alcance e 30% mais dano em inimigo com pouca Vida. Ao matar um raro, rouba um modificador dele por 20 s. | **Passiva**, com **25%** (nerf do Carlos). Descrição: *Ataques corpo a corpo dão 25% mais dano em inimigos com pouca Vida. Ao matar um monstro raro, você rouba um modificador dele por 20 segundos*. O roubo fica (Carlos); o alcance extra saiu |
 | 5 | Bloodlust | Ataque, Físico, Corpo a corpo | 25% mais dano físico corpo a corpo em quem sangra, mas o golpe não causa sangramento. | **Descartada** |
-| 6 | Bloodthirst | Ataque, Físico | Com pouca Vida, ganha dano físico igual a 2% da Vida máxima. | |
+| 6 | Bloodthirst | Ataque, Físico | Com pouca Vida, ganha dano físico igual a 2% da Vida máxima. | **Passiva**, 2%. Descrição: *Com pouca Vida, seus ataques ganham dano físico igual a 2% da sua Vida máxima* |
 | 7 | Brutality | Físico | 25% mais dano físico, mas não causa dano elemental nem de caos. | |
 | 8 | Chance to Bleed | Ataque, Físico | 25% de chance de sangrar e sangramento 10% mais forte. | |
 | 9 | Controlled Blaze | Fogo, Corpo a corpo, Ataque | 10% de chance de incendiar. Quanto mais você incendeia, mais forte a queimadura e mais fraco o golpe. | |
