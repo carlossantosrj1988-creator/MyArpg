@@ -9,9 +9,10 @@ export const OPEN_AT_START = 3;
 // Cada fase vale 2 níveis: Normal e Difícil
 export const getStageLevel = (phase, hard) => phase * 2 - (hard ? 0 : 1);
 
-// Texto do lugar, na letra em pixel. Só Orvalho foi aprovado até agora.
+// Texto do lugar, na letra em pixel. Só Orvalho foi aprovado até agora, e fica
+// lá na frente: o começo do jogo é sério.
 const PLACES = {
-  1: {
+  21: {
     normal: ['VILA DE ORVALHO', 'POVO SIMPLES. PRODUZ QUEIJO.'],
     hard: ['FORTALEZA DE ORVALHO', 'HÁ 312 ANOS NÃO PRODUZ QUEIJO. SÓ ARMAS. ELES LEMBRAM.']
   }

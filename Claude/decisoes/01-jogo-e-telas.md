@@ -29,7 +29,7 @@
    - Embaixo: o personagem andando, animado, às vezes mostrando uma habilidade.
    - Trocar de personagem é como trocar de carro no Need for Speed: um por vez, e a cena toda muda.
    - **[DECIDIDO]** O Carlos aprovou a tela ("ficou muito bom"). O personagem que aparece nela é provisório.
-   - No código: `src/title/CharacterScreen.js`, `src/title/skillDemo.js` (o palco) e `src/config/characters.js` (textos). Um plano por personagem; os cinco sem dono são sombras com "???" e EM BREVE.
+   - No código: `src/title/CharacterScreen.js`, `src/title/skillDemo.js` (o palco) e `src/config/characters.js` (textos). Um plano por personagem; os quatro sem dono são sombras com "???" e EM BREVE.
    - **[TESTE]** NOVO JOGO abre esta tela, e o registro só é criado ao tocar em JOGAR. Parado, o personagem mostra uma habilidade por vez.
    - As habilidades aqui são só animação: na arena ele ainda usa o ataque básico. Esta tela ainda não tem música.
    - **[TESTE]** Tocar numa habilidade faz o personagem usá-la embaixo. Descrição curta, por causa do tamanho da tela.
@@ -47,7 +47,8 @@
    - No código: `src/scenes/CampScene.js`, `src/title/CampScreen.js`, `src/title/TrainingScreen.js`, `src/systems/DamageMeter.js`, `src/systems/StashSystem.js`.
 5. **Escolha da fase:** modo, fase, dificuldade e pedra (ver parte 3).
    - **[TESTE]** Tela pronta: 40 fases, Normal e Difícil, 1 a 3 abertas. TEMPO, CHEFE e INFINITO aparecem fechados. O botão TESTE abre todas. Todas as fases ainda usam a mesma arena; só muda o nível dos monstros.
-   - **[TESTE]** A fase 1 ficou com a Vila de Orvalho. No código: `src/title/StageScreen.js` e `src/config/stages.js`.
+   - **[DECIDIDO]** Os queijinhos são uma piada nossa para os **níveis altos**, e não para o começo. **[TESTE]** Por isso a Vila de Orvalho foi da fase 1 para a 21, onde a história começa a ficar cômica. No código: `src/title/StageScreen.js` e `src/config/stages.js`.
+   - **[DECIDIDO]** Seleção de personagem também séria: saíram os queijos e a vila; entraram o castelo e uns espectros de armadura **[TESTE]**.
 6. **Partida**, e volta para a base com o que conseguiu.
 
 ## O que se faz em cada lugar

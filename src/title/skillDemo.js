@@ -1,19 +1,21 @@
-// O palco da seleção: o personagem anda, e os queijos levam a pior. Só desenho; as regras de dano virão depois.
+// O palco da seleção: o personagem anda, e os inimigos levam a pior. Só desenho; as regras de dano virão depois.
 const LENGTH = { slash: 1, stray: 1.1, boomerang: 1.3, meteor: 1.2, rift: 1.7 };
 const HITS = { slash: [0.42, 0.46, 0.5], stray: [0.3, 0.45, 0.6], boomerang: [0.32, 0.42, 0.52], meteor: [0.6, 0.62, 0.64], rift: [1.2, 1.2, 1.2] };
-const RETURN = 1.1; // segundos até o queijo voltar
-const CHEESE = [
-  '.......oo....', '.....ooyyo...', '...ooyyyyyo..', '.ooyyyyyyyyo.', 'oyyyyyyyyyyyo', 'okkkkkkkkkkko',
-  'oyywkyywkyyao', 'oyywkyywkyyyo', 'oyayyyyyyayyo', 'oyyykkkkyyyyo', 'ooooooooooooo', '..oo.....oo..'
-];
-const PAINT = { o: '#7a4408', y: '#ffd23f', k: '#c47a12', w: '#fff8e0', a: '#e89a1c' };
+const RETURN = 1.1; // segundos até o inimigo voltar
+// Espectro de armadura velha, 14 x 22
+const FOE = [
+  '.....oooo.....', '....ohhhho....', '...ohhhhhho...', '...ohkkkkho...', '...okekkeko...', '...okkkkkko...', '....okkkko....',
+  '..ooommmmooo..', '.ohhommmmohho.', '.ohmodmmdomho.', '.oddommmmoddo.', '..oododdodoo..', '..okoddddoko..', '..okommmmoko..',
+  '.obo.oddo.obo.', '.obo.oddo.obo.', '..o.oddddo.o..', '....odoodo....', '....odoodo....', '...ooo..ooo...', '..............', '..............'
+].slice(0, 20);
+const PAINT = { o: '#0c0a16', h: '#8a94a8', m: '#5c6478', d: '#383e52', k: '#14101e', e: '#ff4a3c', b: '#c8c0a8' };
 const clamp = (value) => Math.min(1, Math.max(0, value));
 
 export class SkillDemo {
   constructor(sound) {
     this.sound = sound;
     this.sparks = [];
-    this.fallen = [-9, -9, -9]; // quando cada queijo caiu
+    this.fallen = [-9, -9, -9]; // quando cada inimigo caiu
   }
 
   // box: { x, y, w, h } da cena; ground: linha do chão
@@ -78,7 +80,7 @@ export class SkillDemo {
         this.shakeUntil = time + 0.2;
       }
       this.fallen[this.hit] = time;
-      this.burst(x, this.ground - 8, ['#ffd23f', '#fff2b0', '#c47a12'], 12);
+      this.burst(x, this.ground - 8, ['#8a94a8', '#383e52', '#c8c0a8', '#ff4a3c'], 14);
       this.sound.pop();
       this.hit++;
     }
@@ -93,8 +95,8 @@ export class SkillDemo {
       if (since < RETURN) return;
       let x = place;
       let rise = 0;
-      const drop = clamp(1 - (since - RETURN) / 0.25); // volta caindo do alto
-      let y = this.ground - 11 - Math.abs(Math.sin(time * 5 + i)) * 2 - drop * 60;
+      const shown = clamp((since - RETURN) / 0.4); // volta surgindo do chão
+      let y = this.ground - 19 - Math.round(Math.sin(time * 1.8 + i * 1.3) + 1) / 2;
       if (this.skill === 'rift') {
         const pull = clamp((time - this.began - 0.45) / 0.7) ** 2;
         x += (this.targets[1] - x) * pull;
@@ -103,10 +105,11 @@ export class SkillDemo {
       y -= rise;
       c.fillStyle = 'rgba(4, 2, 16, .35)';
       c.fillRect(Math.round(x - 6), this.ground, 12, 2);
-      CHEESE.forEach((line, row) => [...line].forEach((key, column) => {
+      const buried = Math.round((1 - shown) * FOE.length);
+      FOE.slice(0, FOE.length - buried).forEach((line, row) => [...line].forEach((key, column) => {
         if (!PAINT[key]) return;
         c.fillStyle = PAINT[key];
-        c.fillRect(Math.round(x - 6 + column), Math.round(y + row), 1, 1);
+        c.fillRect(Math.round(x - 7 + column), Math.round(y + buried + row), 1, 1);
       }));
     });
   }
