@@ -1,0 +1,509 @@
+// Os planos da abertura, montados peça por peça em 3D. Nenhum modelo pronto.
+// Cada um devolve { scene, camera, palette, update(t) }. Unidades: 1 ≈ 1 metro.
+let T; // módulo three, carregado só na abertura
+
+const seeded = (seed) => () => {
+  seed = (seed * 16807) % 2147483647;
+  return seed / 2147483647;
+};
+const lit = (color) => new T.MeshLambertMaterial({ color, flatShading: true });
+const glow = (color, opacity = 1) => new T.MeshBasicMaterial({ color, transparent: opacity < 1, opacity, depthWrite: opacity >= 1, fog: false });
+
+function put(parent, geometry, material, x = 0, y = 0, z = 0, rx = 0, ry = 0, rz = 0) {
+  const mesh = new T.Mesh(geometry, typeof material === 'number' ? lit(material) : material);
+  mesh.position.set(x, y, z);
+  mesh.rotation.set(rx, ry, rz);
+  parent.add(mesh);
+  return mesh;
+}
+const box = (w, h, d) => new T.BoxGeometry(w, h, d);
+const cone = (r, h, sides = 6) => new T.ConeGeometry(r, h, sides);
+const tube = (top, bottom, h, sides = 7) => new T.CylinderGeometry(top, bottom, h, sides);
+const ball = (r, detail = 1) => new T.IcosahedronGeometry(r, detail);
+
+function stage({ sky, fog, sun, sunFrom, ambient, position, target, fov = 46 }) {
+  const scene = new T.Scene();
+  scene.background = new T.Color(sky);
+  if (fog) scene.fog = new T.Fog(fog[0], fog[1], fog[2]);
+  scene.add(new T.HemisphereLight(ambient[0], ambient[1], ambient[2]));
+  const light = new T.DirectionalLight(sun[0], sun[1]);
+  light.position.set(...sunFrom);
+  scene.add(light);
+  const camera = new T.PerspectiveCamera(fov, 1, 0.1, 100);
+  const home = new T.Vector3(...position);
+  const look = new T.Vector3(...target);
+  // Balanço leve: é ele que mostra a profundidade
+  const sway = (t, amount = 0.5) => {
+    camera.position.set(home.x + Math.sin(t * 0.55) * amount, home.y + Math.sin(t * 0.37) * amount * 0.25, home.z);
+    camera.lookAt(look);
+  };
+  sway(0, 0);
+  return { scene, camera, sway };
+}
+
+function castle() {
+  const { scene, camera, sway } = stage({
+    sky: 0xf07a3c, fog: [0xe8683c, 14, 42], sun: [0xffc070, 2.6], sunFrom: [-6, 4, -8], ambient: [0xffb27a, 0x3a1438, 1.6], position: [0, 3.2, 13], target: [0, 4, 0]
+  });
+  put(scene, ball(4.2, 2), glow(0xffd98a), 5.6, 7.2, -24);
+  for (const [x, h, z] of [[-9, 7, -16], [-3, 5, -18], [6, 8, -20], [12, 6, -16]]) put(scene, cone(6, h, 5), 0x9a3a38, x, h / 2 - 1, z, 0, x);
+  put(scene, box(60, 1, 60), 0x5a2a30, 0, -0.5, 0);
+  put(scene, cone(9, 3, 8), 0x6b3334, -0.5, 0.2, -3);
+  const stone = 0x8a6470;
+  const tower = (x, z, r, h, roof) => {
+    put(scene, tube(r, r * 1.12, h), stone, x, h / 2 + 1, z);
+    put(scene, tube(r * 1.25, r, 0.5), 0xa07a80, x, h + 1.1, z);
+    put(scene, cone(r * 1.45, roof, 7), 0x4a2a6a, x, h + 1.3 + roof / 2, z);
+    put(scene, box(0.3, 0.6, 0.1), glow(0xffd23f), x, h * 0.7 + 1, z + r + 0.05);
+  };
+  tower(-3, -3, 1, 4.6, 2.4); tower(2.2, -2, 0.9, 3.6, 2); tower(-0.4, -5, 1.4, 6.8, 3.2);
+  put(scene, box(5, 2.6, 1.4), stone, -0.4, 2.2, -2.6);
+  for (let i = 0; i < 6; i++) put(scene, box(0.5, 0.5, 1.5), 0xa07a80, -2.6 + i * 0.9, 3.7, -2.6);
+  put(scene, box(1.2, 1.7, 0.2), 0x2a1024, -0.4, 1.7, -1.85);
+  const flags = [[-3, 9.2, -3], [-0.4, 12, -5]].map(([x, y, z]) => {
+    put(scene, box(0.08, 1.4, 0.08), 0x2a1024, x, y - 0.4, z);
+    return put(scene, box(1.1, 0.5, 0.06), glow(0xe02848), x + 0.6, y, z);
+  });
+  // O dragão que ninguém explica
+  const dragon = new T.Group();
+  put(dragon, tube(0.12, 0.28, 2, 5), 0x3a1a3a, 0, 0, 0, 0, 0, Math.PI / 2);
+  put(dragon, cone(0.24, 0.6, 5), 0x3a1a3a, 1.2, 0.05, 0, 0, 0, -Math.PI / 2);
+  const wings = [1, -1].map((side) => {
+    const pivot = new T.Group();
+    put(pivot, box(0.9, 0.05, 1.6), 0x4a2040, 0, 0, side * 0.85);
+    dragon.add(pivot);
+    return [pivot, side];
+  });
+  scene.add(dragon);
+  return {
+    scene, camera, palette: [0x1c0a1e, 0x3a1434, 0x5a2a4a, 0x4a2a6a, 0x7a3a44, 0x8a6470, 0xb08a84, 0xa8442f, 0xe0603a, 0xf58a3e, 0xffb85a, 0xffe09a, 0xe02848, 0xffd23f],
+    update(t) {
+      sway(t);
+      flags.forEach((flag, i) => { flag.rotation.y = Math.sin(t * 6 + i) * 0.4; });
+      dragon.position.set(7 * Math.cos(t * 0.5), 9.5 + Math.sin(t * 1.3) * 0.5, -8 + 4 * Math.sin(t * 0.5));
+      dragon.rotation.y = -t * 0.5 - Math.PI / 2;
+      wings.forEach(([wing, side]) => { wing.rotation.x = side * Math.sin(t * 9) * 0.6; });
+    }
+  };
+}
+
+function cemetery() {
+  const random = seeded(77);
+  const { scene, camera, sway } = stage({
+    sky: 0x1b3d3b, fog: [0x2f6258, 9, 30], sun: [0xe4ffe8, 2.7], sunFrom: [6, 7, 7], ambient: [0x7ac0ac, 0x12282a, 1.5], position: [0, 3.7, 11.5], target: [0, 2.5, 0]
+  });
+  put(scene, ball(3.6, 2), glow(0xe4f7cf), 3.6, 9.4, -26);
+  put(scene, box(80, 1, 80), 0x2c5548, 0, -0.5, 0);
+  const stone = [0xa8c4b8, 0x86a49c, 0xbcd4c4];
+  const grave = (x, z, size) => {
+    const group = new T.Group();
+    const color = stone[Math.floor(random() * 3)];
+    if (random() < 0.3) {
+      put(group, box(0.24, 1.7, 0.2), color, 0, 0.8, 0);
+      put(group, box(0.95, 0.24, 0.2), color, 0, 1.15, 0);
+    } else {
+      put(group, box(0.9, 1, 0.25), color, 0, 0.5, 0);
+      put(group, tube(0.45, 0.45, 0.25, 12), color, 0, 1, 0, Math.PI / 2);
+      put(group, box(0.5, 0.08, 0.05), 0x3a5450, 0, 0.85, 0.14);
+      put(group, box(0.36, 0.08, 0.05), 0x3a5450, 0, 0.65, 0.14);
+    }
+    put(group, box(1, 0.16, 1.5), 0x33291f, 0, 0.04, 0.95);
+    group.position.set(x, 0, z);
+    group.rotation.set((random() - 0.5) * 0.16, (random() - 0.5) * 0.5, (random() - 0.5) * 0.3);
+    group.scale.setScalar(size);
+    scene.add(group);
+  };
+  // Eterno: as fileiras somem na névoa
+  for (let row = 0; row < 8; row++) for (let i = -4; i <= 4; i++) if (random() < 0.86) grave(i * 2.3 + (row % 2) * 1.1 + (random() - 0.5) * 0.4, 2.4 - row * 3.2, 0.9 + random() * 0.4);
+  const branch = (parent, length, width, depth) => {
+    put(parent, tube(width * 0.65, width, length, 5), 0x10201f, 0, length / 2, 0);
+    if (!depth) return;
+    for (let i = 0; i < 2 + (random() < 0.4); i++) {
+      const next = new T.Group();
+      next.position.y = length * (0.65 + random() * 0.33);
+      next.rotation.set((random() - 0.5) * 1.3, random() * 6, 0.5 + random() * 0.5);
+      parent.add(next);
+      branch(next, length * 0.68, width * 0.62, depth - 1);
+    }
+  };
+  const tree = new T.Group();
+  tree.position.set(-3.1, 0, 0.6);
+  branch(tree, 2.7, 0.3, 4);
+  scene.add(tree);
+  const mist = Array.from({ length: 5 }, (_, i) => put(scene, new T.PlaneGeometry(13, 0.9), glow(0x9fd8c4, 0.2), 0, 0.4 + (i % 2) * 0.35, 5 - i * 2.4));
+  const crow = new T.Group();
+  put(crow, ball(0.26, 0), 0x0a1214, 0, 0.2, 0).scale.set(1.5, 1, 1);
+  const head = put(crow, ball(0.16, 0), 0x0a1214, 0.3, 0.45, 0);
+  put(head, cone(0.07, 0.26, 4), glow(0xe0a030), 0.2, 0, 0, 0, 0, -Math.PI / 2);
+  grave(1.5, 5.2, 1.15);
+  crow.position.set(1.5, 1.62, 5.2);
+  scene.add(crow);
+  const ghost = new T.Group();
+  put(ghost, ball(0.42, 1), glow(0xd8fff0), 0, 1.1, 0);
+  put(ghost, cone(0.5, 1.2, 8), glow(0xb4f0dc), 0, 0.6, 0);
+  for (const x of [-0.14, 0.14]) put(ghost, box(0.1, 0.18, 0.1), glow(0x10201f), x, 1.15, 0.4);
+  scene.add(ghost);
+  return {
+    scene, camera, palette: [0x07100f, 0x10201f, 0x16302f, 0x1f4440, 0x2f5e54, 0x33291f, 0x4a7a6c, 0x64807c, 0x7f9a94, 0xa8c4b4, 0x9fe0c8, 0xd8fff0, 0xe4f7cf, 0xe0a030],
+    update(t) {
+      sway(t, 0.7);
+      mist.forEach((layer, i) => { layer.position.x = Math.sin(t * (0.12 + i * 0.03) + i * 2) * 4; });
+      head.rotation.y = Math.floor(t * 0.8) % 3 - 1;
+      crow.position.y = 1.62 + Math.max(0, Math.sin(t * 2.1)) * (Math.floor(t / 3) % 3 === 0 ? 0.25 : 0);
+      ghost.position.set(-0.3 + Math.sin(t * 0.4) * 2.4, 0.5 + Math.sin(t * 1.7) * 0.25, -5);
+    }
+  };
+}
+
+function space() {
+  const random = seeded(12);
+  const { scene, camera, sway } = stage({
+    sky: 0x05060f, sun: [0xfff0d8, 3], sunFrom: [6, 5, 5], ambient: [0x3a4a8a, 0x120a20, 0.9], position: [0, 0, 11], target: [0, 0, 0], fov: 52
+  });
+  const stars = Array.from({ length: 70 }, () => put(scene, box(0.09, 0.09, 0.09), glow(random() < 0.2 ? 0x9ad0ff : 0xffffff), (random() - 0.5) * 34, (random() - 0.5) * 34, -14 - random() * 6));
+  const planet = put(scene, ball(4.6, 3), 0xc0603a, -2.6, -4.6, -7);
+  for (const [y, color] of [[1.2, 0xe89a5a], [-0.6, 0x8a3a3a], [2.6, 0xf0b878]]) put(planet, tube(Math.sqrt(21.6 - y * y), Math.sqrt(21.6 - y * y), 0.5, 20), color, 0, y, 0);
+  put(scene, new T.RingGeometry(5.8, 7.8, 40), new T.MeshBasicMaterial({ color: 0xe8c89a, side: T.DoubleSide, fog: false }), -2.6, -4.6, -7, 1.12, 0.3, 0);
+  // Cruzador: um martelo voador, desenho nosso
+  const cruiser = new T.Group();
+  put(cruiser, box(6, 0.8, 1.3), 0x8a94aa, 0, 0, 0);
+  put(cruiser, box(1.5, 2.2, 2), 0x6c7690, 2.6, 0, 0);
+  put(cruiser, box(2, 0.7, 0.8), 0xa8b2c8, -0.5, 0.7, 0);
+  for (let i = 0; i < 6; i++) put(cruiser, box(0.2, 0.14, 0.1), glow(0x7ae0ff), -2 + i * 0.6, 0.1, 0.68);
+  put(cruiser, box(0.4, 1.3, 1.2), glow(0x5ac8ff), 3.5, 0, 0);
+  cruiser.position.set(2, 3.6, -4);
+  cruiser.rotation.set(0.15, 0.35, 0.06);
+  scene.add(cruiser);
+  const fighter = (color, engine) => {
+    const group = new T.Group();
+    put(group, cone(0.3, 1.6, 5), color, 0, 0, 0, 0, 0, -Math.PI / 2);
+    put(group, box(0.7, 0.08, 1.8), color, -0.4, 0, 0);
+    put(group, box(0.3, 0.3, 0.3), glow(engine), -0.95, 0, 0);
+    scene.add(group);
+    return group;
+  };
+  const hunter = fighter(0xc8d0e4, 0x5ac8ff);
+  const prey = fighter(0xd0583a, 0xffb040);
+  for (const ship of [hunter, prey]) ship.scale.setScalar(1.35);
+  const shots = Array.from({ length: 4 }, () => put(scene, box(0.9, 0.12, 0.12), glow(0x7aff6a)));
+  const blast = put(scene, ball(0.7, 0), glow(0xffd23f), 0, 0, -50);
+  return {
+    scene, camera, palette: [0x05060f, 0x10142e, 0x2a3050, 0x4a5474, 0x6c7690, 0xa0acc6, 0xe8eeff, 0x5a2438, 0x9a4434, 0xd0703e, 0xf0b878, 0x5ac8ff, 0x7aff6a, 0xffd23f],
+    update(t) {
+      sway(t, 0.6);
+      planet.rotation.y = t * 0.1;
+      stars.forEach((star, i) => { star.visible = (Math.floor(t * 3) + i * 7) % 23 !== 0; });
+      const course = (time, lag) => [(((time * 3.4 - lag) % 22) + 22) % 22 - 11, Math.sin(time * 1.4 - lag * 0.4) * 1.5 + 0.4, 1];
+      const place = (ship, lag) => {
+        const [x, y, z] = course(t, lag);
+        ship.position.set(x, y, z);
+        ship.rotation.set(Math.sin(t * 2 - lag) * 0.7, 0, Math.cos(t * 1.4 - lag * 0.4) * 0.35);
+      };
+      place(prey, 0);
+      place(hunter, 4);
+      shots.forEach((shot, i) => {
+        const p = (t * 1.6 + i / 4) % 1;
+        shot.position.lerpVectors(hunter.position, prey.position, p);
+        shot.visible = prey.position.x > hunter.position.x;
+      });
+      const beat = t % 2.4;
+      blast.position.set(3.4 - Math.floor(t / 2.4) % 3 * 1.6, 3.4, -2.8);
+      blast.scale.setScalar(beat < 0.4 ? 0.3 + beat * 3.5 : 0.001);
+    }
+  };
+}
+
+function crimeCity() {
+  const random = seeded(5);
+  const { scene, camera, sway } = stage({
+    sky: 0xff6f9c, fog: [0xff8aa0, 16, 46], sun: [0xffc08a, 2.4], sunFrom: [-4, 5, -6], ambient: [0xffb0c8, 0x40205a, 1.9], position: [0.8, 3.4, 11.5], target: [-0.3, 2.3, 0]
+  });
+  put(scene, ball(5, 2), glow(0xfff0a8), -3, 5.2, -34);
+  for (let i = 0; i < 14; i++) {
+    const h = 4 + random() * 9;
+    put(scene, box(2.4, h, 2), [0x8a3a86, 0xa84a8a, 0x6a2f7a][i % 3], -17 + i * 2.6, h / 2, -19 - random() * 5);
+  }
+  put(scene, box(80, 0.1, 5.4), 0x3a2448, 0, 0, 0);
+  put(scene, box(80, 0.2, 14), 0xe8a878, 0, -0.1, -9.6);
+  put(scene, box(80, 0.2, 8), 0xe8a878, 0, -0.1, 6.6);
+  const dashes = Array.from({ length: 12 }, (_, i) => put(scene, box(1.4, 0.06, 0.18), glow(0xffe08a), i * 3 - 18, 0.08, 0));
+  const palms = Array.from({ length: 5 }, () => {
+    const palm = new T.Group();
+    for (let i = 0; i < 5; i++) put(palm, tube(0.16, 0.2, 1.1, 5), 0x6a3a40, i * i * 0.04, 0.5 + i, 0, 0, 0, -0.08 * i);
+    for (let i = 0; i < 7; i++) {
+      const leaf = new T.Group();
+      leaf.position.set(0.7, 5.1, 0);
+      leaf.rotation.y = i * 0.9;
+      put(leaf, box(1.2, 0.08, 0.34), 0x2a7a5a, 0.6, 0.12, 0, 0, 0, 0.1);
+      put(leaf, box(1, 0.08, 0.26), 0x1f5f4c, 1.55, -0.18, 0, 0, 0, -0.6);
+      palm.add(leaf);
+    }
+    scene.add(palm);
+    return palm;
+  });
+  const car = (body, roof) => {
+    const group = new T.Group();
+    put(group, box(3.4, 0.55, 1.5), body, 0, 0.6, 0);
+    put(group, box(1.6, 0.5, 1.3), roof, -0.2, 1.1, 0);
+    put(group, box(1.3, 0.34, 1.34), glow(0x8ad8ff), -0.2, 1.1, 0);
+    const wheels = [[-1.1, 0.78], [1.1, 0.78], [-1.1, -0.78], [1.1, -0.78]].map(([x, z]) => put(group, tube(0.36, 0.36, 0.2, 6), 0x140a1c, x, 0.36, z, Math.PI / 2));
+    put(group, box(0.1, 0.2, 1.2), glow(0xfff4c0), 1.72, 0.65, 0);
+    put(group, box(0.1, 0.2, 1.2), glow(0xff2a3c), -1.72, 0.65, 0);
+    scene.add(group);
+    return { group, wheels };
+  };
+  const runaway = car(0xffd21f, 0xe0a010);
+  put(runaway.group, box(0.3, 0.1, 1.6), 0xe0a010, -1.6, 1.15, 0);
+  const police = car(0xe8ecff, 0x20264a);
+  put(police.group, box(1.5, 0.56, 1.54), 0x20264a, 0, 0.6, 0);
+  const red = put(police.group, box(0.3, 0.22, 0.5), glow(0xff1f3a), -0.2, 1.48, 0.32);
+  const blue = put(police.group, box(0.3, 0.22, 0.5), glow(0x2a6bff), -0.2, 1.48, -0.32);
+  const siren = new T.PointLight(0xff1f3a, 30, 9);
+  scene.add(siren);
+  return {
+    scene, camera, palette: [0x140a1c, 0x3a2448, 0x20264a, 0x6a2f7a, 0xa84a8a, 0xff6f9c, 0xffa08a, 0xe8a878, 0xffe08a, 0xffd21f, 0xe8ecff, 0x1f5f4c, 0x2a9a6a, 0x8ad8ff, 0xff1f3a, 0x2a6bff],
+    update(t) {
+      sway(t, 0.4);
+      const loop = (x, size) => ((x % size) + size) % size - size / 2;
+      dashes.forEach((dash, i) => { dash.position.x = loop(i * 3 - t * 11, 36); });
+      palms.forEach((palm, i) => { palm.position.set(loop(i * 7 - t * 8, 35), 0, -4 - (i % 2)); });
+      runaway.group.position.set(1.75 + Math.sin(t * 0.8) * 0.5, Math.abs(Math.sin(t * 13)) * 0.05, 0.6);
+      runaway.group.rotation.y = Math.sin(t * 0.8 + 1.5) * 0.12;
+      police.group.position.set(-2.5 + Math.sin(t * 0.6 + 1) * 0.5, Math.abs(Math.sin(t * 11)) * 0.05, -0.5);
+      for (const wheel of [...runaway.wheels, ...police.wheels]) wheel.rotation.y = t * 14;
+      const on = Math.floor(t * 6) % 2 === 0;
+      red.visible = on; blue.visible = !on;
+      siren.color.set(on ? 0xff1f3a : 0x2a6bff);
+      siren.position.set(police.group.position.x, 2.3, 1);
+    }
+  };
+}
+
+function cheeseVillage() {
+  const random = seeded(31);
+  const { scene, camera, sway } = stage({
+    sky: 0x7fd0f2, fog: [0x9adcf0, 20, 60], sun: [0xfff2c8, 2.6], sunFrom: [5, 9, 6], ambient: [0xd8f4ff, 0x3a6a3a, 1.7], position: [0, 3, 12], target: [0, 2.9, 0]
+  });
+  for (const [x, z, r, color] of [[-9, -14, 9, 0x5cae52], [8, -16, 11, 0x6cc05a], [0, -9, 8, 0x4f9e4a]]) put(scene, ball(r, 2), color, x, -r * 0.62, z);
+  put(scene, box(80, 1, 30), 0x62b850, 0, -0.5, 4);
+  const house = (x, z, turn, wall) => {
+    const group = new T.Group();
+    put(group, box(2.2, 1.6, 1.8), wall, 0, 0.8, 0);
+    put(group, tube(0, 1.9, 1.3, 4), 0xb04a34, 0, 2.2, 0, 0, Math.PI / 4);
+    put(group, box(0.5, 0.95, 0.1), 0x5a3420, -0.4, 0.48, 0.92);
+    put(group, box(0.5, 0.45, 0.1), glow(0xffe89a), 0.5, 0.9, 0.92);
+    put(group, box(0.3, 0.9, 0.3), 0x8a7a70, 0.6, 2.5, -0.2);
+    group.position.set(x, 0, z);
+    group.rotation.y = turn;
+    scene.add(group);
+  };
+  house(-2.9, 0.4, 0.3, 0xf4e4c0); house(3.4, -3, -0.4, 0xe8d0b0); house(-0.4, -5, 0.1, 0xf4e4c0);
+  // O queijo é o orgulho da vila
+  const cheese = new T.Group();
+  put(cheese, tube(1.8, 1.8, 1.6, 18), 0xffc832, 0, 0.8, 0);
+  for (const [a, y, r] of [[1.2, 0.9, 0.24], [2, 0.45, 0.3], [2.9, 0.85, 0.2], [0.8, 0.4, 0.17], [3.6, 0.5, 0.26]]) put(cheese, ball(r, 1), 0xd08a10, Math.sin(a - 2) * 1.76, y * 1.25, Math.cos(a - 2) * 1.76);
+  for (const [x, z, r] of [[0.5, 0.6, 0.25], [-0.7, 0.2, 0.3], [0.1, -0.7, 0.2]]) put(cheese, ball(r, 1), 0xd08a10, x, 1.56, z);
+  cheese.position.set(1.5, 0, 3.4);
+  scene.add(cheese);
+  put(scene, tube(0.7, 1.1, 4, 7), 0xf0e6d2, -4, 2, -5);
+  put(scene, cone(1, 1.2, 7), 0xb04a34, -4, 4.6, -5);
+  const mill = new T.Group();
+  for (let i = 0; i < 4; i++) {
+    const arm = new T.Group();
+    arm.rotation.z = i * Math.PI / 2;
+    put(arm, box(0.5, 2.6, 0.08), 0xfff6e0, 0, 1.5, 0);
+    mill.add(arm);
+  }
+  mill.position.set(-4, 4, -3.8);
+  scene.add(mill);
+  const clouds = Array.from({ length: 4 }, (_, i) => {
+    const cloud = new T.Group();
+    for (let j = 0; j < 4; j++) put(cloud, ball(0.9 + random() * 0.5, 1), glow(j % 2 ? 0xffffff : 0xe4f6ff), j * 1.1, random() * 0.4, 0);
+    cloud.position.set(0, 8 + i, -13 - i * 2);
+    scene.add(cloud);
+    return cloud;
+  });
+  const smoke = Array.from({ length: 4 }, () => put(scene, box(0.3, 0.3, 0.3), glow(0xf0f4f8)));
+  const sheep = new T.Group();
+  put(sheep, ball(0.48, 1), 0xffffff, 0, 0.62, 0).scale.x = 1.3;
+  put(sheep, box(0.32, 0.32, 0.3), 0x3a3038, 0.68, 0.7, 0);
+  for (const x of [-0.3, 0.3]) put(sheep, box(0.12, 0.4, 0.3), 0x3a3038, x, 0.18, 0);
+  scene.add(sheep);
+  return {
+    scene, camera, palette: [0x3a2420, 0x5a3420, 0xb04a34, 0x8a7a70, 0x357a3a, 0x4f9e4a, 0x6cc05a, 0xa0dc74, 0x7fd0f2, 0xc0ecfa, 0xffffff, 0xf4e4c0, 0xb87410, 0xe8a820, 0xffd040, 0xffe89a],
+    update(t) {
+      sway(t);
+      mill.rotation.z = t * 0.9;
+      clouds.forEach((cloud, i) => { cloud.position.x = ((t * (0.5 + i * 0.15) + i * 9) % 34) - 17; });
+      smoke.forEach((puff, i) => {
+        const p = (t * 0.35 + i / 4) % 1;
+        puff.position.set(-2.3 + p * 0.9, 3 + p * 2.4, 0.2);
+        puff.scale.setScalar(0.6 + p * 1.6);
+      });
+      sheep.position.set(-1.9 + Math.sin(t * 0.35) * 0.9, Math.abs(Math.sin(t * 5)) * 0.16, 4.8);
+      sheep.rotation.y = Math.cos(t * 0.35) > 0 ? 0 : Math.PI;
+    }
+  };
+}
+
+function neonCity() {
+  const random = seeded(909);
+  const { scene, camera, sway } = stage({
+    sky: 0x140c3c, fog: [0x2a1460, 10, 46], sun: [0x8a6aff, 1.4], sunFrom: [3, 8, 4], ambient: [0x5a4ad0, 0x10062a, 1.6], position: [0, 4.4, 12], target: [0, 5.4, 0]
+  });
+  const signs = [0x21e6ff, 0xff3fd0, 0xffe14a, 0x5affb0];
+  put(scene, box(60, 0.2, 60), 0x0c0824, 0, -0.1, 0);
+  put(scene, box(3.4, 0.05, 60), glow(0x3a1a7a), 0, 0.03, 0);
+  const blinking = [];
+  for (const side of [-1, 1]) for (let i = 0; i < 7; i++) {
+    const h = 6 + random() * 11;
+    const w = 2.4 + random() * 1.3;
+    const x = side * (3.6 + random() * 1.6);
+    const z = 4 - i * 4.4;
+    put(scene, box(w, h, 3), [0x1c1450, 0x261a66, 0x150e40][i % 3], x, h / 2, z);
+    for (let y = 1; y < h - 1; y += 0.9) for (let k = -1; k <= 1; k++) {
+      if (random() < 0.42) put(scene, box(0.34, 0.3, 0.1), glow(random() < 0.7 ? 0x21c8ff : 0xffb8f0), x + k * w * 0.28, y, z + 1.52);
+    }
+    if (i < 5) blinking.push(put(scene, box(0.2, 2.2 + random() * 1.6, 1), glow(signs[(i + (side > 0)) % 4]), x - side * (w / 2 + 0.2), h * 0.5, z + 1));
+  }
+  put(scene, tube(1.5, 2.1, 17, 6), 0x261a66, 0, 8.5, -24);
+  const ring = put(scene, new T.TorusGeometry(2.6, 0.22, 5, 18), glow(0xff3fd0), 0, 14, -23, 1.2);
+  const hologram = new T.Group();
+  put(hologram, new T.OctahedronGeometry(1), new T.MeshBasicMaterial({ color: 0x5affe0, wireframe: true }), 0, 0, 0);
+  put(hologram, new T.OctahedronGeometry(0.5), glow(0xffffff), 0, 0, 0);
+  hologram.position.set(0, 4.8, -6);
+  scene.add(hologram);
+  const traffic = Array.from({ length: 6 }, (_, i) => {
+    const car = new T.Group();
+    put(car, box(0.8, 0.26, 0.5), 0x8a90c0, 0, 0, 0);
+    put(car, box(0.2, 0.16, 0.44), glow(i % 2 ? 0xff4a5a : 0xfff0b0), i % 2 ? -0.45 : 0.45, 0, 0);
+    scene.add(car);
+    return car;
+  });
+  const rain = Array.from({ length: 40 }, () => put(scene, box(0.03, 0.5, 0.03), glow(0x8ac8ff, 0.6), (random() - 0.5) * 12, random() * 14, 2 + random() * 6));
+  return {
+    scene, camera, palette: [0x07041a, 0x140c3c, 0x1c1450, 0x2a1a6e, 0x3a1a7a, 0x5a34b0, 0x8a90c0, 0x21a0e0, 0x21e6ff, 0x5affb0, 0xff3fd0, 0xffb8f0, 0xffe14a, 0xff4a5a, 0xffffff],
+    update(t) {
+      sway(t, 0.7);
+      ring.rotation.z = t; ring.rotation.y = Math.sin(t * 0.7) * 0.4;
+      hologram.rotation.y = t * 1.4; hologram.position.y = 4.8 + Math.sin(t * 1.6) * 0.3;
+      blinking.forEach((sign, i) => { sign.visible = i % 4 !== 1 || Math.sin(t * 9 + i * 3) + Math.sin(t * 2.3 + i) > -0.6; });
+      traffic.forEach((car, i) => {
+        const p = ((t * (0.16 + (i % 3) * 0.04) + i * 0.29) % 1) * 2 - 1;
+        car.position.set((i % 2 ? -p : p) * 11, 5.6 + (i % 4) * 1.5, -3 - i * 2.5);
+        car.rotation.y = i % 2 ? Math.PI : 0;
+      });
+      rain.forEach((drop, i) => { drop.position.y = 14 - ((t * 16 + i * 3.7) % 14); });
+    }
+  };
+}
+
+// O Errante, de costas, olhando os planos.
+function wanderer() {
+  const { scene, camera } = stage({
+    sky: 0x000000, sun: [0xffffff, 2.4], sunFrom: [-4, 6, 5], ambient: [0x9ab0ff, 0x30204a, 1.7], position: [0, 1.25, 6.4], target: [0, 1.05, 0], fov: 27
+  });
+  scene.background = null;
+  const body = new T.Group();
+  const legs = [-0.2, 0.2].map((x) => {
+    const leg = new T.Group();
+    leg.position.set(x, 0.75, 0);
+    put(leg, box(0.24, 0.62, 0.26), 0x2a2a4a, 0, -0.3, 0);
+    put(leg, box(0.28, 0.22, 0.38), 0x5a3a2a, 0, -0.64, -0.05);
+    body.add(leg);
+    return leg;
+  });
+  put(body, box(0.74, 0.72, 0.42), 0x3a3f66, 0, 1.1, 0);
+  put(body, box(0.8, 0.12, 0.46), 0x7a5030, 0, 0.8, 0);
+  const arms = [-1, 1].map((side) => {
+    const arm = new T.Group();
+    arm.position.set(side * 0.5, 1.4, 0);
+    put(arm, box(0.24, 0.24, 0.32), 0x9aa8c8, 0, 0, 0);
+    put(arm, box(0.19, 0.56, 0.22), 0x3a3f66, side * 0.04, -0.36, 0);
+    put(arm, box(0.2, 0.18, 0.24), 0x7a5030, side * 0.04, -0.7, 0);
+    body.add(arm);
+    return arm;
+  });
+  // Espada de um lado e pistola de laser do outro: a mistura do jogo
+  put(arms[0], box(0.08, 1.15, 0.12), glow(0xe8f0ff), -0.06, -1.35, -0.05, 0.12);
+  put(arms[0], box(0.12, 0.09, 0.46), 0xd79a2b, -0.06, -0.8, 0);
+  put(arms[1], box(0.12, 0.34, 0.14), 0x20243a, 0.06, -0.92, 0);
+  put(arms[1], box(0.1, 0.1, 0.12), glow(0x21e6ff), 0.06, -1.1, 0);
+  const hood = new T.Group();
+  hood.position.set(0, 1.62, 0);
+  put(hood, ball(0.31, 1), 0xb01830, 0, 0.12, 0).scale.set(1, 1.1, 1);
+  put(hood, cone(0.22, 0.4, 6), 0xb01830, 0, 0.38, 0.1, 0.5);
+  body.add(hood);
+  const cape = new T.PlaneGeometry(1.02, 1.3, 5, 6);
+  const rest = cape.attributes.position.array.slice();
+  put(body, cape, new T.MeshLambertMaterial({ color: 0xd42a40, side: T.DoubleSide, flatShading: true }), 0, 0.92, 0.27);
+  scene.add(body);
+  return {
+    scene, camera, hero: true, body, legs,
+    palette: [0x140a1c, 0x20243a, 0x2a2a4a, 0x3a3f66, 0x6a7498, 0x9aa8c8, 0xe8f0ff, 0x5a3a2a, 0x9a6a3a, 0xd79a2b, 0x6a1024, 0xa01830, 0xd42a40, 0xff6a60, 0x21e6ff],
+    // pose: 'stand' | 'air'
+    update(t, pose = 'stand') {
+      const air = pose === 'air';
+      const position = cape.attributes.position;
+      for (let i = 0; i < position.count; i++) {
+        const x = rest[i * 3];
+        const y = rest[i * 3 + 1];
+        const down = (0.65 - y) / 1.3; // 0 no ombro, 1 na barra
+        const wind = Math.sin(t * (air ? 14 : 3.2) - down * 3 + x * 2.4) * down;
+        position.setXYZ(i, x * (1 + down * 0.35) + wind * 0.1, y + (air ? down * 0.9 : Math.abs(wind) * 0.06), wind * 0.16 + down * (air ? 0.6 : 0.16));
+      }
+      position.needsUpdate = true;
+      cape.computeVertexNormals();
+      body.position.y = air ? 0 : Math.sin(t * 2) * 0.015;
+      hood.rotation.y = air ? 0 : Math.sin(t * 0.45) * 0.5;
+      legs[0].rotation.x = air ? 0.7 : 0;
+      legs[1].rotation.x = air ? -0.4 : 0;
+      arms.forEach((arm, i) => { arm.rotation.z = (i ? 1 : -1) * (air ? 1.1 : 0.12 + Math.sin(t * 2) * 0.02); });
+    }
+  };
+}
+
+export function buildPlanes(three) {
+  T = three;
+  return { planes: [castle(), cemetery(), space(), crimeCity(), cheeseVillage(), neonCity()], hero: wanderer() };
+}
+
+// Junta tudo o que não se mexe em uma ou duas malhas: de centenas de desenhos por quadro para dezenas.
+export function bake(plane) {
+  const { scene, update } = plane;
+  const meshes = [];
+  scene.traverse((node) => { if (node.isMesh) meshes.push(node); });
+  const shown = (node) => { for (let n = node; n; n = n.parent) if (!n.visible) return false; return true; };
+  const state = (mesh) => mesh.matrixWorld.elements.map((value) => value.toFixed(4)).join() + shown(mesh);
+  const sample = (t) => { update(t); scene.updateMatrixWorld(true); };
+  sample(0);
+  const first = new Map(meshes.map((mesh) => [mesh, state(mesh)]));
+  const still = new Set(meshes.filter(({ material: m }) => !m.transparent && !m.wireframe && m.side === T.FrontSide));
+  for (let i = 1; i <= 40; i++) {
+    sample(i * 0.773);
+    for (const mesh of still) if (state(mesh) !== first.get(mesh)) still.delete(mesh);
+  }
+  for (const Material of [T.MeshLambertMaterial, T.MeshBasicMaterial]) {
+    const positions = [];
+    const colors = [];
+    const point = new T.Vector3();
+    for (const mesh of still) {
+      if (!(mesh.material instanceof Material)) continue;
+      const geometry = mesh.geometry.index ? mesh.geometry.toNonIndexed() : mesh.geometry;
+      const source = geometry.attributes.position;
+      const { r, g, b } = mesh.material.color;
+      for (let i = 0; i < source.count; i++) {
+        point.fromBufferAttribute(source, i).applyMatrix4(mesh.matrixWorld);
+        positions.push(point.x, point.y, point.z);
+        colors.push(r, g, b);
+      }
+    }
+    if (!positions.length) continue;
+    const merged = new T.BufferGeometry();
+    merged.setAttribute('position', new T.Float32BufferAttribute(positions, 3));
+    merged.setAttribute('color', new T.Float32BufferAttribute(colors, 3));
+    merged.computeVertexNormals();
+    scene.add(new T.Mesh(merged, new Material({ vertexColors: true, ...(Material === T.MeshLambertMaterial ? { flatShading: true } : { fog: false }) })));
+  }
+  for (const mesh of still) { mesh.removeFromParent(); mesh.geometry.dispose(); }
+}

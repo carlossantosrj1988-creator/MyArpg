@@ -237,3 +237,8 @@ Testado em navegador com toque simulado (dano, morte, três reinícios, joystick
 - TESTE: "+5 de tudo" dá 5 itens e 5 de cada moeda. O drop de teste começa em x50, porque com x10 o Carlos não viu nada cair.
 - `tests/crafting.test.js`. Testado no Chrome, nas duas posições, sem erros.
 
+## 31/12/2026: tela inicial em pixel 3D
+
+- Título "Dimensões & Planos", seis planos vivos, o Errante e a ficha, com sons feitos por código. Ver `Claude/decisoes/12-cenarios-e-visual.md`.
+- Testado no Chrome com toque simulado (800x360 e 360x740), sem erros. Falta ver o desempenho no celular do Carlos.
+

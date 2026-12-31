@@ -1,0 +1,149 @@
+import { buildPlanes, bake } from './planes.js';
+
+const MAX_COLORS = 16;
+const HERO_CELL = { width: 48, height: 60 };
+
+// Passo final do pixel: contorno pela profundidade, poucas cores por plano, trama e recorte inclinado.
+const FRAGMENT = `
+precision highp float;
+uniform sampler2D image; uniform sampler2D depth;
+uniform vec2 atlas; uniform vec2 origin; uniform vec2 cell; uniform float slant; uniform float open; uniform float flash; uniform float hero;
+uniform vec3 colors[${MAX_COLORS}]; uniform int amount;
+float far(vec2 p) {
+  float z = texture2D(depth, (origin + clamp(p, vec2(0.5), cell - 0.5)) / atlas).x * 2.0 - 1.0;
+  return 20.0 / (100.1 - z * 99.9);
+}
+float bayer(vec2 p) {
+  vec2 a = mod(floor(p), 2.0); vec2 b = mod(floor(p / 2.0), 2.0);
+  return ((a.x + a.y * 2.0 - 4.0 * a.x * a.y + 2.0 * a.y) * 4.0 + (b.x + b.y * 2.0 - 4.0 * b.x * b.y + 2.0 * b.y)) / 16.0 - 0.45;
+}
+void main() {
+  vec2 p = gl_FragCoord.xy - origin;
+  vec4 texel = texture2D(image, gl_FragCoord.xy / atlas);
+  float here = far(p);
+  float near = min(min(far(p + vec2(1, 0)), far(p - vec2(1, 0))), min(far(p + vec2(0, 1)), far(p - vec2(0, 1))));
+  if (hero > 0.5) {
+    if (texel.a < 0.5) { if (near < 50.0) gl_FragColor = vec4(colors[0], 1.0); else discard; return; }
+  } else {
+    float left = floor(slant * p.y / cell.y);
+    float right = left + cell.x - slant;
+    if (p.x < left || p.x > right || abs(p.y - cell.y * 0.5) > cell.y * 0.5 * open) discard;
+    if (p.x < left + 1.0 || p.x > right - 1.0 || p.y < 1.0 || p.y > cell.y - 1.0) { gl_FragColor = vec4(0.91, 0.94, 1.0, 1.0); return; }
+  }
+  vec3 color = pow(texel.rgb, vec3(1.0 / 2.2));
+  if (hero < 0.5 && here - near > 0.35 + near * 0.12 && near < 24.0) color *= 0.55;
+  color += bayer(gl_FragCoord.xy) * 0.04;
+  vec3 best = colors[0]; float gap = 9.0;
+  for (int i = 0; i < ${MAX_COLORS}; i++) {
+    if (i >= amount) break;
+    vec3 d = (colors[i] - color) * vec3(0.9, 1.2, 0.75);
+    float g = dot(d, d);
+    if (g < gap) { gap = g; best = colors[i]; }
+  }
+  gl_FragColor = vec4(mix(best, vec3(1.0), flash), 1.0);
+}`;
+
+// Desenha os planos e o herói num só canvas escondido, um ao lado do outro.
+export class PlaneRenderer {
+  static async create() {
+    const three = await import('../vendor/three.js');
+    return new PlaneRenderer(three);
+  }
+
+  constructor(three) {
+    this.three = three;
+    const { planes, hero } = buildPlanes(three);
+    planes.forEach(bake);
+    this.views = [...planes, hero];
+    this.renderer = new three.WebGLRenderer({ alpha: true, antialias: false, powerPreference: 'low-power' });
+    this.renderer.setPixelRatio(1);
+    this.renderer.autoClear = false;
+    this.renderer.outputColorSpace = three.LinearSRGBColorSpace; // quem converte é o passo final
+    this.renderer.setClearColor(0, 0);
+    this.canvas = this.renderer.domElement;
+    this.open = planes.map(() => 0);
+    this.flash = planes.map(() => 0);
+
+    this.uniforms = {
+      image: { value: null }, depth: { value: null }, atlas: { value: new three.Vector2() }, origin: { value: new three.Vector2() },
+      cell: { value: new three.Vector2() }, slant: { value: 0 }, open: { value: 0 }, flash: { value: 0 }, hero: { value: 0 },
+      colors: { value: Array.from({ length: MAX_COLORS }, () => new three.Vector3()) }, amount: { value: 0 }
+    };
+    this.finalScene = new three.Scene();
+    this.finalCamera = new three.OrthographicCamera(-1, 1, 1, -1, 0, 1);
+    this.finalScene.add(new three.Mesh(new three.PlaneGeometry(2, 2), new three.ShaderMaterial({
+      uniforms: this.uniforms, vertexShader: 'void main() { gl_Position = vec4(position.xy, 0.0, 1.0); }', fragmentShader: FRAGMENT, depthTest: false, depthWrite: false
+    })));
+    this.palettes = this.views.map(({ palette }) => palette.map((hex) => new three.Vector3((hex >> 16 & 255) / 255, (hex >> 8 & 255) / 255, (hex & 255) / 255)));
+  }
+
+  resize(width, height, slant) {
+    const { three } = this;
+    this.cell = { width, height, slant };
+    this.cells = this.views.map((view, i) => view.hero
+      ? { x: i * width, y: 0, ...HERO_CELL } : { x: i * width, y: 0, width, height });
+    const total = { width: width * (this.views.length - 1) + HERO_CELL.width, height: Math.max(height, HERO_CELL.height) };
+    this.renderer.setSize(total.width, total.height, false);
+    this.target?.dispose();
+    this.target = new three.WebGLRenderTarget(total.width, total.height, {
+      minFilter: three.NearestFilter, magFilter: three.NearestFilter, depthTexture: new three.DepthTexture(total.width, total.height)
+    });
+    this.uniforms.image.value = this.target.texture;
+    this.uniforms.depth.value = this.target.depthTexture;
+    this.uniforms.atlas.value.set(total.width, total.height);
+    this.views.forEach(({ camera }, i) => {
+      camera.aspect = this.cells[i].width / this.cells[i].height;
+      camera.updateProjectionMatrix();
+    });
+    this.total = total;
+  }
+
+  render(time, pose) {
+    const { renderer, target, uniforms } = this;
+    renderer.setRenderTarget(target);
+    renderer.setScissorTest(true);
+    this.views.forEach((view, i) => {
+      if (!view.hero && !this.open[i]) return;
+      const { x, y, width, height } = this.cells[i];
+      view.update(time, pose);
+      target.viewport.set(x, y, width, height);
+      target.scissor.set(x, y, width, height);
+      target.scissorTest = true;
+      renderer.setRenderTarget(target);
+      renderer.setClearColor(0, 0); // o fundo do plano anterior fica guardado como cor de limpeza
+      renderer.clear();
+      renderer.render(view.scene, view.camera);
+    });
+    renderer.setRenderTarget(null);
+    renderer.setScissor(0, 0, this.total.width, this.total.height);
+    renderer.setClearColor(0, 0);
+    renderer.clear();
+    this.views.forEach((view, i) => {
+      if (!view.hero && !this.open[i]) return;
+      const { x, y, width, height } = this.cells[i];
+      renderer.setViewport(x, y, width, height);
+      renderer.setScissor(x, y, width, height);
+      uniforms.origin.value.set(x, y);
+      uniforms.cell.value.set(width, height);
+      uniforms.slant.value = this.cell.slant;
+      uniforms.open.value = this.open[i] ?? 1;
+      uniforms.flash.value = this.flash[i] ?? 0;
+      uniforms.hero.value = view.hero ? 1 : 0;
+      uniforms.amount.value = this.palettes[i].length;
+      this.palettes[i].forEach((color, n) => uniforms.colors.value[n].copy(color));
+      renderer.render(this.finalScene, this.finalCamera);
+    });
+  }
+
+  // Copia uma célula para outro canvas. O WebGL conta de baixo para cima.
+  copy(context, index, x, y, width, height) {
+    const cell = this.cells[index];
+    context.drawImage(this.canvas, cell.x, this.total.height - cell.height, cell.width, cell.height, x, y, width ?? cell.width, height ?? cell.height);
+  }
+
+  dispose() {
+    this.target?.dispose();
+    this.renderer.dispose();
+    this.renderer.forceContextLoss();
+  }
+}

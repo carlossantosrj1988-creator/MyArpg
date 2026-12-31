@@ -1,0 +1,6 @@
+/* Tela inicial em pixel */
+.title-screen { position: absolute; inset: 0; z-index: 20; overflow: hidden; background: #07041a; cursor: pointer; touch-action: none; -webkit-tap-highlight-color: transparent; outline: none; }
+.title-screen canvas { display: block; image-rendering: pixelated; }
+.title-screen.leaving { background: #fff; pointer-events: none; animation: title-leave .45s ease-out forwards; }
+.title-screen.leaving canvas { visibility: hidden; }
+@keyframes title-leave { to { opacity: 0; } }
