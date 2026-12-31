@@ -51,6 +51,7 @@
 - **[DECIDIDO]** Varinha como no **PoE 1**, com dano de arma e % de dano de magia no implícito. No PoE 2 ela não tem dano, e o suporte que transforma magia em ataque não funcionaria.
 - **[TESTE]** Cajado segue a mesma regra da varinha.
 - Cada tipo tem 5 bases, com o nível para usar 1, 11, 31, 51 e 71.
+- **[DECIDIDO]** Nome de item não leva "elétrico" nem "elétrica", porque lembra o elemento. Katana Elétrica virou **Katana de Neon**, e Canhão Elétrico virou **Canhão de Trilho** (nomes novos do Claude, **[TESTE]**).
 - Não usar nome de brinquedo ou de quarto de criança, para não entregar o segredo da história.
 
 ### Espadas (1 mão)
@@ -62,7 +63,7 @@ Dano, crítico e velocidade **[DECIDIDO]** pelo Carlos. **[DECIDIDO]** Só a Cav
 | Espada Enferrujada | 2–4 | 1% | 1,35 | — | — |
 | Espada de Cavaleiro | 3–7 | 1% | 1,3 | 12 / 12 | +5 a 8 de Vida |
 | Lâmina Serrilhada | 8–15 | 1% | 1,3 | 30 / 30 | — |
-| Katana Elétrica | 14–25 | 2,5% | 1,5 | 50 / 50 | +1 de bônus de crítico (x2 vira x3) |
+| Katana de Neon | 14–25 | 2,5% | 1,5 | 50 / 50 | +1 de bônus de crítico (x2 vira x3) |
 | Sabre de Plasma | 24–40 | 2% | 1,4 | 75 / 75 | — |
 
 - Enferrujada: "Já foi de alguém. Esse alguém também achou que ia dar certo."
@@ -136,15 +137,15 @@ Dano, crítico e velocidade **[DECIDIDO]** pelo Carlos. **[DECIDIDO]** Só a Cav
 
 ### Rifles (2 mãos, projétil)
 
-**[DECIDIDO]** Aprovados pelo Carlos. "Rifle de Assalto" virou "Rifle de Precisão", porque atira devagar.
+**[DECIDIDO]** Números e implícitos do Carlos. "Rifle de Assalto" virou "Rifle de Precisão", porque atira devagar.
 
-| Base | Dano | Crítico | Por seg. |
-|---|---:|---:|---:|
-| Espingarda | 4–10 | 2% | 0,8 |
-| Rifle de Caça | 6–15 | 2% | 0,8 |
-| Rifle de Precisão | 14–36 | 2% | 0,8 |
-| Canhão Elétrico | 28–67 | 2,5% | 0,8 |
-| Rifle a Laser | 42–103 | 2,5% | 0,8 |
+| Base | Dano | Crítico | Por seg. | Implícito |
+|---|---:|---:|---:|---|
+| Espingarda | 4–10 | 2% | 0,8 | — |
+| Rifle de Caça | 6–15 | 2% | 0,8 | +10% de dano global |
+| Rifle de Precisão | 14–36 | 2% | 0,8 | — |
+| Canhão de Trilho | 28–67 | 2,5% | 0,8 | perfura 1 inimigo |
+| Rifle a Laser | 42–103 | 2,5% | 0,8 | — |
 
 ## Famílias de armadura
 

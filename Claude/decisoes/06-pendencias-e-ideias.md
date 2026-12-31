@@ -11,7 +11,7 @@ Não inventar resposta para nada desta lista. Perguntar ao Carlos, uma coisa por
 | Comum pode soltar zero na fase 40? | 4 |
 | Quantidade aumenta também a chance de o comum soltar? | 4 |
 | Chance de cada raridade (Normal, Mágico, Raro, Único) | 4 |
-| Implícitos das armas, e os números das 6 famílias de armadura | 4 |
+| Números das 6 famílias de armadura | 4 |
 | Lista de amuletos e cintos, e o Moonstone Ring | 4 |
 | Lista de afixos, com pesos e valores | 4 |
 | Tamanho da mochila | 4 |
