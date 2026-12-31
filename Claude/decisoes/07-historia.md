@@ -78,3 +78,17 @@
 
 - **[PENDENTE]** O texto ou a tela de quem zera a fase 40, sem entregar o segredo.
 - **[PENDENTE]** Se as fases são "contratos", como no Heist do PoE, ou só lugares onde ele caiu.
+
+## Itens fora de contexto
+
+- **[DECIDIDO]** Ideia do Carlos: cada tier de item (níveis 1, 11, 31, 51 e 71) tem pelo menos um item que destoa do mundo: um brinquedo, ou algo real que a criança lembra.
+- O texto do item trata aquilo como normal. Nunca explica, porque nada no jogo revela a história.
+- **[TESTE]** Proposta do Claude, a trocar por bases que já existem:
+
+| Nível | Item | Tipo | Texto |
+|---:|---|---|---|
+| 1 | Graveto (já existe) | Varinha | "Já foi espada, cavalo e foguete. Hoje é varinha." |
+| 11 | Panela da Vó | Elmo | "Ainda cheira a feijão." |
+| 31 | Pistola de Água | Pistola | "Ninguém sabe o que tem dentro. Água não é." |
+| 51 | Controle Remoto (aprovado) | Cetro | "Falta a tampinha da pilha. Funciona mesmo assim." |
+| 71 | Cobertor | Peitoral | "Nada passa por ele. Todo mundo sabe disso." |
