@@ -1,3 +1,4 @@
+import { getPlace } from '../config/stages.js';
 import { MAP } from '../config/constants.js';
 import { Player } from '../entities/Player.js';
 import { createMap } from '../systems/MapSystem.js';
@@ -20,14 +21,12 @@ import { CurrencySystem } from '../systems/CurrencySystem.js';
 import { DropGenerator } from '../systems/DropGenerator.js';
 import { GroundItemSystem } from '../systems/GroundItemSystem.js';
 import { AttackSystem } from '../systems/AttackSystem.js';
-import { STARTER_WEAPON } from '../config/attack.js';
-import { generateItem } from '../items/generateItem.js';
 import { CombatEffects } from '../ui/CombatEffects.js';
 import { ExperienceSystem } from '../systems/ExperienceSystem.js';
 import { EXPERIENCE_CONFIG } from '../config/experience.js';
 import { getMonsterExperience } from '../config/monsterExperience.js';
 import { MobilityEffects } from '../ui/MobilityEffects.js';
-import { captureHero, restoreHero, restoreResources } from '../systems/heroState.js';
+import { captureHero, restoreHero, restoreResources, giveStarter } from '../systems/heroState.js';
 import { showExperienceGain, showLevelUp } from '../ui/ExperienceEffects.js';
 
 const AUTOSAVE = 5000;
@@ -81,11 +80,7 @@ export class GameScene extends Phaser.Scene {
     this.loaded = false; // só grava depois de ler tudo, árvore inclusive
     this.sinceSave = 0;
     if (this.slot?.hero) restoreHero(this, this.slot.hero);
-    else {
-      const weapon = generateItem({ monsterLevel: 1, force: { baseId: STARTER_WEAPON, rarity: 'normal' } });
-      this.inventory.add(weapon);
-      this.equipment.equip(weapon);
-    }
+    else giveStarter(this);
     this.attacks = new AttackSystem({ stats: this.player.stats, equipment: this.equipment });
     this.combatEffects = new CombatEffects(this);
 
@@ -99,6 +94,12 @@ export class GameScene extends Phaser.Scene {
       this, this.player, walls, this.characterAnimations, this.enemyMovement,
       (enemy) => this.onEnemyKilled(enemy)
     );
+    // As fases ainda usam todas a arena; o que muda é o nível dos monstros
+    const stage = this.registry.get('stage');
+    if (stage) {
+      this.enemySystem.setLevel(stage.level);
+      this.save?.update(this.registry.get('slot'), { place: getPlace(stage.phase, stage.hard).name });
+    }
 
     this.combatSystem = new CombatSystem(this, this.enemySystem, walls, {
       effects: this.combatEffects, onHit: () => this.recover('OnHit')
@@ -216,6 +217,14 @@ export class GameScene extends Phaser.Scene {
     this.mobility.setLevel(result.level);
     showLevelUp(this, this.player);
     this.events.emit('level-up', result.level);
+  }
+
+  // Enquanto a fase não tem fim, dá para sair quando quiser (teste)
+  backToCamp() {
+    this.saveNow();
+    this.scene.stop('GameOver');
+    this.scene.stop('UI');
+    this.scene.start('Camp');
   }
 
   gameOver() {

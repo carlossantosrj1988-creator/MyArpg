@@ -49,6 +49,7 @@ export class AttackSystem {
       (mode === 'melee' ? sum('meleeDamage') : sum('projectileDamage'));
     const levels = spell ? sum('spellSkillLevel') : sum(mode === 'melee' ? 'meleeSkillLevel' : 'projectileSkillLevel');
     const damage = {};
+    const steps = { base: 0, flat: 0 }; // média, para o painel mostrar a conta
     for (const type of TYPES) {
       const increased = shared + sum(`${type}DamagePercent`) +
         (!spell && ELEMENTS.includes(type) ? sum('attackElementalDamage') : 0);
@@ -58,6 +59,10 @@ export class AttackSystem {
         ((own[type]?.[i] ?? 0) + sum(`${spell ? 'spell' : 'attack'}${cap(type)}Damage${end}`)) *
         percent(increased) * percent(level * MORE_PER_SKILL_LEVEL));
       if (range[1] > 0) damage[type] = range;
+      for (const [i, end] of ['Min', 'Max'].entries()) {
+        steps.base += (own[type]?.[i] ?? 0) / 2;
+        steps.flat += sum(`${spell ? 'spell' : 'attack'}${cap(type)}Damage${end}`) / 2;
+      }
     }
 
     const criticalIncrease = sum('criticalChance') + (spell ? sum('spellCriticalChance') : 0);
@@ -75,8 +80,13 @@ export class AttackSystem {
       ...DELIVERY[mode]
     };
     if (attack.speed) attack.speed *= percent(sum('projectileSpeed'));
-    attack.average = Object.values(damage).reduce((total, [min, max]) => total + (min + max) / 2, 0) *
-      (1 + attack.criticalChance / 100 * (attack.criticalMultiplier - 1)) * percent(attack.doubleChance);
+    const hit = Object.values(damage).reduce((total, [min, max]) => total + (min + max) / 2, 0);
+    steps.level = percent((levels + (spell ? sum('fireSpellLevel') : 0)) * MORE_PER_SKILL_LEVEL);
+    steps.increased = steps.base + steps.flat > 0 ? hit / (steps.base + steps.flat) / steps.level : 1;
+    steps.critical = 1 + attack.criticalChance / 100 * (attack.criticalMultiplier - 1);
+    steps.double = percent(attack.doubleChance);
+    attack.steps = steps;
+    attack.average = hit * steps.critical * steps.double;
     return attack;
   }
 

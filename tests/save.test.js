@@ -106,3 +106,34 @@ test('nó que saiu da árvore devolve o ponto e não deixa outro solto', () => {
   tree.load([...entries, ['nao-existe', -1]]);
   assert.equal(tree.used, 0);
 });
+
+test('baú: guarda, pega e respeita a mochila cheia', async () => {
+  const { StashSystem } = await import('../src/systems/StashSystem.js');
+  const save = new SaveSystem(storage());
+  const inventory = new InventorySystem({});
+  const stash = new StashSystem({ items: save.data.chest, inventory });
+  const item = generateItem({ monsterLevel: 5 });
+  inventory.add(item);
+  assert.equal(stash.store(item), true);
+  assert.deepEqual([inventory.items.length, save.data.chest.length], [0, 1]);
+  while (inventory.free) inventory.add(generateItem({ monsterLevel: 5 }));
+  assert.equal(stash.take(item), false);
+  assert.equal(save.data.chest.length, 1);
+  inventory.items.pop();
+  assert.equal(stash.take(item), true);
+  assert.equal(save.data.chest.length, 0);
+});
+
+test('a conta mostrada bate com o dano por segundo', async () => {
+  const { AttackSystem } = await import('../src/systems/AttackSystem.js');
+  const { giveStarter } = await import('../src/systems/heroState.js');
+  const game = makeGame();
+  giveStarter(game);
+  const { stats } = game.player;
+  for (const [stat, value] of [['globalDamage', 30], ['attackFireDamageMin', 3], ['attackFireDamageMax', 9], ['fireDamagePercent', 20], ['projectileSkillLevel', 2], ['criticalChance', 50]]) stats.addModifier({ stat, kind: 'flat', value });
+  const attacks = new AttackSystem({ stats, equipment: game.equipment });
+  const [attack] = attacks.getAttacks();
+  const { base, flat, increased, level, critical, double } = attack.steps;
+  assert.equal(flat, 6);
+  assert.ok(Math.abs((base + flat) * increased * level * critical * double * attack.rate - attacks.getDps()) < 1e-9);
+});

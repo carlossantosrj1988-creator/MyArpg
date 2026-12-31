@@ -35,7 +35,15 @@
    - **[TESTE]** Tocar numa habilidade faz o personagem usá-la embaixo. Descrição curta, por causa do tamanho da tela.
 4. **Base.** **[DECIDIDO]** Tela de gerenciamento como a do Darkest Dungeon: imagem parada, e cada ponto tocado abre uma coisa.
    - Pontos: baú, personagem (equipamentos e inventário), habilidades e suportes, árvore de passivas, oficina (craft e combinar pedras) e saída para as fases.
+   - **[DECIDIDO]** O Carlos pediu quatro coisas ali: craftar, ver o DPS com as contas, equipar e escolher a fase. O personagem da cena é o Errante, por enquanto.
+   - **[TESTE]** Visual: uma ilha solta entre os planos, com o Errante na fogueira. Portal = fases, árvore de luz = passivas, bigorna = oficina, manequim = equipar, baú = baú, boneco de treino = DPS. O objeto reage ao toque antes de abrir.
+   - Habilidades e suportes ainda não têm lugar na base: entram quando existirem. Na base a vida e a mana enchem.
+   - A regra "identificar, equipar e craftar só na base" está valendo. Para testar, a partida tem um botão BASE que sai na hora.
+   - O baú guarda equipamentos. **[PENDENTE]** Se moedas e pedras também vão para o baú, porque quem morre perde o que carregava.
+   - No código: `src/scenes/CampScene.js`, `src/title/CampScreen.js`, `src/systems/StashSystem.js`.
 5. **Escolha da fase:** modo, fase, dificuldade e pedra (ver parte 3).
+   - **[TESTE]** Tela pronta: 40 fases, Normal e Difícil, 1 a 3 abertas. TEMPO, CHEFE e INFINITO aparecem fechados. O botão TESTE abre todas. Todas as fases ainda usam a mesma arena; só muda o nível dos monstros.
+   - **[TESTE]** A fase 1 ficou com a Vila de Orvalho. No código: `src/title/StageScreen.js` e `src/config/stages.js`.
 6. **Partida**, e volta para a base com o que conseguiu.
 
 ## O que se faz em cada lugar

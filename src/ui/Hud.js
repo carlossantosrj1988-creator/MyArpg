@@ -12,6 +12,7 @@ const ICONS = {
   roll: icon('<path d="M20 12a8 8 0 1 1-3-6.2M20 3v4h-4"/><circle cx="12" cy="12" r="2"/>'),
   teleport: icon('<path d="M13 2L5 13h6l-1 9 9-12h-6z"/>'),
   sprint: icon('<circle cx="14" cy="4.5" r="2"/><path d="M7 10l5-2 3 4 4 1M12 8l-2 6 4 3-1 5M10 14l-2 4H4"/>'),
+  leave: icon('<path d="M3 11l9-8 9 8M6 9v11h12V9M10 20v-6h4v6"/>'),
   lock: icon('<path d="M5 11h14v10H5zM8 11V8a4 4 0 0 1 8 0v3"/>')
 };
 
@@ -37,7 +38,7 @@ const show = (value) => (Math.floor(value * 10 + 1e-6) / 10).toLocaleString('pt-
 const setText = (element, text) => { if (element.textContent !== text) element.textContent = text; };
 
 export class Hud {
-  // actions: { status, items, passives, chooseMobility, useMobility, pickUp }
+  // actions: { status, items, passives, chooseMobility, useMobility, pickUp, leave }
   constructor(scene, game, passiveTree, actions) {
     this.stats = game.player.stats;
     this.experience = game.experience;
@@ -61,6 +62,7 @@ export class Hud {
         <button type="button" data-action="status">${ICONS.status}STATUS</button>
         <button type="button" data-action="items">${ICONS.items}ITENS<span class="hud-bag"></span></button>
         <button type="button" data-action="passives">${ICONS.passives}PASSIVAS<span class="hud-points" hidden></span></button>
+        <button type="button" data-action="leave">${ICONS.leave}BASE</button>
       </nav>
       <div class="hud-levelup"></div>
       <button type="button" class="hud-move" data-action="move"><span class="hud-move-icon"></span><b></b></button>
@@ -95,6 +97,7 @@ export class Hud {
     this.bind(find('[data-action=status]'), 'pointerup', actions.status);
     this.bind(find('[data-action=passives]'), 'pointerup', actions.passives);
     this.bind(find('[data-action=items]'), 'pointerup', actions.items);
+    this.bind(find('[data-action=leave]'), 'pointerup', actions.leave);
     // Usar é ao encostar (reação rápida); escolher é ao soltar, como os menus.
     // "pressed" evita que o toque que confirma a escolha já gaste o movimento.
     let pressed = false;

@@ -1,6 +1,6 @@
 import { CHARACTERS } from '../config/characters.js';
 import { PlaneRenderer } from './PlaneRenderer.js';
-import { PixelScreen, OFF, ON, inside } from './PixelScreen.js';
+import { PixelScreen, OFF, ON, inside, wrap } from './PixelScreen.js';
 import { SkillDemo } from './skillDemo.js';
 import { ArcadeSound } from './arcadeSound.js';
 import { textWidth } from './pixelFont.js';
@@ -17,12 +17,6 @@ const ICONS = {
   meteor: ['#...#.......', '.#...#......', '..#...#.....', '#..#.####...', '.#..######..', '..#.#######.', '....#######.', '....#######.', '.....#####..', '......###...'],
   rift: ['.....##.....', '....#..#....', '...#.##.#...', '..#.####.#..', '.#..####..#.', '.#..####..#.', '..#.####.#..', '...#.##.#...', '....#..#....', '.....##.....']
 };
-
-const wrap = (text, columns) => text.split(' ').reduce((lines, word) => {
-  if (`${lines.at(-1)} ${word}`.trim().length <= columns) lines.push(`${lines.pop()} ${word}`.trim());
-  else lines.push(word);
-  return lines;
-}, ['']);
 
 // Seleção de personagem: em cima quem ele é e o que faz; embaixo, ele ao vivo no plano dele.
 export class CharacterScreen extends PixelScreen {

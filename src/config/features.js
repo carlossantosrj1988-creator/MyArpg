@@ -9,7 +9,7 @@ export const SYSTEM_FEATURES = Object.freeze({
   PhaseStoneSystem: false,
   SupportSystem: false,
   InventorySystem: true,
-  StashSystem: false,
+  StashSystem: true,
   ExperienceSystem: true,
   StageProgressionSystem: false,
   GameModeSystem: false,

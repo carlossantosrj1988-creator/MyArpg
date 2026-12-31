@@ -8,7 +8,7 @@ import { itemIcon, slotIcon, heroArt, currencyIcon } from './itemArt.js';
 
 // Tela Itens: mochila de um lado, personagem no meio e equipamento do outro.
 // Tocar num item troca o personagem pela descrição dele.
-const TEST_LEVELS = [1, 15, 35, 55, 75, 100];
+const TITLES = { equip: 'EQUIPAR', craft: 'OFICINA', chest: 'BAÚ', stage: 'ITENS' };
 const TEST_DROPS = [1, 10, 50];
 const DAMAGE_NAMES = { physical: 'físico', fire: 'de fogo', cold: 'de gelo', lightning: 'de raio', chaos: 'de caos' };
 const DEFENCE_NAMES = { defense: 'Defesa', evasion: 'Evasão', shield: 'Escudo' };
@@ -37,8 +37,11 @@ function statLines(item) {
 }
 
 export class ItemsPanel {
-  constructor(scene, game, onClose) {
+  // stash: só na base. Sem ele (dentro da fase), dá para olhar e jogar fora, e mais nada.
+  constructor(scene, game, onClose, { stash = null } = {}) {
     this.game = game;
+    this.stash = stash;
+    this.mode = stash ? 'equip' : 'stage';
     this.inventory = game.inventory;
     this.equipment = game.equipment;
     this.onClose = onClose;
@@ -46,7 +49,6 @@ export class ItemsPanel {
     this.selected = null;
     this.message = '';
     this.crafting = null; // id da moeda escolhida, ou '' com a bancada aberta e nada escolhido
-    this.testLevel = 0;
 
     this.root = document.createElement('div');
     this.root.className = 'items-panel';
@@ -55,8 +57,10 @@ export class ItemsPanel {
       <header><h2>ITENS</h2><p></p><button type="button" class="st-close" data-do="close" aria-label="Fechar">✕</button></header>
       <section class="it-side it-bag"><div class="it-tabs"><button type="button" data-do="tab" data-slot="items">MOCHILA <b></b></button><button type="button" data-do="tab" data-slot="currency">MOEDAS</button></div><div class="it-scroll"></div></section>
       <section class="it-stage"></section>
-      <section class="it-side it-gear"><h3>EQUIPADO</h3><div class="it-scroll"></div></section>`;
+      <section class="it-side it-gear"><h3></h3><div class="it-scroll"></div></section>`;
     const find = (selector) => this.root.querySelector(selector);
+    this.title = find('header h2');
+    this.sideTitle = find('.it-gear h3');
     this.note = find('header p');
     this.count = find('.it-tabs b');
     this.tabs = [...this.root.querySelectorAll('.it-tabs button')];
@@ -85,6 +89,9 @@ export class ItemsPanel {
     if (action === 'close') return this.hide();
     if (action === 'bag') this.select(this.inventory.items[index]);
     if (action === 'gear') this.select(this.equipment.slots[slot]);
+    if (action === 'stash') this.select(this.stash.items[index]);
+    if (action === 'store') { this.stash.store(item); this.select(null); }
+    if (action === 'take') { if (this.stash.take(item)) this.select(null); else this.message = 'Mochila cheia.'; }
     if (action === 'back') this.select(null);
     if (action === 'tab') { this.tab = slot; this.select(null); this.bag.scrollTop = 0; }
     if (action === 'currency') this.select(this.shown[index]);
@@ -97,8 +104,6 @@ export class ItemsPanel {
     if (action === 'discard') {
       if (wasConfirming) { this.inventory.remove(item); this.select(null); } else this.confirming = true;
     }
-    if (action === 'level') this.testLevel = (this.testLevel + 1) % TEST_LEVELS.length;
-    if (action === 'level') this.game.enemySystem.setLevel(this.getTestLevel());
     if (action === 'drops') this.game.dropMultiplier = TEST_DROPS[(TEST_DROPS.indexOf(this.game.dropMultiplier) + 1) % TEST_DROPS.length];
     if (action === 'give') this.give(Number(index));
     this.render();
@@ -107,14 +112,17 @@ export class ItemsPanel {
   // Tocar de novo no mesmo item fecha a descrição.
   select(item) {
     this.selected = item === this.selected ? null : item ?? null;
-    if (!this.selected) this.crafting = null;
+    // Na oficina, tocar no item já abre as moedas
+    const bench = this.mode === 'craft' && this.selected && !this.selected.kind && this.selected.identified;
+    this.crafting = bench ? this.crafting ?? '' : this.selected ? this.crafting : null;
+    if (this.selected?.kind || (this.selected && !this.selected.identified)) this.crafting = null;
     this.stage.scrollTop = 0;
   }
 
   report({ ok, reason }) { if (!ok) this.message = reason; }
 
-  // Só para teste: vale para os itens dados e para os monstros da arena.
-  getTestLevel() { return TEST_LEVELS[this.testLevel]; }
+  // Só para teste: os itens dados seguem o nível da fase
+  getTestLevel() { return this.game.enemySystem.level; }
 
   useCoin(item) {
     const coin = { kind: 'currency', id: this.crafting };
@@ -177,6 +185,12 @@ export class ItemsPanel {
     }).join('');
   }
 
+  buildStash() {
+    if (!this.stash.items.length) return '<p class="it-none">Vazio. Toque num item da mochila e em GUARDAR.</p>';
+    return this.stash.items.map((item, index) =>
+      this.tile(item, `data-do="stash" data-index="${index}"`, `<span><small>${ITEM_TYPE_NAMES[getItemBase(item).item]}</small>${getItemName(item)}</span>`)).join('');
+  }
+
   buildHero() {
     const { slots } = this.equipment;
     const shape = (slot) => slots[slot] && getItemBase(slots[slot]).item;
@@ -186,11 +200,10 @@ export class ItemsPanel {
       ['DEFESA', `${show(stats.values.effectiveDefense)}%`], ['EVASÃO', `${show(stats.values.effectiveEvasion)}%`]];
     return `<div class="it-hero">${heroArt(shape('hand1'), shape('hand2'))}<p>NÍVEL <b>${stats.level}</b></p>
         <dl>${numbers.map(([name, value]) => `<div><dt>${name}</dt><dd>${value}</dd></div>`).join('')}</dl></div>
-      <div class="it-actions test"><small>TESTE</small>
-        <button type="button" data-do="level">Arena nv ${this.getTestLevel()}</button>
+      ${this.stash ? '' : `<div class="it-actions test"><small>TESTE</small>
         <button type="button" data-do="drops">Drop x${this.game.dropMultiplier}</button>
         <button type="button" data-do="give" data-index="5">+5 de tudo</button>
-      </div>`;
+      </div>`}`;
   }
 
   buildCard(item) {
@@ -216,6 +229,10 @@ export class ItemsPanel {
         : '<button type="button" class="main" data-do="identify">IDENTIFICAR</button>';
       actions = `${equip}${bench}<button type="button" class="danger" data-do="discard">${this.confirming ? 'CONFIRMA?' : 'JOGAR FORA'}</button>`;
     }
+    const discard = `<button type="button" class="danger" data-do="discard">${this.confirming ? 'CONFIRMA?' : 'JOGAR FORA'}</button>`;
+    if (!this.stash) actions = slot ? '<small>Só dá para trocar na base</small>' : `<small>Identificar e equipar, só na base</small>${discard}`;
+    else if (this.stash.has(item)) actions = '<button type="button" class="main" data-do="take">PEGAR</button>';
+    else if (this.mode === 'chest' && !slot) actions = `<button type="button" class="main" data-do="store">GUARDAR</button>${discard}`;
     if (this.crafting !== null) actions = this.buildBench(item);
     const flash = this.flash ? 'flash' : '';
     this.flash = false;
@@ -257,7 +274,9 @@ export class ItemsPanel {
     for (const tab of this.tabs) tab.classList.toggle('on', tab.dataset.slot === this.tab);
     this.bag.classList.toggle('coins', this.tab === 'currency');
     this.bag.innerHTML = this.tab === 'currency' ? this.buildCurrency() : this.buildBag();
-    this.gear.innerHTML = this.buildGear();
+    this.title.textContent = TITLES[this.mode];
+    this.sideTitle.textContent = this.mode === 'chest' ? `BAÚ  ${this.stash.items.length}` : 'EQUIPADO';
+    this.gear.innerHTML = this.mode === 'chest' ? this.buildStash() : this.buildGear();
     const scrolled = [this.stage.querySelector('.it-coins')?.scrollLeft ?? 0, this.stage.querySelector('.it-card')?.scrollTop ?? 0];
     this.stage.innerHTML = !this.selected ? this.buildHero()
       : this.selected.kind ? this.buildCoinCard(this.selected) : this.buildCard(this.selected);
@@ -271,7 +290,9 @@ export class ItemsPanel {
     }
   }
 
-  show() {
+  show(mode) {
+    if (mode) this.mode = mode;
+    this.tab = 'items';
     this.visible = true;
     this.root.hidden = false;
     this.selected = null;

@@ -112,7 +112,23 @@ export class StatusPanel {
         row('Dano crítico', `x${attack.criticalMultiplier}`) +
         (attack.doubleChance ? row('Chance de dano dobrado', `${attack.doubleChance}%`) : '') +
         (attack.mode === 'melee' ? '' : row('Projéteis', attack.projectiles)) +
-        (attack.spell ? '<p>Magia de teste: usa o próprio dano, e não o da arma.</p>' : ''))).join('');
+        (attack.spell ? '<p>Magia de teste: usa o próprio dano, e não o da arma.</p>' : '')) + this.buildSteps(attack)).join('');
+  }
+
+  // A mesma conta do jogo, passo a passo
+  buildSteps(attack) {
+    const { base, flat, increased, level, critical, double } = attack.steps;
+    const times = (value) => `× ${number(value, 2)}`;
+    return card('COMO A CONTA É FEITA',
+      row(attack.spell ? 'Dano da magia (média)' : 'Dano da arma (média)', number(base)) +
+      row('Dano fixo dos itens', `+ ${number(flat)}`) +
+      row('Aumentos em %', times(increased)) +
+      row('Nível da habilidade', times(level)) +
+      row('Crítico', times(critical)) +
+      row('Dano dobrado', times(double)) +
+      row('Dano por golpe', `= ${number(attack.average)}`, 'big') +
+      row(attack.spell ? 'Magias por segundo' : 'Golpes por segundo', times(attack.rate)) +
+      row('Dano por segundo', `= ${number(attack.average * attack.rate)}`, 'big'));
   }
 
   buildDefense() {
@@ -171,8 +187,9 @@ export class StatusPanel {
     this.body.innerHTML = html;
   }
 
-  show() {
+  show(tab) {
     if (this.visible) return;
+    if (tab) this.activeTab = tab;
     this.visible = true;
     this.root.hidden = false;
     this.body.scrollTop = 0;

@@ -258,3 +258,10 @@ Testado em navegador com toque simulado (dano, morte, três reinícios, joystick
 
 - Tela pronta para o Carlos avaliar. `src/title/PixelScreen.js` virou a base comum das telas em pixel (save e seleção). O herói é desenhado uma vez por pose com `PlaneRenderer.heroSheet`.
 - Testado no Chrome nas duas posições: as 5 habilidades, trocar de personagem, sombra que não entra e JOGAR, sem erros. Falta ver o desempenho no celular dele.
+
+## 31/12/2026: base e escolha de fase
+
+- O caminho do jogo agora é: título, save, personagem, base, fase, base. Morrer na arena oferece voltar à base ou tentar de novo.
+- O painel de Status mostra a conta do DPS passo a passo (`attack.steps`), com teste que confere o resultado.
+- Sumiu o botão "Arena nv" da tela Itens: o nível vem da fase escolhida.
+- Testado no Chrome nas duas posições: todos os pontos, guardar e pegar do baú, oficina, entrar na fase, voltar e girar o celular, sem erros.

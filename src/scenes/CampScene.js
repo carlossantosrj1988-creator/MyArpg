@@ -1,0 +1,101 @@
+import { CHARACTERS } from '../config/characters.js';
+import { PlayerStats } from '../entities/PlayerStats.js';
+import { ExperienceSystem } from '../systems/ExperienceSystem.js';
+import { EXPERIENCE_CONFIG } from '../config/experience.js';
+import { InventorySystem } from '../systems/InventorySystem.js';
+import { EquipmentSystem } from '../systems/EquipmentSystem.js';
+import { CurrencySystem } from '../systems/CurrencySystem.js';
+import { MobilitySystem } from '../systems/MobilitySystem.js';
+import { AttackSystem } from '../systems/AttackSystem.js';
+import { StashSystem } from '../systems/StashSystem.js';
+import { captureHero, restoreHero, restoreResources, giveStarter } from '../systems/heroState.js';
+import { StatusPanel } from '../ui/StatusPanel.js';
+import { ItemsPanel } from '../ui/ItemsPanel.js';
+import { PassiveTreePanel } from '../ui/PassiveTreePanel.js';
+import { CampScreen } from '../title/CampScreen.js';
+import { StageScreen } from '../title/StageScreen.js';
+
+// A base. Monta o personagem sem luta nenhuma e usa os mesmos painéis da partida.
+export class CampScene extends Phaser.Scene {
+  constructor() { super('Camp'); }
+
+  create() {
+    this.save = this.registry.get('save');
+    this.index = this.registry.get('slot');
+    this.slot = this.save.slots[this.index];
+
+    const player = { stats: new PlayerStats() };
+    const inventory = new InventorySystem(this);
+    const equipment = new EquipmentSystem({ inventory, stats: player.stats });
+    this.hero = {
+      player, inventory, equipment,
+      experience: new ExperienceSystem({ level: 1 }), currency: new CurrencySystem(this),
+      mobility: new MobilitySystem(player), attacks: new AttackSystem({ stats: player.stats, equipment })
+    };
+    this.hero.experience.setEnabled(EXPERIENCE_CONFIG.enabled);
+
+    const closed = () => { this.saveNow(); this.camp.busy = false; };
+    this.tree = new PassiveTreePanel(this, closed, player);
+    this.tree.currency = this.hero.currency;
+    this.tree.onChange = () => equipment.refresh();
+    if (this.slot.hero) {
+      restoreHero(this.hero, this.slot.hero);
+      this.tree.load(this.slot.hero.tree);
+    } else giveStarter(this.hero);
+    equipment.refresh();
+    restoreResources(this.hero, {}); // na base ele descansa: vida e mana cheias
+
+    this.stash = new StashSystem({ items: this.save.data.chest, inventory });
+    this.status = new StatusPanel(this, this.hero, closed);
+    this.items = new ItemsPanel(this, this.hero, closed, { stash: this.stash });
+
+    const { name } = CHARACTERS.find(({ id }) => id === this.slot.character) ?? CHARACTERS[0];
+    this.camp = new CampScreen({
+      info: () => ({ name, level: this.hero.experience.level, points: this.tree.freePoints() }),
+      onOpen: (spot) => this.open(spot),
+      onExit: () => { this.saveNow(); this.scene.start('Menu', { skipTitle: true }); }
+    });
+    const save = () => this.saveNow();
+    const hidden = () => { if (document.hidden) save(); };
+    document.addEventListener('visibilitychange', hidden);
+    window.addEventListener('pagehide', save);
+    this.events.once('shutdown', () => {
+      document.removeEventListener('visibilitychange', hidden);
+      window.removeEventListener('pagehide', save);
+      this.camp.close();
+    });
+    this.save.update(this.index, { place: 'BASE' });
+    this.saveNow();
+  }
+
+  open(spot) {
+    this.camp.busy = true;
+    if (spot === 'portal') this.openStages();
+    if (spot === 'tree') this.tree.show();
+    if (spot === 'dummy') this.status.show('offense');
+    const mode = { forge: 'craft', rack: 'equip', chest: 'chest' }[spot];
+    if (mode) this.items.show(mode);
+  }
+
+  openStages() {
+    this.stages = new StageScreen({
+      last: this.registry.get('stage') ?? null,
+      onBack: () => { this.camp.busy = false; },
+      onEnter: (stage) => {
+        this.saveNow();
+        this.registry.set('stage', stage);
+        this.scene.start('Game');
+      }
+    });
+  }
+
+  saveNow() {
+    const hero = captureHero(this.hero, this.tree.tree);
+    this.save.update(this.index, { hero, level: hero.level });
+  }
+
+  update() {
+    this.status.update();
+    this.tree.update();
+  }
+}

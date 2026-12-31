@@ -1,4 +1,4 @@
-import { buildPlanes, buildHero, buildScenery, bake } from './planes.js';
+import { buildPlanes, buildHero, buildScenery, buildCamp, bake } from './planes.js';
 
 const MAX_COLORS = 16;
 const HERO_CELL = { width: 48, height: 60 };
@@ -82,6 +82,22 @@ export class PlaneRenderer {
   static async scenery() {
     const three = await import('../vendor/three.js');
     return new PlaneRenderer(three, { planes: buildScenery(three), hero: null });
+  }
+
+  static async camp(wide) {
+    const three = await import('../vendor/three.js');
+    const painter = new PlaneRenderer(three, { planes: [buildCamp(three, wide)], hero: null });
+    painter.open = [1];
+    return painter;
+  }
+
+  // Onde um ponto do mundo cai dentro da célula, em pixels e de cima para baixo
+  project(index, x, y, z) {
+    const { camera } = this.views[index];
+    const { width, height } = this.cells[index];
+    camera.updateMatrixWorld();
+    const point = new this.three.Vector3(x, y, z).project(camera);
+    return { x: (point.x + 1) / 2 * width, y: (1 - point.y) / 2 * height };
   }
 
   constructor(three, { planes, hero, heroCell = HERO_CELL } = buildPlanes(three)) {

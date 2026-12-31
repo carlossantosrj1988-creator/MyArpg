@@ -8,6 +8,13 @@ const FRAME = 1000 / 20;
 // O dedo é maior que o botão: slack dá folga nos pequenos
 export const inside = (x, y, box, slack = 0) => x >= box.x - slack && x <= box.x + box.w + slack && y >= box.y - slack && y <= box.y + box.h + slack;
 
+// Quebra o texto em linhas de até tantas letras
+export const wrap = (text, columns) => text.split(' ').reduce((lines, word) => {
+  if (`${lines.at(-1)} ${word}`.trim().length <= columns) lines.push(`${lines.pop()} ${word}`.trim());
+  else lines.push(word);
+  return lines;
+}, ['']);
+
 // Base das telas em pixel: canvas de baixa resolução esticado, 20 quadros por segundo, toque e teclado.
 // Quem herda faz arrange(largura, altura, deitado), touch(x, y), key(tecla) e draw(segundos).
 export class PixelScreen {

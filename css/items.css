@@ -176,3 +176,4 @@
   .it-bag .it-scroll.coins { flex: 1; overflow-y: auto; max-height: 218px; }
   .crafting .it-gear { display: none; }
 }
+.it-actions > small { align-self: center; color: #aeb8e2; font-weight: 700; }

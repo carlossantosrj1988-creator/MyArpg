@@ -3,7 +3,7 @@ import { SaveScreen } from '../title/SaveScreen.js';
 import { CharacterScreen } from '../title/CharacterScreen.js';
 import { SaveSystem } from '../systems/SaveSystem.js';
 
-// Tela inicial, tela de save e seleção de personagem, que vivem em src/title. Depois delas, a arena.
+// Tela inicial, tela de save e seleção de personagem, que vivem em src/title. Depois delas, a base.
 export class MenuScene extends Phaser.Scene {
   constructor() {
     super('Menu');
@@ -36,6 +36,6 @@ export class MenuScene extends Phaser.Scene {
 
   enter(slot) {
     this.registry.set('slot', slot);
-    this.scene.start('Game');
+    this.scene.start('Camp');
   }
 }
