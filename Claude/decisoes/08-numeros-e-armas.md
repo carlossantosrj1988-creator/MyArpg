@@ -54,15 +54,15 @@
 
 ### Espadas (1 mão)
 
-Dano, crítico e velocidade **[DECIDIDO]** pelo Carlos. Atributos, implícito e frase são **[TESTE]**.
+Dano, crítico e velocidade **[DECIDIDO]** pelo Carlos. **[DECIDIDO]** Só a Cavaleiro e a Katana têm implícito. Atributos, frases e o valor da Vida são **[TESTE]**.
 
 | Base | Dano | Crítico | Por seg. | FOR / DES | Implícito |
 |---|---:|---:|---:|---:|---|
-| Espada Enferrujada | 2–4 | 1% | 1,35 | — | +10% de dano de ataque |
-| Espada de Cavaleiro | 3–7 | 1% | 1,3 | 12 / 12 | +10 a 15 de Vida |
-| Lâmina Serrilhada | 8–15 | 1% | 1,3 | 30 / 30 | +20% de dano físico |
-| Katana Elétrica | 14–25 | 2,5% | 1,5 | 50 / 50 | +1 a 9 de dano de raio |
-| Sabre de Plasma | 24–40 | 2% | 1,4 | 75 / 75 | +5 a 11 de dano de fogo |
+| Espada Enferrujada | 2–4 | 1% | 1,35 | — | — |
+| Espada de Cavaleiro | 3–7 | 1% | 1,3 | 12 / 12 | +5 a 8 de Vida |
+| Lâmina Serrilhada | 8–15 | 1% | 1,3 | 30 / 30 | — |
+| Katana Elétrica | 14–25 | 2,5% | 1,5 | 50 / 50 | +1 de bônus de crítico (x2 vira x3) |
+| Sabre de Plasma | 24–40 | 2% | 1,4 | 75 / 75 | — |
 
 - Enferrujada: "Já foi de alguém. Esse alguém também achou que ia dar certo."
 - Cavaleiro: "Jurou proteger os inocentes. Não especificou quais."
