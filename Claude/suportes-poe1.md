@@ -45,7 +45,7 @@ Pedido do Carlos (0.20): ver as suportes do PoE 1 **uma por uma**, começando pe
 | 20 | Iron Will | Magia | O bônus de dano da Força também vale para magias. | **Keystone**, guardada para depois (Carlos). No nosso jogo Força não dá dano: a regra precisa ser adaptada para dano de magia **[PENDENTE]** |
 | 21 | Item Quantity | nenhuma | Inimigos mortos soltam 17% mais itens. | **Descartada** |
 | 22 | Knockback | nenhuma | 25% de chance de empurrar o inimigo, 50% mais longe. | **Descartada**: empurrão só num futuro distante (Carlos) |
-| 23 | Less Duration | Duração | A habilidade dura 40% menos e dá 10% mais dano. | |
+| 23 | Less Duration | Duração | A habilidade dura 40% menos e dá 10% mais dano. | **Passiva**, sem mudar número. Descrição: *Suas habilidades duram 40% menos e dão 10% mais dano*. Vale para habilidade com duração |
 | 24 | Life Gain on Hit | Ataque | Cada alvo acertado devolve 6 de Vida. | |
 | 25 | Life Leech | nenhuma | Rouba 2% do dano como Vida. | |
 | 26 | Lifetap | Duração | A habilidade custa Vida. Depois de gastar um pouco, dá 10% mais dano por 4 s. | |
