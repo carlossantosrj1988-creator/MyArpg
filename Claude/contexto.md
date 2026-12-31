@@ -316,3 +316,5 @@ Testado em navegador com toque simulado (dano, morte, três reinícios, joystick
 - 0.8: Keystone Mente Sobre o Corpo (`damageFromMana`, em `DefenseSystem`). Keystone pode ter posição direta (`x`, `y`) e `opens`, que empurra galhos vizinhos.
 
 - 0.11: Keystone Bateria Arcana (`shieldToMana`, em `PlayerStats.calculate`).
+
+- 0.14: Keystone Escudo da Fé (`FaithShieldSystem`, `getShieldLimit`) e fim da proteção de 0,8 s depois de levar dano (`PlayerLifeSystem`).

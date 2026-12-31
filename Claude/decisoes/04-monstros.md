@@ -11,7 +11,8 @@
 - **[DECIDIDO]** Os comuns do raro herdam **parte de tudo** que ele tem, inclusive o defensivo. Continuam comuns: vida, XP e drop de comum.
 - **[DECIDIDO]** O perigo do raro é o bando acertar junto, e não o bando aguentar.
 - **[DECIDIDO]** A posição é aleatória: mágico, raro e comum podem cair na mesma área.
-- **[DECIDIDO]** Sai a proteção de 0,8 s depois de levar dano, quando as defesas estiverem ligadas no combate.
+- **[DECIDIDO]** Sai a proteção de 0,8 s depois de levar dano, quando as defesas estiverem ligadas no combate. **Feito na 0.14.** Cada ataque de cada inimigo conta.
+- **[PENDENTE]** Conferir o dano dos monstros sem a proteção. Medido na fase 1, parado com 8 comuns em volta: 9 golpes de 6 por segundo, uns 55 de dano por segundo (antes, no máximo 7,5).
 - **[PENDENTE]** Grupo só de raros (gangue de 3, no máximo 1 por mapa) como evento.
 
 ## O perigo aparece aos poucos

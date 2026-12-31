@@ -5,6 +5,14 @@ export function getShieldRecovery({ elapsed, delta, maximum, delay, recovery }) 
   return active > 0 ? maximum * (recovery / 100) * (active / 1000) : 0;
 }
 
+// Até onde o Escudo pode se recuperar. Normalmente, o máximo dele.
+// Com a Keystone Escudo da Fé, para no valor da Defesa: 500 de Escudo com 200 de Defesa recupera só até 200.
+// É limite de recuperação: não tira o Escudo que já estiver acima.
+export function getShieldLimit(stats) {
+  const { maxHp } = stats.energyShield;
+  return stats.sum('shieldLimitedByDefense') > 0 ? Math.min(maxHp, Math.max(0, stats.values.defense)) : maxHp;
+}
+
 // Espera sem dano e, depois, recuperação contínua do Escudo de Vida
 export class EnergyShieldSystem {
   constructor(stats) {
@@ -24,6 +32,7 @@ export class EnergyShieldSystem {
     const amount = getShieldRecovery({
       elapsed: this.elapsed, delta, maximum: shield.maxHp, delay: energyShieldDelay, recovery: energyShieldRecovery
     });
-    if (amount > 0 && shield.hp < shield.maxHp) shield.set(shield.hp + amount);
+    const limit = getShieldLimit(this.stats);
+    if (amount > 0 && shield.hp < limit) shield.set(Math.min(limit, shield.hp + amount));
   }
 }

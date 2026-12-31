@@ -139,7 +139,9 @@ Regra antiga que continua: no nível 10 o personagem escolhe uma para sempre (ro
 - Fica **entre a Balança e a Ampulheta**, a 6 pontos do centro. As duas constelações andaram um pouco para abrir espaço; o Carlos liberou criar espaço quando precisar, mantendo a árvore como está.
 - Nome escolhido pelo Claude, a pedido, parecido com o do PoE **[TESTE]**.
 
-## Keystone Escudo da Fé (ainda não está no jogo)
+## Keystone Escudo da Fé
+
+**Feita na 0.14.** Regra explicada em `src/systems/FaithShieldSystem.js`.
 
 Conversada em 31/12/2026. Base: Divine Shield do **PoE 1**. Nome provisório do Claude.
 
@@ -152,9 +154,10 @@ Conversada em 31/12/2026. Base: Divine Shield do **PoE 1**. Nome provisório do 
 - **[TESTE]** O número de 3%: ver jogando se precisa subir.
 - Referência do Carlos: a build de **Boneshatter** do PoE 1, que se bate para acumular pilhas de regeneração.
   - Então o dano que o próprio personagem se causa precisa contar como golpe, passar pela Defesa e criar pilha (entendimento do Claude).
-  - A proteção de 0,8 s depois de levar dano limita a umas 5 pilhas. Já está decidido que ela sai (`04-monstros.md`).
+  - A proteção de 0,8 s depois de levar dano saiu na 0.14, porque limitava a umas 5 pilhas.
   - Bater mais rápido aumenta as pilhas e o dano recebido na mesma proporção. Quem decide se a build se sustenta é a mitigação e o número da Keystone: conferir quando existir uma habilidade dessas.
-- **[PENDENTE]** Lugar na árvore: o Carlos vai dizer.
+- **[DECIDIDO]** Lugar: sai do **mesmo nó de atributo do Dragão**, inclinada para baixo. 14 pontos do centro.
+- **[DECIDIDO]** O texto do cartão é **curto, no estilo do PoE**. A explicação completa fica no código. Vale para as próximas Keystones.
 
 ## Keystone Bateria Arcana
 

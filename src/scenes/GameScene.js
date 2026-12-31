@@ -9,6 +9,7 @@ import { EnemyMovementSystem } from '../systems/EnemyMovementSystem.js';
 import { CharacterAnimationSystem } from '../systems/CharacterAnimationSystem.js';
 import { CombatSystem } from '../systems/CombatSystem.js';
 import { SkillSystem } from '../systems/SkillSystem.js';
+import { FaithShieldSystem } from '../systems/FaithShieldSystem.js';
 import { PlayerLifeSystem } from '../systems/PlayerLifeSystem.js';
 import { EnergyShieldSystem } from '../systems/EnergyShieldSystem.js';
 import { RegenerationSystem } from '../systems/RegenerationSystem.js';
@@ -108,12 +109,14 @@ export class GameScene extends Phaser.Scene {
       player: this.player, enemySystem: this.enemySystem, combatSystem: this.combatSystem, attacks: this.attacks
     });
     this.energyShield = new EnergyShieldSystem(this.player.stats);
+    this.faith = new FaithShieldSystem(this.player.stats);
     this.regeneration = new RegenerationSystem(this.player.stats);
     this.potions = new PotionSystem(this.player.stats);
     this.spirit = new SpiritSystem(this.player.stats);
     this.playerLife = new PlayerLifeSystem(
-      this.player, this.enemySystem, () => this.gameOver(), () => {
+      this.player, this.enemySystem, () => this.gameOver(), ({ held }) => {
         this.energyShield.interrupt();
+        this.faith.add(held);
         this.mobility.onDamage();
       }, (result) => this.combatEffects.defended(this.player, result)
     );
@@ -163,6 +166,7 @@ export class GameScene extends Phaser.Scene {
     this.playerLife.update(delta);
     if (this.playerLife.health.isDead) return;
     this.energyShield.update(delta);
+    this.faith.update(delta);
     this.regeneration.update(delta);
     this.potions.update(delta);
     if (!this.mobility.isStunned) this.skillSystem.update(delta); // caído não ataca

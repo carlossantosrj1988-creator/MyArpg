@@ -44,5 +44,17 @@ export const KEYSTONES = [
       { good: false, text: 'VOCÊ FICA SEM ESCUDO DE VIDA.' }
     ],
     modifiers: [{ stat: 'shieldToMana', kind: 'flat', value: 1 }]
+  },
+  {
+    // Divine Shield do PoE 1. Sai do mesmo nó do Dragão, descendo inclinada. A regra completa está em FaithShieldSystem.js
+    id: 'ks-fe', name: 'ESCUDO DA FÉ', from: 'e-AF', x: 226, y: 1742, radius: 56, art: 'faith', color: '#ffd76a',
+    effects: [
+      { good: true, text: '3% DO DANO DE GOLPES SEGURADO PELA DEFESA NOS ÚLTIMOS 4 S REGENERA COMO ESCUDO DE VIDA POR SEGUNDO.' },
+      { good: false, text: 'O ESCUDO DE VIDA NÃO SE RECUPERA ACIMA DA DEFESA.' }
+    ],
+    modifiers: [
+      { stat: 'heldDamageToShield', kind: 'flat', value: 3 },
+      { stat: 'shieldLimitedByDefense', kind: 'flat', value: 1 }
+    ]
   }
 ];
