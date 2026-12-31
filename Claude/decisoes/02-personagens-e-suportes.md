@@ -132,6 +132,19 @@ Regra antiga que continua: no nível 10 o personagem escolhe uma para sempre (ro
 - **[DECIDIDO]** Como mostrar: segurar o dedo no personagem mostra o círculo; ele pisca por 2 s ao ligar uma aura ou quando a área muda; a criatura dentro da área tem um brilho nos pés, que apaga quando ela sai.
 - **[PENDENTE]** Tamanho inicial, e o que depende dela (sugestão do Claude: auras só valem para criaturas e inimigos dentro do círculo).
 
+## Titã, a ramificação elemental
+
+**Feita na 0.19.** Criada pelo Carlos por partes (**[DECIDIDO]**). É a maior constelação do céu: 21 pequenas e 10 médias, fora do hexágono, em cima da ponta do INT.
+
+- **Tronco:** sai da ponta do INT, sobe 3 pequenas e chega na média do peito. É o **elemental**.
+- **Esquerda, fogo:** 2 pequenas e 1 média (ombro). Do ombro saem dois braços, um para cima e um para baixo, cada um com 2 pequenas e 1 média.
+- **Direita, raio:** igual à esquerda.
+- **Cima, gelo:** 2 pequenas e 1 média (cabeça). Da cabeça sai um chifre para cada lado, com 2 pequenas e 1 média.
+- Os lados e o topo ficam **separados**, sem se juntar nas pontas.
+- É aqui que ficam os **danos elementais**. **[PENDENTE]** O que cada passiva dá.
+- Figura do Titã sugerida pelo Claude e aceita. Cada elemento acende por conta própria, com contagem própria no cartão.
+- No código: `src/config/titan.js`. A árvore tem `bounds`: o céu cresce sozinho para onde ela crescer.
+
 ## Keystone Mente Sobre o Corpo
 
 - **Feito (0.8):** o Mind Over Matter do **PoE 1**, e não o do PoE 2 (**[DECIDIDO]** pelo Carlos). **40% do dano que iria para a Vida sai antes da Mana.** Sem penalidade.

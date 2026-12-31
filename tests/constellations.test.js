@@ -19,3 +19,16 @@ test('nenhuma estrela em cima de outra, e o Arco na quina do DES com três médi
   assert.equal(bow.ids.filter((id) => TREE_LAYOUT.nos.find((node) => node.id === id).tipo === 'maior').length, 3);
   assert.deepEqual(TREE_LAYOUT.ligacoes.filter((pair) => pair.some((id) => bow.ids.includes(id)) && !pair.every((id) => bow.ids.includes(id))), [['c2-9', 'g284']]);
 });
+
+test('Titã: sai da ponta do INT, com 3 médias em cada elemento e uma no peito', () => {
+  const titan = buildConstellations().find(({ name }) => name === 'TITÃ');
+  const nodes = new Map(TREE_LAYOUT.nos.map((node) => [node.id, node]));
+  const count = (element, tipo) => titan.zones[element].ids.filter((id) => nodes.get(id).tipo === tipo).length;
+  assert.deepEqual(['fogo', 'gelo', 'raio', 'elemental'].map((key) => [count(key, 'pequena'), count(key, 'maior')]), [[6, 3], [6, 3], [6, 3], [3, 1]]);
+  assert.deepEqual(TREE_LAYOUT.ligacoes.filter((pair) => pair.some((id) => titan.ids.includes(id)) && !pair.every((id) => titan.ids.includes(id))), [['c0-9', 'tita-elemental-1']]);
+  const ends = titan.ids.filter((id) => TREE_LAYOUT.ligacoes.filter((pair) => pair.includes(id)).length === 1);
+  assert.equal(ends.length, 6);
+  assert.ok(ends.every((id) => nodes.get(id).tipo === 'maior'));
+  const { bounds } = TREE_LAYOUT; // o céu cobre tudo
+  for (const { x, y } of TREE_LAYOUT.nos) assert.ok(x >= bounds.left && x <= bounds.right && y >= bounds.top && y <= bounds.bottom);
+});

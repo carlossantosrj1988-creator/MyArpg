@@ -1,6 +1,7 @@
 import { KEYSTONES } from './keystones.js';
 import { PASSIVE_TREE } from './passiveTreeData.js';
 import { TREE_EDITS } from './passiveTreeEdits.js';
+import { TITAN } from './titan.js';
 
 // Abre um círculo no meio da árvore para a ascendência, sem mexer nos dados originais.
 export const CENTER_RADIUS = 300;
@@ -72,4 +73,16 @@ function addKeystones(data) {
   };
 }
 
-export const TREE_LAYOUT = addKeystones(applyEdits(openCenter(PASSIVE_TREE), TREE_EDITS));
+// O meio continua em lado / 2. bounds: até onde o céu vai, porque a árvore cresce para fora do quadrado original
+function addBounds(data) {
+  const reach = (axis, way) => Math.max(...data.nos.map((node) => node[axis] * way));
+  const extra = 380; // sobra em cima e embaixo, onde ficam os letreiros das regiões
+  return { ...data, bounds: {
+    left: Math.min(0, -reach('x', -1)), right: Math.max(data.lado, reach('x', 1)),
+    top: Math.min(0, -reach('y', -1) - extra), bottom: Math.max(data.lado, reach('y', 1) + extra)
+  } };
+}
+
+export const TREE_LAYOUT = addBounds(addKeystones(applyEdits(openCenter(PASSIVE_TREE), {
+  ...TREE_EDITS, add: [...TREE_EDITS.add, ...TITAN.nodes], link: [...TREE_EDITS.link, ...TITAN.links]
+})));

@@ -325,3 +325,4 @@ Testado em navegador com toque simulado (dano, morte, três reinícios, joystick
 
 - 0.17: Keystone Corpo de Aço (`evasionToDefense`, em `PlayerStats.calculate`).
 - 0.18: Keystone Intocável, a primeira com escolha (`options` em `keystones.js`, `isWaiting` em `PassiveTree.js`).
+- 0.19: Titã, ramificação elemental em cima do INT (`src/config/titan.js`, `src/ui/tree/elements.js`). O céu agora cresce com a árvore (`TREE_LAYOUT.bounds`).

@@ -1,12 +1,14 @@
 import { getPassivePoints } from '../config/experience.js';
 import { buildConstellations } from '../config/constellations.js';
 import { KEYSTONES } from '../config/keystones.js';
+import { ELEMENTS } from '../config/titan.js';
 import { CENTER_RADIUS } from '../config/passiveTreeLayout.js';
 import { PassiveTree, TREE_CENTER } from '../systems/PassiveTree.js';
 import { PixelPen } from '../title/PixelPen.js';
 import { getPixelSize, inside, wrap, OFF } from '../title/PixelScreen.js';
 import { textWidth } from '../title/pixelFont.js';
 import { Raster, toRgb } from './tree/Raster.js';
+import { drawElement } from './tree/elements.js';
 import { drawPlanet } from './tree/planets.js';
 import { Sky } from './tree/sky.js';
 
@@ -210,7 +212,10 @@ export class PassiveTreePanel extends PixelPen {
     return { top, height: Math.max(120, this.size.height - top - 25 * this.pixel) };
   }
 
-  fitZoom() { return Math.min(this.size.width, this.area().height) / (this.tree.data.lado * 1.1); }
+  fitZoom() {
+    const { left, right, top, bottom } = this.tree.data.bounds;
+    return Math.min(this.size.width / (right - left), this.area().height / (bottom - top)) / 1.06;
+  }
 
   pan(dx, dy) {
     this.view.x += dx;
@@ -230,9 +235,9 @@ export class PassiveTreePanel extends PixelPen {
   // O meio da tela nunca sai de cima da árvore, para ninguém se perder no escuro
   clamp() {
     const { view, size } = this;
-    const side = this.tree.data.lado * view.zoom;
-    view.x = Math.min(size.width / 2, Math.max(size.width / 2 - side, view.x));
-    view.y = Math.min(size.height / 2, Math.max(size.height / 2 - side, view.y));
+    const { left, right, top, bottom } = this.tree.data.bounds;
+    view.x = Math.min(size.width / 2 - left * view.zoom, Math.max(size.width / 2 - right * view.zoom, view.x));
+    view.y = Math.min(size.height / 2 - top * view.zoom, Math.max(size.height / 2 - bottom * view.zoom, view.y));
   }
 
   centerOn(x, y, zoom) {
@@ -272,7 +277,7 @@ export class PassiveTreePanel extends PixelPen {
     if (action === 'close') return this.hide();
     if (action === 'in') this.zoomBy(1.4);
     if (action === 'out') this.zoomBy(1 / 1.4);
-    if (action === 'fit') { this.open(null); this.centerOn(this.tree.data.lado / 2, this.tree.data.lado / 2, this.fitZoom()); }
+    if (action === 'fit') { this.open(null); const { left, right, top, bottom } = this.tree.data.bounds; this.centerOn((left + right) / 2, (top + bottom) / 2, this.fitZoom()); }
     if (action === 'cancel') this.open(null);
     if (this.focus && this.isAscended(this.focus) && (action === 'activate' || action === 'remove')) {
       const { focus } = this;
@@ -370,6 +375,8 @@ export class PassiveTreePanel extends PixelPen {
         ...(!active && !own && options ? { options, current: null } : {})
       };
     }
+    const element = ELEMENTS[node.elemento];
+    const zone = figure?.zones?.[node.elemento] ?? figure;
     const title = TYPES[node.tipo].name ?? (node.escolha ? (active ? describe(this.tree.getAttributes(node.id)) : 'ATRIBUTO À ESCOLHA') : describe(node.atributos));
     const notes = [];
     if (node.tipo !== 'atributo') notes.push(['BÔNUS AINDA NÃO DEFINIDO', '#8e9ac8']);
@@ -377,8 +384,8 @@ export class PassiveTreePanel extends PixelPen {
     if (!active && missing > 0) notes.push([`FALTA${missing === 1 ? '' : 'M'} ${plural(missing)}`, '#ff7a8b']);
     if (active) notes.push([`${options ? 'TROCAR OU REMOVER' : 'REMOVER'} CUSTA 1 DESFAZER. VOCÊ TEM ${undo}`, '#cbd3f4']);
     return {
-      title, notes, options, active, color: node.tipo === 'maior' ? '#ffd23f' : figure?.color ?? '#ffffff',
-      subtitle: figure && { name: figure.name, count: `${figure.lit}/${figure.ids.length}`, full: figure.lit === figure.ids.length },
+      title, notes, options, active, color: element?.color ?? (node.tipo === 'maior' ? '#ffd23f' : figure?.color ?? '#ffffff'),
+      subtitle: figure && { name: figure.name + (element ? `, ${element.name}` : ''), count: `${zone.lit}/${zone.ids.length}`, full: zone.lit === zone.ids.length },
       current: active ? this.tree.active.get(node.id) : null,
       blocked: active ? !undo : missing > 0,
       removable: active && this.tree.canRemove(node.id)
@@ -417,13 +424,20 @@ export class PassiveTreePanel extends PixelPen {
       const [a, b] = [tree.nodes.get(idA), tree.nodes.get(idB)];
       const special = [a, b].find((node) => this.homes.has(node.id));
       const live = tree.isActive(idA) && tree.isActive(idB);
-      const color = special ? this.homes.get(special.id).color : live ? this.nodeColor(a.id === TREE_CENTER ? b : a) : NEUTRAL;
+      const zoned = [b, a].find((node) => node.elemento);
+      const color = zoned ? ELEMENTS[zoned.elemento].color : special ? this.homes.get(special.id).color : live ? this.nodeColor(a.id === TREE_CENTER ? b : a) : NEUTRAL;
       return { a, b, live, color: getRgb(color) };
     });
-    for (const figure of this.constellations) figure.lit = figure.ids.filter((id) => tree.isActive(id)).length;
+    for (const figure of [...this.constellations, ...this.constellations.flatMap(({ zones }) => Object.values(zones ?? {}))]) figure.lit = figure.ids.filter((id) => tree.isActive(id)).length;
   }
 
-  starColor(node) { return KEYSTONE.get(node.id)?.color ?? (node.tipo === 'ascendencia' ? node.color : node.tipo === 'pequena' ? this.homes.get(node.id).color : this.nodeColor(node)); }
+  // As passivas do Titã têm a cor do elemento; a elemental acesa passa pelas três
+  elementColor({ id, elemento }) {
+    const turning = elemento === 'elemental' && this.tree.isActive(id);
+    return ELEMENTS[turning ? ['fogo', 'gelo', 'raio'][Math.floor(performance.now() / 420) % 3] : elemento].color;
+  }
+
+  starColor(node) { return node.elemento ? this.elementColor(node) : KEYSTONE.get(node.id)?.color ?? (node.tipo === 'ascendencia' ? node.color : node.tipo === 'pequena' ? this.homes.get(node.id).color : this.nodeColor(node)); }
 
   draw(t) {
     const { raster, view, pixel } = this;
@@ -442,6 +456,8 @@ export class PassiveTreePanel extends PixelPen {
     for (const node of this.keystones) drawPlanet(raster, KEYSTONE.get(node.id), place(node.x, node.y), scale, this.sky.near, t, this.tree.isActive(node.id) && !this.births.some((birth) => birth.node === node && t < birth.at), this.tree.active.get(node.id));
     for (const node of this.tree.data.nos) {
       const spot = place(node.x, node.y);
+      if (!seen(spot, 40)) continue;
+      if (node.elemento && node.tipo === 'maior' && this.tree.isActive(node.id) && scale > 0.12) drawElement(raster, node.elemento, spot, TYPES.maior.radius * scale, t, node.x);
       if (seen(spot, 14)) this.drawStar(node, spot, scale, t);
     }
     this.drawAscendancy(place, scale, t);
@@ -455,13 +471,14 @@ export class PassiveTreePanel extends PixelPen {
   // Apagada é quase um fantasma; cada estrela acesa clareia, e completa ela brilha inteira
   drawFigure(figure, place, scale, t) {
     const { raster } = this;
-    const part = figure.lit / figure.ids.length;
     const chosen = this.focus && this.homes.get(this.focus.id) === figure;
-    const color = getRgb(figure.color);
     const breath = 0.85 + 0.15 * Math.sin(t * 1.3 + figure.x);
-    const light = Math.min(0.95, 0.34 + part * 0.4 + (part === 1 ? 0.2 : 0) + (chosen ? 0.15 : 0)) * breath;
     let step = 0;
-    for (const { filled, points } of figure.parts) {
+    for (const { filled, points, element, color: own } of figure.parts) {
+      const zone = figure.zones?.[element] ?? figure; // no Titã, cada elemento acende por conta própria
+      const part = zone.lit / zone.ids.length;
+      const color = getRgb(own ?? figure.color);
+      const light = Math.min(0.95, 0.34 + part * 0.4 + (part === 1 ? 0.2 : 0) + (chosen ? 0.15 : 0)) * breath;
       const path = points.map(([x, y]) => [x * scale + place(0, 0)[0], y * scale + place(0, 0)[1]]);
       if (filled && scale > 0.08) raster.fill(path, color, light * 0.28);
       // Um brilho corre pelo contorno
@@ -686,17 +703,17 @@ export class PassiveTreePanel extends PixelPen {
     REGIONS.forEach(([label, color], index) => {
       const angle = (-90 + 60 * index) * Math.PI / 180;
       const [x, y] = place(middle + (middle - 175) * Math.cos(angle), middle + (middle - 175) * Math.sin(angle));
-      // O nome dá lugar ao que estiver depois da ponta: os planetas no FOR e no FOR + DES, o Arco no DES
+      // O nome dá lugar ao que estiver depois da ponta: o Titã no INT, os planetas no FOR e no FOR + DES, o Arco no DES
       const taken = index >= 2 && index <= 4;
-      const push = taken ? Math.max(26, 330 * scale) : Math.max(9, 34 * scale);
+      const push = index === 0 ? 760 * scale : taken ? Math.max(index === 3 ? 9 : 26, 330 * scale) : Math.max(9, 34 * scale);
       this.text(label, Math.round(x + Math.cos(angle) * (push + textWidth(label) / 2) - textWidth(label) / 2), Math.round(y + Math.sin(angle) * push - 3), color);
     });
     // De perto, a constelação que já tem estrela acesa mostra o nome
     for (const figure of near) {
       const chosen = this.focus && this.homes.get(this.focus.id) === figure;
       if (!chosen && (scale < 0.22 || !figure.lit)) continue;
-      const [x, y] = place(figure.x, figure.y + figure.size / 2);
-      this.text(figure.name, x - (textWidth(figure.name) >> 1), y + 5, chosen ? '#ffffff' : figure.color);
+      const [x, y] = figure.title ? place(...figure.title) : place(figure.x, figure.y + figure.size / 2);
+      this.text(figure.name, x - (textWidth(figure.name) >> 1), figure.title ? y - 9 : y + 5, chosen ? '#ffffff' : figure.color);
     }
   }
 

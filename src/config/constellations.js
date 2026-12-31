@@ -1,4 +1,5 @@
 import { TREE_LAYOUT } from './passiveTreeLayout.js';
+import { ELEMENTS, TITAN } from './titan.js';
 
 // Figuras das constelações, desenhadas à mão num quadro de 40×40. '*' = forma cheia; sem ele, só traço.
 // Uma lista por região da árvore, na ordem do relógio a partir do norte. Nomes provisórios: o Carlos pode trocar.
@@ -94,6 +95,12 @@ export function buildConstellations(data = TREE_LAYOUT) {
     const ids = [start.id];
     seen.add(start.id);
     for (const id of ids) for (const next of near.get(id)) if (isStar(nodes.get(next)) && !seen.has(next)) { seen.add(next); ids.push(next); }
+    if (nodes.get(start.id).elemento) { // o Titã tem desenho e cores próprios
+      const { name, parts, x, y, size, title } = TITAN;
+      const zones = Object.fromEntries(Object.keys(ELEMENTS).map((key) => [key, { ids: ids.filter((id) => nodes.get(id).elemento === key) }]));
+      result.push({ name, color: ELEMENTS.elemental.color, ids, x, y, size, title, zones, parts: parts.map((part) => ({ ...part, color: ELEMENTS[part.element].color })) });
+      continue;
+    }
     const xs = ids.map((id) => nodes.get(id).x);
     const ys = ids.map((id) => nodes.get(id).y);
     const mean = (list) => list.reduce((sum, value) => sum + value, 0) / list.length;
