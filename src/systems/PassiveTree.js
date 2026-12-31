@@ -3,6 +3,7 @@ import { Ascendancy } from './Ascendancy.js';
 import { TREE_LAYOUT } from '../config/passiveTreeLayout.js';
 
 export const TREE_CENTER = 'centro';
+const KEYSTONE = new Map(KEYSTONES.map((keystone) => [keystone.id, keystone]));
 const ATTRIBUTES = { for: 'strength', des: 'dexterity', int: 'intelligence' };
 
 // Regras da árvore, sem desenho: quem está ativo, caminho mais curto e soma dos atributos.
@@ -30,7 +31,8 @@ export class PassiveTree {
       for (const next of this.neighbors.get(current)) {
         if (!saved.has(next) || this.active.has(next)) continue;
         const { escolha } = this.nodes.get(next);
-        this.active.set(next, escolha ? Math.min(Math.max(saved.get(next), 0), escolha.length - 1) : -1);
+        const options = escolha ?? KEYSTONE.get(next)?.options;
+        this.active.set(next, options ? Math.min(Math.max(saved.get(next), escolha ? 0 : -1), options.length - 1) : -1); // a Keystone pode estar esperando a escolha
         queue.push(next);
       }
     }
@@ -60,15 +62,19 @@ export class PassiveTree {
     return [];
   }
 
-  // A mesma escolha vale para todos os nós de escolha do caminho.
+  // A mesma escolha vale para todos os nós de escolha do caminho. A de uma Keystone só vale quando falta apenas ela.
   activatePath(id, choice, points) {
     const path = this.getPath(id);
     if (!path.length || path.length > points) return false;
-    for (const step of path) this.active.set(step, this.nodes.get(step).escolha ? choice : -1);
+    const own = path.length === 1 && KEYSTONE.get(id)?.options;
+    for (const step of path) this.active.set(step, own || this.nodes.get(step).escolha ? choice : -1);
     return true;
   }
 
-  setChoice(id, choice) { if (this.active.has(id) && this.nodes.get(id).escolha) this.active.set(id, choice); }
+  setChoice(id, choice) { if (this.active.has(id) && (this.nodes.get(id).escolha || KEYSTONE.get(id)?.options)) this.active.set(id, choice); }
+
+  // Keystone acesa que ainda não teve a opção escolhida: não faz nada até lá
+  isWaiting(id) { return Boolean(KEYSTONE.get(id)?.options) && this.active.get(id) === -1; }
 
   // Só sai quem não deixa outro nó solto do centro.
   canRemove(id) {
@@ -94,7 +100,8 @@ export class PassiveTree {
     }
     return [
       ...Object.entries(ATTRIBUTES).map(([key, stat]) => ({ stat, kind: 'flat', value: totals[key] })),
-      ...KEYSTONES.filter(({ id }) => this.active.has(id)).flatMap(({ modifiers }) => modifiers)
+      ...KEYSTONES.filter(({ id }) => this.active.has(id) && !this.isWaiting(id))
+        .flatMap(({ id, modifiers, options }) => [...modifiers, ...(options?.[this.active.get(id)].modifiers ?? [])])
     ];
   }
 }

@@ -324,3 +324,4 @@ Testado em navegador com toque simulado (dano, morte, três reinícios, joystick
 - 0.16: o Arco foi para a quina do DES (c2-9), à direita do Lobo. O Corvo voltou ao lugar original.
 
 - 0.17: Keystone Corpo de Aço (`evasionToDefense`, em `PlayerStats.calculate`).
+- 0.18: Keystone Intocável, a primeira com escolha (`options` em `keystones.js`, `isWaiting` em `PassiveTree.js`).

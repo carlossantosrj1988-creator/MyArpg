@@ -283,7 +283,8 @@ export class PassiveTreePanel extends PixelPen {
     }
     if (action === 'activate' || action === 'choose') {
       if (this.tree.isActive(this.focus.id)) {
-        if (Number(choice) === this.tree.active.get(this.focus.id) || !this.currency.spend(UNDO)) return;
+        if (Number(choice) === this.tree.active.get(this.focus.id)) return;
+        if (!this.tree.isWaiting(this.focus.id) && !this.currency.spend(UNDO)) return; // a primeira escolha da Keystone é de graça
         this.tree.setChoice(this.focus.id, Number(choice));
       } else {
         const path = [...this.path];
@@ -291,7 +292,9 @@ export class PassiveTreePanel extends PixelPen {
         const now = performance.now() / 1000;
         this.births = path.map((id, index) => ({ node: this.tree.nodes.get(id), at: now + index * 0.09 }));
       }
+      const { focus } = this;
       this.changed();
+      if (this.tree.isWaiting(focus.id)) this.open(focus); // volta pedindo a escolha
     }
     if (action === 'remove' && this.tree.canRemove(this.focus.id) && this.currency.spend(UNDO)) {
       this.tree.remove(this.focus.id);
@@ -349,17 +352,22 @@ export class PassiveTreePanel extends PixelPen {
     const figure = this.homes.get(node.id);
     const keystone = KEYSTONE.get(node.id);
     if (keystone) {
+      const waiting = this.tree.isWaiting(node.id);
+      // As opções dela aparecem quando só falta ela. Antes disso, o caminho pede as dos atributos
+      const own = keystone.options && (active || cost === 1);
       return {
-        title: keystone.name, options: null, active, color: keystone.color, wide: true,
+        title: keystone.name, options: own ? keystone.options : null, active, color: keystone.color, wide: true, free: waiting,
+        current: own && active ? this.tree.active.get(node.id) : null,
         subtitle: { name: 'KEYSTONE', count: active ? 'ACESA' : `CUSTA ${plural(cost)}`, full: active },
         notes: [
           ...keystone.effects.map(({ text, good }) => [text, good === undefined ? '#cbd3f4' : good ? '#8dffa0' : '#ff8a8a']),
+          ...(keystone.options && !own ? [[keystone.options.map(({ label }) => label).join(', ').replace(/, ([^,]*)$/, ' OU $1') + '.', '#cbd3f4']] : []),
           ...(!active && missing > 0 ? [[`FALTA${missing === 1 ? '' : 'M'} ${plural(missing)}`, '#ffd23f']] : []),
-          ...(active ? [[`REMOVER CUSTA 1 DESFAZER. VOCÊ TEM ${undo}`, '#cbd3f4']] : [])
+          ...(waiting ? [['A PRIMEIRA ESCOLHA É DE GRAÇA.', '#ffd23f']] : active ? [[`${own ? 'TROCAR OU REMOVER' : 'REMOVER'} CUSTA 1 DESFAZER. VOCÊ TEM ${undo}`, '#cbd3f4']] : [])
         ],
         blocked: active ? !undo : missing > 0, removable: active && this.tree.canRemove(node.id),
         // Acender o caminho até ela também pede a escolha dos nós de atributo
-        ...(!active && options ? { options, current: null } : {})
+        ...(!active && !own && options ? { options, current: null } : {})
       };
     }
     const title = TYPES[node.tipo].name ?? (node.escolha ? (active ? describe(this.tree.getAttributes(node.id)) : 'ATRIBUTO À ESCOLHA') : describe(node.atributos));
@@ -381,11 +389,12 @@ export class PassiveTreePanel extends PixelPen {
   layoutCard() {
     const { width, height } = this.canvas;
     const { notes, subtitle, options, active, wide } = this.info;
-    const w = Math.min(wide ? 238 : 168, width - 16);
+    const named = Boolean(options?.[0].label); // opções de Keystone: três lado a lado
+    const w = Math.min(named ? 274 : wide ? 238 : 168, width - 16);
     const optionRows = wide ? 1 : 2; // no cartão largo as quatro escolhas ficam lado a lado
     const lines = notes.flatMap(([value, color]) => wrap(value, Math.floor((w - 14) / 6)).map((line) => [line, color]));
     const h = 20 + (subtitle ? 11 : 0) + lines.length * 10 + (options ? optionRows * 19 + 2 : active ? 0 : 22) + (active ? 22 : 0) + 3;
-    return { x: width - w - 8, y: height - h - 5, w, h, lines, optionRows };
+    return { x: width - w - 8, y: height - h - 5, w, h, lines, optionRows, columns: named ? options.length : 4 / optionRows };
   }
 
   // ---- Desenho ----
@@ -430,7 +439,7 @@ export class PassiveTreePanel extends PixelPen {
     near.forEach((figure) => this.drawFigure(figure, place, scale, t));
     this.drawLinks(place, t);
     if (this.focus) this.drawPath(place, t);
-    for (const node of this.keystones) drawPlanet(raster, KEYSTONE.get(node.id), place(node.x, node.y), scale, this.sky.near, t, this.tree.isActive(node.id) && !this.births.some((birth) => birth.node === node && t < birth.at));
+    for (const node of this.keystones) drawPlanet(raster, KEYSTONE.get(node.id), place(node.x, node.y), scale, this.sky.near, t, this.tree.isActive(node.id) && !this.births.some((birth) => birth.node === node && t < birth.at), this.tree.active.get(node.id));
     for (const node of this.tree.data.nos) {
       const spot = place(node.x, node.y);
       if (seen(spot, 14)) this.drawStar(node, spot, scale, t);
@@ -730,9 +739,9 @@ export class PassiveTreePanel extends PixelPen {
   }
 
   drawCard() {
-    const { title, subtitle, color, options, active, current, blocked, removable } = this.info;
+    const { title, subtitle, color, options, active, current, blocked, removable, free } = this.info;
     const card = this.card = this.layoutCard();
-    const { x, w, lines, optionRows } = card;
+    const { x, w, lines, optionRows, columns } = card;
     this.boxes = this.boxes.filter(({ box }) => box.x + box.w < x || box.y + box.h < card.y);
     this.context.fillStyle = 'rgba(8, 9, 30, 0.93)';
     this.context.fillRect(x, card.y, w, card.h);
@@ -746,15 +755,15 @@ export class PassiveTreePanel extends PixelPen {
       y += 11;
     }
     for (const [line, tone] of lines) { this.text(line, x + 7, y, tone); y += 10; }
-    const columns = 4 / optionRows;
     const half = Math.floor((w - 8 - columns * 2) / columns);
     if (options) {
       options.forEach((attributes, index) => {
         const keys = Object.keys(attributes);
-        const tone = keys.length > 1 ? '#ffffff' : { for: '#ff6a7c', des: '#5cff70', int: '#6ea2ff' }[keys[0]];
+        const tone = attributes.label ? attributes.color : keys.length > 1 ? '#ffffff' : { for: '#ff6a7c', des: '#5cff70', int: '#6ea2ff' }[keys[0]];
         const on = index === current;
         const box = { x: x + 5 + (index % columns) * (half + 2), y: y + 1 + Math.floor(index / columns) * 19, w: half, h: 18 };
-        this.button('choose', box, columns === 4 ? describe(attributes).replace(' EM TODOS', ' TODOS') : describe(attributes), { ...WINDOW, line: blocked && !on ? '#3a3f5e' : tone, ...(on ? { a: '#26307a', b: '#222b6e' } : {}) }, blocked && !on ? '#6a7090' : tone, { choice: index, disabled: blocked });
+        const shut = blocked && !free;
+        this.button('choose', box, attributes.label ?? (columns === 4 ? describe(attributes).replace(' EM TODOS', ' TODOS') : describe(attributes)), { ...WINDOW, line: shut && !on ? '#3a3f5e' : tone, ...(on ? { a: '#26307a', b: '#222b6e' } : {}) }, shut && !on ? '#6a7090' : tone, { choice: index, disabled: shut });
       });
       y += optionRows * 19 + 2;
     } else if (!active) {

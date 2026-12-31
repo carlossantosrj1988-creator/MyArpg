@@ -1,6 +1,7 @@
 // Keystones: cada uma é um planeta na árvore. Mudam uma regra do jogo e cobram um preço.
 // from: o nó de onde se chega nela. degrees e far: ângulo e distância do centro da árvore. radius: tamanho do planeta. art: o desenho em src/ui/tree/planets.js.
 // x e y, no lugar de degrees e far: posição direta na árvore.
+// options: a Keystone pede uma escolha. Só vale depois de escolher; a primeira é de graça e trocar custa 1 Desfazer.
 // opens: galhos que andam um pouco para abrir espaço, por qualquer estrela deles.
 export const KEYSTONES = [
   {
@@ -78,5 +79,19 @@ export const KEYSTONES = [
       { good: false, text: 'VOCÊ NÃO PODE EVADIR.' }
     ],
     modifiers: [{ stat: 'evasionToDefense', kind: 'flat', value: 1 }]
+  },
+  {
+    // A primeira original do Carlos. Sai do mesmo nó do Arco, na quina do DES. A conta está em PlayerStats.calculate
+    id: 'ks-intocavel', name: 'INTOCÁVEL', from: 'c2-9', x: 2985, y: 2215, radius: 54, art: 'wind', color: '#7dffa8',
+    effects: [
+      { good: false, text: 'VOCÊ NÃO TEM EVASÃO BASE.' },
+      { good: true, text: 'ESCOLHA 1 PARA EVADIR 100%:' }
+    ],
+    options: [
+      { label: 'CORPO A CORPO', color: '#ff8a6a', modifiers: [{ stat: 'evadeAllMelee', kind: 'flat', value: 1 }] },
+      { label: 'PROJÉTEIS', color: '#ffe07a', modifiers: [{ stat: 'evadeAllProjectile', kind: 'flat', value: 1 }] },
+      { label: 'ÁREA', color: '#7ad8ff', modifiers: [{ stat: 'evadeAllArea', kind: 'flat', value: 1 }] }
+    ],
+    modifiers: [{ stat: 'noBaseEvasion', kind: 'flat', value: 1 }]
   }
 ];

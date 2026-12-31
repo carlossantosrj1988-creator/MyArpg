@@ -181,3 +181,40 @@ test('Corpo de Aço: toda a Evasão vira Defesa, com os dois aumentos somados, e
   stats.setModifiers('passive-tree', []);
   assert.deepEqual([stats.values.defense, stats.values.evasion], [150, 108]);
 });
+
+test('Intocável: pede uma escolha, zera a Evasão base e evade 100% só do golpe escolhido', async () => {
+  const { receiveHit } = await import('../src/systems/DefenseSystem.js');
+  const { stats } = setup(100);
+  const tree = new PassiveTree();
+  const id = 'ks-intocavel';
+  assert.equal(tree.getPath(id).at(-2), 'c2-9'); // o mesmo nó do Arco
+  tree.activatePath(id, 1, 100);
+  assert.equal(tree.isWaiting(id), true); // a escolha do caminho não é a dela
+  const own = () => tree.getModifiers().filter(({ stat }) => /^evadeAll|noBase/.test(stat)).map(({ stat }) => stat);
+  assert.deepEqual(own(), []); // sem escolher, nem o preço
+  const waiting = new PassiveTree();
+  waiting.load([...tree.active]);
+  assert.equal(waiting.isWaiting(id), true);
+  stats.setModifiers('gear', [{ stat: 'evasion', kind: 'flat', value: 900 }, { stat: 'evasionMelee', kind: 'flat', value: 30 }]);
+  const kinds = ['Melee', 'Projectile', 'Area'];
+  kinds.forEach((kind, choice) => {
+    tree.setChoice(id, choice);
+    assert.deepEqual(own(), ['noBaseEvasion', `evadeAll${kind}`]);
+    const again = new PassiveTree();
+    again.load([...tree.active]);
+    assert.equal(again.active.get(id), choice);
+    stats.setModifiers('passive-tree', tree.getModifiers());
+    assert.equal(stats.values.effectiveEvasion, 0);
+    for (const other of kinds) assert.equal(stats.values[`totalEvasion${other}`], other === kind ? 100 : other === 'Melee' ? 30 : 0);
+    assert.equal(receiveHit(stats, { amount: 10, delivery: kind.toLowerCase() }, () => 0.999999).result, 'evaded'); // o pior sorteio possível
+  });
+  // Só ela faltando: a escolha já é a dela
+  tree.remove(id);
+  tree.activatePath(id, 2, 100);
+  assert.equal(tree.active.get(id), 2);
+  // Com o Corpo de Aço, não evade nada e não há o que converter
+  const before = stats.values.defense;
+  stats.setModifiers('steel', KEYSTONES.find((key) => key.id === 'ks-aco').modifiers);
+  assert.equal(stats.values.totalEvasionArea, 0);
+  assert.equal(stats.values.defense, before);
+});

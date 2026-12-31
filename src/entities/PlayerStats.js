@@ -82,7 +82,10 @@ export class PlayerStats {
     //   Defesa = fixo de Defesa × (1 + % de Defesa) + fixo de Evasão × (1 + % de Evasão + % de Defesa)
     // O teto da Defesa em % continua o mesmo. As evasões por tipo de golpe não são valores: não convertem, só deixam de funcionar.
     const steel = sumOf('evasionToDefense', []).flat > 0;
-    if (steel) {
+    // Keystone Intocável: o valor de Evasão some inteiro, então não sobra nada para o Corpo de Aço converter
+    const bare = sumOf('noBaseEvasion', []).flat > 0;
+    if (bare) values.evasion = 0;
+    if (steel && !bare) {
       const [defense, evasion] = [sumOf('defense', fromAttributes), sumOf('evasion', fromAttributes)];
       values.defense = round((this.base.defense + defense.flat) * (1 + defense.increased / 100) +
         (this.base.evasion + evasion.flat) * (1 + (evasion.increased + defense.increased) / 100));
@@ -128,7 +131,9 @@ export class PlayerStats {
       const own = Math.min(Math.max(values[`evasion${category}`], 0), values[max]);
       const maxTotal = `maxTotalEvasion${category}`;
       values[maxTotal] = Math.min(values[maxTotal], CATEGORY_ABSOLUTE_CAP);
-      values[`totalEvasion${category}`] = steel ? 0 : round(Math.min(values.effectiveEvasion + own, values[maxTotal]));
+      // O golpe escolhido na Intocável passa de todos os tetos. Mas quem não pode evadir (Corpo de Aço) não evade nada
+      const sure = sumOf(`evadeAll${category}`, []).flat > 0;
+      values[`totalEvasion${category}`] = steel ? 0 : sure ? 100 : round(Math.min(values.effectiveEvasion + own, values[maxTotal]));
     }
 
     // Efetiva = calculada limitada ao máximo (sem piso: pode ser negativa)
