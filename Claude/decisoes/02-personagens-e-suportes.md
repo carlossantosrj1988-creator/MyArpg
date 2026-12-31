@@ -143,7 +143,7 @@ Regra antiga que continua: no nível 10 o personagem escolhe uma para sempre (ro
 
 - **Feito (0.11):** o Eldritch Battery do **PoE 2** (**[DECIDIDO]** pelo Carlos). Todo o Escudo de Vida **fixo** (flat) vira Mana, e só o fixo. O % de Escudo não entra na conta; o % de Mana vale sobre o total. O personagem fica sem Escudo de Vida.
 - O "+ Escudo %" que é da própria peça já está dentro do valor fixo dela, como no PoE.
-- Fica **no campo do Cristal**, no vazio à direita dele (**[DECIDIDO]** pelo Carlos na 0.12; antes era ao lado do Olho). Sai da linha de baixo, a 9 pontos do centro. Combina com Mente Sobre o Corpo.
+- Fica **no campo do Cristal**, no vazio à direita dele (**[DECIDIDO]** pelo Carlos). O caminho sai do **nó do hexágono ao lado do Olho** e entra para o lado de dentro, a 12 pontos do centro. Combina com Mente Sobre o Corpo.
 - **[PENDENTE]** No PoE 2 ela também **dobra o custo de Mana** das habilidades. As nossas ainda não gastam Mana: perguntar ao Carlos quando gastarem.
 - Nome escolhido pelo Claude **[TESTE]**.
 

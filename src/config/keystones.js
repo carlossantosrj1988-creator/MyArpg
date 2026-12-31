@@ -36,8 +36,8 @@ export const KEYSTONES = [
     modifiers: [{ stat: 'damageFromMana', kind: 'flat', value: 40 }]
   },
   {
-    // Eldritch Battery do PoE 2, no campo do Cristal
-    id: 'ks-bateria', name: 'BATERIA ARCANA', from: 'm-B', x: 2015, y: 676, radius: 62, art: 'battery', color: '#5ad8ff',
+    // Eldritch Battery do PoE 2: sai do nó do hexágono ao lado do Olho e fica do lado de dentro, no campo do Cristal
+    id: 'ks-bateria', name: 'BATERIA ARCANA', from: 'e-B', x: 1984, y: 668, radius: 54, art: 'battery', color: '#5ad8ff',
     effects: [
       { good: true, text: 'TODO O ESCUDO DE VIDA FIXO VIRA MANA.' },
       { text: 'OS BÔNUS EM % DE ESCUDO NÃO CONTAM NA TROCA.' },
