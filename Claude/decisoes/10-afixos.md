@@ -135,7 +135,7 @@ As evasões secundárias funcionam como as resistências da Evasão.
 |---|---|---|
 | Anel (revisado pelo Carlos) | + Escudo; + dano físico, fogo, gelo, raio ou caos em ataques; **% de dano elemental em ataques**; **% de dano de magia**; **% de dano de um tipo** (físico, fogo, gelo, raio ou caos) | % de velocidade de ataque; % de velocidade de conjuração; **% de chance de crítico**; **evasão corpo a corpo, projétil ou área**; **% nas 3 resistências elementais juntas** (a dupla física e caos é só do amuleto) **[DECIDIDO]**; % de raridade; Vida ou Mana ao acertar (raro) |
 | Amuleto | + Escudo; + Aura; % de Defesa, Evasão ou Escudo total; % de dano corpo a corpo, projétil ou magia | **% nas 3 resistências elementais juntas [DECIDIDO]**; **% de resistência física e a caos juntas, raro [DECIDIDO]**; + nível de habilidades de um tipo (muito raro); % de chance de crítico; % de raridade |
-| Cinto | + Escudo; + Defesa; + Evasão | recarga do Escudo |
+| Cinto (aprovado pelo Carlos: útil e tanque) | + Escudo; + Defesa; + Evasão | recarga do Escudo |
 | Escudo | % de bloqueio da própria peça; % de dano de magia (só tipos com INT) | evasão corpo a corpo, projétil ou área (só tipos com DES); recuperação do Escudo de Vida (só tipos com INT) |
 
 ## Ideias para itens únicos
