@@ -218,6 +218,14 @@ Conversada em 31/12/2026. Base: Divine Shield do **PoE 1**. Nome provisório do 
 - **[PENDENTE]** No PoE 2 ela também **dobra o custo de Mana** das habilidades. As nossas ainda não gastam Mana: perguntar ao Carlos quando gastarem.
 - Nome escolhido pelo Claude **[TESTE]**.
 
+## Keystones guardadas
+
+O Carlos separou para fazer depois. Falta o lugar e o número de cada uma.
+
+- **Iron Grip** (PoE 1): Força aumenta o dano de **projétil**.
+- **Iron Will** (PoE 1): Força aumenta o dano de **magia**.
+- **[PENDENTE]** No PoE a Força já dá dano corpo a corpo, e elas estendem isso. No nosso jogo ela não dá dano. Sugestão do Claude: 1% a cada 10 de Força.
+
 ## Keystones de espada
 
 - **Feito (0.6):** Duas Espadas, depois da **ponta do FOR** (**[DECIDIDO]** pelo Carlos), custa 10 pontos vindo do centro. Regra em `src/config/keystones.js`, planeta em `src/ui/tree/planets.js`: morto quando apagado; aceso, vira um mundo em brasa atravessado por duas espadas.

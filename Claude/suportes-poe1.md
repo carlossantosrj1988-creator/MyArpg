@@ -5,7 +5,7 @@ Pedido do Carlos (0.20): ver as suportes do PoE 1 **uma por uma**, começando pe
 - Separadas pelo atributo que a gema **pede**, e não pela cor. Nome em inglês, como no jogo.
 - **Números da gema no nível 1** (pedido do Carlos: com os de nível 20 as passivas ficariam fortes demais). A descrição é um resumo do Claude, não o texto do jogo.
 - Fonte dos dados: Path of Building Community 2.69.1 (`src/Data/Gems.lua` e `src/Data/Skills/sup_*.lua`).
-- Coluna **Virou**: cada uma vai para uma de três caixas: **passiva**, **suporte** ou **descartada**. Na ordem da lista. Nesta etapa só se separa e já se ajusta o número (nerf ou buff). **Quem fala nerf ou buff é o Carlos:** se ele não falar de número, fica o original. Constelação e divisão entre pequenas e médias ficam para depois.
+- Coluna **Virou**: cada uma vai para uma de três caixas: **passiva**, **suporte** ou **descartada**. Algumas viram **Keystone** e ficam guardadas. Na ordem da lista. Nesta etapa só se separa e já se ajusta o número (nerf ou buff). **Quem fala nerf ou buff é o Carlos:** se ele não falar de número, fica o original. Constelação e divisão entre pequenas e médias ficam para depois.
 - As de Força são para **corpo a corpo** no nosso jogo, mesmo que no PoE sirvam para outros golpes. Não vão para o Titã.
 - Coluna **Tags**: as do PoE, traduzidas. Servem para saber em qual habilidade a **suporte** encaixa. Se virar **passiva**, a tag não manda: vale o que a descrição da passiva disser.
 - As versões **Awakened** são a mesma suporte mais forte, então ficam só listadas.
@@ -41,8 +41,8 @@ Pedido do Carlos (0.20): ver as suportes do PoE 1 **uma por uma**, começando pe
 | 16 | Fire Penetration | Fogo | O golpe ignora 20% da resistência a fogo. | **Passiva**, com **15%** (nerf do Carlos). Descrição: *Seus golpes ignoram 15% da resistência a fogo dos inimigos*. Serve para qualquer dano de fogo |
 | 17 | Fist of War | Pancada no chão, Ataque, Corpo a corpo, Área | A cada 2,5 s, a próxima pancada no chão dá 70% mais dano numa área 40% maior. | **Suporte**, com **20% mais dano e área 80% maior** (Carlos; era 70% e 40%). Descrição: *A cada 2,5 segundos, sua próxima pancada no chão dá 20% mais dano e tem área 80% maior* |
 | 18 | Fortify | Ataque, Corpo a corpo | Acertar corpo a corpo dá Fortificação (menos dano recebido) e 10% mais dano. | **Descartada** |
-| 19 | Iron Grip | Projétil, Físico | O bônus de dano da Força também vale para projéteis. | |
-| 20 | Iron Will | Magia | O bônus de dano da Força também vale para magias. | |
+| 19 | Iron Grip | Projétil, Físico | O bônus de dano da Força também vale para projéteis. | **Keystone**, guardada para depois (Carlos). No nosso jogo Força não dá dano: a regra precisa ser adaptada para dano de projétil **[PENDENTE]** |
+| 20 | Iron Will | Magia | O bônus de dano da Força também vale para magias. | **Keystone**, guardada para depois (Carlos). No nosso jogo Força não dá dano: a regra precisa ser adaptada para dano de magia **[PENDENTE]** |
 | 21 | Item Quantity | nenhuma | Inimigos mortos soltam 17% mais itens. | |
 | 22 | Knockback | nenhuma | 25% de chance de empurrar o inimigo, 50% mais longe. | |
 | 23 | Less Duration | Duração | A habilidade dura 40% menos e dá 10% mais dano. | |
