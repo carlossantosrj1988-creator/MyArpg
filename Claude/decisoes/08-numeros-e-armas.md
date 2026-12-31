@@ -124,15 +124,15 @@ Dano, crítico e velocidade **[DECIDIDO]** pelo Carlos. **[DECIDIDO]** Só a Cav
 
 ### Pistolas (1 mão, projétil)
 
-**[DECIDIDO]** Aprovadas pelo Carlos.
+**[DECIDIDO]** Números e implícitos aprovados pelo Carlos.
 
-| Base | Dano | Crítico | Por seg. |
-|---|---:|---:|---:|
-| Garrucha | 1–3 | 1,5% | 1,6 |
-| Revólver | 2–5 | 1,5% | 1,6 |
-| Pistola de Pregos | 6–10 | 1,5% | 1,6 |
-| Pistola de Choque | 12–19 | 2% | 1,6 |
-| Pistola a Laser | 19–29 | 2% | 1,6 |
+| Base | Dano | Crítico | Por seg. | Implícito |
+|---|---:|---:|---:|---|
+| Garrucha | 1–3 | 1,5% | 1,6 | — |
+| Revólver | 2–5 | 1,5% | 1,6 | +1 de bônus de crítico |
+| Pistola de Pregos | 6–10 | 1,5% | 1,6 | — |
+| Pistola de Choque | 12–19 | 2% | 1,6 | +1 projétil |
+| Pistola a Laser | 19–29 | 2% | 1,6 | — |
 
 ### Rifles (2 mãos, projétil)
 
