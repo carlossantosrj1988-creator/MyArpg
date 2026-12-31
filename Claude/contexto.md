@@ -300,3 +300,5 @@ Testado em navegador com toque simulado (dano, morte, três reinícios, joystick
 - Atualização dentro do jogo (`src/update/`, `sw.js`, `versao.json`): ao abrir, a cada 3 min e ao voltar para o app, procura versão nova. Só fora da luta aparece NOVA VERSÃO com BAIXAR E REINICIAR ou DEPOIS. Baixa só o que mudou, confere pelo sha do git e troca tudo de uma vez; o save não é tocado. **Publicar = push na `main`, nada mais.** Mudança só em documentos não avisa. Pasta nova usada pelo jogo precisa entrar em `isGameFile`. **Não criar `.nojekyll`**: quem preenche `versao.json` é o Jekyll do Pages.
 
 - 0.1: começa a numeração. Aparece no canto de cima da tela inicial e no aviso de versão nova.
+
+- 0.2: tela de Passivas refeita como mapa do céu em pixel. `src/ui/PassiveTreePanel.js` (toque, câmera, cartão), `src/ui/tree/sky.js` (fundo), `src/ui/tree/Raster.js` (pintura ponto a ponto), `src/config/constellations.js` (54 figuras). Os dados e as regras da árvore não mudaram.

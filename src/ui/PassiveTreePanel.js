@@ -1,39 +1,46 @@
 import { getPassivePoints } from '../config/experience.js';
+import { buildConstellations } from '../config/constellations.js';
 import { PassiveTree, TREE_CENTER } from '../systems/PassiveTree.js';
+import { PixelPen } from '../title/PixelPen.js';
+import { getPixelSize, inside, wrap, OFF } from '../title/PixelScreen.js';
+import { textWidth } from '../title/pixelFont.js';
+import { Raster, toRgb } from './tree/Raster.js';
+import { Sky } from './tree/sky.js';
 
-// Tela da árvore: canvas próprio (nítido na resolução do celular) com botões em HTML por cima.
-// Um dedo arrasta, dois dedos dão zoom, e um toque abre o cartão do nó.
+// Tela da árvore: um mapa do céu em pixel. Cada galho de passivas é uma constelação, com a figura dela atrás.
+// Um dedo arrasta, dois dedos dão zoom, e um toque abre o cartão da estrela.
 const COLORS = { for: '#ff1433', des: '#1fff3c', int: '#1466ff' };
 const NAMES = { for: 'FOR', des: 'DES', int: 'INT' };
 const NEUTRAL = '#8e9ac8';
 const MIXED = { 'des,int': '#28d6bf', 'for,des': '#d8c533', 'for,int': '#d05bd0', 'for,des,int': '#ffffff' };
 const TYPES = {
-  centro: { radius: 60, sides: 6, color: '#21e6ff' },
-  atributo: { radius: 15, sides: 6 },
-  pequena: { radius: 13, sides: 16, color: '#ff3fd0', name: 'Passiva pequena' },
-  maior: { radius: 24, sides: 8, color: '#ffd23f', name: 'Passiva média' }
+  centro: { radius: 30, color: '#21e6ff' },
+  atributo: { radius: 12 },
+  pequena: { radius: 12, name: 'PASSIVA PEQUENA' },
+  maior: { radius: 22, color: '#ffd23f', name: 'PASSIVA MÉDIA' }
 };
-const REGIONS = [['INT', '#4d8dff'], ['DES + INT', '#28d6bf'], ['DES', '#1fff3c'], ['FOR + DES', '#d8c533'], ['FOR', '#ff4058'], ['FOR + INT', '#d05bd0']];
+const REGIONS = [['INT', '#6ea2ff'], ['DES + INT', '#28d6bf'], ['DES', '#5cff70'], ['FOR + DES', '#e8d650'], ['FOR', '#ff6a7c'], ['FOR + INT', '#e07ee0']];
 const UNDO = { kind: 'currency', id: 'undo' }; // moeda Desfazer: 1 por ponto removido
 const TAP_DISTANCE = 10; // px: acima disso é arrasto
 const MAX_ZOOM = 2.4;
 const MAX_GLIDE = 2.5; // px por ms depois de soltar o dedo
+const REST = 1000 / 24; // sem dedo na tela, 24 quadros por segundo bastam
+const HEADER = 19; // altura do cabeçalho, em pontos
+const BIRTH = 0.7; // s da explosão de cada estrela acesa
+const WINDOW = { line: '#4a5cae', side: '#2c3878', a: '#0c1030', b: '#0a0d28' };
+const WHITE = [255, 255, 255];
+const DARK = [9, 11, 30];
+const rgb = new Map();
+const getRgb = (color) => rgb.get(color) ?? rgb.set(color, toRgb(color)).get(color);
 
 const describe = (attributes) => attributes.for && attributes.des && attributes.int
-  ? `+${attributes.for} em todos`
-  : Object.entries(attributes).map(([key, value]) => `+${value} ${NAMES[key]}`).join(' e ');
-const plural = (amount) => `${amount} ponto${amount === 1 ? '' : 's'}`;
+  ? `+${attributes.for} EM TODOS`
+  : Object.entries(attributes).map(([key, value]) => `+${value} ${NAMES[key]}`).join(' E ');
+const plural = (amount) => `${amount} PONTO${amount === 1 ? '' : 'S'}`;
 
-function addShape(path, { x, y }, radius, sides) {
-  for (let i = 0; i < sides; i++) {
-    const angle = Math.PI / 6 + i * 2 * Math.PI / sides;
-    path[i ? 'lineTo' : 'moveTo'](x + radius * Math.cos(angle), y + radius * Math.sin(angle));
-  }
-  path.closePath();
-}
-
-export class PassiveTreePanel {
+export class PassiveTreePanel extends PixelPen {
   constructor(scene, onClose, player) {
+    super();
     this.tree = new PassiveTree();
     this.player = player;
     this.onClose = onClose;
@@ -49,39 +56,21 @@ export class PassiveTreePanel {
     this.root = document.createElement('div');
     this.root.className = 'tree-panel';
     this.root.hidden = true;
-    this.root.innerHTML = `
-      <canvas></canvas>
-      <header>
-        <h2>PASSIVAS</h2>
-        <div class="tree-points"><b></b><small></small></div>
-        <div class="st-badges"><div class="st-badge for"></div><div class="st-badge des"></div><div class="st-badge int"></div></div>
-        <button type="button" class="st-close" data-do="close" aria-label="Fechar">✕</button>
-      </header>
-      <nav>
-        <button type="button" data-do="in" aria-label="Aproximar">+</button>
-        <button type="button" data-do="out" aria-label="Afastar">−</button>
-        <button type="button" data-do="fit">VER TUDO</button>
-        <button type="button" data-do="reset">ZERAR (TESTE)</button>
-      </nav>
-      <aside hidden></aside>`;
-    const find = (selector) => this.root.querySelector(selector);
-    this.canvas = find('canvas');
+    this.root.setAttribute('role', 'application');
+    this.root.setAttribute('aria-label', 'Passivas');
+    this.canvas = document.createElement('canvas');
+    this.root.appendChild(this.canvas);
     this.context = this.canvas.getContext('2d');
-    this.header = find('header');
-    this.points = find('.tree-points');
-    this.badges = [['strength', 'FOR'], ['dexterity', 'DES'], ['intelligence', 'INT']]
-      .map(([stat, label], index) => ({ stat, label, element: this.root.querySelectorAll('.st-badge')[index] }));
-    this.card = find('aside');
-    this.resetButton = find('[data-do=reset]');
+    this.raster = new Raster();
+    this.boxes = [];         // botões do último quadro
+    this.births = [];        // estrelas acabando de acender
+    this.constellations = buildConstellations(this.tree.data);
+    this.homes = new Map(this.constellations.flatMap((figure) => figure.ids.map((id) => [id, figure])));
 
     // Nada do que acontece aqui pode chegar ao jogo
     for (const type of ['touchstart', 'touchmove', 'touchend', 'touchcancel', 'mousedown', 'mousemove', 'mouseup', 'pointerdown', 'pointerup']) {
       this.root.addEventListener(type, (event) => event.stopPropagation(), { passive: true });
     }
-    this.root.addEventListener('click', (event) => {
-      const button = event.target.closest('button');
-      if (button && !button.disabled) this.press(button.dataset);
-    });
     this.bindGestures();
     document.getElementById('game').appendChild(this.root);
 
@@ -98,6 +87,7 @@ export class PassiveTreePanel {
   load(entries) {
     this.tree.load(entries);
     this.changed();
+    this.births = [];
   }
 
   freePoints() { return getPassivePoints(this.player.stats.level) - this.tree.used; }
@@ -110,11 +100,15 @@ export class PassiveTreePanel {
       return { x: event.clientX - box.left, y: event.clientY - box.top };
     };
     canvas.addEventListener('pointerdown', (event) => {
+      const spot = local(event);
+      // Botão, ou o cartão: não chega ao mapa
+      const button = this.findButton(spot);
+      if (!pointers.size && (button || this.covers(spot))) { this.held = button ?? { box: null }; return; }
       canvas.setPointerCapture?.(event.pointerId);
       if (!pointers.size) this.gesture = { travel: 0, pinched: false };
       else this.gesture.pinched = true;
       this.velocity = { x: 0, y: 0 };
-      pointers.set(event.pointerId, { ...local(event), time: event.timeStamp });
+      pointers.set(event.pointerId, { ...spot, time: event.timeStamp });
     });
     canvas.addEventListener('pointermove', (event) => {
       const before = pointers.get(event.pointerId);
@@ -141,6 +135,12 @@ export class PassiveTreePanel {
       this.zoomBy(distance / oldDistance, (now.x + other.x) / 2, (now.y + other.y) / 2);
     });
     const release = (event, cancelled) => {
+      if (this.held && !pointers.has(event.pointerId)) {
+        const { held } = this;
+        this.held = null;
+        if (!cancelled && held.box && !held.disabled && this.findButton(local(event))?.id === held.id) this.press(held);
+        return;
+      }
       const last = pointers.get(event.pointerId);
       if (!pointers.delete(event.pointerId) || pointers.size) return;
       const { travel, pinched } = this.gesture;
@@ -154,6 +154,16 @@ export class PassiveTreePanel {
       const point = local(event);
       this.zoomBy(Math.exp(-event.deltaY * 0.0015), point.x, point.y);
     }, { passive: false });
+  }
+
+  toPixel({ x, y }) { return [x / this.pixel, y / this.pixel]; }
+  findButton(spot) {
+    const [x, y] = this.toPixel(spot);
+    return this.boxes.find(({ box }) => inside(x, y, box, 0)) ?? this.boxes.find(({ box }) => inside(x, y, box, 3));
+  }
+  covers(spot) {
+    const [x, y] = this.toPixel(spot);
+    return y < HEADER || Boolean(this.focus && this.card && inside(x, y, this.card));
   }
 
   tap({ x, y }) {
@@ -171,10 +181,10 @@ export class PassiveTreePanel {
   // ---- Câmera ----
   get minZoom() { return this.fitZoom() * 0.85; }
 
-  // Área livre entre o cabeçalho e os botões
+  // Área livre abaixo do cabeçalho
   area() {
-    const top = this.header.offsetHeight;
-    return { top, height: Math.max(120, this.size.height - top - 60) };
+    const top = HEADER * this.pixel;
+    return { top, height: Math.max(120, this.size.height - top - 25 * this.pixel) };
   }
 
   fitZoom() { return Math.min(this.size.width, this.area().height) / (this.tree.data.lado * 1.1); }
@@ -208,33 +218,32 @@ export class PassiveTreePanel {
     this.clamp();
   }
 
-  // Se o cartão cobrir o nó, a árvore anda até ele aparecer
+  // Se o cartão cobrir a estrela, o céu anda até ela aparecer
   reveal(node) {
-    const box = this.canvas.getBoundingClientRect();
-    const card = this.card.getBoundingClientRect();
+    const edge = this.layoutCard().x * this.pixel - 40;
     const x = node.x * this.view.zoom + this.view.x;
-    const y = node.y * this.view.zoom + this.view.y;
-    const sideways = card.width < box.width * 0.7;
-    const margin = 50;
-    if (sideways && x > card.left - box.left - margin) this.pan(card.left - box.left - margin - x, 0);
-    if (!sideways && y > card.top - box.top - margin) this.pan(0, card.top - box.top - margin - y);
+    if (x > edge) this.pan(edge - x, 0);
   }
 
   measure() {
-    const ratio = Math.min(window.devicePixelRatio || 1, 2);
     const { clientWidth: width, clientHeight: height } = this.root;
+    if (!width) return;
     this.view.x += (width - this.size.width) / 2;
     this.view.y += (height - this.size.height) / 2;
-    this.size = { width, height, ratio };
-    this.canvas.width = Math.round(width * ratio);
-    this.canvas.height = Math.round(height * ratio);
+    this.size = { width, height };
+    this.pixel = getPixelSize(width, height);
+    this.canvas.width = Math.ceil(width / this.pixel);
+    this.canvas.height = Math.ceil(height / this.pixel);
+    Object.assign(this.canvas.style, { width: `${this.canvas.width * this.pixel}px`, height: `${this.canvas.height * this.pixel}px` });
+    this.raster.resize(this.context, this.canvas.width, this.canvas.height);
+    this.sky ??= new Sky();
     const side = this.tree.data.lado / 2;
-    if (!this.view.zoom) this.centerOn(side, side, Math.min(1, Math.max(this.fitZoom(), Math.min(width, height) / 900)));
+    if (!this.view.zoom) this.centerOn(side, side, Math.min(1, Math.max(this.fitZoom(), Math.min(width, height) / 620)));
     else this.zoomBy(1);
   }
 
   // ---- Botões e cartão ----
-  press({ do: action, choice }) {
+  press({ id: action, choice }) {
     this.velocity = { x: 0, y: 0 };
     if (action !== 'reset') this.setResetting(false);
     if (action === 'close') return this.hide();
@@ -242,11 +251,16 @@ export class PassiveTreePanel {
     if (action === 'out') this.zoomBy(1 / 1.4);
     if (action === 'fit') { this.open(null); this.centerOn(this.tree.data.lado / 2, this.tree.data.lado / 2, this.fitZoom()); }
     if (action === 'cancel') this.open(null);
-    if (action === 'activate') {
+    if (action === 'activate' || action === 'choose') {
       if (this.tree.isActive(this.focus.id)) {
         if (Number(choice) === this.tree.active.get(this.focus.id) || !this.currency.spend(UNDO)) return;
         this.tree.setChoice(this.focus.id, Number(choice));
-      } else this.tree.activatePath(this.focus.id, Number(choice ?? -1), this.freePoints());
+      } else {
+        const path = [...this.path];
+        if (!this.tree.activatePath(this.focus.id, Number(choice ?? -1), this.freePoints())) return;
+        const now = performance.now() / 1000;
+        this.births = path.map((id, index) => ({ node: this.tree.nodes.get(id), at: now + index * 0.09 }));
+      }
       this.changed();
     }
     if (action === 'remove' && this.tree.canRemove(this.focus.id) && this.currency.spend(UNDO)) {
@@ -262,7 +276,6 @@ export class PassiveTreePanel {
   setResetting(on) {
     clearTimeout(this.resetTimer);
     this.resetting = on;
-    this.resetButton.textContent = on ? 'CONFIRMA?' : 'ZERAR (TESTE)';
     if (on) this.resetTimer = setTimeout(() => this.setResetting(false), 2500);
   }
 
@@ -276,46 +289,39 @@ export class PassiveTreePanel {
   open(node) {
     this.focus = node;
     this.path = node ? this.tree.getPath(node.id) : [];
-    this.card.hidden = !node;
-    if (!node) return;
-    this.card.innerHTML = this.buildCard(node);
-    this.reveal(node);
+    this.info = node && this.describeCard(node);
+    if (node) this.reveal(node);
   }
 
-  buildCard(node) {
+  describeCard(node) {
     const active = this.tree.isActive(node.id);
     const cost = this.path.length;
     const missing = cost - this.freePoints();
-    const current = active ? this.tree.active.get(node.id) : null;
-    const options = node.escolha ?? this.path.map((id) => this.tree.nodes.get(id)).find((step) => step.escolha)?.escolha;
+    const options = node.escolha ?? this.path.map((id) => this.tree.nodes.get(id)).find((step) => step.escolha)?.escolha ?? null;
     const undo = this.currency.get(UNDO);
-    const blocked = (active ? !undo : missing > 0) ? 'disabled' : '';
-
-    const title = TYPES[node.tipo].name ?? (node.escolha ? (active ? describe(this.tree.getAttributes(node.id)) : 'Atributo à escolha') : describe(node.atributos));
+    const figure = this.homes.get(node.id);
+    const title = TYPES[node.tipo].name ?? (node.escolha ? (active ? describe(this.tree.getAttributes(node.id)) : 'ATRIBUTO À ESCOLHA') : describe(node.atributos));
     const notes = [];
-    if (node.tipo !== 'atributo') notes.push('Bônus ainda não definido.');
-    if (!active) notes.push(cost === 1 ? 'Custa 1 ponto.' : `Fica a ${cost} nós daqui: custa ${plural(cost)} e ativa o caminho todo.`);
-    if (blocked && !active) notes.push(`<b class="miss">Falta${missing === 1 ? '' : 'm'} ${plural(missing)}.</b>`);
-    else if (!active && options && cost > 1) notes.push('Escolha o atributo dos nós do caminho:');
-    if (active) notes.push(`${options ? 'Trocar ou remover' : 'Remover'} custa 1 Desfazer. Você tem ${undo}.`);
+    if (node.tipo !== 'atributo') notes.push(['BÔNUS AINDA NÃO DEFINIDO', '#8e9ac8']);
+    if (!active) notes.push([`CUSTA ${plural(cost)}${cost > 1 ? ', ACENDE O CAMINHO TODO' : ''}`, '#cbd3f4']);
+    if (!active && missing > 0) notes.push([`FALTA${missing === 1 ? '' : 'M'} ${plural(missing)}`, '#ff7a8b']);
+    if (active) notes.push([`${options ? 'TROCAR OU REMOVER' : 'REMOVER'} CUSTA 1 DESFAZER. VOCÊ TEM ${undo}`, '#cbd3f4']);
+    return {
+      title, notes, figure, options, active,
+      current: active ? this.tree.active.get(node.id) : null,
+      blocked: active ? !undo : missing > 0,
+      removable: active && this.tree.canRemove(node.id)
+    };
+  }
 
-    let buttons = '';
-    if (options) {
-      buttons = options.map((attributes, index) => {
-        const keys = Object.keys(attributes);
-        return `<button type="button" class="${index === current ? 'on' : ''}" style="--tone:${keys.length > 1 ? '#fff' : COLORS[keys[0]]}" ` +
-          `data-do="activate" data-choice="${index}" ${blocked}>${describe(attributes)}</button>`;
-      }).join('');
-    } else if (!active) {
-      buttons = `<button type="button" class="wide main" data-do="activate" ${blocked}>ATIVAR</button>`;
-    }
-    if (active) {
-      const removable = this.tree.canRemove(node.id);
-      buttons += `<button type="button" class="wide danger" data-do="remove" ${removable && undo ? '' : 'disabled'}>` +
-        `${removable ? 'REMOVER' : 'REMOVA ANTES OS SEGUINTES'}</button>`;
-    }
-    return `<button type="button" class="tree-cancel" data-do="cancel" aria-label="Fechar cartão">✕</button>
-      <h3 class="${node.tipo}">${title}</h3><p>${notes.join(' ')}</p><div class="tree-options">${buttons}</div>`;
+  // Cartão no canto de baixo, à direita, do tamanho do que tem dentro
+  layoutCard() {
+    const { width, height } = this.canvas;
+    const { notes, figure, options, active } = this.info;
+    const w = Math.min(168, width - 16);
+    const lines = notes.flatMap(([value, color]) => wrap(value, Math.floor((w - 14) / 6)).map((line) => [line, color]));
+    const h = 20 + (figure ? 11 : 0) + lines.length * 10 + (options ? 40 : active ? 0 : 22) + (active ? 22 : 0) + 3;
+    return { x: width - w - 8, y: height - h - 5, w, h, lines };
   }
 
   // ---- Desenho ----
@@ -330,162 +336,232 @@ export class PassiveTreePanel {
     return TYPES[node.tipo].color ?? MIXED[mixed] ?? colors[0] ?? NEUTRAL;
   }
 
-  // O que não se mexe vira poucos traços grandes, refeitos só quando a árvore muda:
-  // é isso que mantém o arrasto leve com quase 500 nós na tela.
+  // Quem está aceso, quem dá para acender e quanto falta em cada constelação: só muda quando a árvore muda
   buildStatic() {
     const { tree } = this;
-    const pathFor = (map, color) => map.get(color) ?? map.set(color, new Path2D()).get(color);
-    this.idleEdges = new Map();
-    this.idleRings = new Map();
-    this.idleBodies = new Path2D();
-    this.liveEdges = [];
-    this.liveNodes = [];
-    this.openNodes = [];
-    for (const [idA, idB] of tree.data.ligacoes) {
-      const a = tree.nodes.get(idA);
-      const b = tree.nodes.get(idB);
-      if (tree.isActive(idA) && tree.isActive(idB)) { this.liveEdges.push([a, b]); continue; }
-      const special = [a, b].find((node) => node.tipo === 'pequena' || node.tipo === 'maior');
-      const path = pathFor(this.idleEdges, special ? this.nodeColor(special) : NEUTRAL);
-      path.moveTo(a.x, a.y);
-      path.lineTo(b.x, b.y);
+    this.openNodes = tree.data.nos.filter((node) => tree.isReachable(node.id));
+    this.links = tree.data.ligacoes.map(([idA, idB]) => {
+      const [a, b] = [tree.nodes.get(idA), tree.nodes.get(idB)];
+      const special = [a, b].find((node) => this.homes.has(node.id));
+      const live = tree.isActive(idA) && tree.isActive(idB);
+      const color = special ? this.homes.get(special.id).color : live ? this.nodeColor(a.id === TREE_CENTER ? b : a) : NEUTRAL;
+      return { a, b, live, color: getRgb(color) };
+    });
+    for (const figure of this.constellations) figure.lit = figure.ids.filter((id) => tree.isActive(id)).length;
+  }
+
+  starColor(node) { return node.tipo === 'pequena' ? this.homes.get(node.id).color : this.nodeColor(node); }
+
+  draw(t) {
+    const { raster, view, pixel } = this;
+    const scale = view.zoom / pixel;
+    const [left, top] = [view.x / pixel, view.y / pixel];
+    const place = (x, y) => [Math.round(x * scale + left), Math.round(y * scale + top)];
+    const seen = ([x, y], margin) => x > -margin && y > -margin && x < raster.width + margin && y < raster.height + margin;
+    const middle = this.tree.data.lado / 2;
+    this.sky.drawSpace(raster, (this.size.width / 2 - view.x) / view.zoom, (this.size.height / 2 - view.y) / view.zoom, t);
+    this.sky.drawGalaxy(raster, middle, place, scale, t);
+    const near = this.constellations.filter((figure) => seen(place(figure.x, figure.y), figure.size * scale * 0.6));
+    near.forEach((figure) => this.drawFigure(figure, place, scale, t));
+    this.drawLinks(place, t);
+    if (this.focus) this.drawPath(place, t);
+    for (const node of this.tree.data.nos) {
+      const spot = place(node.x, node.y);
+      if (seen(spot, 14)) this.drawStar(node, spot, scale, t);
     }
-    for (const node of tree.data.nos) {
-      const { radius, sides } = TYPES[node.tipo];
-      if (tree.isActive(node.id)) { this.liveNodes.push(node); continue; }
-      if (tree.isReachable(node.id)) this.openNodes.push(node);
-      addShape(this.idleBodies, node, radius, sides);
-      const ring = pathFor(this.idleRings, this.nodeColor(node));
-      addShape(ring, node, radius, sides);
-      addShape(ring, node, radius * 0.3, sides);
+    this.drawSigns(place, scale, t);
+    raster.show();
+    this.drawNames(near, place, scale);
+    this.drawInterface(t);
+  }
+
+  // Apagada é quase um fantasma; cada estrela acesa clareia, e completa ela brilha inteira
+  drawFigure(figure, place, scale, t) {
+    const { raster } = this;
+    const part = figure.lit / figure.ids.length;
+    const chosen = this.focus && this.homes.get(this.focus.id) === figure;
+    const color = getRgb(figure.color);
+    const breath = 0.85 + 0.15 * Math.sin(t * 1.3 + figure.x);
+    const light = Math.min(0.95, 0.34 + part * 0.4 + (part === 1 ? 0.2 : 0) + (chosen ? 0.15 : 0)) * breath;
+    let step = 0;
+    for (const { filled, points } of figure.parts) {
+      const path = points.map(([x, y]) => [x * scale + place(0, 0)[0], y * scale + place(0, 0)[1]]);
+      if (filled && scale > 0.08) raster.fill(path, color, light * 0.28);
+      // Um brilho corre pelo contorno
+      const shine = (at) => light + (((at - t * 22 - figure.x) % 90 + 90) % 90 < 7 ? 0.15 + part * 0.5 : 0);
+      for (let i = 0; i + 1 < path.length; i++) step = raster.line(...path[i], ...path[i + 1], color, shine, step);
+      if (filled) step = raster.line(...path.at(-1), ...path[0], color, shine, step);
     }
   }
 
-  // Dois ou três atributos: as cores giram dentro do nó
-  paint(node, time) {
-    const colors = TYPES[node.tipo].color ? [] : this.nodeColors(node);
-    if (colors.length < 2 || !this.context.createConicGradient) return this.nodeColor(node);
-    const gradient = this.context.createConicGradient(time * 2 + node.x * 0.01, node.x, node.y);
-    const stops = [...colors, ...colors, colors[0]];
-    stops.forEach((color, index) => gradient.addColorStop(index / (stops.length - 1), color));
-    return gradient;
+  drawLinks(place, t) {
+    const { raster } = this;
+    for (const { a, b, live, color } of this.links) {
+      const [from, to] = [place(a.x, a.y), place(b.x, b.y)];
+      if (!live) { raster.line(...from, ...to, color, (at) => at % 3 ? 0.42 : 0.12); continue; }
+      raster.line(...from, ...to, color, 1);
+      const steep = Math.abs(to[1] - from[1]) > Math.abs(to[0] - from[0]);
+      for (const side of [-1, 1]) raster.line(from[0] + (steep ? side : 0), from[1] + (steep ? 0 : side), to[0] + (steep ? side : 0), to[1] + (steep ? 0 : side), color, 0.35);
+      raster.line(...from, ...to, WHITE, (at) => ((at - t * 16) % 11 + 11) % 11 < 2 ? 0.9 : 0.12);
+    }
   }
 
-  draw(time) {
-    const { context: c, view, size } = this;
-    c.setTransform(1, 0, 0, 1, 0, 0);
-    c.clearRect(0, 0, this.canvas.width, this.canvas.height);
-    c.setTransform(size.ratio * view.zoom, 0, 0, size.ratio * view.zoom, size.ratio * view.x, size.ratio * view.y);
-    c.lineCap = 'round';
-    c.lineJoin = 'round';
-    // De longe as linhas engrossam para continuar visíveis
-    const thin = Math.max(3, 1.1 / view.zoom);
+  // Caminho que será comprado até a estrela aberta
+  drawPath(place, t) {
+    if (!this.path.length) return;
+    const start = this.tree.neighbors.get(this.path[0]).find((id) => this.tree.isActive(id));
+    const spots = [start, ...this.path].map((id) => { const { x, y } = this.tree.nodes.get(id); return place(x, y); });
+    const color = getRgb(this.path.length > this.freePoints() ? '#ff5a70' : '#ffd23f');
+    let step = 0;
+    for (let i = 0; i + 1 < spots.length; i++) step = this.raster.line(...spots[i], ...spots[i + 1], color, (at) => ((at - t * 14) % 6 + 6) % 6 < 4 ? 1 : 0.2, step);
+  }
 
-    c.globalAlpha = 0.45;
-    c.lineWidth = thin;
-    for (const [color, path] of this.idleEdges) { c.strokeStyle = color; c.stroke(path); }
-    c.globalAlpha = 1;
-
-    for (const [a, b] of this.liveEdges) {
-      const colorA = this.nodeColor(a.id === TREE_CENTER ? b : a);
-      const colorB = this.nodeColor(b.id === TREE_CENTER ? a : b);
-      let stroke = colorA;
-      if (colorA !== colorB) {
-        stroke = c.createLinearGradient(a.x, a.y, b.x, b.y);
-        stroke.addColorStop(0, colorA);
-        stroke.addColorStop(1, colorB);
-      }
-      c.beginPath();
-      c.moveTo(a.x, a.y);
-      c.lineTo(b.x, b.y);
-      c.strokeStyle = stroke;
-      c.globalAlpha = 0.28; c.lineWidth = 16; c.stroke();
-      c.globalAlpha = 1; c.lineWidth = Math.max(6, thin * 1.6); c.stroke();
-      c.strokeStyle = '#fff'; c.lineWidth = 2.2;
-      c.setLineDash([8, 20]); c.lineDashOffset = -time * 40; c.stroke(); c.setLineDash([]);
+  drawStar(node, [x, y], scale, t) {
+    const { raster } = this;
+    const size = TYPES[node.tipo].radius * scale;
+    const radius = Math.max(node.tipo === 'maior' ? 1 : 0, Math.round(size));
+    const beat = 0.5 + 0.5 * Math.sin(t * 2.4 + node.x * 0.7 + node.y);
+    if (node.id === TREE_CENTER) {
+      raster.glow(x, y, Math.round(radius * 2.4) + 3, getRgb('#21e6ff'), 0.9 + beat * 0.3);
+      raster.star(x, y, Math.round(radius * 1.7) + 2 + Math.round(beat), getRgb('#9ff4ff'), 0.8);
+      raster.disc(x, y, Math.max(1, Math.round(radius * 0.55)), WHITE);
+      return;
     }
+    const color = getRgb(this.starColor(node));
+    if (!this.tree.isActive(node.id)) {
+      if (radius < 2) { raster.add(x, y, color, 0.9); if (radius) for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) raster.add(x + dx, y + dy, color, node.tipo === 'maior' ? 0.7 : 0.35); return; }
+      raster.disc(x, y, radius, DARK);
+      raster.ring(x, y, radius, color, 0.7);
+      if (node.tipo === 'maior') { raster.star(x, y, radius - 1, color, 0.55 + beat * 0.2); return; }
+      raster.add(x, y, color, 0.7 + beat * 0.3);
+      if (radius > 3) for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) raster.add(x + dx, y + dy, color, 0.45);
+      return;
+    }
+    // Acesa. Dois ou três atributos: as cores se revezam
+    const colors = this.homes.has(node.id) ? [color] : this.nodeColors(node).map(getRgb);
+    const paint = colors[Math.floor(t * 1.5 + node.x) % colors.length] ?? color;
+    const wide = Math.max(1, radius);
+    raster.glow(x, y, Math.round(wide * 2.1) + 2, paint, 0.75 + beat * 0.25);
+    raster.star(x, y, Math.round(wide * 1.6) + (beat > 0.6 ? 2 : 1), paint, 0.9);
+    raster.disc(x, y, Math.max(node.tipo === 'maior' ? 1 : 0, Math.round(wide * 0.45)), WHITE);
+  }
 
-    c.fillStyle = '#0b0f26';
-    c.fill(this.idleBodies);
-    c.globalAlpha = 0.8;
-    c.lineWidth = thin;
-    for (const [color, path] of this.idleRings) { c.strokeStyle = color; c.stroke(path); }
-    c.globalAlpha = 1;
-
-    // Quem já pode ser ativado respira, mas só se houver ponto para gastar
+  // Por cima das estrelas: quem pode acender, quem está aberta e quem acabou de nascer
+  drawSigns(place, scale, t) {
+    const { raster } = this;
     if (this.freePoints() > 0) {
-      c.beginPath();
-      for (const node of this.openNodes) addShape(c, node, TYPES[node.tipo].radius + 7 + 3 * Math.sin(time * 4), TYPES[node.tipo].sides);
-      c.strokeStyle = '#fff'; c.lineWidth = thin; c.stroke();
-      c.globalAlpha = 0.16; c.fillStyle = '#fff'; c.fill(); c.globalAlpha = 1;
+      const wave = Math.round((t * 3) % 3);
+      for (const node of this.openNodes) if (scale < 0.1) { if (t % 1 < 0.5) raster.add(...place(node.x, node.y), WHITE, 0.8); } else raster.ring(...place(node.x, node.y), Math.max(1, Math.round(TYPES[node.tipo].radius * scale)) + 1 + wave, WHITE, 0.95 - wave * 0.27);
     }
-
-    for (const node of this.liveNodes) {
-      const { radius, sides } = TYPES[node.tipo];
-      const paint = this.paint(node, time);
-      const shape = (size) => { c.beginPath(); addShape(c, node, size, sides); };
-      shape(radius + 9); c.globalAlpha = 0.35; c.fillStyle = paint; c.fill(); c.globalAlpha = 1;
-      shape(radius); c.fill();
-      if (node.id === TREE_CENTER) this.drawCenter(node);
-      else { shape(radius * 0.36); c.fillStyle = '#fff'; c.fill(); }
+    if (this.focus) {
+      const [x, y] = place(this.focus.x, this.focus.y);
+      const far = Math.round(TYPES[this.focus.tipo].radius * scale) + 5 + Math.round(Math.sin(t * 5));
+      for (const [sx, sy] of [[-1, -1], [1, -1], [-1, 1], [1, 1]]) for (let i = 0; i < 4; i++) { raster.set(x + sx * (far - i), y + sy * far, WHITE); raster.set(x + sx * far, y + sy * (far - i), WHITE); }
     }
-    if (this.focus) this.drawFocus(time);
-    this.drawRegions();
+    this.births = this.births.filter(({ at }) => t < at + BIRTH);
+    for (const { node, at } of this.births) {
+      if (t < at) { raster.darken(...place(node.x, node.y), Math.max(2, Math.round(26 * scale)), 0.25); continue; } // ainda não chegou a vez dela
+      const part = (t - at) / BIRTH;
+      const spot = place(node.x, node.y);
+      const color = getRgb(this.starColor(node));
+      raster.glow(...spot, Math.round(18 * (1 - part)) + 2, WHITE, 1 - part);
+      raster.ring(...spot, Math.round(3 + 20 * part), color, 1 - part);
+      for (let i = 0; i < 8; i++) {
+        const angle = i * Math.PI / 4 + node.x;
+        raster.add(Math.round(spot[0] + Math.cos(angle) * 26 * part), Math.round(spot[1] + Math.sin(angle) * 26 * part), color, 1.4 * (1 - part));
+      }
+    }
   }
 
-  drawCenter({ x, y }) {
-    const c = this.context;
-    c.beginPath(); addShape(c, { x, y }, 52, 6); c.fillStyle = '#0b0f26'; c.fill();
-    c.fillStyle = '#21e6ff';
-    c.beginPath(); c.arc(x, y - 12, 13, 0, 7); c.fill();
-    c.beginPath(); c.arc(x, y + 28, 25, Math.PI, 0); c.fill();
-  }
-
-  // Caminho que será comprado até o nó aberto
-  drawFocus(time) {
-    const c = this.context;
-    if (this.path.length) {
-      const start = this.tree.neighbors.get(this.path[0]).find((id) => this.tree.isActive(id));
-      c.beginPath();
-      [start, ...this.path].forEach((id, index) => {
-        const { x, y } = this.tree.nodes.get(id);
-        c[index ? 'lineTo' : 'moveTo'](x, y);
-      });
-      c.strokeStyle = this.path.length > this.freePoints() ? '#ff5a70' : '#ffd23f';
-      c.lineWidth = Math.max(6, 2.5 / this.view.zoom);
-      c.setLineDash([14, 12]); c.lineDashOffset = -time * 50; c.stroke(); c.setLineDash([]);
-    }
-    c.beginPath();
-    addShape(c, this.focus, TYPES[this.focus.tipo].radius + 13, 24);
-    c.strokeStyle = '#fff';
-    c.lineWidth = Math.max(4, 2 / this.view.zoom);
-    c.stroke();
-  }
-
-  drawRegions() {
-    const c = this.context;
-    const center = this.tree.data.lado / 2;
-    const size = Math.max(50, 13 / this.view.zoom);
-    const distance = center - 80 + size * 0.7;
-    c.font = `800 ${size}px system-ui, sans-serif`;
-    c.textAlign = 'center';
-    c.textBaseline = 'middle';
+  drawNames(near, place, scale) {
+    const middle = this.tree.data.lado / 2;
     REGIONS.forEach(([label, color], index) => {
       const angle = (-90 + 60 * index) * Math.PI / 180;
-      c.fillStyle = color;
-      c.fillText(label, center + distance * Math.cos(angle), center + distance * Math.sin(angle));
+      const [x, y] = place(middle + (middle - 175) * Math.cos(angle), middle + (middle - 175) * Math.sin(angle));
+      const push = Math.max(9, 34 * scale);
+      this.text(label, Math.round(x + Math.cos(angle) * (push + textWidth(label) / 2) - textWidth(label) / 2), Math.round(y + Math.sin(angle) * push - 3), color);
     });
+    // De perto, a constelação que já tem estrela acesa mostra o nome
+    for (const figure of near) {
+      const chosen = this.focus && this.homes.get(this.focus.id) === figure;
+      if (!chosen && (scale < 0.22 || !figure.lit)) continue;
+      const [x, y] = place(figure.x, figure.y + figure.size / 2);
+      this.text(figure.name, x - (textWidth(figure.name) >> 1), y + 5, chosen ? '#ffffff' : figure.color);
+    }
   }
 
-  refreshHeader() {
+  // ---- Cabeçalho, botões e cartão ----
+  button(id, box, label, look, color, extra = {}) {
+    this.panel(box, look, 4);
+    this.center(label, box, color);
+    this.boxes.push({ id, box, ...extra });
+  }
+
+  drawInterface(t) {
+    const { width, height } = this.canvas;
+    const c = this.context;
+    this.boxes = [];
+    c.fillStyle = 'rgba(6, 5, 20, 0.82)';
+    c.fillRect(0, 0, width, HEADER - 1);
+    this.rect(0, HEADER - 1, width, 1, '#21e6ff');
+    this.text('PASSIVAS', 10, 6, '#21e6ff');
     const free = this.freePoints();
-    const text = [String(free), `${free === 1 ? 'ponto livre' : 'pontos livres'} · ${this.tree.used} usado${this.tree.used === 1 ? '' : 's'}`];
-    [...this.points.children].forEach((element, index) => { if (element.textContent !== text[index]) element.textContent = text[index]; });
-    this.points.classList.toggle('has', free > 0);
-    for (const { stat, label, element } of this.badges) {
+    const points = `${free} ${free === 1 ? 'PONTO' : 'PONTOS'}`;
+    this.text(points, 72, 6, free > 0 ? (t % 1.2 < 0.8 ? '#ffd23f' : '#fff2b0') : '#8e9ac8');
+    let right = width - 30;
+    for (const [stat, label, color] of [['intelligence', 'INT', '#6ea2ff'], ['dexterity', 'DES', '#5cff70'], ['strength', 'FOR', '#ff6a7c']]) {
       const value = `${label} ${Math.floor(this.player.stats.values[stat] ?? 0)}`;
-      if (element.textContent !== value) element.textContent = value;
+      right -= textWidth(value);
+      this.text(value, right, 6, color);
+      right -= 11;
     }
+    const used = `${this.tree.used} USADO${this.tree.used === 1 ? '' : 'S'}`;
+    const after = 72 + textWidth(points) + 11;
+    if (after + textWidth(used) < right) this.text(used, after, 6, '#8e86c8');
+    this.button('close', { x: width - 26, y: 1, w: 20, h: 16 }, 'X', WINDOW, '#ffffff');
+
+    const y = height - 24;
+    this.button('in', { x: 8, y, w: 22, h: 19 }, '+', WINDOW, '#ffffff');
+    this.button('out', { x: 32, y, w: 22, h: 19 }, '-', WINDOW, '#ffffff');
+    this.button('fit', { x: 56, y, w: 60, h: 19 }, 'VER TUDO', WINDOW, '#ffffff');
+    this.button('reset', { x: 118, y, w: 64, h: 19 }, this.resetting ? 'CONFIRMA?' : 'ZERAR', this.resetting ? { ...WINDOW, line: '#ff5a70' } : WINDOW, this.resetting ? '#ff7a8b' : '#8e9ac8');
+    if (this.focus) this.drawCard();
+  }
+
+  drawCard() {
+    const { title, figure, options, active, current, blocked, removable } = this.info;
+    const card = this.card = this.layoutCard();
+    const { x, w, lines } = card;
+    const color = this.focus.tipo === 'maior' ? '#ffd23f' : figure?.color ?? '#ffffff';
+    this.boxes = this.boxes.filter(({ box }) => box.x + box.w < x || box.y + box.h < card.y);
+    this.context.fillStyle = 'rgba(8, 9, 30, 0.93)';
+    this.context.fillRect(x, card.y, w, card.h);
+    for (const [bx, by, bw, bh] of [[x, card.y, w, 1], [x, card.y + card.h - 1, w, 1], [x, card.y, 1, card.h], [x + w - 1, card.y, 1, card.h]]) this.rect(bx, by, bw, bh, color);
+    this.text(title, x + 7, card.y + 7, color);
+    this.button('cancel', { x: x + w - 19, y: card.y + 2, w: 17, h: 15 }, 'X', OFF, '#ffffff');
+    let y = card.y + 20;
+    if (figure) {
+      this.text(figure.name, x + 7, y, '#ffffff');
+      const count = `${figure.lit}/${figure.ids.length}`;
+      this.text(count, x + w - 7 - textWidth(count), y, figure.lit === figure.ids.length ? '#7dff9a' : '#8e9ac8');
+      y += 11;
+    }
+    for (const [line, tone] of lines) { this.text(line, x + 7, y, tone); y += 10; }
+    const half = (w - 12) / 2;
+    if (options) {
+      options.forEach((attributes, index) => {
+        const keys = Object.keys(attributes);
+        const tone = keys.length > 1 ? '#ffffff' : { for: '#ff6a7c', des: '#5cff70', int: '#6ea2ff' }[keys[0]];
+        const on = index === current;
+        const box = { x: x + 5 + (index % 2) * (half + 2), y: y + 1 + (index >> 1) * 19, w: half, h: 18 };
+        this.button('choose', box, describe(attributes), { ...WINDOW, line: blocked && !on ? '#3a3f5e' : tone, ...(on ? { a: '#26307a', b: '#222b6e' } : {}) }, blocked && !on ? '#6a7090' : tone, { choice: index, disabled: blocked });
+      });
+      y += 40;
+    } else if (!active) {
+      this.button('activate', { x: x + 5, y: y + 1, w: w - 10, h: 19 }, 'ACENDER', blocked ? OFF : { line: '#ffd23f', side: '#b88a1a', a: '#3a2c0c', b: '#33270a' }, blocked ? OFF.text : '#ffe9a0', { disabled: blocked });
+      y += 22;
+    }
+    if (active) this.button('remove', { x: x + 5, y: y + 1, w: w - 10, h: 19 }, removable ? 'REMOVER' : 'REMOVA AS SEGUINTES', { ...WINDOW, line: removable && !blocked ? '#ff5a90' : '#3a3f5e' }, removable && !blocked ? '#ff9ac0' : '#6a7090', { disabled: !removable || blocked });
   }
 
   show() {
@@ -493,7 +569,6 @@ export class PassiveTreePanel {
     this.visible = true;
     this.root.hidden = false;
     this.open(null);
-    this.refreshHeader();
     this.measure();
   }
 
@@ -502,6 +577,7 @@ export class PassiveTreePanel {
     this.visible = false;
     this.root.hidden = true;
     this.pointers.clear();
+    this.held = null;
     this.velocity = { x: 0, y: 0 };
     this.setResetting(false);
     this.onClose?.();
@@ -513,13 +589,15 @@ export class PassiveTreePanel {
     const delta = Math.min(50, now - this.lastTime);
     this.lastTime = now;
     // Soltou o dedo no meio do arrasto: a árvore desliza e para
-    if (!this.pointers.size && Math.hypot(this.velocity.x, this.velocity.y) > 0.02) {
+    const moving = !this.pointers.size && Math.hypot(this.velocity.x, this.velocity.y) > 0.02;
+    if (moving) {
       this.pan(this.velocity.x * delta, this.velocity.y * delta);
       const friction = Math.exp(-delta / 180);
       this.velocity.x *= friction;
       this.velocity.y *= friction;
     }
-    this.refreshHeader();
+    if (now - (this.drawnAt ?? 0) < REST && !this.pointers.size && !moving) return;
+    this.drawnAt = now;
     this.draw(now / 1000);
   }
 }

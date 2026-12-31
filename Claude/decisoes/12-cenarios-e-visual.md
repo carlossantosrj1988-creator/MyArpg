@@ -61,4 +61,4 @@
 
 - **[DECIDIDO]** A partida usa a mesma arquitetura de pixel das telas: barras, botões e textos.
 - **[TESTE]** Feito: vida, mana, nível, XP, menus, poções, movimento, pegar, joystick, nomes no chão e avisos de combate. O desenho é um canvas só (`src/ui/Hud.js`, sobre `src/title/PixelPen.js`), com botões invisíveis por cima. Textos soltos no mapa usam `src/ui/pixelText.js`.
-- **[PENDENTE]** Ainda no visual antigo: painéis de Status, Itens, Passivas e Movimento, e o Game Over.
+- **[PENDENTE]** Ainda no visual antigo: painéis de Status, Itens e Movimento, e o Game Over. O Carlos já pediu Status e equipamentos; as Passivas vieram primeiro e estão prontas.

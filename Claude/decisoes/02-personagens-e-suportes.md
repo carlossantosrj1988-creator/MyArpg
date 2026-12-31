@@ -54,6 +54,9 @@
 - **[DECIDIDO]** Flexível: num nível põe ponto em INT, ao norte; no outro, em FOR+DES, ao sul. Já funciona assim no jogo.
 - **[DECIDIDO]** Suportes básicos do PoE (os de número) podem virar nós médios.
 - **[DECIDIDO]** Algumas passivas vêm do PoE 1 e do PoE 2, escolhidas pelo Carlos.
+- **[DECIDIDO]** Visual: **universo animado com constelações**, na linha da tela de devoção do Grim Dawn, no nosso pixel. Nebulosa em movimento, estrelas em profundidade, galáxia girando no centro.
+- **[TESTE]** Cada um dos 54 galhos é uma constelação com figura própria no tema da região (FOR: machado, touro...; DES: lobo, arco...; INT: olho, coruja...). A figura clareia a cada estrela acesa e brilha inteira quando completa. Nomes e figuras são provisórios (`src/config/constellations.js`).
+- **[PENDENTE]** Bônus das passivas pequenas e médias, e se completar uma constelação dá algum prêmio.
 - Resumo: **o suporte transforma a habilidade, e a árvore deixa ela forte.**
 
 ## Mobilidade
