@@ -1,0 +1,75 @@
+# 4. Monstros (modo Completar a fase)
+
+## Tipos de grupo
+
+| Grupo | Quem vem |
+|---|---|
+| Normal | só comuns |
+| Mágico | **só mágicos**, com o mesmo modificador |
+| Raro | 1 raro + comuns |
+
+- **[DECIDIDO]** Os comuns do raro herdam **parte de tudo** que ele tem, inclusive o defensivo. Continuam comuns: vida, XP e drop de comum.
+- **[DECIDIDO]** O perigo do raro é o bando acertar junto, e não o bando aguentar.
+- **[DECIDIDO]** A posição é aleatória: mágico, raro e comum podem cair na mesma área.
+- **[DECIDIDO]** Sai a proteção de 0,8 s depois de levar dano, quando as defesas estiverem ligadas no combate.
+- **[PENDENTE]** Grupo só de raros (gangue de 3, no máximo 1 por mapa) como evento.
+
+## O perigo aparece aos poucos
+
+**[DECIDIDO]** Referência no começo do PoE 1: primeiro só comuns, e o raro aparece mais para a frente. O Difícil também serve de degrau.
+
+**[TESTE]** Sempre 20 grupos no total:
+
+| Nível | Fase | Mágicos | Raros | Itens no mapa |
+|---:|---|---:|---:|---:|
+| 1 | 1 Normal | 0 | 0 | uns 4 |
+| 2 | 1 Difícil | 1 | 0 | uns 9 |
+| 3 | 2 Normal | 1 | 0 | uns 9 |
+| 4 | 2 Difícil | 2 | 0 | uns 14 |
+| 5 | 3 Normal | 2 | 1 | uns 16 |
+| 6 | 3 Difícil | 2 | 2 | uns 19 |
+
+O sorteio é como um baralho: a quantidade de cada tipo é certa, e só o lugar é sorteado.
+
+## Quantos por grupo
+
+**[TESTE]**
+
+| Nível | Grupos | Normal | Mágico | Raro |
+|---:|---:|---:|---:|---|
+| 1 a 6 | 20 | 6 a 10 | 3 a 5 | 1 + 5 a 8 |
+| 20 | 24 | 7 a 11 | 4 a 6 | 1 + 6 a 9 |
+| 40 | 28 | 8 a 12 | 5 a 7 | 1 + 7 a 10 |
+| 60 | 32 | 9 a 13 | 6 a 8 | 1 + 8 a 11 |
+| 80 | 36 | 10 a 14 | 7 a 9 | 1 + 9 a 12 |
+| 100 | 40 | 11 a 15 | 8 a 10 | 1 + 10 a 13 |
+
+- Níveis altos: acertar jogando. Com muitos mágicos, passa de 100 itens por mapa.
+- O grupo só acorda quando o jogador chega perto. No máximo uns 60 ativos, por causa do celular.
+
+## Força
+
+**[TESTE]**
+
+| Tipo | Vida | Dano |
+|---|---:|---:|
+| Comum | 1x | 1x |
+| Mágico | 2,5x | 1,2x |
+| Raro | 6x | 1,5x |
+| Único | 15x | 2x |
+
+- Comum com 30 de vida no nível 1 (morre em 2 tiros; hoje tem 60 e morre em 4).
+- Por nível: vida +5% e dano +4%, um em cima do outro.
+
+## XP
+
+- Continua a regra que já está no código: `src/config/progression.js` e `monsterExperience.js`.
+- **[DECIDIDO]** Serve para teste. Depois o Carlos ajusta até um número de mortes satisfatório, de preferência pelo Increased.
+
+## Ideias de monstros e modificadores
+
+**[TESTE]** Ideias do Claude, ainda sem resposta do Carlos. Os monstros seriam a segurança do lugar assaltado:
+
+- **Monstros:** Enxame (drones), Guarda, Atirador, Brutamontes (o Ashen Brute atual), Kamikaze e Suporte.
+- **Modificadores:** Veloz, Blindado, Explosivo, Incendiário, Congelante, Elétrico, Líder e Vampiro.
+- **Boss:** uma mulher pegando fogo, lembrada pelo Carlos do começo do PoE 1 como referência de boss que solta 1 a 3 itens. Criar uma versão própria.
