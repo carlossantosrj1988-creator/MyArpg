@@ -2,7 +2,7 @@
 const FILE = new URL('../../assets/audio/titulo-longe.mp3', import.meta.url);
 const EDGE = 0.25; // sobra antes do ciclo
 const CYCLE = 36 * 4 * 60 / 172; // 36 compassos a 172 bpm
-const VOLUME = 0.6;
+const VOLUME = 0.72;
 
 export class TitleMusic {
   constructor() {

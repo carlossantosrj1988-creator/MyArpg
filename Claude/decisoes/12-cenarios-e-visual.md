@@ -44,7 +44,8 @@
 - **[DECIDIDO]** Tela inicial: mistura da abertura de Star Wars com a orquestra da tela inicial de Path of Exile e, por baixo, a fritação de Vampire Survivors e rave. Melodia nossa, original.
 - **[TESTE]** Primeira versão do tema: 172 bpm, 53 s, em `tools/musica/tema-titulo.js` (a versão de perto não está no jogo). Coração e coro, fanfarra com orquestra, um instante de silêncio, rave com a mesma melodia, e o coração sozinho no fim. Falta o Carlos ouvir e aprovar.
 - **[DECIDIDO]** Na tela inicial a música toca baixinha e abafada, como se viesse de longe.
-- **[TESTE]** Já no jogo: `src/title/TitleMusic.js` (volume em `VOLUME`) toca `assets/audio/titulo-longe.mp3`, feito com `tools/musica/longe.py`. A tela começa preta com "TOQUE PARA LIGAR"; o segundo toque é a ficha. A música some ao entrar no jogo.
+- **[DECIDIDO]** O Carlos ouviu no jogo e aprovou ("ficou top"). Pediu só um tiquinho a mais de volume: foi de 0,6 para 0,72.
+- **[DECIDIDO]** Já no jogo: `src/title/TitleMusic.js` (volume em `VOLUME`) toca `assets/audio/titulo-longe.mp3`, feito com `tools/musica/longe.py`. A tela começa preta com "TOQUE PARA LIGAR"; o segundo toque é a ficha. A música some ao entrar no jogo.
 - **[PENDENTE]** O Carlos vai mandar mais exemplos e referências.
 - **[TESTE]** Cada plano com a sua música, que cresce com a quantidade de monstros e muda no boss. Tela preta com "TOQUE PARA LIGAR" antes da abertura, porque o navegador só libera som depois do primeiro toque.
 
