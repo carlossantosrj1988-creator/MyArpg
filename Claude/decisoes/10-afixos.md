@@ -33,17 +33,17 @@ O Carlos tirou FOR e DES da espada.
 
 - **Faca [DECIDIDO]:** igual à espada, mas **sem** nível de habilidades corpo a corpo e **com + dano crítico** flat no sufixo. **[PENDENTE]** valor, tiers e raridade: o Carlos ainda não definiu.
 - **Pistola e rifle:** igual à espada, trocando "nível de habilidades corpo a corpo" por **nível de habilidades de projétil**, e com **% de velocidade de projétil** como sufixo a mais. **[DECIDIDO]** Também têm **projétil adicional**, muito raro: a pistola dá **+1**, e o rifle dá **+1 até +2**, porque a pistola pode vir uma em cada mão.
-- **Varinha e cajado:** (o Carlos ainda vai explicar a varinha e o cetro)
+- **Varinha [DECIDIDO]:** sem Aura, porque ela pode ser usada junto com o cetro. O **cajado** ainda está **[PENDENTE]**; a proposta é a mesma lista, com valores maiores.
 
 | Prefixos | Sufixos |
 |---|---|
 | % de dano de magia | % de velocidade de conjuração |
-| + dano de fogo em magias | % de chance de crítico de magia |
-| + dano de gelo em magias | % de regeneração de Mana |
-| + dano de raio em magias | Mana ao matar |
+| + dano físico em magias | % de chance de crítico de magia |
+| + dano de fogo em magias | % de regeneração de Mana |
+| + dano de gelo em magias | Mana ao matar |
+| + dano de raio em magias | |
 | + dano de caos em magias | |
 | + Mana | |
-| + Aura | |
 | + nível de magias (ver abaixo) | |
 
 - **Cetro:**
