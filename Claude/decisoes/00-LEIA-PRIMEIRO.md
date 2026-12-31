@@ -21,6 +21,7 @@ Registro da conversa entre o Carlos e o Claude em 30/12/2026.
 7. `07-historia.md`: a história (**contém o segredo do jogo**)
 8. `08-numeros-e-armas.md`: números de referência, DPS, crítico, 30 armas e 120 armaduras
 9. `09-acessorios.md`: anéis, amuletos e cintos
+- `10-afixos.md`: afixos de cada item
 
 ## O que mudou em relação aos textos antigos
 
