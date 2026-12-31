@@ -81,4 +81,4 @@ Regra antiga que continua: no nível 10 o personagem escolhe uma para sempre (ro
 ## Remover pontos
 
 - **[DECIDIDO]** Pontos de habilidade, de aura e de passiva podem ser removidos usando uma **moeda própria**, a mesma para todos.
-- **[TESTE]** Nome **Desfazer** (Orb of Regret no PoE): 1 moeda remove 1 ponto. **[PENDENTE]** o peso dela no drop.
+- **[DECIDIDO]** Nome **Desfazer** (Orb of Regret no PoE): 1 moeda remove 1 ponto. Peso 26 no drop.

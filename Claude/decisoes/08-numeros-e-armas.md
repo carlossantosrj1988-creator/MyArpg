@@ -261,3 +261,18 @@ Peças: Casaco, Capuz, Luvas e Calça.
 | 31 | de Detetive | 8–12 / 14–19 | 4–6 / 7–9 | 3–4 / 5–7 | 5–7 / 9–12 | 20–29 / 35–47 |
 | 51 | de Hacker | 12–17 / 24–32 | 6–8 / 12–16 | 4–7 / 9–12 | 7–11 / 15–20 | 29–43 / 60–80 |
 | 71 | de Espectro | 17–22 / 37–50 | 8–11 / 19–25 | 6–8 / 14–19 | 11–14 / 23–31 | 42–55 / 93–125 |
+
+## Mão 2: escudos, broquéis e focos
+
+**[TESTE]** Proposta do Claude, com três famílias, como no PoE 2. Os valores de Defesa, Evasão e Escudo são os mesmos das pernas da família. O nome separa a peça do recurso Escudo (azul).
+
+| Nível | Escudo (FOR) | Defesa | Bloqueio | Broquel (DES) | Evasão | Bloqueio | Foco (INT) | Escudo | Dano de magia |
+|---:|---|---:|---:|---|---:|---:|---|---:|---:|
+| 1 | Tampa de Panela | 1–3 | 15% | Broquel de Madeira | 1–2 | 10% | Vela | 1–3 | +8% |
+| 11 | Escudo de Cavaleiro | 5–7 | 17% | Broquel de Ladino | 4–5 | 12% | Caveira | 7–10 | +10% |
+| 31 | Porta de Carro | 9–13 | 20% | Calota | 6–9 | 15% | Bola de Cristal | 17–23 | +12% |
+| 51 | Escudo de Choque | 13–19 | 22% | Broquel de Camuflagem | 9–13 | 17% | Tablet | 30–40 | +14% |
+| 71 | Escudo de Plasma | 19–25 | 25% | Broquel de Holograma | 13–18 | 20% | Núcleo Quântico | 46–62 | +16% |
+
+- O foco não bloqueia.
+- Bloqueio: anula o golpe inteiro, vem depois da Evasão, com teto de 50% (**[TESTE]**).

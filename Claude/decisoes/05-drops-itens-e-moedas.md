@@ -128,17 +128,18 @@ Vai ter mais moedas depois: com peso, a chance das outras cai sozinha.
 
 | Moeda | No PoE | O que faz | Peso | Chance |
 |---|---|---|---:|---:|
-| Faísca | Transmutation | Normal vira Mágico | 100 | 25,1% |
-| Reinício | Alteration | troca os afixos do Mágico | 80 | 20,1% |
-| Módulo Extra | Augmentation | +1 afixo no Mágico | 55,5 | 13,9% |
-| Upgrade | Regal | Mágico vira Raro, +1 afixo | 34,3 | 8,6% |
-| Sobrecarga | Alchemy | Normal vira Raro | 28 | 7,0% |
-| Formatação | Scouring | volta a Normal | 26 | 6,5% |
-| Curto-Circuito | Chaos | troca os afixos do Raro | 24 | 6,0% |
-| Vírus | Vaal | muda de forma imprevisível e trava o item | 21 | 5,3% |
-| Núcleo Puro | Exalted | +1 afixo no Raro | 18,1 | 4,5% |
-| Apagador | Annulment | tira 1 afixo ao acaso | 8 | 2,0% |
-| Calibrador | Divine | sorteia de novo os valores | 4 | 1,0% |
+| Faísca | Transmutation | Normal vira Mágico | 100 | 23,5% |
+| Reinício | Alteration | troca os afixos do Mágico | 80 | 18,8% |
+| Módulo Extra | Augmentation | +1 afixo no Mágico | 55,5 | 13,1% |
+| Upgrade | Regal | Mágico vira Raro, +1 afixo | 34,3 | 8,1% |
+| Sobrecarga | Alchemy | Normal vira Raro | 28 | 6,6% |
+| Formatação | Scouring | volta a Normal | 26 | 6,1% |
+| Desfazer | Regret | remove 1 ponto de habilidade, aura ou passiva | 26 | 6,1% |
+| Curto-Circuito | Chaos | troca os afixos do Raro | 24 | 5,6% |
+| Vírus | Vaal | muda de forma imprevisível e trava o item | 21 | 4,9% |
+| Núcleo Puro | Exalted | +1 afixo no Raro | 18,1 | 4,3% |
+| Apagador | Annulment | tira 1 afixo ao acaso | 8 | 1,9% |
+| Calibrador | Divine | sorteia de novo os valores | 4 | 0,9% |
 
 - Os pesos 100, 55,5, 34,3 e 18,1 são do Carlos. Os outros são **[TESTE]**.
 - Nível em que começa a cair **[TESTE]**: Faísca 1, Módulo Extra 10, Upgrade 40, Núcleo Puro 60. As outras: **[PENDENTE]**.
