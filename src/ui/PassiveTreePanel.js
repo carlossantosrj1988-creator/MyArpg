@@ -22,7 +22,7 @@ const TYPES = {
   ascendencia: { radius: 25, color: '#ffe0a0' },
   atributo: { radius: 12 },
   pequena: { radius: 12, name: 'PASSIVA PEQUENA' },
-  maior: { radius: 22, color: '#ffd23f', name: 'PASSIVA MÉDIA' }
+  maior: { radius: 16, color: '#ffd23f', name: 'PASSIVA MÉDIA' }
 };
 const REGIONS = [['INT', '#6ea2ff'], ['DES + INT', '#28d6bf'], ['DES', '#5cff70'], ['FOR + DES', '#e8d650'], ['FOR', '#ff6a7c'], ['FOR + INT', '#e07ee0']];
 const UNDO = { kind: 'currency', id: 'undo' }; // moeda Desfazer: 1 por ponto removido
