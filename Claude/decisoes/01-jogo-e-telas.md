@@ -11,15 +11,21 @@
 ## Caminho das telas
 
 1. **Ficha.** **[DECIDIDO]** Abertura de fliperama clássico (Street Fighter 2, Final Fight), como se a pessoa colocasse uma ficha para jogar.
-2. **Seleção de personagem.** **[DECIDIDO]**
+2. **Tela de save.** **[DECIDIDO]** Vem depois da ficha e antes da seleção de personagem.
+   - Homenagem declarada à tela de save / new game do **Chrono Trigger**: espaços de save um embaixo do outro e um de NOVO JOGO. A arte e os textos são nossos.
+   - Espaço com personagem mostra o bonequinho dele e o registro. Tocar nele entra no jogo com ele.
+   - NOVO JOGO leva à seleção de personagem.
+   - O progresso fica gravado dentro do jogo, como o baú, que continua lá quando vem uma conta nova. Esta tela é a porta de entrada.
+   - **[PENDENTE]** Se o baú é um só para todos os espaços (como o Claude entendeu) ou um por espaço. Quantos espaços.
+3. **Seleção de personagem.** **[DECIDIDO]**
    - Estilo Final Fight. Em cima: imagem do personagem, tipo, o que ele faz, habilidades e descrições.
    - Embaixo: o personagem andando, animado, às vezes mostrando uma habilidade.
    - Trocar de personagem é como trocar de carro no Need for Speed: um por vez, e a cena toda muda.
    - **[TESTE]** Tocar numa habilidade faz o personagem usá-la embaixo. Descrição curta, por causa do tamanho da tela.
-3. **Base.** **[DECIDIDO]** Tela de gerenciamento como a do Darkest Dungeon: imagem parada, e cada ponto tocado abre uma coisa.
+4. **Base.** **[DECIDIDO]** Tela de gerenciamento como a do Darkest Dungeon: imagem parada, e cada ponto tocado abre uma coisa.
    - Pontos: baú, personagem (equipamentos e inventário), habilidades e suportes, árvore de passivas, oficina (craft e combinar pedras) e saída para as fases.
-4. **Escolha da fase:** modo, fase, dificuldade e pedra (ver parte 3).
-5. **Partida**, e volta para a base com o que conseguiu.
+5. **Escolha da fase:** modo, fase, dificuldade e pedra (ver parte 3).
+6. **Partida**, e volta para a base com o que conseguiu.
 
 ## O que se faz em cada lugar
 
