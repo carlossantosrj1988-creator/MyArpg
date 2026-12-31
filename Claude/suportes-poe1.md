@@ -35,7 +35,7 @@ Pedido do Carlos (0.20): ver as suportes do PoE 1 **uma por uma**, começando pe
 | 10 | Corrupting Cry | Área, Físico, Grito, Duração | Gritos de guerra aplicam sangue corrompido, que dá dano com o tempo. O grito custa Vida. | **Descartada**, mas o **sangue corrompido** vai existir no jogo (Carlos) |
 | 11 | Damage on Full Life | Ataque | 20% mais dano com a Vida cheia. | **Passiva**, 20%, sem nerf: a condição já é chata (Carlos). Descrição: *Ataques dão 20% mais dano enquanto sua Vida estiver cheia*. O Escudo de Vida apanha primeiro e mantém o bônus |
 | 12 | Earthbreaker | Ataque, Corpo a corpo, Pancada no chão, Área, Totem | Um totem ancestral dá a pancada no chão por você. | **Suporte**, original (só pancada no chão). Totem dura 12 s. **Falta criar** totem e pancada no chão no jogo |
-| 13 | Empower | Excepcional | Sobe o nível da habilidade ligada a ele. No nível 1 ainda não faz nada. | |
+| 13 | Empower | Excepcional | Sobe o nível da habilidade ligada a ele. No nível 1 ainda não faz nada. | **Descartada** |
 | 14 | Endurance Charge on Melee Stun | Corpo a corpo, Ataque | Atordoar dá uma carga de tolerância, e cada carga dá 4% mais dano. | |
 | 15 | Eternal Blessing | Aura, Bênção | A aura não reserva nada, mas desliga as outras auras de Mana. | |
 | 16 | Fire Penetration | Fogo | O golpe ignora 20% da resistência a fogo. | |
