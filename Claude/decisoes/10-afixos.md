@@ -170,9 +170,10 @@ O sorteio tem dois passos: primeiro **qual afixo**, pelo peso dele, e depois **q
 | Incomum | 40 | regeneração fixa de Vida, % de regeneração de Mana | 1 |
 | Incomum | 40 | os outros de regeneração, recarga e recuperação do Escudo | 31 |
 | Raro | 20 | Aura, resistência a caos, resistência física | 11 |
-| Raro | 20 | tripla elemental, dano crítico, nível de habilidades na arma | 31 |
+| Raro | 20 | tripla elemental | 31 |
+| Raro | 20 | dano crítico, nível de habilidades na arma | ver as tabelas no fim |
 | Raro | 10 | Vida e Mana ao acertar, dupla física + caos | 31 |
-| Muito raro | 3 | projétil adicional, nível de habilidades no amuleto | 51 |
+| Muito raro | 3 | projétil adicional (ilv 51), nível de habilidades no amuleto (ver a tabela no fim) | 51 |
 
 - **[DECIDIDO]** O sufixo **% de raridade** existe em **todos os itens, menos os das mãos** (armas e escudos), a partir do ilv 51. **[TESTE]** Anel, amuleto e cabeça continuam a ter desde o ilv 11, com peso 50; nos outros o peso é 20.
 - Um afixo que começa mais tarde não tem os tiers de baixo. Exemplo: a tripla elemental só tem T3, T2 e T1.
@@ -234,3 +235,19 @@ Valores **[DECIDIDO]** pelo Carlos. Os níveis são **[TESTE]**.
 
 - Soma no x2 inicial. Duas facas com +3 = x8. Cajado com +5 = x7, ou x9 no do Druida (+2 no implícito).
 - Com 15% de chance: x7 = +90% de dano médio, x8 = +105%, x9 = +120%.
+
+### Nível de habilidades
+
+Máximos **[DECIDIDO]** pelo Carlos, com um nível por tier. O ilv de cada tier é **[TESTE]**.
+
+| Item | Habilidades | ilv 1 | ilv 11 | ilv 31 | ilv 51 | ilv 71 |
+|---|---|---:|---:|---:|---:|---:|
+| Espada | corpo a corpo | — | +1 | +2 | +3 | +4 |
+| Pistola | projétil | — | — | — | +1 | +2 |
+| Rifle | projétil | +1 | +2 | +3 | +4 | +5 |
+| Varinha | todas as magias | — | — | +1 | +2 | +3 |
+| Varinha | um tipo de magia | — | +1 | +2 | +3 | +4 |
+| Cajado (prefixo) | todas as magias | — | +1 | +2 | +3 | +4 |
+| Cajado (sufixo) | um tipo de magia | +1 | +2 | +3 | +4 | +5 |
+| Amuleto | corpo a corpo, projétil ou magia | — | — | +1 | +2 | +3, **ultra raro** |
+| Cetro | invocação | — | **[PENDENTE]** | | | |
