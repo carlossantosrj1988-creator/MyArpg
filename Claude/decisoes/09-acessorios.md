@@ -7,11 +7,28 @@ Regras gerais em `05-drops-itens-e-moedas.md`: bases antigas nunca saem do drop,
 - **[DECIDIDO]** 3 amuletos novos, um para cada evasão por tipo de golpe: **corpo a corpo, projétil e área**. O implícito é essa evasão.
 - **[TESTE]** Valor de +8 a 12% cada um.
 - **[DECIDIDO]** Fora da lista: Jet Amulet e Pearlescent Amulet.
-- **[PENDENTE]** Lista dos outros amuletos.
+
+**[TESTE]** Lista proposta pelo Claude, com base no PoE 1:
+
+| Amuleto | No PoE | Nível | Implícito |
+|---|---|---:|---|
+| Amuleto de Âmbar | Amber | 1 | +8 a 12 de FOR |
+| Amuleto de Jade | Jade | 1 | +8 a 12 de DES |
+| Amuleto de Lápis | Lapis | 1 | +8 a 12 de INT |
+| Amuleto de Coral | Coral | 1 | +0,5 a 1 de regeneração de Vida |
+| Amuleto de Madrepérola | Paua | 1 | +20 a 30% de regeneração de Mana |
+| Amuleto de Ouro | Gold | 11 | +8 a 12% de raridade |
+| Amuleto de Citrino | Citrine | 31 | +6 a 8 de FOR e DES |
+| Amuleto de Ágata | Agate | 31 | +6 a 8 de FOR e INT |
+| Amuleto de Turquesa | Turquoise | 31 | +6 a 8 de DES e INT |
+| Amuleto do Esgrimista | novo | 31 | +8 a 12% de evasão contra corpo a corpo |
+| Amuleto do Atirador | novo | 31 | +8 a 12% de evasão contra projétil |
+| Amuleto do Bombardeiro | novo | 31 | +8 a 12% de evasão contra área |
+| Amuleto de Ônix | Onyx | 51 | +5 a 7 em todos os atributos |
 
 ## Anéis
 
-A lista e o tipo de implícito são do Carlos. Nomes em português, níveis e valores são **[TESTE]**.
+**[DECIDIDO]** Lista, nomes, níveis e valores aceitos pelo Carlos.
 
 | Anel | No PoE | Nível | Implícito |
 |---|---|---:|---|
