@@ -199,3 +199,13 @@ Testado em navegador com toque simulado (dano, morte, três reinícios, joystick
 - **Os bônus do equipamento ainda não chegam ao personagem**: é a parte 3. Itens somem ao morrer ou recarregar, porque não há salvamento.
 - Testado no Chrome com toque simulado, 800x360 e 360x740, sem erros. Falta o celular do Carlos.
 
+## 31/12/2026: árvore de passivas refeita
+
+- Pedido do Carlos: refazer a tela feita pelo GPT, com zoom de dois dedos. Dados da árvore (`passiveTreeData.js`) não mudaram.
+- `src/systems/PassiveTree.js`: regras sem desenho (caminho mais curto, ativar, trocar, remover, somar), com `tests/passive-tree.test.js`.
+- `src/ui/PassiveTreePanel.js` e `css/tree.css`: canvas próprio e botões em HTML, na resolução do celular. Pinça, arrasto com deslize, limite para não se perder, cartão do nó.
+- Tocar num nó longe mostra o caminho e o custo, e ativa tudo de uma vez.
+- O desenho parado é agrupado e só refeito quando a árvore muda.
+- As passivas pequenas e médias ainda não têm bônus: o cartão avisa. ZERAR é grátis até a moeda Desfazer entrar.
+- Testado no Chrome com toque simulado (800x360 e 360x740), sem erros. Falta o celular do Carlos.
+

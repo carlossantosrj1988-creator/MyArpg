@@ -1,0 +1,79 @@
+import { PASSIVE_TREE } from '../config/passiveTreeData.js';
+
+export const TREE_CENTER = 'centro';
+const ATTRIBUTES = { for: 'strength', des: 'dexterity', int: 'intelligence' };
+
+// Regras da árvore, sem desenho: quem está ativo, caminho mais curto e soma dos atributos.
+export class PassiveTree {
+  constructor(data = PASSIVE_TREE) {
+    this.data = data;
+    this.nodes = new Map(data.nos.map((node) => [node.id, node]));
+    this.neighbors = new Map(data.nos.map((node) => [node.id, []]));
+    for (const [a, b] of data.ligacoes) {
+      this.neighbors.get(a).push(b);
+      this.neighbors.get(b).push(a);
+    }
+    this.reset();
+  }
+
+  reset() { this.active = new Map([[TREE_CENTER, -1]]); } // id -> escolha (-1 = sem escolha)
+
+  get used() { return this.active.size - 1; } // o centro não custa ponto
+
+  isActive(id) { return this.active.has(id); }
+
+  isReachable(id) { return !this.active.has(id) && this.neighbors.get(id).some((next) => this.active.has(next)); }
+
+  // Nós que faltam para chegar até id, na ordem de ativar. Vazio se já estiver ativo.
+  getPath(id) {
+    if (this.active.has(id)) return [];
+    const from = new Map([[id, null]]);
+    const queue = [id];
+    for (const current of queue) {
+      for (const next of this.neighbors.get(current)) {
+        if (this.active.has(next)) {
+          const path = [];
+          for (let step = current; step; step = from.get(step)) path.push(step);
+          return path;
+        }
+        if (!from.has(next)) { from.set(next, current); queue.push(next); }
+      }
+    }
+    return [];
+  }
+
+  // A mesma escolha vale para todos os nós de escolha do caminho.
+  activatePath(id, choice, points) {
+    const path = this.getPath(id);
+    if (!path.length || path.length > points) return false;
+    for (const step of path) this.active.set(step, this.nodes.get(step).escolha ? choice : -1);
+    return true;
+  }
+
+  setChoice(id, choice) { if (this.active.has(id) && this.nodes.get(id).escolha) this.active.set(id, choice); }
+
+  // Só sai quem não deixa outro nó solto do centro.
+  canRemove(id) {
+    if (id === TREE_CENTER || !this.active.has(id)) return false;
+    const seen = new Set([TREE_CENTER]);
+    for (const current of seen) {
+      for (const next of this.neighbors.get(current)) if (next !== id && this.active.has(next)) seen.add(next);
+    }
+    return seen.size === this.active.size - 1;
+  }
+
+  remove(id) { return this.canRemove(id) && this.active.delete(id); }
+
+  getAttributes(id) {
+    const node = this.nodes.get(id);
+    return (node.escolha ? node.escolha[this.active.get(id)] : node.atributos) ?? null;
+  }
+
+  getModifiers() {
+    const totals = { for: 0, des: 0, int: 0 };
+    for (const id of this.active.keys()) {
+      for (const [key, value] of Object.entries(this.getAttributes(id) ?? {})) totals[key] += value;
+    }
+    return Object.entries(ATTRIBUTES).map(([key, stat]) => ({ stat, kind: 'flat', value: totals[key] }));
+  }
+}
