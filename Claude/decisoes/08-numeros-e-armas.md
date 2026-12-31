@@ -54,15 +54,15 @@
 
 ### Espadas (1 mão)
 
-Dano e crítico **[DECIDIDO]** pelo Carlos. Velocidade, atributos, implícito e frase são **[TESTE]**.
+Dano, crítico e velocidade **[DECIDIDO]** pelo Carlos. Atributos, implícito e frase são **[TESTE]**.
 
 | Base | Dano | Crítico | Por seg. | FOR / DES | Implícito |
 |---|---:|---:|---:|---:|---|
-| Espada Enferrujada | 2–4 | 1% | 1,55 | — | +10% de dano de ataque |
-| Espada de Cavaleiro | 3–7 | 1% | 1,5 | 12 / 12 | +10 a 15 de Vida |
-| Lâmina Serrilhada | 8–15 | 1% | 1,5 | 30 / 30 | +20% de dano físico |
-| Katana Elétrica | 14–25 | 2,5% | 1,7 | 50 / 50 | +1 a 9 de dano de raio |
-| Sabre de Plasma | 24–40 | 2% | 1,6 | 75 / 75 | +5 a 11 de dano de fogo |
+| Espada Enferrujada | 2–4 | 1% | 1,35 | — | +10% de dano de ataque |
+| Espada de Cavaleiro | 3–7 | 1% | 1,3 | 12 / 12 | +10 a 15 de Vida |
+| Lâmina Serrilhada | 8–15 | 1% | 1,3 | 30 / 30 | +20% de dano físico |
+| Katana Elétrica | 14–25 | 2,5% | 1,5 | 50 / 50 | +1 a 9 de dano de raio |
+| Sabre de Plasma | 24–40 | 2% | 1,4 | 75 / 75 | +5 a 11 de dano de fogo |
 
 - Enferrujada: "Já foi de alguém. Esse alguém também achou que ia dar certo."
 - Cavaleiro: "Jurou proteger os inocentes. Não especificou quais."
@@ -72,15 +72,15 @@ Dano e crítico **[DECIDIDO]** pelo Carlos. Velocidade, atributos, implícito e 
 
 ### Facas (1 mão)
 
-**[TESTE]** Mostradas ao Carlos, sem resposta ainda. Crítico já baixado para caber no limite de 15%.
+Velocidade 1,5 **[DECIDIDO]** pelo Carlos. Dano e crítico são **[TESTE]**, com o crítico baixo para caber no limite de 15%.
 
 | Base | Dano | Crítico | Por seg. |
 |---|---:|---:|---:|
-| Faca de Cozinha | 1–4 | 1,5% | 1,8 |
-| Punhal | 1–7 | 1,5% | 1,8 |
-| Faca Tática | 4–15 | 2% | 1,8 |
-| Bisturi a Laser | 8–28 | 3% | 1,8 |
-| Lâmina Fantasma | 12–44 | 2,5% | 1,8 |
+| Faca de Cozinha | 1–4 | 1,5% | 1,5 |
+| Punhal | 1–7 | 1,5% | 1,5 |
+| Faca Tática | 4–15 | 2% | 1,5 |
+| Bisturi a Laser | 8–28 | 3% | 1,5 |
+| Lâmina Fantasma | 12–44 | 2,5% | 1,5 |
 
 ### Outras, só os nomes **[TESTE]**
 
