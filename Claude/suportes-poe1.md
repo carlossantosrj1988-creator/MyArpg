@@ -63,7 +63,7 @@ Pedido do Carlos (0.20): ver as suportes do PoE 1 **uma por uma**, começando pe
 | 38 | Urgent Orders | Grito | Gritos de guerra 50% mais rápidos. | **Descartada**: depende de grito de guerra. Rever se um dia houver gritos |
 | 39 | Volatility | Ataque | O dano mínimo cai 50% e o máximo sobe 30%: tudo ou nada. | **Passiva**, sem mudar número. Descrição: *Ataques têm 50% menos dano mínimo e 30% mais dano máximo* |
 | 40 | Bonespire | Excepcional, Grito, Ataque, Área, Físico, Gatilho, Corpo a corpo | O grito levanta espinhos de osso em volta. Acertar neles com uma pancada no chão faz explodir e sangrar. | **Descartada**: depende de grito de guerra. Rever se um dia houver gritos |
-| 41 | Crystalfall | Excepcional, Ataque, Pancada no chão, Área, Corpo a corpo | A pancada no chão faz um cristal gigante cair em cima do alvo. | |
+| 41 | Crystalfall | Excepcional, Ataque, Pancada no chão, Área, Corpo a corpo | A pancada no chão faz um cristal gigante cair em cima do alvo. | **Descartada** |
 | 42 | Fissure | Excepcional, Ataque, Área, Corpo a corpo, Pancada no chão, Fogo, Gatilho | A pancada no chão abre várias fissuras que correm para fora causando dano. Só machado, maça e cajado. | |
 | 43 | Greater Ancestral Call | Excepcional, Corpo a corpo, Ataque, Golpe direto | O golpe acerta 3 alvos a mais, buscando mais longe. | |
 | 44 | Overheat | Excepcional, Corpo a corpo, Ataque | Gasta a Fortificação para deixar queimadura, sangramento e outros efeitos mais fortes. | **Descartada**: dependia da Fortificação (Fortify), que ficou fora |
