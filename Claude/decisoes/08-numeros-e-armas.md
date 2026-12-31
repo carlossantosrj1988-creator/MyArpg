@@ -167,23 +167,36 @@ FOR (Defesa), DES (Evasão), INT (Escudo), FOR+DES, FOR+INT e DES+INT. Tabelas n
 | 51 | de Exoesqueleto | 22–30 | 11–15 | 8–12 | 13–19 | 54–76 |
 | 71 | de Plasma | 30–40 | 14–20 | 11–15 | 19–25 | 74–100 |
 
-- **[DECIDIDO]** A perda de 1 ponto por nível fica para **testar**: no nível 100 o personagem tem −99, e o increased compensa. O increased multiplica antes da perda. Com o conjunto médio de Plasma (87), +14% sai do zero e +37% chega no teto de 20%.
-- Se a subida ficar brusca demais no teste, a alternativa é perder 0,5 por nível.
+
+## Como o número vira %
+
+**[DECIDIDO]** Defesa e Evasão são **valores numéricos que geram a %**. Substitui a regra de perder 1 ponto por nível. O teto inicial de **20%** não muda.
+
+`% = valor ÷ (valor + 10 × nível + 30)`, limitado ao teto. (Os números da fórmula são **[TESTE]**.)
+
+| Nível | Valor para 20% |
+|---:|---:|
+| 1 | 10 |
+| 10 | 33 |
+| 50 | 133 |
+| 100 | 258 |
+
+- O item mostra o número, e o Status mostra a %.
+- **[TESTE]** Atributos no novo formato: 10 de FOR = +1 de Defesa e 10 de DES = +1 de Evasão. No nível 100 rende quase o mesmo que os 0,1% de antes.
+- **[TESTE]** As categorias de Evasão (corpo a corpo, projétil e área) continuam em % direta.
+- **Ainda não está no jogo.** O código usa a regra antiga até a etapa dos itens.
 
 ## Armaduras: família DES (Evasão)
 
-**[DECIDIDO]** Mesma lógica da Defesa (mínimo e máximo, perda de 1 por nível, teto), mas dá **menos** que ela, porque a Evasão é mais forte: evita o golpe inteiro. Linhas e peças aprovadas; os números são **[TESTE]**.
+**[DECIDIDO]** Mesma lógica da Defesa, mas com valor menor, porque a Evasão é mais forte: evita o golpe inteiro. Os números são **[TESTE]**: 70% dos da Defesa.
 
 | Nível | Linha | Jaqueta | Capuz | Luvas | Calça | Conjunto |
 |---:|---|---:|---:|---:|---:|---:|
-| 1 | de Trapo | 1–3 | 1 | 1 | 1–2 | 4–7 |
-| 11 | de Ladino | 6–9 | 3–5 | 2–4 | 4–6 | 15–24 |
-| 31 | de Motoqueiro | 13–19 | 7–9 | 5–7 | 8–12 | 33–47 |
-| 51 | de Camuflagem | 20–28 | 10–14 | 8–11 | 12–18 | 50–71 |
-| 71 | de Holograma | 28–37 | 13–19 | 10–14 | 18–24 | 69–94 |
-
-- No nível em que a peça é liberada, o conjunto médio dá de 9 a 12% de Evasão efetiva a partir do nível 11 (a Defesa dá de 14 a 17%).
-- No nível 100, o conjunto de Holograma médio precisa de +21% de increased para sair do zero e de +46% para o teto.
+| 1 | de Trapo | 1–3 | 1–2 | 1 | 1–2 | 4–8 |
+| 11 | de Ladino | 6–8 | 3–4 | 2–4 | 4–5 | 15–21 |
+| 31 | de Motoqueiro | 11–15 | 6–7 | 4–6 | 6–9 | 27–37 |
+| 51 | de Camuflagem | 15–21 | 8–11 | 6–8 | 9–13 | 38–53 |
+| 71 | de Holograma | 21–28 | 10–14 | 8–11 | 13–18 | 52–71 |
 
 ## Armaduras: família INT (Escudo)
 
@@ -207,11 +220,11 @@ Peças: Colete, Capacete, Luvas e Calça.
 
 | Nível | Linha | Corpo | Cabeça | Luvas | Pernas | Conjunto |
 |---:|---|---:|---:|---:|---:|---:|
-| 1 | de Recruta | 2–3 / 1–2 | 1–2 / 1 | 1–2 / 1 | 1–2 / 1–2 | 5–9 / 4–6 |
-| 11 | de Gladiador | 6–10 / 5–7 | 3–5 / 2–4 | 2–4 / 2–3 | 4–6 / 3–5 | 15–25 / 12–19 |
-| 31 | de Piloto | 12–17 / 10–15 | 6–8 / 6–7 | 5–6 / 4–6 | 7–10 / 6–10 | 30–41 / 26–38 |
-| 51 | de Mercenário | 18–24 / 16–22 | 9–12 / 8–11 | 6–10 / 6–9 | 10–15 / 10–14 | 43–61 / 40–56 |
-| 71 | de Ciborgue | 24–32 / 22–30 | 11–16 / 10–15 | 9–12 / 8–11 | 15–20 / 14–19 | 59–80 / 54–75 |
+| 1 | de Recruta | 2–3 / 1–2 | 1–2 / 1–2 | 1–2 / 1 | 1–2 / 1–2 | 5–9 / 4–7 |
+| 11 | de Gladiador | 6–10 / 4–7 | 3–5 / 2–3 | 2–4 / 2–3 | 4–6 / 3–4 | 15–25 / 11–17 |
+| 31 | de Piloto | 12–17 / 8–12 | 6–8 / 4–6 | 5–6 / 3–4 | 7–10 / 5–7 | 30–41 / 20–29 |
+| 51 | de Mercenário | 18–24 / 12–17 | 9–12 / 6–8 | 6–10 / 4–7 | 10–15 / 7–11 | 43–61 / 29–43 |
+| 71 | de Ciborgue | 24–32 / 17–22 | 11–16 / 8–11 | 9–12 / 6–8 | 15–20 / 11–14 | 59–80 / 42–55 |
 
 ### FOR + INT (Defesa / Escudo)
 
@@ -231,8 +244,8 @@ Peças: Casaco, Capuz, Luvas e Calça.
 
 | Nível | Linha | Corpo | Cabeça | Luvas | Pernas | Conjunto |
 |---:|---|---:|---:|---:|---:|---:|
-| 1 | de Andarilho | 1–2 / 2–3 | 1 / 1 | 1 / 1 | 1–2 / 1–2 | 4–6 / 5–7 |
-| 11 | de Bruxo | 5–7 / 6–8 | 2–4 / 3–4 | 2–3 / 2–3 | 3–5 / 4–5 | 12–19 / 15–20 |
-| 31 | de Detetive | 10–15 / 14–19 | 6–7 / 7–9 | 4–6 / 5–7 | 6–10 / 9–12 | 26–38 / 35–47 |
-| 51 | de Hacker | 16–22 / 24–32 | 8–11 / 12–16 | 6–9 / 9–12 | 10–14 / 15–20 | 40–56 / 60–80 |
-| 71 | de Espectro | 22–30 / 37–50 | 10–15 / 19–25 | 8–11 / 14–19 | 14–19 / 23–31 | 54–75 / 93–125 |
+| 1 | de Andarilho | 1–2 / 2–3 | 1–2 / 1 | 1 / 1 | 1–2 / 1–2 | 4–7 / 5–7 |
+| 11 | de Bruxo | 4–7 / 6–8 | 2–3 / 3–4 | 2–3 / 2–3 | 3–4 / 4–5 | 11–17 / 15–20 |
+| 31 | de Detetive | 8–12 / 14–19 | 4–6 / 7–9 | 3–4 / 5–7 | 5–7 / 9–12 | 20–29 / 35–47 |
+| 51 | de Hacker | 12–17 / 24–32 | 6–8 / 12–16 | 4–7 / 9–12 | 7–11 / 15–20 | 29–43 / 60–80 |
+| 71 | de Espectro | 17–22 / 37–50 | 8–11 / 19–25 | 6–8 / 14–19 | 11–14 / 23–31 | 42–55 / 93–125 |
