@@ -48,3 +48,4 @@ Não inventar resposta para nada desta lista. Perguntar ao Carlos, uma coisa por
 - **Ideia guardada (Carlos):** a **Fúria** do PoE (barra que sobe acertando golpes corpo a corpo, dá dano e cai quando a briga esfria) não entra na árvore, mas pode virar um **personagem específico**.
 - **[DECIDIDO]** Se tiver **estandarte**, ele será um tipo de **aura**, com passivas próprias na árvore.
 - **Ideia guardada (Carlos):** **empalar** do PoE (o golpe crava um espinho com parte do dano físico, que os próximos golpes no mesmo alvo repetem; acumula) não entra na árvore, mas pode virar um **personagem específico**.
+- **[DECIDIDO]** Vai ter **armadilhas e minas**. As passivas delas ficam **bem longe** na árvore, numa parte só delas. **[PENDENTE]** Como funcionam e quais habilidades usam.
