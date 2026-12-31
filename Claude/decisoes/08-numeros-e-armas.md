@@ -111,16 +111,15 @@ Dano, crítico e velocidade **[DECIDIDO]** pelo Carlos. **[DECIDIDO]** Só a Cav
 | Base | Dano | Crítico | Por seg. | Implícito |
 |---|---:|---:|---:|---|
 | Cabo de Vassoura | 2–4 | 2% | 1 | 10% de chance de bloqueio |
-| Cajado de Druida | 3–7 | 2% | 1 | +2 de bônus de crítico (x2 vira x4) |
+| Cajado de Druida | 3–7 | 2% | 1 | +2 de bônus de crítico em magias (x2 vira x4) |
 | Poste de Luz | 8–14 | 2% | 1 | 15% de chance de bloqueio |
 | Bobina de Tesla | 14–24 | 3% | 1 | 5% de chance de dano dobrado **em magias** |
 | Cajado de Antimatéria | 22–36 | 3% | 1 | 20% de chance de bloqueio |
 
 - O cajado não tem mais % de dano de magia no implícito. Isso vem dos afixos.
 - **[DECIDIDO]** O dano dobrado multiplica o **dano final**, por último, inclusive depois do crítico: um crítico x5 que dobra vira x10.
-- **[PENDENTE]** Regras do bloqueio, que é uma defesa nova: o que ele anula, o lugar na ordem das defesas e o teto.
-- **[DECIDIDO]** A Bobina de Tesla é a versão de 2 mãos para **magias**: o implícito e os mods dela são de magia.
-- **[PENDENTE]** Se o bônus de crítico do Druida vale para magias ou só para o ataque do cajado.
+- **[TESTE]** Bloqueio, uma defesa nova: anula o golpe inteiro, vem depois da Evasão e tem teto de 50%. Sugestão do Claude, sem resposta.
+- **[DECIDIDO]** **Cajados são de magia.** Os implícitos (inclusive o +2 do Druida) e os mods deles valem para magias.
 - **[TESTE]** Afixos de cajado valem de 2 a 2,5 vezes os de uma mão. Como ele ocupa dois espaços e tem só 2 prefixos e 2 sufixos, o dobro apenas empata com duas armas de uma mão.
 
 ### Pistolas (1 mão, projétil)
