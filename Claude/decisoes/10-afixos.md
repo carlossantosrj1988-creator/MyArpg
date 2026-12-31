@@ -82,3 +82,24 @@ O Carlos tirou FOR e DES da espada.
 | + nível de todas as magias, até **+4** | + nível de um tipo de magia (físico, fogo, gelo, raio ou caos), até **+5** |
 
 - Como um é prefixo e o outro é sufixo, os dois podem vir juntos: até **+9** em um tipo de magia, só no cajado.
+
+## Armaduras
+
+**[TESTE]** Proposta do Claude.
+
+**Em todas (peitoral, cabeça, luvas e pernas):**
+
+| Prefixos | Sufixos |
+|---|---|
+| + Vida | resistência a fogo, gelo, raio ou caos (4 afixos) |
+| + Defesa, Evasão ou Escudo, conforme a família | + FOR, DES ou INT |
+| % de Defesa, Evasão ou Escudo da própria peça | |
+
+**Só de cada peça:**
+
+| Peça | Prefixo a mais | Sufixo a mais |
+|---|---|---|
+| Peitoral | + Aura | + regeneração de Vida |
+| Cabeça | + Mana | % de raridade; % de área de presença |
+| Luvas | + dano físico, fogo, gelo ou raio em ataques | % de velocidade de ataque; % de chance de crítico; Vida ao acertar (raro) |
+| Pernas | % de velocidade de movimento | evasão corpo a corpo, projétil ou área |
