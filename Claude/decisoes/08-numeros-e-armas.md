@@ -82,9 +82,22 @@ Velocidade 1,5 **[DECIDIDO]** pelo Carlos. Dano e crítico são **[TESTE]**, com
 | Bisturi a Laser | 8–28 | 3% | 1,5 |
 | Lâmina Fantasma | 12–44 | 2,5% | 1,5 |
 
+### Varinhas (1 mão)
+
+Crítico de 4% e velocidade 1 em todas **[DECIDIDO]** pelo Carlos. O resto é **[TESTE]**.
+
+| Base | Dano | Crítico | Por seg. | Implícito: dano de magia |
+|---|---:|---:|---:|---:|
+| Graveto | 1–3 | 4% | 1 | +8 a 12% |
+| Varinha de Osso | 2–6 | 4% | 1 | +12 a 16% |
+| Antena | 6–12 | 4% | 1 | +18 a 22% |
+| Caneta Laser | 10–20 | 4% | 1 | +24 a 28% |
+| Varinha Quântica | 18–32 | 4% | 1 | +30 a 35% |
+
+- **[PENDENTE]** Se o crítico da varinha vale para magia. No PoE a magia usa o crítico próprio dela.
+
 ### Outras, só os nomes **[TESTE]**
 
-- **Varinha:** Graveto, Varinha de Osso, Antena, Caneta Laser, Varinha Quântica
 - **Cajado:** Cabo de Vassoura, Cajado de Druida, Poste de Luz, Bobina de Tesla, Cajado de Antimatéria
 - **Pistola:** Garrucha, Revólver, Pistola de Pregos, Pistola de Choque, Pistola a Laser
 - **Rifle:** Espingarda, Rifle de Caça, Rifle de Assalto, Canhão Elétrico, Rifle a Laser
