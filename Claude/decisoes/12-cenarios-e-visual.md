@@ -22,7 +22,7 @@
 
 ## Direção de arte: pixel 3D
 
-- **[DECIDIDO]** O Carlos pediu cenário, animação e tudo em pixel com sensação de 3D, sem mudar as ideias. A tela inicial é o teste do estilo. **[PENDENTE]** Aprovação dele para o resto do jogo.
+- **[DECIDIDO]** O Carlos pediu cenário, animação e tudo em pixel com sensação de 3D, sem mudar as ideias. A tela inicial é o teste do estilo. Ele viu e gostou muito, inclusive do som.
 - **[DECIDIDO]** Tudo original, feito por código. Nada de modelo pronto nem de imagem gerada por prompt.
 - **Cenários vivos:** Three.js em baixa resolução, com contorno, trama e **poucas cores escolhidas por plano** (`palette` em `src/title/planes.js`).
 - **Personagens e monstros [TESTE]:** modelo no Blender (`tools/blender`) transformado em desenhos em pixel, em 8 direções. O retrato da seleção e o boneco saem do mesmo modelo.
@@ -33,3 +33,11 @@
 - `src/title/`: `TitleScreen.js` (tempo, logo, ficha), `PlaneRenderer.js` (o passo do pixel), `planes.js` (os seis planos e o Errante), `pixelFont.js`, `arcadeSound.js`. `src/vendor/three.js` é a biblioteca, só com o que usamos.
 - 20 quadros por segundo de propósito. O que não se mexe é juntado numa malha só, para não pesar.
 - A ficha leva direto à arena até existir a seleção de personagem. Sem WebGL, a tela funciona sem os planos.
+
+## Tela e som
+
+- **[DECIDIDO]** O jogo é **100% deitado**.
+- **[DECIDIDO]** Música 8-bit, feita por código e composta para o jogo. Clima **frenético**, no estilo de Vampire Survivors, só que **mais rápido**, com **contrastes**.
+- **[PENDENTE]** O Carlos vai mandar mais exemplos e referências.
+- **[TESTE]** Cada plano com a sua música, que cresce com a quantidade de monstros e muda no boss. Tela preta com "TOQUE PARA LIGAR" antes da abertura, porque o navegador só libera som depois do primeiro toque.
+
