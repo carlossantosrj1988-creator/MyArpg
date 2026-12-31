@@ -276,14 +276,16 @@ Peças: Casaco, Capuz, Luvas e Calça.
 
 ### Escudos mistos
 
-**[DECIDIDO]** Também existem os três mistos. **[TESTE]** O bloqueio é o mesmo, e o implícito traz os dois lados com uns 60% de cada.
+**[DECIDIDO]** Cada misto tem **um implícito próprio**, e não a soma dos dois puros. O bloqueio é o mesmo. Nomes e números são **[TESTE]**.
 
-| Nível | Bloqueio | FOR + DES | Vida / evasão de projétil | FOR + INT | Vida / dano de magia | DES + INT | Evasão de projétil / dano de magia |
-|---:|---:|---|---|---|---|---|---|
-| 1 | 15% | Tampa de Lixo | +3 a 5 / +2% | Bandeja | +3 a 5 / +5% | Caderno | +2% / +5% |
-| 11 | 17% | de Gladiador | +5 a 7 / +2 a 3% | de Templário | +5 a 7 / +6% | de Bruxo | +2 a 3% / +6% |
-| 31 | 20% | Placa de Trânsito | +7 a 10 / +3 a 4% | Tampa de Bueiro | +7 a 10 / +7% | Guarda-Chuva | +3 a 4% / +7% |
-| 51 | 22% | de Mercenário | +10 a 13 / +4 a 5% | de Astronauta | +10 a 13 / +8% | Teclado | +4 a 5% / +8% |
-| 71 | 25% | de Ciborgue | +13 a 18 / +5 a 6% | de Androide | +13 a 18 / +10% | de Espectro | +5 a 6% / +10% |
+| Nível | Bloqueio | FOR + DES: evasão corpo a corpo | FOR + INT: resistência elemental | DES + INT: velocidade de movimento |
+|---:|---:|---|---|---|
+| 1 | 15% | Tampa de Lixo: +3 a 4% | Bandeja: +3 a 4% | Caderno: +2 a 3% |
+| 11 | 17% | de Gladiador: +4 a 5% | de Templário: +4 a 6% | de Bruxo: +3 a 4% |
+| 31 | 20% | Placa de Trânsito: +5 a 6% | Tampa de Bueiro: +6 a 8% | Guarda-Chuva: +4 a 5% |
+| 51 | 22% | de Mercenário: +6 a 8% | de Astronauta: +8 a 10% | Teclado: +5 a 6% |
+| 71 | 25% | de Ciborgue: +8 a 10% | de Androide: +10 a 12% | de Espectro: +6 a 8% |
+
+- Resistência elemental vale para fogo, gelo e raio ao mesmo tempo.
 
 - Bloqueio: anula o golpe inteiro, vem depois da Evasão, com teto de 50% (**[TESTE]**).
