@@ -88,17 +88,17 @@ Dano, crítico e velocidade **[DECIDIDO]** pelo Carlos. **[DECIDIDO]** Só a Cav
 
 ### Varinhas (1 mão)
 
-Crítico (+4 pontos em cada uma) e velocidade 1 em todas **[DECIDIDO]** pelo Carlos. O resto é **[TESTE]**.
+**[DECIDIDO]** pelo Carlos: crítico, velocidade e o tipo de implícito. A 1, a 3 e a 5 dão **dano flat de um elemento para magias**; a 2 e a 4 dão **% de dano de magia**. Dano da arma, elemento e valores do implícito são **[TESTE]**.
 
-| Base | Dano | Crítico | Por seg. | Implícito: dano de magia |
-|---|---:|---:|---:|---:|
-| Graveto | 1–3 | 5,5% | 1 | +8 a 12% |
-| Varinha de Osso | 2–6 | 5,5% | 1 | +12 a 16% |
-| Antena | 6–12 | 6% | 1 | +18 a 22% |
-| Caneta Laser | 10–20 | 6,5% | 1 | +24 a 28% |
-| Varinha Quântica | 18–32 | 6,5% | 1 | +30 a 35% |
+| Base | Dano | Crítico | Por seg. | Implícito |
+|---|---:|---:|---:|---|
+| Graveto | 1–3 | 5,5% | 1 | +1 a 2 de fogo em magias |
+| Varinha de Osso | 2–6 | 5,5% | 1 | +12 a 16% de dano de magia |
+| Antena | 6–12 | 6% | 1 | +3 a 6 de raio em magias |
+| Caneta Laser | 10–20 | 6,5% | 1 | +24 a 28% de dano de magia |
+| Varinha Quântica | 18–32 | 6,5% | 1 | +8 a 14 de caos em magias |
 
-- **[PENDENTE]** Com +300% de increased a varinha passa de 20% de chance. Definir se 15% é um teto que trava ou só referência.
+- O flat vale para magias de qualquer elemento: uma magia de gelo com a Antena também bate raio.
 - **[DECIDIDO]** Magia **não** usa o crítico da varinha, a não ser que algo no futuro faça isso. O crítico da varinha vale quando ela ataca.
 - **[TESTE]** O suporte que transforma magia em ataque é um desses casos: a magia passa a usar a arma, inclusive o crítico.
 - **[PENDENTE]** Crítico próprio de cada magia, como no PoE.
