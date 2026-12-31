@@ -39,7 +39,7 @@ Pedido do Carlos (0.20): ver as suportes do PoE 1 **uma por uma**, começando pe
 | 14 | Endurance Charge on Melee Stun | Corpo a corpo, Ataque | Atordoar dá uma carga de tolerância, e cada carga dá 4% mais dano. | **Descartada** |
 | 15 | Eternal Blessing | Aura, Bênção | A aura não reserva nada, mas desliga as outras auras de Mana. | **Passiva**. Descrição: *Você só pode ter uma aura ativa. Ela não reserva Aura*. Invocações também reservam Aura: **[PENDENTE]** se são afetadas |
 | 16 | Fire Penetration | Fogo | O golpe ignora 20% da resistência a fogo. | **Passiva**, com **15%** (nerf do Carlos). Descrição: *Seus golpes ignoram 15% da resistência a fogo dos inimigos*. Serve para qualquer dano de fogo |
-| 17 | Fist of War | Pancada no chão, Ataque, Corpo a corpo, Área | A cada 2,5 s, a próxima pancada no chão dá 70% mais dano numa área 40% maior. | |
+| 17 | Fist of War | Pancada no chão, Ataque, Corpo a corpo, Área | A cada 2,5 s, a próxima pancada no chão dá 70% mais dano numa área 40% maior. | **Suporte**, com **20% mais dano e área 80% maior** (Carlos; era 70% e 40%). Descrição: *A cada 2,5 segundos, sua próxima pancada no chão dá 20% mais dano e tem área 80% maior* |
 | 18 | Fortify | Ataque, Corpo a corpo | Acertar corpo a corpo dá Fortificação (menos dano recebido) e 10% mais dano. | |
 | 19 | Iron Grip | Projétil, Físico | O bônus de dano da Força também vale para projéteis. | |
 | 20 | Iron Will | Magia | O bônus de dano da Força também vale para magias. | |
