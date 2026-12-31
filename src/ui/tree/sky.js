@@ -49,7 +49,7 @@ export class Sky {
     this.galaxy = Array.from({ length: 620 }, (_, index) => {
       const far = Math.pow(random(), 0.7);
       return {
-        far: 40 + far * 360, turn: (index % ARMS) / ARMS * Math.PI * 2 + far * 4.4 + (random() - 0.5) * (0.35 + 0.7 * (1 - far)),
+        far: 270 + far * 430, turn: (index % ARMS) / ARMS * Math.PI * 2 + far * 4.4 + (random() - 0.5) * (0.35 + 0.7 * (1 - far)),
         light: (0.75 - far * 0.55) * (0.5 + random() * 0.5), color: toRgb(['#8fd8ff', '#b8a2ff', '#ff9fe0', '#ffffff'][Math.floor(random() * 4)])
       };
     });
@@ -100,10 +100,10 @@ export class Sky {
   // place(x, y) leva um ponto da árvore para a tela; scale é quanto vale um ponto dela
   drawGalaxy(raster, center, place, scale, t) {
     const [cx, cy] = place(center, center);
-    raster.glow(cx, cy, Math.min(90, Math.round(250 * scale)), [70, 60, 190], 0.5);
+    raster.glow(cx, cy, Math.min(190, Math.round(620 * scale)), [70, 60, 190], 0.55);
     for (const { far, turn, light, color } of this.galaxy) {
-      const angle = turn + t * 14 / (far + 60);
-      const [x, y] = place(center + Math.cos(angle) * far, center + Math.sin(angle) * far * 0.8);
+      const angle = turn + t * 9 / far;
+      const [x, y] = place(center + Math.cos(angle) * far, center + Math.sin(angle) * far);
       raster.add(x, y, color, light);
     }
   }

@@ -1,11 +1,11 @@
-import { PASSIVE_TREE } from '../config/passiveTreeData.js';
+import { TREE_LAYOUT } from '../config/passiveTreeLayout.js';
 
 export const TREE_CENTER = 'centro';
 const ATTRIBUTES = { for: 'strength', des: 'dexterity', int: 'intelligence' };
 
 // Regras da árvore, sem desenho: quem está ativo, caminho mais curto e soma dos atributos.
 export class PassiveTree {
-  constructor(data = PASSIVE_TREE) {
+  constructor(data = TREE_LAYOUT) {
     this.data = data;
     this.nodes = new Map(data.nos.map((node) => [node.id, node]));
     this.neighbors = new Map(data.nos.map((node) => [node.id, []]));

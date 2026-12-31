@@ -2,3 +2,6 @@
 .tree-panel { position: absolute; inset: 0; z-index: 10; overflow: hidden; background: #04030d; }
 .tree-panel[hidden] { display: none; }
 .tree-panel canvas { position: absolute; left: 0; top: 0; image-rendering: pixelated; touch-action: none; }
+.tree-portrait { position: absolute; left: 0; top: 0; border-radius: 50%; image-rendering: pixelated; pointer-events: none; }
+.tree-portrait[hidden] { display: none; }
+.tree-portrait.smooth { image-rendering: auto; object-fit: cover; }

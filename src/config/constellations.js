@@ -1,4 +1,4 @@
-import { PASSIVE_TREE } from './passiveTreeData.js';
+import { TREE_LAYOUT } from './passiveTreeLayout.js';
 
 // Figuras das constelações, desenhadas à mão num quadro de 40×40. '*' = forma cheia; sem ele, só traço.
 // Uma lista por região da árvore, na ordem do relógio a partir do norte. Nomes provisórios: o Carlos pode trocar.
@@ -81,7 +81,7 @@ const parse = (figure) => figure.split(';').map((part) => ({
 
 // Cada galho de passivas pequenas e médias ligadas entre si é uma constelação.
 // Devolve [{ name, color, ids, x, y, size, parts }], com x e y no meio e parts na medida da árvore.
-export function buildConstellations(data = PASSIVE_TREE) {
+export function buildConstellations(data = TREE_LAYOUT) {
   const nodes = new Map(data.nos.map((node) => [node.id, node]));
   const near = new Map(data.nos.map(({ id }) => [id, []]));
   for (const [a, b] of data.ligacoes) { near.get(a).push(b); near.get(b).push(a); }

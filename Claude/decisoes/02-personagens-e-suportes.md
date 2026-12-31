@@ -57,6 +57,10 @@
 - **[DECIDIDO]** Visual: **universo animado com constelações**, na linha da tela de devoção do Grim Dawn, no nosso pixel. Nebulosa em movimento, estrelas em profundidade, galáxia girando no centro.
 - **[TESTE]** Cada um dos 54 galhos é uma constelação com figura própria no tema da região (FOR: machado, touro...; DES: lobo, arco...; INT: olho, coruja...). A figura clareia a cada estrela acesa e brilha inteira quando completa. Nomes e figuras são provisórios (`src/config/constellations.js`).
 - **[DECIDIDO]** Próxima etapa da árvore: definir as passivas. Junto com elas, **pegar a passiva média acende a constelação inteira** e ilumina aquele espaço do céu, como as médias do PoE 2, com a descrição da passiva. A figura passa a combinar com o que a passiva faz. O tema é sempre o universo: planetas e constelações.
+- **[DECIDIDO]** O centro é um **círculo com a ascendência do personagem**, como no PoE 2: passivas únicas dele por cima de um retrato. O retrato é imagem parada, ao fundo, com ele num cenário de guerra medieval. As passivas têm animação própria.
+- **[DECIDIDO]** O retrato será uma **pintura bem feita, com rosto**, de propósito diferente do resto em pixel: a graça é o contraste. O Carlos vai gerar a imagem; entra em `src/config/ascendancies.js` com `smooth: true`. Até lá fica o Errante em pixel (`tools/arte/`).
+- **[TESTE]** 8 lugares de ascendência, 4 pequenos e 4 grandes, em dois caminhos. Só visual: sem efeito e sem ponto.
+- **[PENDENTE]** Quais são as passivas de ascendência, quantos pontos e como se ganham.
 - **[DECIDIDO]** A árvore precisa ter **espaço livre** em volta das médias para essa iluminação caber.
 - **[PENDENTE]** Bônus das passivas pequenas e médias. São 62 médias em 54 galhos: 8 galhos têm duas, então precisam de uma segunda figura de constelação.
 - **[DECIDIDO]** **Planetas ficam reservados para as Keystones**, no futuro. Não usar planeta em passiva média. O Carlos pediu para não fazer agora.

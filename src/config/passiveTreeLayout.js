@@ -1,0 +1,38 @@
+import { PASSIVE_TREE } from './passiveTreeData.js';
+
+// Abre um círculo no meio da árvore para a ascendência, sem mexer nos dados originais.
+export const CENTER_RADIUS = 300;
+const PUSH = 215; // quanto cada anel anda para fora
+const AXES = [0, 60, 120].map((degrees) => [Math.cos(degrees * Math.PI / 180), Math.sin(degrees * Math.PI / 180)]);
+
+// Os anéis são hexágonos e continuam hexágonos. Cada galho anda inteiro, para não entortar.
+function openCenter(data) {
+  const middle = data.lado / 2;
+  const shift = (x, y) => {
+    const ring = Math.max(...AXES.map(([ax, ay]) => Math.abs(x * ax + y * ay))) / Math.cos(Math.PI / 6);
+    return ring ? [x * PUSH / ring, y * PUSH / ring] : [0, 0];
+  };
+  const nodes = new Map(data.nos.map((node) => [node.id, node]));
+  const isBranch = ({ tipo }) => tipo === 'pequena' || tipo === 'maior';
+  const near = new Map(data.nos.map(({ id }) => [id, []]));
+  for (const [a, b] of data.ligacoes) { near.get(a).push(b); near.get(b).push(a); }
+  const moves = new Map();
+  for (const start of data.nos) {
+    if (moves.has(start.id)) continue;
+    const ids = [start.id];
+    if (isBranch(start)) {
+      const seen = new Set(ids);
+      for (const id of ids) for (const next of near.get(id)) if (isBranch(nodes.get(next)) && !seen.has(next)) { seen.add(next); ids.push(next); }
+    }
+    const mean = (axis) => ids.reduce((sum, id) => sum + nodes.get(id)[axis], 0) / ids.length - middle;
+    const move = shift(mean('x'), mean('y'));
+    for (const id of ids) moves.set(id, move);
+  }
+  return {
+    ...data,
+    lado: data.lado + PUSH * 2,
+    nos: data.nos.map((node) => ({ ...node, x: node.x + PUSH + moves.get(node.id)[0], y: node.y + PUSH + moves.get(node.id)[1] }))
+  };
+}
+
+export const TREE_LAYOUT = openCenter(PASSIVE_TREE);

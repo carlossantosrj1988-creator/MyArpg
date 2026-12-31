@@ -22,9 +22,41 @@ export class Raster {
   add(x, y, color, light) {
     if (x < 0 || y < 0 || x >= this.width || y >= this.height) return;
     const at = (y * this.width + x) * 4;
+    if (this.bytes[at + 3] < 255) this.bytes[at + 3] += 255 * light; // dentro da janela
     this.bytes[at] += color[0] * light;
     this.bytes[at + 1] += color[1] * light;
     this.bytes[at + 2] += color[2] * light;
+  }
+
+  // Janela redonda e transparente: deixa ver a imagem que fica atrás do canvas
+  open(cx, cy, radius) {
+    this.window = this.scan(cx, cy, radius, (at, far) => { if (far < radius * radius) this.words[at] = 0; });
+  }
+
+  // Luz sobre transparente: a cor volta a ser inteira e quem enfraquece é a transparência
+  closeWindow() {
+    const { bytes, width } = this;
+    if (!this.window) return;
+    const { left, right, top, bottom } = this.window;
+    for (let y = top; y <= bottom; y++) for (let x = left; x <= right; x++) {
+      const at = (y * width + x) * 4;
+      const alpha = bytes[at + 3];
+      if (!alpha || alpha === 255) continue;
+      for (let i = 0; i < 3; i++) bytes[at + i] = bytes[at + i] * 255 / alpha;
+    }
+    this.window = null;
+  }
+
+  // Chama visit(posição, distância ao quadrado) só no que aparece
+  scan(cx, cy, radius, visit) {
+    const box = { left: Math.max(0, cx - radius), right: Math.min(this.width - 1, cx + radius), top: Math.max(0, cy - radius), bottom: Math.min(this.height - 1, cy + radius) };
+    for (let y = box.top; y <= box.bottom; y++) for (let x = box.left; x <= box.right; x++) visit(y * this.width + x, (x - cx) * (x - cx) + (y - cy) * (y - cy));
+    return box;
+  }
+
+  band(cx, cy, inner, outer, [r, g, b]) {
+    const paint = (0xff000000 | b << 16 | g << 8 | r) >>> 0;
+    this.scan(cx, cy, Math.ceil(outer), (at, far) => { if (far >= inner * inner && far < outer * outer) this.words[at] = paint; });
   }
 
   darken(cx, cy, radius, keep) {
