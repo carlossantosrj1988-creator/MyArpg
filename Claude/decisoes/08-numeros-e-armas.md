@@ -51,7 +51,7 @@
 - **[DECIDIDO]** Varinha como no **PoE 1**, com dano de arma e % de dano de magia no implícito. No PoE 2 ela não tem dano, e o suporte que transforma magia em ataque não funcionaria.
 - **[TESTE]** Cajado segue a mesma regra da varinha.
 - Cada tipo tem 5 bases, com o nível para usar 1, 11, 31, 51 e 71.
-- **[DECIDIDO]** Nome de item não leva "elétrico" nem "elétrica", porque lembra o elemento. Katana Elétrica virou **Katana de Neon**, e Canhão Elétrico virou **Canhão de Trilho** (nomes novos do Claude, **[TESTE]**).
+- **[DECIDIDO]** Nome de item não leva "elétrico" nem "elétrica", porque lembra o elemento. Katana Elétrica virou **Katana de Neon**, Canhão Elétrico virou **Canhão de Trilho**, e a Pistola de Choque virou **Pistola Dupla** (nomes novos do Claude, **[TESTE]**).
 - Não usar nome de brinquedo ou de quarto de criança, para não entregar o segredo da história.
 
 ### Espadas (1 mão)
@@ -132,7 +132,7 @@ Dano, crítico e velocidade **[DECIDIDO]** pelo Carlos. **[DECIDIDO]** Só a Cav
 | Garrucha | 1–3 | 1,5% | 1,6 | — |
 | Revólver | 2–5 | 1,5% | 1,6 | +1 de bônus de crítico |
 | Pistola de Pregos | 6–10 | 1,5% | 1,6 | — |
-| Pistola de Choque | 12–19 | 2% | 1,6 | +1 projétil |
+| Pistola Dupla | 12–19 | 2% | 1,6 | +1 projétil |
 | Pistola a Laser | 19–29 | 2% | 1,6 | — |
 
 ### Rifles (2 mãos, projétil)
