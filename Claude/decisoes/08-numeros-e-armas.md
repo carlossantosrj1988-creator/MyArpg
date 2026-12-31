@@ -157,16 +157,14 @@ Dano, crítico e velocidade **[DECIDIDO]** pelo Carlos. **[DECIDIDO]** Só a Cav
 
 ## Armaduras: família FOR (Defesa)
 
-**[DECIDIDO]** O peitoral tem Defesa mínima e máxima, sorteada quando o item cai. Nomes e números são **[TESTE]**.
+**[DECIDIDO]** Toda armadura tem valor mínimo e máximo, sorteado quando o item cai e fixo depois. Nomes e números são **[TESTE]**.
 
-| Peitoral | Nível | Defesa |
-|---|---:|---:|
-| Cota Remendada | 1 | 2–4 |
-| Peitoral de Cavaleiro | 11 | 8–12 |
-| Placa de Tanque | 31 | 15–21 |
-| Exoesqueleto | 51 | 22–30 |
-| Armadura de Plasma | 71 | 30–40 |
+| Nível | Linha | Peitoral | Cabeça (Elmo) | Luvas (Manoplas) | Pernas (Grevas) | Conjunto |
+|---:|---|---:|---:|---:|---:|---:|
+| 1 | Remendado | 2–4 | 1–3 | 1–2 | 1–3 | 5–12 |
+| 11 | de Cavaleiro | 8–12 | 4–6 | 3–5 | 5–7 | 20–30 |
+| 31 | de Tanque | 15–21 | 8–10 | 6–8 | 9–13 | 38–52 |
+| 51 | de Exoesqueleto | 22–30 | 11–15 | 8–12 | 13–19 | 54–76 |
+| 71 | de Plasma | 30–40 | 14–20 | 11–15 | 19–25 | 74–100 |
 
-**[TESTE]** Demais peças, na média, por nível (1 / 11 / 31 / 51 / 71): cabeça 2 / 5 / 9 / 13 / 17; luvas 1 / 4 / 7 / 10 / 13; pernas 2 / 6 / 11 / 16 / 22.
-
-- **[PENDENTE]** A perda de 1 ponto de Defesa e de Evasão por nível define estes números. O conjunto do nível 71, sem afixo, zera no nível 88. Confirmar se a perda fica assim.
+- A perda de 1 ponto de Defesa e de Evasão por nível continua, como já está no jogo. Foi perguntado ao Carlos duas vezes, sem resposta. Com ela, o conjunto do nível 71 zera entre os níveis 75 e 100, conforme a sorte e sem contar afixos.
