@@ -92,9 +92,17 @@ Proposta do Claude revisada pelo Carlos. O que ele pediu está marcado com **[DE
 | Prefixos | Sufixos |
 |---|---|
 | + Vida | resistência a fogo, gelo, raio, caos ou física (5 afixos) **[DECIDIDO]** |
-| + Mana **[DECIDIDO]** | + regeneração de Vida; % de regeneração de Mana (2 afixos) **[DECIDIDO]**<br>% de velocidade de regeneração de Vida; % de velocidade de regeneração de Mana (2 afixos) **[DECIDIDO]** |
+| + Mana **[DECIDIDO]** | regeneração de Vida, de Mana e do Escudo (lista abaixo) **[DECIDIDO]** |
 | + Defesa, Evasão ou Escudo, conforme a família | + FOR, DES ou INT |
 | % de Defesa, Evasão ou Escudo da própria peça | evasão corpo a corpo, projétil ou área, **só em peça com base de Evasão** (DES e misturas com DES) **[DECIDIDO]** |
+
+**Afixos de regeneração (sufixos):** as regras já existem no `CONTEXT.md`.
+
+| Recurso | Afixos |
+|---|---|
+| Vida | + fixo por pulso; + % da Vida máxima por pulso; % de velocidade |
+| Mana | + % da Mana máxima por pulso (flat); % de regeneração (increased); % de velocidade |
+| Escudo, só em peça com base de Escudo | recarga (encurta a espera de 5 s); recuperação (+ % do máximo por segundo) |
 
 A velocidade de regeneração é **separada** para Vida e para Mana. Hoje o código usa um intervalo só para as duas (`RegenerationSystem.js`, `regenerationSpeed`): separar na etapa dos itens.
 
