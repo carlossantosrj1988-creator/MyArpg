@@ -1,3 +1,5 @@
+import { volumeOf } from '../systems/Settings.js';
+
 // Tema da tela inicial, ouvido de longe. O arquivo já vem abafado e com eco (tools/musica/longe.py).
 const FILE = new URL('../../assets/audio/titulo-longe.mp3', import.meta.url);
 const EDGE = 0.25; // sobra antes do ciclo
@@ -29,7 +31,7 @@ export class TitleMusic {
       source.loopStart = EDGE;
       source.loopEnd = EDGE + CYCLE;
       this.gain.gain.setValueAtTime(0, context.currentTime);
-      this.gain.gain.linearRampToValueAtTime(VOLUME, context.currentTime + 1.2);
+      this.gain.gain.linearRampToValueAtTime(VOLUME * volumeOf('music'), context.currentTime + 1.2);
       source.connect(this.gain).connect(context.destination);
       source.start(0, EDGE);
     } catch (error) { console.warn('Título sem música:', error); }

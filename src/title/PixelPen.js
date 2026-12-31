@@ -22,6 +22,13 @@ export class PixelPen {
     }
   }
 
+  // Desenho de '#' e '.', no meio da caixa
+  bitmap(lines, { x, y, w, h }, color, size = 1) {
+    const left = x + Math.round((w - lines[0].length * size) / 2);
+    const top = y + Math.round((h - lines.length * size) / 2);
+    lines.forEach((line, row) => [...line].forEach((key, column) => { if (key === '#') this.rect(left + column * size, top + row * size, size, size, color); }));
+  }
+
   center(value, { x, y, w, h }, color, size = 1) {
     this.text(value, x + Math.round((w - textWidth(value) * size) / 2), y + Math.round((h - 7 * size) / 2), color, size);
   }

@@ -5,10 +5,11 @@ import { PixelPen } from '../title/PixelPen.js';
 import { getPixelSize } from '../title/PixelScreen.js';
 import { textWidth } from '../title/pixelFont.js';
 import { getLifeLayer } from './lifeLayers.js';
+import { GEAR, PERSON, BAG, TREE, SWORDS, LOCK, CHOOSE, ROLL, TELEPORT, SPRINT } from './icons.js';
 import { drawFrame, drawShield } from './bossFrames.js';
 
 // HUD da partida, no mesmo pixel das telas: um canvas só de desenho e, por cima, botões invisíveis.
-// Só os botões recebem toque; o resto deixa o dedo passar para o joystick e as habilidades.
+// Só deitado: o polegar esquerdo anda e o direito luta. Só os botões recebem toque; o resto deixa o dedo passar para o joystick.
 const FRAME = 1000 / 30;
 const LEVEL_UP = 1.6;
 const BREAK = 0.8; // a barra do chefe se desfaz quando ele cai
@@ -27,17 +28,11 @@ const RANKS = {
   common: { name: 'COMUM', color: '#e8ecff' }, magic: { name: 'INCOMUM', color: '#6aa8ff' },
   rare: { name: 'RARO', color: '#ffd23f' }, unique: { name: 'ÚNICO', color: '#ff9a4a' }
 };
-const ICONS = {
-  lock: ['...###...', '..#...#..', '..#...#..', '.#######.', '.#######.', '.###.###.', '.###.###.', '.#######.'],
-  choose: ['#...#....', '##..##...', '###.###..', '####.###.', '#####.###', '####.###.', '###.###..', '##..##...', '#...#....'],
-  roll: ['...####..', '..#....#.', '.#......#', '.#..##..#', '.#..##..#', '.#.......', '..#...#.#', '...###..#', '.......##'],
-  teleport: ['.....##..', '....##...', '...##....', '..#####..', '....##...', '...##....', '..##.....', '..#......'],
-  sprint: ['....##...', '....##...', '..####...', '.#.##.##.', '...##....', '...###...', '..#...#..', '.#....#..', '......##.']
-};
+const MOVES = { lock: LOCK, choose: CHOOSE, roll: ROLL, teleport: TELEPORT, sprint: SPRINT };
 const number = (value) => (Math.floor(value * 10 + 1e-6) / 10).toLocaleString('pt-BR');
 
 export class Hud extends PixelPen {
-  // actions: { status, items, passives, chooseMobility, useMobility, pickUp, leave }. joystick: só para desenhar
+  // actions: { status, items, passives, chooseMobility, useMobility, pickUp, skills, options }. joystick: só para desenhar
   constructor(scene, game, passiveTree, actions, joystick) {
     super();
     Object.assign(this, { game, passiveTree, joystick });
@@ -66,7 +61,8 @@ export class Hud extends PixelPen {
     add('status', 'Status', 'pointerup', actions.status);
     add('items', 'Itens', 'pointerup', actions.items);
     add('passives', 'Árvore de passivas', 'pointerup', actions.passives);
-    add('leave', 'Voltar à base', 'pointerup', actions.leave);
+    add('options', 'Opções', 'pointerup', actions.options);
+    add('skills', 'Ligar e desligar habilidades', 'pointerdown', actions.skills);
     add('life', 'Poção de vida', 'pointerdown', () => game.potions.use('life'));
     add('mana', 'Poção de mana', 'pointerdown', () => game.potions.use('mana'));
     add('pick', 'Pegar', 'pointerdown', actions.pickUp);
@@ -117,7 +113,6 @@ export class Hud extends PixelPen {
   resize() {
     const { clientWidth, clientHeight } = document.getElementById('game');
     if (!clientWidth) return;
-    const wide = clientWidth > clientHeight;
     const p = this.pixel = getPixelSize(clientWidth, clientHeight);
     const width = this.canvas.width = Math.ceil(clientWidth / p);
     const height = this.canvas.height = Math.ceil(clientHeight / p);
@@ -128,35 +123,34 @@ export class Hud extends PixelPen {
     const [top, right, bottom, left] = ['Top', 'Right', 'Bottom', 'Left'].map((side) => Math.ceil((parseFloat(style[`padding${side}`]) || 0) / p));
     const x = left + 4;
     const y = top + 4;
-    const lifeW = wide ? 116 : Math.min(118, width - left - right - 40);
-    const menuW = wide ? 43 : Math.floor((width - left - right - 8) / 4);
-    const menuX = wide ? width - right - 4 - menuW * 4 : x;
-    const menuY = wide ? y : y + 31;
-    const middle = left + (width - left - right) / 2;
-    const bossW = Math.min(wide ? 230 : 250, width - left - right - 26);
+    const edge = width - right - 5;
     const low = height - bottom;
+    // Em cima: a vida à esquerda, os ícones à direita, e o alvo ou o chefe no meio
+    const icon = (i) => ({ x: edge - 22 * (4 - i), y, w: 21, h: 20 });
+    const start = x + 24 + 78;
+    const end = edge - 22 * 4;
+    const middle = Math.round(Math.min(Math.max(width / 2, start + 70), end - 70));
+    const bossW = Math.min(230, (Math.min(middle - start, end - middle) - 12) * 2);
+    // Embaixo, à direita: o canto é a habilidade, e o resto cerca o polegar
+    const main = { x: edge - 44, y: low - 52, w: 44, h: 44 };
+    const second = main.x - 44;
     this.layout = {
       width, height, low, middle,
-      level: { x, y, w: 25, h: 26 },
-      life: { x: x + 29, y: y + 1, w: lifeW, h: 12 },
-      mana: { x: x + 29, y: y + 16, w: Math.round(lifeW * 0.8), h: 9 },
-      status: { x: menuX, y: menuY, w: menuW - 1, h: 17 }, items: { x: menuX + menuW, y: menuY, w: menuW - 1, h: 17 },
-      passives: { x: menuX + menuW * 2, y: menuY, w: menuW - 1, h: 17 }, leave: { x: menuX + menuW * 3, y: menuY, w: menuW - 1, h: 17 },
-      boss: { x: Math.round(middle - bossW / 2), y: (wide ? y + 41 : menuY + 46), w: bossW, h: 11 },
-      focusY: wide ? y + 30 : menuY + 24,
-      move: { x: width - right - 44, y: Math.round(height * 0.48) - 19, w: 38, h: 38 },
-      pick: { x: width - right - 84, y: low - (wide ? 44 : 82), w: 78, h: 30 },
-      xp: { x: 0, y: low - 4, w: width, h: 4 }
+      level: { x, y, w: 21, h: 19 },
+      life: { x: x + 23, y: y + 1, w: 78, h: 9 }, mana: { x: x + 23, y: y + 13, w: 58, h: 5 },
+      items: icon(0), status: icon(1), passives: icon(2), options: icon(3),
+      boss: { x: middle - Math.round(bossW / 2), y: y + 17, w: bossW, h: 9 }, focusY: y,
+      skills: main, move: { x: second, y: main.y + 6, w: 38, h: 38 },
+      lifePotion: { x: main.x + 2, y: main.y - 32, w: 42, h: 29 }, manaPotion: { x: second - 1, y: main.y - 32 + 6, w: 42, h: 29 },
+      pick: { x: second - 86, y: low - 38, w: 78, h: 30 },
+      xp: { x: 0, y: low - 3, w: width, h: 3 }
     };
-    const potionW = 54;
-    this.layout.lifePotion = { x: Math.round(middle - potionW - 2), y: low - 40, w: potionW, h: 31 };
-    this.layout.manaPotion = { x: Math.round(middle + 2), y: low - 40, w: potionW, h: 31 };
     for (const [id, box] of Object.entries({
-      status: this.layout.status, items: this.layout.items, passives: this.layout.passives, leave: this.layout.leave,
+      status: this.layout.status, items: this.layout.items, passives: this.layout.passives, options: this.layout.options, skills: this.layout.skills,
       life: this.layout.lifePotion, mana: this.layout.manaPotion, pick: this.layout.pick, move: this.layout.move
     })) {
       // O dedo precisa de uns 44 px de altura, mesmo quando o desenho é menor
-      const extra = Math.max(0, 44 - box.h * p) / 2;
+      const extra = Math.max(0, Math.min(6, 44 - box.h * p)) / 2;
       Object.assign(this.buttons[id].style, {
         left: `${box.x * p}px`, top: `${Math.max(0, box.y * p - extra)}px`, width: `${box.w * p}px`, height: `${box.h * p + extra * 2}px`
       });
@@ -174,6 +168,7 @@ export class Hud extends PixelPen {
     this.drawPlayer(t, delta);
     this.drawMenu(t);
     this.drawPotions(t);
+    this.drawSkills(t);
     this.drawMove(t);
     this.drawPick(t);
     const bossShown = this.drawBoss(t, delta);
@@ -221,22 +216,20 @@ export class Hud extends PixelPen {
     const { level, life: lifeBox, mana: manaBox, xp } = this.layout;
     const lifeRatio = life.maxHp > 0 ? life.hp / life.maxHp : 0;
     this.panel(level, { line: '#b45cff', side: '#5a2aa8', a: '#1c1240', b: '#170e36' }, 3);
-    this.center('NV', { ...level, h: 12 }, '#d9b8ff');
-    this.center(String(this.game.experience.level), { ...level, y: level.y + 11, h: 13 }, '#ffffff');
+    this.center(String(this.game.experience.level), level, '#ffffff');
 
     const low = lifeRatio <= 0.3 && Math.floor(t * 5) % 2;
     this.bar(lifeBox, lifeRatio, TONES.life, { trail: this.trail('life', lifeRatio, delta) });
     const shield = energyShield.maxHp > 0 ? energyShield.hp / energyShield.maxHp : 0;
     this.shieldOver(lifeBox, shield);
     this.border(lifeBox, low ? '#ffffff' : shield > 0 ? '#8ae0ff' : '#ff5a70');
-    this.text(`${number(life.hp)}/${number(life.maxHp)}`, lifeBox.x + 6, lifeBox.y + 3, '#ffffff');
+    this.text(`${number(life.hp)}/${number(life.maxHp)}`, lifeBox.x + 5, lifeBox.y + 1, '#ffffff');
     if (shield > 0) {
       const text = `+${Math.floor(energyShield.hp)}`;
-      this.text(text, lifeBox.x + lifeBox.w - textWidth(text) - 5, lifeBox.y + 3, '#d8f8ff');
+      this.text(text, lifeBox.x + lifeBox.w - textWidth(text) - 4, lifeBox.y + 1, '#d8f8ff');
     }
     this.bar(manaBox, mana.maxHp > 0 ? mana.hp / mana.maxHp : 0, TONES.mana);
     this.border(manaBox, '#5c95ff');
-    this.text(`${number(mana.hp)}/${number(mana.maxHp)}`, manaBox.x + 6, manaBox.y + 1, '#ffffff');
 
     const { experience, experienceToNextLevel } = this.game.experience.snapshot();
     const total = experience + experienceToNextLevel;
@@ -247,11 +240,10 @@ export class Hud extends PixelPen {
   drawMenu(t) {
     const { inventory } = this.game;
     const points = this.passiveTree.freePoints();
-    for (const [id, label] of [['status', 'STATUS'], ['items', 'ITENS'], ['passives', 'ÁRVORE'], ['leave', 'BASE']]) {
-      const box = this.layout[id];
+    for (const [id, icon] of [['items', BAG], ['status', PERSON], ['passives', TREE], ['options', GEAR]]) {
       const glow = id === 'passives' && points > 0 && Math.floor(t * 2.5) % 2;
-      this.panel(box, this.pressed === id ? DOWN : glow ? { ...LOOK, line: '#ffd23f', side: '#8a6a28' } : LOOK, 3);
-      this.center(label, box, '#ffffff');
+      this.panel(this.layout[id], this.pressed === id ? DOWN : glow ? { ...LOOK, line: '#ffd23f', side: '#8a6a28' } : LOOK, 3);
+      this.bitmap(icon, { ...this.layout[id], y: this.layout[id].y - (id === 'items' ? 1 : 0) }, id === 'options' ? '#c4cce8' : '#ffffff');
     }
     // Quanto da mochila já encheu, no pé do botão
     const { x, y, w, h } = this.layout.items;
@@ -260,8 +252,8 @@ export class Hud extends PixelPen {
     if (points > 0) {
       const box = this.layout.passives;
       const text = String(points);
-      this.rect(box.x + box.w - textWidth(text) - 4, box.y - 4, textWidth(text) + 5, 10, '#ffd23f');
-      this.text(text, box.x + box.w - textWidth(text) - 1, box.y - 3, '#ffffff');
+      this.rect(box.x + box.w - textWidth(text) - 4, box.y + box.h - 5, textWidth(text) + 5, 10, '#d0187a');
+      this.text(text, box.x + box.w - textWidth(text) - 1, box.y + box.h - 4, '#ffffff');
     }
   }
 
@@ -273,8 +265,8 @@ export class Hud extends PixelPen {
       const ready = charges > 0 && !active;
       this.panel(box, this.pressed === type ? DOWN : ready || active ? { line, side: line, a: '#12153a', b: '#0e102e' } : DIM, 4);
       // Seringa: o êmbolo acompanha o líquido
-      const x = box.x + 6;
-      const y = box.y + 5;
+      const x = box.x + 3;
+      const y = box.y + 4;
       this.rect(x, y + 4, 7, 1, '#dbe4ff');
       this.rect(x + 6, y + 2, 3, 5, '#8e9ac8');
       this.rect(x + 9, y, 25, 9, '#dbe4ff');
@@ -286,9 +278,23 @@ export class Hud extends PixelPen {
       for (let i = 0; i < 4; i++) this.rect(x + 14 + i * 5, y + 5, 1, 3, 'rgba(255, 255, 255, .5)');
       this.rect(x + 10 + wide, y + 1, 2, 7, '#dbe4ff');
       this.rect(x + 12 + wide, y + 4, 23 - wide, 1, '#dbe4ff');
-      this.rect(x + 34 + Math.round(wide / 5), y + 1, 2, 7, '#dbe4ff');
-      this.center(active ? 'USANDO' : ready ? (type === 'life' ? 'VIDA' : 'MANA') : `${Math.ceil(cooldown / 1000)}S`, { ...box, y: box.y + 17, h: 12 }, ready || active ? '#ffffff' : '#8e9ac8');
+      this.rect(x + 33 + Math.round(wide / 7), y + 1, 2, 7, '#dbe4ff');
+      this.center(active ? 'USO' : ready ? (type === 'life' ? 'VIDA' : 'MANA') : `${Math.ceil(cooldown / 1000)}S`, { ...box, y: box.y + 15, h: 12 }, ready || active ? '#ffffff' : '#8e9ac8');
     }
+  }
+
+  // Habilidades: apagado = guardadas; aceso = atacando sem parar
+  drawSkills(t) {
+    const box = this.layout.skills;
+    const on = this.game.skillSystem.enabled;
+    const pulse = on && Math.sin(t * 9) > 0;
+    this.panel(box, this.pressed === 'skills' ? DOWN : on ? { line: pulse ? '#ffffff' : '#ff8a3c', side: '#a83a18', a: '#8a2414', b: '#741c10' } : DIM, 6);
+    if (on) for (let i = 0; i < 9; i++) { // faíscas subindo
+      const rise = (t * 0.9 + i / 9) % 1;
+      this.rect(box.x + 7 + (i * 11) % 30 + Math.sin(t * 5 + i) * 1.5, box.y + box.h - 6 - rise * 32, 1, 1, rise < 0.5 ? '#ffd23f' : '#ff8a3c');
+    }
+    this.bitmap(SWORDS, { ...box, h: 32 }, on ? '#ffffff' : '#8e9ac8', 2);
+    this.center(on ? 'ATIVO' : 'PARADO', { ...box, y: box.y + 31, h: 11 }, on ? '#ffe14a' : '#8e9ac8');
   }
 
   drawMove(t) {
@@ -306,14 +312,11 @@ export class Hud extends PixelPen {
       for (let row = 0; row < tall; row++) this.rect(box.x + 1 + Math.round(5 * (row + 1) / box.h), box.y + box.h - 2 - row, box.w - 7, 1, '#8a2474');
       this.context.globalAlpha = 1;
     }
-    const icon = ICONS[!unlocked ? 'lock' : selected ?? 'choose'];
-    icon.forEach((line, row) => [...line].forEach((key, column) => {
-      if (key === '#') this.rect(box.x + 10 + column * 2, box.y + 5 + row * 2, 2, 2, ready ? '#ffffff' : '#8e9ac8');
-    }));
-    const label = !unlocked ? `NV ${MOBILITY_UNLOCK_LEVEL}` : !selected ? 'ESCOLHER' : stunned ? 'CAÍDO' : sprinting ? 'PARAR'
+    this.bitmap(MOVES[!unlocked ? 'lock' : selected ?? 'choose'], { ...box, h: 26 }, ready ? '#ffffff' : '#8e9ac8', 2);
+    const label = !unlocked ? `NV ${MOBILITY_UNLOCK_LEVEL}` : !selected ? 'NOVO' : stunned ? 'CAÍDO' : sprinting ? 'PARAR'
       : waiting ? `${Math.ceil(cooldownRemaining / 1000)}S` : option.short.toUpperCase();
     const width = textWidth(label);
-    this.text(label, Math.min(this.layout.width - width - 3, Math.round(box.x + (box.w - width) / 2)), box.y + box.h - 11, '#ffffff');
+    this.text(label, Math.round(box.x + (box.w - width) / 2), box.y + box.h - 11, '#ffffff');
   }
 
   drawPick(t) {
@@ -339,7 +342,7 @@ export class Hud extends PixelPen {
     const { type } = enemy;
     const rank = RANKS[type.category] ?? RANKS.common;
     const { boss, middle } = this.layout;
-    const y = bossShown ? boss.y + boss.h + (this.layout.width > this.layout.height ? 7 : 17) : this.layout.focusY;
+    const y = bossShown ? boss.y + boss.h + 8 : this.layout.focusY;
     const tag = type.boss ? 'BOSS' : rank.name;
     const w = Math.max(104, textWidth(type.name) + 16);
     const box = { x: Math.round(middle - w / 2), y: y + 10, w, h: 7 };
@@ -403,10 +406,8 @@ export class Hud extends PixelPen {
 
     // O nome aparece letra por letra
     const name = type.name.slice(0, Math.ceil(type.name.length * (broken ? 1 : step(0.1, 0.7))));
-    // Deitado sobra pouca altura: o nome fica pequeno para não tampar a luta
-    const size = this.layout.width < this.layout.height && textWidth(type.name) * 2 <= place.w ? 2 : 1;
-    const nameW = textWidth(type.name) * size;
-    if (!broken || Math.floor(t * 14) % 2) this.text(name, Math.round(middle - nameW / 2) + shake, place.y - (size === 2 ? 25 : 18), style.color, size);
+    const nameW = textWidth(type.name); // pequeno, para não tampar a luta
+    if (!broken || Math.floor(t * 14) % 2) this.text(name, Math.round(middle - nameW / 2) + shake, place.y - 17, style.color);
     if (p < 1 && !broken && Math.floor(t * 16) % 2) { // invencível: pisca enquanto se forma
       this.context.globalAlpha = 0.25;
       this.rect(left, place.y, inner, place.h, '#ffffff');

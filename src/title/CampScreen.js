@@ -1,6 +1,7 @@
 import { PlaneRenderer } from './PlaneRenderer.js';
 import { PixelScreen, OFF, inside } from './PixelScreen.js';
 import { ArcadeSound } from './arcadeSound.js';
+import { GEAR } from '../ui/icons.js';
 import { textWidth } from './pixelFont.js';
 
 const SPOTS = [
@@ -13,10 +14,10 @@ const HINT = 1.4;
 // A base, no espírito do Darkest Dungeon: só a cena. Nada escrito; os objetos são os botões.
 // O nome aparece só no instante do toque. Tocar no vazio mostra onde dá para tocar.
 export class CampScreen extends PixelScreen {
-  // hasPoints(): há passiva para gastar. onOpen(ponto). onExit(): volta à tela de save
-  constructor({ hasPoints, onOpen, onExit }) {
+  // hasPoints(): há passiva para gastar. onOpen(ponto). onOptions(). onExit(): volta à tela de save
+  constructor({ hasPoints, onOpen, onOptions, onExit }) {
     super('camp-screen');
-    Object.assign(this, { hasPoints, onOpen, onExit });
+    Object.assign(this, { hasPoints, onOpen, onOptions, onExit });
     this.sound = new ArcadeSound();
     this.boxes = {};
     this.root.setAttribute('aria-label', 'Base. Teclas: 1 fases, 2 passivas, 3 oficina, 4 equipar, 5 baú, 6 treino.');
@@ -24,7 +25,7 @@ export class CampScreen extends PixelScreen {
   }
 
   arrange(width, height, wide) {
-    this.layout = { width, height, exit: { x: 6, y: 6, w: 26, h: 16 } };
+    this.layout = { width, height, exit: { x: 6, y: 6, w: 26, h: 16 }, options: { x: width - 32, y: 6, w: 26, h: 18 } };
     if (this.wide !== wide || !this.camp) this.build(wide);
     else this.place();
   }
@@ -65,6 +66,7 @@ export class CampScreen extends PixelScreen {
     if (this.busy || this.chosen) return;
     this.sound.start();
     if (inside(x, y, this.layout.exit, 6)) { this.sound.tap(); this.onExit(); return; }
+    if (inside(x, y, this.layout.options, 6)) { this.sound.tap(); this.busy = true; this.onOptions(); return; }
     if (!this.camp && !this.failed) return;
     // Entre dois objetos encostados, vale o mais perto do dedo
     const near = SPOTS.filter(({ id }) => inside(x, y, this.boxes[id], 2))
@@ -89,7 +91,7 @@ export class CampScreen extends PixelScreen {
 
   draw(t) {
     if (this.busy) return; // tem painel por cima: não gasta bateria
-    const { context: c, layout: { width, height, exit } } = this;
+    const { context: c, layout: { width, height, exit, options } } = this;
     c.globalAlpha = 1;
     c.fillStyle = '#070a14';
     c.fillRect(0, 0, width, height);
@@ -107,6 +109,8 @@ export class CampScreen extends PixelScreen {
 
     this.panel(exit, OFF, 3);
     this.center('<', exit, OFF.text);
+    this.panel(options, OFF, 3);
+    this.bitmap(GEAR, options, OFF.text);
     const hint = t - (this.hintAt ?? -9);
     if (this.camp && hint < HINT) for (const { id } of SPOTS) {
       const { x, y, w, h } = this.boxes[id];

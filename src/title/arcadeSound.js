@@ -1,9 +1,18 @@
+import { onSettings, volumeOf } from '../systems/Settings.js';
+
 // Sons de fliperama feitos na hora, sem arquivo. O navegador só libera som depois do primeiro toque.
 export class ArcadeSound {
   start() {
     try {
       this.context ??= new (window.AudioContext || window.webkitAudioContext)();
       this.context.resume?.();
+      if (!this.output) { // tudo passa por aqui, para o volume das opções
+        this.output = this.context.createGain();
+        this.output.gain.value = volumeOf('effects');
+        this.output.connect(this.context.destination);
+        const { context, output } = this;
+        const stop = onSettings(() => { if (context.state === 'closed') stop(); else output.gain.value = volumeOf('effects'); });
+      }
     } catch { this.context = null; }
   }
 
@@ -18,7 +27,7 @@ export class ArcadeSound {
     if (to) oscillator.frequency.exponentialRampToValueAtTime(to, begin + length);
     gain.gain.setValueAtTime(volume, begin);
     gain.gain.exponentialRampToValueAtTime(0.0005, begin + length);
-    oscillator.connect(gain).connect(context.destination);
+    oscillator.connect(gain).connect(this.output);
     oscillator.start(begin);
     oscillator.stop(begin + length);
   }
@@ -33,7 +42,7 @@ export class ArcadeSound {
     const gain = context.createGain();
     source.buffer = buffer;
     gain.gain.value = volume;
-    source.connect(gain).connect(context.destination);
+    source.connect(gain).connect(this.output);
     source.start(context.currentTime + at);
   }
 

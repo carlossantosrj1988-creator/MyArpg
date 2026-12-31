@@ -12,6 +12,7 @@ import { StatusPanel } from '../ui/StatusPanel.js';
 import { ItemsPanel } from '../ui/ItemsPanel.js';
 import { PassiveTreePanel } from '../ui/PassiveTreePanel.js';
 import { CampScreen } from '../title/CampScreen.js';
+import { OptionsScreen } from '../title/OptionsScreen.js';
 import { TrainingScreen } from '../title/TrainingScreen.js';
 import { StageScreen } from '../title/StageScreen.js';
 
@@ -52,6 +53,7 @@ export class CampScene extends Phaser.Scene {
     this.camp = new CampScreen({
       hasPoints: () => this.tree.freePoints() > 0,
       onOpen: (spot) => this.open(spot),
+      onOptions: () => new OptionsScreen({ onClose: () => { this.camp.busy = false; } }),
       onExit: () => { this.saveNow(); this.scene.start('Menu', { skipTitle: true }); }
     });
     const save = () => this.saveNow();

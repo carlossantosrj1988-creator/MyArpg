@@ -1,5 +1,5 @@
 import { VirtualJoystick } from '../ui/VirtualJoystick.js';
-import { TapToggle } from '../ui/TapToggle.js';
+import { OptionsScreen } from '../title/OptionsScreen.js';
 import { MobilityPanel } from '../ui/MobilityPanel.js';
 import { Hud } from '../ui/Hud.js';
 import { StatusPanel } from '../ui/StatusPanel.js';
@@ -33,19 +33,25 @@ export class UIScene extends Phaser.Scene {
       items: () => open(this.itemsPanel),
       passives: () => open(this.passiveTreePanel),
       chooseMobility: () => open(this.mobilityPanel),
-      leave: () => game.backToCamp(),
+      skills: () => game.skillSystem.toggle(),
+      options: () => this.openOptions(game),
       pickUp: () => game.ground.collectNearest(),
       useMobility: () => game.mobility.use(game.inputSystem.getDirection())
     }, this.joystick);
-
-    new TapToggle(this, this.joystick, () => game.skillSystem.toggle(),
-      () => this.panelOpen());
   }
 
-  // Com um painel aberto, o HUD sai da frente e o toque não liga habilidades
+  openOptions(game) {
+    this.joystick.reset();
+    this.scene.pause('Game');
+    const done = () => { this.options = null; this.scene.resume('Game'); };
+    this.options = new OptionsScreen({ onClose: done, exits: [{ name: 'VOLTAR À BASE', action: () => { this.options = null; game.backToCamp(); } }] });
+    this.events.once('shutdown', () => this.options?.close());
+  }
+
+  // Com um painel aberto, o HUD sai da frente
   panelOpen() {
     return this.statusPanel.visible || this.passiveTreePanel.visible ||
-      this.mobilityPanel.visible || this.itemsPanel.visible;
+      this.mobilityPanel.visible || this.itemsPanel.visible || Boolean(this.options);
   }
 
   update() {

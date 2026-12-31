@@ -1,3 +1,4 @@
+import { settings } from '../systems/Settings.js';
 import { pixelText } from './pixelText.js';
 
 // Avisos curtos do combate: só o que importa ver (crítico, evasão e bloqueio) e o corte da arma.
@@ -5,6 +6,7 @@ export class CombatEffects {
   constructor(scene) { this.scene = scene; }
 
   text(x, y, value, color, size = 1) {
+    if (!settings.numbers) return;
     const text = pixelText(this.scene, x, y, value, color, size).setDepth(31);
     this.scene.tweens.add({ targets: text, y: y - 34, alpha: { from: 1, to: 0 }, duration: 700, ease: 'Quad.easeIn', onComplete: () => text.destroy() });
   }

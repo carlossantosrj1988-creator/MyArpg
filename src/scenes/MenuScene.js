@@ -1,3 +1,4 @@
+import { goLandscape } from '../ui/landscape.js';
 import { TitleScreen } from '../title/TitleScreen.js';
 import { SaveScreen } from '../title/SaveScreen.js';
 import { CharacterScreen } from '../title/CharacterScreen.js';
@@ -14,10 +15,7 @@ export class MenuScene extends Phaser.Scene {
     if (!this.registry.has('save')) this.registry.set('save', SaveSystem.open());
     if (skipTitle) { this.openSaves(); return; }
     this.title = new TitleScreen({
-      onTouch: () => {
-        if (this.sys.game.device.os.desktop || !this.scale.fullscreen.available || this.scale.isFullscreen) return;
-        this.scale.startFullscreen();
-      },
+      onTouch: () => goLandscape(),
       onStart: () => this.openSaves()
     });
   }

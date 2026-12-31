@@ -36,7 +36,7 @@
 
 ## Tela e som
 
-- **[PENDENTE]** Se o jogo é só deitado ou funciona também em pé (hoje funciona nos dois).
+- **[DECIDIDO]** O jogo é **só deitado**. Em pé, a luta para e aparece "VIRE O CELULAR"; tocar entra em tela cheia e trava deitado, onde o celular deixa (`src/ui/landscape.js`).
 - **[DECIDIDO]** Música 8-bit, feita por código e composta para o jogo. Som **100% fritado** e **frenético**, no estilo de Vampire Survivors, só que **mais rápido**, com **contrastes**.
 - **[DECIDIDO]** Cada lugar tem o **próprio estilo** de música.
 - **[DECIDIDO]** Mesmo a música calma precisa dar a sensação de **batimento cardíaco pulsando**.
@@ -51,6 +51,11 @@
 
 
 ## HUD em pixel
+
+- **[DECIDIDO]** Vida e mana nossas pequenas. Itens, Status e Passivas são **ícones**, e há um ícone de **Opções** com volume.
+- **[DECIDIDO]** Um **botão liga e desliga as habilidades**. **[TESTE]** Ele substitui o toque na tela, que saiu para não ligar sem querer.
+- **[TESTE]** Arrumação: polegar esquerdo anda, direito luta. No canto direito, a habilidade; em volta dela, movimento e as duas seringas. O alvo e o chefe ficam no alto, entre a vida e os ícones.
+- **[TESTE]** Opções (`src/title/OptionsScreen.js`, `src/systems/Settings.js`): música, efeitos, avisos de combate, tela cheia e VOLTAR À BASE. Na base há a mesma engrenagem. A partida ainda não tem som nem música.
 
 - **[DECIDIDO]** A partida usa a mesma arquitetura de pixel das telas: barras, botões e textos.
 - **[TESTE]** Feito: vida, mana, nível, XP, menus, poções, movimento, pegar, joystick, nomes no chão e avisos de combate. O desenho é um canvas só (`src/ui/Hud.js`, sobre `src/title/PixelPen.js`), com botões invisíveis por cima. Textos soltos no mapa usam `src/ui/pixelText.js`.

@@ -1,0 +1,93 @@
+import { PixelScreen, OFF, ON, inside } from './PixelScreen.js';
+import { ArcadeSound } from './arcadeSound.js';
+import { settings, changeSetting } from '../systems/Settings.js';
+import { isFullscreen, toggleFullscreen } from '../ui/landscape.js';
+
+const LOOK = { line: '#21e6ff', side: '#1a6a8a', a: '#12153a', b: '#0e102e' };
+
+// Opções, por cima da partida ou da base.
+export class OptionsScreen extends PixelScreen {
+  // exits: [{ name, action }], os botões do pé. onClose(): fechou sem sair
+  constructor({ exits = [], onClose }) {
+    super('options-screen');
+    Object.assign(this, { exits, onClose });
+    this.sound = new ArcadeSound();
+    this.root.setAttribute('aria-label', 'Opções: música, efeitos, avisos de combate e tela cheia.');
+    this.open();
+  }
+
+  arrange(width, height) {
+    const w = Math.min(width - 16, 250);
+    const x = Math.round((width - w) / 2);
+    const h = Math.min(height - 8, 168);
+    const y = Math.round((height - h) / 2);
+    const line = (i) => y + 24 + i * 25;
+    const volume = (i) => ({
+      y: line(i), less: { x: x + 72, y: line(i), w: 24, h: 20 }, bar: { x: x + 100, y: line(i) + 3, w: w - 138, h: 14 }, more: { x: x + w - 34, y: line(i), w: 24, h: 20 }
+    });
+    const half = Math.round((w - 20) / Math.max(1, this.exits.length));
+    this.layout = {
+      width, height, box: { x, y, w, h }, close: { x: x + w - 34, y: y + 4, w: 24, h: 16 },
+      music: volume(0), effects: volume(1),
+      numbers: { x: x + w - 74, y: line(2), w: 64, h: 20 }, screen: { x: x + w - 74, y: line(3), w: 64, h: 20 },
+      exits: this.exits.map((_, i) => ({ x: x + 10 + i * half, y: y + h - 30, w: half - 2, h: 24 }))
+    };
+  }
+
+  touch(x, y) {
+    this.sound.start();
+    const { box, close, numbers, screen, exits } = this.layout;
+    if (inside(x, y, close, 5) || !inside(x, y, box)) return this.leave();
+    for (const name of ['music', 'effects']) {
+      const { less, bar, more } = this.layout[name];
+      if (inside(x, y, less, 2)) return this.volume(name, settings[name] - 1);
+      if (inside(x, y, more, 2)) return this.volume(name, settings[name] + 1);
+      if (inside(x, y, bar, 4)) return this.volume(name, Math.round((x - bar.x) / bar.w * 10));
+    }
+    if (inside(x, y, numbers, 2)) { changeSetting('numbers', !settings.numbers); this.sound.tap(); return; }
+    if (inside(x, y, screen, 2)) { this.sound.tap(); toggleFullscreen(); return; }
+    const exit = exits.findIndex((button) => inside(x, y, button));
+    if (exit >= 0) { this.sound.tap(); this.close(); this.exits[exit].action(); }
+  }
+
+  key(key) { if (key === 'Escape') this.leave(); }
+
+  volume(name, value) {
+    changeSetting(name, Math.min(10, Math.max(0, value)));
+    this.sound.tap(); // já no volume novo
+  }
+
+  leave() {
+    if (this.closed) return;
+    this.sound.tap();
+    this.close();
+    this.onClose();
+  }
+
+  draw() {
+    const { context: c, layout: { width, height, box, close, numbers, screen, exits } } = this;
+    c.clearRect(0, 0, width, height);
+    c.fillStyle = 'rgba(5, 3, 16, .72)';
+    c.fillRect(0, 0, width, height);
+    this.panel(box, LOOK, 6);
+    this.text('OPÇÕES', box.x + 14, box.y + 9, '#21e6ff');
+    this.panel(close, OFF, 3);
+    this.center('X', close, '#ffffff');
+    for (const [name, label, color] of [['music', 'MÚSICA', '#ff3fd0'], ['effects', 'EFEITOS', '#ffd23f']]) {
+      const { y, less, bar, more } = this.layout[name];
+      this.text(label, box.x + 12, y + 7, '#ffffff');
+      for (const [button, sign] of [[less, '-'], [more, '+']]) { this.panel(button, LOOK, 3); this.center(sign, button, '#ffffff'); }
+      const step = bar.w / 10;
+      for (let i = 0; i < 10; i++) this.rect(bar.x + i * step, bar.y + (9 - i) * 0.8, step - 2, bar.h - (9 - i) * 0.8, i < settings[name] ? color : '#2a2850');
+    }
+    for (const [button, label, on] of [[numbers, 'AVISOS DE COMBATE', settings.numbers], [screen, 'TELA CHEIA', isFullscreen()]]) {
+      this.text(label, box.x + 12, button.y + 7, '#ffffff');
+      this.panel(button, on ? { ...ON, line: '#1fff3c' } : OFF, 4);
+      this.center(on ? 'LIGADO' : 'DESLIGADO', button, on ? '#ffffff' : OFF.text);
+    }
+    exits.forEach((button, i) => {
+      this.panel(button, { ...ON, line: '#ffe14a', a: '#5a3a08', b: '#4c3006' }, 4);
+      this.center(this.exits[i].name, button, '#ffffff');
+    });
+  }
+}

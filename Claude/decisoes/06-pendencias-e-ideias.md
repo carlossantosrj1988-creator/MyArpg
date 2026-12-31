@@ -33,7 +33,7 @@ Não inventar resposta para nada desta lista. Perguntar ao Carlos, uma coisa por
 
 ## Ideias guardadas
 
-- **[DECIDIDO]** Na primeira fase, uma explicação de que tocar na tela liga e desliga as habilidades. O aviso fixo na tela foi retirado a pedido do Carlos, porque poluía.
+- **[DECIDIDO]** Na primeira fase, uma explicação de que o botão da direita liga e desliga as habilidades (antes era tocar na tela). O aviso fixo na tela foi retirado a pedido do Carlos, porque poluía.
 - **Filtro de loot**, como o do PoE 2, porque o fim do jogo vai dropar muita coisa. O Carlos pediu só para deixar registrado. Sugestão: botões (Tudo, Normal, Exigente, Meu filtro), raio de luz e som nos itens bons.
 - Moeda, suporte e pedra puxados sozinhos ao passar perto; equipamento só tocando. Sugestão do Claude, sem resposta.
 - No Infinito, um caçador que persegue quem carrega saque demais. Sugestão do Claude, sem resposta.

@@ -281,3 +281,5 @@ Testado em navegador com toque simulado (dano, morte, três reinícios, joystick
 - HUD refeito em pixel, barra de quem está na mira, barra grande de chefe que se forma em 1 s (invencível) e vida em camadas para Uber.
 - Corrigido: matar mágico, raro ou único quebrava o jogo (faltava a conta de modificadores no XP e o drop de chefe, 1 a 3).
 - Testado no Chrome nas duas posições, sem erros.
+
+- Jogo só deitado, HUD arrumado para os dois polegares, botão de habilidades, ícones e tela de Opções com volume. `TapToggle.js` saiu.

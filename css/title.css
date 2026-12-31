@@ -10,3 +10,8 @@
 .stage-screen, .training-screen { z-index: 9; }
 .camp-screen { z-index: 6; }
 .save-screen.fading, .character-screen.fading, .camp-screen.fading, .stage-screen.fading, .training-screen.fading { pointer-events: none; opacity: 0; transition: opacity .3s; }
+.options-screen { z-index: 12; background: none; }
+.options-screen.fading { pointer-events: none; opacity: 0; transition: opacity .2s; }
+.rotate-notice { position: absolute; inset: 0; z-index: 60; overflow: hidden; background: #07041a; touch-action: none; }
+.rotate-notice[hidden] { display: none; }
+.rotate-notice canvas { image-rendering: pixelated; }
