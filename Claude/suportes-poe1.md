@@ -43,7 +43,7 @@ Pedido do Carlos (0.20): ver as suportes do PoE 1 **uma por uma**, começando pe
 | 18 | Fortify | Ataque, Corpo a corpo | Acertar corpo a corpo dá Fortificação (menos dano recebido) e 10% mais dano. | **Descartada** |
 | 19 | Iron Grip | Projétil, Físico | O bônus de dano da Força também vale para projéteis. | **Keystone**, guardada para depois (Carlos). No nosso jogo Força não dá dano: a regra precisa ser adaptada para dano de projétil **[PENDENTE]** |
 | 20 | Iron Will | Magia | O bônus de dano da Força também vale para magias. | **Keystone**, guardada para depois (Carlos). No nosso jogo Força não dá dano: a regra precisa ser adaptada para dano de magia **[PENDENTE]** |
-| 21 | Item Quantity | nenhuma | Inimigos mortos soltam 17% mais itens. | |
+| 21 | Item Quantity | nenhuma | Inimigos mortos soltam 17% mais itens. | **Descartada** |
 | 22 | Knockback | nenhuma | 25% de chance de empurrar o inimigo, 50% mais longe. | |
 | 23 | Less Duration | Duração | A habilidade dura 40% menos e dá 10% mais dano. | |
 | 24 | Life Gain on Hit | Ataque | Cada alvo acertado devolve 6 de Vida. | |
