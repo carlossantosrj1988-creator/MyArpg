@@ -56,5 +56,18 @@ export const KEYSTONES = [
       { stat: 'heldDamageToShield', kind: 'flat', value: 3 },
       { stat: 'shieldLimitedByDefense', kind: 'flat', value: 1 }
     ]
+  },
+  {
+    // Ghost Dance do PoE 1, o espelho do Escudo da Fé, no nó oposto da árvore e no lugar antigo do Arco. Regra em GhostShroudSystem.js
+    id: 'ks-valsa', name: 'VALSA DOS MORTOS', from: 'e-K', x: 2624, y: 1672, radius: 56, art: 'ghost', color: '#9affd8',
+    effects: [
+      { good: true, text: 'A CADA 2 S, GANHE UM ESPÍRITO, ATÉ 3.' },
+      { good: true, text: 'AO LEVAR UM GOLPE, PERCA UM ESPÍRITO E RECUPERE 3% DA EVASÃO COMO ESCUDO DE VIDA.' },
+      { good: false, text: 'O ESCUDO DE VIDA NÃO SE RECUPERA ACIMA DA EVASÃO.' }
+    ],
+    modifiers: [
+      { stat: 'evasionToShieldPerShroud', kind: 'flat', value: 3 },
+      { stat: 'shieldLimitedByEvasion', kind: 'flat', value: 1 }
+    ]
   }
 ];

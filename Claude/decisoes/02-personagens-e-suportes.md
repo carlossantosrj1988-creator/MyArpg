@@ -69,7 +69,7 @@
 - **[PENDENTE]** O efeito de cada uma das 6 do Errante e como se ganham os 4 pontos.
 - **[DECIDIDO]** Passivas médias **menores** (0.9), a pedido do Carlos, para dar contraste com os planetas. A disposição da árvore fica como está.
 - **[DECIDIDO]** A árvore precisa ter **espaço livre** em volta das médias para essa iluminação caber.
-- **[PENDENTE]** Bônus das passivas pequenas e médias. São 62 médias em 54 galhos: 8 galhos têm duas, então precisam de uma segunda figura de constelação.
+- **[PENDENTE]** Bônus das passivas pequenas e médias. São 64 médias em 54 galhos: 8 galhos têm duas e o Arco tem três, então precisam de uma segunda figura de constelação.
 - **[DECIDIDO]** **Planetas ficam reservados para as Keystones**, no futuro. Não usar planeta em passiva média. O nome da Keystone **não aparece no céu**, só no cartão, ao tocar.
 - Resumo: **o suporte transforma a habilidade, e a árvore deixa ela forte.**
 
@@ -158,6 +158,17 @@ Conversada em 31/12/2026. Base: Divine Shield do **PoE 1**. Nome provisório do 
   - Bater mais rápido aumenta as pilhas e o dano recebido na mesma proporção. Quem decide se a build se sustenta é a mitigação e o número da Keystone: conferir quando existir uma habilidade dessas.
 - **[DECIDIDO]** Lugar: sai do **mesmo nó de atributo do Dragão**, inclinada para baixo. 14 pontos do centro.
 - **[DECIDIDO]** O texto do cartão é **curto, no estilo do PoE**. A explicação completa fica no código. Vale para as próximas Keystones.
+
+## Keystone Valsa dos Mortos
+
+**Feita na 0.15.** O Ghost Dance do **PoE 1**, igual ao de lá. Regra explicada em `src/systems/GhostShroudSystem.js`. É o espelho do Escudo da Fé, na posição e no desenho (**[DECIDIDO]** pelo Carlos).
+
+- A cada 2 s nasce um espírito, até 3. Cada golpe gasta um e recupera **3% do valor da Evasão** em Escudo de Vida, na hora.
+- O Escudo de Vida **não se recupera acima da Evasão**. Com as duas Keystones, vale o menor limite.
+- Golpe evitado ou bloqueado não gasta espírito. Os espíritos guardados aparecem dançando em volta do personagem.
+- **[DECIDIDO]** Lugar: para dentro do hexágono, onde ficava o **Arco**, a 14 pontos do centro.
+- **[DECIDIDO]** O **Arco** foi para o **quinto nó do DES** e ganhou mais 2 caminhos e 2 médias: agora são 3 caminhos e 3 médias. O Corvo andou para dar espaço (`src/config/passiveTreeEdits.js`).
+- Nome escolhido pelo Claude **[TESTE]**.
 
 ## Keystone Bateria Arcana
 

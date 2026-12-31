@@ -8,6 +8,7 @@ globalThis.Phaser = {
 const { KEYSTONES } = await import('../src/config/keystones.js');
 const { PlayerStats } = await import('../src/entities/PlayerStats.js');
 const { EnergyShieldSystem } = await import('../src/systems/EnergyShieldSystem.js');
+const { GhostShroudSystem } = await import('../src/systems/GhostShroudSystem.js');
 const { FaithShieldSystem } = await import('../src/systems/FaithShieldSystem.js');
 const { PlayerLifeSystem } = await import('../src/systems/PlayerLifeSystem.js');
 const { receiveHit } = await import('../src/systems/DefenseSystem.js');
@@ -94,4 +95,35 @@ test('vários inimigos no mesmo quadro: todos acertam; rolando, nenhum', () => {
   life.update(100);
   Math.random = random;
   assert.equal(faith.stacks.length, 6);
+});
+
+test('Valsa dos Mortos: um espírito a cada 2 s, até 3; cada golpe gasta um e devolve 3% da Evasão', () => {
+  const { stats } = setup({ on: false });
+  stats.setModifiers('evasion', [{ stat: 'evasion', kind: 'flat', value: 200 }]);
+  const shrouds = new GhostShroudSystem(stats);
+  shrouds.update(10000);
+  assert.equal(shrouds.count, 0); // sem a Keystone
+  stats.setModifiers('passive-tree', KEYSTONES.find(({ id }) => id === 'ks-valsa').modifiers);
+  shrouds.update(1999);
+  assert.equal(shrouds.count, 0);
+  shrouds.update(1);
+  assert.equal(shrouds.count, 1);
+  shrouds.update(60000);
+  assert.equal(shrouds.count, 3);
+  stats.energyShield.set(0);
+  for (let i = 0; i < 5; i++) shrouds.onHit(); // só três tinham espírito
+  near(stats.energyShield.hp, 18);
+  shrouds.update(1999);
+  assert.equal(shrouds.count, 0); // o relógio recomeça do zero
+  stats.energyShield.set(198);
+  shrouds.update(1);
+  shrouds.onHit();
+  assert.equal(stats.energyShield.hp, 200); // não passa da Evasão
+  new EnergyShieldSystem(stats).update(60000);
+  assert.equal(stats.energyShield.hp, 200);
+  stats.setModifiers('passive-tree', [...KEYSTONES.find(({ id }) => id === 'ks-valsa').modifiers, ...key]);
+  stats.setModifiers('evasion', [{ stat: 'evasion', kind: 'flat', value: 120 }]);
+  stats.energyShield.set(0);
+  new EnergyShieldSystem(stats).update(60000);
+  assert.equal(stats.energyShield.hp, 120); // com as duas, vale o menor
 });

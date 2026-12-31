@@ -13,7 +13,9 @@ const MANA = ['#0c0628', '#1c1058', '#2c2496', '#3c4ad2', '#5a8cf4', '#9cd4ff', 
 const DREAM = ['#1a0630', '#3a1064', '#662096', '#9a3cc4', '#cc6ce4', '#f0b0ff', '#ffffff'].map(toRgb);
 const STORM = ['#04081a', '#0a1636', '#123060', '#1c5490', '#3a8cc8', '#9ae8ff', '#ffffff'].map(toRgb);
 const HOLY = ['#241004', '#54300a', '#986018', '#dc9c30', '#ffd468', '#fff2bc', '#ffffff'].map(toRgb);
+const GHOST = ['#02100e', '#062822', '#0e4a40', '#1c7a68', '#48b89a', '#a4ffdc', '#ffffff'].map(toRgb);
 const LOOKS = {
+  ghost: { aura: '#18c89a', ray: '#9affe0', air: '#b0ffe8', belt: '#d0fff0', dust: '#48d8b0' },
   faith: { aura: '#ffa820', ray: '#ffe6a0', air: '#fff0c0', belt: '#fff4d0', dust: '#ffc040' },
   battery: { aura: '#1890ff', ray: '#8fe8ff', air: '#9af0ff', belt: '#c8f8ff', dust: '#3ab0ff' },
   swords: { aura: '#ff3c1e', ray: '#ff9a4a', air: '#ff8a4a', belt: '#ffb070', dust: '#ff7a3c' },
@@ -69,7 +71,12 @@ function drawSphere(raster, [cx, cy], radius, clouds, t, lit, art) {
       const light = Math.max(0, -nx * 0.62 - ny * 0.5 + nz * 0.6);
       const noise = DITHER[((cy + y) & 3) * 4 + ((cx + x) & 3)] / 16 - 0.5;
       let level = light * 2.6 + (ground - 128) / 90;
-      if (lit && art === 'faith') { // ouro com faixas claras, como mármore
+      if (lit && art === 'ghost') { // névoa que escorre; a beirada é meio transparente
+        if (nz < 0.5 && ((cx + x + cy + y) & 1)) continue;
+        shades = GHOST;
+        const mist = Math.sin(nx * 5 + ground / 20 - t * 1.1 + ny * 3);
+        level = 0.7 + light * 3.2 + mist * 1.1;
+      } else if (lit && art === 'faith') { // ouro com faixas claras, como mármore
         shades = HOLY;
         const vein = Math.abs(((ground + ny * 40 + t * 3) % 48 + 48) % 48 - 24);
         level = 0.9 + light * 4 + (vein < 5 ? 1.2 : 0);
@@ -216,13 +223,15 @@ function drawBattery(raster, [cx, cy], size, radius, lit, t) {
 }
 
 // Asas que batem devagar, auréola em cima e escudinhos em órbita: as pilhas da Keystone
-function drawFaith(raster, [cx, cy], size, radius, lit, t) {
-  const gold = toRgb('#ffd468');
-  const pale = toRgb('#fff6dc');
+// ghost: a mesma figura virada de cabeça para baixo, em verde de assombração
+function drawFaith(raster, [cx, cy], size, radius, lit, t, ghost = false) {
+  const way = ghost ? -1 : 1;
+  const gold = toRgb(ghost ? '#48d8b0' : '#ffd468');
+  const pale = toRgb(ghost ? '#d8fff0' : '#fff6dc');
   if (lit) for (let i = 0; i < 5; i++) { // feixes de luz que descem do alto
     const x = cx + (i - 2) * size * 0.3 + Math.sin(t * 0.5 + i) * size * 0.05;
     const wide = size * (0.05 + 0.03 * Math.sin(t * 0.9 + i * 2));
-    raster.fill([[x - wide, cy - size * 1.5], [x + wide, cy - size * 1.5], [x + wide * 3 + (i - 2) * size * 0.1, cy + size * 0.5], [x - wide * 3 + (i - 2) * size * 0.1, cy + size * 0.5]], gold, 0.13);
+    raster.fill([[x - wide, cy - way * size * 1.5], [x + wide, cy - way * size * 1.5], [x + wide * 3 + (i - 2) * size * 0.1, cy + way * size * 0.5], [x - wide * 3 + (i - 2) * size * 0.1, cy + way * size * 0.5]], gold, 0.13);
   }
   const flap = lit ? Math.sin(t * 1.5) * 0.09 : 0;
   for (const side of [-1, 1]) for (let row = 2; row >= 0; row--) {
@@ -230,9 +239,9 @@ function drawFaith(raster, [cx, cy], size, radius, lit, t) {
     for (let i = 0; i < count; i++) { // penas, da de cima para a de baixo
       const angle = -0.92 + i * 0.27 + row * 0.12 + flap * (1 + i * 0.1);
       const long = size * (1.32 - row * 0.3 - i * 0.09);
-      const root = [cx + side * radius * 0.6, cy - radius * 0.35 + i * size * 0.05];
-      const tip = [root[0] + side * Math.cos(angle) * long, root[1] + Math.sin(angle) * long];
-      const across = [Math.sin(angle) * size * 0.075, Math.cos(angle) * size * 0.075];
+      const root = [cx + side * radius * 0.6, cy - way * (radius * 0.35 - i * size * 0.05)];
+      const tip = [root[0] + side * Math.cos(angle) * long, root[1] + way * Math.sin(angle) * long];
+      const across = [way * Math.sin(angle) * size * 0.075, Math.cos(angle) * size * 0.075];
       const middle = [root[0] + (tip[0] - root[0]) * 0.7, root[1] + (tip[1] - root[1]) * 0.7];
       const feather = [root, [middle[0] - side * across[0], middle[1] + across[1]], tip, [middle[0] + side * across[0], middle[1] - across[1]]];
       raster.fill(feather, lit ? (row ? pale : gold) : STEEL, lit ? 0.3 : 0.05);
@@ -241,7 +250,7 @@ function drawFaith(raster, [cx, cy], size, radius, lit, t) {
     }
   }
   // Auréola: elipse em cima do planeta
-  const [hx, hy] = [cx, cy - radius * 1.42 + (lit ? Math.sin(t * 1.5) * 1.5 : 0)];
+  const [hx, hy] = [cx, cy - way * radius * 1.42 + (lit ? Math.sin(t * 1.5) * 1.5 : 0)];
   let last = null;
   for (let i = 0; i <= 32; i++) {
     const angle = i * Math.PI / 16;
@@ -250,6 +259,22 @@ function drawFaith(raster, [cx, cy], size, radius, lit, t) {
     last = point;
   }
   if (lit) raster.glow(Math.round(hx), Math.round(hy), Math.max(3, Math.round(radius * 0.8)), gold, 0.45);
+}
+
+const SPIRIT = ['..###..', '.#####.', '.#o#o#.', '.#####.', '.#####.', '..####.', '...###.', '.....##'];
+// Os três espíritos dançando em volta do planeta
+function drawSpirits(raster, [cx, cy], radius, t) {
+  const dot = Math.max(1, Math.round(radius * 0.075));
+  for (let i = 0; i < 3; i++) {
+    const angle = t * 1.1 + i * Math.PI * 2 / 3;
+    const [x, y] = [cx + Math.cos(angle) * radius * 1.65, cy + Math.sin(angle) * radius * 0.7 + Math.sin(t * 3 + i * 2) * radius * 0.08];
+    const mirror = Math.sin(angle) > 0;
+    raster.glow(Math.round(x), Math.round(y), dot * 6, toRgb('#48d8b0'), 0.5);
+    SPIRIT.forEach((line, row) => [...line].forEach((key, column) => {
+      if (key === '.') return;
+      for (let dy = 0; dy < dot; dy++) for (let dx = 0; dx < dot; dx++) raster.set(Math.round(x + ((mirror ? 6 - column : column) - 3.5) * dot) + dx, Math.round(y + (row - 4) * dot) + dy, key === 'o' ? [4, 30, 28] : row > 5 ? [130, 240, 205] : [214, 255, 240]);
+    }));
+  }
 }
 
 function drawStacks(raster, [cx, cy], radius, t) {
@@ -280,15 +305,17 @@ export function drawPlanet(raster, { art, radius: wide }, spot, scale, clouds, t
   }
   if (scale > 0.06) {
     if (art === 'swords') for (const tilt of [0.72, -0.72]) drawSword(raster, spot, scale, tilt, lit, t + (tilt > 0 ? 1.4 : 0));
-    if (art === 'faith') drawFaith(raster, spot, wide * 2.1 * scale, radius, lit, t);
+    if (art === 'faith' || art === 'ghost') drawFaith(raster, spot, wide * 2.1 * scale, radius, lit, t, art === 'ghost');
     if (art === 'battery') drawBattery(raster, spot, wide * 2 * scale, radius, lit, t);
     if (art === 'mind') drawMind(raster, spot, wide * 2.1 * scale, radius, lit, t);
     if (art === 'shield') drawShield(raster, spot, wide * 2.15 * scale, lit, t);
   }
-  if (radius > 5 && art !== 'faith') drawBelt(raster, spot, radius, t, lit, false, look);
+  const winged = art === 'faith' || art === 'ghost';
+  if (radius > 5 && !winged) drawBelt(raster, spot, radius, t, lit, false, look);
   if (art !== 'swords' && radius > 3) raster.darken(...spot, radius + 2, 0.25); // o brasão se destaca do escudo
   drawSphere(raster, spot, radius, clouds, t, lit, art);
-  if (radius > 5 && art !== 'faith') drawBelt(raster, spot, radius, t, lit, true, look);
+  if (radius > 5 && !winged) drawBelt(raster, spot, radius, t, lit, true, look);
+  if (art === 'ghost' && lit && radius > 5) drawSpirits(raster, spot, radius, t);
   if (art === 'faith' && lit && radius > 5) drawStacks(raster, spot, radius, t);
   if (lit && radius > 5) for (let i = 0; i < 14; i++) { // faíscas subindo
     const life = (t * 0.35 + i * 0.173) % 1;

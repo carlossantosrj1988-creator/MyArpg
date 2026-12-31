@@ -158,7 +158,8 @@ export class StatusPanel {
         row('Intervalo da Mana', `${number(v.manaRegenerationInterval / 1000, 2)} s`)) +
       card('ESCUDO E AURA',
         row('Escudo máximo', number(energyShield.maxHp)) +
-        (this.game.player.stats.sum('shieldLimitedByDefense') ? row('Recupera só até', number(getShieldLimit(this.game.player.stats))) : '') +
+        (this.game.player.stats.sum('shieldLimitedByDefense') || this.game.player.stats.sum('shieldLimitedByEvasion') ? row('Recupera só até', number(getShieldLimit(this.game.player.stats))) : '') +
+        (this.game.shrouds?.percent ? row('Espíritos', `${this.game.shrouds.count} de 3`) : '') +
         (this.game.faith?.percent ? row(`Escudo da Fé (${this.game.faith.stacks.length} pilhas)`, `${number(this.game.faith.rate)} por s`) : '') +
         row('Espera da recarga', `${number(v.energyShieldDelay / 1000, 2)} s`) +
         row('Recuperação', `${number(v.energyShieldRecovery)}% por s`) +

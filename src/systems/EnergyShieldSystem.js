@@ -7,10 +7,13 @@ export function getShieldRecovery({ elapsed, delta, maximum, delay, recovery }) 
 
 // Até onde o Escudo pode se recuperar. Normalmente, o máximo dele.
 // Com a Keystone Escudo da Fé, para no valor da Defesa: 500 de Escudo com 200 de Defesa recupera só até 200.
+// Com a Valsa dos Mortos, para no valor da Evasão. Com as duas, vale o menor dos dois.
 // É limite de recuperação: não tira o Escudo que já estiver acima.
 export function getShieldLimit(stats) {
-  const { maxHp } = stats.energyShield;
-  return stats.sum('shieldLimitedByDefense') > 0 ? Math.min(maxHp, Math.max(0, stats.values.defense)) : maxHp;
+  let limit = stats.energyShield.maxHp;
+  if (stats.sum('shieldLimitedByDefense') > 0) limit = Math.min(limit, stats.values.defense);
+  if (stats.sum('shieldLimitedByEvasion') > 0) limit = Math.min(limit, stats.values.evasion);
+  return Math.max(0, limit);
 }
 
 // Espera sem dano e, depois, recuperação contínua do Escudo de Vida

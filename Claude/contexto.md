@@ -318,3 +318,5 @@ Testado em navegador com toque simulado (dano, morte, três reinícios, joystick
 - 0.11: Keystone Bateria Arcana (`shieldToMana`, em `PlayerStats.calculate`).
 
 - 0.14: Keystone Escudo da Fé (`FaithShieldSystem`, `getShieldLimit`) e fim da proteção de 0,8 s depois de levar dano (`PlayerLifeSystem`).
+
+- 0.15: Keystone Valsa dos Mortos (`GhostShroudSystem`, `GhostEffects`). Mudanças na forma da árvore ficam em `src/config/passiveTreeEdits.js`; `passiveTreeData.js` continua sendo o original. O Arco mudou de lugar e cresceu.

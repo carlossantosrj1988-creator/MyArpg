@@ -1,5 +1,6 @@
 import { KEYSTONES } from './keystones.js';
 import { PASSIVE_TREE } from './passiveTreeData.js';
+import { TREE_EDITS } from './passiveTreeEdits.js';
 
 // Abre um círculo no meio da árvore para a ascendência, sem mexer nos dados originais.
 export const CENTER_RADIUS = 300;
@@ -47,6 +48,20 @@ function getBranch(data, start) {
   return [...found];
 }
 
+function applyEdits(data, { shift, cut, place, add, link }) {
+  const moves = new Map(shift.flatMap(({ star, by }) => getBranch(data, star).map((id) => [id, by])));
+  const same = (one, other) => one.includes(other[0]) && one.includes(other[1]);
+  return {
+    ...data,
+    nos: [...data.nos.map((node) => {
+      if (place[node.id]) return { ...node, x: place[node.id][0], y: place[node.id][1] };
+      const [dx, dy] = moves.get(node.id) ?? [0, 0];
+      return dx || dy ? { ...node, x: node.x + dx, y: node.y + dy } : node;
+    }), ...add],
+    ligacoes: [...data.ligacoes.filter((pair) => !cut.some((other) => same(pair, other))), ...link]
+  };
+}
+
 // Os planetas entram depois, já na medida final
 function addKeystones(data) {
   const middle = data.lado / 2;
@@ -62,4 +77,4 @@ function addKeystones(data) {
   };
 }
 
-export const TREE_LAYOUT = addKeystones(openCenter(PASSIVE_TREE));
+export const TREE_LAYOUT = addKeystones(applyEdits(openCenter(PASSIVE_TREE), TREE_EDITS));
