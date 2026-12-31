@@ -44,3 +44,4 @@ Não inventar resposta para nada desta lista. Perguntar ao Carlos, uma coisa por
 - **[DECIDIDO]** Vai ter **sangramento** (dano com o tempo), pedido pela passiva do Chance to Bleed. **[PENDENTE]** Números.
 - **[PENDENTE]** Gritos de guerra: o Carlos não sabe se vai ter. As suportes que dependem deles ficaram fora.
 - **[DECIDIDO]** Sem **empurrão** (knockback) e sem **atordoar** monstros por enquanto. Talvez num futuro distante. Não sugerir em passiva, suporte ou item.
+- **[DECIDIDO]** Vai ter **mutilar**, pedido pela passiva do Maim: o monstro anda mais devagar e recebe 10% mais dano físico. **[PENDENTE]** Quanto fica lento e por quanto tempo (no PoE, 30% por 4 s).
