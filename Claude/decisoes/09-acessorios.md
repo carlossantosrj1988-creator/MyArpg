@@ -8,23 +8,23 @@ Regras gerais em `05-drops-itens-e-moedas.md`: bases antigas nunca saem do drop,
 - **[TESTE]** Valor de +8 a 12% cada um.
 - **[DECIDIDO]** Fora da lista: Jet Amulet e Pearlescent Amulet.
 
-**[TESTE]** Lista proposta pelo Claude, com base no PoE 1:
+Lista proposta pelo Claude com base no PoE 1 e revisada pelo Carlos. **[DECIDIDO]** Níveis: Âmbar, Jade e Lápis no 6, Ônix no 11 e Ouro no 51.
 
 | Amuleto | No PoE | Nível | Implícito |
 |---|---|---:|---|
-| Amuleto de Âmbar | Amber | 1 | +8 a 12 de FOR |
-| Amuleto de Jade | Jade | 1 | +8 a 12 de DES |
-| Amuleto de Lápis | Lapis | 1 | +8 a 12 de INT |
+| Amuleto de Âmbar | Amber | 6 | +8 a 12 de FOR |
+| Amuleto de Jade | Jade | 6 | +8 a 12 de DES |
+| Amuleto de Lápis | Lapis | 6 | +8 a 12 de INT |
 | Amuleto de Coral | Coral | 1 | +0,5 a 1 de regeneração de Vida |
 | Amuleto de Madrepérola | Paua | 1 | +20 a 30% de regeneração de Mana |
-| Amuleto de Ouro | Gold | 11 | +8 a 12% de raridade |
+| Amuleto de Ouro | Gold | 51 | +8 a 12% de raridade |
 | Amuleto de Citrino | Citrine | 31 | +6 a 8 de FOR e DES |
 | Amuleto de Ágata | Agate | 31 | +6 a 8 de FOR e INT |
 | Amuleto de Turquesa | Turquoise | 31 | +6 a 8 de DES e INT |
 | Amuleto do Esgrimista | novo | 31 | +8 a 12% de evasão contra corpo a corpo |
 | Amuleto do Atirador | novo | 31 | +8 a 12% de evasão contra projétil |
 | Amuleto do Bombardeiro | novo | 31 | +8 a 12% de evasão contra área |
-| Amuleto de Ônix | Onyx | 51 | +5 a 7 em todos os atributos |
+| Amuleto de Ônix | Onyx | 11 | +5 a 7 em todos os atributos |
 
 ## Anéis
 
@@ -45,3 +45,17 @@ Regras gerais em `05-drops-itens-e-moedas.md`: bases antigas nunca saem do drop,
 | Anel Orgânico | novo | 31 | +6 a 9% de resistência física |
 | Anel de Ametista | Amethyst | 51 | +8 a 12% de resistência a caos |
 | Anel Prismático | Prismatic | 51 | +5 a 7% em fogo, frio e raio |
+
+## Cintos
+
+**[TESTE]** Lista proposta pelo Claude, com base no PoE 1:
+
+| Cinto | No PoE | Nível | Implícito |
+|---|---|---:|---|
+| Cinto de Couro | Leather | 1 | +8 a 12 de Vida |
+| Cinto de Corrente | Chain | 1 | +6 a 10 de Escudo |
+| Faixa Rústica | Rustic Sash | 11 | +8 a 12% de dano físico |
+| Cinto Pesado | Heavy | 11 | +10 a 14 de FOR |
+| Cinto Tático | novo | 31 | +5 a 8% de velocidade de movimento |
+| Cinto de Cristal | Crystal | 51 | +20 a 30 de Escudo |
+| Cinto de Vanguarda | Vanguard | 51 | +8 a 12 de Defesa e de Evasão |
