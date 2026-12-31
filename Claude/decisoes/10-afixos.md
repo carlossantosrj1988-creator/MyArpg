@@ -39,11 +39,12 @@ O Carlos tirou FOR e DES da espada.
 |---|---|
 | % de dano de magia | % de velocidade de conjuração |
 | + dano de fogo em magias | % de chance de crítico de magia |
-| + dano de gelo em magias | + nível de habilidades de magia |
-| + dano de raio em magias | % de regeneração de Mana |
-| + dano de caos em magias | Mana ao matar |
+| + dano de gelo em magias | % de regeneração de Mana |
+| + dano de raio em magias | Mana ao matar |
+| + dano de caos em magias | |
 | + Mana | |
 | + Aura | |
+| + nível de magias (ver abaixo) | |
 
 - **Cetro:**
 
@@ -53,3 +54,16 @@ O Carlos tirou FOR e DES da espada.
 | % de dano das criaturas | % de velocidade de ataque das criaturas |
 | % de Vida das criaturas | % de resistência elemental das criaturas |
 | + Mana | % de regeneração de Mana |
+
+### Nível de magias na varinha
+
+**[DECIDIDO]** É **prefixo**, e a varinha só pode ter **um** desta lista:
+
+| Afixo | Máximo |
+|---|---:|
+| + nível de todas as magias | +3 |
+| + nível de magias físicas | +4 |
+| + nível de magias de fogo | +4 |
+| + nível de magias de gelo | +4 |
+| + nível de magias de raio | +4 |
+| + nível de magias de caos | +4 |
