@@ -133,12 +133,16 @@ As evasões secundárias funcionam como as resistências da Evasão.
 
 | Item | Prefixo a mais | Sufixo a mais |
 |---|---|---|
-| Anel (revisado pelo Carlos) | + Escudo; + dano físico, fogo, gelo, raio ou caos em ataques; **% de dano elemental em ataques**; **% de dano de magia**; **% de dano de um tipo** (físico, fogo, gelo, raio ou caos) | % de velocidade de ataque; % de velocidade de conjuração; **% de chance de crítico**; **evasão corpo a corpo, projétil ou área**; **% nas 3 resistências elementais juntas** (a dupla física e caos é só do amuleto) **[DECIDIDO]**; % de raridade; Vida ou Mana ao acertar (raro) |
+| Anel (revisado pelo Carlos) | + Escudo; + dano físico, fogo, gelo, raio ou caos em ataques; **% de dano elemental em ataques**; **% de dano de magia**; **% de dano de um tipo** (físico, fogo, gelo, raio ou caos) | % de velocidade de ataque; % de velocidade de conjuração; **% de chance de crítico**; **evasão corpo a corpo, projétil ou área**; **% nas 3 resistências elementais juntas** (o anel não tem a dupla física e caos) **[DECIDIDO]**; % de raridade; Vida ou Mana ao acertar (raro) |
 | Amuleto | + Escudo; + Aura; % de Defesa, Evasão ou Escudo total; % de dano corpo a corpo, projétil ou magia | **% nas 3 resistências elementais juntas [DECIDIDO]**; **% de resistência física e a caos juntas, raro [DECIDIDO]**; + nível de habilidades de um tipo (muito raro); % de chance de crítico; % de raridade |
 | Cinto (aprovado pelo Carlos: útil e tanque) | + Escudo; + Defesa; + Evasão | recarga do Escudo |
-| Escudo | % de bloqueio da própria peça; % de dano de magia (só tipos com INT) | evasão corpo a corpo, projétil ou área (só tipos com DES); recuperação do Escudo de Vida (só tipos com INT) |
+| Escudo | % de bloqueio da própria peça; % de dano de magia (só tipos com INT) | evasão corpo a corpo, projétil ou área (só tipos com DES); recuperação do Escudo de Vida (só tipos com INT); **[DECIDIDO]** nos mistos: FOR + INT tem % nas 3 resistências elementais juntas; FOR + DES tem % de resistência física e a caos juntas; DES + INT tem % de velocidade de movimento |
 
 ## Ideias para itens únicos
 
 - + fixo na base da regeneração de Mana (0,5% para 0,6%). **[DECIDIDO]** que é só de único, e talvez da árvore.
 - A Vida tem os dois em item comum: + fixo e + % da Vida máxima **[DECIDIDO]**. Não é ideia de único.
+
+## Tiers e valores
+
+**[PENDENTE]** Próxima etapa. **[TESTE]** Proposta do Claude: 5 tiers por afixo, liberados pelo nível do item (1, 11, 31, 51 e 71), como as bases. T1 é o melhor. Exemplo com + Vida: T5 3–6, T4 8–14, T3 16–24, T2 26–36, T1 38–50.
