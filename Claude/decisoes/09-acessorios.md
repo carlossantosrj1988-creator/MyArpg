@@ -48,14 +48,10 @@ Lista proposta pelo Claude com base no PoE 1 e revisada pelo Carlos. **[DECIDIDO
 
 ## Cintos
 
-**[TESTE]** Lista proposta pelo Claude, com base no PoE 1:
+**[DECIDIDO]** Só três. O Carlos tirou Cristal, Tático, Pesado e Faixa Rústica. Os valores são **[TESTE]**.
 
 | Cinto | No PoE | Nível | Implícito |
 |---|---|---:|---|
 | Cinto de Couro | Leather | 1 | +8 a 12 de Vida |
 | Cinto de Corrente | Chain | 1 | +6 a 10 de Escudo |
-| Faixa Rústica | Rustic Sash | 11 | +8 a 12% de dano físico |
-| Cinto Pesado | Heavy | 11 | +10 a 14 de FOR |
-| Cinto Tático | novo | 31 | +5 a 8% de velocidade de movimento |
-| Cinto de Cristal | Crystal | 51 | +20 a 30 de Escudo |
 | Cinto de Vanguarda | Vanguard | 51 | +8 a 12 de Defesa e de Evasão |
