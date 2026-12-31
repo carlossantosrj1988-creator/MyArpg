@@ -59,3 +59,38 @@ Lista proposta pelo Claude com base no PoE 1 e revisada pelo Carlos. **[DECIDIDO
 | Cinto de Ouro | novo | 51 | +8 a 12% de raridade |
 
 O cinto de efeito de poção foi pedido pelo Carlos. **[DECIDIDO]** Entre os equipamentos, efeito de poção só existe nesse implícito: não há afixo de poção. Fora ele, poção só melhora pela árvore. O efeito multiplica a recuperação: 10% por segundo com +20% vira 12%.
+
+## Peso das bases
+
+**[DECIDIDO]** Cada base tem o próprio peso, e as de Ouro são muito mais raras que as comuns. Os números são **[TESTE]**. A chance é de cada base, com todas liberadas.
+
+**Anéis**
+
+| Base | Peso | Chance de cada |
+|---|---:|---:|
+| Ferro, Coral, Madrepérola | 100 | 15,6% |
+| Safira, Topázio, Rubi | 80 | 12,5% |
+| Duas Pedras | 30 | 4,7% |
+| Diamante, Lua | 20 | 3,1% |
+| Orgânico, Ametista | 10 | 1,6% |
+| Prismático | 5 | 0,8% |
+| Ouro | 4 | 0,6% |
+
+**Amuletos**
+
+| Base | Peso | Chance de cada |
+|---|---:|---:|
+| Coral, Madrepérola | 100 | 17,0% |
+| Âmbar, Jade, Lápis | 80 | 13,6% |
+| Citrino, Ágata, Turquesa | 30 | 5,1% |
+| Esgrimista, Atirador, Bombardeiro | 15 | 2,6% |
+| Ônix | 10 | 1,7% |
+| Ouro | 3 | 0,5% |
+
+**Cintos**
+
+| Base | Peso | Chance de cada |
+|---|---:|---:|
+| Couro, Corrente | 100 | 38,2% |
+| Utilidades, Vanguarda | 30 | 11,5% |
+| Ouro | 2 | 0,8% |
