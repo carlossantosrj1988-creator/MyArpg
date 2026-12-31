@@ -7,6 +7,7 @@
 - **[DECIDIDO]** O personagem é, na verdade, uma **criança que foi dormir e está sonhando**.
 - **[DECIDIDO]** O **Game Over** é a criança acordando. É só ali que o jogador descobre.
 - **[DECIDIDO]** Nada no jogo entrega. Literalmente nada.
+- **[DECIDIDO]** Quem zera a fase 40 sem ter dado Game Over **não descobre** o segredo. É justo. O jogo continua nos outros modos, com outras dificuldades, até o Infinito.
 
 ## O que ela está sonhando
 
@@ -29,7 +30,7 @@
 | 11 a 20 | tem algo estranho |
 | 21 a 30 | cômico, você é o problema |
 | 31 a 39 | nada faz sentido |
-| 40 | silêncio (final em aberto) |
+| 40 | silêncio (não revela o segredo) |
 
 ## O jogo continua ARPG
 
@@ -71,5 +72,5 @@
 
 ## Falta decidir
 
-- **[PENDENTE]** O que acontece ao zerar a fase 40.
+- **[PENDENTE]** O texto ou a tela de quem zera a fase 40, sem entregar o segredo.
 - **[PENDENTE]** Se as fases são "contratos", como no Heist do PoE, ou só lugares onde ele caiu.
