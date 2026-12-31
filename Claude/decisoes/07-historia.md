@@ -65,6 +65,10 @@
 
 - **[PENDENTE]** Em qual fase fica Orvalho e o que o amuleto faz.
 
+## Texto do modo O Infinito
+
+**[DECIDIDO]** "Ninguém sabe onde termina. Quem descobriu não voltou pra contar."
+
 ## Ideias soltas do Claude, sem resposta
 
 - Mostrar um pedaço diferente do quarto a cada Game Over: um boneco igual ao personagem, um pôster do boss, um robô de brinquedo.
