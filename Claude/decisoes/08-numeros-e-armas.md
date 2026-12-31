@@ -31,6 +31,7 @@
 3. **× Increased:** todos os "+%" somam entre si.
 4. **× More:** cada um multiplica separado.
 5. **Crítico:** ver abaixo.
+6. **Dano dobrado:** chance de dobrar o resultado final.
 
 `DPS = golpe × velocidade × acertos no mesmo alvo (overlap)`. Sem teto.
 
@@ -105,17 +106,18 @@ Dano, crítico e velocidade **[DECIDIDO]** pelo Carlos. **[DECIDIDO]** Só a Cav
 
 ### Cajados (2 mãos)
 
-**[DECIDIDO]** A base é fraquinha de propósito, porque o cajado vai ter **afixos brutais**. Implícitos **[DECIDIDO]** pelo Carlos: bloqueio na 1, na 3 e na 5; +3 de bônus de crítico na 2; 5% de dano dobrado na 4. Dano, crítico, velocidade e valores do bloqueio são **[TESTE]**.
+**[DECIDIDO]** A base é fraquinha de propósito, porque o cajado vai ter **afixos brutais**. Implícitos **[DECIDIDO]** pelo Carlos: bloqueio na 1, na 3 e na 5; +2 de bônus de crítico na 2; 5% de dano dobrado na 4. Dano, crítico, velocidade e valores do bloqueio são **[TESTE]**.
 
 | Base | Dano | Crítico | Por seg. | Implícito |
 |---|---:|---:|---:|---|
 | Cabo de Vassoura | 2–4 | 2% | 1 | 10% de chance de bloqueio |
-| Cajado de Druida | 3–7 | 2% | 1 | +3 de bônus de crítico (x2 vira x5) |
+| Cajado de Druida | 3–7 | 2% | 1 | +2 de bônus de crítico (x2 vira x4) |
 | Poste de Luz | 8–14 | 2% | 1 | 15% de chance de bloqueio |
 | Bobina de Tesla | 14–24 | 3% | 1 | 5% de chance de dano dobrado |
 | Cajado de Antimatéria | 22–36 | 3% | 1 | 20% de chance de bloqueio |
 
 - O cajado não tem mais % de dano de magia no implícito. Isso vem dos afixos.
+- **[DECIDIDO]** O dano dobrado multiplica o **dano final**, por último, inclusive depois do crítico: um crítico x5 que dobra vira x10.
 - **[PENDENTE]** Regras do bloqueio, que é uma defesa nova: o que ele anula, o lugar na ordem das defesas e o teto.
 - **[PENDENTE]** Se o bônus de crítico e o dano dobrado da arma valem também para magias.
 - **[TESTE]** Afixos de cajado valem de 2 a 2,5 vezes os de uma mão. Como ele ocupa dois espaços e tem só 2 prefixos e 2 sufixos, o dobro apenas empata com duas armas de uma mão.
