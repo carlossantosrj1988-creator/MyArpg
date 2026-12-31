@@ -196,3 +196,27 @@ O sorteio tem dois passos: primeiro **qual afixo**, pelo peso dele, e depois **q
 | % tripla elemental | 2–3 | 4–5 | 6–7 | 8–9 | 10–12 |
 | % dupla física + caos | 2 | 3–4 | 5–6 | 7–8 | 9–10 |
 | % de raridade | — | 4–6 | 7–10 | 11–14 | 15–20 |
+
+### Dano das armas de 1 mão
+
+**[TESTE]** Proposta do Claude. Cada + dano tem um mínimo e um máximo sorteados: "8–10 a 15–19" quer dizer de 8 a 10 no mínimo e de 15 a 19 no máximo.
+
+| + dano | T5 | T4 | T3 | T2 | T1 |
+|---|---|---|---|---|---|
+| Físico | 1 a 2 | 1–2 a 3–4 | 3–4 a 6–8 | 5–7 a 10–13 | 8–10 a 15–19 |
+| Fogo | 1 a 2–3 | 2–3 a 4–5 | 4–5 a 8–10 | 7–9 a 13–17 | 11–13 a 20–25 |
+| Gelo | 1 a 2 | 2–3 a 4–5 | 4–5 a 7–9 | 6–8 a 12–15 | 10–12 a 18–23 |
+| Raio | 1 a 3–4 | 1 a 6–8 | 1–2 a 12–15 | 1–3 a 20–26 | 2–4 a 30–38 |
+| Caos | 1 a 2 | 1–2 a 3–4 | 3–4 a 6–7 | 5–6 a 9–12 | 7–9 a 14–17 |
+
+| Afixo | T5 | T4 | T3 | T2 | T1 |
+|---|---:|---:|---:|---:|---:|
+| % de dano físico (da própria arma) | 10–15 | 16–25 | 26–38 | 39–52 | 53–70 |
+| % elemental em ataques | 5–8 | 9–14 | 15–21 | 22–29 | 30–38 |
+| % de dano de magia | 8–12 | 13–20 | 21–30 | 31–42 | 43–55 |
+| % de velocidade de ataque ou conjuração | 3–4 | 5–6 | 7–9 | 10–12 | 13–16 |
+| % de chance de crítico | 8–12 | 13–18 | 19–26 | 27–35 | 36–45 |
+
+- Armas de 2 mãos (rifle e cajado): o dobro no + dano e no % de magia.
+- Anel e luvas: uns 40% do + dano da arma.
+- Conferência: Sabre de Plasma puro = 44,8 de DPS. Com + físico, % físico e velocidade T1 perfeitos = uns 128 (2,9 vezes), antes de árvore e suportes.
