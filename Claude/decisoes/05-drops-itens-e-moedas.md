@@ -80,6 +80,19 @@ Dentro de cada categoria a chance é igual, a não ser quando houver peso defini
 - O nível para usar é diferente do nível do item. O nível do item decide **quais afixos** podem vir. Um afixo pode aumentar o nível exigido.
 - Mágico ou acima cai sem identificar.
 
+### Requisito de atributo
+
+**[DECIDIDO]** Todo item pede o atributo dele. Os números são **[TESTE]**.
+
+| Base | 1ª | 2ª | 3ª | 4ª | 5ª |
+|---|---:|---:|---:|---:|---:|
+| Um atributo | 0 | 12 | 30 | 50 | 75 |
+| Dois atributos (armadura e escudo mistos), cada um | 0 | 8 | 20 | 33 | 50 |
+| Espada (FOR e DES), cada um | 0 | 12 | 30 | 50 | 75 |
+
+- Faca, pistola e rifle pedem DES; varinha, cajado e cetro pedem INT.
+- Anel, amuleto e cinto pedem só o nível, como no PoE.
+
 ### Pesos do equipamento
 
 **[TESTE]** Proposta do Claude. Os pesos dos afixos e dos tiers estão em `10-afixos.md`.

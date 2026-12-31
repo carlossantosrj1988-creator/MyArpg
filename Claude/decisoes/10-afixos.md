@@ -317,4 +317,3 @@ Os dados estão em `src/config/items/` (`bases.js`, `armourRows.js`, `affixes.js
 
 - Armadura mista: + Defesa, + Evasão e + Escudo têm peso 50 cada, para os dois juntos valerem um.
 - Afixos que começam no ilv 11 perderam o T5 da tabela (ex.: resistência a caos e % da defesa da peça).
-- **[PENDENTE]** Requisito de atributo das bases: só as espadas têm.

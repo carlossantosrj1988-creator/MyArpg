@@ -95,3 +95,16 @@ test('pesos de drop fecham em 100 e a janela de nível do item é de 10', () => 
   assert.equal(CURRENCY_TYPES.length, 12);
   assert.equal(CURRENCY_TYPES.find((entry) => entry.name === 'Desfazer').weight, 26);
 });
+
+test('cada base pede o atributo dela', () => {
+  assert.deepEqual(base('Sabre de Plasma').requirements, { strength: 75, dexterity: 75 });
+  assert.deepEqual(base('Lâmina Fantasma').requirements, { dexterity: 75 });
+  assert.deepEqual(base('Cajado de Antimatéria').requirements, { intelligence: 75 });
+  assert.deepEqual(base('Peitoral de Plasma').requirements, { strength: 75 });
+  assert.deepEqual(base('Escudo de Androide').requirements, { strength: 50, intelligence: 50 });
+  assert.deepEqual(base('Anel de Ferro').requirements, {});
+  for (const entry of ITEM_BASES) {
+    const asks = Object.values(entry.requirements);
+    assert.equal(asks.length > 0, entry.category !== 'accessory' && entry.level > 1, entry.name);
+  }
+});

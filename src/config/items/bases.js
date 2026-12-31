@@ -16,14 +16,32 @@ function gear(item, index, name, data) {
   return { id: `${item}-${slug(name)}`, item, name, level: BASE_LEVELS[index], ilv: GEAR_BASE_ILV[index], implicits: [], ...data };
 }
 
-// nome, dano, crítico %, ataques por segundo, implícitos, requisitos
+// Atributo exigido por base. Quem pede dois atributos pede cerca de 2/3 de cada,
+// menos a espada, que é de 2 mãos e pede os dois inteiros.
+const REQUIREMENT = [0, 12, 30, 50, 75];
+const MIXED_REQUIREMENT = [0, 8, 20, 33, 50];
+const FAMILY_ATTRIBUTES = {
+  str: ['strength'], dex: ['dexterity'], int: ['intelligence'],
+  strDex: ['strength', 'dexterity'], strInt: ['strength', 'intelligence'], dexInt: ['dexterity', 'intelligence']
+};
+const WEAPON_ATTRIBUTES = {
+  sword: ['strength', 'dexterity'], knife: ['dexterity'], pistol: ['dexterity'], rifle: ['dexterity'],
+  wand: ['intelligence'], staff: ['intelligence'], sceptre: ['intelligence']
+};
+const requires = (attributes, value) => value ? Object.fromEntries(attributes.map((name) => [name, value])) : {};
+const familyRequires = (family, index) => {
+  const attributes = FAMILY_ATTRIBUTES[family];
+  return requires(attributes, (attributes.length > 1 ? MIXED_REQUIREMENT : REQUIREMENT)[index]);
+};
+
+// nome, dano, crítico %, ataques por segundo, implícitos
 const WEAPONS = {
   sword: { hands: 2, rows: [
     ['Espada Enferrujada', [2, 5], 1, 1.35, []],
-    ['Espada de Cavaleiro', [4, 8], 1, 1.3, [imp('life', 5, 8)], { strength: 12, dexterity: 12 }],
-    ['Lâmina Serrilhada', [10, 18], 1, 1.3, [], { strength: 30, dexterity: 30 }],
-    ['Katana de Neon', [17, 30], 2.5, 1.5, [imp('localCriticalBonus', 1)], { strength: 50, dexterity: 50 }],
-    ['Sabre de Plasma', [29, 48], 2, 1.4, [], { strength: 75, dexterity: 75 }]
+    ['Espada de Cavaleiro', [4, 8], 1, 1.3, [imp('life', 5, 8)]],
+    ['Lâmina Serrilhada', [10, 18], 1, 1.3, []],
+    ['Katana de Neon', [17, 30], 2.5, 1.5, [imp('localCriticalBonus', 1)]],
+    ['Sabre de Plasma', [29, 48], 2, 1.4, []]
   ] },
   knife: { hands: 1, rows: [
     ['Faca de Cozinha', [1, 4], 1.5, 1.5, []],
@@ -71,8 +89,9 @@ const WEAPONS = {
 };
 
 const weapons = Object.entries(WEAPONS).flatMap(([item, { hands, rows }]) =>
-  rows.map(([name, damage, criticalChance, attacksPerSecond, implicits, requirements = null], index) =>
-    gear(item, index, name, { category: 'weapon', hands, damage, criticalChance, attacksPerSecond, implicits, requirements })));
+  rows.map(([name, damage, criticalChance, attacksPerSecond, implicits], index) =>
+    gear(item, index, name, { category: 'weapon', hands, damage, criticalChance, attacksPerSecond, implicits,
+      requirements: requires(WEAPON_ATTRIBUTES[item], REQUIREMENT[index]) })));
 
 const PIECES = ['chest', 'head', 'gloves', 'legs'];
 const PIECE_NAMES = {
@@ -94,7 +113,8 @@ const armours = Object.entries(ARMOUR_ROWS).flatMap(([family, { stats, rows }]) 
     const ranges = stats.length === 1 ? [cell] : cell;
     const name = `${PIECE_NAMES[family][piece]} ${AGREEMENT[line]?.[piece] ?? line}`;
     return gear(PIECES[piece], index, name, {
-      category: 'armour', family, defences: Object.fromEntries(stats.map((stat, i) => [stat, ranges[i]]))
+      category: 'armour', family, requirements: familyRequires(family, index),
+      defences: Object.fromEntries(stats.map((stat, i) => [stat, ranges[i]]))
     });
   })));
 
@@ -109,12 +129,12 @@ const SHIELDS = {
 };
 const shields = Object.entries(SHIELDS).flatMap(([family, [stat, rows]]) =>
   rows.map(([name, min, max], index) => gear('shield', index, name, {
-    category: 'shield', family, block: SHIELD_BLOCK[index], implicits: [imp(stat, min, max)]
+    category: 'shield', family, requirements: familyRequires(family, index), block: SHIELD_BLOCK[index], implicits: [imp(stat, min, max)]
   })));
 
-// Acessórios: a base nunca sai do drop, e cada uma tem o próprio peso.
+// Acessórios: a base nunca sai do drop, cada uma tem o próprio peso, e só pedem nível.
 const accessory = (item, name, level, weight, ...implicits) => ({
-  id: `${item}-${slug(name)}`, item, category: 'accessory', name, level, ilv: [level, 100], weight, implicits
+  id: `${item}-${slug(name)}`, item, category: 'accessory', name, level, ilv: [level, 100], weight, implicits, requirements: {}
 });
 const accessories = [
   accessory('ring', 'Anel de Ferro', 1, 100, imp('attackPhysicalDamage', 1, 2, { range: true })),
