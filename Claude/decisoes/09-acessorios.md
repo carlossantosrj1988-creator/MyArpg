@@ -8,7 +8,7 @@ Regras gerais em `05-drops-itens-e-moedas.md`: bases antigas nunca saem do drop,
 - **[TESTE]** Valor de +8 a 12% cada um.
 - **[DECIDIDO]** Fora da lista: Jet Amulet e Pearlescent Amulet.
 
-Lista proposta pelo Claude com base no PoE 1 e revisada pelo Carlos. **[DECIDIDO]** Níveis: Âmbar, Jade e Lápis no 6, Ônix no 11 e Ouro no 51.
+Lista proposta pelo Claude com base no PoE 1 e revisada pelo Carlos. **[DECIDIDO]** Níveis: Âmbar, Jade e Lápis no 6, Ônix no 31, junto com os duplos, e Ouro no 51.
 
 | Amuleto | No PoE | Nível | Implícito |
 |---|---|---:|---|
@@ -24,7 +24,7 @@ Lista proposta pelo Claude com base no PoE 1 e revisada pelo Carlos. **[DECIDIDO
 | Amuleto do Esgrimista | novo | 31 | +8 a 12% de evasão contra corpo a corpo |
 | Amuleto do Atirador | novo | 31 | +8 a 12% de evasão contra projétil |
 | Amuleto do Bombardeiro | novo | 31 | +8 a 12% de evasão contra área |
-| Amuleto de Ônix | Onyx | 11 | +5 a 7 em todos os atributos |
+| Amuleto de Ônix | Onyx | 31 | +5 a 7 em todos os atributos |
 
 ## Anéis
 
