@@ -99,9 +99,22 @@ Crítico (+4 pontos em cada uma) e velocidade 1 em todas **[DECIDIDO]** pelo Car
 - **[TESTE]** O suporte que transforma magia em ataque é um desses casos: a magia passa a usar a arma, inclusive o crítico.
 - **[PENDENTE]** Crítico próprio de cada magia, como no PoE.
 
+### Cajados (2 mãos)
+
+**[DECIDIDO]** A base é fraquinha de propósito, porque o cajado vai ter **afixos brutais**. Os números são **[TESTE]**.
+
+| Base | Dano | Crítico | Por seg. | Implícito: dano de magia |
+|---|---:|---:|---:|---:|
+| Cabo de Vassoura | 2–4 | 2% | 1 | +8 a 12% |
+| Cajado de Druida | 3–7 | 2% | 1 | +12 a 16% |
+| Poste de Luz | 8–14 | 2% | 1 | +18 a 22% |
+| Bobina de Tesla | 14–24 | 3% | 1 | +24 a 28% |
+| Cajado de Antimatéria | 22–36 | 3% | 1 | +30 a 35% |
+
+- **[TESTE]** Afixos de cajado valem de 2 a 2,5 vezes os de uma mão. Como ele ocupa dois espaços e tem só 2 prefixos e 2 sufixos, o dobro apenas empata com duas armas de uma mão.
+
 ### Outras, só os nomes **[TESTE]**
 
-- **Cajado:** Cabo de Vassoura, Cajado de Druida, Poste de Luz, Bobina de Tesla, Cajado de Antimatéria
 - **Pistola:** Garrucha, Revólver, Pistola de Pregos, Pistola de Choque, Pistola a Laser
 - **Rifle:** Espingarda, Rifle de Caça, Rifle de Assalto, Canhão Elétrico, Rifle a Laser
 
