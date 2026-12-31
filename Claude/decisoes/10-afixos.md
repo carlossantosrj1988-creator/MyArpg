@@ -251,6 +251,26 @@ Máximos **[DECIDIDO]** pelo Carlos, com um nível por tier. O ilv de cada tier 
 | Cajado (prefixo) | todas as magias | — | +1 | +2 | +3 | +4 |
 | Cajado (sufixo) | um tipo de magia | +1 | +2 | +3 | +4 | +5 |
 | Amuleto | corpo a corpo, projétil ou magia | — | — | +1 | +2 | +3, **ultra raro** |
-| Cetro | invocação | — | **[PENDENTE]** | | | |
+| Cetro | invocação | — | +1 | +2 | +3 | +4 |
 
 **[DECIDIDO]** O +3 do amuleto é ultra raro **pelo peso**. **[TESTE]** Pesos dos tiers no amuleto: +1 = 50, +2 = 25, +3 = 1. Com o afixo já em peso 3, dá cerca de 1 em cada 12 mil amuletos raros de ilv 71 ou mais.
+
+### Cetro e Aura
+
+**[TESTE]** Proposta do Claude.
+
+| Afixo | T5 | T4 | T3 | T2 | T1 |
+|---|---:|---:|---:|---:|---:|
+| % de Aura do próprio cetro | 10–15 | 16–22 | 23–30 | 31–40 | 41–50 |
+| + dano das criaturas | igual ao + dano das armas de 1 mão | | | | |
+| % de dano das criaturas | 8–12 | 13–20 | 21–30 | 31–42 | 43–55 |
+| % de Vida das criaturas | 8–12 | 13–18 | 19–25 | 26–33 | 34–42 |
+| % de velocidade de ataque das criaturas | 3–4 | 5–6 | 7–9 | 10–12 | 13–16 |
+| % de resistência elemental das criaturas | 6–9 | 10–14 | 15–19 | 20–25 | 26–32 |
+| % de área de presença | — | 10–14 | 15–20 | 21–28 | 29–38 |
+| + Aura no peitoral | — | 8–11 | 12–15 | 16–20 | 21–26 |
+| + Aura no amuleto | — | 5–7 | 8–10 | 11–14 | 15–18 |
+| + Aura no cajado | — | 10–14 | 15–20 | 21–28 | 29–36 |
+
+- Máximo com cetro: 40 × 1,5 = 60, + 26 do peitoral, + 18 do amuleto = 104.
+- Máximo com cajado: 36 + 26 + 18 = 80.
