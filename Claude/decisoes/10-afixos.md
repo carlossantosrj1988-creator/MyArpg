@@ -262,7 +262,9 @@ Máximos **[DECIDIDO]** pelo Carlos, com um nível por tier. O ilv de cada tier 
 | Afixo | T5 | T4 | T3 | T2 | T1 |
 |---|---:|---:|---:|---:|---:|
 | % de Aura do próprio cetro | 10–15 | 16–22 | 23–30 | 31–40 | 41–50 |
-| + dano das criaturas | igual ao + dano das armas de 1 mão | | | | |
+| + dano físico, fogo ou gelo das criaturas | 1 | 1 a 2 | 1 a 3 | 2 a 3 | 2 a 4 |
+| + dano de raio das criaturas | 1 | 1 a 2 | 1 a 4 | 1 a 5 | 1 a 7 |
+| + dano de caos das criaturas | 1 | 1 a 2 | 1 a 2 | 1 a 3 | 2 a 3 |
 | % de dano das criaturas | 8–12 | 13–20 | 21–30 | 31–42 | 43–55 |
 | % de Vida das criaturas | 8–12 | 13–18 | 19–25 | 26–33 | 34–42 |
 | % de velocidade de ataque das criaturas | 3–4 | 5–6 | 7–9 | 10–12 | 13–16 |
@@ -274,3 +276,4 @@ Máximos **[DECIDIDO]** pelo Carlos, com um nível por tier. O ilv de cada tier 
 
 - Máximo com cetro: 40 × 1,5 = 60, + 26 do peitoral, + 18 do amuleto = 104.
 - Máximo com cajado: 36 + 26 + 18 = 80.
+- **[DECIDIDO]** O + dano das criaturas é **muito menor** que o da arma, porque cada criatura ganha o valor inteiro: com 10 criaturas, conta 10 vezes.
