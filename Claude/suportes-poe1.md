@@ -196,7 +196,7 @@ Números de nível 1.
 | Nº | Suporte | Tags | O que faz | Virou |
 |---|---|---|---|---|
 | 1 | Additional Accuracy | Ataque | +74 de precisão nos ataques. | **Descartada**: não existe precisão no jogo |
-| 2 | Ballista Totem | Arco, Projétil, Totem | Um totem de balista usa o ataque de arco ou varinha por você, com menos dano e metade da velocidade. Dá para ter mais 2. | |
+| 2 | Ballista Totem | Arco, Projétil, Totem | Um totem de balista usa o ataque de arco ou varinha por você, com menos dano e metade da velocidade. Dá para ter mais 2. | **Suporte**, sem mudar número, para **pistola e rifle** **[TESTE]** (não temos arco). Descrição: *Uma balista usa o ataque por você durante 8 segundos, com 36% menos dano e metade da velocidade. Você pode ter mais 2 balistas*. Usa o mesmo totem da Earthbreaker |
 | 3 | Bloodsoaked Banner | Excepcional, Físico, Duração | O estandarte aplica sangue corrompido em volta e custa Vida. | |
 | 4 | Close Combat | Corpo a corpo, Ataque, Duração | 25% mais dano em inimigo colado, e pode dar 20% de velocidade de ataque por 2 s. Só machado e espada. | |
 | 5 | Expert Retaliation | Revide | Habilidades de revide recarregam 40% mais rápido e ficam disponíveis por mais tempo. | |
