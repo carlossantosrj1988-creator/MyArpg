@@ -1,5 +1,10 @@
 // Ascendência: o retrato do personagem no centro da árvore, com as passivas únicas dele por cima.
-// As passivas ainda não têm efeito nem ponto: quem define é o Carlos. Lugares em ângulo, no sentido do relógio a partir da direita.
+// Regras do Carlos: só passivas médias, no mínimo 6 (há personagem com 8 ou 10), em sequências que podem se ramificar.
+// Todo personagem tem 4 pontos no total: sempre fica algo de fora.
+export const ASCENDANCY_POINTS = 4;
+export const MIN_ASCENDANCY_NODES = 6;
+
+// Lugares em ângulo, no sentido do relógio a partir da direita; far é a distância do meio, de 0 a 1.
 const at = (degrees, far = 0.77) => ({ x: Math.cos(degrees * Math.PI / 180) * far, y: Math.sin(degrees * Math.PI / 180) * far });
 
 export const ASCENDANCIES = {
@@ -7,17 +12,15 @@ export const ASCENDANCIES = {
     name: 'ERRANTE',
     // Pintura de verdade, de propósito: o resto do jogo é pixel. Quadrada, já recortada na borda do círculo.
     images: [{ path: 'assets/ascendencia/errante.jpg', smooth: true }],
-    // effect: a animação de cada passiva grande
+    start: at(90, 0.82),
+    // requires: a passiva que precisa vir antes. effect: a animação dela. text: ainda por definir com o Carlos.
     nodes: [
-      { id: 'asc-1', ...at(117), from: null },
-      { id: 'asc-2', ...at(146), from: 'asc-1', big: true, effect: 'fire', color: '#ff8a3c' },
-      { id: 'asc-3', ...at(175), from: 'asc-2' },
-      { id: 'asc-4', ...at(204), from: 'asc-3', big: true, effect: 'orbit', color: '#21e6ff' },
-      { id: 'asc-5', ...at(63), from: null },
-      { id: 'asc-6', ...at(34), from: 'asc-5', big: true, effect: 'pulse', color: '#ff5a6e' },
-      { id: 'asc-7', ...at(5), from: 'asc-6' },
-      { id: 'asc-8', ...at(-24), from: 'asc-7', big: true, effect: 'spark', color: '#c8a2ff' }
-    ],
-    start: at(90, 0.86)
+      { id: 'asc-1', ...at(136), requires: null, effect: 'fire', color: '#ff8a3c' },
+      { id: 'asc-2', ...at(172), requires: 'asc-1', effect: 'orbit', color: '#21e6ff' },
+      { id: 'asc-3', ...at(208), requires: 'asc-2', effect: 'frost', color: '#bfe8ff' },
+      { id: 'asc-4', ...at(46), requires: null, effect: 'pulse', color: '#ff5a6e' },
+      { id: 'asc-5', ...at(12, 0.82), requires: 'asc-4', effect: 'rune', color: '#ffd23f' },
+      { id: 'asc-6', ...at(-24, 0.72), requires: 'asc-4', effect: 'spark', color: '#c8a2ff' }
+    ]
   }
 };

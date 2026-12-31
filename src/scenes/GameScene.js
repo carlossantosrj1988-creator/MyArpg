@@ -125,7 +125,7 @@ export class GameScene extends Phaser.Scene {
   finishLoading(treePanel) {
     this.treePanel = treePanel;
     if (this.slot?.hero) {
-      treePanel.load(this.slot.hero.tree);
+      treePanel.load(this.slot.hero.tree, this.slot.hero.ascendancy);
       restoreResources(this, this.slot.hero);
     }
     this.loaded = true;

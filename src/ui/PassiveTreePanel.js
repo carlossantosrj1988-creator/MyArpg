@@ -1,6 +1,5 @@
 import { getPassivePoints } from '../config/experience.js';
 import { buildConstellations } from '../config/constellations.js';
-import { ASCENDANCIES } from '../config/ascendancies.js';
 import { CENTER_RADIUS } from '../config/passiveTreeLayout.js';
 import { PassiveTree, TREE_CENTER } from '../systems/PassiveTree.js';
 import { PixelPen } from '../title/PixelPen.js';
@@ -17,8 +16,7 @@ const NEUTRAL = '#8e9ac8';
 const MIXED = { 'des,int': '#28d6bf', 'for,des': '#d8c533', 'for,int': '#d05bd0', 'for,des,int': '#ffffff' };
 const TYPES = {
   centro: { radius: CENTER_RADIUS, color: '#21e6ff' },
-  ascendencia: { radius: 13, color: '#ffe0a0', name: 'ASCENDÊNCIA' },
-  ascendente: { radius: 24, color: '#ffe0a0', name: 'ASCENDÊNCIA MAIOR' },
+  ascendencia: { radius: 25, color: '#ffe0a0' },
   atributo: { radius: 12 },
   pequena: { radius: 12, name: 'PASSIVA PEQUENA' },
   maior: { radius: 22, color: '#ffd23f', name: 'PASSIVA MÉDIA' }
@@ -63,11 +61,11 @@ export class PassiveTreePanel extends PixelPen {
     this.root.setAttribute('role', 'application');
     this.root.setAttribute('aria-label', 'Passivas');
     this.canvas = document.createElement('canvas');
-    this.ascendancy = ASCENDANCIES.errante; // por personagem, quando houver outros
+    this.ascendancy = this.tree.ascendancy; // do Errante, até haver outros
     const middle = this.tree.data.lado / 2;
-    this.ascended = this.ascendancy.nodes.map((node) => ({ ...node, tipo: node.big ? 'ascendente' : 'ascendencia', x: middle + node.x * CENTER_RADIUS, y: middle + node.y * CENTER_RADIUS }));
+    this.ascended = this.ascendancy.data.nodes.map((node, index) => ({ ...node, number: index + 1, tipo: 'ascendencia', x: middle + node.x * CENTER_RADIUS, y: middle + node.y * CENTER_RADIUS }));
     // O retrato fica atrás do canvas, que abre uma janela redonda para ele
-    this.portraits = this.ascendancy.images.map(({ path, size, smooth }) => {
+    this.portraits = this.ascendancy.data.images.map(({ path, size, smooth }) => {
       const element = document.createElement('img');
       element.className = `tree-portrait${smooth ? ' smooth' : ''}`;
       element.alt = '';
@@ -101,8 +99,9 @@ export class PassiveTreePanel extends PixelPen {
   }
 
   // Árvore vinda do save
-  load(entries) {
+  load(entries, ascended) {
     this.tree.load(entries);
+    this.ascendancy.load(ascended);
     this.changed();
     this.births = [];
   }
@@ -269,6 +268,13 @@ export class PassiveTreePanel extends PixelPen {
     if (action === 'out') this.zoomBy(1 / 1.4);
     if (action === 'fit') { this.open(null); this.centerOn(this.tree.data.lado / 2, this.tree.data.lado / 2, this.fitZoom()); }
     if (action === 'cancel') this.open(null);
+    if (this.focus && this.isAscended(this.focus) && (action === 'activate' || action === 'remove')) {
+      const { focus } = this;
+      if (action === 'activate' ? !this.ascendancy.take(focus.id) : !(this.ascendancy.canRemove(focus.id) && this.currency.spend(UNDO) && this.ascendancy.remove(focus.id))) return;
+      this.changed();
+      if (action === 'activate') this.births = [{ node: focus, at: performance.now() / 1000 }];
+      return;
+    }
     if (action === 'activate' || action === 'choose') {
       if (this.tree.isActive(this.focus.id)) {
         if (Number(choice) === this.tree.active.get(this.focus.id) || !this.currency.spend(UNDO)) return;
@@ -286,7 +292,7 @@ export class PassiveTreePanel extends PixelPen {
       this.changed();
     }
     if (action === 'reset') {
-      if (this.resetting) { this.tree.reset(); this.changed(); }
+      if (this.resetting) { this.tree.reset(); this.ascendancy.reset(); this.changed(); }
       this.setResetting(!this.resetting);
     }
   }
@@ -315,9 +321,18 @@ export class PassiveTreePanel extends PixelPen {
 
   describeCard(node) {
     if (this.isAscended(node)) {
+      const { ascendancy } = this;
+      const active = ascendancy.isActive(node.id);
+      const locked = !active && !ascendancy.isReachable(node.id);
+      const undo = this.currency.get(UNDO);
+      const notes = [[node.text ?? 'EFEITO AINDA NÃO DEFINIDO', node.text ? '#ffffff' : '#8e9ac8']];
+      if (active) notes.push([`REMOVER CUSTA 1 DESFAZER. VOCÊ TEM ${undo}`, '#cbd3f4']);
+      else if (locked) notes.push([`EXIGE A ASCENDÊNCIA ${this.ascended.find(({ id }) => id === node.requires).number}`, '#ff7a8b']);
+      else notes.push(ascendancy.free ? ['CUSTA 1 PONTO', '#cbd3f4'] : [`VOCÊ JÁ USOU OS ${ascendancy.points} PONTOS`, '#ff7a8b']);
       return {
-        title: TYPES[node.tipo].name, figure: null, options: null, active: false, sealed: true,
-        notes: [[`PASSIVA ÚNICA: ${this.ascendancy.name}`, '#ffffff'], ['AINDA NÃO DEFINIDA', '#8e9ac8']]
+        title: node.name ?? `ASCENDÊNCIA ${node.number}`, notes, options: null, active, color: node.color,
+        subtitle: { name: ascendancy.data.name, count: `${ascendancy.free} DE ${ascendancy.points}`, full: false },
+        blocked: active ? !undo : locked || !ascendancy.free, removable: ascendancy.canRemove(node.id)
       };
     }
     const active = this.tree.isActive(node.id);
@@ -333,7 +348,8 @@ export class PassiveTreePanel extends PixelPen {
     if (!active && missing > 0) notes.push([`FALTA${missing === 1 ? '' : 'M'} ${plural(missing)}`, '#ff7a8b']);
     if (active) notes.push([`${options ? 'TROCAR OU REMOVER' : 'REMOVER'} CUSTA 1 DESFAZER. VOCÊ TEM ${undo}`, '#cbd3f4']);
     return {
-      title, notes, figure, options, active,
+      title, notes, options, active, color: node.tipo === 'maior' ? '#ffd23f' : figure?.color ?? '#ffffff',
+      subtitle: figure && { name: figure.name, count: `${figure.lit}/${figure.ids.length}`, full: figure.lit === figure.ids.length },
       current: active ? this.tree.active.get(node.id) : null,
       blocked: active ? !undo : missing > 0,
       removable: active && this.tree.canRemove(node.id)
@@ -343,10 +359,10 @@ export class PassiveTreePanel extends PixelPen {
   // Cartão no canto de baixo, à direita, do tamanho do que tem dentro
   layoutCard() {
     const { width, height } = this.canvas;
-    const { notes, figure, options, active, sealed } = this.info;
+    const { notes, subtitle, options, active } = this.info;
     const w = Math.min(168, width - 16);
     const lines = notes.flatMap(([value, color]) => wrap(value, Math.floor((w - 14) / 6)).map((line) => [line, color]));
-    const h = 20 + (figure ? 11 : 0) + lines.length * 10 + (options ? 40 : active || sealed ? 0 : 22) + (active ? 22 : 0) + 3;
+    const h = 20 + (subtitle ? 11 : 0) + lines.length * 10 + (options ? 40 : active ? 0 : 22) + (active ? 22 : 0) + 3;
     return { x: width - w - 8, y: height - h - 5, w, h, lines };
   }
 
@@ -376,7 +392,7 @@ export class PassiveTreePanel extends PixelPen {
     for (const figure of this.constellations) figure.lit = figure.ids.filter((id) => tree.isActive(id)).length;
   }
 
-  starColor(node) { return node.tipo === 'pequena' ? this.homes.get(node.id).color : this.nodeColor(node); }
+  starColor(node) { return node.tipo === 'ascendencia' ? node.color : node.tipo === 'pequena' ? this.homes.get(node.id).color : this.nodeColor(node); }
 
   draw(t) {
     const { raster, view, pixel } = this;
@@ -468,42 +484,52 @@ export class PassiveTreePanel extends PixelPen {
     }
   }
 
+  // Apagada: só o contorno. Dá para pegar: respira. Acesa: a cor e a animação dela.
   drawAscendancy(place, scale, t) {
     if (scale < 0.1) return; // de longe, só o retrato
-    const { raster } = this;
+    const { raster, ascendancy } = this;
     const middle = this.tree.data.lado / 2;
-    const { start } = this.ascendancy;
+    const { start } = ascendancy.data;
     const gold = getRgb('#ffd890');
     const root = { x: middle + start.x * CENTER_RADIUS, y: middle + start.y * CENTER_RADIUS };
     for (const node of this.ascended) {
-      const from = this.ascended.find(({ id }) => id === node.from) ?? root;
+      const from = this.ascended.find(({ id }) => id === node.requires) ?? root;
       const [a, b] = [place(from.x, from.y), place(node.x, node.y)];
-      for (const [dx, dy] of [[-1, 0], [1, 0], [0, -1], [0, 1]]) raster.line(a[0] + dx, a[1] + dy, b[0] + dx, b[1] + dy, [0, 0, 0], 0.4);
-      raster.line(...a, ...b, gold, (at) => 0.75 + (((at - t * 12) % 14 + 14) % 14 < 3 ? 0.8 : 0));
+      const live = ascendancy.isActive(node.id);
+      for (const [dx, dy] of [[-1, 0], [1, 0], [0, -1], [0, 1]]) raster.line(a[0] + dx, a[1] + dy, b[0] + dx, b[1] + dy, live ? getRgb(node.color) : [0, 0, 0], live ? 0.5 : 0.45);
+      raster.line(...a, ...b, live ? WHITE : gold, live ? (at) => 0.7 + (((at - t * 16) % 12 + 12) % 12 < 3 ? 0.8 : 0) : (at) => at % 4 < 2 ? 0.75 : 0.25);
     }
-    const base = place(root.x, root.y);
-    raster.disc(...base, Math.max(2, Math.round(9 * scale)), [60, 40, 20]);
-    raster.star(...base, Math.max(2, Math.round(11 * scale)) + 1, gold, 0.9);
+    // Os pontos: uma pedra por ponto, acesa enquanto não foi gasta
+    const gap = Math.max(5, Math.round(26 * scale));
+    const [rx, ry] = place(root.x, root.y);
+    for (let i = 0; i < ascendancy.points; i++) {
+      const x = rx + Math.round((i - (ascendancy.points - 1) / 2) * gap);
+      const size = Math.max(2, Math.round(8 * scale));
+      const full = i < ascendancy.free;
+      if (full) raster.glow(x, ry, size + 3, gold, 0.5 + 0.2 * Math.sin(t * 3 + i));
+      for (let dy = -size; dy <= size; dy++) for (let dx = -size; dx <= size; dx++) {
+        const far = Math.abs(dx) + Math.abs(dy);
+        if (far <= size) raster.set(x + dx, ry + dy, far === size ? [40, 26, 12] : full ? (dx + dy < 0 ? [255, 244, 200] : [255, 200, 90]) : [58, 46, 48]);
+      }
+    }
     this.ascended.forEach((node, index) => {
       const spot = place(node.x, node.y);
-      const radius = Math.max(2, Math.round(TYPES[node.tipo].radius * scale));
-      if (node.effect) this.drawEffect(node, spot, radius, t);
-      raster.disc(...spot, radius + 1, [10, 7, 18]);
-      raster.ring(...spot, radius, gold, 1);
-      if (!node.big) {
-        raster.star(...spot, Math.max(1, radius - 1), gold, 0.7 + 0.3 * Math.sin(t * 2 + index));
-        const angle = t * 1.8 + index;
-        for (const side of [0, Math.PI]) raster.set(Math.round(spot[0] + Math.cos(angle + side) * (radius + 2)), Math.round(spot[1] + Math.sin(angle + side) * (radius + 2)), WHITE);
-        return;
-      }
+      const radius = Math.max(3, Math.round(TYPES.ascendencia.radius * scale));
       const color = getRgb(node.color);
-      if (radius > 4) raster.ring(...spot, radius - 2, color, 0.8);
-      raster.glow(...spot, radius - 1, color, 0.8 + 0.2 * Math.sin(t * 3 + index));
-      raster.star(...spot, Math.max(1, radius - 2), WHITE, 0.55 + 0.35 * Math.sin(t * 2.2 + index * 2));
+      const active = ascendancy.isActive(node.id);
+      const open = ascendancy.free > 0 && ascendancy.isReachable(node.id);
+      if (active) this.drawEffect(node, spot, radius, t);
+      else if (open) raster.glow(...spot, radius * 2, color, 0.35 + 0.25 * Math.sin(t * 3 + index));
+      raster.disc(...spot, radius + 1, [10, 7, 18]);
+      raster.ring(...spot, radius, active || open ? gold : [150, 128, 104], 1);
+      if (radius > 4) raster.ring(...spot, radius - 2, color, active ? 0.9 : open ? 0.6 : 0.25);
+      if (active) raster.glow(...spot, radius - 1, color, 0.9 + 0.2 * Math.sin(t * 3 + index));
+      raster.star(...spot, Math.max(1, radius - 2), active ? WHITE : color, active ? 0.65 + 0.3 * Math.sin(t * 2.2 + index * 2) : open ? 0.7 : 0.3);
+      if (open) raster.ring(...spot, radius + 2 + Math.round(t * 3 % 3), WHITE, 0.95 - Math.round(t * 3 % 3) * 0.27);
     });
   }
 
-  // Cada ascendência maior se mexe do seu jeito
+  // Cada ascendência acesa se mexe do seu jeito
   drawEffect(node, [x, y], radius, t) {
     const { raster } = this;
     const color = getRgb(node.color);
@@ -519,6 +545,17 @@ export class PassiveTreePanel extends PixelPen {
     if (node.effect === 'orbit') for (let i = 0; i < 3; i++) for (let tail = 0; tail < 8; tail++) {
       const angle = t * 2.4 + i * Math.PI * 2 / 3 - tail * 0.13;
       raster.add(Math.round(x + Math.cos(angle) * (radius + 4)), Math.round(y + Math.sin(angle) * (radius + 4) * 0.9), tail ? color : WHITE, 1 - tail / 8);
+    }
+    if (node.effect === 'frost') for (let i = 0; i < 16; i++) { // flocos caindo em volta
+      const life = (t * (0.28 + i % 4 * 0.06) + i * 0.29) % 1;
+      const px = x + Math.round(((i * 5) % 16 / 15 - 0.5) * radius * 3.4 + Math.sin(t * 2 + i) * 2);
+      const py = y + Math.round((life - 0.45) * radius * 3.6);
+      raster.add(px, py, WHITE, Math.sin(life * Math.PI));
+      if (i % 3 === 0) for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) raster.add(px + dx, py + dy, color, 0.6 * Math.sin(life * Math.PI));
+    }
+    if (node.effect === 'rune') for (const [way, far, sides] of [[1, radius + 6, 4], [-1, radius + 6, 4]]) { // dois quadrados girando ao contrário
+      const corners = Array.from({ length: sides + 1 }, (_, i) => { const angle = t * 0.7 * way + i * Math.PI * 2 / sides; return [x + Math.cos(angle) * far, y + Math.sin(angle) * far]; });
+      for (let i = 0; i < sides; i++) { raster.line(...corners[i], ...corners[i + 1], color, 0.75); raster.add(Math.round(corners[i][0]), Math.round(corners[i][1]), WHITE, 1); }
     }
     if (node.effect === 'pulse') for (const delay of [0, 0.5]) {
       const wave = (t * 0.7 + delay) % 1;
@@ -667,10 +704,9 @@ export class PassiveTreePanel extends PixelPen {
   }
 
   drawCard() {
-    const { title, figure, options, active, current, blocked, removable, sealed } = this.info;
+    const { title, subtitle, color, options, active, current, blocked, removable } = this.info;
     const card = this.card = this.layoutCard();
     const { x, w, lines } = card;
-    const color = this.focus.tipo === 'maior' ? '#ffd23f' : sealed ? '#ffe0a0' : figure?.color ?? '#ffffff';
     this.boxes = this.boxes.filter(({ box }) => box.x + box.w < x || box.y + box.h < card.y);
     this.context.fillStyle = 'rgba(8, 9, 30, 0.93)';
     this.context.fillRect(x, card.y, w, card.h);
@@ -678,10 +714,9 @@ export class PassiveTreePanel extends PixelPen {
     this.text(title, x + 7, card.y + 7, color);
     this.button('cancel', { x: x + w - 19, y: card.y + 2, w: 17, h: 15 }, 'X', OFF, '#ffffff');
     let y = card.y + 20;
-    if (figure) {
-      this.text(figure.name, x + 7, y, '#ffffff');
-      const count = `${figure.lit}/${figure.ids.length}`;
-      this.text(count, x + w - 7 - textWidth(count), y, figure.lit === figure.ids.length ? '#7dff9a' : '#8e9ac8');
+    if (subtitle) {
+      this.text(subtitle.name, x + 7, y, '#ffffff');
+      this.text(subtitle.count, x + w - 7 - textWidth(subtitle.count), y, subtitle.full ? '#7dff9a' : '#8e9ac8');
       y += 11;
     }
     for (const [line, tone] of lines) { this.text(line, x + 7, y, tone); y += 10; }
@@ -695,7 +730,7 @@ export class PassiveTreePanel extends PixelPen {
         this.button('choose', box, describe(attributes), { ...WINDOW, line: blocked && !on ? '#3a3f5e' : tone, ...(on ? { a: '#26307a', b: '#222b6e' } : {}) }, blocked && !on ? '#6a7090' : tone, { choice: index, disabled: blocked });
       });
       y += 40;
-    } else if (!active && !sealed) {
+    } else if (!active) {
       this.button('activate', { x: x + 5, y: y + 1, w: w - 10, h: 19 }, 'ACENDER', blocked ? OFF : { line: '#ffd23f', side: '#b88a1a', a: '#3a2c0c', b: '#33270a' }, blocked ? OFF.text : '#ffe9a0', { disabled: blocked });
       y += 22;
     }

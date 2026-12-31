@@ -1,3 +1,4 @@
+import { Ascendancy } from './Ascendancy.js';
 import { TREE_LAYOUT } from '../config/passiveTreeLayout.js';
 
 export const TREE_CENTER = 'centro';
@@ -7,6 +8,7 @@ const ATTRIBUTES = { for: 'strength', des: 'dexterity', int: 'intelligence' };
 export class PassiveTree {
   constructor(data = TREE_LAYOUT) {
     this.data = data;
+    this.ascendancy = new Ascendancy(); // pontos à parte
     this.nodes = new Map(data.nos.map((node) => [node.id, node]));
     this.neighbors = new Map(data.nos.map((node) => [node.id, []]));
     for (const [a, b] of data.ligacoes) {

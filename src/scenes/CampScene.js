@@ -41,7 +41,7 @@ export class CampScene extends Phaser.Scene {
     this.tree.onChange = () => equipment.refresh();
     if (this.slot.hero) {
       restoreHero(this.hero, this.slot.hero);
-      this.tree.load(this.slot.hero.tree);
+      this.tree.load(this.slot.hero.tree, this.slot.hero.ascendancy);
     } else giveStarter(this.hero);
     equipment.refresh();
     restoreResources(this.hero, {}); // na base ele descansa: vida e mana cheias

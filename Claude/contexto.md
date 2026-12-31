@@ -306,3 +306,5 @@ Testado em navegador com toque simulado (dano, morte, três reinícios, joystick
 - 0.3: centro da árvore vira o círculo da ascendência. `src/config/passiveTreeLayout.js` empurra os anéis 215 para fora sem mudar os dados; `src/config/ascendancies.js` tem o retrato e os 8 lugares. O retrato é um `<img>` atrás do canvas, visto por uma janela transparente (`Raster.open`). `node tools/arte/gravar.mjs` refaz os PNGs.
 
 - 0.4: pintura do Carlos no círculo da ascendência. Os PNGs em pixel saíram do jogo; `tools/arte/gravar.mjs` refaz se precisar.
+
+- 0.5: ascendência funcionando: `src/systems/Ascendancy.js` (regras, dentro de `tree.ascendancy`), salva em `hero.ascendancy`. Ainda sem efeito nos atributos. Para definir uma passiva: `name` e `text` em `src/config/ascendancies.js`.
