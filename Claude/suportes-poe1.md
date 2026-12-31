@@ -25,7 +25,7 @@ Pedido do Carlos (0.20): ver as suportes do PoE 1 **uma por uma**, começando pe
 |---|---|---|---|---|
 | 1 | Added Fire Damage | Fogo, Físico | Ganha 25% do dano físico como fogo extra. | **Passiva**, com **15%** (nerf do Carlos). Descrição: *Ataques corpo a corpo ganham 15% do dano físico como dano de fogo extra* |
 | 2 | Ancestral Call | Corpo a corpo, Ataque, Golpe direto | O golpe acerta 2 alvos a mais ao mesmo tempo, com 19% menos dano neles. | **Suporte**, sem mudar número |
-| 3 | Arrogance | Aura | Auras 10% mais fortes, mas reservam Vida no lugar de Mana. | |
+| 3 | Arrogance | Aura | Auras 10% mais fortes, mas reservam Vida no lugar de Mana. | **Suporte**, 10%. No nosso jogo: reserva Vida no lugar de Aura |
 | 4 | Behead | Corpo a corpo, Ataque, Golpe direto | Mais alcance e 30% mais dano em inimigo com pouca Vida. Ao matar um raro, rouba um modificador dele por 20 s. | |
 | 5 | Bloodlust | Ataque, Físico, Corpo a corpo | 25% mais dano físico corpo a corpo em quem sangra, mas o golpe não causa sangramento. | |
 | 6 | Bloodthirst | Ataque, Físico | Com pouca Vida, ganha dano físico igual a 2% da Vida máxima. | |
