@@ -54,6 +54,7 @@
 
 - **[DECIDIDO]** Vida e mana nossas pequenas. Itens, Status e Passivas são **ícones**, e há um ícone de **Opções** com volume.
 - **[DECIDIDO]** Um **botão liga e desliga as habilidades**. **[TESTE]** Ele substitui o toque na tela, que saiu para não ligar sem querer.
+- **[DECIDIDO]** Nas Opções dá para regular o **tamanho de cada botão**, porque cada mão é de um jeito. **[TESTE]** De 50% a 160%, um por um ou todos juntos, vendo os botões no lugar deles; os vizinhos se ajeitam sozinhos (`src/title/ButtonsScreen.js`, `src/ui/hudLayout.js`).
 - **[TESTE]** Arrumação: polegar esquerdo anda, direito luta. No canto direito, a habilidade; em volta dela, movimento e as duas seringas. O alvo e o chefe ficam no alto, entre a vida e os ícones.
 - **[TESTE]** Opções (`src/title/OptionsScreen.js`, `src/systems/Settings.js`): música, efeitos, avisos de combate, tela cheia e VOLTAR À BASE. Na base há a mesma engrenagem. A partida ainda não tem som nem música.
 

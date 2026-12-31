@@ -155,7 +155,8 @@ html, body {
   padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
 }
 .hud[hidden], .hud button[hidden] { display: none; }
-.hud canvas { position: absolute; left: 0; top: 0; image-rendering: pixelated; }
+.hud canvas { position: absolute; left: 0; top: 0; image-rendering: pixelated; pointer-events: none; }
+.hud button::after { content: ''; position: absolute; inset: -4px; } /* o dedo é maior que o desenho */
 .hud button {
   position: absolute; margin: 0; padding: 0; background: none; border: 0; outline-offset: -2px;
   pointer-events: auto; touch-action: none; -webkit-tap-highlight-color: transparent;

@@ -15,3 +15,8 @@
 .rotate-notice { position: absolute; inset: 0; z-index: 60; overflow: hidden; background: #07041a; touch-action: none; }
 .rotate-notice[hidden] { display: none; }
 .rotate-notice canvas { image-rendering: pixelated; }
+.title-screen[hidden] { display: none; }
+.buttons-screen { z-index: 14; background: none; pointer-events: none; }
+.buttons-screen div { position: absolute; pointer-events: auto; }
+.buttons-screen.fading { pointer-events: none; opacity: 0; }
+.hud.editing { z-index: 13; background: #0c0e20; }
