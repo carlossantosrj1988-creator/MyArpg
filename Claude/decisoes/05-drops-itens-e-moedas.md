@@ -72,12 +72,39 @@ Dentro de cada categoria a chance é igual, a não ser quando houver peso defini
 
 **[DECIDIDO]** 10 espaços: mão 1, mão 2, cabeça, corpo, luvas, pernas, anel 1, anel 2, cinto e amuleto.
 
-- **Armas:** 6 tipos × 5 bases = 30 (antes 8 tipos). Ver `08-numeros-e-armas.md`.
+- **Armas:** 7 tipos (com o cetro) × 5 bases = 35. Ver `08-numeros-e-armas.md`.
+- **Escudos:** 6 famílias × 5 bases = 30.
 - **Armaduras:** 4 espaços × 6 famílias × 5 bases = 120.
 - **Cada base tem:** nível mínimo, dano, velocidade, crítico ou defesa (quando se aplica) e um implícito próprio.
 - **Raro:** até 2 prefixos e 2 sufixos.
 - O nível para usar é diferente do nível do item. O nível do item decide **quais afixos** podem vir. Um afixo pode aumentar o nível exigido.
 - Mágico ou acima cai sem identificar.
+
+### Pesos do equipamento
+
+**[TESTE]** Proposta do Claude. Os pesos dos afixos e dos tiers estão em `10-afixos.md`.
+
+| Tipo | Chance |
+|---|---:|
+| Armadura (peitoral, cabeça, luvas, pernas) | 40% |
+| Arma (7 tipos iguais) | 25% |
+| Anel | 12% |
+| Escudo | 8% |
+| Cinto | 8% |
+| Amuleto | 7% |
+
+| Cor inicial, por monstro | Normal | Mágico | Raro |
+|---|---:|---:|---:|
+| Comum | 75% | 22% | 3% |
+| Mágico | 55% | 38% | 7% |
+| Raro | 30% | 50% | 20% |
+
+| Quantidade de afixos | Chance |
+|---|---|
+| Mágico | 1 (60%) ou 2 (40%, um prefixo e um sufixo) |
+| Raro | 2 (20%), 3 (50%) ou 4 (30%) |
+
+Base de arma, armadura e escudo: a mais nova liberada tem peso 100, a anterior 40 e a mais velha 15.
 
 ### Faixas até o nível 100
 
