@@ -304,3 +304,5 @@ Testado em navegador com toque simulado (dano, morte, três reinícios, joystick
 - 0.2: tela de Passivas refeita como mapa do céu em pixel. `src/ui/PassiveTreePanel.js` (toque, câmera, cartão), `src/ui/tree/sky.js` (fundo), `src/ui/tree/Raster.js` (pintura ponto a ponto), `src/config/constellations.js` (54 figuras). Os dados e as regras da árvore não mudaram.
 
 - 0.3: centro da árvore vira o círculo da ascendência. `src/config/passiveTreeLayout.js` empurra os anéis 215 para fora sem mudar os dados; `src/config/ascendancies.js` tem o retrato e os 8 lugares. O retrato é um `<img>` atrás do canvas, visto por uma janela transparente (`Raster.open`). `node tools/arte/gravar.mjs` refaz os PNGs.
+
+- 0.4: pintura do Carlos no círculo da ascendência. Os PNGs em pixel saíram do jogo; `tools/arte/gravar.mjs` refaz se precisar.

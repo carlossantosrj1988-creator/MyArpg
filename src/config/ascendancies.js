@@ -5,8 +5,8 @@ const at = (degrees, far = 0.77) => ({ x: Math.cos(degrees * Math.PI / 180) * fa
 export const ASCENDANCIES = {
   errante: {
     name: 'ERRANTE',
-    // Uma pintura entra aqui: { path: 'assets/ascendencia/errante.jpg', smooth: true }, quadrada, já vale para todo zoom
-    images: [128, 192, 288, 432].map((size) => ({ path: `assets/ascendencia/errante-${size}.png`, size })),
+    // Pintura de verdade, de propósito: o resto do jogo é pixel. Quadrada, já recortada na borda do círculo.
+    images: [{ path: 'assets/ascendencia/errante.jpg', smooth: true }],
     // effect: a animação de cada passiva grande
     nodes: [
       { id: 'asc-1', ...at(117), from: null },
