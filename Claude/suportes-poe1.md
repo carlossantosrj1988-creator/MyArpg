@@ -52,7 +52,7 @@ Pedido do Carlos (0.20): ver as suportes do PoE 1 **uma por uma**, começando pe
 | 27 | Maim | Ataque, Físico | 30% de chance de mutilar: o alvo fica lento e recebe 10% mais dano físico. 10% mais dano físico. | **Passiva**, sem mudar número. Descrição: *Ataques dão 10% mais dano físico e têm 30% de chance de mutilar. Mutilado: anda mais devagar e recebe 10% mais dano físico*. **Falta criar** mutilar no jogo |
 | 28 | Melee Physical Damage | Corpo a corpo, Físico, Ataque | 30% mais dano físico corpo a corpo, com 10% menos velocidade de ataque. | **Passiva**, sem mudar número. Descrição: *Ataques corpo a corpo dão 30% mais dano físico. Você ataca 10% mais devagar* |
 | 29 | Melee Splash | Corpo a corpo, Ataque, Golpe direto, Área | O golpe se espalha em volta do alvo, com 40% menos dano nos vizinhos. | **Suporte**, vizinhos com **25% menos dano** (buff do Carlos; era 40%). Descrição: *O golpe se espalha em volta do alvo. Os vizinhos levam 25% menos dano* |
-| 30 | More Duration | Duração | A habilidade dura 30% mais. | |
+| 30 | More Duration | Duração | A habilidade dura 30% mais. | **Passiva**, sem mudar número. Descrição: *Suas habilidades duram 30% mais* |
 | 31 | Overexertion | Grito, Corpo a corpo, Ataque | Ataques fortalecidos por grito dão 10% mais dano, e mais ainda com vários gritos juntos. | **Descartada**: depende de grito de guerra. Rever se um dia houver gritos |
 | 32 | Pulverise | Área, Corpo a corpo, Ataque | 35% mais dano em área corpo a corpo e área 25% maior, com 15% menos velocidade de ataque. | |
 | 33 | Rage | Corpo a corpo, Ataque | Acertar dá 3 de Fúria. Com 10 ou mais, 10% de velocidade de ataque. | |
