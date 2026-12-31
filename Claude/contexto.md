@@ -165,3 +165,8 @@ Testado em navegador com toque simulado (dano, morte, três reinícios, joystick
 - **Já tem efeito no jogo.** Rolamento, teletransporte e corrida funcionam. Detalhes na seção 12 do `CONTEXT.md`.
 - Novos: `config/mobility.js`, `ui/MobilityPanel.js`, `ui/MobilityEffects.js`, `tests/mobility.test.js`. Alterados: `MobilitySystem`, `Player`, `PlayerLifeSystem`, `GameScene`, `UIScene`, `Hud`.
 - Testado no Chrome com toque simulado (800x360 e 360x740) e com testes unitários. Falta o Carlos testar no celular.
+
+## Atualização 27: Vida e Mana por nível (30/12/2026)
+
+- **Já tem efeito no jogo.** +1 de Vida e +0,5 de Mana por nível (`STATS_PER_LEVEL` em `config/attributes.js`). O valor atual não sobe junto com o máximo, como já era a regra.
+- Testes em `tests/player-stats.test.js`. Régua de base e extremo em `Claude/decisoes/08-numeros-e-armas.md`.

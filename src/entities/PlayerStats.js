@@ -1,4 +1,4 @@
-import { BASE_STATS, CONVERSIONS, DEFENSE_LOSS_PER_LEVEL, EVASION_LOSS_PER_LEVEL, EVASION_ABSOLUTE_CAP,
+import { BASE_STATS, STATS_PER_LEVEL, CONVERSIONS, DEFENSE_LOSS_PER_LEVEL, EVASION_LOSS_PER_LEVEL, EVASION_ABSOLUTE_CAP,
   EVASION_CATEGORIES, CATEGORY_ABSOLUTE_CAP,
   RESISTANCE_TYPES, RESISTANCE_ABSOLUTE_CAP } from '../config/attributes.js';
 import { ENERGY_SHIELD } from '../config/energyShield.js';
@@ -44,7 +44,8 @@ export class PlayerStats {
     };
     const total = (stat, extra) => {
       const sum = sumOf(stat, extra);
-      return round((this.base[stat] + sum.flat) * (1 + sum.increased / 100));
+      const fromLevel = (STATS_PER_LEVEL[stat] ?? 0) * (this.level - 1);
+      return round((this.base[stat] + fromLevel + sum.flat) * (1 + sum.increased / 100));
     };
 
     // Atributos primeiro, porque os outros valores dependem deles

@@ -1,0 +1,20 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+
+// O Health usa duas peças do Phaser; no teste bastam versões mínimas
+globalThis.Phaser = {
+  Events: { EventEmitter: class { emit() {} on() {} } },
+  Math: { Clamp: (value, min, max) => Math.min(Math.max(value, min), max) }
+};
+const { PlayerStats } = await import('../src/entities/PlayerStats.js');
+
+test('cada nível dá 1 de Vida e 0,5 de Mana, escalados pelos aumentos', () => {
+  const stats = new PlayerStats();
+  assert.deepEqual([stats.life.maxHp, stats.mana.maxHp], [50, 20]);
+  stats.setLevel(2);
+  assert.deepEqual([stats.life.maxHp, stats.mana.maxHp], [51, 20.5]);
+  stats.setLevel(100);
+  assert.deepEqual([stats.life.maxHp, stats.mana.maxHp], [149, 69.5]);
+  stats.addModifier({ stat: 'life', kind: 'increased', value: 100 });
+  assert.equal(stats.life.maxHp, 298);
+});

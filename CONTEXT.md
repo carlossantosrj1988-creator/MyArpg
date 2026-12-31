@@ -91,6 +91,7 @@ Alterar direto no GitHub sempre que possível. Se precisar entregar código manu
 ### Atributos e recursos
 
 - Força, Destreza e Inteligência começam em 0. O jogo terá um nível de power spike pequeno, para ser simples.
+- **Por nível (30/12/2026): +1 Vida e +0,5 Mana**, escalados pelos aumentos em %. No jogo.
 - Vida máxima 50, Mana máxima 20; Escudo de Vida, Aura, Armadura (Defesa) e Evasão começam em 0.
 - Flats virão de equipamentos e outras fontes no futuro; os bônus em % escalam esses valores (ideia próxima do PoE1).
 

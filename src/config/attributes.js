@@ -46,6 +46,9 @@ export const BASE_STATS = {
   maxResistChaos: 60
 };
 
+// Ganho por nível acima do 1; entra na base e é escalado pelos aumentos em %
+export const STATS_PER_LEVEL = { life: 1, mana: 0.5 };
+
 // A cada "every" pontos completos do atributo, soma "value" em "flat" ou "increased" (%)
 export const CONVERSIONS = [
   { from: 'strength', every: 5, stat: 'life', kind: 'flat', value: 1 },

@@ -15,9 +15,9 @@
 
 - Conversões, regeneração e recarga continuam as do `CONTEXT.md`.
 - **[PENDENTE]** Defesa por Força: a métrica diz +0,1 a cada 10 de FOR; o jogo e o `CONTEXT.md` usam +0,2.
-- Não há Vida por nível nessa métrica: os flats vêm dos itens, e os aumentos em % da árvore e dos itens.
+- **[DECIDIDO]** Por nível: **+1 de Vida e +0,5 de Mana**. Já no jogo. No nível 100 são +99 e +49,5.
 
-**[TESTE]** Um caminho até 2.000 de Vida: (50 base + 99 de FOR + 480 de itens) × 3,2. Uma build comum ficaria perto de 700.
+**[TESTE]** Um caminho até 2.000 de Vida: (50 base + 99 de nível + 99 de FOR + 480 de itens) × 2,75. Uma build comum ficaria perto de 700.
 
 ## Conta do DPS
 
