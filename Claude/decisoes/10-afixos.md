@@ -19,7 +19,9 @@ Item raro tem até 2 prefixos e 2 sufixos (`05-drops-itens-e-moedas.md`). Primei
 | + dano de fogo | Vida ao acertar (raro) |
 | + dano de gelo | Mana ao acertar (raro) |
 | + dano de raio | Vida ao matar |
-| + dano de caos | |
+| + dano de caos | + nível de habilidades corpo a corpo |
 | % de dano elemental em ataques | |
 
 O Carlos tirou FOR e DES da espada.
+
+**[PENDENTE]** "Ao acertar": conta por monstro acertado (sugestão do Claude, valor 1 a 3) ou uma vez por golpe?
