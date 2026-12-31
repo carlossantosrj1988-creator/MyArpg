@@ -86,7 +86,7 @@ Números de nível 1.
 | 2 | Advanced Traps | Armadilha | Armadilhas recarregam 50% mais rápido e são jogadas 15% mais rápido. | **Descartada**: armadilhas e minas só num futuro muito distante (Carlos) |
 | 3 | Arrow Nova | Arco, Ataque, Projétil | A flecha sobe e, onde cai, solta 4 flechas a mais em círculo, com 30% menos dano. Só arco. | **Suporte**, sem mudar número, para **pistola e rifle** **[TESTE]** (não temos arco). Descrição: *O tiro sobe, cai no alvo e solta os projéteis em círculo. Mais 4 projéteis, com 30% menos dano* |
 | 4 | Barrage Support | Arco, Ataque, Projétil | Os projéteis saem em rajada, um atrás do outro, com mais 4 e 50% menos dano. Arco e varinha. | **Suporte**, com **30% menos dano** (buff do Carlos; era 50%), para **pistola e rifle** **[TESTE]**. Descrição: *Os projéteis saem em rajada, um atrás do outro. Mais 4 projéteis, com 30% menos dano. O ataque demora 10% a mais por projétil* |
-| 5 | Blind | nenhuma | 10% de chance de cegar: o inimigo cego erra mais. | |
+| 5 | Blind | nenhuma | 10% de chance de cegar: o inimigo cego erra mais. | **Descartada** |
 | 6 | Chain | Encadear, Projétil | O projétil pula para mais 2 inimigos, com 30% menos dano. | |
 | 7 | Chance to Poison | Caos | 40% de chance de envenenar e um pouco de dano de caos. | |
 | 8 | Cold Penetration | Gelo | O golpe ignora 20% da resistência a gelo. | |
