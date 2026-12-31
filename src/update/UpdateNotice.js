@@ -34,7 +34,7 @@ class UpdateNotice extends PixelPen {
 
   async start() {
     try {
-      if (sessionStorage.getItem(FLAG)) { sessionStorage.removeItem(FLAG); this.show('done'); setTimeout(() => { if (this.state === 'done') this.hide(); }, 2500); }
+      if (sessionStorage.getItem(FLAG)) { sessionStorage.removeItem(FLAG); this.say('JOGO ATUALIZADO!'); }
     } catch { /* sem o recado */ }
     await this.updater.clean().catch(() => {});
     this.look();
@@ -50,6 +50,7 @@ class UpdateNotice extends PixelPen {
       const next = await this.updater.check();
       if (next?.first) { // primeira vez: o jogo aberto já é o novo, só guarda
         await this.updater.download(next);
+        this.say('JOGO GUARDADO!');
         console.info(`versão guardada: ${next.versao}, ${next.changes.length} arquivos, ${formatSize(next.bytes)}`);
       }
       else this.next = next;
@@ -66,10 +67,17 @@ class UpdateNotice extends PixelPen {
     if (!busy) this.show('ask');
   }
 
+  // Recado que passa sozinho
+  say(message) {
+    this.message = message;
+    this.show('done');
+    setTimeout(() => { if (this.state === 'done') this.hide(); }, 3500);
+  }
+
   show(state) {
     this.state = state;
     this.root.classList.toggle('passing', state === 'done'); // só recado: o toque passa
-    this.root.setAttribute('aria-label', { ask: 'Nova versão. Baixar e reiniciar, ou depois.', down: 'Baixando', fail: 'Não baixou. Tentar de novo, ou depois.', done: 'Jogo atualizado' }[state]);
+    this.root.setAttribute('aria-label', { ask: 'Nova versão. Baixar e reiniciar, ou depois.', down: 'Baixando', fail: 'Não baixou. Tentar de novo, ou depois.', done: this.message }[state]);
     if (!this.root.hidden) return;
     this.root.hidden = false;
     this.draw();
@@ -111,7 +119,7 @@ class UpdateNotice extends PixelPen {
     if (this.state === 'done') {
       const box = { x: Math.round(width / 2 - 62), y: 8, w: 124, h: 20 };
       this.panel(box, LOOK);
-      this.center('JOGO ATUALIZADO!', box, '#7dff9a');
+      this.center(this.message, box, '#7dff9a');
       return;
     }
     this.context.fillStyle = 'rgba(5, 5, 12, 0.72)';
