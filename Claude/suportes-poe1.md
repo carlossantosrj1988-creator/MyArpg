@@ -14,9 +14,9 @@ Pedido do Carlos (0.20): ver as suportes do PoE 1 **uma por uma**, começando pe
 | Grupo | Suportes | Awakened | Situação |
 |---|---|---|---|
 | For | 46 | 7 | **pronto**: 16 passivas, 8 suportes, 2 Keystones, 20 fora |
-| Dex | 39 | 9 | depois |
+| Dex | 39 | 9 | **em andamento** |
 | Int | 58 | 13 | depois |
-| For e Dex | 11 | 1 | **em andamento** |
+| For e Dex | 11 | 1 | **pronto**: 2 passivas, 1 suporte, 8 fora |
 | For e Int | 30 | 3 | depois |
 | Dex e Int | 40 | 5 | depois |
 
@@ -77,49 +77,49 @@ Awakened: Added Fire Damage, Ancestral Call, Brutality, Empower, Fire Penetratio
 
 ## 2. Dex
 
-O que cada uma faz entra quando chegar a vez do grupo.
+Números de nível 1.
 
-| Nº | Suporte | Tags | Virou |
-|---|---|---|---|
-| 1 | Added Cold Damage | Gelo | |
-| 2 | Advanced Traps | Armadilha | |
-| 3 | Arrow Nova | Arco, Ataque, Projétil | |
-| 4 | Barrage Support | Arco, Ataque, Projétil | |
-| 5 | Blind | nenhuma | |
-| 6 | Chain | Encadear, Projétil | |
-| 7 | Chance to Poison | Caos | |
-| 8 | Cold Penetration | Gelo | |
-| 9 | Critical Strike Affliction | Crítico | |
-| 10 | Cull the Weak | Excepcional | |
-| 11 | Culling Strike | nenhuma | |
-| 12 | Enhance | Excepcional | |
-| 13 | Faster Attacks | Ataque | |
-| 14 | Faster Projectiles | Projétil | |
-| 15 | Focused Ballista | Projétil, Totem | |
-| 16 | Fork | Projétil | |
-| 17 | Greater Chain | Excepcional, Encadear, Projétil | **Descartada**: sem versões Greater (Carlos) |
-| 18 | Greater Fork | Excepcional, Projétil | **Descartada**: sem versões Greater (Carlos) |
-| 19 | Greater Multiple Projectiles | Projétil | |
-| 20 | Greater Volley | Projétil | **Descartada**: sem versões Greater (Carlos) |
-| 21 | Hypothermia | Gelo | |
-| 22 | Ice Bite | Gelo | |
-| 23 | Lethal Dose | Excepcional, Caos | |
-| 24 | Mana Leech | nenhuma | |
-| 25 | Mark On Hit | Marca, Gatilho | |
-| 26 | Mirage Archer | Arco, Ataque, Duração | |
-| 27 | Multiple Projectiles | Projétil | |
-| 28 | Pacifism | Excepcional | |
-| 29 | Pierce | Projétil | |
-| 30 | Point Blank | Projétil, Ataque | |
-| 31 | Returning Projectiles | Projétil | |
-| 32 | Slower Projectiles | Projétil | |
-| 33 | Swift Affliction | Duração | |
-| 34 | Vicious Projectiles | Projétil, Ataque, Físico, Caos | |
-| 35 | Vile Toxins | nenhuma | |
-| 36 | Voidstorm | Excepcional, Ataque, Área, Duração, Arco | |
-| 37 | Volley | Projétil | |
-| 38 | Windburst | Ataque, Projétil, Gatilho, Área, Duração, Arco | |
-| 39 | Withering Touch | Caos, Físico, Ataque, Duração | |
+| Nº | Suporte | Tags | O que faz | Virou |
+|---|---|---|---|---|
+| 1 | Added Cold Damage | Gelo | Soma um valor fixo de dano de gelo ao golpe. | |
+| 2 | Advanced Traps | Armadilha | Armadilhas recarregam 50% mais rápido e são jogadas 15% mais rápido. | |
+| 3 | Arrow Nova | Arco, Ataque, Projétil | A flecha sobe e, onde cai, solta 4 flechas a mais em círculo, com 30% menos dano. Só arco. | |
+| 4 | Barrage Support | Arco, Ataque, Projétil | Os projéteis saem em rajada, um atrás do outro, com mais 4 e 50% menos dano. Arco e varinha. | |
+| 5 | Blind | nenhuma | 10% de chance de cegar: o inimigo cego erra mais. | |
+| 6 | Chain | Encadear, Projétil | O projétil pula para mais 2 inimigos, com 30% menos dano. | |
+| 7 | Chance to Poison | Caos | 40% de chance de envenenar e um pouco de dano de caos. | |
+| 8 | Cold Penetration | Gelo | O golpe ignora 20% da resistência a gelo. | |
+| 9 | Critical Strike Affliction | Crítico | Sangramento, veneno e queimadura causados por crítico ficam bem mais fortes. | |
+| 10 | Cull the Weak | Excepcional | Monstro comum ou mágico que ficar com menos de 30% da Vida morre na hora. | |
+| 11 | Culling Strike | nenhuma | Qualquer inimigo que ficar com menos de 10% da Vida morre na hora. | |
+| 12 | Enhance | Excepcional | Sobe a qualidade da habilidade ligada. No nível 1 ainda não faz nada. | |
+| 13 | Faster Attacks | Ataque | 20% de velocidade de ataque. | |
+| 14 | Faster Projectiles | Projétil | Projéteis 50% mais rápidos e com 20% de dano. | |
+| 15 | Focused Ballista | Projétil, Totem | As balistas só atiram quando você atira, 25% mais rápido. | |
+| 16 | Fork | Projétil | O projétil se divide em dois no primeiro inimigo, com 10% menos dano. | |
+| 17 | Greater Chain | Excepcional, Encadear, Projétil | Versão melhorada. | **Descartada**: sem versões Greater (Carlos) |
+| 18 | Greater Fork | Excepcional, Projétil | Versão melhorada. | **Descartada**: sem versões Greater (Carlos) |
+| 19 | Greater Multiple Projectiles | Projétil | Mais 4 projéteis, com 35% menos dano. | |
+| 20 | Greater Volley | Projétil | Versão melhorada. | **Descartada**: sem versões Greater (Carlos) |
+| 21 | Hypothermia | Gelo | 20% mais dano em inimigo resfriado, e 20% de chance de congelar quem já está resfriado. | |
+| 22 | Ice Bite | Gelo | 15% de chance de congelar. Matar congelado pode dar carga de frenesi, e cada carga soma dano de gelo. | |
+| 23 | Lethal Dose | Excepcional, Caos | Aplica 3 venenos de uma vez em quem não está envenenado, cada um 40% mais fraco. | |
+| 24 | Mana Leech | nenhuma | Rouba 2% do dano como Mana. | |
+| 25 | Mark On Hit | Marca, Gatilho | Acertar um raro ou único aplica a sua marca sozinha, 30% mais fraca. | |
+| 26 | Mirage Archer | Arco, Ataque, Duração | Ao acertar, aparece por 4 s uma miragem que atira por você, com 40% menos dano e bem mais devagar. Só arco. | |
+| 27 | Multiple Projectiles | Projétil | Mais 2 projéteis, com 15% menos dano. | |
+| 28 | Pacifism | Excepcional | Os golpes não matam, e podem fazer o inimigo fugir. | |
+| 29 | Pierce | Projétil | O projétil atravessa 2 inimigos. | |
+| 30 | Point Blank | Projétil, Ataque | O projétil bate mais forte de perto e mais fraco de longe. | |
+| 31 | Returning Projectiles | Projétil | O projétil volta para você e acerta de novo na volta, com 70% menos dano. | |
+| 32 | Slower Projectiles | Projétil | Projéteis 20% mais lentos e com 10% mais dano. | |
+| 33 | Swift Affliction | Duração | 25% mais dano com o tempo, durando 25% menos. | |
+| 34 | Vicious Projectiles | Projétil, Ataque, Físico, Caos | 30% mais dano físico de projétil, com 10% menos velocidade de ataque. | |
+| 35 | Vile Toxins | nenhuma | Veneno 10% mais forte, e cada veneno no alvo faz o golpe dar 5% mais dano, até 5. | |
+| 36 | Voidstorm | Excepcional, Ataque, Área, Duração, Arco | Tiros que caem do céu também criam uma tempestade do vazio. | |
+| 37 | Volley | Projétil | Mais 2 projéteis saindo lado a lado, com 12% menos dano. | |
+| 38 | Windburst | Ataque, Projétil, Gatilho, Área, Duração, Arco | Depois de andar 10 metros, o próximo acerto solta uma rajada de vento. | |
+| 39 | Withering Touch | Caos, Físico, Ataque, Duração | Ganha 10% do dano físico como caos, e 25% de chance de fazer definhar (o alvo recebe mais dano de caos). | |
 
 Awakened: Added Cold Damage, Arrow Nova, Chain, Cold Penetration, Enhance, Fork, Greater Multiple Projectiles, Swift Affliction, Vicious Projectiles.
 
@@ -206,7 +206,7 @@ Números de nível 1.
 | 8 | Momentum | Ataque, Duração | Atacar parado acumula até 3 pilhas de 15% de velocidade de ataque. Ao andar, elas viram velocidade de movimento. | **Descartada** |
 | 9 | Multistrike | Ataque, Corpo a corpo | O golpe se repete mais 2 vezes em inimigos aleatórios: 35% mais velocidade, 30% menos dano, e as repetições ganham 22% e 44%. | **Passiva** (Carlos, gosta dela), sem mudar número. Descrição: *Seus ataques corpo a corpo se repetem mais 2 vezes em inimigos próximos. Você ataca 35% mais rápido e dá 30% menos dano. As repetições dão 22% e 44% mais dano* |
 | 10 | Rupture | Ataque, Físico, Crítico | Crítico que faz sangrar também rompe: o sangramento dói 20% mais e corre 25% mais rápido. | **Descartada** |
-| 11 | Sadism | nenhuma | Efeitos de dano com o tempo correm 60% mais rápido, mas duram 70% menos. | |
+| 11 | Sadism | nenhuma | Efeitos de dano com o tempo correm 60% mais rápido, mas duram 70% menos. | **Descartada** |
 
 Awakened: Multistrike.
 
