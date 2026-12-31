@@ -1,0 +1,145 @@
+# 5. Drops, itens e moedas
+
+**[DECIDIDO]** Os itens e o funcionamento vêm praticamente todos do PoE. O Carlos ajusta os valores depois, e os nomes ficam em português.
+
+## Quantos itens cada monstro solta
+
+**[DECIDIDO]** Cada modificador do monstro soma +1 no mínimo e +1 no máximo:
+
+| Monstro | Modificadores | Itens |
+|---|---:|---:|
+| Normal | 0 | 0 a 5 |
+| Mágico | 1 | 1 a 6 |
+| Raro | 2 | 2 a 7 |
+| Raro | 3 | 3 a 8 |
+| Raro | 4 | 4 a 9 |
+| Único | — | drops exclusivos, definir depois |
+
+**[DECIDIDO]** A faixa base sobe com a fase: 0–5 na fase 1, 0–6 na 10, 0–7 na 20, 0–8 na 30 e 1–9 na 40.
+
+**[DECIDIDO]** O começo é **seco**, como o início do PoE 1. Cada quantidade tem um peso, e o peso muda com a fase.
+
+**[TESTE]**
+- Comum na fase 1: só 1% solta alguma coisa.
+- Mágico e raro: peso puxando para o mínimo da faixa.
+- Boss: sempre solta, de 1 a 3.
+
+**[PENDENTE]** Na fase 40 o mínimo vira 1, e todo comum soltaria item. Sugestão: o comum continua podendo soltar zero.
+
+## Quantidade e raridade
+
+Vêm dos implícitos da pedra e de itens como o Anel de Ouro. Não mexem no XP.
+
+**Quantidade** **[DECIDIDO]**
+- Aumenta o mínimo e o máximo da faixa.
+- Número quebrado **sempre arredonda para baixo**: 2,2 é 2, e 2,9 também é 2.
+- Exemplo: 0–5 com +20% vira 0–6; com +50%, 0–7; com +100%, 0–10.
+- **[PENDENTE]** Se também aumenta a chance de o comum soltar algo. Sem isso, quase não se sente nos comuns.
+
+**Raridade** **[DECIDIDO]**
+- Sobe só o mínimo da faixa, e favorece números altos. Mínimo 0 continua 0.
+- Sobe o nível do item, o tier da pedra e o nível da moeda: cada 100% garante +1, e o resto é chance. 110% = +1 certo e 10% de outro. Nunca passa do nível do monstro nem do tier da fase.
+- Sobe a cor: cada 10% dá 0,5% de chance. Normal → Mágico → Raro → Único, um degrau por vez. Único não sobe.
+
+## O que cai
+
+**[DECIDIDO]**
+
+| Categoria | Chance |
+|---|---:|
+| Equipamento | 40% |
+| Moeda | 25% |
+| Suporte | 20% |
+| Pedra | 15% |
+
+Dentro de cada categoria a chance é igual, a não ser quando houver peso definido.
+
+## Ordem do sorteio
+
+1. quantos caem
+2. categoria
+3. tipo
+4. nível do item
+5. promoção do nível
+6. base
+7. raridade
+8. promoção da raridade
+9. afixos
+
+**[TESTE]** O registro original punha os afixos antes da promoção da raridade. Foi invertido, porque um item promovido ficaria sem afixos.
+
+## Equipamentos
+
+**[DECIDIDO]** 10 espaços: mão 1, mão 2, cabeça, corpo, luvas, pernas, anel 1, anel 2, cinto e amuleto.
+
+- **Armas:** 8 tipos × 5 bases = 40. No lugar de arcos, armas a laser ou de disparo comum. Sabres com a mesma lógica.
+- **Armaduras:** 4 espaços × 6 famílias × 5 bases = 120.
+- **Cada base tem:** nível mínimo, dano, velocidade, crítico ou defesa (quando se aplica) e um implícito próprio.
+- **Raro:** até 2 prefixos e 2 sufixos.
+- O nível para usar é diferente do nível do item. O nível do item decide **quais afixos** podem vir. Um afixo pode aumentar o nível exigido.
+- Mágico ou acima cai sem identificar.
+
+### Faixas até o nível 100
+
+O Carlos pediu para esticar até o 100. **[TESTE]** O Claude dobrou os números originais:
+
+| Base | Nível para usar | Nível do item |
+|---|---:|---:|
+| 1 | 1 | 1–20 |
+| 2 | 11 | 1–30 |
+| 3 | 31 | 21–60 |
+| 4 | 51 | 41–80 |
+| 5 | 71 | 61–100 |
+
+- **Armas e armaduras:** bases antigas perdem peso e podem sair.
+- **Anéis, amuletos e cintos:** bases antigas **nunca saem**, porque o implícito continua valendo.
+
+### Anéis
+
+| Base | Implícito |
+|---|---|
+| Iron Ring | dano físico em ataques |
+| Coral Ring | Vida máxima |
+| Paua Ring | Mana máxima |
+| Sapphire Ring | resistência a frio |
+| Topaz Ring | resistência a raio |
+| Ruby Ring | resistência a fogo |
+| Two-Stone Ring | duas resistências elementais |
+| Prismatic Ring | todas as resistências elementais |
+| Amethyst Ring | resistência a caos |
+| Diamond Ring | chance de crítico |
+| Moonstone Ring | velocidade de conjuração (confirmar) |
+| Gold Ring | raridade de itens |
+| **Organic Ring** | **resistência física** (criado pelo Carlos) |
+
+- **[PENDENTE]** Moonstone: no PoE 1, pelo que o Claude sabe, dá Escudo. Hoje nenhum anel dá Escudo.
+
+### Amuletos e cintos
+
+- Mesma lógica dos anéis. Amuleto também pode ter resistência física.
+- **[DECIDIDO]** Fora da lista: Jet Amulet e Pearlescent Amulet.
+- **[PENDENTE]** Lista de amuletos e de cintos.
+
+## Moedas
+
+**[DECIDIDO]** São as básicas do PoE com outros nomes. A ordem de peso é do Carlos: Vírus é intermediária, e Núcleo Puro fica logo abaixo. A Ficha da Sorte (Orb of Chance) foi retirada.
+
+Vai ter mais moedas depois: com peso, a chance das outras cai sozinha.
+
+| Moeda | No PoE | O que faz | Peso | Chance |
+|---|---|---|---:|---:|
+| Faísca | Transmutation | Normal vira Mágico | 100 | 25,1% |
+| Reinício | Alteration | troca os afixos do Mágico | 80 | 20,1% |
+| Módulo Extra | Augmentation | +1 afixo no Mágico | 55,5 | 13,9% |
+| Upgrade | Regal | Mágico vira Raro, +1 afixo | 34,3 | 8,6% |
+| Sobrecarga | Alchemy | Normal vira Raro | 28 | 7,0% |
+| Formatação | Scouring | volta a Normal | 26 | 6,5% |
+| Curto-Circuito | Chaos | troca os afixos do Raro | 24 | 6,0% |
+| Vírus | Vaal | muda de forma imprevisível e trava o item | 21 | 5,3% |
+| Núcleo Puro | Exalted | +1 afixo no Raro | 18,1 | 4,5% |
+| Apagador | Annulment | tira 1 afixo ao acaso | 8 | 2,0% |
+| Calibrador | Divine | sorteia de novo os valores | 4 | 1,0% |
+
+- Os pesos 100, 55,5, 34,3 e 18,1 são do Carlos. Os outros são **[TESTE]**.
+- Nível em que começa a cair **[TESTE]**: Faísca 1, Módulo Extra 10, Upgrade 40, Núcleo Puro 60. As outras: **[PENDENTE]**.
+- **Continue** é uma moeda especial, à parte.
