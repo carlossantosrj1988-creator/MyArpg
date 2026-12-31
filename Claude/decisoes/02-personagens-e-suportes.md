@@ -64,6 +64,7 @@
   - uma pode **exigir** a anterior, como no PoE;
   - **todo personagem tem 4 pontos no total**. Com 6, duas ficam de fora: escolha simples e direta ao foco;
   - são pontos próprios, separados dos pontos da árvore.
+  - o **ponto de partida** pode ficar em qualquer lado do círculo. Quem escolhe é o Claude, ao criar cada personagem, conforme a pintura dele (`start` em `src/config/ascendancies.js`).
 - **[TESTE]** Errante com 6: um caminho de três em fila (1 → 2 → 3) e um que se divide (4 → 5 ou 6). Os 4 pontos já vêm livres, e remover custa 1 Desfazer.
 - **[PENDENTE]** O efeito de cada uma das 6 do Errante e como se ganham os 4 pontos.
 - **[DECIDIDO]** A árvore precisa ter **espaço livre** em volta das médias para essa iluminação caber.
