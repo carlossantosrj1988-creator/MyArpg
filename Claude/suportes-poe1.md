@@ -7,6 +7,7 @@ Pedido do Carlos (0.20): ver as suportes do PoE 1 **uma por uma**, começando pe
 - Fonte dos dados: Path of Building Community 2.69.1 (`src/Data/Gems.lua` e `src/Data/Skills/sup_*.lua`).
 - Coluna **Virou**: cada uma vai para uma de três caixas: **passiva**, **suporte** ou **descartada**. Na ordem da lista. Nesta etapa só se separa e já se ajusta o número (nerf ou buff). Constelação e divisão entre pequenas e médias ficam para depois.
 - As de Força são para **corpo a corpo** no nosso jogo, mesmo que no PoE sirvam para outros golpes. Não vão para o Titã.
+- Coluna **Tags**: as do PoE, traduzidas. Servem para saber em qual habilidade a **suporte** encaixa. Se virar **passiva**, a tag não manda: vale o que a descrição da passiva disser.
 - As versões **Awakened** são a mesma suporte mais forte, então ficam só listadas.
 
 | Grupo | Suportes | Awakened | Situação |
@@ -20,54 +21,54 @@ Pedido do Carlos (0.20): ver as suportes do PoE 1 **uma por uma**, começando pe
 
 ## 1. For
 
-| Nº | Suporte | O que faz | Virou |
-|---|---|---|---|
-| 1 | Added Fire Damage | Ganha 25% do dano físico como fogo extra. | **Passiva**, com **15%** (nerf do Carlos). Corpo a corpo |
-| 2 | Ancestral Call | O golpe acerta 2 alvos a mais ao mesmo tempo, com 19% menos dano neles. | **Suporte**, sem mudar número |
-| 3 | Arrogance | Auras 10% mais fortes, mas reservam Vida no lugar de Mana. | |
-| 4 | Behead | Mais alcance e 30% mais dano em inimigo com pouca Vida. Ao matar um raro, rouba um modificador dele por 20 s. | |
-| 5 | Bloodlust | 25% mais dano físico corpo a corpo em quem sangra, mas o golpe não causa sangramento. | |
-| 6 | Bloodthirst | Com pouca Vida, ganha dano físico igual a 2% da Vida máxima. | |
-| 7 | Brutality | 25% mais dano físico, mas não causa dano elemental nem de caos. | |
-| 8 | Chance to Bleed | 25% de chance de sangrar e sangramento 10% mais forte. | |
-| 9 | Controlled Blaze | 10% de chance de incendiar. Quanto mais você incendeia, mais forte a queimadura e mais fraco o golpe. | |
-| 10 | Corrupting Cry | Gritos de guerra aplicam sangue corrompido, que dá dano com o tempo. O grito custa Vida. | |
-| 11 | Damage on Full Life | 20% mais dano com a Vida cheia. | |
-| 12 | Earthbreaker | Um totem ancestral dá a pancada no chão por você. | |
-| 13 | Empower | Sobe o nível da habilidade ligada a ele. No nível 1 ainda não faz nada. | |
-| 14 | Endurance Charge on Melee Stun | Atordoar dá uma carga de tolerância, e cada carga dá 4% mais dano. | |
-| 15 | Eternal Blessing | A aura não reserva nada, mas desliga as outras auras de Mana. | |
-| 16 | Fire Penetration | O golpe ignora 20% da resistência a fogo. | |
-| 17 | Fist of War | A cada 2,5 s, a próxima pancada no chão dá 70% mais dano numa área 40% maior. | |
-| 18 | Fortify | Acertar corpo a corpo dá Fortificação (menos dano recebido) e 10% mais dano. | |
-| 19 | Iron Grip | O bônus de dano da Força também vale para projéteis. | |
-| 20 | Iron Will | O bônus de dano da Força também vale para magias. | |
-| 21 | Item Quantity | Inimigos mortos soltam 17% mais itens. | |
-| 22 | Knockback | 25% de chance de empurrar o inimigo, 50% mais longe. | |
-| 23 | Less Duration | A habilidade dura 40% menos e dá 10% mais dano. | |
-| 24 | Life Gain on Hit | Cada alvo acertado devolve 6 de Vida. | |
-| 25 | Life Leech | Rouba 2% do dano como Vida. | |
-| 26 | Lifetap | A habilidade custa Vida. Depois de gastar um pouco, dá 10% mais dano por 4 s. | |
-| 27 | Maim | 30% de chance de mutilar: o alvo fica lento e recebe 10% mais dano físico. 10% mais dano físico. | |
-| 28 | Melee Physical Damage | 30% mais dano físico corpo a corpo, com 10% menos velocidade de ataque. | |
-| 29 | Melee Splash | O golpe se espalha em volta do alvo, com 40% menos dano nos vizinhos. | |
-| 30 | More Duration | A habilidade dura 30% mais. | |
-| 31 | Overexertion | Ataques fortalecidos por grito dão 10% mais dano, e mais ainda com vários gritos juntos. | |
-| 32 | Pulverise | 35% mais dano em área corpo a corpo e área 25% maior, com 15% menos velocidade de ataque. | |
-| 33 | Rage | Acertar dá 3 de Fúria. Com 10 ou mais, 10% de velocidade de ataque. | |
-| 34 | Ruthless | O terceiro golpe seguido dá 70% mais dano e atordoa por mais tempo. | |
-| 35 | Shockwave | Acertar com maça ou cajado solta uma onda de choque em volta. | |
-| 36 | Stun | Inimigos são atordoados 30% mais fácil. | |
-| 37 | Trauma | Cada golpe acumula Trauma: mais dano físico por pilha, mas você também se machuca. Só machado, maça e cajado. | |
-| 38 | Urgent Orders | Gritos de guerra 50% mais rápidos. | |
-| 39 | Volatility | O dano mínimo cai 50% e o máximo sobe 30%: tudo ou nada. | |
-| 40 | Bonespire | O grito levanta espinhos de osso em volta. Acertar neles com uma pancada no chão faz explodir e sangrar. | |
-| 41 | Crystalfall | A pancada no chão faz um cristal gigante cair em cima do alvo. | |
-| 42 | Fissure | A pancada no chão abre várias fissuras que correm para fora causando dano. Só machado, maça e cajado. | |
-| 43 | Greater Ancestral Call | O golpe acerta 3 alvos a mais, buscando mais longe. | |
-| 44 | Overheat | Gasta a Fortificação para deixar queimadura, sangramento e outros efeitos mais fortes. | |
-| 45 | Pyre | Acertar quem está queimando tem 50% de chance de levantar pilares de chama, que cobrem de cinzas. | |
-| 46 | Void Shockwave | Onda de choque em que alguns dos atingidos soltam outra onda. Aceita machado também. | |
+| Nº | Suporte | Tags | O que faz | Virou |
+|---|---|---|---|---|
+| 1 | Added Fire Damage | Fogo, Físico | Ganha 25% do dano físico como fogo extra. | **Passiva**, com **15%** (nerf do Carlos). Corpo a corpo |
+| 2 | Ancestral Call | Corpo a corpo, Ataque, Golpe direto | O golpe acerta 2 alvos a mais ao mesmo tempo, com 19% menos dano neles. | **Suporte**, sem mudar número |
+| 3 | Arrogance | Aura | Auras 10% mais fortes, mas reservam Vida no lugar de Mana. | |
+| 4 | Behead | Corpo a corpo, Ataque, Golpe direto | Mais alcance e 30% mais dano em inimigo com pouca Vida. Ao matar um raro, rouba um modificador dele por 20 s. | |
+| 5 | Bloodlust | Ataque, Físico, Corpo a corpo | 25% mais dano físico corpo a corpo em quem sangra, mas o golpe não causa sangramento. | |
+| 6 | Bloodthirst | Ataque, Físico | Com pouca Vida, ganha dano físico igual a 2% da Vida máxima. | |
+| 7 | Brutality | Físico | 25% mais dano físico, mas não causa dano elemental nem de caos. | |
+| 8 | Chance to Bleed | Ataque, Físico | 25% de chance de sangrar e sangramento 10% mais forte. | |
+| 9 | Controlled Blaze | Fogo, Corpo a corpo, Ataque | 10% de chance de incendiar. Quanto mais você incendeia, mais forte a queimadura e mais fraco o golpe. | |
+| 10 | Corrupting Cry | Área, Físico, Grito, Duração | Gritos de guerra aplicam sangue corrompido, que dá dano com o tempo. O grito custa Vida. | |
+| 11 | Damage on Full Life | Ataque | 20% mais dano com a Vida cheia. | |
+| 12 | Earthbreaker | Ataque, Corpo a corpo, Pancada no chão, Área, Totem | Um totem ancestral dá a pancada no chão por você. | |
+| 13 | Empower | Excepcional | Sobe o nível da habilidade ligada a ele. No nível 1 ainda não faz nada. | |
+| 14 | Endurance Charge on Melee Stun | Corpo a corpo, Ataque | Atordoar dá uma carga de tolerância, e cada carga dá 4% mais dano. | |
+| 15 | Eternal Blessing | Aura, Bênção | A aura não reserva nada, mas desliga as outras auras de Mana. | |
+| 16 | Fire Penetration | Fogo | O golpe ignora 20% da resistência a fogo. | |
+| 17 | Fist of War | Pancada no chão, Ataque, Corpo a corpo, Área | A cada 2,5 s, a próxima pancada no chão dá 70% mais dano numa área 40% maior. | |
+| 18 | Fortify | Ataque, Corpo a corpo | Acertar corpo a corpo dá Fortificação (menos dano recebido) e 10% mais dano. | |
+| 19 | Iron Grip | Projétil, Físico | O bônus de dano da Força também vale para projéteis. | |
+| 20 | Iron Will | Magia | O bônus de dano da Força também vale para magias. | |
+| 21 | Item Quantity | nenhuma | Inimigos mortos soltam 17% mais itens. | |
+| 22 | Knockback | nenhuma | 25% de chance de empurrar o inimigo, 50% mais longe. | |
+| 23 | Less Duration | Duração | A habilidade dura 40% menos e dá 10% mais dano. | |
+| 24 | Life Gain on Hit | Ataque | Cada alvo acertado devolve 6 de Vida. | |
+| 25 | Life Leech | nenhuma | Rouba 2% do dano como Vida. | |
+| 26 | Lifetap | Duração | A habilidade custa Vida. Depois de gastar um pouco, dá 10% mais dano por 4 s. | |
+| 27 | Maim | Ataque, Físico | 30% de chance de mutilar: o alvo fica lento e recebe 10% mais dano físico. 10% mais dano físico. | |
+| 28 | Melee Physical Damage | Corpo a corpo, Físico, Ataque | 30% mais dano físico corpo a corpo, com 10% menos velocidade de ataque. | |
+| 29 | Melee Splash | Corpo a corpo, Ataque, Golpe direto, Área | O golpe se espalha em volta do alvo, com 40% menos dano nos vizinhos. | |
+| 30 | More Duration | Duração | A habilidade dura 30% mais. | |
+| 31 | Overexertion | Grito, Corpo a corpo, Ataque | Ataques fortalecidos por grito dão 10% mais dano, e mais ainda com vários gritos juntos. | |
+| 32 | Pulverise | Área, Corpo a corpo, Ataque | 35% mais dano em área corpo a corpo e área 25% maior, com 15% menos velocidade de ataque. | |
+| 33 | Rage | Corpo a corpo, Ataque | Acertar dá 3 de Fúria. Com 10 ou mais, 10% de velocidade de ataque. | |
+| 34 | Ruthless | Pancada no chão, Corpo a corpo, Ataque, Golpe direto | O terceiro golpe seguido dá 70% mais dano e atordoa por mais tempo. | |
+| 35 | Shockwave | Corpo a corpo, Ataque, Área | Acertar com maça ou cajado solta uma onda de choque em volta. | |
+| 36 | Stun | nenhuma | Inimigos são atordoados 30% mais fácil. | |
+| 37 | Trauma | Físico, Corpo a corpo, Ataque, Golpe direto, Duração | Cada golpe acumula Trauma: mais dano físico por pilha, mas você também se machuca. Só machado, maça e cajado. | |
+| 38 | Urgent Orders | Grito | Gritos de guerra 50% mais rápidos. | |
+| 39 | Volatility | Ataque | O dano mínimo cai 50% e o máximo sobe 30%: tudo ou nada. | |
+| 40 | Bonespire | Excepcional, Grito, Ataque, Área, Físico, Gatilho, Corpo a corpo | O grito levanta espinhos de osso em volta. Acertar neles com uma pancada no chão faz explodir e sangrar. | |
+| 41 | Crystalfall | Excepcional, Ataque, Pancada no chão, Área, Corpo a corpo | A pancada no chão faz um cristal gigante cair em cima do alvo. | |
+| 42 | Fissure | Excepcional, Ataque, Área, Corpo a corpo, Pancada no chão, Fogo, Gatilho | A pancada no chão abre várias fissuras que correm para fora causando dano. Só machado, maça e cajado. | |
+| 43 | Greater Ancestral Call | Excepcional, Corpo a corpo, Ataque, Golpe direto | O golpe acerta 3 alvos a mais, buscando mais longe. | |
+| 44 | Overheat | Excepcional, Corpo a corpo, Ataque | Gasta a Fortificação para deixar queimadura, sangramento e outros efeitos mais fortes. | |
+| 45 | Pyre | Excepcional, Corpo a corpo, Ataque, Fogo, Área, Gatilho | Acertar quem está queimando tem 50% de chance de levantar pilares de chama, que cobrem de cinzas. | |
+| 46 | Void Shockwave | Excepcional, Corpo a corpo, Ataque, Área | Onda de choque em que alguns dos atingidos soltam outra onda. Aceita machado também. | |
 
 Da 40 em diante são as **excepcionais**, raras no PoE. A 13 (Empower) também é.
 
@@ -77,47 +78,47 @@ Awakened: Added Fire Damage, Ancestral Call, Brutality, Empower, Fire Penetratio
 
 O que cada uma faz entra quando chegar a vez do grupo.
 
-| Nº | Suporte | Virou |
-|---|---|---|
-| 1 | Added Cold Damage | |
-| 2 | Advanced Traps | |
-| 3 | Arrow Nova | |
-| 4 | Barrage Support | |
-| 5 | Blind | |
-| 6 | Chain | |
-| 7 | Chance to Poison | |
-| 8 | Cold Penetration | |
-| 9 | Critical Strike Affliction | |
-| 10 | Cull the Weak | |
-| 11 | Culling Strike | |
-| 12 | Enhance | |
-| 13 | Faster Attacks | |
-| 14 | Faster Projectiles | |
-| 15 | Focused Ballista | |
-| 16 | Fork | |
-| 17 | Greater Chain | |
-| 18 | Greater Fork | |
-| 19 | Greater Multiple Projectiles | |
-| 20 | Greater Volley | |
-| 21 | Hypothermia | |
-| 22 | Ice Bite | |
-| 23 | Lethal Dose | |
-| 24 | Mana Leech | |
-| 25 | Mark On Hit | |
-| 26 | Mirage Archer | |
-| 27 | Multiple Projectiles | |
-| 28 | Pacifism | |
-| 29 | Pierce | |
-| 30 | Point Blank | |
-| 31 | Returning Projectiles | |
-| 32 | Slower Projectiles | |
-| 33 | Swift Affliction | |
-| 34 | Vicious Projectiles | |
-| 35 | Vile Toxins | |
-| 36 | Voidstorm | |
-| 37 | Volley | |
-| 38 | Windburst | |
-| 39 | Withering Touch | |
+| Nº | Suporte | Tags | Virou |
+|---|---|---|---|
+| 1 | Added Cold Damage | Gelo | |
+| 2 | Advanced Traps | Armadilha | |
+| 3 | Arrow Nova | Arco, Ataque, Projétil | |
+| 4 | Barrage Support | Arco, Ataque, Projétil | |
+| 5 | Blind | nenhuma | |
+| 6 | Chain | Encadear, Projétil | |
+| 7 | Chance to Poison | Caos | |
+| 8 | Cold Penetration | Gelo | |
+| 9 | Critical Strike Affliction | Crítico | |
+| 10 | Cull the Weak | Excepcional | |
+| 11 | Culling Strike | nenhuma | |
+| 12 | Enhance | Excepcional | |
+| 13 | Faster Attacks | Ataque | |
+| 14 | Faster Projectiles | Projétil | |
+| 15 | Focused Ballista | Projétil, Totem | |
+| 16 | Fork | Projétil | |
+| 17 | Greater Chain | Excepcional, Encadear, Projétil | |
+| 18 | Greater Fork | Excepcional, Projétil | |
+| 19 | Greater Multiple Projectiles | Projétil | |
+| 20 | Greater Volley | Projétil | |
+| 21 | Hypothermia | Gelo | |
+| 22 | Ice Bite | Gelo | |
+| 23 | Lethal Dose | Excepcional, Caos | |
+| 24 | Mana Leech | nenhuma | |
+| 25 | Mark On Hit | Marca, Gatilho | |
+| 26 | Mirage Archer | Arco, Ataque, Duração | |
+| 27 | Multiple Projectiles | Projétil | |
+| 28 | Pacifism | Excepcional | |
+| 29 | Pierce | Projétil | |
+| 30 | Point Blank | Projétil, Ataque | |
+| 31 | Returning Projectiles | Projétil | |
+| 32 | Slower Projectiles | Projétil | |
+| 33 | Swift Affliction | Duração | |
+| 34 | Vicious Projectiles | Projétil, Ataque, Físico, Caos | |
+| 35 | Vile Toxins | nenhuma | |
+| 36 | Voidstorm | Excepcional, Ataque, Área, Duração, Arco | |
+| 37 | Volley | Projétil | |
+| 38 | Windburst | Ataque, Projétil, Gatilho, Área, Duração, Arco | |
+| 39 | Withering Touch | Caos, Físico, Ataque, Duração | |
 
 Awakened: Added Cold Damage, Arrow Nova, Chain, Cold Penetration, Enhance, Fork, Greater Multiple Projectiles, Swift Affliction, Vicious Projectiles.
 
@@ -125,66 +126,66 @@ Awakened: Added Cold Damage, Arrow Nova, Chain, Cold Penetration, Enhance, Fork,
 
 O que cada uma faz entra quando chegar a vez do grupo.
 
-| Nº | Suporte | Virou |
-|---|---|---|
-| 1 | Added Chaos Damage | |
-| 2 | Added Lightning Damage | |
-| 3 | Arcane Surge | |
-| 4 | Archmage | |
-| 5 | Blasphemy | |
-| 6 | Communion | |
-| 7 | Concentrated Effect | |
-| 8 | Congregation | |
-| 9 | Controlled Destruction | |
-| 10 | Coursing Current | |
-| 11 | Cursed Ground | |
-| 12 | Efficacy | |
-| 13 | Eldritch Blasphemy | |
-| 14 | Elemental Focus | |
-| 15 | Elemental Penetration | |
-| 16 | Elemental Proliferation | |
-| 17 | Energy Leech | |
-| 18 | Enlighten | |
-| 19 | Faster Casting | |
-| 20 | Feeding Frenzy | |
-| 21 | Fresh Meat | |
-| 22 | Frigid Bond | |
-| 23 | Frostmage | |
-| 24 | Greater Kinetic Instability | |
-| 25 | Greater Spell Cascade | |
-| 26 | Greater Spell Echo | |
-| 27 | Greater Unleash | |
-| 28 | Hex Bloom | |
-| 29 | Hexpass | |
-| 30 | Hextoad | |
-| 31 | Hextouch | |
-| 32 | Hiveborn | |
-| 33 | Impending Doom | |
-| 34 | Increased Area of Effect | |
-| 35 | Increased Critical Damage | |
-| 36 | Increased Critical Strikes | |
-| 37 | Innervate | |
-| 38 | Intensify | |
-| 39 | Invert the Rules | |
-| 40 | Item Rarity | |
-| 41 | Kinetic Instability | |
-| 42 | Lightning Penetration | |
-| 43 | Living Lightning | |
-| 44 | Meat Shield | |
-| 45 | Minion Damage | |
-| 46 | Minion Life | |
-| 47 | Minion Speed | |
-| 48 | Overcharge | |
-| 49 | Overloaded Intensity | |
-| 50 | Power Charge On Critical | |
-| 51 | Predator | |
-| 52 | Sacred Wisps | |
-| 53 | Sacrifice | |
-| 54 | Spell Cascade | |
-| 55 | Spell Echo | |
-| 56 | Summon Phantasm | |
-| 57 | Swiftbrand | |
-| 58 | Unleash | |
+| Nº | Suporte | Tags | Virou |
+|---|---|---|---|
+| 1 | Added Chaos Damage | Caos | |
+| 2 | Added Lightning Damage | Raio | |
+| 3 | Arcane Surge | Arcano, Magia, Duração | |
+| 4 | Archmage | Raio, Arcano, Magia | |
+| 5 | Blasphemy | Maldição, Aura | |
+| 6 | Communion | Excepcional, Magia, Invocação, Físico | |
+| 7 | Concentrated Effect | Área | |
+| 8 | Congregation | Excepcional, Invocação | |
+| 9 | Controlled Destruction | Magia, Crítico | |
+| 10 | Coursing Current | Excepcional, Gelo, Raio | |
+| 11 | Cursed Ground | Área, Duração, Maldição | |
+| 12 | Efficacy | Duração | |
+| 13 | Eldritch Blasphemy | Excepcional, Maldição, Aura | |
+| 14 | Elemental Focus | nenhuma | |
+| 15 | Elemental Penetration | nenhuma | |
+| 16 | Elemental Proliferation | Gelo, Fogo, Raio, Área | |
+| 17 | Energy Leech | nenhuma | |
+| 18 | Enlighten | Excepcional | |
+| 19 | Faster Casting | Magia | |
+| 20 | Feeding Frenzy | Invocação, Duração | |
+| 21 | Fresh Meat | Crítico, Invocação | |
+| 22 | Frigid Bond | Gelo, Vínculo, Duração | |
+| 23 | Frostmage | Excepcional, Gelo, Arcano, Magia | |
+| 24 | Greater Kinetic Instability | Excepcional, Crítico, Área, Gatilho, Ataque, Duração | |
+| 25 | Greater Spell Cascade | Área, Magia, Excepcional | |
+| 26 | Greater Spell Echo | Excepcional, Magia, Área | |
+| 27 | Greater Unleash | Excepcional, Magia | |
+| 28 | Hex Bloom | Maldição | |
+| 29 | Hexpass | Excepcional, Maldição | |
+| 30 | Hextoad | Excepcional, Área, Duração, Maldição, Magia, Caos | |
+| 31 | Hextouch | Maldição, Gatilho | |
+| 32 | Hiveborn | Excepcional, Invocação, Gelo, Magia, Gatilho | |
+| 33 | Impending Doom | Maldição, Magia, Área, Caos, Gatilho | |
+| 34 | Increased Area of Effect | Área | |
+| 35 | Increased Critical Damage | Crítico | |
+| 36 | Increased Critical Strikes | Crítico | |
+| 37 | Innervate | Raio, Duração | |
+| 38 | Intensify | Área, Magia | |
+| 39 | Invert the Rules | Excepcional | |
+| 40 | Item Rarity | nenhuma | |
+| 41 | Kinetic Instability | Área, Gatilho, Ataque, Duração | |
+| 42 | Lightning Penetration | Raio | |
+| 43 | Living Lightning | Raio, Magia, Invocação, Duração, Gatilho | |
+| 44 | Meat Shield | Invocação | |
+| 45 | Minion Damage | Invocação | |
+| 46 | Minion Life | Invocação | |
+| 47 | Minion Speed | Movimento, Invocação | |
+| 48 | Overcharge | Raio | |
+| 49 | Overloaded Intensity | Excepcional, Magia, Crítico | |
+| 50 | Power Charge On Critical | Crítico | |
+| 51 | Predator | Invocação, Magia, Duração | |
+| 52 | Sacred Wisps | Ataque, Gatilho, Duração, Magia | |
+| 53 | Sacrifice | Caos, Magia | |
+| 54 | Spell Cascade | Área, Magia | |
+| 55 | Spell Echo | Magia | |
+| 56 | Summon Phantasm | Invocação | |
+| 57 | Swiftbrand | Selo | |
+| 58 | Unleash | Magia | |
 
 Awakened: Added Chaos Damage, Added Lightning Damage, Blasphemy, Controlled Destruction, Elemental Focus, Enlighten, Hextouch, Increased Area of Effect, Lightning Penetration, Minion Damage, Spell Cascade, Spell Echo, Unleash.
 
@@ -192,19 +193,19 @@ Awakened: Added Chaos Damage, Added Lightning Damage, Blasphemy, Controlled Dest
 
 O que cada uma faz entra quando chegar a vez do grupo.
 
-| Nº | Suporte | Virou |
-|---|---|---|
-| 1 | Additional Accuracy | |
-| 2 | Ballista Totem | |
-| 3 | Bloodsoaked Banner | |
-| 4 | Close Combat | |
-| 5 | Expert Retaliation | |
-| 6 | Greater Multistrike | |
-| 7 | Impale | |
-| 8 | Momentum | |
-| 9 | Multistrike | |
-| 10 | Rupture | |
-| 11 | Sadism | |
+| Nº | Suporte | Tags | Virou |
+|---|---|---|---|
+| 1 | Additional Accuracy | Ataque | |
+| 2 | Ballista Totem | Arco, Projétil, Totem | |
+| 3 | Bloodsoaked Banner | Excepcional, Físico, Duração | |
+| 4 | Close Combat | Corpo a corpo, Ataque, Duração | |
+| 5 | Expert Retaliation | Revide | |
+| 6 | Greater Multistrike | Excepcional, Ataque, Corpo a corpo | |
+| 7 | Impale | Ataque, Físico | |
+| 8 | Momentum | Ataque, Duração | |
+| 9 | Multistrike | Ataque, Corpo a corpo | |
+| 10 | Rupture | Ataque, Físico, Crítico | |
+| 11 | Sadism | nenhuma | |
 
 Awakened: Multistrike.
 
@@ -212,38 +213,38 @@ Awakened: Multistrike.
 
 O que cada uma faz entra quando chegar a vez do grupo.
 
-| Nº | Suporte | Virou |
-|---|---|---|
-| 1 | Annihilation | |
-| 2 | Blessed Call | |
-| 3 | Burning Damage | |
-| 4 | Cast on Melee Kill | |
-| 5 | Cast when Damage Taken | |
-| 6 | Cold to Fire | |
-| 7 | Combustion | |
-| 8 | Cruelty | |
-| 9 | Divine Blessing | |
-| 10 | Divine Sentinel | |
-| 11 | Elemental Army | |
-| 12 | Elemental Damage with Attacks | |
-| 13 | Excommunicate | |
-| 14 | Exemplar | |
-| 15 | Flamewood | |
-| 16 | Generosity | |
-| 17 | Guardian's Blessing | |
-| 18 | Hallow | |
-| 19 | Ignite Proliferation | |
-| 20 | Immolate | |
-| 21 | Infernal Legion | |
-| 22 | Inspiration | |
-| 23 | Multiple Totems | |
-| 24 | Physical to Lightning | |
-| 25 | Scornful Herald | |
-| 26 | Spell Totem | |
-| 27 | Spellblade | |
-| 28 | Transfusion | |
-| 29 | Vaal Sacrifice | |
-| 30 | Vaal Temptation | |
+| Nº | Suporte | Tags | Virou |
+|---|---|---|---|
+| 1 | Annihilation | Excepcional, Área | |
+| 2 | Blessed Call | Grito, Duração | |
+| 3 | Burning Damage | Fogo | |
+| 4 | Cast on Melee Kill | Corpo a corpo, Ataque, Magia, Gatilho | |
+| 5 | Cast when Damage Taken | Magia, Gatilho | |
+| 6 | Cold to Fire | Gelo, Fogo | |
+| 7 | Combustion | Fogo | |
+| 8 | Cruelty | Duração | |
+| 9 | Divine Blessing | Aura, Duração, Bênção | |
+| 10 | Divine Sentinel | Excepcional, Área, Invocação | |
+| 11 | Elemental Army | Invocação | |
+| 12 | Elemental Damage with Attacks | Ataque | |
+| 13 | Excommunicate | Raio, Fogo, Físico, Corpo a corpo, Ataque, Duração | |
+| 14 | Exemplar | Crítico, Invocação | |
+| 15 | Flamewood | Totem, Magia, Área, Fogo, Projétil, Gatilho | |
+| 16 | Generosity | Aura | |
+| 17 | Guardian's Blessing | Aura, Bênção, Invocação | |
+| 18 | Hallow | Físico, Fogo, Corpo a corpo, Ataque | |
+| 19 | Ignite Proliferation | Fogo, Área | |
+| 20 | Immolate | Fogo | |
+| 21 | Infernal Legion | Fogo, Área, Invocação | |
+| 22 | Inspiration | Crítico | |
+| 23 | Multiple Totems | Totem | |
+| 24 | Physical to Lightning | Raio, Físico | |
+| 25 | Scornful Herald | Excepcional, Crítico, Arauto | |
+| 26 | Spell Totem | Magia, Totem | |
+| 27 | Spellblade | Magia | |
+| 28 | Transfusion | Excepcional, Magia, Invocação | |
+| 29 | Vaal Sacrifice | Excepcional, Magia, Vaal | |
+| 30 | Vaal Temptation | Excepcional, Vaal | |
 
 Awakened: Burning Damage, Elemental Damage with Attacks, Generosity.
 
@@ -251,48 +252,48 @@ Awakened: Burning Damage, Elemental Damage with Attacks, Generosity.
 
 O que cada uma faz entra quando chegar a vez do grupo.
 
-| Nº | Suporte | Virou |
-|---|---|---|
-| 1 | Blastchain Mine | |
-| 2 | Block Chance Reduction | |
-| 3 | Bonechill | |
-| 4 | Cast On Critical Strike | |
-| 5 | Cast on Death | |
-| 6 | Cast on Ward Break | |
-| 7 | Cast when Stunned | |
-| 8 | Cast while Channelling | |
-| 9 | Chance to Flee | |
-| 10 | Charged Mines | |
-| 11 | Charged Traps | |
-| 12 | Cluster Traps | |
-| 13 | Companionship | |
-| 14 | Cooldown Recovery | |
-| 15 | Deadly Ailments | |
-| 16 | Decay | |
-| 17 | Devour | |
-| 18 | Focused Channelling | |
-| 19 | Foulgrasp | |
-| 20 | Gluttony | |
-| 21 | Greater Devour | |
-| 22 | High-Impact Mine | |
-| 23 | Infused Channelling | |
-| 24 | Invention | |
-| 25 | Locus Mine | |
-| 26 | Machinations | |
-| 27 | Manaforged Arrows | |
-| 28 | Minefield | |
-| 29 | Multiple Traps | |
-| 30 | Nightblade | |
-| 31 | Pinpoint | |
-| 32 | Prismatic Burst | |
-| 33 | Second Wind | |
-| 34 | Swift Assembly | |
-| 35 | Trap | |
-| 36 | Trap and Mine Damage | |
-| 37 | Trinity | |
-| 38 | Unbound Ailments | |
-| 39 | Unholy Trinity | |
-| 40 | Void Manipulation | |
+| Nº | Suporte | Tags | Virou |
+|---|---|---|---|
+| 1 | Blastchain Mine | Mina | |
+| 2 | Block Chance Reduction | Duração | |
+| 3 | Bonechill | Gelo | |
+| 4 | Cast On Critical Strike | Crítico, Magia, Gatilho | |
+| 5 | Cast on Death | Magia, Gatilho | |
+| 6 | Cast on Ward Break | Excepcional, Magia, Gatilho | |
+| 7 | Cast when Stunned | Magia, Gatilho | |
+| 8 | Cast while Channelling | Canalização, Magia, Gatilho | |
+| 9 | Chance to Flee | nenhuma | |
+| 10 | Charged Mines | Crítico, Mina | |
+| 11 | Charged Traps | Crítico, Armadilha | |
+| 12 | Cluster Traps | Armadilha | |
+| 13 | Companionship | Excepcional, Invocação | |
+| 14 | Cooldown Recovery | Excepcional | |
+| 15 | Deadly Ailments | nenhuma | |
+| 16 | Decay | Caos | |
+| 17 | Devour | nenhuma | |
+| 18 | Focused Channelling | Canalização, Magia | |
+| 19 | Foulgrasp | Excepcional, Selo, Área, Magia, Raio, Gatilho | |
+| 20 | Gluttony | Excepcional, Projétil, Magia, Duração | |
+| 21 | Greater Devour | Excepcional | |
+| 22 | High-Impact Mine | Mina, Área, Aura | |
+| 23 | Infused Channelling | Canalização | |
+| 24 | Invention | Excepcional, Armadilha, Mina | |
+| 25 | Locus Mine | Arco, Ataque, Projétil, Mina | |
+| 26 | Machinations | Excepcional, Físico, Caos | |
+| 27 | Manaforged Arrows | Arco, Gatilho | |
+| 28 | Minefield | Mina | |
+| 29 | Multiple Traps | Armadilha | |
+| 30 | Nightblade | Ataque, Crítico | |
+| 31 | Pinpoint | Projétil, Magia | |
+| 32 | Prismatic Burst | Magia, Área, Fogo, Gelo, Raio, Prismático, Gatilho | |
+| 33 | Second Wind | nenhuma | |
+| 34 | Swift Assembly | Armadilha, Mina | |
+| 35 | Trap | Armadilha | |
+| 36 | Trap and Mine Damage | Armadilha, Mina | |
+| 37 | Trinity | nenhuma | |
+| 38 | Unbound Ailments | nenhuma | |
+| 39 | Unholy Trinity | Excepcional, Físico, Caos, Raio | |
+| 40 | Void Manipulation | Caos | |
 
 Awakened: Cast On Critical Strike, Cast While Channelling, Deadly Ailments, Unbound Ailments, Void Manipulation.
 
