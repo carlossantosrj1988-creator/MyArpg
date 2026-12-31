@@ -43,3 +43,4 @@ Não inventar resposta para nada desta lista. Perguntar ao Carlos, uma coisa por
 - **[DECIDIDO]** Vai ter **sangue corrompido** (dano com o tempo). **[PENDENTE]** Quem aplica, quanto dá e se acumula.
 - **[DECIDIDO]** Vai ter **sangramento** (dano com o tempo), pedido pela passiva do Chance to Bleed. **[PENDENTE]** Números.
 - **[PENDENTE]** Gritos de guerra: o Carlos não sabe se vai ter. As suportes que dependem deles ficaram fora.
+- **[DECIDIDO]** Sem **empurrão** (knockback) e sem **atordoar** monstros por enquanto. Talvez num futuro distante. Não sugerir em passiva, suporte ou item.

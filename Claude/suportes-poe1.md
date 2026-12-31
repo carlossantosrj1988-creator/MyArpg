@@ -44,7 +44,7 @@ Pedido do Carlos (0.20): ver as suportes do PoE 1 **uma por uma**, começando pe
 | 19 | Iron Grip | Projétil, Físico | O bônus de dano da Força também vale para projéteis. | **Keystone**, guardada para depois (Carlos). No nosso jogo Força não dá dano: a regra precisa ser adaptada para dano de projétil **[PENDENTE]** |
 | 20 | Iron Will | Magia | O bônus de dano da Força também vale para magias. | **Keystone**, guardada para depois (Carlos). No nosso jogo Força não dá dano: a regra precisa ser adaptada para dano de magia **[PENDENTE]** |
 | 21 | Item Quantity | nenhuma | Inimigos mortos soltam 17% mais itens. | **Descartada** |
-| 22 | Knockback | nenhuma | 25% de chance de empurrar o inimigo, 50% mais longe. | |
+| 22 | Knockback | nenhuma | 25% de chance de empurrar o inimigo, 50% mais longe. | **Descartada**: empurrão só num futuro distante (Carlos) |
 | 23 | Less Duration | Duração | A habilidade dura 40% menos e dá 10% mais dano. | |
 | 24 | Life Gain on Hit | Ataque | Cada alvo acertado devolve 6 de Vida. | |
 | 25 | Life Leech | nenhuma | Rouba 2% do dano como Vida. | |
@@ -58,7 +58,7 @@ Pedido do Carlos (0.20): ver as suportes do PoE 1 **uma por uma**, começando pe
 | 33 | Rage | Corpo a corpo, Ataque | Acertar dá 3 de Fúria. Com 10 ou mais, 10% de velocidade de ataque. | |
 | 34 | Ruthless | Pancada no chão, Corpo a corpo, Ataque, Golpe direto | O terceiro golpe seguido dá 70% mais dano e atordoa por mais tempo. | |
 | 35 | Shockwave | Corpo a corpo, Ataque, Área | Acertar com maça ou cajado solta uma onda de choque em volta. | |
-| 36 | Stun | nenhuma | Inimigos são atordoados 30% mais fácil. | |
+| 36 | Stun | nenhuma | Inimigos são atordoados 30% mais fácil. | **Descartada**: sem atordoamento no jogo por enquanto (Carlos) |
 | 37 | Trauma | Físico, Corpo a corpo, Ataque, Golpe direto, Duração | Cada golpe acumula Trauma: mais dano físico por pilha, mas você também se machuca. Só machado, maça e cajado. | |
 | 38 | Urgent Orders | Grito | Gritos de guerra 50% mais rápidos. | **Descartada**: depende de grito de guerra. Rever se um dia houver gritos |
 | 39 | Volatility | Ataque | O dano mínimo cai 50% e o máximo sobe 30%: tudo ou nada. | |
