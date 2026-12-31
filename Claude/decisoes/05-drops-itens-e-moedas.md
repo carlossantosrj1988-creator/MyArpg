@@ -104,6 +104,8 @@ Dentro de cada categoria a chance é igual, a não ser quando houver peso defini
 | Mágico | 1 (60%) ou 2 (40%, um prefixo e um sufixo) |
 | Raro | 2 (20%), 3 (50%) ou 4 (30%) |
 
+**Qual armadura:** primeiro a peça (peitoral, cabeça, luvas ou pernas, 25% cada), depois a família (FOR, DES, INT, FOR+DES, FOR+INT ou DES+INT, 1/6 cada), e por fim a base pelo nível. O escudo sorteia a família do mesmo jeito. O drop não olha o personagem.
+
 Base de arma, armadura e escudo: a mais nova liberada tem peso 100, a anterior 40 e a mais velha 15.
 
 ### Faixas até o nível 100
