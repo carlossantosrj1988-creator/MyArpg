@@ -31,7 +31,7 @@ Pedido do Carlos (0.20): ver as suportes do PoE 1 **uma por uma**, começando pe
 | 6 | Bloodthirst | Ataque, Físico | Com pouca Vida, ganha dano físico igual a 2% da Vida máxima. | **Passiva**, 2%. Descrição: *Com pouca Vida, seus ataques ganham dano físico igual a 2% da sua Vida máxima* |
 | 7 | Brutality | Físico | 25% mais dano físico, mas não causa dano elemental nem de caos. | **Passiva** comum, com **20%** (nerf do Carlos). Descrição: *20% mais dano físico. Você não causa dano elemental nem de caos* |
 | 8 | Chance to Bleed | Ataque, Físico | 25% de chance de sangrar e sangramento 10% mais forte. | **Passiva**. Descrição: *Ataques têm 25% de chance de causar sangramento. Seu sangramento dá 10% mais dano*. **Falta criar** o sangramento (dano com o tempo) no jogo |
-| 9 | Controlled Blaze | Fogo, Corpo a corpo, Ataque | 10% de chance de incendiar. Quanto mais você incendeia, mais forte a queimadura e mais fraco o golpe. | |
+| 9 | Controlled Blaze | Fogo, Corpo a corpo, Ataque | 10% de chance de incendiar. Quanto mais você incendeia, mais forte a queimadura e mais fraco o golpe. | **Descartada** |
 | 10 | Corrupting Cry | Área, Físico, Grito, Duração | Gritos de guerra aplicam sangue corrompido, que dá dano com o tempo. O grito custa Vida. | |
 | 11 | Damage on Full Life | Ataque | 20% mais dano com a Vida cheia. | |
 | 12 | Earthbreaker | Ataque, Corpo a corpo, Pancada no chão, Área, Totem | Um totem ancestral dá a pancada no chão por você. | |
