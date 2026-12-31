@@ -681,13 +681,6 @@ export class PassiveTreePanel extends PixelPen {
       const push = planet ? Math.max(26, 330 * scale) : Math.max(9, 34 * scale); // o nome dá lugar ao planeta
       this.text(label, Math.round(x + Math.cos(angle) * (push + textWidth(label) / 2) - textWidth(label) / 2), Math.round(y + Math.sin(angle) * push - 3), color);
     });
-    for (const node of this.keystones) {
-      const active = this.tree.isActive(node.id);
-      if (scale < (active ? 0.1 : 0.16)) continue;
-      const { name, color, label } = KEYSTONE.get(node.id);
-      const [x, y] = place(node.x, node.y + label);
-      this.text(name, x - (textWidth(name) >> 1), y, active ? '#ffe0a0' : this.focus === node ? '#ffffff' : color);
-    }
     // De perto, a constelação que já tem estrela acesa mostra o nome
     for (const figure of near) {
       const chosen = this.focus && this.homes.get(this.focus.id) === figure;

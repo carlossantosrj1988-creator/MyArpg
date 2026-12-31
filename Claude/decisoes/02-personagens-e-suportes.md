@@ -70,7 +70,7 @@
 - **[DECIDIDO]** Passivas médias **menores** (0.9), a pedido do Carlos, para dar contraste com os planetas. A disposição da árvore fica como está.
 - **[DECIDIDO]** A árvore precisa ter **espaço livre** em volta das médias para essa iluminação caber.
 - **[PENDENTE]** Bônus das passivas pequenas e médias. São 62 médias em 54 galhos: 8 galhos têm duas, então precisam de uma segunda figura de constelação.
-- **[DECIDIDO]** **Planetas ficam reservados para as Keystones**, no futuro. Não usar planeta em passiva média.
+- **[DECIDIDO]** **Planetas ficam reservados para as Keystones**, no futuro. Não usar planeta em passiva média. O nome da Keystone **não aparece no céu**, só no cartão, ao tocar.
 - Resumo: **o suporte transforma a habilidade, e a árvore deixa ela forte.**
 
 ## Mobilidade

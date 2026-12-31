@@ -1,10 +1,10 @@
 // Keystones: cada uma é um planeta na árvore. Mudam uma regra do jogo e cobram um preço.
-// from: o nó de onde se chega nela. degrees e far: ângulo e distância do centro da árvore. radius: tamanho do planeta. label: a que distância abaixo fica o nome. art: o desenho em src/ui/tree/planets.js.
+// from: o nó de onde se chega nela. degrees e far: ângulo e distância do centro da árvore. radius: tamanho do planeta. art: o desenho em src/ui/tree/planets.js.
 // x e y, no lugar de degrees e far: posição direta na árvore.
 // opens: galhos que andam um pouco para abrir espaço, por qualquer estrela deles.
 export const KEYSTONES = [
   {
-    id: 'ks-duas-espadas', name: 'DUAS ESPADAS', from: 'c4-9', degrees: 150, far: 1590, radius: 70, label: 161, art: 'swords', color: '#ff5a3c',
+    id: 'ks-duas-espadas', name: 'DUAS ESPADAS', from: 'c4-9', degrees: 150, far: 1590, radius: 70, art: 'swords', color: '#ff5a3c',
     effects: [
       { good: true, text: 'A ESPADA VIRA ARMA DE 1 MÃO: DÁ PARA USAR UMA EM CADA MÃO.' },
       { good: false, text: 'ARMAS PEDEM O TRIPLO DE ATRIBUTO.' },
@@ -18,7 +18,7 @@ export const KEYSTONES = [
   },
   {
     // No vão entre o começo do FOR e do FOR + DES, ao lado da Coroa
-    id: 'ks-espada-escudo', name: 'ESPADA E ESCUDO', from: 'i-J', degrees: 104.5, far: 432, radius: 42, label: 140, art: 'shield', color: '#7fd0ff',
+    id: 'ks-espada-escudo', name: 'ESPADA E ESCUDO', from: 'i-J', degrees: 104.5, far: 432, radius: 42, art: 'shield', color: '#7fd0ff',
     effects: [
       { good: true, text: 'DÁ PARA USAR ESCUDO COM A ESPADA.' },
       { good: true, text: 'SEM NENHUMA PENALIDADE.' }
@@ -27,7 +27,7 @@ export const KEYSTONES = [
   },
   {
     // Mind Over Matter do PoE 1 (não a do 2), entre a Balança e a Ampulheta
-    id: 'ks-mente', name: 'MENTE SOBRE O CORPO', from: 'i-Q', x: 1291, y: 1068, radius: 40, label: -128, art: 'mind', color: '#b89aff',
+    id: 'ks-mente', name: 'MENTE SOBRE O CORPO', from: 'i-Q', x: 1291, y: 1068, radius: 40, art: 'mind', color: '#b89aff',
     opens: [{ star: 'g138', by: [-34, -10] }, { star: 'g199', by: [56, -20] }],
     effects: [
       { good: true, text: '40% DO DANO QUE IRIA PARA A VIDA SAI ANTES DA MANA.' },
