@@ -40,7 +40,7 @@ Pedido do Carlos (0.20): ver as suportes do PoE 1 **uma por uma**, começando pe
 | 15 | Eternal Blessing | Aura, Bênção | A aura não reserva nada, mas desliga as outras auras de Mana. | **Passiva**. Descrição: *Você só pode ter uma aura ativa. Ela não reserva Aura*. Invocações também reservam Aura: **[PENDENTE]** se são afetadas |
 | 16 | Fire Penetration | Fogo | O golpe ignora 20% da resistência a fogo. | **Passiva**, com **15%** (nerf do Carlos). Descrição: *Seus golpes ignoram 15% da resistência a fogo dos inimigos*. Serve para qualquer dano de fogo |
 | 17 | Fist of War | Pancada no chão, Ataque, Corpo a corpo, Área | A cada 2,5 s, a próxima pancada no chão dá 70% mais dano numa área 40% maior. | **Suporte**, com **20% mais dano e área 80% maior** (Carlos; era 70% e 40%). Descrição: *A cada 2,5 segundos, sua próxima pancada no chão dá 20% mais dano e tem área 80% maior* |
-| 18 | Fortify | Ataque, Corpo a corpo | Acertar corpo a corpo dá Fortificação (menos dano recebido) e 10% mais dano. | |
+| 18 | Fortify | Ataque, Corpo a corpo | Acertar corpo a corpo dá Fortificação (menos dano recebido) e 10% mais dano. | **Descartada** |
 | 19 | Iron Grip | Projétil, Físico | O bônus de dano da Força também vale para projéteis. | |
 | 20 | Iron Will | Magia | O bônus de dano da Força também vale para magias. | |
 | 21 | Item Quantity | nenhuma | Inimigos mortos soltam 17% mais itens. | |
@@ -66,7 +66,7 @@ Pedido do Carlos (0.20): ver as suportes do PoE 1 **uma por uma**, começando pe
 | 41 | Crystalfall | Excepcional, Ataque, Pancada no chão, Área, Corpo a corpo | A pancada no chão faz um cristal gigante cair em cima do alvo. | |
 | 42 | Fissure | Excepcional, Ataque, Área, Corpo a corpo, Pancada no chão, Fogo, Gatilho | A pancada no chão abre várias fissuras que correm para fora causando dano. Só machado, maça e cajado. | |
 | 43 | Greater Ancestral Call | Excepcional, Corpo a corpo, Ataque, Golpe direto | O golpe acerta 3 alvos a mais, buscando mais longe. | |
-| 44 | Overheat | Excepcional, Corpo a corpo, Ataque | Gasta a Fortificação para deixar queimadura, sangramento e outros efeitos mais fortes. | |
+| 44 | Overheat | Excepcional, Corpo a corpo, Ataque | Gasta a Fortificação para deixar queimadura, sangramento e outros efeitos mais fortes. | **Descartada**: dependia da Fortificação (Fortify), que ficou fora |
 | 45 | Pyre | Excepcional, Corpo a corpo, Ataque, Fogo, Área, Gatilho | Acertar quem está queimando tem 50% de chance de levantar pilares de chama, que cobrem de cinzas. | |
 | 46 | Void Shockwave | Excepcional, Corpo a corpo, Ataque, Área | Onda de choque em que alguns dos atingidos soltam outra onda. Aceita machado também. | |
 
