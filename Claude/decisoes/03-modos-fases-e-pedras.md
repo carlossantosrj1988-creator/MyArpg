@@ -60,6 +60,18 @@
 
 - **[TESTE]** No Infinito, cada lugar em que ele entra gasta 1 uso.
 
+**Peso de cada pedra** **[TESTE]**, proposta do Claude, dentro dos 15% que são pedra:
+
+| Pedra | Peso | Chance | Cai a partir do monstro |
+|---|---:|---:|---:|
+| Fase | 60 | 60% | 5 |
+| Sobrevivência | 20 | 20% | 5 |
+| Infinito | 12 | 12% | 20 |
+| Chefe | 8 | 8% | 30 |
+
+- Antes do nível 5 nenhuma cai, e a parte das pedras vai para as outras categorias.
+- A cor (Normal, Mágica, Rara) usa a mesma tabela do equipamento.
+
 ### Pedra de Fase
 
 - **[DECIDIDO]** Do T1 ao **T20**. Começa no nível 5, e sai um tier novo **a cada 4 níveis**: `nível = 5 + 4 × (tier − 1)`.
@@ -75,4 +87,5 @@
 - **[DECIDIDO]** Mod que põe mais monstros em **um grupo que já existe**, em número fixo. Não existe "pack size" no jogo.
 - **[DECIDIDO]** Mod que dá +1 modificador aos monstros normais, e outro aos raros. Risco e recompensa.
 - **[PENDENTE]** Confirmar se é "normal" mesmo: todo comum passaria a soltar pelo menos 1 item, uns 150 no mapa.
-- **[PENDENTE]** Divisão dos 30% nas fases de T2 e T3, que têm menos de 3 tiers abaixo.
+- **[TESTE]** Divisão dos 30% com menos de 3 tiers abaixo: T2 = 30% T1 e 70% T2; T3 = 19% T1, 11% T2 e 70% T3.
+- **[PENDENTE]** Lista de afixos das pedras, com pesos e valores.
