@@ -274,4 +274,16 @@ Peças: Casaco, Capuz, Luvas e Calça.
 | 51 | 22% | Escudo de Choque: +16 a 22 | Broquel de Camuflagem: +6 a 8% | Tablet: +14% |
 | 71 | 25% | Escudo de Plasma: +22 a 30 | Broquel de Holograma: +8 a 10% | Escudo Quântico: +16% |
 
+### Escudos mistos
+
+**[DECIDIDO]** Também existem os três mistos. **[TESTE]** O bloqueio é o mesmo, e o implícito traz os dois lados com uns 60% de cada.
+
+| Nível | Bloqueio | FOR + DES | Vida / evasão de projétil | FOR + INT | Vida / dano de magia | DES + INT | Evasão de projétil / dano de magia |
+|---:|---:|---|---|---|---|---|---|
+| 1 | 15% | Tampa de Lixo | +3 a 5 / +2% | Bandeja | +3 a 5 / +5% | Caderno | +2% / +5% |
+| 11 | 17% | de Gladiador | +5 a 7 / +2 a 3% | de Templário | +5 a 7 / +6% | de Bruxo | +2 a 3% / +6% |
+| 31 | 20% | Placa de Trânsito | +7 a 10 / +3 a 4% | Tampa de Bueiro | +7 a 10 / +7% | Guarda-Chuva | +3 a 4% / +7% |
+| 51 | 22% | de Mercenário | +10 a 13 / +4 a 5% | de Astronauta | +10 a 13 / +8% | Teclado | +4 a 5% / +8% |
+| 71 | 25% | de Ciborgue | +13 a 18 / +5 a 6% | de Androide | +13 a 18 / +10% | de Espectro | +5 a 6% / +10% |
+
 - Bloqueio: anula o golpe inteiro, vem depois da Evasão, com teto de 50% (**[TESTE]**).
