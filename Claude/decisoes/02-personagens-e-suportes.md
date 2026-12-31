@@ -69,6 +69,7 @@ Regra antiga que continua: no nível 10 o personagem escolhe uma para sempre (ro
 - **[DECIDIDO]** Cada aura tem passivas próprias em volta, a 1 ponto cada. A passiva muda bastante o funcionamento da aura.
 - **[DECIDIDO]** Quanto maior o nível, mais Aura (o recurso) ela custa para ficar ativa.
 - Entendimento do Claude: usa os mesmos pontos das habilidades (20 no nível 100), e liberar já dá o nível 1. Uma aura no 10 custa 10 pontos.
-- **[PENDENTE]** De onde vem a Aura máxima. Hoje, no código, a base é 0 e a Inteligência só dá % (1% a cada 100), então o total fica 0.
+- **[DECIDIDO]** A Aura máxima vem de **afixos fixos (+ Aura) nos itens**. A base do personagem é 0, e a Inteligência aumenta em % o que os itens dão.
+- **[PENDENTE]** Quais itens podem ter + Aura, e quanto cada aura reserva por nível.
 - **[TESTE]** Poder ligar a aura num nível menor que o comprado, para caber na reserva.
 - **[PENDENTE]** Lista de auras e as passivas de cada uma.

@@ -6,6 +6,7 @@ Item raro tem até 2 prefixos e 2 sufixos (`05-drops-itens-e-moedas.md`). Primei
 
 - **[DECIDIDO]** Não existe leech (roubo de vida em % do dano). No lugar dele há **Vida ao acertar** e **Mana ao acertar**, com valor fixo. São afixos **raros**.
 - **[DECIDIDO]** Não há afixo de poção (`09-acessorios.md`).
+- **[DECIDIDO]** Existe afixo de + Aura fixo em itens. **[PENDENTE]** em quais.
 - **[TESTE]** +1 de bônus de crítico não é afixo: fica só nos implícitos. Proposta do Claude.
 
 ## Espada
