@@ -7,7 +7,7 @@ Item raro tem até 2 prefixos e 2 sufixos (`05-drops-itens-e-moedas.md`). Primei
 - **[DECIDIDO]** Não existe leech (roubo de vida em % do dano). No lugar dele há **Vida ao acertar** e **Mana ao acertar**, com valor fixo. São afixos **raros**.
 - **[DECIDIDO]** Não há afixo de poção (`09-acessorios.md`).
 - **[DECIDIDO]** Existe afixo de + Aura fixo em itens. **[PENDENTE]** em quais.
-- **[DECIDIDO]** + bônus de crítico como afixo só existe na **faca**. Nas outras armas fica só nos implícitos.
+- **[DECIDIDO]** + dano crítico flat como afixo está só na **faca**. Nas outras armas fica só nos implícitos.
 
 ## Espada
 
@@ -31,7 +31,7 @@ O Carlos tirou FOR e DES da espada.
 
 **[TESTE]** Proposta do Claude, a partir da espada.
 
-- **Faca [DECIDIDO]:** igual à espada, mas **sem** nível de habilidades corpo a corpo e **com + bônus de crítico** fixo no sufixo (x2 vira x3). **[TESTE]** Esse sufixo é muito raro e só vem em faca de nível alto.
+- **Faca [DECIDIDO]:** igual à espada, mas **sem** nível de habilidades corpo a corpo e **com + dano crítico** flat no sufixo. **[PENDENTE]** valor, tiers e raridade: o Carlos ainda não definiu.
 - **Pistola e rifle:** igual à espada, trocando "nível de habilidades corpo a corpo" por **nível de habilidades de projétil**, e com **% de velocidade de projétil** como sufixo a mais.
 - **Varinha e cajado:**
 
