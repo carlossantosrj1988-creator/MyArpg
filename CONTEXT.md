@@ -335,7 +335,7 @@ src/scenes/    Menu, Game, UI (sobreposta), GameOver
 src/systems/   Input, Camera, Map, Enemy, Combat, Skill, PlayerLife, EnergyShield, Regeneration, Potion, Spirit
 src/entities/  Player, PlayerStats, Enemy, Projectile, Health
 src/skills/    projectileSkill
-src/ui/        VirtualJoystick, TapToggle, HealthBar, ShieldBar, PotionButtons, StatusPanel
+src/ui/        VirtualJoystick, TapToggle, Hud, StatusPanel, PassiveTreePanel
 ```
 
 Ciclo (`GameScene.update`): movimento → inimigos → vida do jogador → EV → regeneração natural → poções → habilidades → projéteis.

@@ -131,3 +131,12 @@ Testado em navegador com toque simulado (dano, morte, três reinícios, joystick
 - Mesmas cores da árvore, letra de 13 a 17 px (antes 11 e 12), rolagem com o dedo e três abas: Resumo, Ofensiva e Defensiva. Todos os dados anteriores continuam.
 - Só visual: nenhuma conta ou regra mudou.
 - Testado no Chrome com toque simulado (800x360 e 360x740): abrir, abas, rolagem, fechar sem ligar habilidades e reiniciar a partida. Falta validar no celular do Carlos.
+
+## Atualização 22: HUD da partida refeito (30/12/2026)
+
+- Pedido do Carlos: melhorar barras, Escudo, poções, botão de movimento e menus, com poções em forma de seringa.
+- Novo `src/ui/Hud.js` (HTML sobre o jogo, como o Status; estilos em `css/style.css`). Substitui `HealthBar.js`, `ShieldBar.js` e `PotionButtons.js`, que foram removidos, e os botões que ficavam em `UIScene.js`.
+- Seringas em SVG: cheia = pronta, o êmbolo desce enquanto cura e o líquido volta na recarga. O Escudo continua como faixa azul em volta da Vida.
+- O HUD some quando a árvore, a escolha de mobilidade ou o Game Over abrem, porque esses são desenhados no canvas.
+- Só visual: regras de poção, escudo e mobilidade não mudaram. ITENS continua desativado, e o botão de movimento ainda não executa o movimento.
+- Testado no Chrome com toque simulado (800x360 e 360x740), inclusive poção com o joystick pressionado. Falta validar no celular do Carlos.

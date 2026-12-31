@@ -136,3 +136,141 @@ html, body {
   .status-panel footer { padding-top: 5px; padding-bottom: calc(5px + env(safe-area-inset-bottom)); }
   .status-panel footer button { min-height: 40px; }
 }
+
+/* HUD da partida */
+.hud {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  pointer-events: none;
+  color: #f1f4ff;
+  font: 700 14px/1.2 system-ui, sans-serif;
+}
+.hud[hidden] { display: none; }
+.hud svg { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.hud button {
+  pointer-events: auto;
+  touch-action: none;
+  -webkit-tap-highlight-color: transparent;
+  margin: 0;
+  font: inherit;
+  color: #f1f4ff;
+  background: rgba(11, 15, 38, .88);
+  border: 1.5px solid rgba(33, 230, 255, .75);
+}
+.hud button:active { background: #1b2a5c; }
+.hud button:disabled { color: #8e9ac8; border-color: rgba(142, 154, 200, .4); }
+
+.hud-bars {
+  position: absolute;
+  top: calc(10px + env(safe-area-inset-top));
+  left: calc(12px + env(safe-area-inset-left));
+  width: 214px;
+}
+.hud-bar, .hud-shield { position: relative; }
+.hud-bar {
+  height: 24px;
+  overflow: hidden;
+  background: #0b0f26;
+  border: 1.5px solid;
+  clip-path: polygon(0 0, 100% 0, calc(100% - 9px) 100%, 0 100%);
+}
+.hud-bar i, .hud-bar em, .hud-shield > i { position: absolute; inset: 0; transform-origin: left; }
+.hud-bar em { background: #ffd9de; transition: transform .45s ease-out .1s; }
+.hud-bar.healing em { transition: none; }
+.hud-bar b {
+  position: relative;
+  display: block;
+  padding-left: 10px;
+  line-height: 21px;
+  font-size: 15px;
+  font-variant-numeric: tabular-nums;
+  text-shadow: 0 0 3px #070818, 0 1px 3px #070818;
+}
+.hud-bar.life { border-color: #ff5a70; }
+.hud-bar.life i { background: linear-gradient(#ff5a70, #c9102b); }
+.hud-bar.mana { width: 82%; height: 21px; margin: 3px 0 0 4px; border-color: #5c95ff; }
+.hud-bar.mana i { background: linear-gradient(#4f8dff, #0f46c4); }
+.hud-bar.mana b { line-height: 18px; font-size: 14px; }
+.hud-bar.life.low { animation: hud-low .7s infinite alternate; }
+@keyframes hud-low { to { border-color: #fff; } }
+/* Escudo: faixa azul em volta da Vida */
+.hud-shield { padding: 4px; }
+.hud-shield > i {
+  background: #21e6ff;
+  clip-path: polygon(0 0, 100% 0, calc(100% - 12px) 100%, 0 100%);
+}
+.hud-shield-text { display: block; margin: 4px 0 0 4px; color: #75efff; text-shadow: 0 0 3px #070818, 0 1px 3px #070818; }
+
+.hud-menu {
+  position: absolute;
+  top: calc(10px + env(safe-area-inset-top));
+  right: calc(12px + env(safe-area-inset-right));
+  display: flex;
+  gap: 6px;
+}
+.hud-menu button { display: flex; align-items: center; gap: 6px; height: 40px; padding: 0 10px; font-size: 13px; }
+.hud-menu svg { width: 18px; height: 18px; color: #21e6ff; }
+.hud-menu button:disabled svg { color: inherit; }
+
+.hud-skills {
+  position: absolute;
+  top: calc(60px + env(safe-area-inset-top));
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 4px 12px;
+  white-space: nowrap;
+  font-size: 13px;
+  color: #b9c2e8;
+  background: rgba(11, 15, 38, .75);
+  border: 1px solid rgba(142, 154, 200, .5);
+}
+.hud-skills.on { color: #4dff65; border-color: #1fff3c; }
+
+.hud .hud-move {
+  position: absolute;
+  top: 48%;
+  right: calc(16px + env(safe-area-inset-right));
+  width: 80px;
+  height: 80px;
+  padding: 0;
+  transform: translateY(-50%);
+  border-radius: 50%;
+  font-size: 12px;
+  color: #aeb8e2;
+  border-color: rgba(142, 154, 200, .6);
+}
+.hud .hud-move.ready { color: #fff; border-color: #ff3fd0; box-shadow: 0 0 12px rgba(255, 63, 208, .5); }
+.hud-move svg { display: block; width: 28px; height: 28px; margin: 0 auto 3px; }
+
+.hud-potions {
+  position: absolute;
+  bottom: calc(10px + env(safe-area-inset-bottom));
+  left: 50%;
+  display: flex;
+  gap: 10px;
+  transform: translateX(-50%);
+}
+.hud-potions button { width: 124px; height: 62px; padding: 3px 6px 4px; opacity: .72; }
+.hud-potions .life { --fluid: #ff2442; border-color: #ff1433; }
+.hud-potions .mana { --fluid: #2f7bff; border-color: #1466ff; }
+.hud-potions .ready, .hud-potions .active { opacity: 1; }
+.hud-potions .ready { box-shadow: 0 0 10px var(--fluid); }
+.hud-potions .active { background: #1b2a5c; }
+.hud-potions b { display: block; font-size: 14px; font-variant-numeric: tabular-nums; }
+.syringe { display: block; width: 100%; height: 34px; }
+.syringe .metal { stroke: #dbe4ff; }
+.syringe .thick { stroke-width: 3.5; }
+.syringe .hub { fill: #8e9ac8; stroke: none; }
+.syringe .glass { fill: rgba(160, 200, 255, .14); stroke: #bcd0ff; stroke-width: 1.5; }
+.syringe .fluid { fill: var(--fluid); stroke: none; }
+.syringe .shine { stroke: rgba(255, 255, 255, .55); }
+.syringe .marks { stroke: rgba(255, 255, 255, .7); stroke-width: 1.2; }
+.syringe .rubber { fill: #10142e; stroke: #dbe4ff; stroke-width: 1; }
+
+/* Tela estreita: os menus descem para não cobrir as barras */
+@media (max-width: 599px) {
+  .hud-menu { top: calc(92px + env(safe-area-inset-top)); left: 12px; right: 12px; }
+  .hud-menu button { flex: 1; justify-content: center; padding: 0 4px; }
+  .hud-skills { top: calc(142px + env(safe-area-inset-top)); }
+}

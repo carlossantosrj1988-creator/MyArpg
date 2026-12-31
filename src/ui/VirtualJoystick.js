@@ -26,8 +26,7 @@ export class VirtualJoystick {
   }
 
   start(pointer) {
-    if (this.pointerId !== null || pointer.x > this.scene.scale.width / 2 ||
-        this.scene.potionButtons?.contains(pointer.x, pointer.y)) return;
+    if (this.pointerId !== null || pointer.x > this.scene.scale.width / 2) return;
     this.pointerId = pointer.id;
     this.base.setPosition(pointer.x, pointer.y).setVisible(true);
     this.knob.setPosition(pointer.x, pointer.y).setVisible(true);
