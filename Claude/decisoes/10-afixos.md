@@ -145,4 +145,23 @@ As evasões secundárias funcionam como as resistências da Evasão.
 
 ## Tiers e valores
 
-**[PENDENTE]** Próxima etapa. **[TESTE]** Proposta do Claude: 5 tiers por afixo, liberados pelo nível do item (1, 11, 31, 51 e 71), como as bases. T1 é o melhor. Exemplo com + Vida: T5 3–6, T4 8–14, T3 16–24, T2 26–36, T1 38–50.
+**[DECIDIDO]** 5 tiers por afixo, liberados pelo nível do item: T5 no 1, T4 no 11, T3 no 31, T2 no 51 e T1 no 71. T1 é o melhor. O nível do item só libera: um item de nível alto ainda pode vir com T5. **[PENDENTE]** peso de cada tier.
+
+### Defesa e recursos
+
++ Vida é **[DECIDIDO]**. O resto é **[TESTE]**, proposta do Claude.
+
+| Afixo | T5 | T4 | T3 | T2 | T1 |
+|---|---:|---:|---:|---:|---:|
+| + Vida | 3–6 | 8–14 | 16–24 | 26–36 | 38–50 |
+| + Mana | 2–3 | 4–7 | 8–12 | 13–18 | 19–25 |
+| + Escudo de Vida | 4–8 | 10–16 | 20–30 | 32–44 | 46–60 |
+| + Defesa | 1–2 | 3–4 | 5–7 | 8–10 | 11–14 |
+| + Evasão | 1 | 2–3 | 4–5 | 6–7 | 8–10 |
+| % da defesa da peça | 10–15 | 16–25 | 26–40 | 41–55 | 56–75 |
+| + FOR, DES ou INT | 2–4 | 5–7 | 8–11 | 12–15 | 16–20 |
+| % resistência a fogo, gelo ou raio | 4–6 | 7–9 | 10–13 | 14–17 | 18–22 |
+| % resistência a caos | 3–5 | 6–8 | 9–11 | 12–14 | 15–18 |
+| % resistência física | 2–3 | 4–5 | 6–7 | 8–9 | 10–12 |
+| % tripla elemental | 2–3 | 4–5 | 6–7 | 8–9 | 10–12 |
+| % dupla física + caos | 2 | 3–4 | 5–6 | 7–8 | 9–10 |
