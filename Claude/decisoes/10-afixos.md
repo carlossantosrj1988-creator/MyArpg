@@ -104,6 +104,8 @@ Proposta do Claude revisada pelo Carlos. O que ele pediu está marcado com **[DE
 | Mana | % de regeneração (increased); % de velocidade |
 | Escudo, só em peça com base de Escudo | recarga (encurta a espera de 5 s); recuperação (+ % do máximo por segundo) |
 
+**[DECIDIDO]** O % de regeneração de Mana é increased comum: +100% leva os 0,5% para 1%.
+
 **[DECIDIDO]** O flat na base da Mana (ex.: +0,1, que leva os 0,5% para 0,6%) **não** existe em item comum. Só em item **único** e talvez na árvore.
 
 A velocidade de regeneração é **separada** para Vida e para Mana. Hoje o código usa um intervalo só para as duas (`RegenerationSystem.js`, `regenerationSpeed`): separar na etapa dos itens.
@@ -124,4 +126,4 @@ As evasões secundárias funcionam como as resistências da Evasão.
 ## Ideias para itens únicos
 
 - + fixo na base da regeneração de Mana (0,5% para 0,6%). **[DECIDIDO]** que é só de único, e talvez da árvore.
-- **[PENDENTE]** + % da Vida máxima por pulso: item comum com valor baixo, ou só único?
+- **[TESTE]** + % da Vida máxima por pulso fica em item comum, com valor baixo (sugestão do Claude, ainda sem resposta).
