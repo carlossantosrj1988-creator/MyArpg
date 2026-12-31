@@ -251,3 +251,5 @@ Máximos **[DECIDIDO]** pelo Carlos, com um nível por tier. O ilv de cada tier 
 | Cajado (sufixo) | um tipo de magia | +1 | +2 | +3 | +4 | +5 |
 | Amuleto | corpo a corpo, projétil ou magia | — | — | +1 | +2 | +3, **ultra raro** |
 | Cetro | invocação | — | **[PENDENTE]** | | | |
+
+**[DECIDIDO]** O +3 do amuleto é ultra raro **pelo peso**. **[TESTE]** Pesos dos tiers no amuleto: +1 = 50, +2 = 25, +3 = 1. Com o afixo já em peso 3, dá cerca de 1 em cada 12 mil amuletos raros de ilv 71 ou mais.
