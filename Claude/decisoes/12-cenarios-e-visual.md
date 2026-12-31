@@ -41,6 +41,8 @@
 - **[DECIDIDO]** Cada lugar tem o **próprio estilo** de música.
 - **[DECIDIDO]** Mesmo a música calma precisa dar a sensação de **batimento cardíaco pulsando**.
 - **[TESTE]** O pulso é o fio que liga todas as músicas: acelera com o perigo e com a Vida baixa, e some um instante antes do boss.
+- **[DECIDIDO]** Tela inicial: mistura da abertura de Star Wars com a orquestra da tela inicial de Path of Exile e, por baixo, a fritação de Vampire Survivors e rave. Melodia nossa, original.
+- **[TESTE]** Primeira versão do tema: 172 bpm, 53 s, em `tools/musica/tema-titulo.js` (ainda fora do jogo). Coração e coro, fanfarra com orquestra, um instante de silêncio, rave com a mesma melodia, e o coração sozinho no fim. Falta o Carlos ouvir e aprovar.
 - **[PENDENTE]** O Carlos vai mandar mais exemplos e referências.
 - **[TESTE]** Cada plano com a sua música, que cresce com a quantidade de monstros e muda no boss. Tela preta com "TOQUE PARA LIGAR" antes da abertura, porque o navegador só libera som depois do primeiro toque.
 
