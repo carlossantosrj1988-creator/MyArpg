@@ -91,7 +91,7 @@ O Carlos tirou FOR e DES da espada.
 
 | Prefixos | Sufixos |
 |---|---|
-| + Vida | resistência a fogo, gelo, raio ou caos (4 afixos) |
+| + Vida | resistência a fogo, gelo, raio, caos ou **física** (5 afixos; a física foi pedida pelo Carlos) |
 | + Defesa, Evasão ou Escudo, conforme a família | + FOR, DES ou INT |
 | % de Defesa, Evasão ou Escudo da própria peça | |
 
