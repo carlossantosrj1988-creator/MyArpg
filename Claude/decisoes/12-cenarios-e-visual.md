@@ -38,6 +38,9 @@
 
 - **[PENDENTE]** Se o jogo é só deitado ou funciona também em pé (hoje funciona nos dois).
 - **[DECIDIDO]** Música 8-bit, feita por código e composta para o jogo. Som **100% fritado** e **frenético**, no estilo de Vampire Survivors, só que **mais rápido**, com **contrastes**.
+- **[DECIDIDO]** Cada lugar tem o **próprio estilo** de música.
+- **[DECIDIDO]** Mesmo a música calma precisa dar a sensação de **batimento cardíaco pulsando**.
+- **[TESTE]** O pulso é o fio que liga todas as músicas: acelera com o perigo e com a Vida baixa, e some um instante antes do boss.
 - **[PENDENTE]** O Carlos vai mandar mais exemplos e referências.
 - **[TESTE]** Cada plano com a sua música, que cresce com a quantidade de monstros e muda no boss. Tela preta com "TOQUE PARA LIGAR" antes da abertura, porque o navegador só libera som depois do primeiro toque.
 
