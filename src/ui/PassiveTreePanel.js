@@ -700,7 +700,8 @@ export class PassiveTreePanel extends PixelPen {
 
   drawNames(near, place, scale) {
     const middle = this.tree.data.lado / 2;
-    REGIONS.forEach(([label, color], index) => {
+    // Os letreiros das regiões são só para o mapa de longe. De perto, o céu fica limpo
+    if (scale < 0.12) REGIONS.forEach(([label, color], index) => {
       const angle = (-90 + 60 * index) * Math.PI / 180;
       const [x, y] = place(middle + (middle - 175) * Math.cos(angle), middle + (middle - 175) * Math.sin(angle));
       // O nome dá lugar ao que estiver depois da ponta: o Titã no INT, os planetas no FOR e no FOR + DES, o Arco no DES
@@ -708,12 +709,11 @@ export class PassiveTreePanel extends PixelPen {
       const push = index === 0 ? 760 * scale : taken ? Math.max(index === 3 ? 9 : 26, 330 * scale) : Math.max(9, 34 * scale);
       this.text(label, Math.round(x + Math.cos(angle) * (push + textWidth(label) / 2) - textWidth(label) / 2), Math.round(y + Math.sin(angle) * push - 3), color);
     });
-    // De perto, a constelação que já tem estrela acesa mostra o nome
+    // O nome da constelação só aparece ao tocar numa estrela dela
     for (const figure of near) {
-      const chosen = this.focus && this.homes.get(this.focus.id) === figure;
-      if (!chosen && (scale < 0.22 || !figure.lit)) continue;
+      if (!this.focus || this.homes.get(this.focus.id) !== figure) continue;
       const [x, y] = figure.title ? place(...figure.title) : place(figure.x, figure.y + figure.size / 2);
-      this.text(figure.name, x - (textWidth(figure.name) >> 1), figure.title ? y - 9 : y + 5, chosen ? '#ffffff' : figure.color);
+      this.text(figure.name, x - (textWidth(figure.name) >> 1), figure.title ? y - 9 : y + 5, '#ffffff');
     }
   }
 

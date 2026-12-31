@@ -71,6 +71,7 @@
 - **[DECIDIDO]** A árvore precisa ter **espaço livre** em volta das médias para essa iluminação caber.
 - **[PENDENTE]** Bônus das passivas pequenas e médias. São 64 médias em 54 galhos: 8 galhos têm duas e o Arco tem três, então precisam de uma segunda figura de constelação.
 - **[DECIDIDO]** **Planetas ficam reservados para as Keystones**, no futuro. Não usar planeta em passiva média. O nome da Keystone **não aparece no céu**, só no cartão, ao tocar.
+- **[DECIDIDO]** (0.20) O nome das constelações também **só aparece ao tocar**, mesmo com estrela acesa. **[TESTE]** Os letreiros INT, DES e FOR ficam só no mapa de longe (VER TUDO).
 - Resumo: **o suporte transforma a habilidade, e a árvore deixa ela forte.**
 
 ## Mobilidade
