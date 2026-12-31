@@ -273,3 +273,5 @@ Testado em navegador com toque simulado (dano, morte, três reinícios, joystick
 - `sw.js`: o navegador agora confere se cada arquivo mudou, porque o Carlos via a versão antiga por até 10 minutos.
 
 - Escolha de fase refeita: imagem viva, um lugar por vez, nos modos FASE, TEMPO e CHEFE. Cenários novos em `planes.js`: mata queimada e cripta com o Coveiro. Para criar um lugar: a cena em `buildStages` e o texto em `src/config/stages.js`.
+
+- Corrigido: a imagem da fase e da seleção sumia quando o 3D ficava pronto antes do primeiro quadro (`PixelScreen.time` agora começa com valor). O corvo e o fantasma do cemitério ficaram sérios.

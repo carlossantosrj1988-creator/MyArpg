@@ -159,7 +159,7 @@ export class StageScreen extends PixelScreen {
   draw(t) {
     const { context: c, layout } = this;
     const { width, height, view } = layout;
-    let open = this.openedAt === undefined ? 0 : Math.min(1, (t - this.openedAt) / 0.3);
+    let open = this.openedAt === undefined ? 0 : Math.min(1, Math.max(0, t - this.openedAt) / 0.3);
     if (this.changing !== undefined) {
       const p = (t - this.changing) / CHANGE;
       if (p >= 0.5 && this.target) {

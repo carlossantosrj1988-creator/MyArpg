@@ -150,7 +150,7 @@ export class CharacterScreen extends PixelScreen {
     const { width, height } = layout;
     const delta = Math.min(0.1, t - (this.drawnAt ?? t));
     this.drawnAt = t;
-    let open = this.openedAt === undefined ? 0 : Math.min(1, (t - this.openedAt) / 0.25);
+    let open = this.openedAt === undefined ? 0 : Math.min(1, Math.max(0, t - this.openedAt) / 0.25);
     let slide = 0;
     if (this.changing !== undefined) {
       const p = (t - this.changing) / CHANGE;

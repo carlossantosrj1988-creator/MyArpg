@@ -20,6 +20,7 @@ export const wrap = (text, columns) => text.split(' ').reduce((lines, word) => {
 export class PixelScreen {
   constructor(className) {
     this.lastFrame = 0;
+    this.time = performance.now() / 1000; // já vale antes do primeiro quadro: o 3D pode ficar pronto antes dele
     this.root = document.createElement('div');
     this.root.className = `title-screen ${className}`;
     this.root.setAttribute('role', 'application');
