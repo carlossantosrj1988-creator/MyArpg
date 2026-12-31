@@ -11,7 +11,9 @@ const OCEAN = ['#04101e', '#08264a', '#0e4a86', '#1c7cc0', '#4cb8e8', '#b0ecff',
 const LAND = ['#0a1a10', '#163a24', '#2a6a3a', '#5a9a4a', '#a8c868', '#e8f0b0', '#ffffff'].map(toRgb);
 const MANA = ['#0c0628', '#1c1058', '#2c2496', '#3c4ad2', '#5a8cf4', '#9cd4ff', '#ffffff'].map(toRgb);
 const DREAM = ['#1a0630', '#3a1064', '#662096', '#9a3cc4', '#cc6ce4', '#f0b0ff', '#ffffff'].map(toRgb);
+const STORM = ['#04081a', '#0a1636', '#123060', '#1c5490', '#3a8cc8', '#9ae8ff', '#ffffff'].map(toRgb);
 const LOOKS = {
+  battery: { aura: '#1890ff', ray: '#8fe8ff', air: '#9af0ff', belt: '#c8f8ff', dust: '#3ab0ff' },
   swords: { aura: '#ff3c1e', ray: '#ff9a4a', air: '#ff8a4a', belt: '#ffb070', dust: '#ff7a3c' },
   mind: { aura: '#6a3cff', ray: '#b8a0ff', air: '#c8b4ff', belt: '#8fd8ff', dust: '#6a8cff' },
   shield: { aura: '#2a8cff', ray: '#8fdcff', air: '#8fe0ff', belt: '#ffe0a0', dust: '#ffc860' }
@@ -65,7 +67,12 @@ function drawSphere(raster, [cx, cy], radius, clouds, t, lit, art) {
       const light = Math.max(0, -nx * 0.62 - ny * 0.5 + nz * 0.6);
       const noise = DITHER[((cy + y) & 3) * 4 + ((cx + x) & 3)] / 16 - 0.5;
       let level = light * 2.6 + (ground - 128) / 90;
-      if (lit && art === 'mind') { // pensamentos: faixas de mana e de sonho que se enrolam
+      if (lit && art === 'battery') { // tempestade: nuvens escuras rasgadas por relâmpagos
+        shades = STORM;
+        const flash = Math.sin(t * 9 + ground / 9) > 0.55;
+        const bolt = Math.abs(ground - 128 - 14 * Math.sin(t * 0.7 + ny * 4));
+        level = bolt < 6 ? (flash ? 6 : 4.6) : bolt < 13 ? 3.4 : 0.5 + light * 2.6 + (ground - 128) / 80;
+      } else if (lit && art === 'mind') { // pensamentos: faixas de mana e de sonho que se enrolam
         const swirl = Math.sin(ny * 9 + ground / 24 + t * 0.9);
         shades = swirl > 0 ? MANA : DREAM;
         level = 0.9 + light * 3.4 + Math.abs(swirl) * 1.1;
@@ -161,6 +168,47 @@ function drawMind(raster, [cx, cy], size, radius, lit, t) {
   }
 }
 
+// Pilha gigante: o planeta é o núcleo e as barras enchem de mana
+function drawBattery(raster, [cx, cy], size, radius, lit, t) {
+  const cyan = toRgb('#5ae0ff');
+  const place = (points) => points.map(([x, y]) => [cx + x * size, cy + y * size]);
+  const shape = (points, fill, edge, tone = STEEL) => {
+    const path = place(points);
+    if (fill) raster.fill(path, lit ? cyan : STEEL, fill);
+    let step = 0;
+    path.forEach((point, index) => { step = raster.line(...point, ...path[(index + 1) % path.length], lit ? tone : STEEL, edge, step); });
+  };
+  const run = (at) => (lit ? 0.8 : 0.27) + (((at - t * 36) % 100 + 100) % 100 < 10 ? (lit ? 0.9 : 0.2) : 0);
+  shape([[-0.7, -0.94], [0.7, -0.94], [0.8, -0.84], [0.8, 0.98], [0.7, 1.08], [-0.7, 1.08], [-0.8, 0.98], [-0.8, -0.84]], lit ? 0.16 : 0.06, run, toRgb('#e0f8ff'));
+  for (const side of [-1, 1]) shape([[side * 0.42 - 0.17, -1.12], [side * 0.42 + 0.17, -1.12], [side * 0.42 + 0.17, -0.94], [side * 0.42 - 0.17, -0.94]], lit ? 0.5 : 0.08, lit ? 0.9 : 0.25, GOLD);
+  if (size > 14) shape([[-0.68, -0.8], [0.68, -0.8], [0.68, 0.94], [-0.68, 0.94]], 0, lit ? 0.4 : 0.14, cyan);
+  // Seis barras: enchem de baixo para cima e recomeçam
+  const charge = (t * 0.45 % 1.35) * 6;
+  for (let i = 0; i < 6; i++) {
+    const bottom = 0.88 - i * 0.28;
+    const full = lit ? Math.min(1, Math.max(0, charge - i)) : 0;
+    const bar = place([[-0.6, bottom - 0.21], [0.6, bottom - 0.21], [0.6, bottom], [-0.6, bottom]]);
+    raster.fill(bar, lit ? cyan : STEEL, lit ? 0.12 + full * 0.5 : 0.05);
+    if (full > 0) raster.line(...bar[0], ...bar[1], WHITE, full * 0.7);
+  }
+  if (!lit || size < 14) return;
+  // Arco entre os dois polos e descargas até o planeta
+  const arc = (from, to, bend, seed) => {
+    const beat = Math.floor(t * 12 + seed);
+    let [x, y] = from;
+    for (let part = 1; part <= 5; part++) {
+      const wobble = part < 5 ? Math.sin(beat * 12.9 + part * 78.2 + seed) * size * bend : 0;
+      const next = [from[0] + (to[0] - from[0]) * part / 5 + wobble * 0.4, from[1] + (to[1] - from[1]) * part / 5 + wobble];
+      raster.line(x, y, ...next, WHITE, 0.9);
+      raster.line(x, y + 1, ...next.map((value, axis) => value + axis), cyan, 0.6);
+      [x, y] = next;
+    }
+  };
+  const [left, right] = place([[-0.42, -1.16], [0.42, -1.16]]);
+  arc(left, right, 0.12, 1);
+  for (const side of [-1, 1]) if (Math.sin(t * 3 + side * 1.7) > -0.2) arc([cx + side * 0.42 * size, cy - 0.94 * size], [cx + side * radius * 0.6, cy - radius * 0.8], 0.07, 5 + side);
+}
+
 export function drawPlanet(raster, { art, radius: wide }, spot, scale, clouds, t, lit) {
   const radius = Math.max(2, Math.round(wide * scale));
   const far = wide * 4.7 * scale;
@@ -178,6 +226,7 @@ export function drawPlanet(raster, { art, radius: wide }, spot, scale, clouds, t
   }
   if (scale > 0.06) {
     if (art === 'swords') for (const tilt of [0.72, -0.72]) drawSword(raster, spot, scale, tilt, lit, t + (tilt > 0 ? 1.4 : 0));
+    if (art === 'battery') drawBattery(raster, spot, wide * 2 * scale, radius, lit, t);
     if (art === 'mind') drawMind(raster, spot, wide * 2.1 * scale, radius, lit, t);
     if (art === 'shield') drawShield(raster, spot, wide * 2.15 * scale, lit, t);
   }

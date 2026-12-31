@@ -139,6 +139,14 @@ Regra antiga que continua: no nível 10 o personagem escolhe uma para sempre (ro
 - Fica **entre a Balança e a Ampulheta**, a 6 pontos do centro. As duas constelações andaram um pouco para abrir espaço; o Carlos liberou criar espaço quando precisar, mantendo a árvore como está.
 - Nome escolhido pelo Claude, a pedido, parecido com o do PoE **[TESTE]**.
 
+## Keystone Bateria Arcana
+
+- **Feito (0.11):** o Eldritch Battery do **PoE 2** (**[DECIDIDO]** pelo Carlos). Todo o Escudo de Vida **fixo** (flat) vira Mana, e só o fixo. O % de Escudo não entra na conta; o % de Mana vale sobre o total. O personagem fica sem Escudo de Vida.
+- O "+ Escudo %" que é da própria peça já está dentro do valor fixo dela, como no PoE.
+- Fica **ao lado da média do Olho** e sai dela. Combina com Mente Sobre o Corpo.
+- **[PENDENTE]** No PoE 2 ela também **dobra o custo de Mana** das habilidades. As nossas ainda não gastam Mana: perguntar ao Carlos quando gastarem.
+- Nome escolhido pelo Claude **[TESTE]**.
+
 ## Keystones de espada
 
 - **Feito (0.6):** Duas Espadas, depois da **ponta do FOR** (**[DECIDIDO]** pelo Carlos), custa 10 pontos vindo do centro. Regra em `src/config/keystones.js`, planeta em `src/ui/tree/planets.js`: morto quando apagado; aceso, vira um mundo em brasa atravessado por duas espadas.

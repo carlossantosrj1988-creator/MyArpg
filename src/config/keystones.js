@@ -34,5 +34,15 @@ export const KEYSTONES = [
       { text: 'O ESCUDO DE VIDA CONTINUA NA FRENTE DOS DOIS.' }
     ],
     modifiers: [{ stat: 'damageFromMana', kind: 'flat', value: 40 }]
+  },
+  {
+    // Eldritch Battery do PoE 2, ao lado da média do Olho
+    id: 'ks-bateria', name: 'BATERIA ARCANA', from: 'g8', x: 2228, y: 178, radius: 54, art: 'battery', color: '#5ad8ff',
+    effects: [
+      { good: true, text: 'TODO O ESCUDO DE VIDA FIXO VIRA MANA.' },
+      { text: 'OS BÔNUS EM % DE ESCUDO NÃO CONTAM NA TROCA.' },
+      { good: false, text: 'VOCÊ FICA SEM ESCUDO DE VIDA.' }
+    ],
+    modifiers: [{ stat: 'shieldToMana', kind: 'flat', value: 1 }]
   }
 ];

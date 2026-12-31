@@ -314,3 +314,5 @@ Testado em navegador com toque simulado (dano, morte, três reinícios, joystick
 - 0.7: Keystone Espada e Escudo (`shieldWithSword`). `planets.js` agora escolhe o desenho por `art`: `swords` ou `shield`.
 
 - 0.8: Keystone Mente Sobre o Corpo (`damageFromMana`, em `DefenseSystem`). Keystone pode ter posição direta (`x`, `y`) e `opens`, que empurra galhos vizinhos.
+
+- 0.11: Keystone Bateria Arcana (`shieldToMana`, em `PlayerStats.calculate`).

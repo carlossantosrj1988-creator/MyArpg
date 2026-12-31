@@ -148,3 +148,17 @@ test('todo planeta tem espaço em volta', () => {
     for (const node of tree.nodes.values()) if (node !== key && node.id !== 'centro') assert.ok(Math.hypot(node.x - key.x, node.y - key.y) > radius * 2.1, `${id} ${node.id}`);
   }
 });
+
+test('Bateria Arcana: só o Escudo fixo vira Mana; o % de Escudo não entra, o % de Mana sim', () => {
+  const { stats } = setup(0);
+  const mana = stats.values.mana;
+  stats.setModifiers('test', [{ stat: 'energyShield', kind: 'flat', value: 100 }, { stat: 'energyShield', kind: 'increased', value: 50 }]);
+  assert.deepEqual([stats.values.energyShield, stats.values.mana], [150, mana]);
+  const battery = KEYSTONES.find(({ id }) => id === 'ks-bateria').modifiers;
+  stats.setModifiers('passive-tree', battery);
+  assert.deepEqual([stats.values.energyShield, stats.energyShield.maxHp, stats.energyShield.hp, stats.values.mana], [0, 0, 0, mana + 100]);
+  stats.addModifier({ stat: 'mana', kind: 'increased', value: 20 });
+  assert.ok(Math.abs(stats.values.mana - (mana + 100) * 1.2) < 0.02);
+  stats.setModifiers('passive-tree', []);
+  assert.equal(stats.values.energyShield, 150);
+});

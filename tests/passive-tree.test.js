@@ -6,7 +6,7 @@ const total = (tree) => tree.getModifiers().map(({ value }) => value);
 
 test('árvore inteira está ligada ao centro', () => {
   const tree = new PassiveTree();
-  assert.equal(tree.nodes.size, 484);
+  assert.equal(tree.nodes.size, 485);
   for (const id of tree.nodes.keys()) if (id !== 'centro') assert.ok(tree.getPath(id).length > 0, id);
 });
 

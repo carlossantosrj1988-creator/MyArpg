@@ -71,12 +71,16 @@ export class PlayerStats {
       kind: c.kind,
       value: Math.floor(Math.floor(values[c.from] / c.every) * c.value * (c.from === 'strength' && c.stat === 'life' ? 1 - lessLife / 100 : 1))
     }));
+    // Keystone Bateria Arcana: só o valor fixo do Escudo vira Mana, antes de qualquer %
+    const converted = sumOf('shieldToMana', []).flat > 0;
+    if (converted) fromAttributes.push({ stat: 'mana', kind: 'flat', value: Math.max(0, this.base.energyShield + sumOf('energyShield', []).flat) });
     for (const stat of Object.keys(this.base)) {
       if (!ATTRIBUTES.includes(stat)) values[stat] = total(stat, fromAttributes);
     }
     // EV: flat e % aumentado separados; o máximo é values.energyShield
     const shield = sumOf('energyShield', fromAttributes);
-    values.energyShieldFlat = round(this.base.energyShield + shield.flat);
+    values.energyShieldFlat = converted ? 0 : round(this.base.energyShield + shield.flat);
+    if (converted) values.energyShield = 0;
     values.energyShieldIncreased = round(shield.increased);
 
     // Recarga do EV: cada bônus divide a espera, um de cada vez (retorno decrescente)
