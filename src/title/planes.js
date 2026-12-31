@@ -132,12 +132,13 @@ function cemetery() {
   scene.add(tree);
   const mist = Array.from({ length: 5 }, (_, i) => put(scene, new T.PlaneGeometry(13, 0.9), glow(0x9fd8c4, 0.2), 0, 0.4 + (i % 2) * 0.35, 5 - i * 2.4));
   const crow = new T.Group();
-  // Corvo: corpo fino e inclinado, cauda caída e bico comprido e escuro
-  put(crow, cone(0.17, 0.75, 6), 0x0a1214, -0.02, 0.32, 0, 0, 0, 2.2);
-  put(crow, box(0.42, 0.05, 0.14), 0x0a1214, -0.36, 0.12, 0, 0, 0, 0.55);
-  for (const z of [-0.06, 0.06]) put(crow, box(0.03, 0.2, 0.03), 0x0a1214, 0.02, 0.06, z);
-  const head = put(crow, ball(0.13, 0), 0x0a1214, 0.24, 0.55, 0);
-  put(head, cone(0.055, 0.34, 4), glow(0x33291f), 0.2, -0.03, 0, 0, 0, -Math.PI / 2 - 0.15);
+  // Corvo: peito erguido, cauda caída e bico comprido e escuro
+  put(crow, ball(0.2, 1), 0x0a1214, 0, 0.3, 0, 0, 0, 0.75).scale.set(1.45, 0.85, 0.8);
+  put(crow, box(0.42, 0.06, 0.16), 0x0a1214, -0.32, 0.06, 0, 0, 0, 0.8);
+  for (const z of [-0.07, 0.07]) put(crow, box(0.04, 0.2, 0.04), 0x0a1214, 0.04, 0.05, z);
+  const head = put(crow, ball(0.135, 1), 0x0a1214, 0.2, 0.62, 0);
+  put(head, cone(0.06, 0.3, 4), 0x0a1214, 0.22, -0.02, 0, 0, 0, -Math.PI / 2 - 0.12);
+  put(head, box(0.05, 0.05, 0.05), glow(0xd8fff0), 0.07, 0.04, 0.11);
   grave(1.5, 5.2, 1.15);
   crow.position.set(1.5, 1.62, 5.2);
   scene.add(crow);
