@@ -8,7 +8,8 @@ const HOLD = 700; // ms em pé até avisar, para não pausar num balanço da mã
 const BACK = 250; // ms deitado até voltar
 
 export const isTouchDevice = () => matchMedia('(pointer: coarse)').matches;
-const isInstalled = () => matchMedia('(display-mode: fullscreen), (display-mode: standalone)').matches;
+// No app (tools/app-android) a tela já nasce cheia e deitada
+const isInstalled = () => navigator.userAgent.includes('DimensoesApp') || matchMedia('(display-mode: fullscreen), (display-mode: standalone)').matches;
 export const isFullscreen = () => Boolean(document.fullscreenElement) || isInstalled();
 
 const lock = async () => { try { await screen.orientation?.lock?.('landscape'); } catch { /* o aparelho não deixa: fica o aviso */ } };
