@@ -19,6 +19,7 @@
 ## Suportes
 
 - **[DECIDIDO]** Cada habilidade aceita **2 suportes**. Os 2 espaços já vêm abertos: basta ter o suporte.
+- **[DECIDIDO]** O suporte precisa **cair** antes de ser usado. Cada um tem o seu peso, e os fortes são difíceis de conseguir. Suporte pode ser "roubado": o equilíbrio vem da raridade e do limite de 2 espaços, e não de penalidade.
 - **[DECIDIDO]** Não existe suporte de número simples (mais dano, mais velocidade). O suporte **muda como a habilidade funciona**.
 - **[DECIDIDO]** A única regra é o tipo: se o suporte tem tipo, a habilidade precisa ter o mesmo.
 - **[DECIDIDO]** Qualquer combinação é válida. O jogo resolve numa ordem de processos.
@@ -113,6 +114,6 @@ Regra antiga que continua: no nível 10 o personagem escolhe uma para sempre (ro
 - **[DECIDIDO]** **Duas espadas:** permite uma espada em cada mão, com a penalidade do PoE 2 (Giant's Blood): requisito de atributo das armas **x3**, e a Vida que vem da Força cai pela **metade**.
 - Exemplo: o Sabre de Plasma pede 75 / 75 e passaria a pedir 225 / 225.
 - **[DECIDIDO]** Com duas armas (espadas, facas ou pistolas), os golpes **alternam** entre as mãos, como no PoE. Cada golpe usa o dano, o crítico e a velocidade da arma daquela mão.
-- **[DECIDIDO]** Haverá um **suporte** que muda isso: as duas armas **batem juntas**, no mesmo golpe, **somando os valores**. Nome provisório: "Golpe Gêmeo". **[PENDENTE]** Penalidade: só se decide depois que o suporte existir, junto com a lista de suportes.
+- **[DECIDIDO]** Haverá um **suporte** que muda isso: as duas armas **batem juntas**, no mesmo golpe, **somando os valores**. Nome provisório: "Golpe Gêmeo". **[DECIDIDO]** Sem penalidade: o preço dele é ser difícil de achar e ocupar 1 dos 2 espaços.
 - **[TESTE]** Sem o suporte, cada mão usa o próprio dano crítico; com ele, os bônus somam (duas facas com +3 = x8). O nível de habilidade soma as duas mãos sempre.
 - Ideia citada pelo Carlos: existe também mecânica de bater com **uma mão só**. Detalhar depois.
