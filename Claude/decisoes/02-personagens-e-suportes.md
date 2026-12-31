@@ -99,3 +99,8 @@ Regra antiga que continua: no nível 10 o personagem escolhe uma para sempre (ro
 - Intenção do Carlos: travar o personagem naquela habilidade. É a hora em que o jogador decide se fica com aquele personagem, e errar dói mais ainda.
 - **[DECIDIDO]** Se der errado, o jogador pode guardar os equipamentos no baú da base, apagar o personagem (ou morrer) e começar outro do nível 1 com os itens guardados. É uma saída prevista, e não um defeito.
 - **[PENDENTE]** As passivas da aura travada ainda podem ser compradas ou removidas?
+
+## Área de presença
+
+- **[DECIDIDO]** O jogo tem **área de presença**, como no PoE 2: um círculo em volta do personagem. É importante, e o cetro pode aumentar.
+- **[PENDENTE]** Tamanho inicial, e o que depende dela (sugestão do Claude: auras só valem para criaturas e inimigos dentro do círculo).

@@ -46,13 +46,14 @@ O Carlos tirou FOR e DES da espada.
 | + Mana | |
 | + nível de magias (ver abaixo) | |
 
-- **Cetro:**
+- **Cetro:** flat para as criaturas e área de presença são **[DECIDIDO]**; o resto é **[TESTE]**.
 
 | Prefixos | Sufixos |
 |---|---|
-| % de Aura | + nível de habilidades de invocação |
-| % de dano das criaturas | % de velocidade de ataque das criaturas |
-| % de Vida das criaturas | % de resistência elemental das criaturas |
+| % de Aura do próprio cetro | + nível de habilidades de invocação |
+| + dano físico, fogo, gelo, raio ou caos das criaturas (5 afixos) | % de velocidade de ataque das criaturas |
+| % de dano das criaturas | % de resistência elemental das criaturas |
+| % de Vida das criaturas | % de área de presença |
 | + Mana | % de regeneração de Mana |
 
 ### Nível de magias na varinha
