@@ -214,9 +214,11 @@ O sorteio tem dois passos: primeiro **qual afixo**, pelo peso dele, e depois **q
 | % de dano físico (da própria arma) | 10–15 | 16–25 | 26–38 | 39–52 | 53–70 |
 | % elemental em ataques | 5–8 | 9–14 | 15–21 | 22–29 | 30–38 |
 | % de dano de magia | 8–12 | 13–20 | 21–30 | 31–42 | 43–55 |
-| % de velocidade de ataque ou conjuração | 3–4 | 5–6 | 7–9 | 10–12 | 13–16 |
+| % de velocidade de ataque ou conjuração, na arma **[DECIDIDO]** nível do PoE 1 | 5–7 | 8–12 | 13–17 | 18–22 | 23–27 |
+| % de velocidade de ataque ou conjuração, em luvas e anel | 3–4 | 5–6 | 7–9 | 10–12 | 13–16 |
 | % de chance de crítico | 8–12 | 13–18 | 19–26 | 27–35 | 36–45 |
 
 - Armas de 2 mãos (rifle e cajado): o dobro no + dano e no % de magia.
 - Anel e luvas: uns 40% do + dano da arma.
-- Conferência: Sabre de Plasma puro = 44,8 de DPS. Com + físico, % físico e velocidade T1 perfeitos = uns 128 (2,9 vezes), antes de árvore e suportes.
+- Conferência: Sabre de Plasma puro = 44,8 de DPS. Com + físico, % físico e velocidade T1 perfeitos = uns 141 (3,1 vezes), antes de árvore e suportes.
+- **[DECIDIDO]** O jogo é frenético: a velocidade fica alta. Se o DPS passar do ponto, reduzimos o **dano**, e não a velocidade.
