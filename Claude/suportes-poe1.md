@@ -5,7 +5,7 @@ Pedido do Carlos (0.20): ver as suportes do PoE 1 **uma por uma**, começando pe
 - Separadas pelo atributo que a gema **pede**, e não pela cor. Nome em inglês, como no jogo.
 - **Números da gema no nível 1** (pedido do Carlos: com os de nível 20 as passivas ficariam fortes demais). A descrição é um resumo do Claude, não o texto do jogo.
 - Fonte dos dados: Path of Building Community 2.69.1 (`src/Data/Gems.lua` e `src/Data/Skills/sup_*.lua`).
-- Coluna **Virou**: cada uma vai para uma de três caixas: **passiva**, **suporte** ou **descartada**. Na ordem da lista. Nesta etapa só se separa e já se ajusta o número (nerf ou buff). Constelação e divisão entre pequenas e médias ficam para depois.
+- Coluna **Virou**: cada uma vai para uma de três caixas: **passiva**, **suporte** ou **descartada**. Na ordem da lista. Nesta etapa só se separa e já se ajusta o número (nerf ou buff). **Quem fala nerf ou buff é o Carlos:** se ele não falar de número, fica o original. Constelação e divisão entre pequenas e médias ficam para depois.
 - As de Força são para **corpo a corpo** no nosso jogo, mesmo que no PoE sirvam para outros golpes. Não vão para o Titã.
 - Coluna **Tags**: as do PoE, traduzidas. Servem para saber em qual habilidade a **suporte** encaixa. Se virar **passiva**, a tag não manda: vale o que a descrição da passiva disser.
 - As versões **Awakened** são a mesma suporte mais forte, então ficam só listadas.
@@ -33,7 +33,7 @@ Pedido do Carlos (0.20): ver as suportes do PoE 1 **uma por uma**, começando pe
 | 8 | Chance to Bleed | Ataque, Físico | 25% de chance de sangrar e sangramento 10% mais forte. | **Passiva**. Descrição: *Ataques têm 25% de chance de causar sangramento. Seu sangramento dá 10% mais dano*. **Falta criar** o sangramento (dano com o tempo) no jogo |
 | 9 | Controlled Blaze | Fogo, Corpo a corpo, Ataque | 10% de chance de incendiar. Quanto mais você incendeia, mais forte a queimadura e mais fraco o golpe. | **Descartada** |
 | 10 | Corrupting Cry | Área, Físico, Grito, Duração | Gritos de guerra aplicam sangue corrompido, que dá dano com o tempo. O grito custa Vida. | **Descartada**, mas o **sangue corrompido** vai existir no jogo (Carlos) |
-| 11 | Damage on Full Life | Ataque | 20% mais dano com a Vida cheia. | **Passiva**, com **15%** (sugestão do Claude, **[TESTE]**). Descrição: *Ataques dão 15% mais dano enquanto sua Vida estiver cheia*. O Escudo de Vida apanha primeiro e mantém o bônus |
+| 11 | Damage on Full Life | Ataque | 20% mais dano com a Vida cheia. | **Passiva**, 20%, sem nerf: a condição já é chata (Carlos). Descrição: *Ataques dão 20% mais dano enquanto sua Vida estiver cheia*. O Escudo de Vida apanha primeiro e mantém o bônus |
 | 12 | Earthbreaker | Ataque, Corpo a corpo, Pancada no chão, Área, Totem | Um totem ancestral dá a pancada no chão por você. | |
 | 13 | Empower | Excepcional | Sobe o nível da habilidade ligada a ele. No nível 1 ainda não faz nada. | |
 | 14 | Endurance Charge on Melee Stun | Corpo a corpo, Ataque | Atordoar dá uma carga de tolerância, e cada carga dá 4% mais dano. | |
