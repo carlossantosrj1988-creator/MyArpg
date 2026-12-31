@@ -270,6 +270,17 @@ html, body {
 .syringe .marks { stroke: rgba(255, 255, 255, .7); stroke-width: 1.2; }
 .syringe .rubber { fill: #10142e; stroke: #dbe4ff; stroke-width: 1; }
 
+/* Pegar equipamento do chão */
+.hud .hud-pick {
+  --tone: #fff;
+  position: absolute; right: calc(16px + env(safe-area-inset-right)); bottom: calc(24px + env(safe-area-inset-bottom));
+  width: 150px; min-height: 58px; padding: 6px 8px; font-size: 15px; border: 2px solid var(--tone); box-shadow: 0 0 12px var(--tone);
+}
+.hud .hud-pick[hidden] { display: none; }
+.hud-pick b { display: block; font-size: 13px; line-height: 1.15; color: var(--tone); }
+.hud-bag { font-size: 12px; color: #aeb8e2; }
+.hud-bag.full { color: #ff7a8b; }
+
 /* Nível, XP e pontos da árvore */
 .hud-level {
   position: absolute;
@@ -334,4 +345,6 @@ html, body {
 @media (max-width: 599px) {
   .hud-menu { top: calc(92px + env(safe-area-inset-top)); left: 12px; right: 12px; }
   .hud-menu button { flex: 1; justify-content: center; padding: 0 4px; }
+  .hud .hud-pick { bottom: calc(96px + env(safe-area-inset-bottom)); }
+  .hud-menu svg { display: none; }
 }

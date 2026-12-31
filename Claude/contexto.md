@@ -220,3 +220,11 @@ Testado em navegador com toque simulado (dano, morte, três reinícios, joystick
 - Continua a proteção de 0,8 s depois de levar dano. Não têm efeito ainda: raridade (nada cai), Aura, presença e bônus das criaturas.
 - `tests/equipment-stats.test.js`. Testado no Chrome, sem erros.
 
+## 31/12/2026: monstro solta item
+
+- `DropGenerator.js` (quantos, categoria, o quê), `GroundItemSystem.js` (chão), `CurrencySystem.js` (bolsa de moedas e pedras), botão PEGAR no HUD e aba MOEDAS na tela Itens. Saiu o `DropGenerationPipeline.js`, que era só estrutura.
+- Suporte ainda não tem lista: a parte dele é dividida entre as outras categorias.
+- Botões TESTE na tela Itens: nível da arena, Drop x1/x10/x50 (começa em x10; o x1 é a regra real) e +5 itens.
+- Moedas ainda não podem ser usadas: é a próxima etapa.
+- `tests/drops.test.js`. Testado no Chrome, nas duas posições, sem erros.
+

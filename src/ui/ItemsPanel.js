@@ -1,11 +1,13 @@
 import { EQUIPMENT_SLOTS, ITEM_TYPE_NAMES, ATTRIBUTE_NAMES } from '../config/items/slots.js';
 import { generateItem, getItemBase } from '../items/generateItem.js';
 import { getItemName, getLocalStats, describeMod, formatNumber, RARITY_NAMES } from '../items/itemStats.js';
-import { itemIcon, slotIcon, heroArt } from './itemArt.js';
+import { describeDrop } from '../systems/CurrencySystem.js';
+import { itemIcon, slotIcon, heroArt, currencyIcon } from './itemArt.js';
 
 // Tela Itens: mochila de um lado, personagem no meio e equipamento do outro.
 // Tocar num item troca o personagem pela descrição dele.
 const TEST_LEVELS = [1, 15, 35, 55, 75, 100];
+const TEST_DROPS = [1, 10, 50];
 const DAMAGE_NAMES = { physical: 'físico', fire: 'de fogo', cold: 'de gelo', lightning: 'de raio', chaos: 'de caos' };
 const DEFENCE_NAMES = { defense: 'Defesa', evasion: 'Evasão', shield: 'Escudo' };
 const SLOT_NAMES = Object.fromEntries(EQUIPMENT_SLOTS.map(({ id, name }) => [id, name]));
@@ -48,12 +50,14 @@ export class ItemsPanel {
     this.root.hidden = true;
     this.root.innerHTML = `
       <header><h2>ITENS</h2><p></p><button type="button" class="st-close" data-do="close" aria-label="Fechar">✕</button></header>
-      <section class="it-side it-bag"><h3>MOCHILA <b></b></h3><div class="it-scroll"></div></section>
+      <section class="it-side it-bag"><div class="it-tabs"><button type="button" data-do="tab" data-slot="items">MOCHILA <b></b></button><button type="button" data-do="tab" data-slot="currency">MOEDAS</button></div><div class="it-scroll"></div></section>
       <section class="it-stage"></section>
       <section class="it-side it-gear"><h3>EQUIPADO</h3><div class="it-scroll"></div></section>`;
     const find = (selector) => this.root.querySelector(selector);
     this.note = find('header p');
-    this.count = find('.it-bag h3 b');
+    this.count = find('.it-tabs b');
+    this.tabs = [...this.root.querySelectorAll('.it-tabs button')];
+    this.tab = 'items';
     this.bag = find('.it-bag .it-scroll');
     this.gear = find('.it-gear .it-scroll');
     this.stage = find('.it-stage');
@@ -79,6 +83,8 @@ export class ItemsPanel {
     if (action === 'bag') this.select(this.inventory.items[index]);
     if (action === 'gear') this.select(this.equipment.slots[slot]);
     if (action === 'back') this.select(null);
+    if (action === 'tab') { this.tab = slot; this.select(null); this.bag.scrollTop = 0; }
+    if (action === 'currency') this.select(this.shown[index]);
     if (action === 'identify') item.identified = true;
     if (action === 'equip') this.report(this.equipment.equip(item, slot));
     if (action === 'unequip') this.report(this.equipment.unequip(this.equipment.getSlotOf(item)));
@@ -87,6 +93,7 @@ export class ItemsPanel {
     }
     if (action === 'level') this.testLevel = (this.testLevel + 1) % TEST_LEVELS.length;
     if (action === 'level') this.game.enemySystem.setLevel(this.getTestLevel());
+    if (action === 'drops') this.game.dropMultiplier = TEST_DROPS[(TEST_DROPS.indexOf(this.game.dropMultiplier) + 1) % TEST_DROPS.length];
     if (action === 'give') this.give(Number(index));
     this.render();
   }
@@ -123,6 +130,27 @@ export class ItemsPanel {
       : '<span class="it-tile empty"></span>').join('');
   }
 
+  // Empilha: uma linha por moeda ou por tier de pedra
+  buildCurrency() {
+    const before = this.selected?.kind && `${this.selected.kind}${this.selected.id}${this.selected.tier}`;
+    this.shown = this.game.currency.list();
+    if (!this.shown.length) return '<p class="it-none">Nenhuma moeda ainda.</p>';
+    return this.shown.map((entry, index) => {
+      const on = `${entry.kind}${entry.id}${entry.tier}` === before;
+      return `<button type="button" class="it-coin ${entry.kind} ${on ? 'on' : ''}" data-do="currency" data-index="${index}">` +
+        `${currencyIcon(entry)}<span>${describeDrop(entry).name}</span><b>${entry.amount}</b></button>`;
+    }).join('');
+  }
+
+  buildCoinCard(entry) {
+    const { name, description } = describeDrop(entry);
+    return `<article class="it-card coin ${entry.kind}">
+      <button type="button" class="it-back" data-do="back" aria-label="Voltar ao personagem">‹</button>
+      <div class="it-big">${currencyIcon(entry)}</div><h4>${name}</h4>
+      <p class="type">Você tem ${entry.amount}</p><p class="what">${description}.</p>
+      ${entry.kind === 'currency' ? '<p class="type">Usar moeda é a próxima etapa.</p>' : ''}</article>`;
+  }
+
   buildGear() {
     return EQUIPMENT_SLOTS.map(({ id, name }) => {
       const item = this.equipment.slots[id];
@@ -143,8 +171,8 @@ export class ItemsPanel {
         <dl>${numbers.map(([name, value]) => `<div><dt>${name}</dt><dd>${value}</dd></div>`).join('')}</dl></div>
       <div class="it-actions test"><small>TESTE</small>
         <button type="button" data-do="level">Arena nv ${this.getTestLevel()}</button>
-        <button type="button" data-do="give" data-index="1">+1 item</button>
-        <button type="button" data-do="give" data-index="5">+5</button>
+        <button type="button" data-do="drops">Drop x${this.game.dropMultiplier}</button>
+        <button type="button" data-do="give" data-index="5">+5 itens</button>
       </div>`;
   }
 
@@ -187,9 +215,12 @@ export class ItemsPanel {
     const { items, capacity } = this.inventory;
     this.count.textContent = `${items.length}/${capacity}`;
     this.note.textContent = this.message;
-    this.bag.innerHTML = this.buildBag();
+    for (const tab of this.tabs) tab.classList.toggle('on', tab.dataset.slot === this.tab);
+    this.bag.classList.toggle('coins', this.tab === 'currency');
+    this.bag.innerHTML = this.tab === 'currency' ? this.buildCurrency() : this.buildBag();
     this.gear.innerHTML = this.buildGear();
-    this.stage.innerHTML = this.selected ? this.buildCard(this.selected) : this.buildHero();
+    this.stage.innerHTML = !this.selected ? this.buildHero()
+      : this.selected.kind ? this.buildCoinCard(this.selected) : this.buildCard(this.selected);
     for (const { id } of EQUIPMENT_SLOTS) {
       const item = this.equipment.slots[id];
       if (item) this.stage.querySelector(`[data-part=${id}]`)?.classList.add('worn', item.rarity);

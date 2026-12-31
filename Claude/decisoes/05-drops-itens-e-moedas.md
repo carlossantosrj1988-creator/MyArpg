@@ -26,6 +26,10 @@
 
 **[PENDENTE]** Na fase 40 o mínimo vira 1, e todo comum soltaria item. Sugestão: o comum continua podendo soltar zero.
 
+**[TESTE]** No código desde 31/12/2026 (`config/dropRules.js`): o comum tem de 1% (nível 1) a 8% (nível 100) de chance de soltar algo, e solta 1 (80%), 2 (15%) ou 3 (5%). Mágico e raro: cada item a mais tem metade do peso do anterior. Na fase 40 o comum continua podendo soltar zero.
+
+**[TESTE]** No chão: equipamento é pego pelo botão PEGAR, que leva o mais perto; moeda e pedra vêm sozinhas de perto e vão para uma bolsa à parte, sem ocupar a mochila. Raro tem um raio de luz. No máximo 60 no chão: some primeiro o que vale menos.
+
 ## Quantidade e raridade
 
 Vêm dos implícitos da pedra e de itens como o Anel de Ouro. Não mexem no XP.

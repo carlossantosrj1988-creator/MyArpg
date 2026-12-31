@@ -1,0 +1,91 @@
+import { getItemName } from '../items/itemStats.js';
+import { describeDrop } from './CurrencySystem.js';
+
+const LIMIT = 60;       // itens no chão ao mesmo tempo
+const PULL = 110;       // px: moeda e pedra vêm sozinhas
+const PULL_SPEED = 520; // px por segundo
+const REACH = 90;       // px: distância para pegar equipamento
+const COLORS = { normal: 0xc9d2f2, magic: 0x5c9bff, rare: 0xffd23f, currency: 0xffb14a, stone: 0x3fe0c0 };
+const RANK = { normal: 0, currency: 1, magic: 1, stone: 2, rare: 3 };
+const css = (color) => `#${color.toString(16).padStart(6, '0')}`;
+
+// O que está no chão. Equipamento espera o jogador pegar; moeda e pedra são puxadas.
+export class GroundItemSystem {
+  // onCollect(drop): devolve false se não couber
+  constructor(scene, player, walls, onCollect) {
+    this.scene = scene; this.player = player; this.walls = walls; this.onCollect = onCollect;
+    this.drops = new Set();
+    this.nearest = null;
+  }
+
+  spawn(x, y, drops) {
+    drops.forEach((drop, index) => {
+      const angle = index * 2.4 + Math.random();
+      const distance = drops.length > 1 ? 24 + index * 9 : 0;
+      this.add(drop, this.freePoint(x, y, x + Math.cos(angle) * distance, y + Math.sin(angle) * distance));
+    });
+    // Sem espaço no chão, some primeiro o que vale menos, e o mais antigo
+    while (this.drops.size > LIMIT) {
+      this.remove([...this.drops].reduce((worst, entry) => RANK[entry.tone] < RANK[worst.tone] ? entry : worst));
+    }
+  }
+
+  // Nada pode cair dentro de uma parede
+  freePoint(fromX, fromY, x, y) {
+    const inside = this.walls.getChildren().some((wall) => Phaser.Geom.Rectangle.Contains(wall.getBounds(), x, y));
+    return inside ? { x: fromX, y: fromY } : { x, y };
+  }
+
+  add(drop, { x, y }) {
+    const equipment = drop.kind === 'equipment';
+    const tone = equipment ? drop.item.rarity : drop.kind;
+    const color = COLORS[tone];
+    const name = equipment ? getItemName(drop.item) : describeDrop(drop).name;
+    const parts = [];
+    if (tone === 'rare') parts.push(this.scene.add.rectangle(0, 0, 5, 130, color, 0.35).setOrigin(0.5, 1));
+    parts.push(equipment
+      ? this.scene.add.rectangle(0, 0, 13, 13, color).setAngle(45).setStrokeStyle(2, 0x070818)
+      : this.scene.add.circle(0, 0, 7, color).setStrokeStyle(2, 0x070818));
+    parts.push(this.scene.add.text(0, -20, name, {
+      fontFamily: 'system-ui, sans-serif', fontSize: '13px', fontStyle: 'bold', color: css(color), backgroundColor: '#070818cc', padding: { x: 5, y: 2 }
+    }).setOrigin(0.5));
+    const view = this.scene.add.container(x, y, parts).setDepth(tone === 'rare' ? 7 : 6).setScale(0.2);
+    this.scene.tweens.add({ targets: view, scale: 1, duration: 220, ease: 'Back.easeOut' });
+    this.drops.add({ drop, view, tone, color: css(color), name });
+  }
+
+  remove(entry) {
+    this.drops.delete(entry);
+    this.scene.tweens.killTweensOf(entry.view);
+    entry.view.destroy();
+  }
+
+  collect(entry) {
+    if (!entry || !this.drops.has(entry) || this.onCollect(entry.drop) === false) return false;
+    this.remove(entry);
+    if (this.nearest === entry) this.nearest = null;
+    return true;
+  }
+
+  // Botão PEGAR: leva o equipamento mais perto
+  collectNearest() { return this.collect(this.nearest); }
+
+  update(delta) {
+    this.nearest = null;
+    let best = REACH;
+    for (const entry of [...this.drops]) {
+      const { view, drop } = entry;
+      const dx = this.player.x - view.x;
+      const dy = this.player.y - view.y;
+      const distance = Math.hypot(dx, dy);
+      if (drop.kind === 'equipment') {
+        if (distance < best) { best = distance; this.nearest = entry; }
+        continue;
+      }
+      if (distance > PULL) continue;
+      const step = PULL_SPEED * delta / 1000;
+      if (distance <= step + 14) this.collect(entry);
+      else view.setPosition(view.x + dx / distance * step, view.y + dy / distance * step);
+    }
+  }
+}

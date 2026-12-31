@@ -114,6 +114,24 @@
 .items-panel .it-actions button:disabled { color: #8e9ac8; background: #10142e; border-color: rgba(142, 154, 200, .4); }
 .it-actions.test small { color: #ffd23f; font-weight: 700; }
 
+.it-tabs { display: flex; gap: 4px; }
+.items-panel .it-tabs button { flex: 1; min-height: 40px; padding: 0 4px; font-size: 13px; color: #aeb8e2; background: #10163a; border: 0; border-bottom: 2px solid #21e6ff; clip-path: polygon(0 0, calc(100% - 10px) 0, 100% 100%, 0 100%); }
+.items-panel .it-tabs button.on { color: #070818; background: #21e6ff; }
+.it-bag .it-scroll.coins { display: flex; flex-direction: column; }
+.it-none { padding: 12px 6px; color: #aeb8e2; }
+.it-coin { --tone: #ffb14a; flex: none; display: flex; align-items: center; gap: 8px; min-height: 46px; padding: 3px 10px 3px 5px; text-align: left; background: linear-gradient(160deg, #1c2450, #0c1029); border: 1.5px solid color-mix(in srgb, var(--tone) 55%, transparent); }
+.it-coin.stone, .it-card.stone { --tone: #3fe0c0; }
+.it-coin.on { border-color: #fff; background: #2b3a86; }
+.it-coin svg { flex: none; width: 34px; color: var(--tone); }
+.it-coin span { flex: 1; font-size: 14px; line-height: 1.15; }
+.it-coin b { font-size: 17px; font-variant-numeric: tabular-nums; }
+.items-panel svg text { font: 800 13px system-ui, sans-serif; fill: #fff; stroke: none; }
+.items-panel svg .f { fill: color-mix(in srgb, currentColor 30%, transparent); }
+.it-card.coin { --tone: #ffb14a; text-align: center; }
+.it-card.coin.stone { --tone: #3fe0c0; }
+.it-big svg { width: 84px; margin: 0 auto 6px; color: var(--tone); }
+.it-card .what { padding: 6px 0 10px; font-size: 17px; }
+
 /* Em pé: equipamento em cima, personagem ou descrição no meio, mochila embaixo */
 @media (max-width: 699px) {
   .items-panel {
@@ -128,4 +146,6 @@
   .it-gear small { font-size: 12px; line-height: 14px; }
   .it-bag .it-tile { aspect-ratio: auto; height: 50px; }
   .it-bag .it-tile svg { width: 36px; }
+  .it-bag { min-height: 270px; }
+  .it-bag .it-scroll.coins { flex: 1; overflow-y: auto; max-height: 218px; }
 }

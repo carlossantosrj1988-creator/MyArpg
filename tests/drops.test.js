@@ -1,0 +1,60 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { DropGenerator } from '../src/systems/DropGenerator.js';
+import { CurrencySystem, describeDrop } from '../src/systems/CurrencySystem.js';
+import { CURRENCY_TYPES } from '../src/config/currency.js';
+
+function seeded(seed) {
+  return () => {
+    seed = (seed + 0x6D2B79F5) | 0;
+    let t = Math.imul(seed ^ (seed >>> 15), 1 | seed);
+    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
+const generator = new DropGenerator({});
+const near = (value, expected, tolerance, label) => assert.ok(Math.abs(value - expected) <= tolerance, `${label}: ${value} (esperado ${expected})`);
+
+test('comum começa seco: 1% no nível 1 e 8% no nível 100', () => {
+  const random = seeded(3);
+  for (const [level, expected] of [[1, 1], [100, 8]]) {
+    let dropped = 0;
+    for (let i = 0; i < 50000; i++) if (generator.generate({ level, random }).length) dropped++;
+    near(dropped / 500, expected, 0.4, `nível ${level}`);
+  }
+});
+
+test('mágico e raro soltam dentro da faixa, puxando para o mínimo', () => {
+  const random = seeded(4);
+  for (const [category, minimum, maximum] of [['magic', 1, 6], ['rare', 2, 7]]) {
+    const amounts = Array.from({ length: 4000 }, () => generator.generate({ level: 1, category, random }).length);
+    assert.deepEqual([Math.min(...amounts), Math.max(...amounts)], [minimum, maximum]);
+    near(amounts.filter((amount) => amount === minimum).length / 40, 50.8, 3, category);
+  }
+});
+
+test('categorias, níveis mínimos e tier das pedras são respeitados', () => {
+  const random = seeded(5);
+  const count = { equipment: 0, currency: 0, stone: 0 };
+  for (let i = 0; i < 40000; i++) count[generator.rollDrop({ level: 100, category: 'common', rarityPercent: 0, random }).kind]++;
+  near(count.equipment / 400, 50, 1, 'equipamento'); // 40 de 80, sem os suportes
+  near(count.currency / 400, 31.25, 1, 'moeda');
+  near(count.stone / 400, 18.75, 1, 'pedra');
+  for (let i = 0; i < 5000; i++) {
+    const level = 1 + i % 100;
+    const drop = generator.rollDrop({ level, category: 'common', rarityPercent: 250, random });
+    if (drop.kind === 'currency') assert.ok(CURRENCY_TYPES.find(({ id }) => id === drop.id).level <= level);
+    if (drop.kind === 'stone') assert.ok(level >= 5 && drop.tier >= 1 && drop.tier <= Math.min(20, Math.floor((level - 5) / 4) + 1));
+    if (drop.kind === 'equipment') assert.ok(drop.item.itemLevel <= level);
+    if (drop.kind !== 'equipment') assert.ok(describeDrop(drop).name);
+  }
+});
+
+test('bolsa empilha por moeda e por tier de pedra', () => {
+  const bag = new CurrencySystem({});
+  for (const drop of [{ kind: 'currency', id: 'spark' }, { kind: 'stone', id: 'phase', tier: 3 }, { kind: 'currency', id: 'spark' }, { kind: 'stone', id: 'phase', tier: 4 }]) bag.add(drop);
+  assert.deepEqual(bag.list().map(({ id, tier, amount }) => [id, tier, amount]), [['spark', undefined, 2], ['phase', 4, 1], ['phase', 3, 1]]);
+  assert.equal(bag.spend({ kind: 'currency', id: 'spark' }, 3), false);
+  assert.equal(bag.spend({ kind: 'currency', id: 'spark' }, 2), true);
+  assert.equal(bag.get({ kind: 'currency', id: 'spark' }), 0);
+});

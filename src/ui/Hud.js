@@ -37,13 +37,15 @@ const show = (value) => (Math.floor(value * 10 + 1e-6) / 10).toLocaleString('pt-
 const setText = (element, text) => { if (element.textContent !== text) element.textContent = text; };
 
 export class Hud {
-  // actions: { status, items, passives, chooseMobility, useMobility }
+  // actions: { status, items, passives, chooseMobility, useMobility, pickUp }
   constructor(scene, game, passiveTree, actions) {
     this.stats = game.player.stats;
     this.experience = game.experience;
     this.passiveTree = passiveTree;
     this.potions = game.potions;
     this.mobility = game.mobility;
+    this.ground = game.ground;
+    this.inventory = game.inventory;
     this.root = document.createElement('div');
     this.root.className = 'hud';
     this.root.innerHTML = `
@@ -57,17 +59,21 @@ export class Hud {
       </div>
       <nav class="hud-menu">
         <button type="button" data-action="status">${ICONS.status}STATUS</button>
-        <button type="button" data-action="items">${ICONS.items}ITENS</button>
+        <button type="button" data-action="items">${ICONS.items}ITENS<span class="hud-bag"></span></button>
         <button type="button" data-action="passives">${ICONS.passives}PASSIVAS<span class="hud-points" hidden></span></button>
       </nav>
       <div class="hud-levelup"></div>
       <button type="button" class="hud-move" data-action="move"><span class="hud-move-icon"></span><b></b></button>
+      <button type="button" class="hud-pick" data-action="pick" hidden>PEGAR<b></b></button>
       <div class="hud-potions">
         <button type="button" class="life" data-action="life">${SYRINGE}<b></b></button>
         <button type="button" class="mana" data-action="mana">${SYRINGE}<b></b></button>
       </div>
       <div class="hud-xp"><i></i></div>`;
     const find = (selector) => this.root.querySelector(selector);
+    this.pickButton = find('.hud-pick');
+    this.pickLabel = find('.hud-pick b');
+    this.bagLabel = find('.hud-bag');
     this.levelLabel = find('.hud-level b');
     this.xpFill = find('.hud-xp i');
     this.points = find('.hud-points');
@@ -85,6 +91,7 @@ export class Hud {
     // Poção age ao encostar o dedo; os menus, ao soltar
     this.bind(find('[data-action=life]'), 'pointerdown', () => this.potions.use('life'));
     this.bind(find('[data-action=mana]'), 'pointerdown', () => this.potions.use('mana'));
+    this.bind(this.pickButton, 'pointerdown', actions.pickUp);
     this.bind(find('[data-action=status]'), 'pointerup', actions.status);
     this.bind(find('[data-action=passives]'), 'pointerup', actions.passives);
     this.bind(find('[data-action=items]'), 'pointerup', actions.items);
@@ -196,6 +203,18 @@ export class Hud {
     }
 
     this.updateMobility();
+    this.updateGround();
+  }
+
+  updateGround() {
+    const { nearest } = this.ground;
+    this.pickButton.hidden = !nearest;
+    if (nearest) {
+      setText(this.pickLabel, nearest.name);
+      this.pickButton.style.setProperty('--tone', nearest.color);
+    }
+    setText(this.bagLabel, `${this.inventory.items.length}/${this.inventory.capacity}`);
+    this.bagLabel.classList.toggle('full', this.inventory.free <= 0);
   }
 
   updateMobility() {

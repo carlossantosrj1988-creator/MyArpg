@@ -31,6 +31,7 @@ export class UIScene extends Phaser.Scene {
       items: () => open(this.itemsPanel),
       passives: () => open(this.passiveTreePanel),
       chooseMobility: () => open(this.mobilityPanel),
+      pickUp: () => game.ground.collectNearest(),
       useMobility: () => game.mobility.use(game.inputSystem.getDirection())
     });
 

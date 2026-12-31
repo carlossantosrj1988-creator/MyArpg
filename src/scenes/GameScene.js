@@ -16,6 +16,9 @@ import { SpiritSystem } from '../systems/SpiritSystem.js';
 import { MobilitySystem } from '../systems/MobilitySystem.js';
 import { InventorySystem } from '../systems/InventorySystem.js';
 import { EquipmentSystem } from '../systems/EquipmentSystem.js';
+import { CurrencySystem } from '../systems/CurrencySystem.js';
+import { DropGenerator } from '../systems/DropGenerator.js';
+import { GroundItemSystem } from '../systems/GroundItemSystem.js';
 import { AttackSystem } from '../systems/AttackSystem.js';
 import { STARTER_WEAPON } from '../config/attack.js';
 import { generateItem } from '../items/generateItem.js';
@@ -67,6 +70,10 @@ export class GameScene extends Phaser.Scene {
 
     this.inventory = new InventorySystem(this);
     this.equipment = new EquipmentSystem({ inventory: this.inventory, stats: this.player.stats });
+    this.currency = new CurrencySystem(this);
+    this.dropGenerator = new DropGenerator(this);
+    this.dropMultiplier = 10; // teste: na regra real o comum quase não solta
+    this.ground = new GroundItemSystem(this, this.player, walls, (drop) => this.collect(drop));
     const weapon = generateItem({ monsterLevel: 1, force: { baseId: STARTER_WEAPON, rarity: 'normal' } });
     this.inventory.add(weapon);
     this.equipment.equip(weapon);
@@ -81,7 +88,7 @@ export class GameScene extends Phaser.Scene {
     this.enemyMovement = new EnemyMovementSystem(walls);
     this.enemySystem = new EnemySystem(
       this, this.player, walls, this.characterAnimations, this.enemyMovement,
-      (enemy) => this.gainExperience(enemy)
+      (enemy) => this.onEnemyKilled(enemy)
     );
 
     this.combatSystem = new CombatSystem(this, this.enemySystem, walls, {
@@ -114,6 +121,27 @@ export class GameScene extends Phaser.Scene {
     this.potions.update(delta);
     if (!this.mobility.isStunned) this.skillSystem.update(delta); // caído não ataca
     this.combatSystem.update(delta);
+    this.ground.update(delta);
+  }
+
+  onEnemyKilled(enemy) {
+    const { x, y, type } = enemy;
+    this.ground.spawn(x, y, this.dropGenerator.generate({
+      level: type.level, category: type.category,
+      rarityPercent: this.player.stats.sum('itemRarity'), chanceMultiplier: this.dropMultiplier
+    }));
+    this.gainExperience(enemy);
+  }
+
+  // Equipamento vai para a mochila; moeda e pedra, para a bolsa
+  collect(drop) {
+    if (drop.kind === 'equipment') {
+      if (this.inventory.add(drop.item)) return true;
+      this.combatEffects.text(this.player.x, this.player.y - 40, 'MOCHILA CHEIA', '#ff7a8b');
+      return false;
+    }
+    this.currency.add(drop);
+    return true;
   }
 
   // Vida e Mana ao acertar ou ao matar, por monstro

@@ -19,6 +19,25 @@ const ICONS = {
   belt: '<path class="f" d="M3 17h42v14H3z"/><path d="M17 13h14v22H17zM24 24h9"/><path d="M8 24h2M38 24h2"/>'
 };
 
+// Moeda: um chip com um símbolo. Pedra: um cristal com o número do tier.
+const CHIP = '<path class="f" d="M12 7h24l5 5v24l-5 5H12l-5-5V12z"/><path d="M15 7V3M24 7V3M33 7V3M15 45v-4M24 45v-4M33 45v-4M7 15H3M7 24H3M7 33H3M45 15h-4M45 24h-4M45 33h-4"/>';
+const SYMBOLS = {
+  spark: '<path d="M24 14v20M14 24h20M18 18l12 12M30 18L18 30"/>',
+  restart: '<path d="M32 19a10 10 0 1 0 2 8M33 13v7h-7"/>',
+  'extra-module': '<path d="M24 15v18M15 24h18"/>',
+  upgrade: '<path d="M15 26l9-10 9 10M15 34l9-10 9 10"/>',
+  overload: '<path d="M27 13l-10 13h7l-3 10 10-13h-7z"/>',
+  format: '<circle cx="24" cy="24" r="10"/><path d="M17 31l14-14"/>',
+  undo: '<path d="M20 15l-6 6 6 6M14 21h13a6 6 0 0 1 0 12h-7"/>',
+  'short-circuit': '<path d="M13 24h5l3-8 6 16 3-8h5"/>',
+  virus: '<circle cx="24" cy="24" r="6"/><path d="M24 18v-5M24 35v-5M18 24h-5M35 24h-5M20 20l-4-4M28 28l4 4M28 20l4-4M20 28l-4 4"/>',
+  'pure-core': '<path d="M24 13l10 11-10 11-10-11z"/><circle cx="24" cy="24" r="2.5"/>',
+  eraser: '<path d="M16 16l16 16M32 16L16 32"/>',
+  calibrator: '<circle cx="24" cy="24" r="9"/><path d="M24 12v7M24 29v7M12 24h7M29 24h7"/>'
+};
+export const currencyIcon = ({ kind, id, tier }) => svg(kind === 'currency' ? CHIP + SYMBOLS[id]
+  : `<path class="f" d="M24 4l14 12-4 22-10 7-10-7-4-22z"/><path d="M10 16l14 5 14-5M24 21v24"/><text x="24" y="19" text-anchor="middle">${tier}</text>`);
+
 export const itemIcon = (item) => svg(ICONS[item] ?? '');
 export const slotIcon = (slot) => itemIcon({ hand1: 'knife', hand2: 'shield', ring1: 'ring', ring2: 'ring' }[slot] ?? slot);
 
