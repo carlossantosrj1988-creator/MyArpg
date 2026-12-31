@@ -15,7 +15,7 @@ Pedido do Carlos (0.20): ver as suportes do PoE 1 **uma por uma**, começando pe
 | For | 46 | 7 | **pronto**: 16 passivas, 8 suportes, 2 Keystones, 20 fora |
 | Dex | 39 | 9 | depois |
 | Int | 58 | 13 | depois |
-| For e Dex | 11 | 1 | depois |
+| For e Dex | 11 | 1 | **em andamento** |
 | For e Int | 30 | 3 | depois |
 | Dex e Int | 40 | 5 | depois |
 
@@ -191,21 +191,21 @@ Awakened: Added Chaos Damage, Added Lightning Damage, Blasphemy, Controlled Dest
 
 ## 4. For e Dex
 
-O que cada uma faz entra quando chegar a vez do grupo.
+Números de nível 1.
 
-| Nº | Suporte | Tags | Virou |
-|---|---|---|---|
-| 1 | Additional Accuracy | Ataque | |
-| 2 | Ballista Totem | Arco, Projétil, Totem | |
-| 3 | Bloodsoaked Banner | Excepcional, Físico, Duração | |
-| 4 | Close Combat | Corpo a corpo, Ataque, Duração | |
-| 5 | Expert Retaliation | Revide | |
-| 6 | Greater Multistrike | Excepcional, Ataque, Corpo a corpo | |
-| 7 | Impale | Ataque, Físico | |
-| 8 | Momentum | Ataque, Duração | |
-| 9 | Multistrike | Ataque, Corpo a corpo | |
-| 10 | Rupture | Ataque, Físico, Crítico | |
-| 11 | Sadism | nenhuma | |
+| Nº | Suporte | Tags | O que faz | Virou |
+|---|---|---|---|---|
+| 1 | Additional Accuracy | Ataque | +74 de precisão nos ataques. | |
+| 2 | Ballista Totem | Arco, Projétil, Totem | Um totem de balista usa o ataque de arco ou varinha por você, com menos dano e metade da velocidade. Dá para ter mais 2. | |
+| 3 | Bloodsoaked Banner | Excepcional, Físico, Duração | O estandarte aplica sangue corrompido em volta e custa Vida. | |
+| 4 | Close Combat | Corpo a corpo, Ataque, Duração | 25% mais dano em inimigo colado, e pode dar 20% de velocidade de ataque por 2 s. Só machado e espada. | |
+| 5 | Expert Retaliation | Revide | Habilidades de revide recarregam 40% mais rápido e ficam disponíveis por mais tempo. | |
+| 6 | Greater Multistrike | Excepcional, Ataque, Corpo a corpo | O golpe se repete mais 3 vezes, cada uma mais forte que a anterior. | |
+| 7 | Impale | Ataque, Físico | 60% de chance de empalar: guarda parte do dano físico do golpe e devolve nos próximos golpes. | |
+| 8 | Momentum | Ataque, Duração | Atacar parado acumula até 3 pilhas de 15% de velocidade de ataque. Ao andar, elas viram velocidade de movimento. | |
+| 9 | Multistrike | Ataque, Corpo a corpo | O golpe se repete mais 2 vezes em inimigos aleatórios: 35% mais velocidade, 30% menos dano, e as repetições ganham 22% e 44%. | **Suporte**, sem mudar número. O Carlos gosta dela. Descrição: *O golpe se repete mais 2 vezes em inimigos próximos. Ataca 35% mais rápido, com 30% menos dano. As repetições dão 22% e 44% mais dano* |
+| 10 | Rupture | Ataque, Físico, Crítico | Crítico que faz sangrar também rompe: o sangramento dói 20% mais e corre 25% mais rápido. | |
+| 11 | Sadism | nenhuma | Efeitos de dano com o tempo correm 60% mais rápido, mas duram 70% menos. | |
 
 Awakened: Multistrike.
 
