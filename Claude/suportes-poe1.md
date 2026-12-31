@@ -23,7 +23,7 @@ Pedido do Carlos (0.20): ver as suportes do PoE 1 **uma por uma**, começando pe
 
 | Nº | Suporte | Tags | O que faz | Virou |
 |---|---|---|---|---|
-| 1 | Added Fire Damage | Fogo, Físico | Ganha 25% do dano físico como fogo extra. | **Passiva**, com **15%** (nerf do Carlos). Corpo a corpo |
+| 1 | Added Fire Damage | Fogo, Físico | Ganha 25% do dano físico como fogo extra. | **Passiva**, com **15%** (nerf do Carlos). Descrição: *Ataques corpo a corpo ganham 15% do dano físico como dano de fogo extra* |
 | 2 | Ancestral Call | Corpo a corpo, Ataque, Golpe direto | O golpe acerta 2 alvos a mais ao mesmo tempo, com 19% menos dano neles. | **Suporte**, sem mudar número |
 | 3 | Arrogance | Aura | Auras 10% mais fortes, mas reservam Vida no lugar de Mana. | |
 | 4 | Behead | Corpo a corpo, Ataque, Golpe direto | Mais alcance e 30% mais dano em inimigo com pouca Vida. Ao matar um raro, rouba um modificador dele por 20 s. | |
