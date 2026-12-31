@@ -83,3 +83,16 @@ Regra antiga que continua: no nível 10 o personagem escolhe uma para sempre (ro
 
 - **[DECIDIDO]** Pontos de habilidade, de aura e de passiva podem ser removidos usando uma **moeda própria**, a mesma para todos.
 - **[DECIDIDO]** Nome **Desfazer** (Orb of Regret no PoE): 1 moeda remove 1 ponto. Peso 26 no drop.
+
+## Vírus na habilidade e na aura
+
+**[DECIDIDO]** Ideia do Carlos: o jogador pode usar a moeda **Vírus** (Vaal) nele mesmo, em uma habilidade ou em uma aura.
+
+| Resultado | Chance |
+|---|---:|
+| +1 nível (ex.: do 10 para o 11) | 1/3 |
+| fica igual | 1/3 |
+| -1 nível (ex.: do 10 para o 9) | 1/3 |
+
+- Depois disso, ela fica **travada para sempre**: não dá para colocar nem tirar pontos, nem com Desfazer.
+- **[PENDENTE]** Os suportes da habilidade travada ainda podem ser trocados? (Sugestão do Claude: sim.) E as passivas da aura travada?
