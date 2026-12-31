@@ -118,3 +118,8 @@ Testado em navegador com toque simulado (dano, morte, três reinícios, joystick
 ## Atualização 19: junção da fundação de XP/drops (30/12/2026)
 
 - Conflito do pull request nº 4 resolvido: cálculos do PR + módulos preparados da `main`. Tudo desligado, sem efeito no jogo. Detalhes no `CONTEXT.md`, seção 19.
+
+## Atualização 20: decisões da conversa de 30/12/2026
+
+- Criada a pasta `Claude/decisoes/`, com as decisões do Carlos separadas por assunto, o plano em etapas e as pendências. Aviso no topo do `CONTEXT.md` e do `GDD_SYSTEMS_FOUNDATION.md`.
+- Só texto: nenhum arquivo do jogo mudou.

@@ -10,6 +10,8 @@ Documento central de contexto e continuidade do projeto.
 - Repositório: https://github.com/carlossantosrj1988-creator/MyArpg
 - Origem: consolida o `claude.txt` (versão 1.0). Histórico em `Claude/contexto.md`.
 
+> **Decisões mais novas (30/12/2026):** leia primeiro [Claude/decisoes/00-LEIA-PRIMEIRO.md](Claude/decisoes/00-LEIA-PRIMEIRO.md). Onde este arquivo disser algo diferente (50 fases, 3 modos, 1 habilidade por personagem etc.), vale o que está lá.
+
 Seções: 1 Projeto · 2 Regras aprovadas · 3 Implementado · 4 Não implementado · 5 Valores de referência · 6 Decisões pendentes · 7 Arquitetura · 8 Regras para o Claude
 
 Documento complementar de design: [GDD_SYSTEMS_FOUNDATION.md](GDD_SYSTEMS_FOUNDATION.md) — fundação de progressão das fases, XP do personagem e monstros, geração de drops, raridade, Item Level, Pedras de Fase e decisões pendentes. O documento descreve regras de design; não significa que os sistemas estejam implementados.

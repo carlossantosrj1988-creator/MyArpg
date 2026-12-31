@@ -6,6 +6,8 @@
 
 Este documento reúne a fundação definida para progressão das fases, níveis do personagem, XP dos monstros, geração universal de drops, raridade, Item Level e Pedras de Fase. Ele complementa `CONTEXT.md`; não o substitui.
 
+> **Atualizado em 30/12/2026:** fases, pedras, grupos, drops e moedas mudaram. Vale o que está em [Claude/decisoes/](Claude/decisoes/00-LEIA-PRIMEIRO.md) onde houver diferença. A curva de XP daqui continua valendo.
+
 ---
 
 ## 1. Progressão das fases e dificuldade

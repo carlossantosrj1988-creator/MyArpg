@@ -1,0 +1,39 @@
+# 6. Pendências e ideias para depois
+
+Não inventar resposta para nada desta lista. Perguntar ao Carlos, uma coisa por vez, quando chegar a etapa.
+
+## Falta decidir
+
+| Assunto | Antes da etapa |
+|---|---:|
+| Quem é o boss da fase 1 | 2 |
+| Grupo só de raros existe? | 2 |
+| Comum pode soltar zero na fase 40? | 4 |
+| Quantidade aumenta também a chance de o comum soltar? | 4 |
+| Chance de cada raridade (Normal, Mágico, Raro, Único) | 4 |
+| Nomes dos 8 tipos de arma e das 6 famílias de armadura | 4 |
+| Lista de amuletos e cintos, e o Moonstone Ring | 4 |
+| Lista de afixos, com pesos e valores | 4 |
+| Tamanho da mochila | 4 |
+| Devolver pontos da árvore durante a partida? | 5 |
+| Primeiro personagem e suas 5 habilidades | 6 |
+| Usa as 5 habilidades juntas ou escolhe? | 6 |
+| Como o personagem adquire as características | 6 |
+| Ordem dos processos dos suportes | 6 |
+| Mod da pedra de +1 modificador: monstro normal ou mágico? | 7 |
+| Divisão dos tiers de baixo nas fases de T2 e T3 | 7 |
+| Nível em que as moedas novas começam a cair | 7 |
+| Abrir fase num modo abre nos outros? | 9 |
+| As 4 pedras dividem os mesmos 15% de drop? | 9 |
+| As pedras novas também vão até o T20? | 9 |
+| Bônus da pedra do Infinito | 9 |
+| Drops exclusivos dos únicos | depois |
+| XP dos bosses | depois |
+| Mecânica definitiva de vidas extras e do Continue | depois |
+| História e cenário | depois |
+
+## Ideias guardadas
+
+- **Filtro de loot**, como o do PoE 2, porque o fim do jogo vai dropar muita coisa. O Carlos pediu só para deixar registrado. Sugestão: botões (Tudo, Normal, Exigente, Meu filtro), raio de luz e som nos itens bons.
+- Moeda, suporte e pedra puxados sozinhos ao passar perto; equipamento só tocando. Sugestão do Claude, sem resposta.
+- No Infinito, um caçador que persegue quem carrega saque demais. Sugestão do Claude, sem resposta.
