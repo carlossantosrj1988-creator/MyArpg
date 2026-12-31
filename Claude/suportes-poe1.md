@@ -195,7 +195,7 @@ Números de nível 1.
 
 | Nº | Suporte | Tags | O que faz | Virou |
 |---|---|---|---|---|
-| 1 | Additional Accuracy | Ataque | +74 de precisão nos ataques. | |
+| 1 | Additional Accuracy | Ataque | +74 de precisão nos ataques. | **Descartada**: não existe precisão no jogo |
 | 2 | Ballista Totem | Arco, Projétil, Totem | Um totem de balista usa o ataque de arco ou varinha por você, com menos dano e metade da velocidade. Dá para ter mais 2. | |
 | 3 | Bloodsoaked Banner | Excepcional, Físico, Duração | O estandarte aplica sangue corrompido em volta e custa Vida. | |
 | 4 | Close Combat | Corpo a corpo, Ataque, Duração | 25% mais dano em inimigo colado, e pode dar 20% de velocidade de ataque por 2 s. Só machado e espada. | |
