@@ -1,3 +1,4 @@
+import { KEYSTONES } from '../config/keystones.js';
 import { Ascendancy } from './Ascendancy.js';
 import { TREE_LAYOUT } from '../config/passiveTreeLayout.js';
 
@@ -91,6 +92,9 @@ export class PassiveTree {
     for (const id of this.active.keys()) {
       for (const [key, value] of Object.entries(this.getAttributes(id) ?? {})) totals[key] += value;
     }
-    return Object.entries(ATTRIBUTES).map(([key, stat]) => ({ stat, kind: 'flat', value: totals[key] }));
+    return [
+      ...Object.entries(ATTRIBUTES).map(([key, stat]) => ({ stat, kind: 'flat', value: totals[key] })),
+      ...KEYSTONES.filter(({ id }) => this.active.has(id)).flatMap(({ modifiers }) => modifiers)
+    ];
   }
 }

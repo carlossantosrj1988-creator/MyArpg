@@ -224,9 +224,9 @@ export class ItemsPanel {
     const missing = this.equipment.getMissing(item);
     const sleeping = slot && !this.equipment.isActive(item);
     const { stats } = this.game.player;
-    const hands = base.hands ? ` · ${base.hands === 2 ? '2 mãos' : '1 mão'}` : '';
+    const hands = base.hands ? ` · ${this.equipment.getHands(item) === 2 ? '2 mãos' : '1 mão'}` : '';
     const need = [[`Nível ${item.requiredLevel}`, stats.level >= item.requiredLevel],
-      ...Object.entries(base.requirements).map(([key, value]) => [`${value} ${ATTRIBUTE_NAMES[key]}`, (stats.values[key] ?? 0) >= value])];
+      ...Object.entries(this.equipment.getRequirements(item)).map(([key, value]) => [`${value} ${ATTRIBUTE_NAMES[key]}`, (stats.values[key] ?? 0) >= value])];
     const affixes = [...item.affixes].sort((a, b) => a.kind.localeCompare(b.kind));
     const mods = !item.identified ? '<p class="unknown">Não identificado</p>'
       : affixes.length ? `<ul class="mods">${affixes.map((affix) => `<li><small>T${affix.tier}</small>${describeMod(affix)}</li>`).join('')}</ul>` : '';

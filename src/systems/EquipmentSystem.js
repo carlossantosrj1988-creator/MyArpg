@@ -2,7 +2,6 @@ import { EQUIPMENT_SLOTS, ATTRIBUTE_NAMES } from '../config/items/slots.js';
 import { getItemBase } from '../items/generateItem.js';
 import { getItemModifiers } from '../items/itemModifiers.js';
 
-const isTwoHanded = (item) => Boolean(item) && getItemBase(item).hands === 2;
 const isSceptre = (item) => Boolean(item) && getItemBase(item).item === 'sceptre';
 
 // Quem veste o quê, e o que isso dá ao personagem.
@@ -15,11 +14,38 @@ export class EquipmentSystem {
     this.active = new Set(); // vestidos cujo requisito está cumprido
   }
 
+  // Com a Keystone Duas Espadas, a espada passa a ser de 1 mão.
+  getHands(item) {
+    const { hands, item: type } = getItemBase(item);
+    return type === 'sword' && this.context.stats.sum('oneHandedSwords') > 0 ? 1 : hands;
+  }
+
+  // As duas mãos aceitam estes dois juntos? O escudo com espada depende de outra Keystone, que ainda não existe.
+  canPair(first, second) {
+    if (!first || !second) return true;
+    if (this.getHands(first) === 2 || this.getHands(second) === 2) return false;
+    const types = [first, second].map((item) => getItemBase(item).item);
+    if (types.includes('sword') && types.includes('shield')) return false;
+    return !(isSceptre(first) && isSceptre(second)); // só um cetro
+  }
+
+  // O que a mão 2 está segurando sem poder, por ter perdido a Keystone.
+  isMisplaced(item) {
+    return Boolean(item) && this.slots.hand2 === item && (this.getHands(item) === 2 || !this.canPair(this.slots.hand1, item));
+  }
+
+  // Nível à parte: aqui só FOR, DES e INT.
+  getRequirements(item) {
+    const { category, requirements } = getItemBase(item);
+    const more = category === 'weapon' ? 1 + this.context.stats.sum('weaponRequirementMore') / 100 : 1;
+    return Object.fromEntries(Object.entries(requirements).map(([attribute, value]) => [attribute, Math.ceil(value * more)]));
+  }
+
   // Espaços em que o item cabe, sem olhar requisito.
   getSlotsFor(item) {
     const base = getItemBase(item);
     if (base.category === 'shield') return ['hand2'];
-    if (base.category === 'weapon') return base.hands === 2 ? ['hand1'] : ['hand1', 'hand2'];
+    if (base.category === 'weapon') return this.getHands(item) === 2 ? ['hand1'] : ['hand1', 'hand2'];
     if (base.item === 'ring') return ['ring1', 'ring2'];
     return [base.item];
   }
@@ -28,19 +54,20 @@ export class EquipmentSystem {
   getMissing(item, attributes = this.context.stats.values) {
     const { stats } = this.context;
     const missing = stats.level < item.requiredLevel ? [`nível ${item.requiredLevel}`] : [];
-    for (const [attribute, value] of Object.entries(getItemBase(item).requirements)) {
+    for (const [attribute, value] of Object.entries(this.getRequirements(item))) {
       if ((attributes[attribute] ?? 0) < value) missing.push(`${value} ${ATTRIBUTE_NAMES[attribute]}`);
     }
+    if (this.isMisplaced(item)) missing.push('a Keystone Duas Espadas');
     return missing;
   }
 
   // Quem precisa sair para o item entrar naquele espaço.
   getDisplaced(item, slot) {
     const out = new Set([this.slots[slot]]);
-    const { hand1, hand2 } = this.slots;
-    if (isTwoHanded(item)) out.add(hand2);                              // ocupa as duas mãos
-    else if (slot === 'hand2' && isTwoHanded(hand1)) out.add(hand1);    // Keystones de espada: depois
-    if (isSceptre(item)) for (const other of [hand1, hand2]) if (isSceptre(other)) out.add(other); // só um cetro
+    if (slot === 'hand1' || slot === 'hand2') {
+      const other = this.slots[slot === 'hand1' ? 'hand2' : 'hand1'];
+      if (!this.canPair(item, other)) out.add(other);
+    }
     out.delete(null);
     return [...out];
   }
@@ -99,5 +126,5 @@ export class EquipmentSystem {
   getSlotOf(item) { return Object.keys(this.slots).find((slot) => this.slots[slot] === item) ?? null; }
 
   // A arma de 2 mãos trava a mão 2.
-  isBlocked(slot) { return slot === 'hand2' && isTwoHanded(this.slots.hand1); }
+  isBlocked(slot) { return slot === 'hand2' && Boolean(this.slots.hand1) && this.getHands(this.slots.hand1) === 2; }
 }

@@ -1,3 +1,4 @@
+import { KEYSTONES } from './keystones.js';
 import { PASSIVE_TREE } from './passiveTreeData.js';
 
 // Abre um círculo no meio da árvore para a ascendência, sem mexer nos dados originais.
@@ -35,4 +36,16 @@ function openCenter(data) {
   };
 }
 
-export const TREE_LAYOUT = openCenter(PASSIVE_TREE);
+// Os planetas entram depois, já na medida final
+function addKeystones(data) {
+  const middle = data.lado / 2;
+  return {
+    ...data,
+    nos: [...data.nos, ...KEYSTONES.map(({ id, degrees, far }) => ({
+      id, tipo: 'keystone', x: middle + Math.cos(degrees * Math.PI / 180) * far, y: middle + Math.sin(degrees * Math.PI / 180) * far
+    }))],
+    ligacoes: [...data.ligacoes, ...KEYSTONES.map(({ id, from }) => [from, id])]
+  };
+}
+
+export const TREE_LAYOUT = addKeystones(openCenter(PASSIVE_TREE));

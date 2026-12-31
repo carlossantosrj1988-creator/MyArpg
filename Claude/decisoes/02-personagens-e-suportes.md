@@ -69,7 +69,7 @@
 - **[PENDENTE]** O efeito de cada uma das 6 do Errante e como se ganham os 4 pontos.
 - **[DECIDIDO]** A árvore precisa ter **espaço livre** em volta das médias para essa iluminação caber.
 - **[PENDENTE]** Bônus das passivas pequenas e médias. São 62 médias em 54 galhos: 8 galhos têm duas, então precisam de uma segunda figura de constelação.
-- **[DECIDIDO]** **Planetas ficam reservados para as Keystones**, no futuro. Não usar planeta em passiva média. O Carlos pediu para não fazer agora.
+- **[DECIDIDO]** **Planetas ficam reservados para as Keystones**, no futuro. Não usar planeta em passiva média.
 - Resumo: **o suporte transforma a habilidade, e a árvore deixa ela forte.**
 
 ## Mobilidade
@@ -132,6 +132,11 @@ Regra antiga que continua: no nível 10 o personagem escolhe uma para sempre (ro
 - **[PENDENTE]** Tamanho inicial, e o que depende dela (sugestão do Claude: auras só valem para criaturas e inimigos dentro do círculo).
 
 ## Keystones de espada
+
+- **Feito (0.6):** Duas Espadas, depois da **ponta do FOR** (**[DECIDIDO]** pelo Carlos), custa 10 pontos vindo do centro. Regra em `src/config/keystones.js`, planeta em `src/ui/tree/planets.js`: morto quando apagado; aceso, vira um mundo em brasa atravessado por duas espadas.
+- **[TESTE]** Com ela a espada conta como arma de 1 mão, então também dá para usar **espada + faca, pistola ou varinha**. O triplo de atributo vale para **todas** as armas, e não para armadura nem para o nível.
+- Sem a Keystone, a espada da mão 2 continua vestida, mas para de valer.
+- **[PENDENTE]** Lugar da Keystone de escudo na árvore: o Carlos vai escolher. Até lá, escudo com espada não pode.
 
 - **[DECIDIDO]** **Espada + escudo:** permite usar escudo com a espada. **Sem penalidade.**
 - **[DECIDIDO]** **Duas espadas:** permite uma espada em cada mão, com a penalidade do PoE 2 (Giant's Blood): requisito de atributo das armas **x3**, e a Vida que vem da Força cai pela **metade**.

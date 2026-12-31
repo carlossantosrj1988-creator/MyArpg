@@ -65,10 +65,11 @@ export class PlayerStats {
     // Atributos primeiro, porque os outros valores dependem deles
     for (const stat of ATTRIBUTES) values[stat] = total(stat, []);
 
+    const lessLife = Math.min(100, sumOf('lifeFromStrengthLess', []).flat); // Keystone Duas Espadas
     const fromAttributes = CONVERSIONS.map((c) => ({
       stat: c.stat,
       kind: c.kind,
-      value: Math.floor(values[c.from] / c.every) * c.value
+      value: Math.floor(Math.floor(values[c.from] / c.every) * c.value * (c.from === 'strength' && c.stat === 'life' ? 1 - lessLife / 100 : 1))
     }));
     for (const stat of Object.keys(this.base)) {
       if (!ATTRIBUTES.includes(stat)) values[stat] = total(stat, fromAttributes);
