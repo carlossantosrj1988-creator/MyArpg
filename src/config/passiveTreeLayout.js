@@ -48,16 +48,11 @@ function getBranch(data, start) {
   return [...found];
 }
 
-function applyEdits(data, { shift, cut, place, add, link }) {
-  const moves = new Map(shift.flatMap(({ star, by }) => getBranch(data, star).map((id) => [id, by])));
+function applyEdits(data, { cut, place, add, link }) {
   const same = (one, other) => one.includes(other[0]) && one.includes(other[1]);
   return {
     ...data,
-    nos: [...data.nos.map((node) => {
-      if (place[node.id]) return { ...node, x: place[node.id][0], y: place[node.id][1] };
-      const [dx, dy] = moves.get(node.id) ?? [0, 0];
-      return dx || dy ? { ...node, x: node.x + dx, y: node.y + dy } : node;
-    }), ...add],
+    nos: [...data.nos.map((node) => place[node.id] ? { ...node, x: place[node.id][0], y: place[node.id][1] } : node), ...add],
     ligacoes: [...data.ligacoes.filter((pair) => !cut.some((other) => same(pair, other))), ...link]
   };
 }

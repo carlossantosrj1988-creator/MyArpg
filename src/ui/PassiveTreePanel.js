@@ -677,8 +677,9 @@ export class PassiveTreePanel extends PixelPen {
     REGIONS.forEach(([label, color], index) => {
       const angle = (-90 + 60 * index) * Math.PI / 180;
       const [x, y] = place(middle + (middle - 175) * Math.cos(angle), middle + (middle - 175) * Math.sin(angle));
-      const planet = this.keystones.some((node) => Math.abs(Math.atan2(Math.sin(angle - Math.atan2(node.y - middle, node.x - middle)), Math.cos(angle - Math.atan2(node.y - middle, node.x - middle)))) < 0.2);
-      const push = planet ? Math.max(26, 330 * scale) : Math.max(9, 34 * scale); // o nome dá lugar ao planeta
+      // O nome dá lugar ao que estiver depois da ponta: o planeta no FOR, o Arco no DES
+      const taken = index === 4 || index === 2;
+      const push = taken ? Math.max(26, 330 * scale) : Math.max(9, 34 * scale);
       this.text(label, Math.round(x + Math.cos(angle) * (push + textWidth(label) / 2) - textWidth(label) / 2), Math.round(y + Math.sin(angle) * push - 3), color);
     });
     // De perto, a constelação que já tem estrela acesa mostra o nome

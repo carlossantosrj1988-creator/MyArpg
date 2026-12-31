@@ -167,7 +167,7 @@ Conversada em 31/12/2026. Base: Divine Shield do **PoE 1**. Nome provisório do 
 - O Escudo de Vida **não se recupera acima da Evasão**. Com as duas Keystones, vale o menor limite.
 - Golpe evitado ou bloqueado não gasta espírito. Os espíritos guardados aparecem dançando em volta do personagem.
 - **[DECIDIDO]** Lugar: para dentro do hexágono, onde ficava o **Arco**, a 14 pontos do centro.
-- **[DECIDIDO]** O **Arco** foi para o **quinto nó do DES** e ganhou mais 2 caminhos e 2 médias: agora são 3 caminhos e 3 médias. O Corvo andou para dar espaço (`src/config/passiveTreeEdits.js`).
+- **[DECIDIDO]** O **Arco** foi para a **quina do DES** (a ponta do hexágono), à direita do Lobo, e ganhou mais 2 caminhos e 2 médias: agora são 3 caminhos e 3 médias, cada caminho com 4 pequenas e 1 média contando o começo em comum (`src/config/passiveTreeEdits.js`). Na 0.15 ele ficou no quinto nó por engano do Claude.
 - Nome escolhido pelo Claude **[TESTE]**.
 
 ## Keystone Bateria Arcana
