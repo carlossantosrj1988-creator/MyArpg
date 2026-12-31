@@ -13,6 +13,10 @@
 1. **Ficha.** **[DECIDIDO]** Abertura de fliperama clássico (Street Fighter 2, Final Fight), como se a pessoa colocasse uma ficha para jogar.
 2. **Tela de save.** **[DECIDIDO]** Vem depois da ficha e antes da seleção de personagem.
    - Homenagem declarada à tela de save / new game do **Chrono Trigger**: espaços de save um embaixo do outro e um de NOVO JOGO. A arte e os textos são nossos.
+   - **[DECIDIDO]** É a única tela **sem música** e a única **menos colorida**, com traços cinzas. O contraste com o resto do jogo é de propósito.
+   - **[DECIDIDO]** O Carlos quer as ideias daquela tela: NOVO JOGO e NOVO JOGO + em cima, espaços numerados com o nome do lugar no meio, e os detalhes do espaço escolhido embaixo.
+   - Homenagem na organização e no clima, sem copiar o desenho: moldura, letra, textura e cursor são nossos (o Carlos pode publicar o jogo).
+   - **[PENDENTE]** O que faz o NOVO JOGO +. Sugestão do Claude: NOVO JOGO começa do zero, com baú vazio; NOVO JOGO + cria um personagem novo que já usa o baú guardado.
    - Espaço com personagem mostra o bonequinho dele e o registro. Tocar nele entra no jogo com ele.
    - NOVO JOGO leva à seleção de personagem.
    - O progresso fica gravado dentro do jogo, como o baú, que continua lá quando vem uma conta nova. Esta tela é a porta de entrada.
