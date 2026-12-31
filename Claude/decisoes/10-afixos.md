@@ -92,9 +92,11 @@ Proposta do Claude revisada pelo Carlos. O que ele pediu está marcado com **[DE
 | Prefixos | Sufixos |
 |---|---|
 | + Vida | resistência a fogo, gelo, raio, caos ou física (5 afixos) **[DECIDIDO]** |
-| + Mana **[DECIDIDO]** | + regeneração de Vida; regeneração de Mana (2 afixos) **[DECIDIDO]** |
+| + Mana **[DECIDIDO]** | + regeneração de Vida; % de regeneração de Mana (2 afixos) **[DECIDIDO]**<br>% de velocidade de regeneração de Vida; % de velocidade de regeneração de Mana (2 afixos) **[DECIDIDO]** |
 | + Defesa, Evasão ou Escudo, conforme a família | + FOR, DES ou INT |
 | % de Defesa, Evasão ou Escudo da própria peça | evasão corpo a corpo, projétil ou área, **só em peça com base de Evasão** (DES e misturas com DES) **[DECIDIDO]** |
+
+A velocidade de regeneração é **separada** para Vida e para Mana. Hoje o código usa um intervalo só para as duas (`RegenerationSystem.js`, `regenerationSpeed`): separar na etapa dos itens.
 
 As evasões secundárias funcionam como as resistências da Evasão.
 
