@@ -12,7 +12,7 @@ Pedido do Carlos (0.20): ver as suportes do PoE 1 **uma por uma**, começando pe
 
 | Grupo | Suportes | Awakened | Situação |
 |---|---|---|---|
-| For | 46 | 7 | começar por aqui |
+| For | 46 | 7 | **pronto**: 16 passivas, 8 suportes, 2 Keystones, 20 fora |
 | Dex | 39 | 9 | depois |
 | Int | 58 | 13 | depois |
 | For e Dex | 11 | 1 | depois |
@@ -68,7 +68,7 @@ Pedido do Carlos (0.20): ver as suportes do PoE 1 **uma por uma**, começando pe
 | 43 | Greater Ancestral Call | Excepcional, Corpo a corpo, Ataque, Golpe direto | O golpe acerta 3 alvos a mais, buscando mais longe. | **Descartada** |
 | 44 | Overheat | Excepcional, Corpo a corpo, Ataque | Gasta a Fortificação para deixar queimadura, sangramento e outros efeitos mais fortes. | **Descartada**: dependia da Fortificação (Fortify), que ficou fora |
 | 45 | Pyre | Excepcional, Corpo a corpo, Ataque, Fogo, Área, Gatilho | Acertar quem está queimando tem 50% de chance de levantar pilares de chama, que cobrem de cinzas. | **Descartada** |
-| 46 | Void Shockwave | Excepcional, Corpo a corpo, Ataque, Área | Onda de choque em que alguns dos atingidos soltam outra onda. Aceita machado também. | |
+| 46 | Void Shockwave | Excepcional, Corpo a corpo, Ataque, Área | Onda de choque em que alguns dos atingidos soltam outra onda. Aceita machado também. | **Descartada** |
 
 Da 40 em diante são as **excepcionais**, raras no PoE. A 13 (Empower) também é.
 
