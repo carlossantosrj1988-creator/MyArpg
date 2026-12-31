@@ -97,4 +97,5 @@ Regra antiga que continua: no nível 10 o personagem escolhe uma para sempre (ro
 - Depois disso, ela fica **travada para sempre**: não dá para colocar nem tirar pontos, nem com Desfazer.
 - **[DECIDIDO]** Os **suportes ficam livres** para trocar.
 - Intenção do Carlos: travar o personagem naquela habilidade. É a hora em que o jogador decide se fica com aquele personagem, e errar dói mais ainda.
+- **[DECIDIDO]** Se der errado, o jogador pode guardar os equipamentos no baú da base, apagar o personagem (ou morrer) e começar outro do nível 1 com os itens guardados. É uma saída prevista, e não um defeito.
 - **[PENDENTE]** As passivas da aura travada ainda podem ser compradas ou removidas?
