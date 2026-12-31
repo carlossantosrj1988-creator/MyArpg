@@ -95,4 +95,6 @@ Regra antiga que continua: no nível 10 o personagem escolhe uma para sempre (ro
 | -1 nível (ex.: do 10 para o 9) | 1/3 |
 
 - Depois disso, ela fica **travada para sempre**: não dá para colocar nem tirar pontos, nem com Desfazer.
-- **[PENDENTE]** Os suportes da habilidade travada ainda podem ser trocados? (Sugestão do Claude: sim.) E as passivas da aura travada?
+- **[DECIDIDO]** Os **suportes ficam livres** para trocar.
+- Intenção do Carlos: travar o personagem naquela habilidade. É a hora em que o jogador decide se fica com aquele personagem, e errar dói mais ainda.
+- **[PENDENTE]** As passivas da aura travada ainda podem ser compradas ou removidas?
