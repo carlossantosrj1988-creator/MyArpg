@@ -5,7 +5,7 @@ Pedido do Carlos (0.20): ver as suportes do PoE 1 **uma por uma**, começando pe
 - Separadas pelo atributo que a gema **pede**, e não pela cor. Nome em inglês, como no jogo.
 - **Números da gema no nível 1** (pedido do Carlos: com os de nível 20 as passivas ficariam fortes demais). A descrição é um resumo do Claude, não o texto do jogo.
 - Fonte dos dados: Path of Building Community 2.69.1 (`src/Data/Gems.lua` e `src/Data/Skills/sup_*.lua`).
-- Coluna **Virou**: cada uma vai para uma de três caixas: **passiva**, **suporte** ou **descartada**. Na ordem da lista.
+- Coluna **Virou**: cada uma vai para uma de três caixas: **passiva**, **suporte** ou **descartada**. Na ordem da lista. Nesta etapa só se separa e já se ajusta o número (nerf ou buff). Constelação e divisão entre pequenas e médias ficam para depois.
 - As de Força são para **corpo a corpo** no nosso jogo, mesmo que no PoE sirvam para outros golpes. Não vão para o Titã.
 - As versões **Awakened** são a mesma suporte mais forte, então ficam só listadas.
 
@@ -22,7 +22,7 @@ Pedido do Carlos (0.20): ver as suportes do PoE 1 **uma por uma**, começando pe
 
 | Nº | Suporte | O que faz | Virou |
 |---|---|---|---|
-| 1 | Added Fire Damage | Ganha 25% do dano físico como fogo extra. | |
+| 1 | Added Fire Damage | Ganha 25% do dano físico como fogo extra. | **Passiva**, com **15%** (nerf do Carlos). Corpo a corpo |
 | 2 | Ancestral Call | O golpe acerta 2 alvos a mais ao mesmo tempo, com 19% menos dano neles. | |
 | 3 | Arrogance | Auras 10% mais fortes, mas reservam Vida no lugar de Mana. | |
 | 4 | Behead | Mais alcance e 30% mais dano em inimigo com pouca Vida. Ao matar um raro, rouba um modificador dele por 20 s. | |
