@@ -145,7 +145,36 @@ As evasões secundárias funcionam como as resistências da Evasão.
 
 ## Tiers e valores
 
-**[DECIDIDO]** 5 tiers por afixo, liberados pelo nível do item: T5 no 1, T4 no 11, T3 no 31, T2 no 51 e T1 no 71. T1 é o melhor. O nível do item só libera: um item de nível alto ainda pode vir com T5. **[PENDENTE]** peso de cada tier.
+**[DECIDIDO]** 5 tiers por afixo, liberados pelo nível do item: T5 no 1, T4 no 11, T3 no 31, T2 no 51 e T1 no 71. T1 é o melhor. O nível do item só libera: um item de nível alto ainda pode vir com T5.
+
+### Peso e nível mínimo
+
+**[DECIDIDO]** Cada afixo tem peso e exige um nível do item (ilv) para aparecer, como no PoE. Os números abaixo são **[TESTE]**.
+
+O sorteio tem dois passos: primeiro **qual afixo**, pelo peso dele, e depois **qual tier**, entre os liberados.
+
+| Tier | Nível do item | Peso | Chance com todos liberados |
+|---|---:|---:|---:|
+| T5 | 1 | 100 | 37,7% |
+| T4 | 11 | 80 | 30,2% |
+| T3 | 31 | 50 | 18,9% |
+| T2 | 51 | 25 | 9,4% |
+| T1 | 71 | 10 | 3,8% |
+
+| Grupo | Peso | Afixos | Aparece a partir do ilv |
+|---|---:|---|---:|
+| Comum | 100 | Vida, Mana, Escudo, Defesa, Evasão, FOR/DES/INT, resistência a fogo/gelo/raio, + dano, % de dano | 1 |
+| Comum | 100 | % da defesa da peça, % de bloqueio | 11 |
+| Incomum | 50 | velocidade de ataque e de conjuração, chance de crítico, velocidade de movimento, afixos das criaturas | 1 |
+| Incomum | 50 | evasões secundárias, raridade, área de presença, velocidade de projétil, Vida e Mana ao matar | 11 |
+| Incomum | 40 | regeneração fixa de Vida, % de regeneração de Mana | 1 |
+| Incomum | 40 | os outros de regeneração, recarga e recuperação do Escudo | 31 |
+| Raro | 20 | Aura, resistência a caos, resistência física | 11 |
+| Raro | 20 | tripla elemental, dano crítico, nível de habilidades na arma | 31 |
+| Raro | 10 | Vida e Mana ao acertar, dupla física + caos | 31 |
+| Muito raro | 3 | projétil adicional, nível de habilidades no amuleto | 51 |
+
+- Um afixo que começa mais tarde não tem os tiers de baixo. Exemplo: a tripla elemental só tem T3, T2 e T1.
 
 ### Defesa e recursos
 
