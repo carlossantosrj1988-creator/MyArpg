@@ -47,3 +47,4 @@ Não inventar resposta para nada desta lista. Perguntar ao Carlos, uma coisa por
 - **[DECIDIDO]** Vai ter **mutilar**, pedido pela passiva do Maim: o monstro anda mais devagar e recebe 10% mais dano físico. **[PENDENTE]** Quanto fica lento e por quanto tempo (no PoE, 30% por 4 s).
 - **Ideia guardada (Carlos):** a **Fúria** do PoE (barra que sobe acertando golpes corpo a corpo, dá dano e cai quando a briga esfria) não entra na árvore, mas pode virar um **personagem específico**.
 - **[DECIDIDO]** Se tiver **estandarte**, ele será um tipo de **aura**, com passivas próprias na árvore.
+- **Ideia guardada (Carlos):** **empalar** do PoE (o golpe crava um espinho com parte do dano físico, que os próximos golpes no mesmo alvo repetem; acumula) não entra na árvore, mas pode virar um **personagem específico**.
