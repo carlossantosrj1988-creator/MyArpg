@@ -8,6 +8,7 @@ Pedido do Carlos (0.20): ver as suportes do PoE 1 **uma por uma**, começando pe
 - Coluna **Virou**: cada uma vai para uma de três caixas: **passiva**, **suporte** ou **descartada**. Algumas viram **Keystone** e ficam guardadas. Na ordem da lista. Nesta etapa só se separa e já se ajusta o número (nerf ou buff). **Quem fala nerf ou buff é o Carlos:** se ele não falar de número, fica o original. Constelação e divisão entre pequenas e médias ficam para depois.
 - As de Força são para **corpo a corpo** no nosso jogo, mesmo que no PoE sirvam para outros golpes. Não vão para o Titã.
 - Coluna **Tags**: as do PoE, traduzidas. Servem para saber em qual habilidade a **suporte** encaixa. Se virar **passiva**, a tag não manda: vale o que a descrição da passiva disser.
+- **Sem versões "Greater"** (Carlos): são só a mesma suporte melhorada. A exceção é a Greater Multiple Projectiles, que é uma gema normal e será vista na vez dela.
 - As versões **Awakened** são a mesma suporte mais forte, então ficam só listadas.
 
 | Grupo | Suportes | Awakened | Situação |
@@ -96,10 +97,10 @@ O que cada uma faz entra quando chegar a vez do grupo.
 | 14 | Faster Projectiles | Projétil | |
 | 15 | Focused Ballista | Projétil, Totem | |
 | 16 | Fork | Projétil | |
-| 17 | Greater Chain | Excepcional, Encadear, Projétil | |
-| 18 | Greater Fork | Excepcional, Projétil | |
+| 17 | Greater Chain | Excepcional, Encadear, Projétil | **Descartada**: sem versões Greater (Carlos) |
+| 18 | Greater Fork | Excepcional, Projétil | **Descartada**: sem versões Greater (Carlos) |
 | 19 | Greater Multiple Projectiles | Projétil | |
-| 20 | Greater Volley | Projétil | |
+| 20 | Greater Volley | Projétil | **Descartada**: sem versões Greater (Carlos) |
 | 21 | Hypothermia | Gelo | |
 | 22 | Ice Bite | Gelo | |
 | 23 | Lethal Dose | Excepcional, Caos | |
@@ -151,10 +152,10 @@ O que cada uma faz entra quando chegar a vez do grupo.
 | 21 | Fresh Meat | Crítico, Invocação | |
 | 22 | Frigid Bond | Gelo, Vínculo, Duração | |
 | 23 | Frostmage | Excepcional, Gelo, Arcano, Magia | |
-| 24 | Greater Kinetic Instability | Excepcional, Crítico, Área, Gatilho, Ataque, Duração | |
-| 25 | Greater Spell Cascade | Área, Magia, Excepcional | |
-| 26 | Greater Spell Echo | Excepcional, Magia, Área | |
-| 27 | Greater Unleash | Excepcional, Magia | |
+| 24 | Greater Kinetic Instability | Excepcional, Crítico, Área, Gatilho, Ataque, Duração | **Descartada**: sem versões Greater (Carlos) |
+| 25 | Greater Spell Cascade | Área, Magia, Excepcional | **Descartada**: sem versões Greater (Carlos) |
+| 26 | Greater Spell Echo | Excepcional, Magia, Área | **Descartada**: sem versões Greater (Carlos) |
+| 27 | Greater Unleash | Excepcional, Magia | **Descartada**: sem versões Greater (Carlos) |
 | 28 | Hex Bloom | Maldição | |
 | 29 | Hexpass | Excepcional, Maldição | |
 | 30 | Hextoad | Excepcional, Área, Duração, Maldição, Magia, Caos | |
@@ -200,7 +201,7 @@ Números de nível 1.
 | 3 | Bloodsoaked Banner | Excepcional, Físico, Duração | O estandarte aplica sangue corrompido em volta e custa Vida. | **Descartada**. Se um dia tiver estandarte, ele será uma **aura**, com passivas próprias (Carlos) |
 | 4 | Close Combat | Corpo a corpo, Ataque, Duração | 25% mais dano em inimigo colado, diminuindo com a distância. Acelera habilidades de avançar por 2 s. Só machado e espada. | **Passiva**, 25%, sem a parte de movimento (Carlos). Para **espada**. Descrição: *Ataques corpo a corpo com espada dão até 25% mais dano quanto mais perto o inimigo estiver* |
 | 5 | Expert Retaliation | Revide | Habilidades de revide recarregam 40% mais rápido e ficam disponíveis por mais tempo. | **Descartada** |
-| 6 | Greater Multistrike | Excepcional, Ataque, Corpo a corpo | O golpe se repete mais 3 vezes, cada uma mais forte que a anterior. | |
+| 6 | Greater Multistrike | Excepcional, Ataque, Corpo a corpo | O golpe se repete mais 3 vezes, cada uma mais forte que a anterior. | **Descartada**: sem versões Greater (Carlos) |
 | 7 | Impale | Ataque, Físico | 60% de chance de empalar: guarda parte do dano físico do golpe e devolve nos próximos golpes. | |
 | 8 | Momentum | Ataque, Duração | Atacar parado acumula até 3 pilhas de 15% de velocidade de ataque. Ao andar, elas viram velocidade de movimento. | |
 | 9 | Multistrike | Ataque, Corpo a corpo | O golpe se repete mais 2 vezes em inimigos aleatórios: 35% mais velocidade, 30% menos dano, e as repetições ganham 22% e 44%. | **Passiva** (Carlos, gosta dela), sem mudar número. Descrição: *Seus ataques corpo a corpo se repetem mais 2 vezes em inimigos próximos. Você ataca 35% mais rápido e dá 30% menos dano. As repetições dão 22% e 44% mais dano* |
@@ -274,7 +275,7 @@ O que cada uma faz entra quando chegar a vez do grupo.
 | 18 | Focused Channelling | Canalização, Magia | |
 | 19 | Foulgrasp | Excepcional, Selo, Área, Magia, Raio, Gatilho | |
 | 20 | Gluttony | Excepcional, Projétil, Magia, Duração | |
-| 21 | Greater Devour | Excepcional | |
+| 21 | Greater Devour | Excepcional | **Descartada**: sem versões Greater (Carlos) |
 | 22 | High-Impact Mine | Mina, Área, Aura | |
 | 23 | Infused Channelling | Canalização | |
 | 24 | Invention | Excepcional, Armadilha, Mina | |
