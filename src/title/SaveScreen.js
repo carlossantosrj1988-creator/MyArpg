@@ -1,14 +1,11 @@
 import { PlaneRenderer } from './PlaneRenderer.js';
 import { ArcadeSound } from './arcadeSound.js';
-import { eachPixel, textWidth } from './pixelFont.js';
+import { textWidth } from './pixelFont.js';
+import { PixelScreen, SHADE as INK, OFF, ON, inside } from './PixelScreen.js';
 
 // Tela de save: a única cinza e a única em silêncio. Homenagem à do Chrono Trigger na organização;
 // moldura, letra e cursor são os da nossa tela inicial, "desligados".
-const FRAME = 1000 / 20;
-const INK = '#050507';
 const LEAVE = 0.9; // segundos entre escolher e entrar
-const OFF = { line: '#6c7078', side: '#44474e', a: '#17181c', b: '#131417', text: '#8e929c' };
-const ON = { line: '#e4e6ea', side: '#9a9ea8', a: '#30323a', b: '#292b32', text: '#ffffff' };
 const FAINT = '#5a5d66';
 
 export function formatPlayed(ms) {
@@ -16,54 +13,32 @@ export function formatPlayed(ms) {
   return `${String(Math.floor(minutes / 60)).padStart(2, '0')}:${String(minutes % 60).padStart(2, '0')}`;
 }
 
-export class SaveScreen {
-  // save: SaveSystem. onEnter(número do registro): chamado com a tela já preta
-  constructor({ save, onEnter }) {
+export class SaveScreen extends PixelScreen {
+  // save: SaveSystem. Os dois são chamados com a tela já preta: onEnter(número do registro) e onNew()
+  constructor({ save, onEnter, onNew }) {
+    super('save-screen');
+    this.onNew = onNew;
     this.save = save;
     this.onEnter = onEnter;
     this.sound = new ArcadeSound();
-    this.lastFrame = 0;
     this.erasing = false;
     const { last } = save.data;
     // 0 = NOVO JOGO; de 1 em diante, os registros
     this.selected = 1 + (last ?? save.slots.findIndex(Boolean));
 
-    this.root = document.createElement('div');
-    this.root.className = 'title-screen save-screen';
-    this.canvas = document.createElement('canvas');
-    this.root.appendChild(this.canvas);
-    this.context = this.canvas.getContext('2d');
-    this.root.setAttribute('role', 'application');
-    this.root.addEventListener('pointerup', (event) => {
-      const box = this.canvas.getBoundingClientRect();
-      this.touch((event.clientX - box.left) / this.pixel, (event.clientY - box.top) / this.pixel);
-    });
-    this.onKey = ({ key }) => {
-      const step = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 }[key];
-      if (step) this.press((this.selected + step + this.layout.rows.length) % this.layout.rows.length);
-      else if (key === 'Enter' || key === ' ') this.press(this.selected);
-    };
-    window.addEventListener('keydown', this.onKey);
-    this.onResize = () => this.resize();
-    window.addEventListener('resize', this.onResize);
-    document.getElementById('game').appendChild(this.root);
-    this.resize();
+    this.open();
     this.describe();
-    this.loop = this.loop.bind(this);
-    this.request = requestAnimationFrame(this.loop);
-    PlaneRenderer.walkSheet().then((walk) => { this.walk = walk; })
+    PlaneRenderer.heroSheet().then((walk) => { this.walk = walk; })
       .catch((error) => console.warn('Registro sem o boneco:', error));
   }
 
-  resize() {
-    const { clientWidth, clientHeight } = this.root;
-    if (!clientWidth) return;
-    const wide = clientWidth > clientHeight;
-    this.pixel = Math.max(1, Math.round(wide ? clientHeight / 190 : clientWidth / 190));
-    const width = this.canvas.width = Math.ceil(clientWidth / this.pixel);
-    const height = this.canvas.height = Math.ceil(clientHeight / this.pixel);
-    this.canvas.style.width = `${width * this.pixel}px`;
-    this.canvas.style.height = `${height * this.pixel}px`;
+  key(key) {
+    const step = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 }[key];
+    if (step) this.press((this.selected + step + this.layout.rows.length) % this.layout.rows.length);
+    else if (key === 'Enter' || key === ' ') this.press(this.selected);
+  }
+
+  arrange(width, height, wide) {
     const w = Math.min(width - 24, 250);
     const h = wide ? 21 : 30;
     const gap = wide ? 2 : 5;
@@ -96,21 +71,19 @@ export class SaveScreen {
   touch(x, y) {
     if (this.leaving !== undefined) return;
     this.sound.start();
-    // O dedo é maior que o botão: 4 pontos de folga nos pequenos
-    const inside = (b, slack = 0) => x >= b.x - slack && x <= b.x + b.w + slack && y >= b.y - slack && y <= b.y + b.h + slack;
     if (this.slot) {
       if (this.erasing) {
-        if (inside(this.layout.yes, 4)) {
+        if (inside(x, y, this.layout.yes, 4)) {
           this.save.erase(this.selected - 1);
           this.selected = 0;
-        } else if (!inside(this.layout.no, 4)) return;
+        } else if (!inside(x, y, this.layout.no, 4)) return;
         this.erasing = false;
         this.describe();
         return;
       }
-      if (inside(this.layout.erase, 4)) { this.erasing = true; return; }
+      if (inside(x, y, this.layout.erase, 4)) { this.erasing = true; return; }
     }
-    const row = this.layout.rows.findIndex((b) => inside(b));
+    const row = this.layout.rows.findIndex((b) => inside(x, y, b));
     if (row >= 0) this.press(row);
   }
 
@@ -129,8 +102,7 @@ export class SaveScreen {
     }
     if (this.problem) { this.refusedAt = this.time; return; }
     if (row) this.save.use(row - 1);
-    this.target = row ? row - 1 : this.save.create();
-    if (this.target < 0) return;
+    this.target = row ? row - 1 : null; // null = escolher personagem antes de criar
     this.leaving = this.time;
     this.sound.start();
     this.sound.heart();
@@ -141,15 +113,6 @@ export class SaveScreen {
     const { slot } = this;
     const name = this.selected ? `Registro ${this.selected}: ${slot ? `${slot.place}, nível ${slot.level}` : 'vazio'}` : 'Novo jogo';
     this.root.setAttribute('aria-label', `Tela de save. ${name}. Toque de novo para entrar.`);
-  }
-
-  loop(now) {
-    this.request = requestAnimationFrame(this.loop);
-    if (now - this.lastFrame < FRAME - 4) return;
-    this.lastFrame = now;
-    this.time = now / 1000;
-    this.draw(this.time);
-    if (this.leaving !== undefined && this.time - this.leaving >= LEAVE) this.finish();
   }
 
   draw(t) {
@@ -189,6 +152,7 @@ export class SaveScreen {
     c.fillStyle = '#000000';
     c.fillRect(0, 0, width, height);
     c.globalAlpha = 1;
+    if (gone >= LEAVE) this.finish();
   }
 
   drawDetails(t) {
@@ -199,13 +163,13 @@ export class SaveScreen {
       return;
     }
     if (this.walk) {
-      const { sheet, frames, width, height } = this.walk;
+      const { sheet, poses, width, height } = this.walk;
       const c = this.context;
       const x = figure.x + Math.round((figure.w - width) / 2);
       const y = figure.y + Math.round((figure.h - height) / 2) - 1;
       c.fillStyle = '#26282e';
       c.fillRect(x + 11, y + height - 5, 26, 2);
-      c.drawImage(sheet, Math.floor(t * 8) % frames * width, 0, width, height, x, y, width, height);
+      c.drawImage(sheet, Math.floor(t * 8) % poses.walk * width, 0, width, height, x, y, width, height);
     }
     const step = Math.floor((details.h - 24) / 3);
     if (this.erasing) {
@@ -253,40 +217,9 @@ export class SaveScreen {
     }
   }
 
-  // Janela inclinada, como as dos planos na abertura
-  panel({ x, y, w, h }, look, slant = 5) {
-    const c = this.context;
-    const rect = (px, row, width, color) => { c.fillStyle = color; c.fillRect(px, y + row, width, 1); };
-    for (let row = 0; row < h; row++) {
-      const left = x + Math.round(slant * (1 - row / (h - 1)));
-      const edge = row === 0 || row === h - 1;
-      rect(left, row, w - slant, edge ? look.line : row % 2 ? look.a : look.b);
-      if (edge) continue;
-      rect(left, row, 1, look.line);
-      rect(left + w - slant - 1, row, 1, look.side);
-    }
-  }
-
-  center(value, { x, y, w, h }, color) {
-    this.text(value, x + Math.round((w - textWidth(value)) / 2), y + Math.round((h - 7) / 2), color);
-  }
-
-  text(value, x, y, color) {
-    const c = this.context;
-    for (const [offset, paint] of [[1, INK], [0, color]]) {
-      c.fillStyle = paint;
-      eachPixel(value, (column, row) => c.fillRect(x + column + offset, y + row + offset, 1, 1));
-    }
-  }
-
   finish() {
     if (this.closed) return;
-    this.closed = true;
-    cancelAnimationFrame(this.request);
-    window.removeEventListener('keydown', this.onKey);
-    window.removeEventListener('resize', this.onResize);
-    this.onEnter(this.target);
-    setTimeout(() => { this.root.remove(); this.sound.context?.close(); }, 350);
-    this.root.classList.add('fading');
+    this.close();
+    if (this.target === null) this.onNew(); else this.onEnter(this.target);
   }
 }

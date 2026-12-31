@@ -1,8 +1,9 @@
 import { TitleScreen } from '../title/TitleScreen.js';
 import { SaveScreen } from '../title/SaveScreen.js';
+import { CharacterScreen } from '../title/CharacterScreen.js';
 import { SaveSystem } from '../systems/SaveSystem.js';
 
-// Tela inicial e tela de save, que vivem em src/title. Até existir a seleção de personagem, o save leva à arena.
+// Tela inicial, tela de save e seleção de personagem, que vivem em src/title. Depois delas, a arena.
 export class MenuScene extends Phaser.Scene {
   constructor() {
     super('Menu');
@@ -22,12 +23,19 @@ export class MenuScene extends Phaser.Scene {
   }
 
   openSaves() {
-    this.saves = new SaveScreen({
-      save: this.registry.get('save'),
-      onEnter: (slot) => {
-        this.registry.set('slot', slot);
-        this.scene.start('Game');
-      }
+    const save = this.registry.get('save');
+    this.saves = new SaveScreen({ save, onEnter: (slot) => this.enter(slot), onNew: () => this.openCharacters(save) });
+  }
+
+  openCharacters(save) {
+    this.characters = new CharacterScreen({
+      onChoose: (id) => this.enter(save.create(id)),
+      onBack: () => this.openSaves()
     });
+  }
+
+  enter(slot) {
+    this.registry.set('slot', slot);
+    this.scene.start('Game');
   }
 }

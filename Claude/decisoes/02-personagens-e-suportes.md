@@ -6,7 +6,12 @@
 - **[PENDENTE]** Como ele adquire essas características.
 - **[DECIDIDO]** Diferente dos PoEs, as habilidades vêm do personagem: uma arvorezinha própria com **5 habilidades**.
 - **[PENDENTE]** Se usa as 5 ao mesmo tempo ou escolhe algumas.
-- **[PENDENTE]** Quem é o primeiro personagem.
+- **[TESTE]** O primeiro é o **Errante**, o encapuzado da tela inicial: espada e pistola de laser, perto e longe. O Carlos pediu para ver na tela antes de decidir; nomes e habilidades são sugestão do Claude:
+  1. **Corte Largo** (ataque, corpo a corpo, área): um arco que pega todo mundo em volta.
+  2. **Tiro Perdido** (ataque, projétil): quica de um monstro para o outro.
+  3. **Espada Bumerangue** (ataque, projétil): atravessa todo mundo e volta.
+  4. **Meteoro de Bolso** (magia, projétil, área): cai do céu e explode.
+  5. **Rasgo** (magia, área): um buraco suga os monstros e estoura.
 - **[TESTE]** Começar com uma arma simples, porque o começo do jogo quase não dropa.
 
 ## Tipos (tags)

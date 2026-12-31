@@ -1,4 +1,4 @@
-import { buildPlanes, buildHero, bake } from './planes.js';
+import { buildPlanes, buildHero, buildScenery, bake } from './planes.js';
 
 const MAX_COLORS = 16;
 const HERO_CELL = { width: 48, height: 60 };
@@ -50,29 +50,45 @@ export class PlaneRenderer {
     return new PlaneRenderer(three);
   }
 
-  // O herói andando, de frente: um canvas com os quadros lado a lado. Desenha uma vez e desliga o 3D.
-  static async walkSheet(frames = 8, turn = Math.PI - 0.55) {
+  // O herói num canvas, um quadro ao lado do outro. Desenha uma vez e desliga o 3D.
+  // poses: { nome: quadros }. turn: para onde o corpo olha. close: só da cintura para cima.
+  static async heroSheet({ poses = { walk: 8 }, turn = Math.PI - 0.55, cell = HERO_CELL, close = false } = {}) {
     const three = await import('../vendor/three.js');
     const hero = buildHero(three);
     hero.body.rotation.y = turn;
-    const painter = new PlaneRenderer(three, { planes: [], hero });
+    if (close) {
+      hero.camera.position.set(0, 1.62, 3.5);
+      hero.camera.lookAt(0, 1.5, 0);
+    }
+    const painter = new PlaneRenderer(three, { planes: [], hero, heroCell: cell });
     painter.resize(1, 1, 0);
     const sheet = document.createElement('canvas');
-    sheet.width = HERO_CELL.width * frames;
-    sheet.height = HERO_CELL.height;
+    sheet.width = cell.width * Object.values(poses).reduce((total, frames) => total + frames, 0);
+    sheet.height = cell.height;
     const context = sheet.getContext('2d');
-    for (let i = 0; i < frames; i++) {
-      painter.render(i / frames, 'walk');
-      painter.copy(context, 0, i * HERO_CELL.width, 0);
+    const start = {};
+    let column = 0;
+    for (const [pose, frames] of Object.entries(poses)) {
+      start[pose] = column;
+      for (let i = 0; i < frames; i++, column++) {
+        painter.render(i / frames, pose);
+        painter.copy(context, 0, column * cell.width, 0);
+      }
     }
     painter.dispose();
-    return { sheet, frames, ...HERO_CELL };
+    return { sheet, poses, start, ...cell };
   }
 
-  constructor(three, { planes, hero } = buildPlanes(three)) {
+  static async scenery() {
+    const three = await import('../vendor/three.js');
+    return new PlaneRenderer(three, { planes: buildScenery(three), hero: null });
+  }
+
+  constructor(three, { planes, hero, heroCell = HERO_CELL } = buildPlanes(three)) {
     this.three = three;
+    this.heroCell = heroCell;
     planes.forEach(bake);
-    this.views = [...planes, hero];
+    this.views = hero ? [...planes, hero] : planes;
     this.renderer = new three.WebGLRenderer({ alpha: true, antialias: false, powerPreference: 'low-power' });
     this.renderer.setPixelRatio(1);
     this.renderer.autoClear = false;
@@ -99,8 +115,9 @@ export class PlaneRenderer {
     const { three } = this;
     this.cell = { width, height, slant };
     this.cells = this.views.map((view, i) => view.hero
-      ? { x: i * width, y: 0, ...HERO_CELL } : { x: i * width, y: 0, width, height });
-    const total = { width: width * (this.views.length - 1) + HERO_CELL.width, height: Math.max(height, HERO_CELL.height) };
+      ? { x: i * width, y: 0, ...this.heroCell } : { x: i * width, y: 0, width, height });
+    const last = this.cells.at(-1);
+    const total = { width: last.x + last.width, height: Math.max(height, last.height) };
     this.renderer.setSize(total.width, total.height, false);
     this.target?.dispose();
     this.target = new three.WebGLRenderTarget(total.width, total.height, {

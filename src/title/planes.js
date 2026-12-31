@@ -279,7 +279,8 @@ function crimeCity() {
   };
 }
 
-function cheeseVillage() {
+// clear: deixa o chão da frente livre, para a seleção de personagem
+function cheeseVillage({ clear = false } = {}) {
   const random = seeded(31);
   const { scene, camera, sway } = stage({
     sky: 0x7fd0f2, fog: [0x9adcf0, 20, 60], sun: [0xfff2c8, 2.6], sunFrom: [5, 9, 6], ambient: [0xd8f4ff, 0x3a6a3a, 1.7], position: [0, 3, 12], target: [0, 2.9, 0]
@@ -303,7 +304,7 @@ function cheeseVillage() {
   put(cheese, tube(1.8, 1.8, 1.6, 18), 0xffc832, 0, 0.8, 0);
   for (const [a, y, r] of [[1.2, 0.9, 0.24], [2, 0.45, 0.3], [2.9, 0.85, 0.2], [0.8, 0.4, 0.17], [3.6, 0.5, 0.26]]) put(cheese, ball(r, 1), 0xd08a10, Math.sin(a - 2) * 1.76, y * 1.25, Math.cos(a - 2) * 1.76);
   for (const [x, z, r] of [[0.5, 0.6, 0.25], [-0.7, 0.2, 0.3], [0.1, -0.7, 0.2]]) put(cheese, ball(r, 1), 0xd08a10, x, 1.56, z);
-  cheese.position.set(1.5, 0, 3.4);
+  cheese.position.set(...(clear ? [0.7, 0, -1.6] : [1.5, 0, 3.4]));
   scene.add(cheese);
   put(scene, tube(0.7, 1.1, 4, 7), 0xf0e6d2, -4, 2, -5);
   put(scene, cone(1, 1.2, 7), 0xb04a34, -4, 4.6, -5);
@@ -340,7 +341,7 @@ function cheeseVillage() {
         puff.position.set(-2.3 + p * 0.9, 3 + p * 2.4, 0.2);
         puff.scale.setScalar(0.6 + p * 1.6);
       });
-      sheep.position.set(-1.9 + Math.sin(t * 0.35) * 0.9, Math.abs(Math.sin(t * 5)) * 0.16, 4.8);
+      sheep.position.set(-1.9 + Math.sin(t * 0.35) * 0.9, Math.abs(Math.sin(t * 5)) * 0.16, clear ? 1.6 : 4.8);
       sheep.rotation.y = Math.cos(t * 0.35) > 0 ? 0 : Math.PI;
     }
   };
@@ -427,8 +428,10 @@ function wanderer() {
     return arm;
   });
   // Espada de um lado e pistola de laser do outro: a mistura do jogo
-  put(arms[0], box(0.08, 1.15, 0.12), glow(0xe8f0ff), -0.06, -1.35, -0.05, 0.12);
-  put(arms[0], box(0.12, 0.09, 0.46), 0xd79a2b, -0.06, -0.8, 0);
+  const sword = [
+    put(arms[0], box(0.08, 1.15, 0.12), glow(0xe8f0ff), -0.06, -1.35, -0.05, 0.12),
+    put(arms[0], box(0.12, 0.09, 0.46), 0xd79a2b, -0.06, -0.8, 0)
+  ];
   put(arms[1], box(0.12, 0.34, 0.14), 0x20243a, 0.06, -0.92, 0);
   put(arms[1], box(0.1, 0.1, 0.12), glow(0x21e6ff), 0.06, -1.1, 0);
   const hood = new T.Group();
@@ -446,7 +449,7 @@ function wanderer() {
   return {
     scene, camera, hero: true, body, legs,
     palette: [0x140a1c, 0x20243a, 0x2a2a4a, 0x3a3f66, 0x6a7498, 0x9aa8c8, 0xe8f0ff, 0x5a3a2a, 0x9a6a3a, 0xd79a2b, 0x6a1024, 0xa01830, 0xd42a40, 0xff6a60, 0x21e6ff],
-    // pose: 'stand' | 'air' | 'walk'
+    // pose: 'stand' | 'air' | 'walk' | 'strike' | 'throw' | 'cast' (nas três últimas, t vai de 0 a 1)
     update(t, pose = 'stand') {
       const air = pose === 'air';
       const position = cape.attributes.position;
@@ -464,6 +467,22 @@ function wanderer() {
       legs[0].rotation.x = air ? 0.7 : 0;
       legs[1].rotation.x = air ? -0.4 : 0;
       arms.forEach((arm, i) => { arm.rotation.z = (i ? 1 : -1) * (air ? 1.1 : 0.12 + Math.sin(t * 2) * 0.02); });
+      // Espada jogada: a mão fica vazia até ela voltar
+      for (const part of sword) part.visible = pose !== 'throw' || t < 0.25 || t > 0.85;
+      if (pose === 'strike' || pose === 'throw') {
+        // Arma o golpe atrás e desce
+        const swing = t < 0.35 ? t / 0.35 : 1 - (t - 0.35) / 0.3;
+        arms[0].rotation.x = t < 0.35 ? 2.4 * swing : Math.max(-0.5, 2.4 * swing);
+        arms[0].rotation.z = -0.3;
+        legs[0].rotation.x = 0.35;
+        legs[1].rotation.x = -0.35;
+        hood.rotation.y = 0;
+      }
+      if (pose === 'cast') {
+        const lift = Math.min(1, t * 4) * Math.min(1, (1 - t) * 5);
+        arms.forEach((arm, i) => { arm.rotation.x = lift * (i ? 1.6 : 0.3); });
+        hood.rotation.y = 0;
+      }
       if (pose !== 'walk') return;
       const step = Math.sin(t * WALK_SPEED);
       legs.forEach((leg, i) => { leg.rotation.x = (i ? -1 : 1) * step * 0.65; });
@@ -474,6 +493,14 @@ function wanderer() {
   };
 }
 
+const PLANES = [castle, cemetery, space, crimeCity, cheeseVillage, neonCity];
+
+// Só os planos, sem o herói
+export function buildScenery(three) {
+  T = three;
+  return PLANES.map((build) => build({ clear: true }));
+}
+
 export function buildHero(three) {
   T = three;
   return wanderer();
@@ -481,7 +508,7 @@ export function buildHero(three) {
 
 export function buildPlanes(three) {
   T = three;
-  return { planes: [castle(), cemetery(), space(), crimeCity(), cheeseVillage(), neonCity()], hero: wanderer() };
+  return { planes: PLANES.map((build) => build()), hero: wanderer() };
 }
 
 // Junta tudo o que não se mexe em uma ou duas malhas: de centenas de desenhos por quadro para dezenas.

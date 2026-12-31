@@ -253,3 +253,8 @@ Testado em navegador com toque simulado (dano, morte, três reinícios, joystick
 - O jogo agora salva sozinho: nível, XP, mochila, equipamento, moedas, árvore, mobilidade, vida, mana, tempo e abates. Grava a cada 5 s, ao abrir e fechar painel e ao sair do navegador. Inimigos e itens no chão não são salvos.
 - O baú já existe no save (`chest`, um só para todos), mas ainda não tem tela.
 - `tests/save.test.js`. Testado no Chrome nas duas posições: criar, recarregar, morrer, apagar, sem erros.
+
+## 31/12/2026: seleção de personagem
+
+- Tela pronta para o Carlos avaliar. `src/title/PixelScreen.js` virou a base comum das telas em pixel (save e seleção). O herói é desenhado uma vez por pose com `PlaneRenderer.heroSheet`.
+- Testado no Chrome nas duas posições: as 5 habilidades, trocar de personagem, sombra que não entra e JOGAR, sem erros. Falta ver o desempenho no celular dele.
