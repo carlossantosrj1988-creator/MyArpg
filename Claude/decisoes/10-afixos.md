@@ -101,8 +101,10 @@ Proposta do Claude revisada pelo Carlos. O que ele pediu está marcado com **[DE
 | Recurso | Afixos |
 |---|---|
 | Vida | + fixo por pulso; + % da Vida máxima por pulso; % de velocidade |
-| Mana | + % da Mana máxima por pulso (flat); % de regeneração (increased); % de velocidade |
+| Mana | % de regeneração (increased); % de velocidade |
 | Escudo, só em peça com base de Escudo | recarga (encurta a espera de 5 s); recuperação (+ % do máximo por segundo) |
+
+**[DECIDIDO]** O flat na base da Mana (ex.: +0,1, que leva os 0,5% para 0,6%) **não** existe em item comum. Só em item **único** e talvez na árvore.
 
 A velocidade de regeneração é **separada** para Vida e para Mana. Hoje o código usa um intervalo só para as duas (`RegenerationSystem.js`, `regenerationSpeed`): separar na etapa dos itens.
 
