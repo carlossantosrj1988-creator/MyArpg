@@ -104,9 +104,27 @@ Dentro de cada categoria a chance é igual, a não ser quando houver peso defini
 | Mágico | 1 (60%) ou 2 (40%, um prefixo e um sufixo) |
 | Raro | 2 (20%), 3 (50%) ou 4 (30%) |
 
-**Qual armadura:** primeiro a peça (peitoral, cabeça, luvas ou pernas, 25% cada), depois a família (FOR, DES, INT, FOR+DES, FOR+INT ou DES+INT, 1/6 cada), e por fim a base pelo nível. O escudo sorteia a família do mesmo jeito. O drop não olha o personagem.
+**Qual peça de armadura:** cabeça 28%, luvas 28%, pernas 24% e peitoral 20%.
 
-Base de arma, armadura e escudo: entram só as que aceitam aquele nível do item (tabela "Faixas até o nível 100"). A mais nova tem peso 100 e as anteriores, 40.
+**Qual família (armadura e escudo):** FOR, DES e INT puros têm peso 100 (20,8% cada); FOR+DES, FOR+INT e DES+INT têm peso 60 (12,5% cada). O drop não olha o personagem.
+
+**Qual arma:** espada, faca, pistola, rifle, varinha, cajado e cetro, 1/7 cada.
+
+**Qual base (arma, armadura e escudo):** a base nova **chega rara**, com peso 30, enquanto a anterior ainda cai com 100. Quando a anterior sai, ela vira a comum.
+
+| ilv | Bases no sorteio |
+|---|---|
+| 1–10 | 1ª |
+| 11–20 | 1ª (76,9%) e 2ª (23,1%) |
+| 21–30 | 2ª |
+| 31–40 | 2ª (76,9%) e 3ª (23,1%) |
+| 41–50 | 3ª |
+| 51–60 | 3ª (76,9%) e 4ª (23,1%) |
+| 61–70 | 4ª |
+| 71–80 | 4ª (76,9%) e 5ª (23,1%) |
+| 81–100 | 5ª |
+
+Pesos das bases de anel, amuleto e cinto: `09-acessorios.md`.
 
 ### Nível do item (ilv) no drop
 
@@ -123,10 +141,10 @@ O Carlos pediu para esticar até o 100. **[TESTE]** O Claude dobrou os números 
 | Base | Nível para usar | Nível do item |
 |---|---:|---:|
 | 1 | 1 | 1–20 |
-| 2 | 11 | 1–30 |
-| 3 | 31 | 21–60 |
-| 4 | 51 | 41–80 |
-| 5 | 71 | 61–100 |
+| 2 | 11 | 11–40 |
+| 3 | 31 | 31–60 |
+| 4 | 51 | 51–80 |
+| 5 | 71 | 71–100 |
 
 - **Armas e armaduras:** bases antigas perdem peso e podem sair.
 - **Anéis, amuletos e cintos:** bases antigas **nunca saem**, porque o implícito continua valendo.
