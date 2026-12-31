@@ -36,7 +36,7 @@
 
 ## Tela e som
 
-- **[DECIDIDO]** O jogo é **só deitado**. Em pé, a luta para e aparece "VIRE O CELULAR"; tocar entra em tela cheia e trava deitado, onde o celular deixa (`src/ui/landscape.js`).
+- **[DECIDIDO]** O jogo é **só deitado**. No celular, **sempre em tela cheia**: o primeiro toque deita, enche a tela e liga o jogo (o navegador não deixa sem toque), e qualquer toque refaz se sair. Virou o celular em pé, a luta **pausa** e aparece o aviso; deitou, volta sozinha. **[TESTE]** Com a tela travada, quem percebe é o sensor; tocar no aviso continua assim mesmo, para quem joga de lado na cama. Instalado na tela inicial, já abre deitado e cheio (`manifest.webmanifest`, `src/ui/landscape.js`).
 - **[DECIDIDO]** Música 8-bit, feita por código e composta para o jogo. Som **100% fritado** e **frenético**, no estilo de Vampire Survivors, só que **mais rápido**, com **contrastes**.
 - **[DECIDIDO]** Cada lugar tem o **próprio estilo** de música.
 - **[DECIDIDO]** Mesmo a música calma precisa dar a sensação de **batimento cardíaco pulsando**.

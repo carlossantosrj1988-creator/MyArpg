@@ -2,7 +2,7 @@ import { PixelScreen, OFF, ON, inside } from './PixelScreen.js';
 import { ButtonsScreen } from './ButtonsScreen.js';
 import { ArcadeSound } from './arcadeSound.js';
 import { settings, changeSetting } from '../systems/Settings.js';
-import { isFullscreen, toggleFullscreen } from '../ui/landscape.js';
+import { isFullscreen, isTouchDevice, toggleFullscreen } from '../ui/landscape.js';
 
 const LOOK = { line: '#21e6ff', side: '#1a6a8a', a: '#12153a', b: '#0e102e' };
 
@@ -15,7 +15,7 @@ export class OptionsScreen extends PixelScreen {
     this.exits = [{ name: 'BOTÕES', stay: true, action: () => this.openButtons() }, ...exits];
     this.onClose = onClose;
     this.sound = new ArcadeSound();
-    this.root.setAttribute('aria-label', 'Opções: música, efeitos, avisos de combate e tela cheia.');
+    this.root.setAttribute('aria-label', 'Opções: música, efeitos, avisos de combate e tamanho dos botões.');
     this.open();
   }
 
@@ -50,7 +50,7 @@ export class OptionsScreen extends PixelScreen {
       if (inside(x, y, bar, 4)) return this.volume(name, Math.round((x - bar.x) / bar.w * 10));
     }
     if (inside(x, y, numbers, 2)) { changeSetting('numbers', !settings.numbers); this.sound.tap(); return; }
-    if (inside(x, y, screen, 2)) { this.sound.tap(); toggleFullscreen(); return; }
+    if (!isTouchDevice() && inside(x, y, screen, 2)) { this.sound.tap(); toggleFullscreen(); return; }
     const exit = exits.findIndex((button) => inside(x, y, button));
     if (exit >= 0) { this.sound.tap(); if (!this.exits[exit].stay) this.close(); this.exits[exit].action(); }
   }
@@ -96,7 +96,7 @@ export class OptionsScreen extends PixelScreen {
       const step = bar.w / 10;
       for (let i = 0; i < 10; i++) this.rect(bar.x + i * step, bar.y + (9 - i) * 0.8, step - 2, bar.h - (9 - i) * 0.8, i < settings[name] ? color : '#2a2850');
     }
-    for (const [button, label, on] of [[numbers, 'AVISOS DE COMBATE', settings.numbers], [screen, 'TELA CHEIA', isFullscreen()]]) {
+    for (const [button, label, on] of [[numbers, 'AVISOS DE COMBATE', settings.numbers], ...(isTouchDevice() ? [] : [[screen, 'TELA CHEIA', isFullscreen()]])]) { // no celular é sempre cheia
       this.text(label, box.x + 12, button.y + ((button.h - 7) >> 1), '#ffffff');
       this.panel(button, on ? { ...ON, line: '#1fff3c' } : OFF, 4);
       this.center(on ? 'LIGADO' : 'DESLIGADO', button, on ? '#ffffff' : OFF.text);
