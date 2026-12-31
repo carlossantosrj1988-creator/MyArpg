@@ -36,14 +36,28 @@ function openCenter(data) {
   };
 }
 
+// Todas as passivas do mesmo galho
+function getBranch(data, start) {
+  const nodes = new Map(data.nos.map((node) => [node.id, node]));
+  const found = new Set([start]);
+  for (const id of found) for (const [a, b] of data.ligacoes) {
+    const next = a === id ? b : b === id ? a : null;
+    if (next && ['pequena', 'maior'].includes(nodes.get(next).tipo)) found.add(next);
+  }
+  return [...found];
+}
+
 // Os planetas entram depois, já na medida final
 function addKeystones(data) {
   const middle = data.lado / 2;
+  const moves = new Map(KEYSTONES.flatMap(({ opens = [] }) => opens).flatMap(({ star, by }) => getBranch(data, star).map((id) => [id, by])));
   return {
     ...data,
-    nos: [...data.nos, ...KEYSTONES.map(({ id, degrees, far, radius }) => ({
-      id, tipo: 'keystone', radius, x: middle + Math.cos(degrees * Math.PI / 180) * far, y: middle + Math.sin(degrees * Math.PI / 180) * far
-    }))],
+    nos: [...data.nos.map((node) => moves.has(node.id) ? { ...node, x: node.x + moves.get(node.id)[0], y: node.y + moves.get(node.id)[1] } : node),
+      ...KEYSTONES.map(({ id, degrees, far, radius, x, y }) => ({
+        id, tipo: 'keystone', radius,
+        x: x ?? middle + Math.cos(degrees * Math.PI / 180) * far, y: y ?? middle + Math.sin(degrees * Math.PI / 180) * far
+      }))],
     ligacoes: [...data.ligacoes, ...KEYSTONES.map(({ id, from }) => [from, id])]
   };
 }

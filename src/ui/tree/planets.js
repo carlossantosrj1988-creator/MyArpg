@@ -9,10 +9,15 @@ const STEEL = toRgb('#c8d4ec');
 const GOLD = toRgb('#ffc860');
 const OCEAN = ['#04101e', '#08264a', '#0e4a86', '#1c7cc0', '#4cb8e8', '#b0ecff', '#ffffff'].map(toRgb);
 const LAND = ['#0a1a10', '#163a24', '#2a6a3a', '#5a9a4a', '#a8c868', '#e8f0b0', '#ffffff'].map(toRgb);
+const MANA = ['#0c0628', '#1c1058', '#2c2496', '#3c4ad2', '#5a8cf4', '#9cd4ff', '#ffffff'].map(toRgb);
+const DREAM = ['#1a0630', '#3a1064', '#662096', '#9a3cc4', '#cc6ce4', '#f0b0ff', '#ffffff'].map(toRgb);
 const LOOKS = {
   swords: { aura: '#ff3c1e', ray: '#ff9a4a', air: '#ff8a4a', belt: '#ffb070', dust: '#ff7a3c' },
+  mind: { aura: '#6a3cff', ray: '#b8a0ff', air: '#c8b4ff', belt: '#8fd8ff', dust: '#6a8cff' },
   shield: { aura: '#2a8cff', ray: '#8fdcff', air: '#8fe0ff', belt: '#ffe0a0', dust: '#ffc860' }
 };
+// Cabeça de perfil, com o planeta no lugar do cérebro. Mesmo quadro do escudo
+const HEAD = [[-0.42, 1.16], [-0.46, 0.78], [-0.76, 0.42], [-0.9, -0.04], [-0.82, -0.5], [-0.5, -0.86], [-0.02, -0.98], [0.46, -0.86], [0.76, -0.52], [0.82, -0.16], [0.78, 0.04], [1, 0.4], [0.84, 0.47], [0.87, 0.6], [0.8, 0.67], [0.8, 0.84], [0.62, 0.96], [0.3, 0.9], [0.22, 1.16]];
 // Escudo atrás do planeta, que fica no lugar do brasão. Quadro de -1 a 1
 const SHIELD = [[-0.86, -0.86], [0, -1.02], [0.86, -0.86], [0.84, 0.1], [0.56, 0.66], [0, 1.08], [-0.56, 0.66], [-0.84, 0.1]];
 
@@ -60,7 +65,11 @@ function drawSphere(raster, [cx, cy], radius, clouds, t, lit, art) {
       const light = Math.max(0, -nx * 0.62 - ny * 0.5 + nz * 0.6);
       const noise = DITHER[((cy + y) & 3) * 4 + ((cx + x) & 3)] / 16 - 0.5;
       let level = light * 2.6 + (ground - 128) / 90;
-      if (lit && art === 'shield') { // mar, terra e nuvens
+      if (lit && art === 'mind') { // pensamentos: faixas de mana e de sonho que se enrolam
+        const swirl = Math.sin(ny * 9 + ground / 24 + t * 0.9);
+        shades = swirl > 0 ? MANA : DREAM;
+        level = 0.9 + light * 3.4 + Math.abs(swirl) * 1.1;
+      } else if (lit && art === 'shield') { // mar, terra e nuvens
         const cloud = clouds[((row + 90) & 255) * 256 + ((column + t * 4) & 255)];
         shades = cloud > 172 || ground <= 138 ? OCEAN : LAND;
         level = cloud > 172 ? 3.4 + light * 3 : 0.6 + light * 3.6;
@@ -118,6 +127,40 @@ function drawShield(raster, [cx, cy], size, lit, t) {
   }
 }
 
+function drawMind(raster, [cx, cy], size, radius, lit, t) {
+  const path = HEAD.map(([x, y]) => [cx + x * size, cy + y * size]);
+  const violet = toRgb('#a07cff');
+  raster.fill(path, lit ? toRgb('#5a3cd8') : STEEL, lit ? 0.42 : 0.07);
+  let step = 0; // o pescoço fica aberto
+  for (let i = 0; i + 1 < path.length; i++) step = raster.line(...path[i], ...path[i + 1], lit ? toRgb('#d8c8ff') : STEEL, (at) => (lit ? 0.85 : 0.28) + (((at - t * 34) % 80 + 80) % 80 < 9 ? (lit ? 0.9 : 0.2) : 0), step);
+  if (size < 14) return;
+  // Olho fechado; aceso, ele se abre e brilha
+  const eye = [Math.round(cx + size * 0.6), Math.round(cy + size * 0.2)];
+  const wide = Math.max(2, Math.round(size * 0.1));
+  for (let i = -wide; i <= wide; i++) raster.add(eye[0] + i, eye[1], lit ? WHITE : STEEL, lit ? 1 : 0.4);
+  if (!lit) return;
+  raster.glow(...eye, wide * 3, toRgb('#8fe0ff'), 0.9 + 0.3 * Math.sin(t * 3));
+  // Ondas que saem da cabeça
+  for (let i = 0; i < 3; i++) {
+    const life = (t * 0.32 + i / 3) % 1;
+    raster.ring(Math.round(cx), Math.round(cy), Math.round(radius * 1.3 + life * size * 1.25), violet, 0.5 * (1 - life));
+  }
+  // Raios do planeta até o crânio, sempre trocando de lugar
+  for (let i = 0; i < 5; i++) {
+    const beat = Math.floor(t * 7 + i * 0.4);
+    const target = path[2 + (beat * 7 + i * 5) % 8];
+    const angle = Math.atan2(target[1] - cy, target[0] - cx);
+    let [x, y] = [cx + Math.cos(angle) * radius, cy + Math.sin(angle) * radius];
+    for (let part = 1; part <= 4; part++) {
+      const wobble = part < 4 ? Math.sin(beat * 12.9 + part * 78.2 + i) * size * 0.07 : 0;
+      const along = radius / size + (1 - radius / size) * part / 4;
+      const next = [cx + (target[0] - cx) * along + wobble, cy + (target[1] - cy) * along - wobble];
+      raster.line(x, y, ...next, toRgb('#bfeaff'), 0.85);
+      [x, y] = next;
+    }
+  }
+}
+
 export function drawPlanet(raster, { art, radius: wide }, spot, scale, clouds, t, lit) {
   const radius = Math.max(2, Math.round(wide * scale));
   const far = wide * 4.7 * scale;
@@ -135,10 +178,11 @@ export function drawPlanet(raster, { art, radius: wide }, spot, scale, clouds, t
   }
   if (scale > 0.06) {
     if (art === 'swords') for (const tilt of [0.72, -0.72]) drawSword(raster, spot, scale, tilt, lit, t + (tilt > 0 ? 1.4 : 0));
+    if (art === 'mind') drawMind(raster, spot, wide * 2.1 * scale, radius, lit, t);
     if (art === 'shield') drawShield(raster, spot, wide * 2.15 * scale, lit, t);
   }
   if (radius > 5) drawBelt(raster, spot, radius, t, lit, false, look);
-  if (art === 'shield' && radius > 3) raster.darken(...spot, radius + 2, 0.25); // o brasão se destaca do escudo
+  if (art !== 'swords' && radius > 3) raster.darken(...spot, radius + 2, 0.25); // o brasão se destaca do escudo
   drawSphere(raster, spot, radius, clouds, t, lit, art);
   if (radius > 5) drawBelt(raster, spot, radius, t, lit, true, look);
   if (lit && radius > 5) for (let i = 0; i < 14; i++) { // faíscas subindo

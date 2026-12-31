@@ -115,3 +115,36 @@ test('o planeta do escudo fica no vão ao lado da Coroa, a 5 pontos do centro', 
   const key = tree.nodes.get('ks-espada-escudo');
   for (const node of tree.nodes.values()) if (node !== key && node.id !== 'centro') assert.ok(Math.hypot(node.x - key.x, node.y - key.y) > 95, node.id);
 });
+
+test('Mente Sobre o Corpo: 40% do que passaria para a Vida sai da Mana, depois do Escudo', async () => {
+  const { receiveHit } = await import('../src/systems/DefenseSystem.js');
+  const { stats } = setup(0);
+  const mind = KEYSTONES.find(({ id }) => id === 'ks-mente').modifiers;
+  const hit = (amount) => receiveHit(stats, { amount }, () => 0.999);
+  const reset = () => { stats.life.refill(); stats.mana.refill(); };
+  const [life, mana] = [stats.life.maxHp, stats.mana.maxHp];
+  reset();
+  hit(50);
+  assert.deepEqual([stats.life.hp, stats.mana.hp], [life - 50, mana]);
+  stats.setModifiers('passive-tree', mind);
+  reset();
+  hit(50);
+  assert.deepEqual([stats.life.hp, stats.mana.hp], [life - 30, mana - 20]);
+  stats.life.refill();
+  stats.mana.set(5);
+  hit(50); // Mana acabou no meio: o resto é da Vida
+  assert.deepEqual([stats.life.hp, stats.mana.hp], [life - 45, 0]);
+  stats.setModifiers('test', [{ stat: 'energyShield', kind: 'flat', value: 30 }]);
+  stats.energyShield.refill();
+  reset();
+  hit(50);
+  assert.deepEqual([stats.energyShield.hp, stats.life.hp, stats.mana.hp], [0, life - 12, mana - 8]);
+});
+
+test('todo planeta tem espaço em volta', () => {
+  const tree = new PassiveTree();
+  for (const { id, radius } of KEYSTONES) {
+    const key = tree.nodes.get(id);
+    for (const node of tree.nodes.values()) if (node !== key && node.id !== 'centro') assert.ok(Math.hypot(node.x - key.x, node.y - key.y) > radius * 2.1, `${id} ${node.id}`);
+  }
+});

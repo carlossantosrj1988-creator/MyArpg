@@ -131,12 +131,19 @@ Regra antiga que continua: no nível 10 o personagem escolhe uma para sempre (ro
 - **[DECIDIDO]** Como mostrar: segurar o dedo no personagem mostra o círculo; ele pisca por 2 s ao ligar uma aura ou quando a área muda; a criatura dentro da área tem um brilho nos pés, que apaga quando ela sai.
 - **[PENDENTE]** Tamanho inicial, e o que depende dela (sugestão do Claude: auras só valem para criaturas e inimigos dentro do círculo).
 
+## Keystone Mente Sobre o Corpo
+
+- **Feito (0.8):** o Mind Over Matter do **PoE 1**, e não o do PoE 2 (**[DECIDIDO]** pelo Carlos). **40% do dano que iria para a Vida sai antes da Mana.** Sem penalidade.
+- Ordem do dano: Evasão → Bloqueio → Defesa → Resistência → Escudo de Vida → Mana (40%) e Vida. Acabou a Mana, o resto volta para a Vida.
+- Fica **entre a Balança e a Ampulheta**, a 6 pontos do centro. As duas constelações andaram um pouco para abrir espaço; o Carlos liberou criar espaço quando precisar, mantendo a árvore como está.
+- Nome escolhido pelo Claude, a pedido, parecido com o do PoE **[TESTE]**.
+
 ## Keystones de espada
 
 - **Feito (0.6):** Duas Espadas, depois da **ponta do FOR** (**[DECIDIDO]** pelo Carlos), custa 10 pontos vindo do centro. Regra em `src/config/keystones.js`, planeta em `src/ui/tree/planets.js`: morto quando apagado; aceso, vira um mundo em brasa atravessado por duas espadas.
 - **[TESTE]** Com ela a espada conta como arma de 1 mão, então também dá para usar **espada + faca, pistola ou varinha**. O triplo de atributo vale para **todas** as armas, e não para armadura nem para o nível.
 - Sem a Keystone, a espada da mão 2 continua vestida, mas para de valer.
-- **Feito (0.7):** Espada e Escudo, no vão **entre o começo do FOR e do FOR + DES**, ao lado da Coroa (**[DECIDIDO]** pelo Carlos). Custa 5 pontos vindo do centro. Planeta azul no brasão de um escudo de energia. As duas Keystones funcionam juntas.
+- **Feito (0.7):** Espada e Escudo, no vão **entre o começo do FOR e do FOR + DES**, ao lado da Coroa (**[DECIDIDO]** pelo Carlos). Custa 5 pontos vindo do centro. Planeta azul no brasão de um escudo de energia. As duas Keystones funcionam juntas. O Carlos confirmou: não há espada de 1 mão no jogo, e esta serve só para o jogador passar a usar espada com escudo.
 
 - **[DECIDIDO]** **Espada + escudo:** permite usar escudo com a espada. **Sem penalidade.**
 - **[DECIDIDO]** **Duas espadas:** permite uma espada em cada mão, com a penalidade do PoE 2 (Giant's Blood): requisito de atributo das armas **x3**, e a Vida que vem da Força cai pela **metade**.

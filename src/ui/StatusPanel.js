@@ -141,6 +141,7 @@ export class StatusPanel {
     return card('DEFESA E EVASÃO',
       row('Defesa', rated(v.defense, v.effectiveDefense, v.maxDefense), 'stack') +
       row('Evasão', rated(v.evasion, v.effectiveEvasion, v.maxEvasion), 'stack') +
+      (this.game.player.stats.sum('damageFromMana') ? row('Dano que sai da Mana', `${number(this.game.player.stats.sum('damageFromMana'))}%`) : '') +
       row('Contra corpo a corpo', `${number(v.totalEvasionMelee)}%`) +
       row('Contra projéteis', `${number(v.totalEvasionProjectile)}%`) +
       row('Contra área', `${number(v.totalEvasionArea)}%`)) +

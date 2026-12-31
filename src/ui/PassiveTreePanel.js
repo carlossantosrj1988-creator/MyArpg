@@ -353,7 +353,7 @@ export class PassiveTreePanel extends PixelPen {
         title: keystone.name, options: null, active, color: keystone.color, wide: true,
         subtitle: { name: 'KEYSTONE', count: active ? 'ACESA' : `CUSTA ${plural(cost)}`, full: active },
         notes: [
-          ...keystone.effects.map(({ text, good }) => [text, good ? '#8dffa0' : '#ff8a8a']),
+          ...keystone.effects.map(({ text, good }) => [text, good === undefined ? '#cbd3f4' : good ? '#8dffa0' : '#ff8a8a']),
           ...(!active && missing > 0 ? [[`FALTA${missing === 1 ? '' : 'M'} ${plural(missing)}`, '#ffd23f']] : []),
           ...(active ? [[`REMOVER CUSTA 1 DESFAZER. VOCÊ TEM ${undo}`, '#cbd3f4']] : [])
         ],

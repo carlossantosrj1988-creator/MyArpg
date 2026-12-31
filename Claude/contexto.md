@@ -312,3 +312,5 @@ Testado em navegador com toque simulado (dano, morte, três reinícios, joystick
 - 0.6: primeira Keystone, Duas Espadas. Para criar outra: uma entrada em `KEYSTONES` (nó de origem, ângulo, distância, efeitos em texto e modificadores) e um desenho em `planets.js`. Mãos e requisitos ficam em `EquipmentSystem` (`getHands`, `canPair`, `getRequirements`).
 
 - 0.7: Keystone Espada e Escudo (`shieldWithSword`). `planets.js` agora escolhe o desenho por `art`: `swords` ou `shield`.
+
+- 0.8: Keystone Mente Sobre o Corpo (`damageFromMana`, em `DefenseSystem`). Keystone pode ter posição direta (`x`, `y`) e `opens`, que empurra galhos vizinhos.
