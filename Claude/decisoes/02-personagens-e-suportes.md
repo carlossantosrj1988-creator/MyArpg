@@ -112,4 +112,5 @@ Regra antiga que continua: no nível 10 o personagem escolhe uma para sempre (ro
 - **[DECIDIDO]** **Espada + escudo:** permite usar escudo com a espada. **Sem penalidade.**
 - **[DECIDIDO]** **Duas espadas:** permite uma espada em cada mão, com a penalidade do PoE 2 (Giant's Blood): requisito de atributo das armas **x3**, e a Vida que vem da Força cai pela **metade**.
 - Exemplo: o Sabre de Plasma pede 75 / 75 e passaria a pedir 225 / 225.
-- **[PENDENTE]** Com duas armas, os golpes alternam entre as mãos (como no PoE) ou as duas batem juntas?
+- **[DECIDIDO]** Com duas armas (espadas, facas ou pistolas), os golpes **alternam** entre as mãos, como no PoE. Cada golpe usa o dano, o crítico e a velocidade da arma daquela mão.
+- Ideia citada pelo Carlos: existe também mecânica de bater com **uma mão só**. Detalhar depois.

@@ -234,7 +234,7 @@ Valores **[DECIDIDO]** pelo Carlos. Os níveis são **[TESTE]**.
 | Faca | — | +1 | +2 | +3 |
 | Cajado | +2 | +3 | +4 | +5 |
 
-- Soma no x2 inicial. Duas facas com +3 = x8. Cajado com +5 = x7, ou x9 no do Druida (+2 no implícito).
+- Soma no x2 inicial. Duas facas com +3 = x8 só se o bônus de uma mão valer para a outra (**[PENDENTE]**); se cada mão usar o seu, é x5. Cajado com +5 = x7, ou x9 no do Druida (+2 no implícito).
 - Com 15% de chance: x7 = +90% de dano médio, x8 = +105%, x9 = +120%.
 
 ### Nível de habilidades
