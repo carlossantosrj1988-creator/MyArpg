@@ -105,16 +105,19 @@ Dano, crítico e velocidade **[DECIDIDO]** pelo Carlos. **[DECIDIDO]** Só a Cav
 
 ### Cajados (2 mãos)
 
-**[DECIDIDO]** A base é fraquinha de propósito, porque o cajado vai ter **afixos brutais**. Os números são **[TESTE]**.
+**[DECIDIDO]** A base é fraquinha de propósito, porque o cajado vai ter **afixos brutais**. Implícitos **[DECIDIDO]** pelo Carlos: bloqueio na 1, na 3 e na 5; +3 de bônus de crítico na 2; 5% de dano dobrado na 4. Dano, crítico, velocidade e valores do bloqueio são **[TESTE]**.
 
-| Base | Dano | Crítico | Por seg. | Implícito: dano de magia |
-|---|---:|---:|---:|---:|
-| Cabo de Vassoura | 2–4 | 2% | 1 | +8 a 12% |
-| Cajado de Druida | 3–7 | 2% | 1 | +12 a 16% |
-| Poste de Luz | 8–14 | 2% | 1 | +18 a 22% |
-| Bobina de Tesla | 14–24 | 3% | 1 | +24 a 28% |
-| Cajado de Antimatéria | 22–36 | 3% | 1 | +30 a 35% |
+| Base | Dano | Crítico | Por seg. | Implícito |
+|---|---:|---:|---:|---|
+| Cabo de Vassoura | 2–4 | 2% | 1 | 10% de chance de bloqueio |
+| Cajado de Druida | 3–7 | 2% | 1 | +3 de bônus de crítico (x2 vira x5) |
+| Poste de Luz | 8–14 | 2% | 1 | 15% de chance de bloqueio |
+| Bobina de Tesla | 14–24 | 3% | 1 | 5% de chance de dano dobrado |
+| Cajado de Antimatéria | 22–36 | 3% | 1 | 20% de chance de bloqueio |
 
+- O cajado não tem mais % de dano de magia no implícito. Isso vem dos afixos.
+- **[PENDENTE]** Regras do bloqueio, que é uma defesa nova: o que ele anula, o lugar na ordem das defesas e o teto.
+- **[PENDENTE]** Se o bônus de crítico e o dano dobrado da arma valem também para magias.
 - **[TESTE]** Afixos de cajado valem de 2 a 2,5 vezes os de uma mão. Como ele ocupa dois espaços e tem só 2 prefixos e 2 sufixos, o dobro apenas empata com duas armas de uma mão.
 
 ### Pistolas (1 mão, projétil)
