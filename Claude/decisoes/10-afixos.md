@@ -161,19 +161,26 @@ O sorteio tem dois passos: primeiro **qual afixo**, pelo peso dele, e depois **q
 | T2 | 51 | 25 | 9,4% |
 | T1 | 71 | 10 | 3,8% |
 
+O peso é de **cada** afixo. Revisão do Claude depois de conferir item por item: com 5 tipos de dano em peso 100, eles tomavam o lugar da Vida no anel.
+
 | Grupo | Peso | Afixos | Aparece a partir do ilv |
 |---|---:|---|---:|
-| Comum | 100 | Vida, Mana, Escudo, Defesa, Evasão, FOR/DES/INT, resistência a fogo/gelo/raio, + dano, % de dano | 1 |
-| Comum | 100 | % da defesa da peça, % de bloqueio | 11 |
-| Incomum | 50 | velocidade de ataque e de conjuração, chance de crítico, velocidade de movimento, afixos das criaturas | 1 |
-| Incomum | 50 | evasões secundárias, raridade, área de presença, velocidade de projétil, Vida e Mana ao matar | 11 |
-| Incomum | 40 | regeneração fixa de Vida, % de regeneração de Mana | 1 |
-| Incomum | 40 | os outros de regeneração, recarga e recuperação do Escudo | 31 |
+| Comum | 100 | Vida, Mana, Escudo, Defesa, Evasão, FOR/DES/INT (cada), resistência a fogo/gelo/raio (cada), + dano físico na arma de ataque | 1 |
+| Comum | 100 | % da defesa da peça, % de bloqueio, % de Aura do cetro | 11 |
+| Comum | 60 | + fogo, + gelo, + raio na arma (cada); + físico em magias; % de dano de magia na arma; % de dano do tipo da luva e do amuleto; + dano das criaturas (cada) | 1 |
+| Incomum | 50 | % de dano físico e % elemental na arma, velocidade de ataque e de conjuração, chance de crítico, velocidade de movimento, afixos das criaturas, + físico em anel e luvas | 1 |
+| Incomum | 50 | evasões secundárias (cada), raridade, área de presença, velocidade de projétil, Vida e Mana ao matar, % de Defesa, Evasão ou Escudo total no amuleto | 11 |
+| Incomum | 40 | regeneração fixa de Vida, % de regeneração de Mana, % elemental e % de magia no anel e no escudo | 1 |
+| Incomum | 30 | + caos na arma; + fogo, + gelo, + raio em anel e luvas (cada) | 1 |
+| Raro | 20 | % da Vida por pulso, velocidades de regeneração, recarga e recuperação do Escudo | 31 |
 | Raro | 20 | Aura, resistência a caos, resistência física | 11 |
 | Raro | 20 | tripla elemental | 31 |
-| Raro | 20 | dano crítico, nível de habilidades na arma | ver as tabelas no fim |
+| Raro | 20 | dano crítico, nível de habilidades em espada, pistola, rifle, cetro e cajado (todas as magias) | ver as tabelas no fim |
+| Raro | 15 | % de dano de um tipo no anel (cada), + caos no anel | 1 |
 | Raro | 10 | Vida e Mana ao acertar, dupla física + caos | 31 |
-| Muito raro | 3 | projétil adicional (ilv 51), nível de habilidades no amuleto (ver a tabela no fim) | 51 |
+| Raro | 10 | nível de todas as magias na varinha | ver as tabelas no fim |
+| Muito raro | 6 e 4 | nível de um tipo de magia: varinha 6 e cajado 4 (cada um dos 5) | ver as tabelas no fim |
+| Muito raro | 3 | projétil adicional (ilv 51), nível de habilidades no amuleto (cada um dos 3: 1) | 51 |
 
 - **[DECIDIDO]** O sufixo **% de raridade** existe em **todos os itens, menos os das mãos** (armas e escudos), a partir do ilv 51. **[TESTE]** Anel, amuleto e cabeça continuam a ter desde o ilv 11, com peso 50; nos outros o peso é 20.
 - Um afixo que começa mais tarde não tem os tiers de baixo. Exemplo: a tripla elemental só tem T3, T2 e T1.
@@ -302,3 +309,4 @@ Máximos **[DECIDIDO]** pelo Carlos, com um nível por tier. O ilv de cada tier 
 | % de dano em luvas, anel, amuleto e escudo | 5–8 | 9–14 | 15–21 | 22–29 | 30–38 |
 | Projétil adicional na pistola | — | — | — | +1 | +1 |
 | Projétil adicional no rifle | — | — | — | +1 | +2 |
+| % de Defesa, Evasão ou Escudo total no amuleto | — | 5–8 | 9–13 | 14–19 | 20–26 |
