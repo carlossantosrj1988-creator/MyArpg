@@ -3,6 +3,7 @@ import { TapToggle } from '../ui/TapToggle.js';
 import { MobilityPanel } from '../ui/MobilityPanel.js';
 import { Hud } from '../ui/Hud.js';
 import { StatusPanel } from '../ui/StatusPanel.js';
+import { ItemsPanel } from '../ui/ItemsPanel.js';
 import { PassiveTreePanel } from '../ui/PassiveTreePanel.js';
 
 export class UIScene extends Phaser.Scene {
@@ -16,6 +17,7 @@ export class UIScene extends Phaser.Scene {
     this.statusPanel = new StatusPanel(this, game, () => this.scene.resume('Game'));
     this.passiveTreePanel = new PassiveTreePanel(this, () => this.scene.resume('Game'), game.player);
 
+    this.itemsPanel = new ItemsPanel(this, game, () => this.scene.resume('Game'));
     this.mobilityPanel = new MobilityPanel(this, game.mobility, () => this.scene.resume('Game'));
 
     const open = (panel) => {
@@ -25,6 +27,7 @@ export class UIScene extends Phaser.Scene {
     };
     this.hud = new Hud(this, game, this.passiveTreePanel, {
       status: () => open(this.statusPanel),
+      items: () => open(this.itemsPanel),
       passives: () => open(this.passiveTreePanel),
       chooseMobility: () => open(this.mobilityPanel),
       useMobility: () => game.mobility.use(game.inputSystem.getDirection())
@@ -36,7 +39,8 @@ export class UIScene extends Phaser.Scene {
 
   // Com um painel aberto, o HUD sai da frente e o toque não liga habilidades
   panelOpen() {
-    return this.statusPanel.visible || this.passiveTreePanel.visible || this.mobilityPanel.visible;
+    return this.statusPanel.visible || this.passiveTreePanel.visible ||
+      this.mobilityPanel.visible || this.itemsPanel.visible;
   }
 
   update() {

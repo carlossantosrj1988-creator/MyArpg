@@ -80,6 +80,13 @@ Dentro de cada categoria a chance é igual, a não ser quando houver peso defini
 - O nível para usar é diferente do nível do item. O nível do item decide **quais afixos** podem vir. Um afixo pode aumentar o nível exigido.
 - Mágico ou acima cai sem identificar.
 
+### Mochila e tela Itens
+
+- **[DECIDIDO]** Mochila de **20 espaços**. Todo item ocupa 1 espaço.
+- **[DECIDIDO]** Tela diferente do habitual, no estilo Marvel Avengers Alliance: mochila rolando de um lado, personagem no meio, equipamento do outro. Tocar num item mostra a descrição.
+- **[TESTE]** As partes do personagem acendem na cor do item vestido. Arma de 2 mãos ocupa as duas mãos; escudo tira a arma de 2 mãos; só um cetro por personagem.
+- Por enquanto dá para identificar e equipar na arena, para testar. A regra de identificar e equipar só na base entra quando a base existir.
+
 ### Requisito de atributo
 
 **[DECIDIDO]** Todo item pede o atributo dele. Os números são **[TESTE]**.

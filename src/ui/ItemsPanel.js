@@ -1,0 +1,207 @@
+import { EQUIPMENT_SLOTS, ITEM_TYPE_NAMES, ATTRIBUTE_NAMES } from '../config/items/slots.js';
+import { generateItem, getItemBase } from '../items/generateItem.js';
+import { getItemName, getLocalStats, describeMod, formatNumber, RARITY_NAMES } from '../items/itemStats.js';
+import { itemIcon, slotIcon, heroArt } from './itemArt.js';
+
+// Tela Itens: mochila de um lado, personagem no meio e equipamento do outro.
+// Tocar num item troca o personagem pela descrição dele.
+const TEST_LEVELS = [1, 15, 35, 55, 75, 100];
+const DAMAGE_NAMES = { physical: 'físico', fire: 'de fogo', cold: 'de gelo', lightning: 'de raio', chaos: 'de caos' };
+const DEFENCE_NAMES = { defense: 'Defesa', evasion: 'Evasão', shield: 'Escudo' };
+const SLOT_NAMES = Object.fromEntries(EQUIPMENT_SLOTS.map(({ id, name }) => [id, name]));
+
+const line = (label, value, changed) => `<li><span>${label}</span><b class="${changed ? 'changed' : ''}">${value}</b></li>`;
+
+function statLines(item) {
+  const { stats, changed } = getLocalStats(item);
+  const lines = [];
+  if (stats.damage) {
+    lines.push(line('Dano por segundo', formatNumber(stats.dps), false));
+    for (const [type, [min, max]] of Object.entries(stats.damage)) {
+      lines.push(line(`Dano ${DAMAGE_NAMES[type]}`, `${min}–${max}`, type !== 'physical' || changed.damage));
+    }
+    lines.push(line('Ataques por segundo', formatNumber(stats.attacksPerSecond), changed.attacksPerSecond));
+    lines.push(line('Chance de crítico', `${formatNumber(stats.criticalChance)}%`, changed.criticalChance));
+    lines.push(line('Dano crítico', `x${stats.criticalMultiplier}`, changed.criticalMultiplier));
+  }
+  for (const [stat, label] of Object.entries(DEFENCE_NAMES)) {
+    if (stats[stat] !== undefined) lines.push(line(label, stats[stat], changed[stat]));
+  }
+  if (stats.block) lines.push(line('Bloqueio', `${stats.block}%`, changed.block));
+  if (stats.aura) lines.push(line('Aura', stats.aura, changed.aura));
+  return lines.join('');
+}
+
+export class ItemsPanel {
+  constructor(scene, game, onClose) {
+    this.game = game;
+    this.inventory = game.inventory;
+    this.equipment = game.equipment;
+    this.onClose = onClose;
+    this.visible = false;
+    this.selected = null;
+    this.message = '';
+    this.testLevel = 0;
+
+    this.root = document.createElement('div');
+    this.root.className = 'items-panel';
+    this.root.hidden = true;
+    this.root.innerHTML = `
+      <header><h2>ITENS</h2><p></p><button type="button" class="st-close" data-do="close" aria-label="Fechar">✕</button></header>
+      <section class="it-side it-bag"><h3>MOCHILA <b></b></h3><div class="it-scroll"></div></section>
+      <section class="it-stage"></section>
+      <section class="it-side it-gear"><h3>EQUIPADO</h3><div class="it-scroll"></div></section>`;
+    const find = (selector) => this.root.querySelector(selector);
+    this.note = find('header p');
+    this.count = find('.it-bag h3 b');
+    this.bag = find('.it-bag .it-scroll');
+    this.gear = find('.it-gear .it-scroll');
+    this.stage = find('.it-stage');
+
+    for (const type of ['touchstart', 'touchmove', 'touchend', 'touchcancel',
+      'mousedown', 'mousemove', 'mouseup', 'pointerdown', 'pointerup']) {
+      this.root.addEventListener(type, (event) => event.stopPropagation(), { passive: true });
+    }
+    this.root.addEventListener('click', (event) => {
+      const button = event.target.closest('button');
+      if (button && !button.disabled) this.press(button.dataset);
+    });
+    document.getElementById('game').appendChild(this.root);
+    scene.events.once('shutdown', () => this.root.remove());
+  }
+
+  press({ do: action, index, slot }) {
+    const item = this.selected;
+    const wasConfirming = this.confirming;
+    this.confirming = false;
+    this.message = '';
+    if (action === 'close') return this.hide();
+    if (action === 'bag') this.select(this.inventory.items[index]);
+    if (action === 'gear') this.select(this.equipment.slots[slot]);
+    if (action === 'back') this.select(null);
+    if (action === 'identify') item.identified = true;
+    if (action === 'equip') this.report(this.equipment.equip(item, slot));
+    if (action === 'unequip') this.report(this.equipment.unequip(this.equipment.getSlotOf(item)));
+    if (action === 'discard') {
+      if (wasConfirming) { this.inventory.remove(item); this.select(null); } else this.confirming = true;
+    }
+    if (action === 'level') this.testLevel = (this.testLevel + 1) % (TEST_LEVELS.length + 1);
+    if (action === 'give') this.give(Number(index));
+    this.render();
+  }
+
+  // Tocar de novo no mesmo item fecha a descrição.
+  select(item) {
+    this.selected = item === this.selected ? null : item ?? null;
+    this.stage.scrollTop = 0;
+  }
+
+  report({ ok, reason }) { if (!ok) this.message = reason; }
+
+  // Só para teste, enquanto os monstros não soltam itens.
+  getTestLevel() { return TEST_LEVELS[this.testLevel - 1] ?? this.game.player.stats.level; }
+
+  give(amount) {
+    for (let i = 0; i < amount; i++) {
+      const item = generateItem({ monsterLevel: this.getTestLevel(), monsterCategory: 'rare' });
+      if (!this.inventory.add(item)) { this.message = 'Mochila cheia.'; break; }
+    }
+  }
+
+  tile(item, attributes, label = '') {
+    const base = getItemBase(item);
+    const usable = !this.equipment.getMissing(item).length;
+    return `<button type="button" class="it-tile ${item.rarity} ${item === this.selected ? 'on' : ''} ${usable ? '' : 'locked'}" ${attributes}>` +
+      `<i>${itemIcon(base.item)}${item.identified ? '' : '<em>?</em>'}</i>${label}</button>`;
+  }
+
+  buildBag() {
+    const { items, capacity } = this.inventory;
+    return Array.from({ length: capacity }, (_, index) => items[index]
+      ? this.tile(items[index], `data-do="bag" data-index="${index}" aria-label="${getItemName(items[index])}"`)
+      : '<span class="it-tile empty"></span>').join('');
+  }
+
+  buildGear() {
+    return EQUIPMENT_SLOTS.map(({ id, name }) => {
+      const item = this.equipment.slots[id];
+      if (item) return this.tile(item, `data-do="gear" data-slot="${id}"`, `<span><small>${name}</small>${getItemName(item)}</span>`);
+      const text = this.equipment.isBlocked(id) ? 'Arma de 2 mãos' : 'Vazio';
+      return `<div class="it-tile empty"><i>${slotIcon(id)}</i><span><small>${name}</small>${text}</span></div>`;
+    }).join('');
+  }
+
+  buildHero() {
+    const { slots } = this.equipment;
+    const shape = (slot) => slots[slot] && getItemBase(slots[slot]).item;
+    const level = this.game.player.stats.level;
+    return `<div class="it-hero">${heroArt(shape('hand1'), shape('hand2'))}<p>NÍVEL <b>${level}</b></p></div>
+      <div class="it-actions test"><small>TESTE</small>
+        <button type="button" data-do="level">Nível ${this.getTestLevel()}</button>
+        <button type="button" data-do="give" data-index="1">+1 item</button>
+        <button type="button" data-do="give" data-index="5">+5</button>
+      </div>`;
+  }
+
+  buildCard(item) {
+    const base = getItemBase(item);
+    const slot = this.equipment.getSlotOf(item);
+    const missing = this.equipment.getMissing(item);
+    const { stats } = this.game.player;
+    const hands = base.hands ? ` · ${base.hands === 2 ? '2 mãos' : '1 mão'}` : '';
+    const need = [[`Nível ${item.requiredLevel}`, stats.level >= item.requiredLevel],
+      ...Object.entries(base.requirements).map(([key, value]) => [`${value} ${ATTRIBUTE_NAMES[key]}`, (stats.values[key] ?? 0) >= value])];
+    const affixes = [...item.affixes].sort((a, b) => a.kind.localeCompare(b.kind));
+    const mods = !item.identified ? '<p class="unknown">Não identificado</p>'
+      : affixes.length ? `<ul class="mods">${affixes.map((affix) => `<li><small>T${affix.tier}</small>${describeMod(affix)}</li>`).join('')}</ul>` : '';
+
+    let actions = `<button type="button" data-do="unequip">TIRAR</button>`;
+    if (!slot) {
+      const slots = this.equipment.getSlotsFor(item);
+      const equip = item.identified
+        ? slots.map((id) => `<button type="button" class="main" data-do="equip" data-slot="${id}" ${missing.length ? 'disabled' : ''}>` +
+          `${slots.length > 1 ? SLOT_NAMES[id].toUpperCase() : 'EQUIPAR'}</button>`).join('')
+        : '<button type="button" class="main" data-do="identify">IDENTIFICAR</button>';
+      actions = `${equip}<button type="button" class="danger" data-do="discard">${this.confirming ? 'CONFIRMA?' : 'JOGAR FORA'}</button>`;
+    }
+    return `<article class="it-card ${item.rarity}">
+        <button type="button" class="it-back" data-do="back" aria-label="Voltar ao personagem">‹</button>
+        <h4>${getItemName(item)}</h4>
+        <p class="type">${ITEM_TYPE_NAMES[base.item]}${hands} · ${RARITY_NAMES[item.rarity]} · nível do item ${item.itemLevel}</p>
+        <ul class="stats">${statLines(item)}</ul>
+        ${item.implicits.length ? `<ul class="implicits">${item.implicits.map((mod) => `<li>${describeMod(mod)}</li>`).join('')}</ul>` : ''}
+        ${mods}
+        <p class="need">Requer ${need.map(([text, met]) => `<b class="${met ? '' : 'miss'}">${text}</b>`).join(', ')}</p>
+      </article>
+      <div class="it-actions">${actions}</div>`;
+  }
+
+  render() {
+    const { items, capacity } = this.inventory;
+    this.count.textContent = `${items.length}/${capacity}`;
+    this.note.textContent = this.message;
+    this.bag.innerHTML = this.buildBag();
+    this.gear.innerHTML = this.buildGear();
+    this.stage.innerHTML = this.selected ? this.buildCard(this.selected) : this.buildHero();
+    for (const { id } of EQUIPMENT_SLOTS) {
+      const item = this.equipment.slots[id];
+      if (item) this.stage.querySelector(`[data-part=${id}]`)?.classList.add('worn', item.rarity);
+    }
+  }
+
+  show() {
+    this.visible = true;
+    this.root.hidden = false;
+    this.selected = null;
+    this.message = '';
+    this.confirming = false;
+    this.render();
+  }
+
+  hide() {
+    if (!this.visible) return;
+    this.visible = false;
+    this.root.hidden = true;
+    this.onClose?.();
+  }
+}

@@ -14,6 +14,8 @@ import { RegenerationSystem } from '../systems/RegenerationSystem.js';
 import { PotionSystem } from '../systems/PotionSystem.js';
 import { SpiritSystem } from '../systems/SpiritSystem.js';
 import { MobilitySystem } from '../systems/MobilitySystem.js';
+import { InventorySystem } from '../systems/InventorySystem.js';
+import { EquipmentSystem } from '../systems/EquipmentSystem.js';
 import { ExperienceSystem } from '../systems/ExperienceSystem.js';
 import { EXPERIENCE_CONFIG } from '../config/experience.js';
 import { getMonsterExperience } from '../config/monsterExperience.js';
@@ -58,6 +60,9 @@ export class GameScene extends Phaser.Scene {
     this.experience.setEnabled(EXPERIENCE_CONFIG.enabled);
     // Só para teste: ?xp=10 multiplica o XP recebido sem mudar a tabela
     this.experienceMultiplier = Math.min(Math.max(Number(params.get('xp')) || 1, 1), 1000);
+
+    this.inventory = new InventorySystem(this);
+    this.equipment = new EquipmentSystem({ inventory: this.inventory, stats: this.player.stats });
 
     setupCamera(this, this.player);
     this.inputSystem = new InputSystem(this);

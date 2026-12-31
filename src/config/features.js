@@ -1,14 +1,14 @@
 // Sistemas novos começam desligados e são ligados um por etapa.
 export const SYSTEM_FEATURES = Object.freeze({
   ItemSystem: false,
-  EquipmentSystem: false,
+  EquipmentSystem: true,
   AffixSystem: false,
   DropGenerator: false,
   CurrencySystem: false,
   CraftingSystem: false,
   PhaseStoneSystem: false,
   SupportSystem: false,
-  InventorySystem: false,
+  InventorySystem: true,
   StashSystem: false,
   ExperienceSystem: true,
   StageProgressionSystem: false,

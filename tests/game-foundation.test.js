@@ -71,7 +71,7 @@ test('pipeline de drops não concede itens enquanto estiver desligado', async ()
   assert.deepEqual(result, { generated: false, disabled: true, items: [] });
 });
 
-test('só o XP está ligado; os demais módulos seguem desligados e sem listas repetidas', async () => {
+test('XP, mochila e equipamento estão ligados; os demais módulos seguem desligados e sem listas repetidas', async () => {
   const { SYSTEM_FEATURES } = await import('../src/config/features.js');
   const { SYSTEM_DEPENDENCIES } = await import('../src/systems/SystemRegistry.js');
   const rules = await import('../src/config/dropRules.js');
@@ -82,7 +82,7 @@ test('só o XP está ligado; os demais módulos seguem desligados e sem listas r
 
   assert.deepEqual(Object.keys(SYSTEM_FEATURES).sort(), Object.keys(SYSTEM_DEPENDENCIES).sort());
   for (const name of Object.keys(SYSTEM_FEATURES)) {
-    assert.equal(SYSTEM_FEATURES[name], name === 'ExperienceSystem', name);
+    assert.equal(SYSTEM_FEATURES[name], ['ExperienceSystem', 'InventorySystem', 'EquipmentSystem'].includes(name), name);
     const module = await import(`../src/systems/${name}.js`);
     assert.equal(new module[name]().enabled, false, name);
   }

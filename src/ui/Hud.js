@@ -37,7 +37,7 @@ const show = (value) => (Math.floor(value * 10 + 1e-6) / 10).toLocaleString('pt-
 const setText = (element, text) => { if (element.textContent !== text) element.textContent = text; };
 
 export class Hud {
-  // actions: { status, passives, chooseMobility, useMobility }
+  // actions: { status, items, passives, chooseMobility, useMobility }
   constructor(scene, game, passiveTree, actions) {
     this.stats = game.player.stats;
     this.experience = game.experience;
@@ -57,7 +57,7 @@ export class Hud {
       </div>
       <nav class="hud-menu">
         <button type="button" data-action="status">${ICONS.status}STATUS</button>
-        <button type="button" data-action="items" disabled>${ICONS.items}ITENS</button>
+        <button type="button" data-action="items">${ICONS.items}ITENS</button>
         <button type="button" data-action="passives">${ICONS.passives}PASSIVAS<span class="hud-points" hidden></span></button>
       </nav>
       <div class="hud-levelup"></div>
@@ -87,7 +87,7 @@ export class Hud {
     this.bind(find('[data-action=mana]'), 'pointerdown', () => this.potions.use('mana'));
     this.bind(find('[data-action=status]'), 'pointerup', actions.status);
     this.bind(find('[data-action=passives]'), 'pointerup', actions.passives);
-    this.bind(find('[data-action=items]'));
+    this.bind(find('[data-action=items]'), 'pointerup', actions.items);
     // Usar é ao encostar (reação rápida); escolher é ao soltar, como os menus.
     // "pressed" evita que o toque que confirma a escolha já gaste o movimento.
     let pressed = false;

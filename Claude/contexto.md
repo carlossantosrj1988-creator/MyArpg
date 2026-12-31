@@ -191,3 +191,11 @@ Testado em navegador com toque simulado (dano, morte, três reinícios, joystick
 - Único ainda não existe: a promoção para em Raro.
 - Ainda não ligado ao jogo. Próximo: tela Itens com 10 espaços, mochila e botão de teste.
 
+## 31/12/2026: tela Itens (parte 2)
+
+- `src/ui/ItemsPanel.js`, `src/ui/itemArt.js` (ícones e personagem em SVG, originais), `css/items.css`; botão ITENS do HUD ligado.
+- `InventorySystem` (20 espaços) e `EquipmentSystem` (10 espaços, requisitos, troca sem perder item) funcionando, com `tests/inventory.test.js`.
+- Botões TESTE: escolhem o nível do monstro e dão itens. Saem quando os monstros soltarem itens.
+- **Os bônus do equipamento ainda não chegam ao personagem**: é a parte 3. Itens somem ao morrer ou recarregar, porque não há salvamento.
+- Testado no Chrome com toque simulado, 800x360 e 360x740, sem erros. Falta o celular do Carlos.
+
