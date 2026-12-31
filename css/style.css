@@ -214,20 +214,6 @@ html, body {
 .hud-menu svg { width: 18px; height: 18px; color: #21e6ff; }
 .hud-menu button:disabled svg { color: inherit; }
 
-.hud-skills {
-  position: absolute;
-  top: calc(60px + env(safe-area-inset-top));
-  left: 50%;
-  transform: translateX(-50%);
-  padding: 4px 12px;
-  white-space: nowrap;
-  font-size: 13px;
-  color: #b9c2e8;
-  background: rgba(11, 15, 38, .75);
-  border: 1px solid rgba(142, 154, 200, .5);
-}
-.hud-skills.on { color: #4dff65; border-color: #1fff3c; }
-
 .hud .hud-move {
   position: absolute;
   top: 48%;
@@ -333,5 +319,4 @@ html, body {
 @media (max-width: 599px) {
   .hud-menu { top: calc(92px + env(safe-area-inset-top)); left: 12px; right: 12px; }
   .hud-menu button { flex: 1; justify-content: center; padding: 0 4px; }
-  .hud-skills { top: calc(142px + env(safe-area-inset-top)); }
 }

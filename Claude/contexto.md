@@ -155,3 +155,7 @@ Testado em navegador com toque simulado (dano, morte, três reinícios, joystick
 - ZERAR devolve os pontos. Morrer volta ao nível 1, porque ainda não há salvamento.
 - Falta: os três movimentos do nível 10. Até lá, o botão mostra EM BREVE e a escolha fica travada, por ser permanente.
 - Testado no Chrome com toque simulado: subir lutando, gastar, limite de pontos, zerar, nível 100 e morte. Parado, o jogador morre em uns 5 s; correndo, passou de 45 s.
+
+## Atualização 25: aviso de habilidades retirado (30/12/2026)
+
+- O Carlos aprovou a parte 1 do XP e pediu para tirar o aviso "HABILIDADES LIGADAS/DESLIGADAS" da tela. O toque continua ligando e desligando. A explicação vai entrar na primeira fase.

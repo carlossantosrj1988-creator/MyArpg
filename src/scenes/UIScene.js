@@ -26,7 +26,7 @@ export class UIScene extends Phaser.Scene {
       chooseMobility: () => this.showMobilityChoices(game)
     });
 
-    new TapToggle(this, this.joystick, () => this.hud.setSkills(game.skillSystem.toggle()),
+    new TapToggle(this, this.joystick, () => game.skillSystem.toggle(),
       () => this.panelOpen());
   }
 

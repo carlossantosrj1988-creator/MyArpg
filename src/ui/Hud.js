@@ -59,7 +59,6 @@ export class Hud {
         <button type="button" data-action="items" disabled>${ICONS.items}ITENS</button>
         <button type="button" data-action="passives">${ICONS.passives}PASSIVAS<span class="hud-points" hidden></span></button>
       </nav>
-      <div class="hud-skills"></div>
       <div class="hud-levelup"></div>
       <button type="button" class="hud-move" data-action="move"><span class="hud-move-icon"></span><b></b></button>
       <div class="hud-potions">
@@ -73,7 +72,6 @@ export class Hud {
     this.points = find('.hud-points');
     this.passivesButton = find('[data-action=passives]');
     this.levelUpLabel = find('.hud-levelup');
-    this.skillsLabel = find('.hud-skills');
     this.moveButton = find('.hud-move');
     this.moveIcon = find('.hud-move-icon');
     this.moveLabel = find('.hud-move b');
@@ -117,7 +115,6 @@ export class Hud {
       setText(shieldText, maxHp > 0 ? `ESCUDO ${Math.floor(hp)} / ${Math.floor(maxHp)}` : '');
     });
 
-    this.setSkills(false);
     this.update();
     document.getElementById('game').appendChild(this.root);
     const levelUp = (level) => this.showLevelUp(level);
@@ -167,11 +164,6 @@ export class Hud {
     setText(this.points, String(free));
     this.points.hidden = free <= 0;
     this.passivesButton.classList.toggle('has-points', free > 0);
-  }
-
-  setSkills(enabled) {
-    setText(this.skillsLabel, enabled ? 'HABILIDADES LIGADAS' : 'HABILIDADES DESLIGADAS');
-    this.skillsLabel.classList.toggle('on', enabled);
   }
 
   update() {
