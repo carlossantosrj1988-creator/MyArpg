@@ -242,3 +242,7 @@ Testado em navegador com toque simulado (dano, morte, três reinícios, joystick
 - Título "Dimensões & Planos", seis planos vivos, o Errante e a ficha, com sons feitos por código. Ver `Claude/decisoes/12-cenarios-e-visual.md`.
 - Testado no Chrome com toque simulado (800x360 e 360x740), sem erros. Falta ver o desempenho no celular do Carlos.
 
+
+## 31/12/2026: música na tela inicial
+
+- Tema do título tocando de longe, com repetição sem emenda, e a tela "TOQUE PARA LIGAR". Testado no Chrome nas duas posições, sem erros. Falta o Carlos ouvir no celular e aprovar volume e distância.

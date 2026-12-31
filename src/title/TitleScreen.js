@@ -1,5 +1,6 @@
 import { PlaneRenderer } from './PlaneRenderer.js';
 import { ArcadeSound } from './arcadeSound.js';
+import { TitleMusic } from './TitleMusic.js';
 import { eachPixel, textWidth } from './pixelFont.js';
 
 // Tela inicial: um canvas de baixa resolução esticado sem suavizar. Tudo anda a 20 quadros
@@ -29,6 +30,8 @@ export class TitleScreen {
     this.onTouch = onTouch;
     this.onStart = onStart;
     this.sound = new ArcadeSound();
+    this.music = new TitleMusic();
+    this.on = false; // desligada até o primeiro toque, que libera o som
     this.credit = 0;
     this.lastFrame = 0;
     this.stars = Array.from({ length: 60 }, () => ({ x: Math.random(), y: Math.random(), speed: 0.004 + Math.random() * 0.012, tone: Math.floor(Math.random() * 3) }));
@@ -36,7 +39,7 @@ export class TitleScreen {
     this.root = document.createElement('div');
     this.root.className = 'title-screen';
     this.root.setAttribute('role', 'button');
-    this.root.setAttribute('aria-label', 'Dimensões e Planos. Insira a ficha: toque para jogar.');
+    this.root.setAttribute('aria-label', 'Dimensões e Planos. Toque para ligar e toque de novo para jogar.');
     this.canvas = document.createElement('canvas');
     this.root.appendChild(this.canvas);
     this.context = this.canvas.getContext('2d');
@@ -91,6 +94,12 @@ export class TitleScreen {
   touch() {
     this.onTouch?.();
     this.sound.start();
+    if (!this.on) {
+      this.on = true;
+      this.began = undefined;
+      this.music.start(this.sound.context);
+      return;
+    }
     if (this.coinAt !== undefined) return;
     this.sound.coin();
     this.coinAt = this.time;
@@ -103,9 +112,18 @@ export class TitleScreen {
     if (now - this.lastFrame < FRAME - 4) return;
     this.lastFrame = now;
     this.time = now / 1000;
+    if (!this.on) return this.drawOff();
     if (!this.planes && !this.failed && this.coinAt === undefined) return this.drawLoading();
     this.began ??= this.time;
     this.draw(this.time - this.began, this.coinAt === undefined ? -1 : this.time - this.coinAt);
+  }
+
+  drawOff() {
+    const { context: c, layout: { width, height } } = this;
+    c.fillStyle = '#000000';
+    c.fillRect(0, 0, width, height);
+    const label = 'TOQUE PARA LIGAR';
+    if (this.time % 1.1 < 0.7) this.text(label, Math.round((width - textWidth(label)) / 2), (height >> 1) - 4, '#21e6ff');
   }
 
   drawLoading() {
@@ -337,6 +355,7 @@ export class TitleScreen {
   finish() {
     if (this.closed) return;
     this.onStart?.();
+    this.music.leave(1.2);
     this.close();
   }
 
