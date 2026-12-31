@@ -13,7 +13,6 @@ Não inventar resposta para nada desta lista. Perguntar ao Carlos, uma coisa por
 | Chance de cada raridade (Normal, Mágico, Raro, Único) | 4 |
 | Lista de amuletos e cintos, e o Moonstone Ring | 4 |
 | Lista de afixos, com pesos e valores | 4 |
-| Criar os escudos (mão 2) | 4 |
 | Tamanho da mochila | 4 |
 | Devolver pontos da árvore durante a partida? | 5 |
 | Primeiro personagem e suas 5 habilidades | 6 |

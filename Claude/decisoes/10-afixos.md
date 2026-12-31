@@ -26,3 +26,30 @@ Item raro tem até 2 prefixos e 2 sufixos (`05-drops-itens-e-moedas.md`). Primei
 O Carlos tirou FOR e DES da espada.
 
 **[PENDENTE]** "Ao acertar": conta por monstro acertado (sugestão do Claude, valor 1 a 3) ou uma vez por golpe?
+
+## Outras armas
+
+**[TESTE]** Proposta do Claude, a partir da espada.
+
+- **Faca:** igual à espada.
+- **Pistola e rifle:** igual à espada, trocando "nível de habilidades corpo a corpo" por **nível de habilidades de projétil**, e com **% de velocidade de projétil** como sufixo a mais.
+- **Varinha e cajado:**
+
+| Prefixos | Sufixos |
+|---|---|
+| % de dano de magia | % de velocidade de conjuração |
+| + dano de fogo em magias | % de chance de crítico de magia |
+| + dano de gelo em magias | + nível de habilidades de magia |
+| + dano de raio em magias | % de regeneração de Mana |
+| + dano de caos em magias | Mana ao matar |
+| + Mana | |
+| + Aura | |
+
+- **Cetro:**
+
+| Prefixos | Sufixos |
+|---|---|
+| % de Aura | + nível de habilidades de invocação |
+| % de dano das criaturas | % de velocidade de ataque das criaturas |
+| % de Vida das criaturas | % de resistência elemental das criaturas |
+| + Mana | % de regeneração de Mana |

@@ -264,7 +264,7 @@ Peças: Casaco, Capuz, Luvas e Calça.
 
 ## Mão 2: escudos
 
-**[DECIDIDO]** A base do escudo dá **só % de bloqueio**, sem Defesa, Evasão ou Escudo azul. Há um tipo para FOR, um para DES e um para INT, e o que muda entre eles é o **implícito**. Nomes e números são **[TESTE]**.
+**[DECIDIDO]** A base do escudo dá **só % de bloqueio**, sem Defesa, Evasão ou Escudo azul. Há um tipo para FOR, um para DES e um para INT, e o que muda entre eles é o **implícito**. Nomes, implícitos e números aceitos pelo Carlos.
 
 | Nível | Bloqueio | FOR: + Vida | DES: evasão de projétil | INT: dano de magia |
 |---:|---:|---|---|---|
@@ -276,7 +276,7 @@ Peças: Casaco, Capuz, Luvas e Calça.
 
 ### Escudos mistos
 
-**[DECIDIDO]** Cada misto tem **um implícito próprio**, e não a soma dos dois puros. O bloqueio é o mesmo. Nomes e números são **[TESTE]**.
+**[DECIDIDO]** Cada misto tem **um implícito próprio**, e não a soma dos dois puros. O bloqueio é o mesmo. Nomes, implícitos e números aceitos pelo Carlos.
 
 | Nível | Bloqueio | FOR + DES: evasão corpo a corpo | FOR + INT: resistência elemental | DES + INT: velocidade de movimento |
 |---:|---:|---|---|---|
