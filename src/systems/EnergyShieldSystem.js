@@ -1,3 +1,10 @@
+// Quanto o Escudo recupera neste quadro. A mesma regra para o jogador, os monstros e os chefes.
+// elapsed: ms desde o último dano, já com este quadro. Só a parte que passou da espera conta.
+export function getShieldRecovery({ elapsed, delta, maximum, delay, recovery }) {
+  const active = Math.min(elapsed - delay, delta);
+  return active > 0 ? maximum * (recovery / 100) * (active / 1000) : 0;
+}
+
 // Espera sem dano e, depois, recuperação contínua do Escudo de Vida
 export class EnergyShieldSystem {
   constructor(stats) {
@@ -13,10 +20,10 @@ export class EnergyShieldSystem {
   update(delta) {
     const { energyShieldDelay, energyShieldRecovery } = this.stats.values;
     this.elapsed += delta;
-    // Só a parte do quadro que passou da espera recupera
-    const active = Math.min(this.elapsed - energyShieldDelay, delta);
     const shield = this.stats.energyShield;
-    if (active <= 0 || shield.hp >= shield.maxHp) return;
-    shield.set(shield.hp + shield.maxHp * (energyShieldRecovery / 100) * (active / 1000));
+    const amount = getShieldRecovery({
+      elapsed: this.elapsed, delta, maximum: shield.maxHp, delay: energyShieldDelay, recovery: energyShieldRecovery
+    });
+    if (amount > 0 && shield.hp < shield.maxHp) shield.set(shield.hp + amount);
   }
 }

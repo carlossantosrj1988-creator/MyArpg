@@ -1,5 +1,7 @@
 import { AnimationHitboxSystem } from '../systems/AnimationHitboxSystem.js';
 import { AttackSpeedSystem } from '../systems/AttackSpeedSystem.js';
+import { ENERGY_SHIELD } from '../config/energyShield.js';
+import { getShieldRecovery } from '../systems/EnergyShieldSystem.js';
 import { BOSS_INTRO } from '../config/bosses.js';
 const BAR = { width: 44, height: 6 };
 export class Enemy extends Phaser.GameObjects.Container {
@@ -7,6 +9,7 @@ export class Enemy extends Phaser.GameObjects.Container {
     super(scene, x, y);
     this.type = type; this.animationSystem = animationSystem; this.hp = type.hp;
     this.shield = this.maxShield = type.shield ?? 0;
+    this.sinceDamage = 0; // ms
     this.invulnerable = type.boss?.main ? BOSS_INTRO : 0; // enquanto a barra dele se forma
     this.state = 'chase'; this.attackElapsed = 0; this.attackDirection = 0;
     this.attackHitbox = null; this.attackHitRegistered = false;
@@ -47,6 +50,7 @@ export class Enemy extends Phaser.GameObjects.Container {
       this.body.setVelocity(0, 0);
       return;
     }
+    this.rechargeShield(delta);
     const dx = target.x - this.x, dy = target.y - this.y;
     const distance = Math.hypot(dx, dy) || 1, angle = Math.atan2(dy, dx);
     if (this.state === 'chase') {
@@ -92,13 +96,29 @@ export class Enemy extends Phaser.GameObjects.Container {
     this.sprite.y = this.baseSpriteY - Math.abs(Math.sin(this.walkClock)) * 3;
     this.sprite.setRotation(Math.sin(this.walkClock) * 0.035);
   }
+  // Igual ao nosso: 5 s sem apanhar e o Escudo volta a encher
+  rechargeShield(delta) {
+    if (!this.maxShield) return;
+    this.sinceDamage += delta;
+    if (this.shield >= this.maxShield) return;
+    const amount = getShieldRecovery({
+      elapsed: this.sinceDamage, delta, maximum: this.maxShield, delay: ENERGY_SHIELD.rechargeDelay, recovery: ENERGY_SHIELD.recovery
+    });
+    if (!amount) return;
+    this.shield = Math.min(this.maxShield, this.shield + amount);
+    this.drawBars();
+  }
+  drawBars() {
+    for (const part of this.lifeParts ?? []) part.scaleX = this.hp / this.type.hp;
+    for (const part of this.shieldParts ?? []) part.scaleX = this.shield / this.maxShield;
+  }
   takeDamage(amount) {
     if (this.invulnerable > 0) return false;
+    this.sinceDamage = 0;
     const absorbed = Math.min(this.shield, amount); // o Escudo vem antes da Vida
     this.shield -= absorbed;
     this.hp = Math.max(this.hp - (amount - absorbed), 0);
-    for (const part of this.lifeParts ?? []) part.scaleX = this.hp / this.type.hp;
-    for (const part of this.shieldParts ?? []) part.scaleX = this.shield / this.maxShield;
+    this.drawBars();
     if (this.sprite) {
       const target = this.sprite; target.setTint(0xffffff);
       this.scene.time.delayedCall(90, () => { if (!target.active) return; if (this.type.tint) target.setTint(this.type.tint); else target.clearTint(); });

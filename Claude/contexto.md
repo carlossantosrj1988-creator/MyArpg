@@ -289,3 +289,5 @@ Testado em navegador com toque simulado (dano, morte, três reinícios, joystick
 - Direcional sempre na velocidade cheia; botões do HUD com lugar fixo, cada um cresce sozinho.
 
 - HUD: fila vida, mana, movimento e ataque no canto direito, PEGAR em cima. Telas ajustadas para altura baixa (barra do navegador aberta, uns 285 px). Corrigido o risco ao lado dos nomes no chão.
+
+- Escudo azul em todos os chefes, com recarga igual à do jogador (`getShieldRecovery`). Chegada do chefe em 3 s.

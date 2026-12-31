@@ -73,10 +73,10 @@ O sorteio é como um baralho: a quantidade de cada tipo é certa, e só o lugar 
 - **[DECIDIDO]** Há dois tipos de chefe:
   - **Chefe adicional**, que aparece no meio da fase: barra igual à dos monstros.
   - **Chefe principal (da fase) e Uber**: barra grande, como no PoE 2, com borda colorida e animada. Cada chefe pode ter a borda que o identifica.
-- **[DECIDIDO]** Chefe principal e Uber chegam **invencíveis**, e a barra mostra isso: ela se forma na tela, e enquanto se forma ele não leva dano. Por enquanto **1 segundo** (a primeira ideia foi 1,5).
-- **[DECIDIDO]** O **Escudo de Vida não fica na borda**: enche por cima da vida, como uma segunda barra, no estilo dos jogos de briga de rua. É azul para nós, para os monstros e para os chefes adicionais. No chefe principal pode ser outra animação, uma para cada.
-- **[DECIDIDO]** **Uber** tem a vida em camadas, como em Cadillacs and Dinosaurs: a cada tanto de vida, uma cor. A última é sempre a **amarela**, e quando ela cai aparece o **vermelho**.
-- **[TESTE]** Chefes de exemplo em `src/config/bosses.js`: Capataz Cinzento (adicional), O Coveiro (fase; lanternas e fogo-fátuo, escudo de névoa) e Senhor do Ocaso (Uber de 6 camadas; labaredas e chifres, escudo de brasa). Todos ainda usam o corpo do Bruto Cinzento.
+- **[DECIDIDO]** Chefe principal e Uber chegam **invencíveis**, e a barra mostra isso: ela se forma na tela, e enquanto se forma ele não leva dano. São **3 segundos** (antes 1; o Carlos achou rápido demais).
+- **[DECIDIDO]** O **Escudo de Vida não fica na borda**: enche por cima da vida, como uma segunda barra, no estilo dos jogos de briga de rua. É **azul para todos**, chefe principal e Uber inclusive, para representar o escudo de energia (o Carlos viu as versões coloridas e preferiu igual ao nosso). Só aparece em quem tem Escudo; quando acaba, volta a barra de vida normal. **[DECIDIDO]** Recarrega como o nosso: 5 s sem apanhar e volta a encher, 10% por segundo. **[TESTE]** Vale também para monstro com Escudo.
+- **[DECIDIDO]** **Uber** tem a vida em camadas, como em Cadillacs and Dinosaurs: a cada tanto de vida, uma cor. A última é sempre a **amarela**, e quando ela cai aparece o **vermelho**. **[TESTE]** Nenhuma camada é azul, para não confundir com o Escudo.
+- **[TESTE]** Chefes de exemplo em `src/config/bosses.js`: Capataz Cinzento (adicional), O Coveiro (fase; lanternas e fogo-fátuo) e Senhor do Ocaso (Uber de 6 camadas; labaredas e chifres). Todos ainda usam o corpo do Bruto Cinzento.
 - No código: `src/ui/bossFrames.js` (bordas e escudos), `src/ui/lifeLayers.js` (camadas), `src/ui/Hud.js`. Para testar: Itens, CHAMAR INIMIGO.
 
 ## Ideias de monstros e modificadores

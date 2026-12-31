@@ -1,6 +1,7 @@
 // Vida em camadas, como nos jogos de briga de rua: cada camada tem uma cor, e debaixo dela já aparece a próxima.
 // A última é sempre a amarela; quando ela cai, o que aparece é o vermelho.
-export const LAYER_COLORS = ['yellow', 'orange', 'green', 'cyan', 'blue', 'purple', 'pink'];
+// Sem azul nem ciano: azul é só o Escudo.
+export const LAYER_COLORS = ['yellow', 'orange', 'green', 'purple', 'pink'];
 
 // Devolve { left: camadas que restam, ratio: quanto resta da atual, color, under: cor de baixo ('red' na última) }
 export function getLifeLayer(hp, maximum, layers) {

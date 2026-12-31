@@ -21,7 +21,7 @@ const TONES = { // claro, meio e escuro
   life: ['#ff9aa4', '#e0283c', '#8e1024'], mana: ['#9ac4ff', '#2f6fe8', '#143c9a'], xp: ['#dcb0ff', '#9a4bff', '#5a1fb0'],
   enemy: ['#c4f0a0', '#6abe3c', '#357a24'], boss: ['#ff8a80', '#cc1f2e', '#6e0c1c'],
   red: ['#7a1420', '#5a0c18', '#3a0610'], yellow: ['#fff2a0', '#ffd23f', '#b8841c'], orange: ['#ffc890', '#ff8a3c', '#a84a18'],
-  green: ['#c4ffb0', '#4ed04a', '#1f7a30'], cyan: ['#c0fbff', '#2fd0e0', '#157888'], blue: ['#b0ccff', '#3f7bf0', '#1c3f9a'],
+  green: ['#c4ffb0', '#4ed04a', '#1f7a30'],
   purple: ['#e0c0ff', '#a05aff', '#5a2aa8'], pink: ['#ffc4ec', '#ff5ac0', '#a02474']
 };
 const EMPTY = ['#1a1430', '#120e24', '#0c0a1a'];
@@ -428,14 +428,15 @@ export class Hud extends PixelPen {
       if (full === 1 && trail > ratio) strip(trail, ['#ffffff', '#ffe9ec', '#e0b8c0']);
       strip(ratio, TONES.boss);
     }
-    if (maxShield > 0) drawShield(this, style.shieldStyle, place, boss.shield / maxShield * step(0.75, 1), t);
+    // Só quem tem Escudo mostra; acabou, volta a aparecer a vida
+    if (maxShield > 0 && boss.shield > 0) drawShield(this, place, boss.shield / maxShield * step(0.75, 1));
     if (open > 0) drawFrame(this, style.frame, place, t, open);
 
     // O nome aparece letra por letra
     const name = type.name.slice(0, Math.ceil(type.name.length * (broken ? 1 : step(0.1, 0.7))));
     const nameW = textWidth(type.name); // pequeno, para não tampar a luta
     if (!broken || Math.floor(t * 14) % 2) this.text(name, Math.round(middle - nameW / 2) + shake, place.y - 17, style.color);
-    if (p < 1 && !broken && Math.floor(t * 16) % 2) { // invencível: pisca enquanto se forma
+    if (p < 1 && !broken && t % 0.7 < 0.35) { // invencível: pulsa enquanto se forma
       this.context.globalAlpha = 0.25;
       this.rect(left, place.y, inner, place.h, '#ffffff');
       this.context.globalAlpha = 1;

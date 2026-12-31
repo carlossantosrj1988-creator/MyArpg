@@ -62,20 +62,9 @@ const FRAMES = {
 };
 export const drawFrame = (pen, style, box, t, p) => (FRAMES[style] ?? FRAMES.metal)(pen, box, t, p);
 
-// Escudo de Vida: enche por cima da vida. Azul para todos, menos para os chefes com barra grande.
-const SHIELDS = {
-  blue: { tones: ['#b8f0ff', '#3aa4ee', '#1a5cb0'], spark: '#ffffff' },
-  mist: { tones: ['#d8fff0', '#4fb893', '#236a58'], spark: '#e0ffe8' },
-  ember: { tones: ['#fff2b0', '#e8842c', '#8a3418'], spark: '#fff2b0' }
-};
-export function drawShield(pen, style, { x, y, w, h }, ratio, t) {
-  const { tones, spark } = SHIELDS[style] ?? SHIELDS.blue;
+// Escudo de Vida: enche por cima da vida. Sempre o mesmo azul do jogador, para se reconhecer na hora.
+export function drawShield(pen, { x, y, w, h }, ratio) {
   const wide = Math.round(w * ratio);
-  for (let row = 0; row < h; row++) pen.rect(x, y + row, wide, 1, row === 0 ? tones[0] : row > h * 0.65 ? tones[2] : tones[1]);
-  if (style !== 'blue') for (let i = 0; i < w / 5; i++) { // nele, alguma coisa sempre se mexe
-    const place = style === 'mist' ? (i * 17 + t * 14) % w : i * 5.3 % w;
-    const line = style === 'mist' ? 1 + Math.round((Math.sin(i + t * 2) + 1) / 2 * (h - 3)) : h - 1 - Math.floor((t * 9 + i * 3.7) % h);
-    if (place + 3 < wide) pen.rect(x + place, y + line, style === 'mist' ? 4 : 1, 1, i % 2 ? spark : tones[0]);
-  }
-  if (wide > 1 && ratio < 1) pen.rect(x + wide - 1, y, 1, h, spark);
+  for (let row = 0; row < h; row++) pen.rect(x, y + row, wide, 1, row === 0 ? '#b8f0ff' : row > h * 0.6 ? '#1a5cb0' : '#3aa4ee');
+  if (wide > 1 && ratio < 1) pen.rect(x + wide - 1, y, 1, h, '#ffffff');
 }
