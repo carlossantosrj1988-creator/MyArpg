@@ -72,15 +72,19 @@ Dano, crítico e velocidade **[DECIDIDO]** pelo Carlos. **[DECIDIDO]** Só a Cav
 
 ### Facas (1 mão)
 
-Velocidade 1,5 **[DECIDIDO]** pelo Carlos. Dano e crítico são **[TESTE]**, com o crítico baixo para caber no limite de 15%.
+Velocidade e o implícito do Bisturi **[DECIDIDO]** pelo Carlos. O resto é **[TESTE]**.
 
-| Base | Dano | Crítico | Por seg. |
-|---|---:|---:|---:|
-| Faca de Cozinha | 1–4 | 1,5% | 1,5 |
-| Punhal | 1–7 | 1,5% | 1,5 |
-| Faca Tática | 4–15 | 2% | 1,5 |
-| Bisturi a Laser | 8–28 | 3% | 1,5 |
-| Lâmina Fantasma | 12–44 | 2,5% | 1,5 |
+| Base | Dano | Crítico | Por seg. | Implícito |
+|---|---:|---:|---:|---|
+| Faca de Cozinha | 1–4 | 1,5% | 1,5 | — |
+| Punhal | 1–7 | 1,5% | 1,5 | +30% de chance de crítico |
+| Faca Tática | 4–15 | 2% | 1,5 | — |
+| Bisturi a Laser | 8–28 | 3% | 1,5 (com o implícito, **1,65**) | +10% de velocidade de ataque |
+| Lâmina Fantasma | 12–44 | 2,5% | 1,5 | — |
+
+### Como o item mostra os valores
+
+**[DECIDIDO]** Quando um implícito ou afixo muda a própria arma (dano, crítico ou velocidade), o cartão mostra o **valor final em azul**, como no PoE. Exemplo: o Bisturi mostra 1,65 em azul. Valor sem mudança fica em branco.
 
 ### Varinhas (1 mão)
 
