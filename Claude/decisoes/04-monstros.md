@@ -66,6 +66,19 @@ O sorteio é como um baralho: a quantidade de cada tipo é certa, e só o lugar 
 - Continua a regra que já está no código: `src/config/progression.js` e `monsterExperience.js`.
 - **[DECIDIDO]** Serve para teste. Depois o Carlos ajusta até um número de mortes satisfatório, de preferência pelo Increased.
 
+## Barras de vida
+
+- **[DECIDIDO]** Todo monstro tem a barra verde em cima da cabeça.
+- **[DECIDIDO]** Quem está na mira aparece no alto da tela com nome e vida, como no PoE, mostrando se é comum, incomum ou raro. Único leva a etiqueta BOSS. **[TESTE]** A mira é o último que levou golpe, por 3 s, e um raro não perde a vez para o comum do lado.
+- **[DECIDIDO]** Há dois tipos de chefe:
+  - **Chefe adicional**, que aparece no meio da fase: barra igual à dos monstros.
+  - **Chefe principal (da fase) e Uber**: barra grande, como no PoE 2, com borda colorida e animada. Cada chefe pode ter a borda que o identifica.
+- **[DECIDIDO]** Chefe principal e Uber chegam **invencíveis**, e a barra mostra isso: ela se forma na tela, e enquanto se forma ele não leva dano. Por enquanto **1 segundo** (a primeira ideia foi 1,5).
+- **[DECIDIDO]** O **Escudo de Vida não fica na borda**: enche por cima da vida, como uma segunda barra, no estilo dos jogos de briga de rua. É azul para nós, para os monstros e para os chefes adicionais. No chefe principal pode ser outra animação, uma para cada.
+- **[DECIDIDO]** **Uber** tem a vida em camadas, como em Cadillacs and Dinosaurs: a cada tanto de vida, uma cor. A última é sempre a **amarela**, e quando ela cai aparece o **vermelho**.
+- **[TESTE]** Chefes de exemplo em `src/config/bosses.js`: Capataz Cinzento (adicional), O Coveiro (fase; lanternas e fogo-fátuo, escudo de névoa) e Senhor do Ocaso (Uber de 6 camadas; labaredas e chifres, escudo de brasa). Todos ainda usam o corpo do Bruto Cinzento.
+- No código: `src/ui/bossFrames.js` (bordas e escudos), `src/ui/lifeLayers.js` (camadas), `src/ui/Hud.js`. Para testar: Itens, CHAMAR INIMIGO.
+
 ## Ideias de monstros e modificadores
 
 **[TESTE]** Ideias do Claude, ainda sem resposta do Carlos. Os monstros seriam a segurança do lugar assaltado:

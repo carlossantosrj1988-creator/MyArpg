@@ -1,4 +1,5 @@
 import { getItemName } from '../items/itemStats.js';
+import { pixelText } from '../ui/pixelText.js';
 import { describeDrop } from './CurrencySystem.js';
 
 const LIMIT = 60;       // itens no chão ao mesmo tempo
@@ -46,9 +47,8 @@ export class GroundItemSystem {
     parts.push(equipment
       ? this.scene.add.rectangle(0, 0, 13, 13, color).setAngle(45).setStrokeStyle(2, 0x070818)
       : this.scene.add.circle(0, 0, 7, color).setStrokeStyle(2, 0x070818));
-    parts.push(this.scene.add.text(0, -20, name, {
-      fontFamily: 'system-ui, sans-serif', fontSize: '13px', fontStyle: 'bold', color: css(color), backgroundColor: '#070818cc', padding: { x: 5, y: 2 }
-    }).setOrigin(0.5));
+    const label = pixelText(this.scene, 0, -22, name, css(color));
+    parts.push(this.scene.add.rectangle(0, -20, label.width + 8, label.height, 0x070818, 0.8), label);
     const view = this.scene.add.container(x, y, parts).setDepth(tone === 'rare' ? 7 : 6).setScale(0.2);
     this.scene.tweens.add({ targets: view, scale: 1, duration: 220, ease: 'Back.easeOut' });
     this.drops.add({ drop, view, tone, color: css(color), name });

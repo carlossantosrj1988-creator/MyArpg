@@ -177,3 +177,6 @@
   .crafting .it-gear { display: none; }
 }
 .it-actions > small { align-self: center; color: #aeb8e2; font-weight: 700; }
+.it-actions.test { flex-wrap: wrap; }
+.it-actions.test button { flex: 1 0 28%; min-height: 38px; font-size: 13px; }
+.it-actions.test .row { flex: 0 0 100%; }

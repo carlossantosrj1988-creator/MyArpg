@@ -275,3 +275,9 @@ Testado em navegador com toque simulado (dano, morte, três reinícios, joystick
 - Escolha de fase refeita: imagem viva, um lugar por vez, nos modos FASE, TEMPO e CHEFE. Cenários novos em `planes.js`: mata queimada e cripta com o Coveiro. Para criar um lugar: a cena em `buildStages` e o texto em `src/config/stages.js`.
 
 - Corrigido: a imagem da fase e da seleção sumia quando o 3D ficava pronto antes do primeiro quadro (`PixelScreen.time` agora começa com valor). O corvo e o fantasma do cemitério ficaram sérios.
+
+## 31/12/2026: HUD em pixel e barras de chefe
+
+- HUD refeito em pixel, barra de quem está na mira, barra grande de chefe que se forma em 1 s (invencível) e vida em camadas para Uber.
+- Corrigido: matar mágico, raro ou único quebrava o jogo (faltava a conta de modificadores no XP e o drop de chefe, 1 a 3).
+- Testado no Chrome nas duas posições, sem erros.

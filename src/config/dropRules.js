@@ -12,6 +12,9 @@ export const PHASE_DROP_QUANTITY = Object.freeze([
 // Cada modificador do monstro soma 1 no mínimo e 1 no máximo.
 export const MONSTER_MODIFIERS = Object.freeze({ common: 0, magic: 1, rare: 2 });
 
+// Chefe: sempre solta, de 1 a 3.
+export const BOSS_DROP_RANGE = Object.freeze({ minimum: 1, maximum: 3 });
+
 // Mágico e raro: cada item a mais tem metade do peso do anterior.
 export const STEP_DOWN = 0.5;
 

@@ -12,7 +12,8 @@ export const FAMILY_WEIGHTS = Object.freeze({ str: 100, dex: 100, int: 100, strD
 export const RARITY_WEIGHTS = Object.freeze({
   common: Object.freeze({ normal: 75, magic: 22, rare: 3 }),
   magic: Object.freeze({ normal: 55, magic: 38, rare: 7 }),
-  rare: Object.freeze({ normal: 30, magic: 50, rare: 20 })
+  rare: Object.freeze({ normal: 30, magic: 50, rare: 20 }),
+  unique: Object.freeze({ normal: 30, magic: 50, rare: 20 }) // teste: igual ao raro, até existirem os drops só de chefe
 });
 
 export const AFFIX_COUNT_WEIGHTS = Object.freeze({

@@ -36,7 +36,7 @@ export class UIScene extends Phaser.Scene {
       leave: () => game.backToCamp(),
       pickUp: () => game.ground.collectNearest(),
       useMobility: () => game.mobility.use(game.inputSystem.getDirection())
-    });
+    }, this.joystick);
 
     new TapToggle(this, this.joystick, () => game.skillSystem.toggle(),
       () => this.panelOpen());

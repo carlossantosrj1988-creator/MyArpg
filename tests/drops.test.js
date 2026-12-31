@@ -58,3 +58,11 @@ test('bolsa empilha por moeda e por tier de pedra', () => {
   assert.equal(bag.spend({ kind: 'currency', id: 'spark' }, 2), true);
   assert.equal(bag.get({ kind: 'currency', id: 'spark' }), 0);
 });
+
+test('chefe sempre solta de 1 a 3', () => {
+  const generator = new DropGenerator({});
+  for (const level of [1, 40, 100]) for (let i = 0; i < 300; i++) {
+    const { length } = generator.generate({ level, category: 'unique' });
+    assert.ok(length >= 1 && length <= 3, String(length));
+  }
+});

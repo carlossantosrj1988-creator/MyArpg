@@ -1,9 +1,8 @@
+import { pixelText } from './pixelText.js';
+
 // Efeitos no mapa ao ganhar XP e subir de nível.
 export function showExperienceGain(scene, x, y, amount) {
-  const text = scene.add.text(x, y - 40, `+${amount.toLocaleString('pt-BR')} XP`, {
-    fontFamily: 'system-ui, sans-serif', fontSize: '16px', fontStyle: 'bold',
-    color: '#e0b8ff', stroke: '#1a0b33', strokeThickness: 4
-  }).setOrigin(0.5).setDepth(30);
+  const text = pixelText(scene, x, y - 40, `+${amount.toLocaleString('pt-BR')} XP`, '#e0b8ff').setDepth(30);
   scene.tweens.add({
     targets: text, y: y - 82, alpha: { from: 1, to: 0 }, duration: 850, ease: 'Quad.easeIn',
     onComplete: () => text.destroy()

@@ -7,9 +7,7 @@ export class VirtualJoystick {
     this.value = { x: 0, y: 0 };
     this.pointerId = null;
 
-    this.base = scene.add.circle(0, 0, JOYSTICK.radius, 0xffffff, 0.12)
-      .setStrokeStyle(2, 0xffffff, 0.4).setVisible(false);
-    this.knob = scene.add.circle(0, 0, JOYSTICK.knob, 0xffffff, 0.5).setVisible(false);
+    this.view = null; // onde desenhar, em pontos da tela. Quem desenha é o HUD
 
     scene.input.on('pointerdown', this.start, this);
     scene.input.on('pointermove', this.move, this);
@@ -28,20 +26,21 @@ export class VirtualJoystick {
   start(pointer) {
     if (this.pointerId !== null || pointer.x > this.scene.scale.width / 2) return;
     this.pointerId = pointer.id;
-    this.base.setPosition(pointer.x, pointer.y).setVisible(true);
-    this.knob.setPosition(pointer.x, pointer.y).setVisible(true);
+    const { x, y } = pointer;
+    this.view = { x, y, knobX: x, knobY: y, radius: JOYSTICK.radius, knob: JOYSTICK.knob };
   }
 
   move(pointer) {
     if (pointer.id !== this.pointerId) return;
-    const dx = pointer.x - this.base.x;
-    const dy = pointer.y - this.base.y;
+    const dx = pointer.x - this.view.x;
+    const dy = pointer.y - this.view.y;
     const distance = Math.hypot(dx, dy);
     const angle = Math.atan2(dy, dx);
     const clamped = Math.min(distance, JOYSTICK.radius);
     const strength = clamped / JOYSTICK.radius;
 
-    this.knob.setPosition(this.base.x + Math.cos(angle) * clamped, this.base.y + Math.sin(angle) * clamped);
+    this.view.knobX = this.view.x + Math.cos(angle) * clamped;
+    this.view.knobY = this.view.y + Math.sin(angle) * clamped;
     this.value = strength < JOYSTICK.deadZone
       ? { x: 0, y: 0 }
       : { x: Math.cos(angle) * strength, y: Math.sin(angle) * strength };
@@ -54,7 +53,6 @@ export class VirtualJoystick {
   reset() {
     this.pointerId = null;
     this.value = { x: 0, y: 0 };
-    this.base.setVisible(false);
-    this.knob.setVisible(false);
+    this.view = null;
   }
 }

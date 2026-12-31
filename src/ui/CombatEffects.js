@@ -1,15 +1,21 @@
+import { pixelText } from './pixelText.js';
+
 // Avisos curtos do combate: só o que importa ver (crítico, evasão e bloqueio) e o corte da arma.
 export class CombatEffects {
   constructor(scene) { this.scene = scene; }
 
-  text(x, y, value, color, size = 16) {
-    const text = this.scene.add.text(x, y, value, {
-      fontFamily: 'system-ui, sans-serif', fontSize: `${size}px`, fontStyle: 'bold', color, stroke: '#070818', strokeThickness: 4
-    }).setOrigin(0.5).setDepth(31);
+  text(x, y, value, color, size = 1) {
+    const text = pixelText(this.scene, x, y, value, color, size).setDepth(31);
     this.scene.tweens.add({ targets: text, y: y - 34, alpha: { from: 1, to: 0 }, duration: 700, ease: 'Quad.easeIn', onComplete: () => text.destroy() });
   }
 
-  critical(enemy, amount) { this.text(enemy.x, enemy.y - 60, `${amount.toLocaleString('pt-BR')}!`, '#ffd23f', 24); }
+  critical(enemy, amount) { this.text(enemy.x, enemy.y - 60, `${amount.toLocaleString('pt-BR')}!`, '#ffd23f', 1.5); }
+
+  immune(enemy) {
+    if (this.scene.time.now < (this.nextImmune ?? 0)) return;
+    this.nextImmune = this.scene.time.now + 350;
+    this.text(enemy.x, enemy.y - 70, 'IMUNE', '#ffffff');
+  }
 
   defended(player, result) {
     if (result === 'evaded') this.text(player.x, player.y - 34, 'EVADIU', '#4dff65');

@@ -21,7 +21,9 @@ export class CombatSystem {
     }
   }
   damage(enemy, attack) {
+    if (enemy.invulnerable > 0) { this.effects?.immune(enemy); return; }
     const { amount, critical } = rollHit(attack);
+    this.enemySystem.focusOn(enemy);
     if (critical) this.effects?.critical(enemy, amount);
     this.onHit?.(enemy);
     if (enemy.takeDamage(amount)) this.enemySystem.kill(enemy);

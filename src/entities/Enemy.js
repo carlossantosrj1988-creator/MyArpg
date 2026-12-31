@@ -1,25 +1,35 @@
 import { AnimationHitboxSystem } from '../systems/AnimationHitboxSystem.js';
 import { AttackSpeedSystem } from '../systems/AttackSpeedSystem.js';
-const BAR = { width: 42, height: 5 };
+import { BOSS_INTRO } from '../config/bosses.js';
+const BAR = { width: 44, height: 6 };
 export class Enemy extends Phaser.GameObjects.Container {
   constructor(scene, x, y, type, animationSystem) {
     super(scene, x, y);
     this.type = type; this.animationSystem = animationSystem; this.hp = type.hp;
+    this.shield = this.maxShield = type.shield ?? 0;
+    this.invulnerable = type.boss?.main ? BOSS_INTRO : 0; // enquanto a barra dele se forma
     this.state = 'chase'; this.attackElapsed = 0; this.attackDirection = 0;
     this.attackHitbox = null; this.attackHitRegistered = false;
     this.attackSpeed = AttackSpeedSystem.calculate(type.baseAttackSpeed || 1, type.increasedAttackSpeed || 0, type.moreAttackSpeed || []);
     this.attackDuration = AttackSpeedSystem.durationMs(type.attackAnimationDurationMs || 1000, this.attackSpeed);
     this.walkClock = Math.random() * Math.PI * 2; this.baseSpriteY = 16;
     if (scene.textures.exists('ashen-brute')) {
-      this.sprite = scene.add.sprite(0, this.baseSpriteY, 'ashen-brute').setOrigin(0.5, 1).setDisplaySize(78, 104);
+      this.sprite = scene.add.sprite(0, this.baseSpriteY, 'ashen-brute').setOrigin(0.5, 1).setDisplaySize(78 * (type.scale ?? 1), 104 * (type.scale ?? 1));
+      if (type.tint) this.sprite.setTint(type.tint);
       this.add(this.sprite);
     } else {
       this.shape = scene.add.circle(0, 0, type.radius, type.color); this.add(this.shape);
     }
-    const barY = -91;
-    const back = scene.add.rectangle(0, barY, BAR.width, BAR.height, 0x080b10, 0.85);
-    this.barFill = scene.add.rectangle(-BAR.width / 2, barY, BAR.width, BAR.height, 0x8bcf62).setOrigin(0, 0.5);
-    this.add([back, this.barFill]); scene.add.existing(this);
+    // Barra em cima da cabeça, em blocos de 2 pontos. O chefe principal não tem: a dele é a grande
+    if (!type.boss?.main) {
+      const barY = Math.round(16 - 107 * (type.scale ?? 1));
+      const part = (y, height, color) => scene.add.rectangle(-BAR.width / 2, barY + y, BAR.width, height, color).setOrigin(0, 0);
+      this.add(scene.add.rectangle(-BAR.width / 2 - 2, barY - 2, BAR.width + 4, BAR.height + 4, 0x080b10).setOrigin(0, 0));
+      this.lifeParts = [part(0, BAR.height, 0x6abe3c), part(0, 2, 0xc4f0a0)];
+      this.shieldParts = this.maxShield ? [part(0, BAR.height, 0x3aa4ee), part(0, 2, 0xb8f0ff)] : [];
+      this.add([...this.lifeParts, ...this.shieldParts]);
+    }
+    scene.add.existing(this);
     this.setSize(type.radius * 2, type.radius * 2); this.setDepth(9);
   }
   setupBody() { this.body.setCircle(this.type.radius); this.body.setCollideWorldBounds(true); }
@@ -32,6 +42,11 @@ export class Enemy extends Phaser.GameObjects.Container {
     this.animationSystem?.play(this.sprite, 'ashen-brute', 'attack', angle, this.attackSpeed);
   }
   updateAI(target, delta, targetRadius, movementSystem, allEnemies) {
+    if (this.invulnerable > 0) { // chegando: parado e sem levar dano
+      this.invulnerable = Math.max(0, this.invulnerable - delta);
+      this.body.setVelocity(0, 0);
+      return;
+    }
     const dx = target.x - this.x, dy = target.y - this.y;
     const distance = Math.hypot(dx, dy) || 1, angle = Math.atan2(dy, dx);
     if (this.state === 'chase') {
@@ -78,10 +93,15 @@ export class Enemy extends Phaser.GameObjects.Container {
     this.sprite.setRotation(Math.sin(this.walkClock) * 0.035);
   }
   takeDamage(amount) {
-    this.hp = Math.max(this.hp - amount, 0); this.barFill.scaleX = this.hp / this.type.hp;
+    if (this.invulnerable > 0) return false;
+    const absorbed = Math.min(this.shield, amount); // o Escudo vem antes da Vida
+    this.shield -= absorbed;
+    this.hp = Math.max(this.hp - (amount - absorbed), 0);
+    for (const part of this.lifeParts ?? []) part.scaleX = this.hp / this.type.hp;
+    for (const part of this.shieldParts ?? []) part.scaleX = this.shield / this.maxShield;
     if (this.sprite) {
       const target = this.sprite; target.setTint(0xffffff);
-      this.scene.time.delayedCall(90, () => { if (target.active) target.clearTint(); });
+      this.scene.time.delayedCall(90, () => { if (!target.active) return; if (this.type.tint) target.setTint(this.type.tint); else target.clearTint(); });
     } else if (this.shape) {
       const target = this.shape; target.setFillStyle(0xffffff);
       this.scene.time.delayedCall(90, () => { if (target.active) target.setFillStyle(this.type.color); });

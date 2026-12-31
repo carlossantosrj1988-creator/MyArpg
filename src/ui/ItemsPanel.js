@@ -8,6 +8,11 @@ import { itemIcon, slotIcon, heroArt, currencyIcon } from './itemArt.js';
 
 // Tela Itens: mochila de um lado, personagem no meio e equipamento do outro.
 // Tocar num item troca o personagem pela descrição dele.
+// Teste: chama um inimigo de cada tipo, um por toque
+const CALLS = [
+  ['Incomum', { category: 'magic' }], ['Raro', { category: 'rare' }], ['Boss extra', { bossId: 'foreman' }],
+  ['Boss da fase', { bossId: 'gravedigger' }], ['Uber', { bossId: 'sunset' }]
+];
 const TITLES = { equip: 'EQUIPAR', craft: 'OFICINA', chest: 'BAÚ', stage: 'ITENS' };
 const TEST_DROPS = [1, 10, 50];
 const DAMAGE_NAMES = { physical: 'físico', fire: 'de fogo', cold: 'de gelo', lightning: 'de raio', chaos: 'de caos' };
@@ -105,6 +110,11 @@ export class ItemsPanel {
       if (wasConfirming) { this.inventory.remove(item); this.select(null); } else this.confirming = true;
     }
     if (action === 'drops') this.game.dropMultiplier = TEST_DROPS[(TEST_DROPS.indexOf(this.game.dropMultiplier) + 1) % TEST_DROPS.length];
+    if (action === 'call') {
+      const [name, options] = CALLS[index];
+      this.game.enemySystem.spawn('grunt', { ...options, once: true });
+      this.message = `${name} chegou.`;
+    }
     if (action === 'give') this.give(Number(index));
     this.render();
   }
@@ -203,6 +213,8 @@ export class ItemsPanel {
       ${this.stash ? '' : `<div class="it-actions test"><small>TESTE</small>
         <button type="button" data-do="drops">Drop x${this.game.dropMultiplier}</button>
         <button type="button" data-do="give" data-index="5">+5 de tudo</button>
+        <small class="row">CHAMAR INIMIGO</small>
+        ${CALLS.map(([name], index) => `<button type="button" data-do="call" data-index="${index}">${name}</button>`).join('')}
       </div>`}`;
   }
 

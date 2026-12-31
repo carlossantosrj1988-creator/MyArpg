@@ -206,7 +206,7 @@ export class GameScene extends Phaser.Scene {
   gainExperience({ x, y, type }) {
     this.recover('OnKill');
     const amount = getMonsterExperience({
-      phaseBaseExperience: type.level, category: type.category
+      phaseBaseExperience: type.level, category: type.category, individualModifiers: type.modifiers ?? 0
     }) * this.experienceMultiplier;
     const result = this.experience.addExperience(amount);
     if (result.disabled) return;

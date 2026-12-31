@@ -4,9 +4,19 @@ export function getMonsterStrength(level) {
   return { hp: Math.round(4 * 75 ** progress), damage: Math.round(6 * 10 ** progress) };
 }
 
+// Vezes a vida e o dano do comum, por raridade. modifiers: quantos modificadores já conta para o XP.
+export const MONSTER_RANKS = {
+  common: { hp: 1, damage: 1, modifiers: 0, scale: 1 },
+  magic: { hp: 2.5, damage: 1.2, modifiers: 1, scale: 1.12, tint: 0x9ac0ff },
+  rare: { hp: 6, damage: 1.5, modifiers: 2, scale: 1.3, tint: 0xffe08a },
+  unique: { hp: 15, damage: 2, modifiers: 0, scale: 1.5 }
+};
+export const RANK_ORDER = ['common', 'magic', 'rare', 'unique'];
+
 // Cada tipo define dados; a duração-base da animação determina o APS natural.
 export const ENEMY_TYPES = {
   grunt: {
+    name: 'BRUTO CINZENTO',
     category: 'common', // define o XP (config/monsterExperience.js)
     radius: 16, speed: 110, color: 0xd9534f,
     meleeStrikeRange: 38,

@@ -1,7 +1,7 @@
 import { DROP_CATEGORY_WEIGHTS } from '../config/items/dropWeights.js';
 import { CURRENCY_TYPES } from '../config/currency.js';
 import { STONE_TYPES, getPhaseStoneTierWeights } from '../config/phaseStones.js';
-import { getPhaseBaseDropRange, getPhaseOfLevel, COMMON_DROP, MONSTER_MODIFIERS, STEP_DOWN, calculateDropRange, getGuaranteedLevelPromotions } from '../config/dropRules.js';
+import { getPhaseBaseDropRange, getPhaseOfLevel, COMMON_DROP, BOSS_DROP_RANGE, MONSTER_MODIFIERS, STEP_DOWN, calculateDropRange, getGuaranteedLevelPromotions } from '../config/dropRules.js';
 import { generateItem, pickWeighted } from '../items/generateItem.js';
 
 const byWeight = (list) => list.map((entry) => [entry, entry.weight]);
@@ -27,7 +27,8 @@ export class DropGenerator {
       if (random() * 100 >= chance) return 0;
       return Math.min(Number(pickWeighted(Object.entries(COMMON_DROP.amounts), random)), base.maximum);
     }
-    const range = calculateDropRange({ minimum: base.minimum + modifiers, maximum: base.maximum + modifiers, quantityPercent, rarityPercent });
+    const limits = category === 'unique' ? BOSS_DROP_RANGE : { minimum: base.minimum + modifiers, maximum: base.maximum + modifiers };
+    const range = calculateDropRange({ ...limits, quantityPercent, rarityPercent });
     const amounts = [];
     for (let value = range.minimum, weight = 1; value <= range.maximum; value++, weight *= STEP_DOWN) amounts.push([value, weight]);
     return pickWeighted(amounts, random) ?? range.minimum;

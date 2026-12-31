@@ -49,3 +49,9 @@
 - **[PENDENTE]** O Carlos vai mandar mais exemplos e referências.
 - **[TESTE]** Cada plano com a sua música, que cresce com a quantidade de monstros e muda no boss. Tela preta com "TOQUE PARA LIGAR" antes da abertura, porque o navegador só libera som depois do primeiro toque.
 
+
+## HUD em pixel
+
+- **[DECIDIDO]** A partida usa a mesma arquitetura de pixel das telas: barras, botões e textos.
+- **[TESTE]** Feito: vida, mana, nível, XP, menus, poções, movimento, pegar, joystick, nomes no chão e avisos de combate. O desenho é um canvas só (`src/ui/Hud.js`, sobre `src/title/PixelPen.js`), com botões invisíveis por cima. Textos soltos no mapa usam `src/ui/pixelText.js`.
+- **[PENDENTE]** Ainda no visual antigo: painéis de Status, Itens, Passivas e Movimento, e o Game Over.
