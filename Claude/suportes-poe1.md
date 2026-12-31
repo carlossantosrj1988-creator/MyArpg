@@ -3,9 +3,10 @@
 Pedido do Carlos (0.20): ver as suportes do PoE 1 **uma por uma**, começando pelas de **Força**, para decidir as passivas da árvore. Isto é só a memória: nada aqui está decidido até ir para `decisoes/`.
 
 - Separadas pelo atributo que a gema **pede**, e não pela cor. Nome em inglês, como no jogo.
-- Números da gema no nível 20. A descrição é um resumo do Claude, não o texto do jogo.
+- **Números da gema no nível 1** (pedido do Carlos: com os de nível 20 as passivas ficariam fortes demais). A descrição é um resumo do Claude, não o texto do jogo.
 - Fonte dos dados: Path of Building Community 2.69.1 (`src/Data/Gems.lua` e `src/Data/Skills/sup_*.lua`).
-- Coluna **Virou**: o que o Carlos decidiu (constelação, pequena, média, Keystone ou "fora").
+- Coluna **Virou**: cada uma vai para uma de três caixas: **passiva**, **suporte** ou **descartada**. Na ordem da lista.
+- As de Força são para **corpo a corpo** no nosso jogo, mesmo que no PoE sirvam para outros golpes. Não vão para o Titã.
 - As versões **Awakened** são a mesma suporte mais forte, então ficam só listadas.
 
 | Grupo | Suportes | Awakened | Situação |
@@ -21,45 +22,45 @@ Pedido do Carlos (0.20): ver as suportes do PoE 1 **uma por uma**, começando pe
 
 | Nº | Suporte | O que faz | Virou |
 |---|---|---|---|
-| 1 | Added Fire Damage | Ganha 39% do dano físico como fogo extra. | |
-| 2 | Ancestral Call | O golpe acerta 2 alvos a mais ao mesmo tempo. | |
-| 3 | Arrogance | Auras 19% mais fortes, mas reservam Vida no lugar de Mana. | |
-| 4 | Behead | Mais alcance e 49% mais dano em inimigo com pouca Vida. Ao matar um raro, rouba um modificador dele por 20 s. | |
-| 5 | Bloodlust | 39% mais dano físico corpo a corpo em quem sangra, mas o golpe não causa sangramento. | |
-| 6 | Bloodthirst | 9% mais dano. Com pouca Vida, ganha dano físico igual a 2% da Vida máxima. | |
-| 7 | Brutality | 39% mais dano físico, mas não causa dano elemental nem de caos. | |
-| 8 | Chance to Bleed | 25% de chance de sangrar e sangramento 29% mais forte. | |
-| 9 | Controlled Blaze | Chance de incendiar. Quanto mais você incendeia, mais forte a queimadura e mais fraco o golpe. | |
+| 1 | Added Fire Damage | Ganha 25% do dano físico como fogo extra. | |
+| 2 | Ancestral Call | O golpe acerta 2 alvos a mais ao mesmo tempo, com 19% menos dano neles. | |
+| 3 | Arrogance | Auras 10% mais fortes, mas reservam Vida no lugar de Mana. | |
+| 4 | Behead | Mais alcance e 30% mais dano em inimigo com pouca Vida. Ao matar um raro, rouba um modificador dele por 20 s. | |
+| 5 | Bloodlust | 25% mais dano físico corpo a corpo em quem sangra, mas o golpe não causa sangramento. | |
+| 6 | Bloodthirst | Com pouca Vida, ganha dano físico igual a 2% da Vida máxima. | |
+| 7 | Brutality | 25% mais dano físico, mas não causa dano elemental nem de caos. | |
+| 8 | Chance to Bleed | 25% de chance de sangrar e sangramento 10% mais forte. | |
+| 9 | Controlled Blaze | 10% de chance de incendiar. Quanto mais você incendeia, mais forte a queimadura e mais fraco o golpe. | |
 | 10 | Corrupting Cry | Gritos de guerra aplicam sangue corrompido, que dá dano com o tempo. O grito custa Vida. | |
-| 11 | Damage on Full Life | 34% mais dano com a Vida cheia. | |
+| 11 | Damage on Full Life | 20% mais dano com a Vida cheia. | |
 | 12 | Earthbreaker | Um totem ancestral dá a pancada no chão por você. | |
-| 13 | Empower | Sobe o nível da habilidade ligada a ele. | |
-| 14 | Endurance Charge on Melee Stun | Facilita atordoar. Atordoar dá uma carga de tolerância, e cada carga dá 4% mais dano. | |
-| 15 | Eternal Blessing | A aura não reserva nada e fica mais forte, mas desliga as outras auras de Mana. | |
-| 16 | Fire Penetration | O golpe ignora 34% da resistência a fogo. | |
-| 17 | Fist of War | A cada 1,8 s, a próxima pancada no chão dá 98% mais dano numa área 59% maior. | |
-| 18 | Fortify | Acertar corpo a corpo dá Fortificação (menos dano recebido) e 19% mais dano. | |
-| 19 | Iron Grip | O bônus de dano da Força também vale para projéteis, e 38% de dano de projétil. | |
-| 20 | Iron Will | O bônus de dano da Força também vale para magias, e 38% de dano de magia. | |
-| 21 | Item Quantity | Inimigos mortos soltam 36% mais itens. | |
-| 22 | Knockback | 44% de chance de empurrar o inimigo, 50% mais longe. | |
-| 23 | Less Duration | A habilidade dura 49% menos e dá 19% mais dano. | |
-| 24 | Life Gain on Hit | Cada alvo acertado devolve 44 de Vida. | |
-| 25 | Life Leech | Rouba 3,9% do dano como Vida. | |
-| 26 | Lifetap | A habilidade custa Vida. Depois de gastar bastante, dá 19% mais dano por 4 s. | |
-| 27 | Maim | 30% de chance de mutilar: o alvo fica lento e recebe 10% mais dano físico. 19% mais dano físico. | |
-| 28 | Melee Physical Damage | 49% mais dano físico corpo a corpo, com 10% menos velocidade de ataque. | |
+| 13 | Empower | Sobe o nível da habilidade ligada a ele. No nível 1 ainda não faz nada. | |
+| 14 | Endurance Charge on Melee Stun | Atordoar dá uma carga de tolerância, e cada carga dá 4% mais dano. | |
+| 15 | Eternal Blessing | A aura não reserva nada, mas desliga as outras auras de Mana. | |
+| 16 | Fire Penetration | O golpe ignora 20% da resistência a fogo. | |
+| 17 | Fist of War | A cada 2,5 s, a próxima pancada no chão dá 70% mais dano numa área 40% maior. | |
+| 18 | Fortify | Acertar corpo a corpo dá Fortificação (menos dano recebido) e 10% mais dano. | |
+| 19 | Iron Grip | O bônus de dano da Força também vale para projéteis. | |
+| 20 | Iron Will | O bônus de dano da Força também vale para magias. | |
+| 21 | Item Quantity | Inimigos mortos soltam 17% mais itens. | |
+| 22 | Knockback | 25% de chance de empurrar o inimigo, 50% mais longe. | |
+| 23 | Less Duration | A habilidade dura 40% menos e dá 10% mais dano. | |
+| 24 | Life Gain on Hit | Cada alvo acertado devolve 6 de Vida. | |
+| 25 | Life Leech | Rouba 2% do dano como Vida. | |
+| 26 | Lifetap | A habilidade custa Vida. Depois de gastar um pouco, dá 10% mais dano por 4 s. | |
+| 27 | Maim | 30% de chance de mutilar: o alvo fica lento e recebe 10% mais dano físico. 10% mais dano físico. | |
+| 28 | Melee Physical Damage | 30% mais dano físico corpo a corpo, com 10% menos velocidade de ataque. | |
 | 29 | Melee Splash | O golpe se espalha em volta do alvo, com 40% menos dano nos vizinhos. | |
-| 30 | More Duration | A habilidade dura 39% mais. | |
-| 31 | Overexertion | Ataques fortalecidos por grito dão mais dano, e mais ainda com vários gritos juntos. | |
-| 32 | Pulverise | 49% mais dano em área corpo a corpo e área 34% maior, com 15% menos velocidade de ataque. | |
-| 33 | Rage | Acertar dá 3 de Fúria. Com 10 ou mais, 19% de velocidade de ataque. | |
-| 34 | Ruthless | O terceiro golpe seguido dá 98% mais dano e atordoa por mais tempo. | |
+| 30 | More Duration | A habilidade dura 30% mais. | |
+| 31 | Overexertion | Ataques fortalecidos por grito dão 10% mais dano, e mais ainda com vários gritos juntos. | |
+| 32 | Pulverise | 35% mais dano em área corpo a corpo e área 25% maior, com 15% menos velocidade de ataque. | |
+| 33 | Rage | Acertar dá 3 de Fúria. Com 10 ou mais, 10% de velocidade de ataque. | |
+| 34 | Ruthless | O terceiro golpe seguido dá 70% mais dano e atordoa por mais tempo. | |
 | 35 | Shockwave | Acertar com maça ou cajado solta uma onda de choque em volta. | |
-| 36 | Stun | Inimigos são atordoados bem mais fácil. | |
+| 36 | Stun | Inimigos são atordoados 30% mais fácil. | |
 | 37 | Trauma | Cada golpe acumula Trauma: mais dano físico por pilha, mas você também se machuca. Só machado, maça e cajado. | |
-| 38 | Urgent Orders | Gritos de guerra 69% mais rápidos. | |
-| 39 | Volatility | O dano mínimo cai 69% e o máximo sobe 58%: tudo ou nada. | |
+| 38 | Urgent Orders | Gritos de guerra 50% mais rápidos. | |
+| 39 | Volatility | O dano mínimo cai 50% e o máximo sobe 30%: tudo ou nada. | |
 | 40 | Bonespire | O grito levanta espinhos de osso em volta. Acertar neles com uma pancada no chão faz explodir e sangrar. | |
 | 41 | Crystalfall | A pancada no chão faz um cristal gigante cair em cima do alvo. | |
 | 42 | Fissure | A pancada no chão abre várias fissuras que correm para fora causando dano. Só machado, maça e cajado. | |
