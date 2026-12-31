@@ -184,3 +184,15 @@ Dano, crítico e velocidade **[DECIDIDO]** pelo Carlos. **[DECIDIDO]** Só a Cav
 
 - No nível em que a peça é liberada, o conjunto médio dá de 9 a 12% de Evasão efetiva a partir do nível 11 (a Defesa dá de 14 a 17%).
 - No nível 100, o conjunto de Holograma médio precisa de +21% de increased para sair do zero e de +46% para o teto.
+
+## Armaduras: família INT (Escudo)
+
+**[DECIDIDO]** O melhor conjunto chega a **250** de Escudo na base. Os outros números foram ajustados para acompanhar, **[TESTE]**. O Escudo não perde por nível e não tem teto.
+
+| Nível | Linha | Manto | Chapéu | Luvas | Calça | Conjunto |
+|---:|---|---:|---:|---:|---:|---:|
+| 1 | de Aprendiz | 3–5 | 1–2 | 1–2 | 1–3 | 6–12 |
+| 11 | de Druida | 11–16 | 6–8 | 4–6 | 7–10 | 28–40 |
+| 31 | de Cientista | 27–37 | 14–18 | 10–14 | 17–23 | 68–92 |
+| 51 | de Fibra Óptica | 48–64 | 24–32 | 18–24 | 30–40 | 120–160 |
+| 71 | Quântico | 74–100 | 37–50 | 28–38 | 46–62 | 185–250 |
