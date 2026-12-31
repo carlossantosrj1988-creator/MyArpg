@@ -77,6 +77,8 @@ export class StatusPanel {
   buildSummary() {
     const { life, mana, energyShield, values: v, level } = this.game.player.stats;
     const aura = this.aura();
+    const xp = this.game.experience.snapshot();
+    const next = xp.experience + xp.experienceToNextLevel;
     return card('RECURSOS',
       bar('Vida', life.hp, life.maxHp, 'life') +
       bar('Mana', mana.hp, mana.maxHp, 'mana') +
@@ -84,6 +86,7 @@ export class StatusPanel {
       bar('Aura', aura.available, aura.maximum, 'aura')) +
       card('PERSONAGEM',
         row('Nível', number(level, 0)) +
+        (next > 0 ? bar('Experiência', xp.experience, next, 'xp') : row('Experiência', 'Nível máximo')) +
         row('Defesa', `${number(v.effectiveDefense)}%`) +
         row('Evasão', `${number(v.effectiveEvasion)}%`));
   }

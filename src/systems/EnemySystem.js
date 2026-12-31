@@ -3,12 +3,12 @@ import { ENEMY_TYPES, ENEMY_SPAWN } from '../config/enemies.js';
 import { Enemy } from '../entities/Enemy.js';
 import { AnimationHitboxSystem } from './AnimationHitboxSystem.js';
 export class EnemySystem {
-  constructor(scene, player, walls, animationSystem, movementSystem) {
-    this.scene = scene; this.player = player; this.walls = walls;
+  constructor(scene, player, walls, animationSystem, movementSystem, onKill) {
+    this.onKill = onKill; this.scene = scene; this.player = player; this.walls = walls;
     this.animationSystem = animationSystem; this.movementSystem = movementSystem;
     this.group = scene.physics.add.group();
     scene.physics.add.collider(this.group, walls); scene.physics.add.collider(this.group, this.group);
-    ENEMY_SPAWN.types.forEach(type => this.spawn(type));
+    for (let i = 0; i < ENEMY_SPAWN.count; i++) this.spawn(ENEMY_SPAWN.types[i % ENEMY_SPAWN.types.length]);
   }
   spawn(typeName) {
     const type = ENEMY_TYPES[typeName], { x, y } = this.findSpawnPoint(type.radius);
@@ -55,6 +55,7 @@ export class EnemySystem {
     this.group.remove(enemy); enemy.destroy();
     const burst = this.scene.add.circle(x, y, type.radius, type.color, 0.6).setDepth(8);
     this.scene.tweens.add({ targets: burst, scale: 2.5, alpha: 0, duration: 250, onComplete: () => burst.destroy() });
+    this.onKill?.({ x, y, type });
     this.scene.time.delayedCall(ENEMY_SPAWN.respawnDelay, () => this.spawn(typeName));
   }
 }

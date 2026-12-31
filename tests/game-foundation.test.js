@@ -68,23 +68,25 @@ test('pipeline de drops não concede itens enquanto estiver desligado', async ()
   assert.deepEqual(result, { generated: false, disabled: true, items: [] });
 });
 
-test('módulos preparados seguem desligados e sem listas repetidas', async () => {
+test('só o XP está ligado; os demais módulos seguem desligados e sem listas repetidas', async () => {
   const { SYSTEM_FEATURES } = await import('../src/config/features.js');
   const { SYSTEM_DEPENDENCIES } = await import('../src/systems/SystemRegistry.js');
   const rules = await import('../src/config/dropRules.js');
   const generator = await import('../src/systems/DropGenerator.js');
   const { PHASE_STONE_CONFIG } = await import('../src/config/phaseStones.js');
   const { DROP_CONFIG } = await import('../src/config/drops.js');
-  const { EXPERIENCE_CONFIG } = await import('../src/config/experience.js');
+  const { EXPERIENCE_CONFIG, getPassivePoints } = await import('../src/config/experience.js');
 
   assert.deepEqual(Object.keys(SYSTEM_FEATURES).sort(), Object.keys(SYSTEM_DEPENDENCIES).sort());
   for (const name of Object.keys(SYSTEM_FEATURES)) {
-    assert.equal(SYSTEM_FEATURES[name], false);
+    assert.equal(SYSTEM_FEATURES[name], name === 'ExperienceSystem', name);
     const module = await import(`../src/systems/${name}.js`);
     assert.equal(new module[name]().enabled, false, name);
   }
   assert.equal(generator.DropGenerator, DropGenerationPipeline);
   assert.equal(generator.DROP_GENERATION_STAGES, rules.DROP_GENERATION_STAGES);
-  assert.equal(PHASE_STONE_CONFIG.enabled || DROP_CONFIG.enabled || EXPERIENCE_CONFIG.enabled, false);
+  assert.equal(PHASE_STONE_CONFIG.enabled || DROP_CONFIG.enabled, false);
+  assert.equal(EXPERIENCE_CONFIG.enabled, true);
+  assert.deepEqual([1, 2, 100].map(getPassivePoints), [0, 1, 99]);
   assert.equal(EXPERIENCE_CONFIG.maxLevel, 100);
 });

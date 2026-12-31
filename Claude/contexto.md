@@ -145,3 +145,13 @@ Testado em navegador com toque simulado (dano, morte, três reinícios, joystick
 
 - Nova `Claude/decisoes/07-historia.md`, com a história contada pelo Carlos e Orvalho como modelo de tom. Contém o segredo do Game Over: nada no jogo pode entregar antes.
 - Só texto: nenhum arquivo do jogo mudou.
+
+## Atualização 24: etapa 1, parte 1 — XP ligado (30/12/2026)
+
+- **Já tem efeito no jogo.** Matar dá XP, o personagem sobe de nível e cada nível dá 1 ponto da árvore. Antes a árvore era de graça.
+- HUD: nível ao lado da Vida, barra de XP embaixo, aviso de nível e número de pontos no botão PASSIVAS. Status mostra a experiência.
+- Novo: `src/ui/ExperienceEffects.js`. Alterados: `GameScene`, `EnemySystem`, `Hud`, `PassiveTreePanel`, `StatusPanel`, `config/experience.js`, `config/features.js` (só `ExperienceSystem` ligado) e o teste.
+- Valores de teste em `config/enemies.js`: 8 inimigos vivos (antes 1) e 30 de vida (antes 60).
+- ZERAR devolve os pontos. Morrer volta ao nível 1, porque ainda não há salvamento.
+- Falta: os três movimentos do nível 10. Até lá, o botão mostra EM BREVE e a escolha fica travada, por ser permanente.
+- Testado no Chrome com toque simulado: subir lutando, gastar, limite de pontos, zerar, nível 100 e morte. Parado, o jogador morre em uns 5 s; correndo, passou de 45 s.

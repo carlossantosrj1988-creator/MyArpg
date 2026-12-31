@@ -20,7 +20,7 @@ export class UIScene extends Phaser.Scene {
       this.scene.pause('Game');
       panel.show();
     };
-    this.hud = new Hud(this, game, {
+    this.hud = new Hud(this, game, this.passiveTreePanel, {
       status: () => open(this.statusPanel),
       passives: () => open(this.passiveTreePanel),
       chooseMobility: () => this.showMobilityChoices(game)

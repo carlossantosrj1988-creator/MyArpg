@@ -1,6 +1,6 @@
 import { CHARACTER_LEVEL_CAP, getExperienceRequired } from '../config/progression.js';
 
-// Sistema isolado: pronto para integração futura, mas não conectado ao jogador ainda.
+// Guarda nível e XP do personagem. Quem usa (GameScene) repassa o nível ao PlayerStats.
 export class ExperienceSystem {
   constructor({ level = 1, experience = 0 } = {}) {
     this.level = level;

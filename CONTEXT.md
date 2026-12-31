@@ -250,6 +250,8 @@ Verificado em 28/12/2026 (commit a3a2ee9) em Chromium com tela de celular 800×3
 - Regeneração (`systems/RegenerationSystem.js`, `config/regeneration.js`), ligada ao jogo. Modificadores: `lifeRegeneration` (flat), `lifeRegenerationPercent` (flat), `manaRegenerationPercent` (flat), `manaRegeneration` (increased), `regenerationSpeed` (increased). As barras mostram até uma casa decimal.
 - Poções (`systems/PotionSystem.js`, `config/potions.js`): dois recursos independentes; recarga individual de 20 s após o uso; recuperação contínua por 3 s. O sistema lê `stats.level` no momento da ativação e não injeta modificadores na regeneração natural. `ui/PotionButtons.js` mostra carga, recarga e estado ativo. Os botões são excluídos da captura do joystick e do toque geral que liga/desliga habilidades.
 
+- XP e nível (30/12/2026, ligado ao jogo): matar dá XP (`config/monsterExperience.js`), `systems/ExperienceSystem.js` guarda nível e XP, e `GameScene.gainExperience` repassa o nível ao `PlayerStats`. Cada nível dá 1 ponto da árvore (`getPassivePoints` em `config/experience.js`). Enquanto não há escolha de fase, tudo vale como nível 1. Teste: `?xp=10` no endereço multiplica o XP recebido.
+
 ### Limitações conhecidas
 
 - O inimigo anda em linha reta e pode ficar preso atrás de paredes.
@@ -268,7 +270,6 @@ Defesa, Evasão (geral e categorias), Resistências e absorção do EV: só os c
 - Arquitetura definitiva de habilidades e primeira habilidade definitiva
 - Suportes (2 espaços) e combinações
 - Personagens
-- Nível, experiência e distribuição de atributos (regras de design documentadas em `GDD_SYSTEMS_FOUNDATION.md`; sistema ainda não implementado)
 - Efeito de mana, escudo, aura, defesa e evasão no jogo
 - Drops e itens (regras de design documentadas em `GDD_SYSTEMS_FOUNDATION.md`; sistema ainda não implementado)
 - Inventário e equipamentos, modificadores, raridades (geração de drops e regras-base documentadas; sistema ainda não implementado)

@@ -1,4 +1,5 @@
 import { PASSIVE_TREE as treeData } from '../config/passiveTreeData.js';
+import { getPassivePoints } from '../config/experience.js';
 
 const ATTR_COLORS = { for: 0xff1433, des: 0x1fff3c, int: 0x1466ff };
 const ATTR_NAMES = { for: 'FOR', des: 'DES', int: 'INT' };
@@ -29,6 +30,9 @@ export class PassiveTreePanel {
     scene.events.once('shutdown',()=>scene.scale.off('resize',this.layout));
     this.render(true); this.root.setVisible(false);
   }
+  // O nó central não custa ponto
+  usedPoints(){return this.selected.size-1;}
+  freePoints(){return getPassivePoints(this.player.stats.level)-this.usedPoints();}
   add(o){this.root.add(o.setScrollFactor?.(0)??o);return o;}
   text(x,y,value,style={}) {
     return this.add(this.scene.add.text(x,y,value,{
@@ -87,7 +91,7 @@ export class PassiveTreePanel {
       const tx=this.text(x,badgeY,label+' 0',{fontSize:compact?'10px':'13px',fontStyle:'bold',color:'#'+color.toString(16).padStart(6,'0')});
       this.statBadges.push({key,label,color,text:tx});
     });
-    this.headerCounts=this.text(w/2,compact?72:81,'',{fontSize:compact?'8px':'10px',fontStyle:'bold',color:'#cbd3f4'});
+    this.headerCounts=this.text(w/2,compact?72:81,'',{fontSize:compact?'11px':'12px',fontStyle:'bold',color:'#ffffff'});
     this.refreshStats();
     const close=this.add(this.scene.add.text(w-24,15,'✕',{fontSize:'21px',color:'#fff',backgroundColor:'#342039',padding:{x:7,y:3}}).setOrigin(.5).setInteractive());
     close.on('pointerdown',()=>this.hide());
@@ -109,9 +113,9 @@ export class PassiveTreePanel {
       const value=badge.key==='strength'?(v.strength??0):badge.key==='dexterity'?(v.dexterity??0):(v.intelligence??0);
       badge.text.setText(`${badge.label}  ${value}`);
     }
-    let small=0,medium=0,points=0;
-    for(const id of this.selected.keys()){if(id==='centro')continue;points++;const t=this.nodes.get(id)?.tipo;if(t==='pequena')small++;if(t==='maior')medium++;}
-    this.headerCounts?.setText(`PONTOS ${points}   •   PEQUENAS ${small}   •   MÉDIAS ${medium}`);
+    let small=0,medium=0;
+    for(const id of this.selected.keys()){const t=this.nodes.get(id)?.tipo;if(t==='pequena')small++;if(t==='maior')medium++;}
+    this.headerCounts?.setText(`PONTOS LIVRES ${this.freePoints()}   •   USADOS ${this.usedPoints()}   •   PEQUENAS ${small}   •   MÉDIAS ${medium}`);
   }
   polygon(g,n,r,sides) {
     g.beginPath();
@@ -120,7 +124,7 @@ export class PassiveTreePanel {
   }
   drawTree() {
     if(!this.edgeGraphics||!this.nodeGraphics)return;
-    const e=this.edgeGraphics,g=this.nodeGraphics,t=this.elapsed;e.clear();g.clear();
+    const e=this.edgeGraphics,g=this.nodeGraphics,t=this.elapsed,canSpend=this.freePoints()>0;e.clear();g.clear();
     for(const [ai,bi] of treeData.ligacoes){
       const a=this.nodes.get(ai),b=this.nodes.get(bi);if(!a||!b)continue;
       const on=this.selected.has(ai)&&this.selected.has(bi);
@@ -135,7 +139,7 @@ export class PassiveTreePanel {
       for(let p=-offset;p<len;p+=step){const s=Math.max(0,p),q=Math.min(len,p+15);if(q>s)e.lineBetween(a.x+dx*s,a.y+dy*s,a.x+dx*q,a.y+dy*q);}
     }
     for(const n of treeData.nos){
-      const on=this.selected.has(n.id),available=!on&&this.neighbors.get(n.id)?.some(id=>this.selected.has(id));
+      const on=this.selected.has(n.id),available=!on&&canSpend&&this.neighbors.get(n.id)?.some(id=>this.selected.has(id));
       const c=this.color(n,t),r=n.tipo==='centro'?60:n.tipo==='maior'?24:n.tipo==='pequena'?13:15;
       const sides=n.tipo==='centro'?0:n.tipo==='pequena'?16:n.tipo==='maior'?8:6;
       if(on||available){
@@ -172,6 +176,7 @@ export class PassiveTreePanel {
       this.selected.delete(n.id);this.applyAttributes();this.render(false);return;
     }
     if(!this.neighbors.get(n.id).some(id=>this.selected.has(id))){this.showInfo('Ative primeiro um nó vizinho ligado.');return;}
+    if(this.freePoints()<=0){this.showInfo('Sem pontos livres. Suba de nível para ganhar mais.');return;}
     if(n.escolha?.length){this.openAttributeChoices(n);return;}
     this.selected.set(n.id,-1);this.applyAttributes();this.render(false);
   }

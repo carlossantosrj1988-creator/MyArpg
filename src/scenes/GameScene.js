@@ -14,6 +14,10 @@ import { RegenerationSystem } from '../systems/RegenerationSystem.js';
 import { PotionSystem } from '../systems/PotionSystem.js';
 import { SpiritSystem } from '../systems/SpiritSystem.js';
 import { MobilitySystem } from '../systems/MobilitySystem.js';
+import { ExperienceSystem } from '../systems/ExperienceSystem.js';
+import { EXPERIENCE_CONFIG } from '../config/experience.js';
+import { getMonsterExperience } from '../config/monsterExperience.js';
+import { showExperienceGain, showLevelUp } from '../ui/ExperienceEffects.js';
 
 const DIRECTIONS = ['e', 'se', 's', 'sw', 'w', 'nw', 'n', 'ne'];
 
@@ -44,6 +48,10 @@ export class GameScene extends Phaser.Scene {
       const value = Number(params.get(name));
       if (value > 0) this.player.stats.addModifier({ stat, kind: 'flat', value });
     }
+    this.experience = new ExperienceSystem({ level: this.player.stats.level });
+    this.experience.setEnabled(EXPERIENCE_CONFIG.enabled);
+    // Só para teste: ?xp=10 multiplica o XP recebido sem mudar a tabela
+    this.experienceMultiplier = Math.min(Math.max(Number(params.get('xp')) || 1, 1), 1000);
 
     setupCamera(this, this.player);
     this.inputSystem = new InputSystem(this);
@@ -52,7 +60,8 @@ export class GameScene extends Phaser.Scene {
     this.characterAnimations.registerDirectional('ashen-brute', ['walk', 'attack'], 8, { walk: 12, attack: 8 });
     this.enemyMovement = new EnemyMovementSystem(walls);
     this.enemySystem = new EnemySystem(
-      this, this.player, walls, this.characterAnimations, this.enemyMovement
+      this, this.player, walls, this.characterAnimations, this.enemyMovement,
+      (enemy) => this.gainExperience(enemy)
     );
 
     this.combatSystem = new CombatSystem(this, this.enemySystem, walls);
@@ -80,6 +89,19 @@ export class GameScene extends Phaser.Scene {
     this.potions.update(delta);
     this.skillSystem.update(delta);
     this.combatSystem.update(delta);
+  }
+
+  gainExperience({ x, y, type }) {
+    const amount = getMonsterExperience({
+      phaseBaseExperience: EXPERIENCE_CONFIG.stageLevel, category: type.category
+    }) * this.experienceMultiplier;
+    const result = this.experience.addExperience(amount);
+    if (result.disabled) return;
+    showExperienceGain(this, x, y, amount);
+    if (!result.levelsGained) return;
+    this.player.stats.setLevel(result.level);
+    showLevelUp(this, this.player);
+    this.events.emit('level-up', result.level);
   }
 
   gameOver() {

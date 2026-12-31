@@ -37,12 +37,16 @@ const setText = (element, text) => { if (element.textContent !== text) element.t
 
 export class Hud {
   // actions: { status, passives, chooseMobility }
-  constructor(scene, game, actions) {
+  constructor(scene, game, passiveTree, actions) {
+    this.stats = game.player.stats;
+    this.experience = game.experience;
+    this.passiveTree = passiveTree;
     this.potions = game.potions;
     this.mobility = game.mobility;
     this.root = document.createElement('div');
     this.root.className = 'hud';
     this.root.innerHTML = `
+      <div class="hud-level"><small>NÍVEL</small><b></b></div>
       <div class="hud-bars">
         <div class="hud-shield"><i></i>
           <div class="hud-bar life"><em></em><i></i><b></b></div>
@@ -53,15 +57,22 @@ export class Hud {
       <nav class="hud-menu">
         <button type="button" data-action="status">${ICONS.status}STATUS</button>
         <button type="button" data-action="items" disabled>${ICONS.items}ITENS</button>
-        <button type="button" data-action="passives">${ICONS.passives}PASSIVAS</button>
+        <button type="button" data-action="passives">${ICONS.passives}PASSIVAS<span class="hud-points" hidden></span></button>
       </nav>
       <div class="hud-skills"></div>
+      <div class="hud-levelup"></div>
       <button type="button" class="hud-move" data-action="move"><span class="hud-move-icon"></span><b></b></button>
       <div class="hud-potions">
         <button type="button" class="life" data-action="life">${SYRINGE}<b></b></button>
         <button type="button" class="mana" data-action="mana">${SYRINGE}<b></b></button>
-      </div>`;
+      </div>
+      <div class="hud-xp"><i></i></div>`;
     const find = (selector) => this.root.querySelector(selector);
+    this.levelLabel = find('.hud-level b');
+    this.xpFill = find('.hud-xp i');
+    this.points = find('.hud-points');
+    this.passivesButton = find('[data-action=passives]');
+    this.levelUpLabel = find('.hud-levelup');
     this.skillsLabel = find('.hud-skills');
     this.moveButton = find('.hud-move');
     this.moveIcon = find('.hud-move-icon');
@@ -109,6 +120,9 @@ export class Hud {
     this.setSkills(false);
     this.update();
     document.getElementById('game').appendChild(this.root);
+    const levelUp = (level) => this.showLevelUp(level);
+    game.events.on('level-up', levelUp);
+    scene.events.once('shutdown', () => game.events.off('level-up', levelUp));
     scene.events.on('pause', () => this.setVisible(false)); // Game Over
     scene.events.on('resume', () => this.setVisible(true));
     scene.events.once('shutdown', () => this.root.remove());
@@ -133,12 +147,35 @@ export class Hud {
     if (this.root.hidden === visible) this.root.hidden = !visible;
   }
 
+  showLevelUp(level) {
+    setText(this.levelUpLabel, `NÍVEL ${level}`);
+    this.levelUpLabel.classList.remove('show');
+    void this.levelUpLabel.offsetWidth; // reinicia a animação se subir dois níveis seguidos
+    this.levelUpLabel.classList.add('show');
+  }
+
+  updateExperience() {
+    const { level, experience, experienceToNextLevel } = this.experience.snapshot();
+    const total = experience + experienceToNextLevel;
+    const ratio = total > 0 ? experience / total : 1;
+    if (this.xpRatio !== ratio) {
+      this.xpRatio = ratio;
+      this.xpFill.style.transform = `scaleX(${ratio})`;
+    }
+    setText(this.levelLabel, String(level));
+    const free = this.passiveTree.freePoints();
+    setText(this.points, String(free));
+    this.points.hidden = free <= 0;
+    this.passivesButton.classList.toggle('has-points', free > 0);
+  }
+
   setSkills(enabled) {
     setText(this.skillsLabel, enabled ? 'HABILIDADES LIGADAS' : 'HABILIDADES DESLIGADAS');
     this.skillsLabel.classList.toggle('on', enabled);
   }
 
   update() {
+    this.updateExperience();
     for (const [type, view] of Object.entries(this.potionViews)) {
       const { charges, cooldown, remaining, active } = this.potions.getState(type);
       const refill = POTIONS.rechargeTime - POTIONS.duration;
@@ -164,7 +201,7 @@ export class Hud {
       this.moveIcon.innerHTML = ICONS[key];
       this.moveButton.classList.toggle('ready', unlocked);
     }
-    setText(this.moveLabel, !unlocked ? 'NÍVEL 10' : !selected ? 'ESCOLHER'
+    setText(this.moveLabel, !unlocked ? (this.stats.level >= 10 ? 'EM BREVE' : 'NÍVEL 10') : !selected ? 'ESCOLHER'
       : cooldownRemaining > 0 ? `${Math.ceil(cooldownRemaining / 1000)}s` : MOVE_NAMES[selected]);
   }
 }

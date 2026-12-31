@@ -13,7 +13,7 @@ export class PlayerStats {
   constructor() {
     this.base = { ...BASE_STATS };
     this.modifiers = []; // { stat, kind: 'flat' | 'increased', value }
-    this.level = 1; // ainda não há experiência nem subida de nível
+    this.level = 1; // muda por setLevel, chamado quando o ExperienceSystem sobe de nível
     this.values = this.calculate();
     // Health serve como recurso genérico: hp = atual, maxHp = máximo
     this.life = new Health(this.values.life);

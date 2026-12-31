@@ -106,6 +106,7 @@ html, body {
 .st-bar.mana { color: #3d84ff; }
 .st-bar.shield { color: #21e6ff; }
 .st-bar.aura { color: #ff3fd0; }
+.st-bar.xp { color: #b45cff; }
 
 .status-panel footer {
   flex: none;
@@ -164,7 +165,7 @@ html, body {
 .hud-bars {
   position: absolute;
   top: calc(10px + env(safe-area-inset-top));
-  left: calc(12px + env(safe-area-inset-left));
+  left: calc(64px + env(safe-area-inset-left));
   width: 214px;
 }
 .hud-bar, .hud-shield { position: relative; }
@@ -245,7 +246,7 @@ html, body {
 
 .hud-potions {
   position: absolute;
-  bottom: calc(10px + env(safe-area-inset-bottom));
+  bottom: calc(18px + env(safe-area-inset-bottom));
   left: 50%;
   display: flex;
   gap: 10px;
@@ -267,6 +268,66 @@ html, body {
 .syringe .shine { stroke: rgba(255, 255, 255, .55); }
 .syringe .marks { stroke: rgba(255, 255, 255, .7); stroke-width: 1.2; }
 .syringe .rubber { fill: #10142e; stroke: #dbe4ff; stroke-width: 1; }
+
+/* Nível, XP e pontos da árvore */
+.hud-level {
+  position: absolute;
+  top: calc(12px + env(safe-area-inset-top));
+  left: calc(12px + env(safe-area-inset-left));
+  width: 48px;
+  height: 52px;
+  padding-top: 6px;
+  box-sizing: border-box;
+  text-align: center;
+  background: rgba(11, 15, 38, .9);
+  border: 1.5px solid #b45cff;
+}
+.hud-level small { display: block; font-size: 10px; color: #d9b8ff; }
+.hud-level b { font-size: 21px; line-height: 1.15; font-variant-numeric: tabular-nums; }
+.hud-xp {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: env(safe-area-inset-bottom);
+  height: 8px;
+  background: #0b0f26;
+  border-top: 1px solid rgba(180, 92, 255, .6);
+}
+.hud-xp i {
+  position: absolute;
+  inset: 0;
+  transform-origin: left;
+  background: linear-gradient(90deg, #7a2bff, #d07bff);
+}
+.hud-menu .has-points { border-color: #ffd23f; box-shadow: 0 0 10px rgba(255, 210, 63, .6); }
+.hud-points {
+  min-width: 20px;
+  padding: 2px 5px;
+  box-sizing: border-box;
+  text-align: center;
+  color: #070818;
+  background: #ffd23f;
+  border-radius: 10px;
+}
+.hud-points[hidden] { display: none; }
+.hud-levelup {
+  position: absolute;
+  top: 27%;
+  left: 50%;
+  font-size: 38px;
+  font-weight: 800;
+  white-space: nowrap;
+  color: #fff;
+  text-shadow: 0 0 14px #b45cff, 0 0 4px #7a2bff;
+  opacity: 0;
+  transform: translateX(-50%);
+}
+.hud-levelup.show { animation: hud-levelup 1.6s ease-out; }
+@keyframes hud-levelup {
+  0% { opacity: 0; transform: translateX(-50%) scale(.6); }
+  15%, 65% { opacity: 1; transform: translateX(-50%) scale(1); }
+  100% { opacity: 0; transform: translate(-50%, -24px) scale(1); }
+}
 
 /* Tela estreita: os menus descem para não cobrir as barras */
 @media (max-width: 599px) {
