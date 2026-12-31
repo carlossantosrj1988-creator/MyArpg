@@ -262,17 +262,16 @@ Peças: Casaco, Capuz, Luvas e Calça.
 | 51 | de Hacker | 12–17 / 24–32 | 6–8 / 12–16 | 4–7 / 9–12 | 7–11 / 15–20 | 29–43 / 60–80 |
 | 71 | de Espectro | 17–22 / 37–50 | 8–11 / 19–25 | 6–8 / 14–19 | 11–14 / 23–31 | 42–55 / 93–125 |
 
-## Mão 2: escudos, broquéis e focos
+## Mão 2: escudos
 
-**[TESTE]** Proposta do Claude, com três famílias, como no PoE 2. Os valores de Defesa, Evasão e Escudo são os mesmos das pernas da família. O nome separa a peça do recurso Escudo (azul).
+**[DECIDIDO]** A base do escudo dá **só % de bloqueio**, sem Defesa, Evasão ou Escudo azul. Há um tipo para FOR, um para DES e um para INT, e o que muda entre eles é o **implícito**. Nomes e números são **[TESTE]**.
 
-| Nível | Escudo (FOR) | Defesa | Bloqueio | Broquel (DES) | Evasão | Bloqueio | Foco (INT) | Escudo | Dano de magia |
-|---:|---|---:|---:|---|---:|---:|---|---:|---:|
-| 1 | Tampa de Panela | 1–3 | 15% | Broquel de Madeira | 1–2 | 10% | Vela | 1–3 | +8% |
-| 11 | Escudo de Cavaleiro | 5–7 | 17% | Broquel de Ladino | 4–5 | 12% | Caveira | 7–10 | +10% |
-| 31 | Porta de Carro | 9–13 | 20% | Calota | 6–9 | 15% | Bola de Cristal | 17–23 | +12% |
-| 51 | Escudo de Choque | 13–19 | 22% | Broquel de Camuflagem | 9–13 | 17% | Tablet | 30–40 | +14% |
-| 71 | Escudo de Plasma | 19–25 | 25% | Broquel de Holograma | 13–18 | 20% | Núcleo Quântico | 46–62 | +16% |
+| Nível | Bloqueio | FOR: + Vida | DES: evasão de projétil | INT: dano de magia |
+|---:|---:|---|---|---|
+| 1 | 15% | Tampa de Panela: +5 a 8 | Broquel de Madeira: +3 a 4% | Livro Velho: +8% |
+| 11 | 17% | Escudo de Cavaleiro: +8 a 12 | Broquel de Ladino: +4 a 5% | Escudo de Osso: +10% |
+| 31 | 20% | Porta de Carro: +12 a 16 | Calota: +5 a 6% | Espelho: +12% |
+| 51 | 22% | Escudo de Choque: +16 a 22 | Broquel de Camuflagem: +6 a 8% | Tablet: +14% |
+| 71 | 25% | Escudo de Plasma: +22 a 30 | Broquel de Holograma: +8 a 10% | Escudo Quântico: +16% |
 
-- O foco não bloqueia.
 - Bloqueio: anula o golpe inteiro, vem depois da Evasão, com teto de 50% (**[TESTE]**).
