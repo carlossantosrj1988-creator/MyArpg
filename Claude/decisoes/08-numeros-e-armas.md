@@ -17,38 +17,77 @@
 - **[DECIDIDO]** Defesa por Força: **+0,1 a cada 10 de FOR**, por causa da lógica da defesa. Já no jogo (antes era +0,2).
 - **[DECIDIDO]** Por nível: **+1 de Vida e +0,5 de Mana**. Já no jogo. No nível 100 são +99 e +49,5.
 
-**[TESTE]** Um caminho até 2.000 de Vida: (50 base + 99 de nível + 99 de FOR + 480 de itens) × 2,75. Uma build comum ficaria perto de 700.
+**[DECIDIDO]** O **Power LV é baixo**. Os extremos são surreais, coisa de build lendária, e não a meta do fim do jogo. Cada ponto conta.
+
+- **[PENDENTE]** Vida máxima de boss: a métrica diz 100.000, e depois o Carlos citou 10.000. Confirmar.
+- **[TESTE]** Vida dos comuns precisa acompanhar as armas: de uns 6 no nível 1 a uns 300 no nível 100. Os valores de `04-monstros.md` (30 de vida, +5% por nível) ficaram altos demais. **Mudar no jogo só junto com as armas**, porque o tiro atual ainda bate 15.
 
 ## Conta do DPS
 
 **[TESTE]** Lógica do PoE, mostrada ao Carlos:
 
-1. **Dano base:** ataque usa a arma; magia usa a própria habilidade.
+1. **Dano base:** ataque sorteia entre o mínimo e o máximo da arma; magia usa a própria habilidade.
 2. **+ Flat.**
 3. **× Increased:** todos os "+%" somam entre si.
 4. **× More:** cada um multiplica separado.
-5. **× Crítico:** chance da arma, batendo 150%.
+5. **Crítico:** ver abaixo.
 
 `DPS = golpe × velocidade × acertos no mesmo alvo (overlap)`. Sem teto.
 
-Armas de 1 mão da mesma base têm o mesmo DPS e mudam o jeito (forte e lenta, fraca e rápida). As de 2 mãos têm 1,5x.
+## Crítico
+
+- **[DECIDIDO]** Todo crítico começa em **x2**.
+- **[DECIDIDO]** Não existe "% de dano crítico". O que existe é **bônus de crítico +1**: x2 → x3 → x4.
+- **[DECIDIDO]** A chance funciona como no PoE 1: base da arma × (1 + increased de chance).
+- **[DECIDIDO]** Build média chega a **10%** de chance, e a top a **15%**. Difícil de acertar e muito recompensador. Investir em crítico não é para ser o caminho mais forte.
+- **[TESTE]** Com 10% e x4, o ganho médio é +30%; com 15% e x4, +45%.
 
 ## Tipos de arma
 
-**[TESTE]** Lista do Claude, aguardando o ok do Carlos. São 8 tipos × 5 bases.
+- **[DECIDIDO]** São 6: **espada, faca (adaga), varinha, cajado, pistola e rifle**. Não tem machado, maça nem garra. (Antes: 8 tipos.)
+- **[DECIDIDO]** Pistola e rifle são projéteis e ficam no lugar do arco.
+- **[DECIDIDO]** Toda arma tem dano mínimo e máximo, como no PoE.
+- **[DECIDIDO]** Varinha como no **PoE 1**, com dano de arma e % de dano de magia no implícito. No PoE 2 ela não tem dano, e o suporte que transforma magia em ataque não funcionaria.
+- **[TESTE]** Cajado segue a mesma regra da varinha.
+- Cada tipo tem 5 bases, com o nível para usar 1, 11, 31, 51 e 71.
+- Não usar nome de brinquedo ou de quarto de criança, para não entregar o segredo da história.
 
-| Tipo | Mãos | Jeito | Bases, da 1 à 5 |
-|---|---:|---|---|
-| Espada | 1 | equilíbrio | Espada Enferrujada, Espada de Cavaleiro, Lâmina Serrilhada, Katana Elétrica, Sabre de Plasma |
-| Machado | 1 | dano alto, lento | Machado de Lenha, Machado de Guerra, Machado de Bombeiro, Motosserra, Machado de Plasma |
-| Maça | 1 | atordoar | Porrete, Maça de Espinhos, Chave Inglesa, Martelo Hidráulico, Martelo Gravitacional |
-| Adaga | 1 | crítico | Faca de Cozinha, Punhal, Faca Tática, Bisturi a Laser, Lâmina Fantasma |
-| Varinha | 1 | dano de magia | Graveto, Varinha de Osso, Antena, Caneta Laser, Varinha Quântica |
-| Pistola | 1 | velocidade | Garrucha, Revólver, Pistola de Pregos, Pistola de Choque, Pistola a Laser |
-| Cajado | 2 | magia forte | Cabo de Vassoura, Cajado de Druida, Poste de Luz, Bobina de Tesla, Cajado de Antimatéria |
-| Rifle | 2 | alcance e dano | Espingarda, Rifle de Caça, Rifle de Assalto, Canhão Elétrico, Rifle a Laser |
+### Espadas (1 mão)
 
-Não usar nome de brinquedo ou de quarto de criança, para não entregar o segredo da história.
+Dano e crítico **[DECIDIDO]** pelo Carlos. Velocidade, atributos, implícito e frase são **[TESTE]**.
+
+| Base | Dano | Crítico | Por seg. | FOR / DES | Implícito |
+|---|---:|---:|---:|---:|---|
+| Espada Enferrujada | 2–4 | 1% | 1,55 | — | +10% de dano de ataque |
+| Espada de Cavaleiro | 3–7 | 1% | 1,5 | 12 / 12 | +10 a 15 de Vida |
+| Lâmina Serrilhada | 8–15 | 1% | 1,5 | 30 / 30 | +20% de dano físico |
+| Katana Elétrica | 14–25 | 2,5% | 1,7 | 50 / 50 | +1 a 9 de dano de raio |
+| Sabre de Plasma | 24–40 | 2% | 1,6 | 75 / 75 | +5 a 11 de dano de fogo |
+
+- Enferrujada: "Já foi de alguém. Esse alguém também achou que ia dar certo."
+- Cavaleiro: "Jurou proteger os inocentes. Não especificou quais."
+- Serrilhada: "O dentado é de fábrica. O resto é mordida."
+- Katana: "Não lavar. Já avisamos o último dono."
+- Sabre: "Corta aço, pedra e qualquer chance de conversa."
+
+### Facas (1 mão)
+
+**[TESTE]** Mostradas ao Carlos, sem resposta ainda. Crítico já baixado para caber no limite de 15%.
+
+| Base | Dano | Crítico | Por seg. |
+|---|---:|---:|---:|
+| Faca de Cozinha | 1–4 | 1,5% | 1,8 |
+| Punhal | 1–7 | 1,5% | 1,8 |
+| Faca Tática | 4–15 | 2% | 1,8 |
+| Bisturi a Laser | 8–28 | 3% | 1,8 |
+| Lâmina Fantasma | 12–44 | 2,5% | 1,8 |
+
+### Outras, só os nomes **[TESTE]**
+
+- **Varinha:** Graveto, Varinha de Osso, Antena, Caneta Laser, Varinha Quântica
+- **Cajado:** Cabo de Vassoura, Cajado de Druida, Poste de Luz, Bobina de Tesla, Cajado de Antimatéria
+- **Pistola:** Garrucha, Revólver, Pistola de Pregos, Pistola de Choque, Pistola a Laser
+- **Rifle:** Espingarda, Rifle de Caça, Rifle de Assalto, Canhão Elétrico, Rifle a Laser
 
 ## Famílias de armadura
 

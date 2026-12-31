@@ -72,7 +72,7 @@ Dentro de cada categoria a chance é igual, a não ser quando houver peso defini
 
 **[DECIDIDO]** 10 espaços: mão 1, mão 2, cabeça, corpo, luvas, pernas, anel 1, anel 2, cinto e amuleto.
 
-- **Armas:** 8 tipos × 5 bases = 40. No lugar de arcos, armas a laser ou de disparo comum. Sabres com a mesma lógica.
+- **Armas:** 6 tipos × 5 bases = 30 (antes 8 tipos). Ver `08-numeros-e-armas.md`.
 - **Armaduras:** 4 espaços × 6 famílias × 5 bases = 120.
 - **Cada base tem:** nível mínimo, dano, velocidade, crítico ou defesa (quando se aplica) e um implícito próprio.
 - **Raro:** até 2 prefixos e 2 sufixos.
