@@ -85,21 +85,26 @@ O Carlos tirou FOR e DES da espada.
 
 ## Armaduras
 
-**[TESTE]** Proposta do Claude.
+Proposta do Claude revisada pelo Carlos. O que ele pediu está marcado com **[DECIDIDO]**; o resto é **[TESTE]**.
 
 **Em todas (peitoral, cabeça, luvas e pernas):**
 
 | Prefixos | Sufixos |
 |---|---|
-| + Vida | resistência a fogo, gelo, raio, caos ou **física** (5 afixos; a física foi pedida pelo Carlos) |
+| + Vida | resistência a fogo, gelo, raio, caos ou física (5 afixos) **[DECIDIDO]** |
+| + Mana **[DECIDIDO]** | + regeneração de Vida **[DECIDIDO]** |
 | + Defesa, Evasão ou Escudo, conforme a família | + FOR, DES ou INT |
-| % de Defesa, Evasão ou Escudo da própria peça | |
+| % de Defesa, Evasão ou Escudo da própria peça | evasão corpo a corpo, projétil ou área, **só em peça com base de Evasão** (DES e misturas com DES) **[DECIDIDO]** |
+
+As evasões secundárias funcionam como as resistências da Evasão.
 
 **Só de cada peça:**
 
 | Peça | Prefixo a mais | Sufixo a mais |
 |---|---|---|
-| Peitoral | + Aura | + regeneração de Vida |
-| Cabeça | + Mana | % de raridade; % de área de presença |
-| Luvas | + dano físico, fogo, gelo ou raio em ataques | % de velocidade de ataque; % de chance de crítico; Vida ao acertar (raro) |
-| Pernas | % de velocidade de movimento | evasão corpo a corpo, projétil ou área |
+| Peitoral | + Aura | |
+| Cabeça | | % de raridade; % de área de presença |
+| Luvas | + dano físico, fogo, gelo ou raio em ataques; **% de dano do tipo da luva [DECIDIDO]** | % de velocidade de ataque; % de chance de crítico; Vida ao acertar (raro) |
+| Pernas | % de velocidade de movimento | |
+
+**% de dano na luva [DECIDIDO]:** FOR dá corpo a corpo, DES dá projétil e INT dá magia. **[TESTE]** A luva mista pode sortear qualquer um dos seus dois tipos, mas só um por vez.
