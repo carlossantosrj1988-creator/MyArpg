@@ -37,7 +37,7 @@ Pedido do Carlos (0.20): ver as suportes do PoE 1 **uma por uma**, começando pe
 | 12 | Earthbreaker | Ataque, Corpo a corpo, Pancada no chão, Área, Totem | Um totem ancestral dá a pancada no chão por você. | **Suporte**, original (só pancada no chão). Totem dura 12 s. **Falta criar** totem e pancada no chão no jogo |
 | 13 | Empower | Excepcional | Sobe o nível da habilidade ligada a ele. No nível 1 ainda não faz nada. | **Descartada** |
 | 14 | Endurance Charge on Melee Stun | Corpo a corpo, Ataque | Atordoar dá uma carga de tolerância, e cada carga dá 4% mais dano. | **Descartada** |
-| 15 | Eternal Blessing | Aura, Bênção | A aura não reserva nada, mas desliga as outras auras de Mana. | |
+| 15 | Eternal Blessing | Aura, Bênção | A aura não reserva nada, mas desliga as outras auras de Mana. | **Passiva**. Descrição: *Você só pode ter uma aura ativa. Ela não reserva Aura*. Invocações também reservam Aura: **[PENDENTE]** se são afetadas |
 | 16 | Fire Penetration | Fogo | O golpe ignora 20% da resistência a fogo. | |
 | 17 | Fist of War | Pancada no chão, Ataque, Corpo a corpo, Área | A cada 2,5 s, a próxima pancada no chão dá 70% mais dano numa área 40% maior. | |
 | 18 | Fortify | Ataque, Corpo a corpo | Acertar corpo a corpo dá Fortificação (menos dano recebido) e 10% mais dano. | |
