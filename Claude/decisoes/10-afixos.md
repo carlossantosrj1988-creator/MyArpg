@@ -277,3 +277,27 @@ Máximos **[DECIDIDO]** pelo Carlos, com um nível por tier. O ilv de cada tier 
 - Máximo com cetro: 40 × 1,5 = 60, + 26 do peitoral, + 18 do amuleto = 104.
 - Máximo com cajado: 36 + 26 + 18 = 80.
 - **[DECIDIDO]** O + dano das criaturas é **muito menor** que o da arma, porque cada criatura ganha o valor inteiro: com 10 criaturas, conta 10 vezes.
+
+### Regeneração, movimento e utilidade
+
+**[TESTE]** Proposta do Claude. Os % serão regulados depois, jogando (**[DECIDIDO]** pelo Carlos).
+
+| Afixo | T5 | T4 | T3 | T2 | T1 |
+|---|---:|---:|---:|---:|---:|
+| + Vida por pulso | 0,2–0,5 | 0,6–1 | 1,1–2 | 2,1–3,2 | 3,3–5 |
+| + % da Vida máxima por pulso | — | — | 0,1–0,2 | 0,2–0,3 | 0,3–0,5 |
+| % de regeneração de Mana | 8–12 | 13–20 | 21–30 | 31–42 | 43–55 |
+| % de velocidade de regeneração (Vida ou Mana) | — | — | 8–12 | 13–18 | 19–25 |
+| % de recarga ou de recuperação do Escudo | — | — | 10–15 | 16–22 | 23–30 |
+| % de velocidade de movimento nas pernas | 4–6 | 7–10 | 11–15 | 16–20 | 21–25 |
+| % de velocidade de movimento no escudo DES + INT | 2–3 | 4–5 | 6–8 | 9–11 | 12–15 |
+| % de evasão corpo a corpo, projétil ou área | — | 3–4 | 5–6 | 7–9 | 10–12 |
+| % de bloqueio da própria peça | — | 10–15 | 16–22 | 23–30 | 31–40 |
+| % de velocidade de projétil | — | 8–12 | 13–18 | 19–25 | 26–34 |
+| Vida ao acertar | — | — | 1 | 2 | 3 |
+| Mana ao acertar | — | — | 1 | 1 | 2 |
+| Vida ao matar | — | 1–2 | 3–4 | 5–7 | 8–10 |
+| Mana ao matar | — | 1 | 2 | 3 | 4–5 |
+| % de dano em luvas, anel, amuleto e escudo | 5–8 | 9–14 | 15–21 | 22–29 | 30–38 |
+| Projétil adicional na pistola | — | — | — | +1 | +1 |
+| Projétil adicional no rifle | — | — | — | +1 | +2 |
