@@ -1,4 +1,5 @@
 import { POTIONS } from '../config/potions.js';
+import { MOBILITY_UNLOCK_LEVEL } from '../config/mobility.js';
 
 // HUD da partida em HTML sobre o jogo (mesmo visual da árvore e do Status).
 // Só os botões recebem toque; o resto deixa o dedo passar para o joystick e as habilidades.
@@ -7,7 +8,10 @@ const ICONS = {
   status: icon('<circle cx="12" cy="7" r="4"/><path d="M4 21c0-5 3.5-8 8-8s8 3 8 8"/>'),
   items: icon('<path d="M5 8h14l1 13H4z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/>'),
   passives: icon('<circle cx="12" cy="12" r="2.5"/><circle cx="12" cy="3.5" r="2"/><circle cx="4.5" cy="19" r="2"/><circle cx="19.5" cy="19" r="2"/><path d="M12 5.5v4M10 14l-4 3.5M14 14l4 3.5"/>'),
-  move: icon('<path d="M4 5l7 7-7 7M12 5l7 7-7 7"/>'),
+  choose: icon('<path d="M4 5l7 7-7 7M12 5l7 7-7 7"/>'),
+  roll: icon('<path d="M20 12a8 8 0 1 1-3-6.2M20 3v4h-4"/><circle cx="12" cy="12" r="2"/>'),
+  teleport: icon('<path d="M13 2L5 13h6l-1 9 9-12h-6z"/>'),
+  sprint: icon('<circle cx="14" cy="4.5" r="2"/><path d="M7 10l5-2 3 4 4 1M12 8l-2 6 4 3-1 5M10 14l-2 4H4"/>'),
   lock: icon('<path d="M5 11h14v10H5zM8 11V8a4 4 0 0 1 8 0v3"/>')
 };
 
@@ -29,14 +33,11 @@ const SYRINGE = `
     </g>
   </svg>`;
 
-// Nomes curtos para caber no botão redondo
-const MOVE_NAMES = { roll: 'ROLAR', teleport: 'TELEPORTE', sprint: 'CORRER' };
-
 const show = (value) => (Math.floor(value * 10 + 1e-6) / 10).toLocaleString('pt-BR');
 const setText = (element, text) => { if (element.textContent !== text) element.textContent = text; };
 
 export class Hud {
-  // actions: { status, passives, chooseMobility }
+  // actions: { status, passives, chooseMobility, useMobility }
   constructor(scene, game, passiveTree, actions) {
     this.stats = game.player.stats;
     this.experience = game.experience;
@@ -87,9 +88,17 @@ export class Hud {
     this.bind(find('[data-action=status]'), 'pointerup', actions.status);
     this.bind(find('[data-action=passives]'), 'pointerup', actions.passives);
     this.bind(find('[data-action=items]'));
-    this.bind(this.moveButton, 'pointerup', () => {
-      const state = this.mobility.getState();
-      if (state.unlocked && !state.selected) actions.chooseMobility();
+    // Usar é ao encostar (reação rápida); escolher é ao soltar, como os menus.
+    // "pressed" evita que o toque que confirma a escolha já gaste o movimento.
+    let pressed = false;
+    this.bind(this.moveButton, 'pointerdown', () => {
+      const { unlocked, selected } = this.mobility.getState();
+      pressed = unlocked && !selected;
+      if (selected) actions.useMobility();
+    });
+    this.moveButton.addEventListener('pointerup', () => {
+      if (pressed) actions.chooseMobility();
+      pressed = false;
     });
 
     const { life, mana, energyShield } = game.player.stats;
@@ -186,14 +195,27 @@ export class Hud {
         ? (type === 'life' ? 'VIDA' : 'MANA') : `${Math.ceil(cooldown / 1000)}s`);
     }
 
-    const { unlocked, selected, cooldownRemaining } = this.mobility.getState();
-    const key = unlocked ? 'move' : 'lock';
+    this.updateMobility();
+  }
+
+  updateMobility() {
+    const { unlocked, selected, option, cooldownRemaining, sprinting, stunned } = this.mobility.getState();
+    const key = !unlocked ? 'lock' : selected ?? 'choose';
     if (this.moveIconKey !== key) {
       this.moveIconKey = key;
       this.moveIcon.innerHTML = ICONS[key];
-      this.moveButton.classList.toggle('ready', unlocked);
+      this.moveButton.classList.toggle('choose', key === 'choose');
     }
-    setText(this.moveLabel, !unlocked ? (this.stats.level >= 10 ? 'EM BREVE' : 'NÍVEL 10') : !selected ? 'ESCOLHER'
-      : cooldownRemaining > 0 ? `${Math.ceil(cooldownRemaining / 1000)}s` : MOVE_NAMES[selected]);
+    const waiting = cooldownRemaining > 0;
+    this.moveButton.classList.toggle('ready', unlocked && !waiting && !stunned);
+    this.moveButton.classList.toggle('active', sprinting);
+    const progress = waiting ? Math.round((1 - cooldownRemaining / option.cooldown) * 100) : 0;
+    if (this.moveProgress !== progress) {
+      this.moveProgress = progress;
+      this.moveButton.style.setProperty('--progress', `${progress}%`);
+    }
+    setText(this.moveLabel, !unlocked ? `NÍVEL ${MOBILITY_UNLOCK_LEVEL}` : !selected ? 'ESCOLHER'
+      : stunned ? 'CAÍDO' : sprinting ? 'PARAR'
+      : waiting ? `${Math.ceil(cooldownRemaining / 1000)}s` : option.short);
   }
 }

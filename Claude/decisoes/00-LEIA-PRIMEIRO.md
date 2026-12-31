@@ -43,7 +43,7 @@ Regra: uma etapa por vez. O Claude faz, o Carlos testa no celular, e só com o o
 | # | Etapa | Resultado |
 |---|---|---|
 | 0 | Documento do jogo | decisões escritas e textos antigos corrigidos |
-| 1 | XP ligado | barra de XP, nível, ponto na árvore (**feito e aprovado**) e mobilidade do nível 10 (falta) |
+| 1 | XP ligado | barra de XP, nível, ponto na árvore (**feito e aprovado**) e mobilidade do nível 10 (**feita, aguardando teste do Carlos**) |
 | 2 | Modo Fase, fase 1 | mapa com grupos e um boss no fim |
 | 3 | Defesas no combate | Defesa, Evasão, Resistências e Escudo valendo; sai a proteção de 0,8 s |
 | 4 | Drops e mochila | itens caindo e mochila na partida |

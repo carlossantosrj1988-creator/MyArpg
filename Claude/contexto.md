@@ -159,3 +159,9 @@ Testado em navegador com toque simulado (dano, morte, três reinícios, joystick
 ## Atualização 25: aviso de habilidades retirado (30/12/2026)
 
 - O Carlos aprovou a parte 1 do XP e pediu para tirar o aviso "HABILIDADES LIGADAS/DESLIGADAS" da tela. O toque continua ligando e desligando. A explicação vai entrar na primeira fase.
+
+## Atualização 26: etapa 1, parte 2 — mobilidade do nível 10 (30/12/2026)
+
+- **Já tem efeito no jogo.** Rolamento, teletransporte e corrida funcionam. Detalhes na seção 12 do `CONTEXT.md`.
+- Novos: `config/mobility.js`, `ui/MobilityPanel.js`, `ui/MobilityEffects.js`, `tests/mobility.test.js`. Alterados: `MobilitySystem`, `Player`, `PlayerLifeSystem`, `GameScene`, `UIScene`, `Hud`.
+- Testado no Chrome com toque simulado (800x360 e 360x740) e com testes unitários. Falta o Carlos testar no celular.

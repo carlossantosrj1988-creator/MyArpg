@@ -7,6 +7,7 @@ export class Player extends Phaser.GameObjects.Container {
   constructor(scene, x, y) {
     super(scene, x, y);
     this.stats = new PlayerStats();
+    this.facing = 0; // ângulo para onde está virado
 
     this.shape = scene.add.circle(0, 0, PLAYER.radius, COLORS.player);
     this.pointer = scene.add.circle(PLAYER.radius, 0, 6, COLORS.facing);
@@ -27,14 +28,15 @@ export class Player extends Phaser.GameObjects.Container {
   }
 
   // direction: { x, y }, com comprimento entre 0 e 1
-  move({ x, y }) {
+  move({ x, y }, multiplier = 1) {
     const strength = Math.min(Math.hypot(x, y), 1);
     if (strength === 0) {
       this.body.setVelocity(0, 0);
       return;
     }
     const angle = Math.round(Math.atan2(y, x) / STEP) * STEP;
-    const speed = PLAYER.speed * strength;
+    const speed = PLAYER.speed * strength * multiplier;
+    this.facing = angle;
     this.body.setVelocity(Math.cos(angle) * speed, Math.sin(angle) * speed);
     this.pointer.setPosition(Math.cos(angle) * PLAYER.radius, Math.sin(angle) * PLAYER.radius);
   }

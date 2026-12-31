@@ -50,4 +50,4 @@
 
 ## Mobilidade
 
-Regra antiga que continua: no nível 10 o personagem escolhe uma para sempre (rolamento, teletransporte ou corrida). Os movimentos ainda não funcionam; entram na etapa 1.
+Regra antiga que continua: no nível 10 o personagem escolhe uma para sempre (rolamento, teletransporte ou corrida). Funcionando desde 30/12/2026.

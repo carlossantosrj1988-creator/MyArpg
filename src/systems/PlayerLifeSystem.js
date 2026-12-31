@@ -6,5 +6,7 @@ export class PlayerLifeSystem {
     const enemy=this.enemySystem.findTouching(this.player.x,this.player.y,PLAYER.radius+2);if(enemy)this.takeDamage(enemy.type.damage);}
   takeDamage(amount){this.health.damage(amount);this.onDamage?.();this.invulnerable=PLAYER_LIFE.invulnerability;if(!this.health.isDead)return;
     if(this.extraLives>0){this.extraLives--;this.revive();}else{this.player.showDamage(0,PLAYER_LIFE.invulnerability);this.onDeath();}}
+  // Tempo sem receber dano dado por outros sistemas (ex.: rolamento)
+  protect(ms){this.invulnerable=Math.max(this.invulnerable,ms);}
   revive(){this.invulnerable=PLAYER_LIFE.invulnerability;this.health.refill();}
 }

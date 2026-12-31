@@ -17,6 +17,7 @@ import { MobilitySystem } from '../systems/MobilitySystem.js';
 import { ExperienceSystem } from '../systems/ExperienceSystem.js';
 import { EXPERIENCE_CONFIG } from '../config/experience.js';
 import { getMonsterExperience } from '../config/monsterExperience.js';
+import { MobilityEffects } from '../ui/MobilityEffects.js';
 import { showExperienceGain, showLevelUp } from '../ui/ExperienceEffects.js';
 
 const DIRECTIONS = ['e', 'se', 's', 'sw', 'w', 'nw', 'n', 'ne'];
@@ -40,7 +41,12 @@ export class GameScene extends Phaser.Scene {
   create() {
     const walls = createMap(this);
     this.player = new Player(this, MAP.width / 2, MAP.height / 2);
-    this.mobility = new MobilitySystem(this.player);
+    this.mobilityEffects = new MobilityEffects(this, this.player);
+    this.mobility = new MobilitySystem(this.player, {
+      wallBounds: () => walls.getChildren().map((wall) => wall.getBounds()),
+      protect: (ms) => this.playerLife.protect(ms),
+      onEffect: (type, data) => this.mobilityEffects.show(type, data)
+    });
     this.physics.add.collider(this.player, walls);
 
     const params = new URLSearchParams(location.search);
@@ -73,21 +79,24 @@ export class GameScene extends Phaser.Scene {
     this.potions = new PotionSystem(this.player.stats);
     this.spirit = new SpiritSystem(this.player.stats);
     this.playerLife = new PlayerLifeSystem(
-      this.player, this.enemySystem, () => this.gameOver(), () => this.energyShield.interrupt()
+      this.player, this.enemySystem, () => this.gameOver(), () => {
+        this.energyShield.interrupt();
+        this.mobility.onDamage();
+      }
     );
     this.scene.launch('UI');
   }
 
   update(time, delta) {
     this.mobility.update(delta);
-    this.player.move(this.inputSystem.getDirection());
+    this.mobility.move(this.inputSystem.getDirection());
     this.enemySystem.update(delta);
     this.playerLife.update(delta);
     if (this.playerLife.health.isDead) return;
     this.energyShield.update(delta);
     this.regeneration.update(delta);
     this.potions.update(delta);
-    this.skillSystem.update(delta);
+    if (!this.mobility.isStunned) this.skillSystem.update(delta); // caído não ataca
     this.combatSystem.update(delta);
   }
 
@@ -100,6 +109,7 @@ export class GameScene extends Phaser.Scene {
     showExperienceGain(this, x, y, amount);
     if (!result.levelsGained) return;
     this.player.stats.setLevel(result.level);
+    this.mobility.setLevel(result.level);
     showLevelUp(this, this.player);
     this.events.emit('level-up', result.level);
   }

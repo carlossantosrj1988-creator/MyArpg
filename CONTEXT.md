@@ -529,6 +529,15 @@ Manter decisões anteriores válidas, sem apagar informação só para encurtar.
 - Limitação atual: o jogo ainda não possui experiência/subida de nível; o personagem permanece no nível 1. A execução física do rolamento/teletransporte/corrida, a tela de escolha interativa e a integração da queda com física/animação ainda precisam ser conectadas ao controlador de movimento. A conversão de metro para pixels também precisa ser definida antes de executar o rolamento. Portanto, esta etapa implementa a fundação e o botão bloqueado, não as três ações físicas completas.
 
 
+### Atualização: movimentos funcionando (30/12/2026)
+
+- Os três movimentos estão ligados ao jogo. Números em `src/config/mobility.js`.
+- Rolamento: "1 metro" virou 108 px (3 corpos) em 0,3 s, sem receber dano durante a rolagem inteira (o 1 frame original era curto demais). Passa pelos monstros; paredes bloqueiam.
+- Teletransporte: até 240 px. Procura o ponto livre mais distante, atravessa paredes, e sem destino não gasta a recarga. A distância é valor de teste.
+- Corrida: 2x. Apanhar correndo derruba por 3 s: não anda nem ataca, mas ainda usa poção.
+- A escolha pausa o jogo (`src/ui/MobilityPanel.js`). Tocar no cartão seleciona; o botão de baixo confirma.
+- Testes em `tests/mobility.test.js`.
+
 ## 13. Referência visual da árvore de passivas (29/12/2026)
 
 - Criado `PASSIVE_TREE_REFERENCE.md` como página de consulta contínua para a árvore de passivas.
