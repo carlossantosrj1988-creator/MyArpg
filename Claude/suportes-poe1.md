@@ -81,7 +81,7 @@ Números de nível 1.
 
 | Nº | Suporte | Tags | O que faz | Virou |
 |---|---|---|---|---|
-| 1 | Added Cold Damage | Gelo | Soma um valor fixo de dano de gelo ao golpe. | |
+| 1 | Added Cold Damage | Gelo | Soma 4 a 6 de dano de gelo ao golpe. | |
 | 2 | Advanced Traps | Armadilha | Armadilhas recarregam 50% mais rápido e são jogadas 15% mais rápido. | |
 | 3 | Arrow Nova | Arco, Ataque, Projétil | A flecha sobe e, onde cai, solta 4 flechas a mais em círculo, com 30% menos dano. Só arco. | |
 | 4 | Barrage Support | Arco, Ataque, Projétil | Os projéteis saem em rajada, um atrás do outro, com mais 4 e 50% menos dano. Arco e varinha. | |
