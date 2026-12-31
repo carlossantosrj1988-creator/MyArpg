@@ -61,7 +61,7 @@ Pedido do Carlos (0.20): ver as suportes do PoE 1 **uma por uma**, começando pe
 | 36 | Stun | nenhuma | Inimigos são atordoados 30% mais fácil. | **Descartada**: sem atordoamento no jogo por enquanto (Carlos) |
 | 37 | Trauma | Físico, Corpo a corpo, Ataque, Golpe direto, Duração | Cada golpe acumula Trauma: mais dano físico por pilha, mas você também se machuca. Só machado, maça e cajado. | **Suporte**, sem mudar número, para **espadas**. Descrição: *Cada golpe dá uma pilha de Trauma por 5 segundos. Cada pilha soma 2 a 3 de dano físico e faz você se machucar ao golpear* |
 | 38 | Urgent Orders | Grito | Gritos de guerra 50% mais rápidos. | **Descartada**: depende de grito de guerra. Rever se um dia houver gritos |
-| 39 | Volatility | Ataque | O dano mínimo cai 50% e o máximo sobe 30%: tudo ou nada. | |
+| 39 | Volatility | Ataque | O dano mínimo cai 50% e o máximo sobe 30%: tudo ou nada. | **Passiva**, sem mudar número. Descrição: *Ataques têm 50% menos dano mínimo e 30% mais dano máximo* |
 | 40 | Bonespire | Excepcional, Grito, Ataque, Área, Físico, Gatilho, Corpo a corpo | O grito levanta espinhos de osso em volta. Acertar neles com uma pancada no chão faz explodir e sangrar. | **Descartada**: depende de grito de guerra. Rever se um dia houver gritos |
 | 41 | Crystalfall | Excepcional, Ataque, Pancada no chão, Área, Corpo a corpo | A pancada no chão faz um cristal gigante cair em cima do alvo. | |
 | 42 | Fissure | Excepcional, Ataque, Área, Corpo a corpo, Pancada no chão, Fogo, Gatilho | A pancada no chão abre várias fissuras que correm para fora causando dano. Só machado, maça e cajado. | |
