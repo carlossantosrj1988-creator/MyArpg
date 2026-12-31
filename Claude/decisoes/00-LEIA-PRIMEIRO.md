@@ -19,6 +19,7 @@ Registro da conversa entre o Carlos e o Claude em 30/12/2026.
 5. `05-drops-itens-e-moedas.md`: sorteio, equipamentos e currency
 6. `06-pendencias-e-ideias.md`: o que falta decidir e o que fica para depois
 7. `07-historia.md`: a história (**contém o segredo do jogo**)
+8. `08-numeros-e-armas.md`: base e extremo de cada recurso, conta do DPS e lista de armas
 
 ## O que mudou em relação aos textos antigos
 
@@ -39,6 +40,8 @@ Registro da conversa entre o Carlos e o Claude em 30/12/2026.
 **Mostrado ao Carlos. Conversar com ele antes de aplicar qualquer etapa.**
 
 Regra: uma etapa por vez. O Claude faz, o Carlos testa no celular, e só com o ok dele vem a próxima. Nada do que já funciona é refeito.
+
+**Ordem atual, combinada com o Carlos:** depois da etapa 1, vêm os itens, em seguida a etapa 3 (defesas) e só então a etapa 2 (modo Fase), feita junto com a história.
 
 | # | Etapa | Resultado |
 |---|---|---|
