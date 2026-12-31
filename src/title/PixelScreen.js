@@ -26,7 +26,11 @@ export class PixelScreen {
     this.canvas = document.createElement('canvas');
     this.root.appendChild(this.canvas);
     this.context = this.canvas.getContext('2d');
+    this.root.addEventListener('pointerdown', (event) => { this.downAt = event.clientX; });
     this.root.addEventListener('pointerup', (event) => {
+      // Arrastar para o lado, nas telas que têm swipe(sentido)
+      const drag = event.clientX - (this.downAt ?? event.clientX);
+      if (this.swipe && Math.abs(drag) > 40) { this.swipe(drag < 0 ? 1 : -1); return; }
       const box = this.canvas.getBoundingClientRect();
       this.touch((event.clientX - box.left) / this.pixel, (event.clientY - box.top) / this.pixel);
     });

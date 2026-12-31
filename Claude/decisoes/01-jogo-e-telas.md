@@ -46,7 +46,11 @@
    - O baú guarda equipamentos. **[PENDENTE]** Se moedas e pedras também vão para o baú, porque quem morre perde o que carregava.
    - No código: `src/scenes/CampScene.js`, `src/title/CampScreen.js`, `src/title/TrainingScreen.js`, `src/systems/DamageMeter.js`, `src/systems/StashSystem.js`.
 5. **Escolha da fase:** modo, fase, dificuldade e pedra (ver parte 3).
-   - **[TESTE]** Tela pronta: 40 fases, Normal e Difícil, 1 a 3 abertas. TEMPO, CHEFE e INFINITO aparecem fechados. O botão TESTE abre todas. Todas as fases ainda usam a mesma arena; só muda o nível dos monstros.
+   - **[DECIDIDO]** Nada de grade de números. Cada fase é uma **imagem viva grande**, como na tela inicial, com a descrição do lugar e a mensagenzinha da história. Escolhe passando uma por uma, como no Need for Speed.
+   - **[DECIDIDO]** Sobrevivência usa a mesma tela. Chefe também, mostrando o cenário dele **com o chefe lá dentro**. Chefes não têm fase nem tier fixos; a dificuldade dos Ubers fica para depois.
+   - **[DECIDIDO]** O Infinito não tem escolha por imagem: entra direto no jogo, num mapa infinito como o do PoE (Delve), com caminhos de labirinto, e a pessoa escolhe a direção lá dentro.
+   - **[TESTE]** Lugares, nomes e textos do Claude: 1 Vale dos Túmulos, 2 Fortaleza do Ocaso, 3 Mata Queimada; chefe 1, O Coveiro. Os que ainda não existem mostram névoa. Setas, arrastar o dedo ou a régua embaixo trocam de lugar.
+   - Abertas: fases 1 a 3 (o botão TESTE abre todas). Só o modo FASE entra, e ainda na arena, mudando o nível. TEMPO, CHEFE e INFINITO dizem EM BREVE.
    - **[DECIDIDO]** Os queijinhos são uma piada nossa para os **níveis altos**, e não para o começo. **[TESTE]** Por isso a Vila de Orvalho foi da fase 1 para a 21, onde a história começa a ficar cômica. No código: `src/title/StageScreen.js` e `src/config/stages.js`.
    - **[DECIDIDO]** Seleção de personagem também séria: saíram os queijos e a vila; entraram o castelo e uns espectros de armadura **[TESTE]**.
 6. **Partida**, e volta para a base com o que conseguiu.

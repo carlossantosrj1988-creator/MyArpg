@@ -271,3 +271,5 @@ Testado em navegador com toque simulado (dano, morte, três reinícios, joystick
 - Seleção de personagem sem queijos: castelo e espectros. Orvalho foi para a fase 21 e a frase do Errante ficou séria.
 
 - `sw.js`: o navegador agora confere se cada arquivo mudou, porque o Carlos via a versão antiga por até 10 minutos.
+
+- Escolha de fase refeita: imagem viva, um lugar por vez, nos modos FASE, TEMPO e CHEFE. Cenários novos em `planes.js`: mata queimada e cripta com o Coveiro. Para criar um lugar: a cena em `buildStages` e o texto em `src/config/stages.js`.
