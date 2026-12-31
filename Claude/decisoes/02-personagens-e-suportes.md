@@ -60,3 +60,8 @@ Regra antiga que continua: no nível 10 o personagem escolhe uma para sempre (ro
 - Conta: levar uma habilidade do 1 ao 10 custa 9 pontos. Com 20, dá para ter duas no 10 e sobram 2. Todas no 10 custariam 45.
 - Existe o afixo "+ nível de habilidades corpo a corpo" na espada (`10-afixos.md`).
 - **[PENDENTE]** O nível dado por item passa do 10? O que cada nível aumenta?
+- O Carlos espera que a build normal use uma habilidade principal e gaste o resto dos pontos em **auras**.
+
+## Auras
+
+- **[PENDENTE]** O Carlos ainda está pensando. O que ele já quer: auras **mais livres** que as habilidades, e que também subam de nível.
