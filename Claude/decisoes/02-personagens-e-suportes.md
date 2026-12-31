@@ -150,6 +150,10 @@ Conversada em 31/12/2026. Base: Divine Shield do **PoE 1**. Nome provisório do 
 - **[DECIDIDO]** O preço: o Escudo de Vida **não se recupera acima do valor da Defesa** (200 de Defesa, 200 de Escudo). Obriga a investir em Defesa junto.
 - Conta: golpe de 100 com 20% de Defesa segura 20, e dá 0,6 por segundo; 5 golpes dão 3 por segundo, 12 no total.
 - **[TESTE]** O número de 3%: ver jogando se precisa subir.
+- Referência do Carlos: a build de **Boneshatter** do PoE 1, que se bate para acumular pilhas de regeneração.
+  - Então o dano que o próprio personagem se causa precisa contar como golpe, passar pela Defesa e criar pilha (entendimento do Claude).
+  - A proteção de 0,8 s depois de levar dano limita a umas 5 pilhas. Já está decidido que ela sai (`04-monstros.md`).
+  - Bater mais rápido aumenta as pilhas e o dano recebido na mesma proporção. Quem decide se a build se sustenta é a mitigação e o número da Keystone: conferir quando existir uma habilidade dessas.
 - **[PENDENTE]** Lugar na árvore: o Carlos vai dizer.
 
 ## Keystone Bateria Arcana
