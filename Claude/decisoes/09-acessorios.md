@@ -15,7 +15,7 @@ Lista proposta pelo Claude com base no PoE 1 e revisada pelo Carlos. **[DECIDIDO
 | Amuleto de Âmbar | Amber | 6 | +9 a 13 de FOR |
 | Amuleto de Jade | Jade | 6 | +9 a 13 de DES |
 | Amuleto de Lápis | Lapis | 6 | +9 a 13 de INT |
-| Amuleto de Coral | Coral | 1 | +0,5 a 1 de regeneração de Vida |
+| Amuleto de Coral | Coral | 1 | +1 a 3 de regeneração de Vida, com uma casa decimal (ex.: 2,4) **[DECIDIDO]** |
 | Amuleto de Madrepérola | Paua | 1 | +20 a 30% de regeneração de Mana |
 | Amuleto de Ouro | Gold | 51 | +8 a 12% de raridade |
 | Amuleto de Citrino | Citrine | 31 | +7 a 9 de FOR e DES |
