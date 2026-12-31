@@ -182,3 +182,12 @@ Testado em navegador com toque simulado (dano, morte, três reinícios, joystick
 - `phaseStones.js` passou a usar T1 a T20 com a regra 70/30; a tabela antiga, de 6 tiers, saiu.
 - Próximo: gerador de itens; depois, a tela Itens.
 
+## 31/12/2026: gerador de itens (parte 1)
+
+- `src/items/generateItem.js`: recebe nível e tipo do monstro e % de raridade, e devolve o item completo. `force` fixa base, cor ou nível, para testes e para o botão que dá itens.
+- `src/items/itemStats.js`: valores finais da peça (dano, velocidade, crítico, defesa, bloqueio, Aura), quais mudaram (azul no cartão) e o texto de cada afixo.
+- `tests/item-generator.test.js`: mais de 400 mil itens sorteados com semente fixa; chances conferem com as combinadas.
+- **[TESTE]** Nível para usar: o maior entre o da base e 80% do ilv do melhor afixo (T1 pede 56).
+- Único ainda não existe: a promoção para em Raro.
+- Ainda não ligado ao jogo. Próximo: tela Itens com 10 espaços, mochila e botão de teste.
+
