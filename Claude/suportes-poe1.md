@@ -67,7 +67,7 @@ Pedido do Carlos (0.20): ver as suportes do PoE 1 **uma por uma**, começando pe
 | 42 | Fissure | Excepcional, Ataque, Área, Corpo a corpo, Pancada no chão, Fogo, Gatilho | A pancada no chão abre várias fissuras que correm para fora causando dano. Só machado, maça e cajado. | **Suporte**, original. Descrição: *A pancada no chão abre 3 rachaduras que correm para fora causando dano. 60% do dano físico delas vira fogo*. Cada uma dá 3,4 vezes o dano da arma, uma vez a cada 0,5 s. Para **espadas**, já que não temos maça nem machado **[TESTE]** |
 | 43 | Greater Ancestral Call | Excepcional, Corpo a corpo, Ataque, Golpe direto | O golpe acerta 3 alvos a mais, buscando mais longe. | **Descartada** |
 | 44 | Overheat | Excepcional, Corpo a corpo, Ataque | Gasta a Fortificação para deixar queimadura, sangramento e outros efeitos mais fortes. | **Descartada**: dependia da Fortificação (Fortify), que ficou fora |
-| 45 | Pyre | Excepcional, Corpo a corpo, Ataque, Fogo, Área, Gatilho | Acertar quem está queimando tem 50% de chance de levantar pilares de chama, que cobrem de cinzas. | |
+| 45 | Pyre | Excepcional, Corpo a corpo, Ataque, Fogo, Área, Gatilho | Acertar quem está queimando tem 50% de chance de levantar pilares de chama, que cobrem de cinzas. | **Descartada** |
 | 46 | Void Shockwave | Excepcional, Corpo a corpo, Ataque, Área | Onda de choque em que alguns dos atingidos soltam outra onda. Aceita machado também. | |
 
 Da 40 em diante são as **excepcionais**, raras no PoE. A 13 (Empower) também é.
