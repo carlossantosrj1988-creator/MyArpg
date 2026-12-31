@@ -7,7 +7,7 @@ Item raro tem até 2 prefixos e 2 sufixos (`05-drops-itens-e-moedas.md`). Primei
 - **[DECIDIDO]** Não existe leech (roubo de vida em % do dano). No lugar dele há **Vida ao acertar** e **Mana ao acertar**, com valor fixo. São afixos **raros**.
 - **[DECIDIDO]** Não há afixo de poção (`09-acessorios.md`).
 - **[DECIDIDO]** Existe afixo de + Aura fixo em itens. **[PENDENTE]** em quais.
-- **[DECIDIDO]** + dano crítico flat como afixo está só na **faca**. Nas outras armas fica só nos implícitos.
+- **[DECIDIDO]** + dano crítico flat como afixo está na **faca** e no **cajado**. Nas outras armas fica só nos implícitos.
 
 ## Espada
 
@@ -33,7 +33,7 @@ O Carlos tirou FOR e DES da espada.
 
 - **Faca [DECIDIDO]:** igual à espada, mas **sem** nível de habilidades corpo a corpo e **com + dano crítico** flat no sufixo. **[PENDENTE]** valor, tiers e raridade: o Carlos ainda não definiu.
 - **Pistola e rifle:** igual à espada, trocando "nível de habilidades corpo a corpo" por **nível de habilidades de projétil**, e com **% de velocidade de projétil** como sufixo a mais. **[DECIDIDO]** Também têm **projétil adicional**, muito raro: a pistola dá **+1**, e o rifle dá **+1 até +2**, porque a pistola pode vir uma em cada mão.
-- **Varinha [DECIDIDO]:** sem Aura, porque ela pode ser usada junto com o cetro. O **cajado** ainda está **[PENDENTE]**; a proposta é a mesma lista, com valores maiores.
+- **Varinha [DECIDIDO]:** sem Aura, porque ela pode ser usada junto com o cetro.
 
 | Prefixos | Sufixos |
 |---|---|
@@ -67,3 +67,17 @@ O Carlos tirou FOR e DES da espada.
 | + nível de magias de gelo | +4 |
 | + nível de magias de raio | +4 |
 | + nível de magias de caos | +4 |
+
+## Cajado
+
+**[DECIDIDO]** Quase igual à varinha, com estas diferenças: tem **Aura** no prefixo, **não** tem chance de crítico e tem **+ dano crítico** flat no sufixo.
+
+| Prefixos | Sufixos |
+|---|---|
+| % de dano de magia | % de velocidade de conjuração |
+| + dano físico, fogo, gelo, raio ou caos em magias (5 afixos) | + dano crítico |
+| + Mana | % de regeneração de Mana |
+| + Aura | Mana ao matar |
+| + nível de todas as magias, até **+4** | + nível de um tipo de magia (físico, fogo, gelo, raio ou caos), até **+5** |
+
+- Como um é prefixo e o outro é sufixo, os dois podem vir juntos: até **+9** em um tipo de magia, só no cajado.
