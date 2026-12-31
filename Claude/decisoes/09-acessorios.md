@@ -48,14 +48,14 @@ Lista proposta pelo Claude com base no PoE 1 e revisada pelo Carlos. **[DECIDIDO
 
 ## Cintos
 
-**[DECIDIDO]** Cinco cintos. O Carlos tirou Cristal, Tático, Pesado e Faixa Rústica. Os valores são **[TESTE]**.
+**[DECIDIDO]** Cinco cintos. O Carlos tirou Cristal, Tático, Pesado e Faixa Rústica. Níveis e valores revisados pelo Carlos.
 
 | Cinto | No PoE | Nível | Implícito |
 |---|---|---:|---|
 | Cinto de Couro | Leather | 1 | +8 a 12 de Vida |
 | Cinto de Corrente | Chain | 1 | +6 a 10 de Escudo |
-| Cinto de Utilidades | Utility | 31 | +15 a 25% de efeito das poções (seringas) |
-| Cinto de Vanguarda | Vanguard | 51 | +8 a 12 de Defesa e de Evasão |
+| Cinto de Utilidades | Utility | 31 | +15 a 20% de efeito das poções (seringas) |
+| Cinto de Vanguarda | Vanguard | 31 | +8 a 12 de Defesa e de Evasão |
 | Cinto de Ouro | novo | 51 | +8 a 12% de raridade |
 
 O cinto de efeito de poção foi pedido pelo Carlos. **[DECIDIDO]** Entre os equipamentos, efeito de poção só existe nesse implícito: não há afixo de poção. Fora ele, poção só melhora pela árvore. O efeito multiplica a recuperação: 10% por segundo com +20% vira 12%.
