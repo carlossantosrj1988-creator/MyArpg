@@ -31,7 +31,7 @@ O Carlos tirou FOR e DES da espada.
 
 **[TESTE]** Proposta do Claude, a partir da espada.
 
-- **Faca [DECIDIDO]:** igual à espada, mas **sem** nível de habilidades corpo a corpo e **com + dano crítico** flat no sufixo. O valor segue a regra de crítico do Carlos: bônus de **+1** (x2 vira x3), nunca em %. **[TESTE]** Faca: +1. Cajado: +1, ou +2 no T1, por ser de 2 mãos.
+- **Faca [DECIDIDO]:** igual à espada, mas **sem** nível de habilidades corpo a corpo e **com + dano crítico** flat no sufixo. O valor segue a regra de crítico do Carlos: bônus de **+1** (x2 vira x3), nunca em %. Valores na tabela de dano crítico, no fim deste arquivo.
 - **Pistola e rifle:** igual à espada, trocando "nível de habilidades corpo a corpo" por **nível de habilidades de projétil**, e com **% de velocidade de projétil** como sufixo a mais. **[DECIDIDO]** Também têm **projétil adicional**, muito raro: a pistola dá **+1**, e o rifle dá **+1 até +2**, porque a pistola pode vir uma em cada mão.
 - **Varinha [DECIDIDO]:** sem Aura, porque ela pode ser usada junto com o cetro.
 
@@ -222,3 +222,15 @@ O sorteio tem dois passos: primeiro **qual afixo**, pelo peso dele, e depois **q
 - Anel e luvas: uns 40% do + dano da arma.
 - Conferência: Sabre de Plasma puro = 44,8 de DPS. Com + físico, % físico e velocidade T1 perfeitos = uns 141 (3,1 vezes), antes de árvore e suportes.
 - **[DECIDIDO]** O jogo é frenético: a velocidade fica alta. Se o DPS passar do ponto, reduzimos o **dano**, e não a velocidade.
+
+### Dano crítico (sufixo da faca e do cajado)
+
+Valores **[DECIDIDO]** pelo Carlos. Os níveis são **[TESTE]**.
+
+| Arma | T4 (ilv 11) | T3 (ilv 31) | T2 (ilv 51) | T1 (ilv 71) |
+|---|---:|---:|---:|---:|
+| Faca | — | +1 | +2 | +3 |
+| Cajado | +2 | +3 | +4 | +5 |
+
+- Soma no x2 inicial. Duas facas com +3 = x8. Cajado com +5 = x7, ou x9 no do Druida (+2 no implícito).
+- Com 15% de chance: x7 = +90% de dano médio, x8 = +105%, x9 = +120%.
