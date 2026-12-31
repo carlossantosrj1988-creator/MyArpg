@@ -228,3 +228,12 @@ Testado em navegador com toque simulado (dano, morte, três reinícios, joystick
 - Moedas ainda não podem ser usadas: é a próxima etapa.
 - `tests/drops.test.js`. Testado no Chrome, nas duas posições, sem erros.
 
+## 31/12/2026: usar as moedas
+
+- `src/items/crafting.js`: as 11 moedas de equipamento. Na tela Itens: tocar num item, MOEDAS, escolher e USAR. Precisa estar identificado.
+- Desfazer é usada na árvore: remover um ponto ou trocar a escolha dele custa 1. O ZERAR grátis ficou só como teste.
+- **[TESTE]** Vírus no item, 1/4 cada: nada; vira Raro com tudo novo; ganha um implícito tirado dos afixos daquele item; números entre 80% e 120%, podendo passar do limite. Depois trava.
+- Ainda falta o Vírus em habilidade e aura, que não existem no jogo.
+- TESTE: "+5 de tudo" dá 5 itens e 5 de cada moeda. O drop de teste começa em x50, porque com x10 o Carlos não viu nada cair.
+- `tests/crafting.test.js`. Testado no Chrome, nas duas posições, sem erros.
+

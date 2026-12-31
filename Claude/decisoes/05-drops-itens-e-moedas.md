@@ -222,4 +222,5 @@ Vai ter mais moedas depois: com peso, a chance das outras cai sozinha.
 
 - Os pesos 100, 55,5, 34,3 e 18,1 são do Carlos. Os outros são **[TESTE]**.
 - Nível do monstro em que começa a cair **[TESTE]**: Faísca 1, Reinício 5, Módulo Extra 10, Desfazer 10, Formatação 15, Sobrecarga 20, Curto-Circuito 30, Upgrade 40, Vírus 50, Núcleo Puro 60, Apagador 65, Calibrador 70. As % da tabela valem com todas liberadas.
+- **[TESTE]** Resultados do Vírus num item, 25% cada: nada muda; vira Raro com afixos novos; ganha um bônus extra como implícito; os números vão de 80% a 120% e podem passar do limite. Em todos, o item trava para sempre.
 - **Continue** é uma moeda especial, à parte.

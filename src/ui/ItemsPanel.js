@@ -1,5 +1,7 @@
 import { EQUIPMENT_SLOTS, ITEM_TYPE_NAMES, ATTRIBUTE_NAMES } from '../config/items/slots.js';
 import { generateItem, getItemBase } from '../items/generateItem.js';
+import { canCraft, craft, isCraftingCurrency } from '../items/crafting.js';
+import { CURRENCY_TYPES } from '../config/currency.js';
 import { getItemName, getLocalStats, describeMod, formatNumber, RARITY_NAMES } from '../items/itemStats.js';
 import { describeDrop } from '../systems/CurrencySystem.js';
 import { itemIcon, slotIcon, heroArt, currencyIcon } from './itemArt.js';
@@ -43,6 +45,7 @@ export class ItemsPanel {
     this.visible = false;
     this.selected = null;
     this.message = '';
+    this.crafting = null; // id da moeda escolhida, ou '' com a bancada aberta e nada escolhido
     this.testLevel = 0;
 
     this.root = document.createElement('div');
@@ -88,6 +91,9 @@ export class ItemsPanel {
     if (action === 'identify') item.identified = true;
     if (action === 'equip') this.report(this.equipment.equip(item, slot));
     if (action === 'unequip') this.report(this.equipment.unequip(this.equipment.getSlotOf(item)));
+    if (action === 'craft') this.crafting = this.crafting === null ? '' : null;
+    if (action === 'coin') this.crafting = slot;
+    if (action === 'use') this.useCoin(item);
     if (action === 'discard') {
       if (wasConfirming) { this.inventory.remove(item); this.select(null); } else this.confirming = true;
     }
@@ -101,6 +107,7 @@ export class ItemsPanel {
   // Tocar de novo no mesmo item fecha a descrição.
   select(item) {
     this.selected = item === this.selected ? null : item ?? null;
+    if (!this.selected) this.crafting = null;
     this.stage.scrollTop = 0;
   }
 
@@ -109,7 +116,17 @@ export class ItemsPanel {
   // Só para teste: vale para os itens dados e para os monstros da arena.
   getTestLevel() { return TEST_LEVELS[this.testLevel]; }
 
+  useCoin(item) {
+    const coin = { kind: 'currency', id: this.crafting };
+    if (!this.game.currency.get(coin) || !canCraft(item, coin.id)) return;
+    this.game.currency.spend(coin);
+    this.message = craft(item, coin.id);
+    this.flash = true;
+    this.equipment.refresh(); // o item pode estar vestido
+  }
+
   give(amount) {
+    for (const { id } of CURRENCY_TYPES) this.game.currency.add({ kind: 'currency', id }, amount);
     for (let i = 0; i < amount; i++) {
       const item = generateItem({ monsterLevel: this.getTestLevel(), monsterCategory: 'rare' });
       if (!this.inventory.add(item)) { this.message = 'Mochila cheia.'; break; }
@@ -148,7 +165,7 @@ export class ItemsPanel {
       <button type="button" class="it-back" data-do="back" aria-label="Voltar ao personagem">‹</button>
       <div class="it-big">${currencyIcon(entry)}</div><h4>${name}</h4>
       <p class="type">Você tem ${entry.amount}</p><p class="what">${description}.</p>
-      ${entry.kind === 'currency' ? '<p class="type">Usar moeda é a próxima etapa.</p>' : ''}</article>`;
+      ${entry.kind === 'currency' ? `<p class="type">${isCraftingCurrency(entry.id) ? 'Para usar: toque num item e depois em MOEDAS.' : 'Usada na árvore de passivas, ao remover ou trocar um ponto.'}</p>` : ''}</article>`;
   }
 
   buildGear() {
@@ -172,7 +189,7 @@ export class ItemsPanel {
       <div class="it-actions test"><small>TESTE</small>
         <button type="button" data-do="level">Arena nv ${this.getTestLevel()}</button>
         <button type="button" data-do="drops">Drop x${this.game.dropMultiplier}</button>
-        <button type="button" data-do="give" data-index="5">+5 itens</button>
+        <button type="button" data-do="give" data-index="5">+5 de tudo</button>
       </div>`;
   }
 
@@ -189,38 +206,65 @@ export class ItemsPanel {
     const mods = !item.identified ? '<p class="unknown">Não identificado</p>'
       : affixes.length ? `<ul class="mods">${affixes.map((affix) => `<li><small>T${affix.tier}</small>${describeMod(affix)}</li>`).join('')}</ul>` : '';
 
-    let actions = `<button type="button" data-do="unequip">TIRAR</button>`;
+    const bench = item.identified ? '<button type="button" data-do="craft">MOEDAS</button>' : '';
+    let actions = `<button type="button" data-do="unequip">TIRAR</button>${bench}`;
     if (!slot) {
       const slots = this.equipment.getSlotsFor(item);
       const equip = item.identified
         ? slots.map((id) => `<button type="button" class="main" data-do="equip" data-slot="${id}" ${missing.length ? 'disabled' : ''}>` +
           `${slots.length > 1 ? SLOT_NAMES[id].toUpperCase() : 'EQUIPAR'}</button>`).join('')
         : '<button type="button" class="main" data-do="identify">IDENTIFICAR</button>';
-      actions = `${equip}<button type="button" class="danger" data-do="discard">${this.confirming ? 'CONFIRMA?' : 'JOGAR FORA'}</button>`;
+      actions = `${equip}${bench}<button type="button" class="danger" data-do="discard">${this.confirming ? 'CONFIRMA?' : 'JOGAR FORA'}</button>`;
     }
-    return `<article class="it-card ${item.rarity}">
+    if (this.crafting !== null) actions = this.buildBench(item);
+    const flash = this.flash ? 'flash' : '';
+    this.flash = false;
+    return `<article class="it-card ${item.rarity} ${item.corrupted ? 'corrupted' : ''} ${flash}">
         <button type="button" class="it-back" data-do="back" aria-label="Voltar ao personagem">‹</button>
         <h4>${getItemName(item)}</h4>
         <p class="type">${ITEM_TYPE_NAMES[base.item]}${hands} · ${RARITY_NAMES[item.rarity]} · nível do item ${item.itemLevel}</p>
         <ul class="stats">${statLines(item)}</ul>
-        ${item.implicits.length ? `<ul class="implicits">${item.implicits.map((mod) => `<li>${describeMod(mod)}</li>`).join('')}</ul>` : ''}
+        ${item.implicits.length ? `<ul class="implicits">${item.implicits.map((mod) => `<li class="${mod.virus ? 'virus' : ''}">${describeMod(mod)}</li>`).join('')}</ul>` : ''}
         ${mods}
+        ${item.corrupted ? '<p class="infected">INFECTADO: não aceita mais moedas</p>' : ''}
         ${sleeping ? '<p class="unknown">Sem o requisito: não está valendo</p>' : ''}
         <p class="need">Requer ${need.map(([text, met]) => `<b class="${met ? '' : 'miss'}">${text}</b>`).join(', ')}</p>
       </article>
-      <div class="it-actions">${actions}</div>`;
+      <div class="it-actions ${this.crafting !== null ? 'bench' : ''}">${actions}</div>`;
+  }
+
+  // Bancada: moedas embaixo do item; escolhe uma, lê o que faz e usa quantas vezes quiser
+  buildBench(item) {
+    const { currency } = this.game;
+    const amount = (id) => currency.get({ kind: 'currency', id });
+    const coins = CURRENCY_TYPES.filter(({ id }) => isCraftingCurrency(id));
+    const chosen = coins.find(({ id }) => id === this.crafting);
+    const usable = chosen && amount(chosen.id) > 0 && canCraft(item, chosen.id);
+    const hint = !chosen ? 'Escolha uma moeda' : `<b>${chosen.name}</b> ${chosen.description}`;
+    return `<div class="it-coins">${coins.map(({ id, name }) =>
+      `<button type="button" class="${id === this.crafting ? 'on' : ''} ${amount(id) && canCraft(item, id) ? '' : 'off'}" data-do="coin" data-slot="${id}" aria-label="${name}">` +
+      `${currencyIcon({ kind: 'currency', id })}<b>${amount(id)}</b></button>`).join('')}</div>
+      <p class="it-hint">${hint}</p>
+      <button type="button" data-do="craft">VOLTAR</button>
+      <button type="button" class="main ${this.crafting === 'virus' ? 'risk' : ''}" data-do="use" ${usable ? '' : 'disabled'}>USAR</button>`;
   }
 
   render() {
     const { items, capacity } = this.inventory;
+    this.root.classList.toggle('crafting', this.crafting !== null);
     this.count.textContent = `${items.length}/${capacity}`;
     this.note.textContent = this.message;
     for (const tab of this.tabs) tab.classList.toggle('on', tab.dataset.slot === this.tab);
     this.bag.classList.toggle('coins', this.tab === 'currency');
     this.bag.innerHTML = this.tab === 'currency' ? this.buildCurrency() : this.buildBag();
     this.gear.innerHTML = this.buildGear();
+    const scrolled = [this.stage.querySelector('.it-coins')?.scrollLeft ?? 0, this.stage.querySelector('.it-card')?.scrollTop ?? 0];
     this.stage.innerHTML = !this.selected ? this.buildHero()
       : this.selected.kind ? this.buildCoinCard(this.selected) : this.buildCard(this.selected);
+    if (this.crafting !== null) {
+      this.stage.querySelector('.it-coins').scrollLeft = scrolled[0];
+      this.stage.querySelector('.it-card').scrollTop = scrolled[1];
+    }
     for (const { id } of EQUIPMENT_SLOTS) {
       const item = this.equipment.slots[id];
       if (item) this.stage.querySelector(`[data-part=${id}]`)?.classList.add('worn', item.rarity);
@@ -231,6 +275,7 @@ export class ItemsPanel {
     this.visible = true;
     this.root.hidden = false;
     this.selected = null;
+    this.crafting = null;
     this.message = '';
     this.confirming = false;
     this.equipment.refresh();

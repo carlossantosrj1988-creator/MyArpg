@@ -72,7 +72,7 @@ export class GameScene extends Phaser.Scene {
     this.equipment = new EquipmentSystem({ inventory: this.inventory, stats: this.player.stats });
     this.currency = new CurrencySystem(this);
     this.dropGenerator = new DropGenerator(this);
-    this.dropMultiplier = 10; // teste: na regra real o comum quase não solta
+    this.dropMultiplier = 50; // teste: na regra real o comum quase não solta
     this.ground = new GroundItemSystem(this, this.player, walls, (drop) => this.collect(drop));
     const weapon = generateItem({ monsterLevel: 1, force: { baseId: STARTER_WEAPON, rarity: 'normal' } });
     this.inventory.add(weapon);

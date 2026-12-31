@@ -14,6 +14,7 @@ const TYPES = {
   maior: { radius: 24, sides: 8, color: '#ffd23f', name: 'Passiva média' }
 };
 const REGIONS = [['INT', '#4d8dff'], ['DES + INT', '#28d6bf'], ['DES', '#1fff3c'], ['FOR + DES', '#d8c533'], ['FOR', '#ff4058'], ['FOR + INT', '#d05bd0']];
+const UNDO = { kind: 'currency', id: 'undo' }; // moeda Desfazer: 1 por ponto removido
 const TAP_DISTANCE = 10; // px: acima disso é arrasto
 const MAX_ZOOM = 2.4;
 const MAX_GLIDE = 2.5; // px por ms depois de soltar o dedo
@@ -60,7 +61,7 @@ export class PassiveTreePanel {
         <button type="button" data-do="in" aria-label="Aproximar">+</button>
         <button type="button" data-do="out" aria-label="Afastar">−</button>
         <button type="button" data-do="fit">VER TUDO</button>
-        <button type="button" data-do="reset">ZERAR</button>
+        <button type="button" data-do="reset">ZERAR (TESTE)</button>
       </nav>
       <aside hidden></aside>`;
     const find = (selector) => this.root.querySelector(selector);
@@ -236,11 +237,16 @@ export class PassiveTreePanel {
     if (action === 'fit') { this.open(null); this.centerOn(this.tree.data.lado / 2, this.tree.data.lado / 2, this.fitZoom()); }
     if (action === 'cancel') this.open(null);
     if (action === 'activate') {
-      if (this.tree.isActive(this.focus.id)) this.tree.setChoice(this.focus.id, Number(choice));
-      else this.tree.activatePath(this.focus.id, Number(choice ?? -1), this.freePoints());
+      if (this.tree.isActive(this.focus.id)) {
+        if (Number(choice) === this.tree.active.get(this.focus.id) || !this.currency.spend(UNDO)) return;
+        this.tree.setChoice(this.focus.id, Number(choice));
+      } else this.tree.activatePath(this.focus.id, Number(choice ?? -1), this.freePoints());
       this.changed();
     }
-    if (action === 'remove') { this.tree.remove(this.focus.id); this.changed(); }
+    if (action === 'remove' && this.tree.canRemove(this.focus.id) && this.currency.spend(UNDO)) {
+      this.tree.remove(this.focus.id);
+      this.changed();
+    }
     if (action === 'reset') {
       if (this.resetting) { this.tree.reset(); this.changed(); }
       this.setResetting(!this.resetting);
@@ -250,7 +256,7 @@ export class PassiveTreePanel {
   setResetting(on) {
     clearTimeout(this.resetTimer);
     this.resetting = on;
-    this.resetButton.textContent = on ? 'CONFIRMA?' : 'ZERAR';
+    this.resetButton.textContent = on ? 'CONFIRMA?' : 'ZERAR (TESTE)';
     if (on) this.resetTimer = setTimeout(() => this.setResetting(false), 2500);
   }
 
@@ -276,15 +282,16 @@ export class PassiveTreePanel {
     const missing = cost - this.freePoints();
     const current = active ? this.tree.active.get(node.id) : null;
     const options = node.escolha ?? this.path.map((id) => this.tree.nodes.get(id)).find((step) => step.escolha)?.escolha;
-    const blocked = !active && missing > 0 ? 'disabled' : '';
+    const undo = this.currency.get(UNDO);
+    const blocked = (active ? !undo : missing > 0) ? 'disabled' : '';
 
     const title = TYPES[node.tipo].name ?? (node.escolha ? (active ? describe(this.tree.getAttributes(node.id)) : 'Atributo à escolha') : describe(node.atributos));
     const notes = [];
     if (node.tipo !== 'atributo') notes.push('Bônus ainda não definido.');
     if (!active) notes.push(cost === 1 ? 'Custa 1 ponto.' : `Fica a ${cost} nós daqui: custa ${plural(cost)} e ativa o caminho todo.`);
-    if (blocked) notes.push(`<b class="miss">Falta${missing === 1 ? '' : 'm'} ${plural(missing)}.</b>`);
+    if (blocked && !active) notes.push(`<b class="miss">Falta${missing === 1 ? '' : 'm'} ${plural(missing)}.</b>`);
     else if (!active && options && cost > 1) notes.push('Escolha o atributo dos nós do caminho:');
-    if (active && options) notes.push('Toque em outro para trocar.');
+    if (active) notes.push(`${options ? 'Trocar ou remover' : 'Remover'} custa 1 Desfazer. Você tem ${undo}.`);
 
     let buttons = '';
     if (options) {
@@ -298,7 +305,7 @@ export class PassiveTreePanel {
     }
     if (active) {
       const removable = this.tree.canRemove(node.id);
-      buttons += `<button type="button" class="wide danger" data-do="remove" ${removable ? '' : 'disabled'}>` +
+      buttons += `<button type="button" class="wide danger" data-do="remove" ${removable && undo ? '' : 'disabled'}>` +
         `${removable ? 'REMOVER' : 'REMOVA ANTES OS SEGUINTES'}</button>`;
     }
     return `<button type="button" class="tree-cancel" data-do="cancel" aria-label="Fechar cartão">✕</button>

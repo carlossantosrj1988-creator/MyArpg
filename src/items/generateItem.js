@@ -85,6 +85,15 @@ function rollSlots(rarity, random) {
   return Array.from({ length: count }, () => slots.splice(Math.floor(random() * slots.length), 1)[0]);
 }
 
+// Enche um item sem afixos conforme a cor dele.
+export function fillAffixes(item, base, random) {
+  if (item.rarity === 'normal') return;
+  for (const kind of rollSlots(item.rarity, random)) {
+    const affix = addAffix(item, base, random, [kind]) ?? addAffix(item, base, random);
+    if (affix) item.affixes.push(affix);
+  }
+}
+
 export function getRequiredLevel(base, affixes) {
   return Math.max(base.level, ...affixes.map((affix) => Math.floor(affix.ilv * AFFIX_LEVEL_FACTOR)));
 }
@@ -119,12 +128,7 @@ export function generateItem({ monsterLevel, monsterCategory = 'common', rarityP
     implicits: base.implicits.flatMap((implicit) => rollImplicit(implicit, random)),
     affixes: []
   };
-  if (rarity !== 'normal') {
-    for (const kind of rollSlots(rarity, random)) {
-      const affix = addAffix(item, base, random, [kind]) ?? addAffix(item, base, random);
-      if (affix) item.affixes.push(affix);
-    }
-  }
+  fillAffixes(item, base, random);
   item.requiredLevel = getRequiredLevel(base, item.affixes);
   return item;
 }
