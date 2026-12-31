@@ -64,4 +64,11 @@ Regra antiga que continua: no nível 10 o personagem escolhe uma para sempre (ro
 
 ## Auras
 
-- **[PENDENTE]** O Carlos ainda está pensando. O que ele já quer: auras **mais livres** que as habilidades, e que também subam de nível.
+- **[DECIDIDO]** Têm uma **tela própria**, parecida com a árvore de passivas, com as auras em círculo. São mais livres que as habilidades.
+- **[DECIDIDO]** Liberar uma aura custa 1 ponto. Ela sobe até o nível 10.
+- **[DECIDIDO]** Cada aura tem passivas próprias em volta, a 1 ponto cada. A passiva muda bastante o funcionamento da aura.
+- **[DECIDIDO]** Quanto maior o nível, mais Aura (o recurso) ela custa para ficar ativa.
+- Entendimento do Claude: usa os mesmos pontos das habilidades (20 no nível 100), e liberar já dá o nível 1. Uma aura no 10 custa 10 pontos.
+- **[PENDENTE]** De onde vem a Aura máxima. Hoje, no código, a base é 0 e a Inteligência só dá % (1% a cada 100), então o total fica 0.
+- **[TESTE]** Poder ligar a aura num nível menor que o comprado, para caber na reserva.
+- **[PENDENTE]** Lista de auras e as passivas de cada uma.
