@@ -123,3 +123,11 @@ Testado em navegador com toque simulado (dano, morte, três reinícios, joystick
 
 - Criada a pasta `Claude/decisoes/`, com as decisões do Carlos separadas por assunto, o plano em etapas e as pendências. Aviso no topo do `CONTEXT.md` e do `GDD_SYSTEMS_FOUNDATION.md`.
 - Só texto: nenhum arquivo do jogo mudou.
+
+## Atualização 21: tela de Status refeita (30/12/2026)
+
+- Pedido do Carlos: Status parecido com a árvore de passivas, porque estava ruim de ler.
+- `src/ui/StatusPanel.js` agora é HTML sobre o jogo, dentro de `#game` (funciona em tela cheia). Motivo: o canvas usa a resolução em pixels de CSS e o celular estica, deixando texto pequeno borrado. Estilos no fim de `css/style.css`.
+- Mesmas cores da árvore, letra de 13 a 17 px (antes 11 e 12), rolagem com o dedo e três abas: Resumo, Ofensiva e Defensiva. Todos os dados anteriores continuam.
+- Só visual: nenhuma conta ou regra mudou.
+- Testado no Chrome com toque simulado (800x360 e 360x740): abrir, abas, rolagem, fechar sem ligar habilidades e reiniciar a partida. Falta validar no celular do Carlos.

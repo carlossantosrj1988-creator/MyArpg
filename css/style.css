@@ -7,10 +7,132 @@ html, body {
 }
 
 #game {
+  position: relative;
   width: 100%;
   height: 100vh;
   height: 100dvh;
   touch-action: none;
   user-select: none;
   -webkit-user-select: none;
+}
+
+/* Painel de Status: mesmas cores da árvore de passivas */
+.status-panel {
+  position: absolute;
+  inset: 0;
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  background: #070818;
+  color: #e8ecff;
+  font: 16px/1.35 system-ui, sans-serif;
+}
+.status-panel[hidden] { display: none; }
+.status-panel h2, .status-panel h3, .status-panel p { margin: 0; }
+.status-panel button { font: inherit; font-weight: 700; color: #f1f4ff; cursor: pointer; }
+
+.status-panel header {
+  position: relative;
+  flex: none;
+  padding: 12px calc(12px + env(safe-area-inset-right)) 12px calc(12px + env(safe-area-inset-left));
+  background: #0b0f26;
+  border-bottom: 1px solid rgba(33, 230, 255, .45);
+  text-align: center;
+}
+.status-panel h2 { font-size: 17px; line-height: 40px; letter-spacing: .5px; }
+.st-close {
+  position: absolute;
+  top: 10px;
+  right: calc(12px + env(safe-area-inset-right));
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  font-size: 20px;
+  background: #342039;
+  border: 1px solid rgba(255, 63, 208, .6);
+  border-radius: 6px;
+}
+.st-badges { display: flex; justify-content: center; gap: 8px; margin-top: 10px; }
+.st-badge {
+  flex: 1;
+  max-width: 170px;
+  padding: 6px 4px;
+  background: #151b39;
+  border: 1.5px solid;
+  font-weight: 700;
+  white-space: pre;
+}
+.st-badge.for { color: #ff5a70; border-color: #ff1433; }
+.st-badge.des { color: #4dff65; border-color: #1fff3c; }
+.st-badge.int { color: #76a5ff; border-color: #1466ff; }
+
+.status-panel main {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  touch-action: pan-y;
+  overscroll-behavior: contain;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
+  gap: 12px;
+  align-content: start;
+  padding: 12px calc(12px + env(safe-area-inset-right)) 16px calc(12px + env(safe-area-inset-left));
+}
+.st-card { padding: 12px 14px; background: #0f1430; border: 1px solid rgba(33, 230, 255, .35); }
+.st-card h3 { margin-bottom: 6px; font-size: 14px; letter-spacing: 1px; color: #21e6ff; }
+.st-card p { padding-top: 8px; font-size: 14px; color: #b9c2e8; }
+.st-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+  padding: 7px 0;
+  border-bottom: 1px solid rgba(142, 154, 200, .18);
+}
+.st-row:last-child { border-bottom: 0; }
+.st-row span { color: #cbd3f4; }
+.st-row b { color: #fff; text-align: right; font-variant-numeric: tabular-nums; }
+.st-row small { display: block; font-size: 13px; font-weight: 400; color: #a9b3dd; }
+.st-row.big b { font-size: 26px; line-height: 1.1; color: #ffd23f; }
+.st-row.fire span { color: #ff7a5c; }
+.st-row.cold span { color: #7cc8ff; }
+.st-row.light span { color: #ffe066; }
+.st-row.chaos span { color: #e07bff; }
+.st-bar { padding-bottom: 8px; }
+.st-bar .st-row { padding: 5px 0; border: 0; }
+.st-track { height: 8px; background: #1b2247; }
+.st-track i { display: block; height: 100%; background: currentColor; }
+.st-bar.life { color: #ff3b52; }
+.st-bar.mana { color: #3d84ff; }
+.st-bar.shield { color: #21e6ff; }
+.st-bar.aura { color: #ff3fd0; }
+
+.status-panel footer {
+  flex: none;
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  padding: 8px calc(12px + env(safe-area-inset-right)) calc(8px + env(safe-area-inset-bottom)) calc(12px + env(safe-area-inset-left));
+  background: #0b0f26;
+  border-top: 1px solid rgba(255, 63, 208, .55);
+}
+.status-panel footer button {
+  flex: 1;
+  max-width: 200px;
+  min-height: 44px;
+  padding: 0 4px;
+  font-size: 14px;
+  background: #121638;
+  border: 1.5px solid rgba(33, 230, 255, .6);
+}
+.status-panel footer button.on { color: #070818; background: #21e6ff; border-color: #21e6ff; }
+
+/* Celular deitado: título e atributos na mesma linha para sobrar leitura */
+@media (max-height: 500px) and (min-width: 560px) {
+  .status-panel header { display: flex; align-items: center; gap: 14px; padding-top: 6px; padding-bottom: 6px; }
+  .status-panel h2 { font-size: 15px; white-space: nowrap; }
+  .st-badges { flex: 1; margin: 0 56px 0 0; }
+  .st-close { top: 5px; }
+  .status-panel footer { padding-top: 5px; padding-bottom: calc(5px + env(safe-area-inset-bottom)); }
+  .status-panel footer button { min-height: 40px; }
 }
