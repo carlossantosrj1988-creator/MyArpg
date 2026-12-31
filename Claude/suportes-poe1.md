@@ -32,7 +32,7 @@ Pedido do Carlos (0.20): ver as suportes do PoE 1 **uma por uma**, começando pe
 | 7 | Brutality | Físico | 25% mais dano físico, mas não causa dano elemental nem de caos. | **Passiva** comum, com **20%** (nerf do Carlos). Descrição: *20% mais dano físico. Você não causa dano elemental nem de caos* |
 | 8 | Chance to Bleed | Ataque, Físico | 25% de chance de sangrar e sangramento 10% mais forte. | **Passiva**. Descrição: *Ataques têm 25% de chance de causar sangramento. Seu sangramento dá 10% mais dano*. **Falta criar** o sangramento (dano com o tempo) no jogo |
 | 9 | Controlled Blaze | Fogo, Corpo a corpo, Ataque | 10% de chance de incendiar. Quanto mais você incendeia, mais forte a queimadura e mais fraco o golpe. | **Descartada** |
-| 10 | Corrupting Cry | Área, Físico, Grito, Duração | Gritos de guerra aplicam sangue corrompido, que dá dano com o tempo. O grito custa Vida. | |
+| 10 | Corrupting Cry | Área, Físico, Grito, Duração | Gritos de guerra aplicam sangue corrompido, que dá dano com o tempo. O grito custa Vida. | **Descartada**, mas o **sangue corrompido** vai existir no jogo (Carlos) |
 | 11 | Damage on Full Life | Ataque | 20% mais dano com a Vida cheia. | |
 | 12 | Earthbreaker | Ataque, Corpo a corpo, Pancada no chão, Área, Totem | Um totem ancestral dá a pancada no chão por você. | |
 | 13 | Empower | Excepcional | Sobe o nível da habilidade ligada a ele. No nível 1 ainda não faz nada. | |
@@ -53,16 +53,16 @@ Pedido do Carlos (0.20): ver as suportes do PoE 1 **uma por uma**, começando pe
 | 28 | Melee Physical Damage | Corpo a corpo, Físico, Ataque | 30% mais dano físico corpo a corpo, com 10% menos velocidade de ataque. | |
 | 29 | Melee Splash | Corpo a corpo, Ataque, Golpe direto, Área | O golpe se espalha em volta do alvo, com 40% menos dano nos vizinhos. | |
 | 30 | More Duration | Duração | A habilidade dura 30% mais. | |
-| 31 | Overexertion | Grito, Corpo a corpo, Ataque | Ataques fortalecidos por grito dão 10% mais dano, e mais ainda com vários gritos juntos. | |
+| 31 | Overexertion | Grito, Corpo a corpo, Ataque | Ataques fortalecidos por grito dão 10% mais dano, e mais ainda com vários gritos juntos. | **Descartada**: depende de grito de guerra. Rever se um dia houver gritos |
 | 32 | Pulverise | Área, Corpo a corpo, Ataque | 35% mais dano em área corpo a corpo e área 25% maior, com 15% menos velocidade de ataque. | |
 | 33 | Rage | Corpo a corpo, Ataque | Acertar dá 3 de Fúria. Com 10 ou mais, 10% de velocidade de ataque. | |
 | 34 | Ruthless | Pancada no chão, Corpo a corpo, Ataque, Golpe direto | O terceiro golpe seguido dá 70% mais dano e atordoa por mais tempo. | |
 | 35 | Shockwave | Corpo a corpo, Ataque, Área | Acertar com maça ou cajado solta uma onda de choque em volta. | |
 | 36 | Stun | nenhuma | Inimigos são atordoados 30% mais fácil. | |
 | 37 | Trauma | Físico, Corpo a corpo, Ataque, Golpe direto, Duração | Cada golpe acumula Trauma: mais dano físico por pilha, mas você também se machuca. Só machado, maça e cajado. | |
-| 38 | Urgent Orders | Grito | Gritos de guerra 50% mais rápidos. | |
+| 38 | Urgent Orders | Grito | Gritos de guerra 50% mais rápidos. | **Descartada**: depende de grito de guerra. Rever se um dia houver gritos |
 | 39 | Volatility | Ataque | O dano mínimo cai 50% e o máximo sobe 30%: tudo ou nada. | |
-| 40 | Bonespire | Excepcional, Grito, Ataque, Área, Físico, Gatilho, Corpo a corpo | O grito levanta espinhos de osso em volta. Acertar neles com uma pancada no chão faz explodir e sangrar. | |
+| 40 | Bonespire | Excepcional, Grito, Ataque, Área, Físico, Gatilho, Corpo a corpo | O grito levanta espinhos de osso em volta. Acertar neles com uma pancada no chão faz explodir e sangrar. | **Descartada**: depende de grito de guerra. Rever se um dia houver gritos |
 | 41 | Crystalfall | Excepcional, Ataque, Pancada no chão, Área, Corpo a corpo | A pancada no chão faz um cristal gigante cair em cima do alvo. | |
 | 42 | Fissure | Excepcional, Ataque, Área, Corpo a corpo, Pancada no chão, Fogo, Gatilho | A pancada no chão abre várias fissuras que correm para fora causando dano. Só machado, maça e cajado. | |
 | 43 | Greater Ancestral Call | Excepcional, Corpo a corpo, Ataque, Golpe direto | O golpe acerta 3 alvos a mais, buscando mais longe. | |

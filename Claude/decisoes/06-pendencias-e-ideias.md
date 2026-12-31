@@ -37,3 +37,9 @@ Não inventar resposta para nada desta lista. Perguntar ao Carlos, uma coisa por
 - **Filtro de loot**, como o do PoE 2, porque o fim do jogo vai dropar muita coisa. O Carlos pediu só para deixar registrado. Sugestão: botões (Tudo, Normal, Exigente, Meu filtro), raio de luz e som nos itens bons.
 - Moeda, suporte e pedra puxados sozinhos ao passar perto; equipamento só tocando. Sugestão do Claude, sem resposta.
 - No Infinito, um caçador que persegue quem carrega saque demais. Sugestão do Claude, sem resposta.
+
+## Efeitos que as passivas pedem e ainda não existem
+
+- **[DECIDIDO]** Vai ter **sangue corrompido** (dano com o tempo). **[PENDENTE]** Quem aplica, quanto dá e se acumula.
+- **[DECIDIDO]** Vai ter **sangramento** (dano com o tempo), pedido pela passiva do Chance to Bleed. **[PENDENTE]** Números.
+- **[PENDENTE]** Gritos de guerra: o Carlos não sabe se vai ter. As suportes que dependem deles ficaram fora.
