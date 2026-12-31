@@ -269,3 +269,5 @@ Testado em navegador com toque simulado (dano, morte, três reinícios, joystick
 - Base refeita a pedido do Carlos: noite, luz só da fogueira, sem placas. Novo cenário de treino para o DPS.
 
 - Seleção de personagem sem queijos: castelo e espectros. Orvalho foi para a fase 21 e a frase do Errante ficou séria.
+
+- `sw.js`: o navegador agora confere se cada arquivo mudou, porque o Carlos via a versão antiga por até 10 minutos.
