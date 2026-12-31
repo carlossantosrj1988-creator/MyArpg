@@ -203,7 +203,7 @@ Números de nível 1.
 | 6 | Greater Multistrike | Excepcional, Ataque, Corpo a corpo | O golpe se repete mais 3 vezes, cada uma mais forte que a anterior. | |
 | 7 | Impale | Ataque, Físico | 60% de chance de empalar: guarda parte do dano físico do golpe e devolve nos próximos golpes. | |
 | 8 | Momentum | Ataque, Duração | Atacar parado acumula até 3 pilhas de 15% de velocidade de ataque. Ao andar, elas viram velocidade de movimento. | |
-| 9 | Multistrike | Ataque, Corpo a corpo | O golpe se repete mais 2 vezes em inimigos aleatórios: 35% mais velocidade, 30% menos dano, e as repetições ganham 22% e 44%. | **Suporte**, sem mudar número. O Carlos gosta dela. Descrição: *O golpe se repete mais 2 vezes em inimigos próximos. Ataca 35% mais rápido, com 30% menos dano. As repetições dão 22% e 44% mais dano* |
+| 9 | Multistrike | Ataque, Corpo a corpo | O golpe se repete mais 2 vezes em inimigos aleatórios: 35% mais velocidade, 30% menos dano, e as repetições ganham 22% e 44%. | **Passiva** (Carlos, gosta dela), sem mudar número. Descrição: *Seus ataques corpo a corpo se repetem mais 2 vezes em inimigos próximos. Você ataca 35% mais rápido e dá 30% menos dano. As repetições dão 22% e 44% mais dano* |
 | 10 | Rupture | Ataque, Físico, Crítico | Crítico que faz sangrar também rompe: o sangramento dói 20% mais e corre 25% mais rápido. | |
 | 11 | Sadism | nenhuma | Efeitos de dano com o tempo correm 60% mais rápido, mas duram 70% menos. | |
 
