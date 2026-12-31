@@ -72,7 +72,7 @@ Dano, crítico e velocidade **[DECIDIDO]** pelo Carlos. **[DECIDIDO]** Só a Cav
 
 ### Facas (1 mão)
 
-Velocidade e o implícito do Bisturi **[DECIDIDO]** pelo Carlos. O resto é **[TESTE]**.
+**[DECIDIDO]** Revisadas uma a uma e aceitas pelo Carlos.
 
 | Base | Dano | Crítico | Por seg. | Implícito |
 |---|---:|---:|---:|---|
