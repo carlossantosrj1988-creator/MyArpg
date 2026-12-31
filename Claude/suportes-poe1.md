@@ -198,7 +198,7 @@ Números de nível 1.
 | 1 | Additional Accuracy | Ataque | +74 de precisão nos ataques. | **Descartada**: não existe precisão no jogo |
 | 2 | Ballista Totem | Arco, Projétil, Totem | Um totem de balista usa o ataque de arco ou varinha por você, com menos dano e metade da velocidade. Dá para ter mais 2. | **Suporte**, sem mudar número, para **pistola e rifle** **[TESTE]** (não temos arco). Descrição: *Uma balista usa o ataque por você durante 8 segundos, com 36% menos dano e metade da velocidade. Você pode ter mais 2 balistas*. Usa o mesmo totem da Earthbreaker |
 | 3 | Bloodsoaked Banner | Excepcional, Físico, Duração | O estandarte aplica sangue corrompido em volta e custa Vida. | **Descartada**. Se um dia tiver estandarte, ele será uma **aura**, com passivas próprias (Carlos) |
-| 4 | Close Combat | Corpo a corpo, Ataque, Duração | 25% mais dano em inimigo colado, e pode dar 20% de velocidade de ataque por 2 s. Só machado e espada. | |
+| 4 | Close Combat | Corpo a corpo, Ataque, Duração | 25% mais dano em inimigo colado, diminuindo com a distância. Acelera habilidades de avançar por 2 s. Só machado e espada. | **Passiva**, 25%, sem a parte de movimento (Carlos). Para **espada**. Descrição: *Ataques corpo a corpo com espada dão até 25% mais dano quanto mais perto o inimigo estiver* |
 | 5 | Expert Retaliation | Revide | Habilidades de revide recarregam 40% mais rápido e ficam disponíveis por mais tempo. | |
 | 6 | Greater Multistrike | Excepcional, Ataque, Corpo a corpo | O golpe se repete mais 3 vezes, cada uma mais forte que a anterior. | |
 | 7 | Impale | Ataque, Físico | 60% de chance de empalar: guarda parte do dano físico do golpe e devolve nos próximos golpes. | |
