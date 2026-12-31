@@ -23,7 +23,7 @@ Pedido do Carlos (0.20): ver as suportes do PoE 1 **uma por uma**, começando pe
 | Nº | Suporte | O que faz | Virou |
 |---|---|---|---|
 | 1 | Added Fire Damage | Ganha 25% do dano físico como fogo extra. | **Passiva**, com **15%** (nerf do Carlos). Corpo a corpo |
-| 2 | Ancestral Call | O golpe acerta 2 alvos a mais ao mesmo tempo, com 19% menos dano neles. | |
+| 2 | Ancestral Call | O golpe acerta 2 alvos a mais ao mesmo tempo, com 19% menos dano neles. | **Suporte**, sem mudar número |
 | 3 | Arrogance | Auras 10% mais fortes, mas reservam Vida no lugar de Mana. | |
 | 4 | Behead | Mais alcance e 30% mais dano em inimigo com pouca Vida. Ao matar um raro, rouba um modificador dele por 20 s. | |
 | 5 | Bloodlust | 25% mais dano físico corpo a corpo em quem sangra, mas o golpe não causa sangramento. | |
