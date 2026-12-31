@@ -33,7 +33,7 @@ Pedido do Carlos (0.20): ver as suportes do PoE 1 **uma por uma**, começando pe
 | 8 | Chance to Bleed | Ataque, Físico | 25% de chance de sangrar e sangramento 10% mais forte. | **Passiva**. Descrição: *Ataques têm 25% de chance de causar sangramento. Seu sangramento dá 10% mais dano*. **Falta criar** o sangramento (dano com o tempo) no jogo |
 | 9 | Controlled Blaze | Fogo, Corpo a corpo, Ataque | 10% de chance de incendiar. Quanto mais você incendeia, mais forte a queimadura e mais fraco o golpe. | **Descartada** |
 | 10 | Corrupting Cry | Área, Físico, Grito, Duração | Gritos de guerra aplicam sangue corrompido, que dá dano com o tempo. O grito custa Vida. | **Descartada**, mas o **sangue corrompido** vai existir no jogo (Carlos) |
-| 11 | Damage on Full Life | Ataque | 20% mais dano com a Vida cheia. | |
+| 11 | Damage on Full Life | Ataque | 20% mais dano com a Vida cheia. | **Passiva**, com **15%** (sugestão do Claude, **[TESTE]**). Descrição: *Ataques dão 15% mais dano enquanto sua Vida estiver cheia*. O Escudo de Vida apanha primeiro e mantém o bônus |
 | 12 | Earthbreaker | Ataque, Corpo a corpo, Pancada no chão, Área, Totem | Um totem ancestral dá a pancada no chão por você. | |
 | 13 | Empower | Excepcional | Sobe o nível da habilidade ligada a ele. No nível 1 ainda não faz nada. | |
 | 14 | Endurance Charge on Melee Stun | Corpo a corpo, Ataque | Atordoar dá uma carga de tolerância, e cada carga dá 4% mais dano. | |
