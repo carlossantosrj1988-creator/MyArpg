@@ -95,8 +95,8 @@ Números de nível 1.
 | 11 | Culling Strike | nenhuma | Qualquer inimigo que ficar com menos de 10% da Vida morre na hora. | **Passiva**, 10%. Descrição: *Inimigos que ficarem com menos de 10% da Vida após seu golpe morrem na hora*. Vale para chefe. **[TESTE]** No Uber, só na última camada |
 | 12 | Enhance | Excepcional | Sobe a qualidade da habilidade ligada. No nível 1 ainda não faz nada. | **Descartada** |
 | 13 | Faster Attacks | Ataque | 20% de velocidade de ataque. | **Passiva**, com **25%** (buff do Carlos; era 20%). Descrição: *25% de velocidade de ataque* |
-| 14 | Faster Projectiles | Projétil | Projéteis 50% mais rápidos e com 20% de dano. | **Passiva**, sem mudar número. Descrição: *Projéteis voam 50% mais rápido e dão 20% mais dano* **[TESTE]** (no PoE os 20% são aumento somado, não multiplicado) |
-| 15 | Focused Ballista | Projétil, Totem | As balistas só atiram quando você atira, 25% mais rápido. | |
+| 14 | Faster Projectiles | Projétil | Projéteis 50% mais rápidos e com 20% de dano. | **Passiva**, sem mudar número. Descrição: *Projéteis voam 50% mais rápido. 20% de dano de projétil* (aumento somado, como no PoE) |
+| 15 | Focused Ballista | Projétil, Totem | As balistas só atiram quando você atira, 25% mais rápido. | **Passiva**, sem mudar número. Descrição: *Suas balistas só atiram quando você atira, 25% mais rápido, e aparecem 40% mais depressa* |
 | 16 | Fork | Projétil | O projétil se divide em dois no primeiro inimigo, com 10% menos dano. | |
 | 17 | Greater Chain | Excepcional, Encadear, Projétil | Versão melhorada. | **Descartada**: sem versões Greater (Carlos) |
 | 18 | Greater Fork | Excepcional, Projétil | Versão melhorada. | **Descartada**: sem versões Greater (Carlos) |
