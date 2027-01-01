@@ -57,3 +57,5 @@ Não inventar resposta para nada desta lista. Perguntar ao Carlos, uma coisa por
 - **[DECIDIDO]** A varinha também terá **habilidades de ataque**, e não só de magia. Exemplo do Carlos: a **Kinetic Blast** do PoE, um tiro de varinha que explode em volta do alvo.
 - **[DECIDIDO]** Sem **cargas** do PoE (tolerância, frenesi e poder). As três ficaram fora.
 - **[DECIDIDO]** Sem habilidades **Vaal** (golpe superforte que se carrega matando). Não sugerir "ultimate" desse tipo.
+
+- **Keystone de bloqueio em área** (Carlos): bloqueia área com metade do bloqueio. Junto dela, o atributo **bloqueio máximo**. Detalhes em `08-numeros-e-armas.md`.
