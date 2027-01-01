@@ -241,12 +241,12 @@ Números de nível 1.
 | 22 | Inspiration | Crítico | A habilidade custa 25% menos Mana. Gastar Mana acumula dano elemental e crítico. | **Suporte**, só a parte do custo (Carlos), sem cargas. Descrição: *A habilidade custa 25% menos Mana*. Começa a valer quando as habilidades gastarem Mana |
 | 23 | Multiple Totems | Totem | Você pode ter mais 2 totens, e eles dão 40% menos dano. | **Passiva**, sem mudar número (aceito pelo Carlos). Descrição: *Você pode ter mais 2 totens. Totens dão 40% menos dano*. Vale para os três tipos |
 | 24 | Physical to Lightning | Raio, Físico | Metade do dano físico vira raio, e ainda ganha 10% do físico como raio extra. | **Futuro** (Carlos): decidir junto com a Cold to Fire, a família de troca de elemento |
-| 25 | Scornful Herald | Excepcional, Crítico, Arauto | O arauto perde o bônus, mas ganha 8% de chance base de crítico. | |
+| 25 | Scornful Herald | Excepcional, Crítico, Arauto | O arauto perde o bônus, mas ganha 8% de chance base de crítico. | **Descartada**: arauto é aura, e aura não tem encaixe |
 | 26 | Spell Totem | Magia, Totem | Um totem conjura a magia por você, com 55% menos dano e 40% mais devagar. | **Suporte**, sem mudar número (aceito pelo Carlos). Descrição: *Um totem conjura a magia por você durante 8 segundos, com 55% menos dano e 40% mais devagar*. Usa o mesmo totem da Earthbreaker e da Ballista |
 | 27 | Spellblade | Magia | Magias ganham 40% do dano da sua arma corpo a corpo de uma mão. | |
-| 28 | Transfusion | Excepcional, Magia, Invocação | A magia custa Vida, e a Vida gasta dá cargas às criaturas. | |
-| 29 | Vaal Sacrifice | Excepcional, Magia, Vaal | Repete uma magia Vaal gastando toda a Vida e todo o Escudo. | |
-| 30 | Vaal Temptation | Excepcional, Vaal | Habilidade Vaal cobra Vida no lugar da espera. | |
+| 28 | Transfusion | Excepcional, Magia, Invocação | A magia custa Vida, e a Vida gasta dá cargas às criaturas. | **Descartada**: sem cargas no jogo |
+| 29 | Vaal Sacrifice | Excepcional, Magia, Vaal | Repete uma magia Vaal gastando toda a Vida e todo o Escudo. | **Descartada**: sem Vaal no jogo (Carlos) |
+| 30 | Vaal Temptation | Excepcional, Vaal | Habilidade Vaal cobra Vida no lugar da espera. | **Descartada**: sem Vaal no jogo (Carlos) |
 
 Awakened: Burning Damage, Elemental Damage with Attacks, Generosity.
 
