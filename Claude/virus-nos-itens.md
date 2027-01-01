@@ -49,3 +49,4 @@ Regra: 3 ou 4 opções por item, de preferência o que nenhum afixo dá. Valores
 5. **Cinto [DECIDIDO]:** +3 a 5% de Vida máxima; 4 a 7% de resistência física ou a caos (sorteia uma); recarga das poções 5 a 8% mais rápida; recuperação do Escudo de Vida +8 a 12%.
 6. **Amuleto [DECIDIDO]:** +1 nível de todas as habilidades (o mais raro); +6 a 10 de FOR, DES e INT juntos; 5 a 8% de raridade; +1% no máximo da resistência física e a caos.
 7. **Anel [DECIDIDO]:** 2 a 3% de velocidade de ataque e conjuração; 8 a 12% de dano de qualquer tipo (aumentado); 4 a 7% de resistência a caos; 3 a 5% de raridade.
+8. **Escudo [DECIDIDO]:** 8 a 12% a mais no bloqueio da própria peça; +2% no máximo de bloqueio (o mais raro); 1 a 2% da Vida ao bloquear; 1 a 2% do Escudo de Vida ao bloquear (o Carlos baixou: há builds tanque só disso).
