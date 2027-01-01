@@ -76,3 +76,4 @@ FOR + DES fechado.
 - **MARTELO** [DECIDIDO]: vira **um caminho só**, com 10% de dano corpo a corpo aumentado em cada. [TESTE] fica o caminho curto: 3 pequenas (saem g159, g160 e g161).
 - **JAVALI** [DECIDIDO]: 4% de Vida máxima aumentada em cada uma das 4.
 - **ESCUDO** [DECIDIDO]: +1% de bloqueio em cada uma das 4.
+- **BIGORNA** [DECIDIDO]: "área" em cada uma das 3. [TESTE] leitura do Claude: 10% de dano em área aumentado (e não área de efeito).
