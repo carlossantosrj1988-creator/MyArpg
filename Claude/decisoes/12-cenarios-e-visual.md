@@ -69,6 +69,8 @@ O Carlos está explicando por partes (2027-01-01). **Nada no jogo até ele dizer
 
 - **[DECIDIDO]** Cada item tem a **sua própria imagem**, conforme o que ele é. Exemplo dele: o cobertor tem a imagem de um cobertor. Hoje há um ícone por tipo; são 216 bases (`src/config/items/bases.js`).
 - **[DECIDIDO]** As **moedas (currency)** também: cada uma com a **sua imagem**, conforme o que ela é. Hoje são um chip igual com um símbolo diferente.
+- **[DECIDIDO]** **Pedras de fase:** são pedras mesmo, sem imitar nenhuma espécie (nada de ametista). A cada **tier** a pedra fica **diferente, mais bonita e mais brilhosa**, mostrando que é mais poderosa.
+- **[DECIDIDO]** **Suportes:** cada um é um **livro**, com um desenho na capa que mostra o tipo do suporte. Cada suporte tem o **seu tipo de livro**: pode ser em holograma, rasgado etc.
 - **[DECIDIDO]** **Nenhum item aparece no corpo** do personagem: o desenho dele fica intocado. A exceção são as **armas**.
 - **[DECIDIDO]** A arma na mão aparece com o **desenho daquela arma**, não um genérico, e a **pose** segue o jeito de empunhar: espada de duas mãos tem pose de duas mãos; com duas facas aparecem as duas, uma em cada mão, e ele mexe cada mão com a sua.
 - **[DECIDIDO]** Cada jeito de empunhar tem a **sua animação** (parado, andando, golpe), e cada **habilidade** também.
