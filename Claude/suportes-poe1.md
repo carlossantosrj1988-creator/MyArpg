@@ -16,9 +16,9 @@ Pedido do Carlos (0.20): ver as suportes do PoE 1 **uma por uma**, começando pe
 |---|---|---|---|
 | For | 46 | 7 | **pronto**: 16 passivas, 8 suportes, 2 Keystones, 20 fora |
 | Dex | 39 | 9 | **pronto**: 12 passivas, 7 suportes, 3 para o futuro, 17 fora |
-| Int | 58 | 13 | **em andamento** |
+| Int | 58 | 13 | **pronto**: 16 passivas, 8 suportes, 3 Keystones, 6 para o futuro, 25 fora |
 | For e Dex | 11 | 1 | **pronto**: 2 passivas, 1 suporte, 8 fora |
-| For e Int | 30 | 3 | depois |
+| For e Int | 30 | 3 | **em andamento** |
 | Dex e Int | 40 | 5 | depois |
 
 ## 1. For
@@ -187,7 +187,7 @@ Números de nível 1.
 | 55 | Spell Echo | Magia | A magia se repete mais uma vez, 40% mais rápido. | **Passiva**, sem mudar número, espelho da Multistrike. Descrição: *Suas magias se repetem mais 1 vez. Você conjura 40% mais rápido* |
 | 56 | Summon Phantasm | Invocação | Matar tem 50% de chance de invocar um fantasma que atira, até 5. | **Suporte**, sem mudar número. Descrição: *Ao matar, 50% de chance de surgir um fantasma que atira e atravessa inimigos por 15 segundos. Máximo de 5. Contra raros e chefes, 20% de chance ao acertar* |
 | 57 | Swiftbrand | Selo | Selos ativam 30% mais rápido e duram bem menos. | **Descartada**: sem vínculos (link) e sem selos (brand) no jogo (Carlos) |
-| 58 | Unleash | Magia | Enquanto não conjura, guarda cargas. A próxima magia sai repetida até 3 vezes, com 45% menos dano nas cópias. | |
+| 58 | Unleash | Magia | Enquanto não conjura, guarda cargas. A próxima magia sai repetida até 3 vezes, com 45% menos dano nas cópias. | **Suporte**, sem mudar número. Descrição: *Enquanto não é usada, a magia guarda um selo a cada 0,9 segundo, até 3. Ao conjurar, ela se repete uma vez por selo, com 45% menos dano nas cópias*. **Diferente do PoE, combina com a Spell Echo** (Carlos): a repetição solta tudo de novo, "tipo 6 de uma vez". O preço: o personagem fica **muito tempo parado**. **[PENDENTE]** com 3 selos seriam 8 magias, com 2 seriam 6 |
 
 Awakened: Added Chaos Damage, Added Lightning Damage, Blasphemy, Controlled Destruction, Elemental Focus, Enlighten, Hextouch, Increased Area of Effect, Lightning Penetration, Minion Damage, Spell Cascade, Spell Echo, Unleash.
 
