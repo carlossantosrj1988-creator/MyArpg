@@ -335,3 +335,4 @@ Testado em navegador com toque simulado (dano, morte, três reinícios, joystick
 - 0.24 [DECIDIDO, Carlos]: Multistrike e Echo têm lógicas diferentes. Golpes em Série: andando só ataca mais rápido; as repetições só saem PARADO, e os 30% a menos valem só nelas. Eco: trava o personagem até a repetição da magia sair.
 - 0.25 [DECIDIDO, Carlos]: os 30% a menos de Golpes em Série valem em todos os golpes, andando ou parado, como no PoE (substitui a regra da 0.24). Parado dá uns 15% a mais de dano por segundo; andando, 5% a menos.
 - 0.26: as 30 suportes no jogo, com peso, 2 espaços e aba SUPORTES. 19 funcionam. `SupportSystem` (espaços), `AttackSystem.applySupports` (parte parada), `SupportEffects` (o que acontece na luta), `SupportArt` (desenho provisório). Detalhes em `Claude/suportes-no-jogo.md`.
+- 0.27 [DECIDIDO, Carlos]: suportes só caem a partir da fase 5.

@@ -9,6 +9,8 @@ export const SUPPORT_RARITIES = Object.freeze({
   legendary: Object.freeze({ name: 'Lendária', weight: 5 })
 });
 
+export const SUPPORT_FIRST_PHASE = 5; // antes dela, nenhum suporte cai (Carlos)
+
 export const SUPPORT_TAGS = Object.freeze({
   attack: 'Ataque', melee: 'Corpo a corpo', projectile: 'Projétil', spell: 'Magia', sword: 'Espada', gun: 'Pistola ou rifle',
   slam: 'Pancada no chão', minion: 'Criatura', wandAttack: 'Ataque com varinha', areaSpell: 'Magia em área', cost: 'Gasta Mana ou Vida'

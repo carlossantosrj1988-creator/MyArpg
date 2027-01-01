@@ -53,7 +53,8 @@ test('são 30 suportes, com peso, e o mais forte cai menos', () => {
   assert.equal(new Set(SUPPORT_GEMS.map(({ id }) => id)).size, 30);
   const generator = new DropGenerator({});
   const count = {};
-  for (let i = 0; i < 60000; i++) { const drop = generator.rollDrop({ level: 1, category: 'common', rarityPercent: 0, random: Math.random }); if (drop.kind === 'support') count[getSupport(drop.id).rarity] = (count[getSupport(drop.id).rarity] ?? 0) + 1; }
+  for (let i = 0; i < 60000; i++) { const drop = generator.rollDrop({ level: 9, category: 'common', rarityPercent: 0, random: Math.random }); if (drop.kind === 'support') count[getSupport(drop.id).rarity] = (count[getSupport(drop.id).rarity] ?? 0) + 1; }
+  for (let i = 0; i < 5000; i++) assert.notEqual(generator.rollDrop({ level: 1 + i % 8, category: 'common', rarityPercent: 0, random: Math.random }).kind, 'support'); // fases 1 a 4
   const total = SUPPORT_GEMS.reduce((sum, { weight }) => sum + weight, 0);
   for (const rarity of Object.keys(SUPPORT_RARITIES)) {
     const expected = SUPPORT_GEMS.filter((gem) => gem.rarity === rarity).reduce((sum, { weight }) => sum + weight, 0) / total;

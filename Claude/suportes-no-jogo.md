@@ -3,7 +3,7 @@
 Lista em `src/config/supports.js`. Nomes em português são provisórios, do Claude. Pesos **[TESTE]**, do Claude: quanto mais forte, mais raro. A chance é dentro dos suportes, que são 20% de tudo que cai (**[DECIDIDO]**).
 
 - São 2 espaços (**[DECIDIDO]**), hoje no Ataque básico, e a troca é só na base (**[TESTE]**). Os soltos empilham na bolsa e não ocupam a mochila.
-- O suporte só vale se a arma der todos os tipos pedidos. Todos caem desde o nível 1.
+- O suporte só vale se a arma der todos os tipos pedidos. **[DECIDIDO]** Começam a cair na **fase 5** (monstro de nível 9); antes, a parte deles vai para as outras categorias.
 - **Esperam** uma parte que o jogo não tem: pancada no chão, criaturas, ataque com varinha, magia em área e custo de Mana.
 
 | Nome | No PoE | Raridade | Peso | Chance | Funciona | Precisa de |

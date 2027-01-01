@@ -56,6 +56,8 @@ Vêm dos implícitos da pedra e de itens como o Anel de Ouro. Não mexem no XP.
 | Suporte | 20% |
 | Pedra | 15% |
 
+**[DECIDIDO]** Suporte só começa a cair na **fase 5**.
+
 Dentro de cada categoria a chance é igual, a não ser quando houver peso definido.
 
 ## Ordem do sorteio

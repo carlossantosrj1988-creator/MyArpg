@@ -2,7 +2,7 @@ import { DROP_CATEGORY_WEIGHTS } from '../config/items/dropWeights.js';
 import { CURRENCY_TYPES } from '../config/currency.js';
 import { STONE_TYPES, getPhaseStoneTierWeights } from '../config/phaseStones.js';
 import { getPhaseBaseDropRange, getPhaseOfLevel, COMMON_DROP, BOSS_DROP_RANGE, MONSTER_MODIFIERS, STEP_DOWN, calculateDropRange, getGuaranteedLevelPromotions } from '../config/dropRules.js';
-import { SUPPORT_GEMS } from '../config/supports.js';
+import { SUPPORT_GEMS, SUPPORT_FIRST_PHASE } from '../config/supports.js';
 import { generateItem, pickWeighted } from '../items/generateItem.js';
 
 const byWeight = (list) => list.map((entry) => [entry, entry.weight]);
@@ -42,7 +42,7 @@ export class DropGenerator {
     const kind = pickWeighted([
       ['equipment', DROP_CATEGORY_WEIGHTS.equipment],
       ['currency', currencies.length && DROP_CATEGORY_WEIGHTS.currency],
-      ['support', DROP_CATEGORY_WEIGHTS.support],
+      ['support', getPhaseOfLevel(level) >= SUPPORT_FIRST_PHASE && DROP_CATEGORY_WEIGHTS.support],
       ['stone', stones.length && DROP_CATEGORY_WEIGHTS.stone]
     ], random);
     if (kind === 'equipment') return { kind, item: generateItem({ monsterLevel: level, monsterCategory: category, rarityPercent, random }) };
