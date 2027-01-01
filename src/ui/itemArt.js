@@ -35,6 +35,9 @@ const SYMBOLS = {
   virus: '<circle cx="24" cy="24" r="6"/><path d="M24 18v-5M24 35v-5M18 24h-5M35 24h-5M20 20l-4-4M28 28l4 4M28 20l4-4M20 28l-4 4"/>',
   'pure-core': '<path d="M24 13l10 11-10 11-10-11z"/><circle cx="24" cy="24" r="2.5"/>',
   eraser: '<path d="M16 16l16 16M32 16L16 32"/>',
+  reboot: '<path d="M31 17a10 10 0 1 1-14 0M24 11v12"/>',
+  backup: '<path d="M14 14h17l3 3v17H14zM19 14v7h9v-7M19 34v-8h10v8"/>',
+  continue: '<path d="M24 36c-7 0-10-5-9-10 1-4 4-5 4-10 5 2 6 5 6 8 2-1 2-3 2-4 4 3 6 6 6 9 0 4-3 7-9 7z"/>',
   calibrator: '<circle cx="24" cy="24" r="9"/><path d="M24 12v7M24 29v7M12 24h7M29 24h7"/>'
 };
 // Suporte: um cartucho. O desenho diz com o que ele combina: corpo a corpo, tiro, magia, criatura ou qualquer um

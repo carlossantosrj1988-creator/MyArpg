@@ -228,7 +228,7 @@ export class ItemsPanel {
       <button type="button" class="it-back" data-do="back" aria-label="Voltar ao personagem">‹</button>
       <div class="it-big">${currencyIcon(entry)}</div><h4>${name}</h4>
       <p class="type">Você tem ${entry.amount}</p><p class="what">${description}.</p>
-      ${entry.kind === 'currency' ? `<p class="type">${isCraftingCurrency(entry.id) ? 'Para usar: toque num item e depois em MOEDAS.' : 'Usada na árvore de passivas, ao remover ou trocar um ponto.'}</p>` : ''}</article>`;
+      ${entry.kind === 'currency' ? `<p class="type">${isCraftingCurrency(entry.id) ? 'Para usar: toque num item e depois em MOEDAS.' : entry.id === 'undo' ? 'Usada ao tirar ou trocar um ponto de passiva ou de habilidade.' : 'Aparece para usar na hora em que você cai.'}</p>` : ''}</article>`;
   }
 
   buildGear() {

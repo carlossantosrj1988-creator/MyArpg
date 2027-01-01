@@ -5,6 +5,7 @@ import { SUPPORT_RULES, METER } from '../config/supports.js';
 import { CHARACTER_SKILLS, getSkillWeaponDamage } from '../config/skills.js';
 import { getItemBase } from '../items/generateItem.js';
 import { getLocalStats } from '../items/itemStats.js';
+import { SIDEARM_SHARE } from './EquipmentSystem.js';
 
 const REPEAT_PACE = 0.55; // as repetições saem em pouco mais da metade do tempo
 const TYPES = ['physical', 'fire', 'cold', 'lightning', 'chaos'];
@@ -30,8 +31,9 @@ export class AttackSystem {
   }
 
   getWeapons() {
+    const sidearm = this.equipment.getSidearm?.(); // a de apoio não ataca
     return ['hand1', 'hand2'].map((slot) => this.equipment.slots[slot])
-      .filter((item) => item && this.equipment.isActive(item) && WEAPON_DELIVERY[getItemBase(item).item]);
+      .filter((item) => item && item !== sidearm && this.equipment.isActive(item) && WEAPON_DELIVERY[getItemBase(item).item]);
   }
 
   // Um ataque por arma; sem arma, os punhos.
@@ -98,13 +100,27 @@ export class AttackSystem {
     return Array.from({ length: beats }, (_, count) => this.getBeat(attack, { beat: count, count }).boost).reduce((a, b) => a + b) / beats;
   }
 
+  // Ajuste de Armamento: metade do dano, da velocidade, da chance e do dano crítico da arma de apoio
+  addSidearm(main, item) {
+    const sidearm = this.equipment.getSidearm?.();
+    if (!sidearm || item !== this.equipment.slots.hand1) return main;
+    const { stats: side } = getLocalStats(sidearm);
+    const damage = { ...main.damage };
+    for (const [type, range] of Object.entries(side.damage)) damage[type] = range.map((value, i) => (damage[type]?.[i] ?? 0) + value * SIDEARM_SHARE);
+    return {
+      ...main, damage, attacksPerSecond: main.attacksPerSecond + side.attacksPerSecond * SIDEARM_SHARE,
+      criticalChance: main.criticalChance + side.criticalChance * SIDEARM_SHARE,
+      criticalMultiplier: main.criticalMultiplier + (side.criticalMultiplier - 1) * SIDEARM_SHARE // só o que passa de x1
+    };
+  }
+
   // skill: null força o ataque básico. element: o da vez, ou um fixo para a média do painel
   build(item, { skill: forced, element = this.element } = {}) {
     const sum = (stat) => this.stats.sum(stat);
     const base = item && getItemBase(item);
     const mode = base ? WEAPON_DELIVERY[base.item] : 'melee';
     const spell = mode === 'spell';
-    const local = base && !spell ? getLocalStats(item).stats : null;
+    const local = base && !spell ? this.addSidearm(getLocalStats(item).stats, item) : null;
     const own = spell ? { physical: [0, 0], fire: getSpellDamage(this.stats.level) }
       : local?.damage ?? { physical: UNARMED.damage };
 
@@ -159,8 +175,8 @@ export class AttackSystem {
       criticalMultiplier: sum('criticalBonus') + (spell ? BASE_CRITICAL_MULTIPLIER + sum('spellCriticalBonus')
         : local?.criticalMultiplier ?? BASE_CRITICAL_MULTIPLIER),
       doubleChance: spell ? sum('spellDoubleDamageChance') : 0,
-      projectiles: mode === 'melee' ? 1 : 1 + sum('additionalProjectiles'),
-      pierce: sum('pierce'),
+      projectiles: mode === 'melee' ? 1 : 1 + Math.floor(sum('additionalProjectiles')), // meio projétil, da arma de apoio, só vale com outra metade
+      pierce: Math.floor(sum('pierce')),
       repeats: mode === 'melee' ? sum('meleeRepeat') : spell ? sum('spellRepeat') : 0,
       moreClose: base?.item === 'sword' ? sum('swordClose') : 0,
       cull: sum('cull'),
@@ -171,7 +187,9 @@ export class AttackSystem {
     attack.areaMore = this.stats.product('moreArea', mode === 'melee' && 'moreMeleeArea'); // só para a parte em área
     if (mode === 'melee') attack.range += sum('strikeRange');
     if (skill) this.applySkill(attack, element);
-    if (attack.speed) attack.speed *= percent(sum('projectileSpeed'));
+    if (attack.speed) attack.speed *= percent(sum('projectileSpeed')) * this.stats.product('moreProjectileSpeed');
+    if (attack.speed) attack.range *= attack.speed / DELIVERY[mode].speed; // mais rápido vai mais longe, como no PoE 1
+    attack.collides = mode !== 'melee' && sum('terrainCollision') > 0;
     const getHit = () => Object.values(damage).reduce((total, [min, max]) => total + (min + max) / 2, 0);
     const hit = getHit();
     this.applySupports(attack);
@@ -190,7 +208,7 @@ export class AttackSystem {
   // A parte parada da habilidade: velocidade, tiros, custo e o que ela faz ao acertar
   applySkill(attack, element) {
     const { skill, skillLevel, gems } = attack;
-    const at = (list) => list[Math.min(list.length, skillLevel) - 1];
+    const at = (list) => list[Math.min(list.length, Math.floor(skillLevel)) - 1];
     attack.rate *= skill.speed / 100;
     attack.interval = 1000 / attack.rate;
     attack.hits = skill.hits ?? 1;

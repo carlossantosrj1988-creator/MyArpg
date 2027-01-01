@@ -84,7 +84,7 @@ test('o personagem inteiro vai e volta pelo texto do save', () => {
   game.currency.add({ kind: 'currency', id: 'spark' }, 3);
   const target = [...tree.nodes.keys()].find((id) => tree.getPath(id).length === 4);
   assert.equal(tree.activatePath(target, 1, 10), true);
-  assert.ok(tree.ascendancy.take('asc-1') && tree.ascendancy.take('asc-2'));
+  assert.ok(tree.ascendancy.take('comb-1') && tree.ascendancy.take('comb-2'));
   game.player.stats.life.set(20);
 
   const hero = JSON.parse(JSON.stringify(captureHero(game, tree)));

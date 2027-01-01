@@ -33,6 +33,7 @@ import { EXPERIENCE_CONFIG } from '../config/experience.js';
 import { getMonsterExperience } from '../config/monsterExperience.js';
 import { MobilityEffects } from '../ui/MobilityEffects.js';
 import { captureHero, restoreHero, restoreResources, giveStarter } from '../systems/heroState.js';
+import { DeathScreen } from '../title/DeathScreen.js';
 import { showExperienceGain, showLevelUp } from '../ui/ExperienceEffects.js';
 
 const AUTOSAVE = 5000;
@@ -109,7 +110,10 @@ export class GameScene extends Phaser.Scene {
     }
 
     this.combatSystem = new CombatSystem(this, this.enemySystem, walls, {
-      effects: this.combatEffects, onHit: () => this.recover('OnHit')
+      effects: this.combatEffects, onHit: () => {
+        this.recover('OnHit');
+        this.mobility.recharge(this.player.stats.sum('hitRecharge') * 1000); // ascendência Combate Técnico
+      }
     });
     this.supportEffects = new SupportEffects({
       player: this.player, enemySystem: this.enemySystem, combatSystem: this.combatSystem, attacks: this.attacks,
@@ -149,6 +153,7 @@ export class GameScene extends Phaser.Scene {
     }
     this.loaded = true;
     this.saveNow();
+    this.entry = JSON.parse(JSON.stringify(captureHero(this, treePanel.tree))); // como entrou na fase
   }
 
   // Grava de tempos em tempos, ao abrir e fechar painel e ao sair do navegador
@@ -247,7 +252,6 @@ export class GameScene extends Phaser.Scene {
   // Enquanto a fase não tem fim, dá para sair quando quiser (teste)
   backToCamp() {
     this.saveNow();
-    this.scene.stop('GameOver');
     this.scene.stop('UI');
     this.scene.start('Camp');
   }
@@ -257,6 +261,36 @@ export class GameScene extends Phaser.Scene {
     this.scene.get('UI').joystick?.reset();
     this.scene.pause('UI');
     this.scene.pause();
-    this.scene.launch('GameOver');
+    const amount = (id) => this.currency.get({ kind: 'currency', id });
+    this.death = new DeathScreen({
+      amounts: { backup: amount('backup'), reboot: amount('reboot'), continue: amount('continue') },
+      onUse: (id) => this.useLife(id),
+      onGiveUp: () => this.backToCamp() // na arena de teste, morrer não apaga o personagem
+    });
+  }
+
+  useLife(id) {
+    this.currency.spend({ kind: 'currency', id });
+    if (id === 'backup') {
+      this.playerLife.revive();
+      this.scene.resume('UI');
+      this.scene.resume();
+      return;
+    }
+    this.dropLoot();
+    this.scene.stop('UI');
+    if (id === 'reboot') this.scene.restart(); else this.scene.start('Camp');
+  }
+
+  // Reboot e Continue: o que foi pego na fase fica para trás. Nível e pontos ficam
+  dropLoot() {
+    if (!this.slot || !this.entry) return;
+    const hero = captureHero(this, this.treePanel.tree);
+    const now = new Map(hero.currency);
+    hero.backpack = this.entry.backpack;
+    hero.equipped = this.entry.equipped;
+    hero.currency = this.entry.currency.map(([key, amount]) => [key, Math.min(amount, now.get(key) ?? 0)]).filter(([, amount]) => amount > 0);
+    this.loaded = false; // nada mais grava por cima
+    this.save.update(this.registry.get('slot'), { hero, level: hero.level });
   }
 }

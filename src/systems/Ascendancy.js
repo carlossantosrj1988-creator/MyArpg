@@ -11,6 +11,7 @@ export class Ascendancy {
 
   reset() { this.active = new Set(); }
   get free() { return this.points - this.active.size; }
+  getModifiers() { return this.data.nodes.filter(({ id }) => this.active.has(id)).flatMap(({ modifiers = [] }) => modifiers); }
   isActive(id) { return this.active.has(id); }
 
   isReachable(id) {

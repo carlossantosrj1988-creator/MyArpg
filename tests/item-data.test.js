@@ -92,7 +92,7 @@ test('pesos de drop fecham em 100 e a janela de nível do item é de 10', () => 
     ...Object.values(weights.RARITY_WEIGHTS), ...Object.values(weights.AFFIX_COUNT_WEIGHTS)]) assert.equal(sum(Object.values(table)), 100);
   assert.equal(sum(STONE_TYPES.map((stone) => stone.weight)), 100);
   assert.deepEqual([1, 11, 71].map((level) => Object.values(weights.getItemLevelRange(level))), [[1, 1], [2, 11], [62, 71]]);
-  assert.equal(CURRENCY_TYPES.length, 12);
+  assert.equal(CURRENCY_TYPES.length, 15);
   assert.equal(CURRENCY_TYPES.find((entry) => entry.name === 'Desfazer').weight, 26);
 });
 

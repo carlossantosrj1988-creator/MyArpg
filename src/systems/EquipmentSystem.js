@@ -2,7 +2,10 @@ import { EQUIPMENT_SLOTS, ATTRIBUTE_NAMES } from '../config/items/slots.js';
 import { getItemBase } from '../items/generateItem.js';
 import { getItemModifiers } from '../items/itemModifiers.js';
 
+const SIDEARMS = ['pistol', 'knife']; // o que o Ajuste de Armamento aceita na mão 2
 const isSceptre = (item) => Boolean(item) && getItemBase(item).item === 'sceptre';
+
+export const SIDEARM_SHARE = 0.5;
 
 // Quem veste o quê, e o que isso dá ao personagem.
 export class EquipmentSystem {
@@ -25,8 +28,21 @@ export class EquipmentSystem {
     if (!first || !second) return true;
     const types = [first, second].map((item) => getItemBase(item).item);
     if (types.includes('sword') && types.includes('shield')) return this.context.stats.sum('shieldWithSword') > 0;
+    if (this.fitsSidearm(first, second) || this.fitsSidearm(second, first)) return true;
     if (this.getHands(first) === 2 || this.getHands(second) === 2) return false;
     return !(isSceptre(first) && isSceptre(second)); // só um cetro
+  }
+
+  // Ascendência Ajuste de Armamento: arma de 2 mãos com pistola ou faca de apoio
+  fitsSidearm(main, side) {
+    const [first, second] = [main, side].map((item) => item && getItemBase(item));
+    return Boolean(first && second) && this.context.stats.sum('armamentFit') > 0 && first.category === 'weapon' && first.hands === 2 && SIDEARMS.includes(second.item);
+  }
+
+  // A arma de apoio que está valendo: não ataca, e dá metade do que tem à principal
+  getSidearm() {
+    const { hand1, hand2 } = this.slots;
+    return this.fitsSidearm(hand1, hand2) && this.isActive(hand1) && this.isActive(hand2) ? hand2 : null;
   }
 
   // O que a mão 2 está segurando sem poder, por ter perdido a Keystone.
@@ -57,7 +73,10 @@ export class EquipmentSystem {
     for (const [attribute, value] of Object.entries(this.getRequirements(item))) {
       if ((attributes[attribute] ?? 0) < value) missing.push(`${value} ${ATTRIBUTE_NAMES[attribute]}`);
     }
-    if (this.isMisplaced(item)) missing.push(`a Keystone ${getItemBase(item).item === 'shield' ? 'Espada e Escudo' : 'Duas Espadas'}`);
+    if (this.isMisplaced(item)) {
+      const { item: type } = getItemBase(item);
+      missing.push(SIDEARMS.includes(type) ? 'a ascendência Ajuste de Armamento' : `a Keystone ${type === 'shield' ? 'Espada e Escudo' : 'Duas Espadas'}`);
+    }
     return missing;
   }
 
@@ -107,7 +126,8 @@ export class EquipmentSystem {
         if (this.getMissing(item, attributes).length) continue;
         waiting.delete(item);
         this.active.add(item);
-        modifiers.push(...getItemModifiers(item));
+        const part = item === this.slots.hand2 && this.fitsSidearm(this.slots.hand1, item) ? SIDEARM_SHARE : 1;
+        modifiers.push(...getItemModifiers(item).map((modifier) => part === 1 ? modifier : { ...modifier, value: modifier.value * part }));
         changed = true;
       }
     }
@@ -129,6 +149,6 @@ export class EquipmentSystem {
   isBlocked(slot) {
     const { hand1 } = this.slots;
     if (slot !== 'hand2' || !hand1 || this.getHands(hand1) !== 2) return false;
-    return !(getItemBase(hand1).item === 'sword' && this.context.stats.sum('shieldWithSword') > 0);
+    return !(this.context.stats.sum('armamentFit') > 0) && !(getItemBase(hand1).item === 'sword' && this.context.stats.sum('shieldWithSword') > 0);
   }
 }

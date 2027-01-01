@@ -44,6 +44,7 @@ export class MobilitySystem {
 
   canUse() { return !!this.option && this.cooldownRemaining <= 0 && !this.isStunned && !this.isRolling && !this.isCasting; }
   get cooldown() { return this.option.cooldown / (1 + (this.player.stats.sum?.('mobilityRecharge') ?? 0) / 100); }
+  recharge(ms) { if (ms) this.cooldownRemaining = Math.max(0, this.cooldownRemaining - ms); }
   startCooldown() { this.cooldownRemaining = this.cooldown; }
 
   // direction: { x, y } do joystick; parado, usa o lado para onde o jogador olha

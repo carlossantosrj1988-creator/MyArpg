@@ -232,5 +232,5 @@ Vai ter mais moedas depois: com peso, a chance das outras cai sozinha.
   - **Backup** (vida extra forte): levanta **de onde caiu**, com **3 segundos de invencibilidade**.
   - **Continue:** evita o **game over**, e o personagem volta para a **fogueira** (a base). Também revive a duplicata dos **Irmãos de Combate**.
   - O nome **Continue** é do Carlos e fica. **Reboot** e **Backup** são do Claude, a pedido dele, no estilo das outras moedas.
-  - **[PENDENTE]** pesos, a partir de que fase caem, se o jogador escolhe qual usar na hora da morte.
+  - **Feito (0.33):** tela VOCÊ CAIU, em que o jogador escolhe a moeda. **[TESTE]** pesos 10, 3 e 2; caem a partir do monstro de nível 5, 15 e 10; nível, experiência e pontos ganhos na fase ficam. Na arena de teste, FIM volta à base sem apagar o personagem.
   - **[TESTE]** O Continue também perde o que foi pego na fase: ele saiu sem terminar. Só o Backup salva.

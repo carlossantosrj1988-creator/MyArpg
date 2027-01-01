@@ -8,7 +8,6 @@ export class PlayerLifeSystem {
   constructor(player, enemySystem, onDeath, onDamage, onDefend) {
     Object.assign(this, { player, enemySystem, onDeath, onDamage, onDefend });
     this.health = player.stats.life;
-    this.extraLives = PLAYER_LIFE.extraLives;
     this.invulnerable = 0; // só por rolamento ou ao reviver
     this.hurt = 0;         // piscada vermelha
   }
@@ -32,7 +31,6 @@ export class PlayerLifeSystem {
     this.onDamage?.(outcome);
     this.hurt = PLAYER_LIFE.hurtFlash;
     if (!this.health.isDead) return;
-    if (this.extraLives > 0) { this.extraLives--; this.revive(); return; }
     this.player.showDamage(0, PLAYER_LIFE.hurtFlash);
     this.onDeath();
   }
@@ -40,8 +38,9 @@ export class PlayerLifeSystem {
   // Tempo sem receber dano dado por outros sistemas (ex.: rolamento)
   protect(ms) { this.invulnerable = Math.max(this.invulnerable, ms); }
 
+  // Moeda Backup
   revive() {
-    this.invulnerable = PLAYER_LIFE.reviveProtection;
+    this.invulnerable = PLAYER_LIFE.backupProtection;
     this.health.refill();
   }
 }

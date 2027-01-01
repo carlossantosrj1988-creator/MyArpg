@@ -17,6 +17,14 @@ export class SupportArt {
     this.fade(view, 260, { scale: 1 });
   }
 
+  dust(x, y, color) {
+    for (let i = 0; i < 5; i++) {
+      const angle = Math.random() * Math.PI * 2;
+      const view = this.scene.add.rectangle(x, y, 4, 4, i % 2 ? 0x8a8070 : color).setDepth(8);
+      this.fade(view, 260, { x: x + Math.cos(angle) * 20, y: y + Math.sin(angle) * 14 });
+    }
+  }
+
   say(at, text, color) {
     const view = pixelText(this.scene, at.x, at.y - 44, text, color, 1).setDepth(31);
     this.fade(view, 900, { y: at.y - 84 });

@@ -162,6 +162,12 @@ export class SupportEffects {
   // A área do Ataque Elemental: um círculo em volta de quem levou o golpe
   openRing(x, y, attack, except) { this.spread(x, y, attack.ring * attack.areaScale, attack, except, 0.6); }
 
+  // O tiro bateu no chão ou na parede
+  touchGround(x, y, attack) {
+    this.art.dust(x, y, attack.color);
+    if (attack.ring) this.openRing(x, y, attack, null);
+  }
+
   spread(x, y, radius, attack, except, alpha) {
     this.art.ring(x, y, radius, attack.color, alpha);
     const area = { ...attack, boost: (attack.boost ?? 1) * (attack.areaMore ?? 1) };

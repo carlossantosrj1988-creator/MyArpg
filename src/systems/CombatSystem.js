@@ -72,9 +72,7 @@ export class CombatSystem {
       return;
     }
     if (projectile.chains > 0) {
-      const next = this.enemySystem.group.getChildren().filter((other) => other.active && other !== enemy && !projectile.hits.has(other) &&
-        Math.hypot(other.x - projectile.x, other.y - projectile.y) <= SUPPORT_RULES.chain.range)
-        .sort((a, b) => Math.hypot(a.x - projectile.x, a.y - projectile.y) - Math.hypot(b.x - projectile.x, b.y - projectile.y))[0];
+      const next = this.getChainTarget(projectile, enemy);
       if (next) {
         projectile.chains--;
         projectile.turn(Math.atan2(next.y - projectile.y, next.x - projectile.x));
@@ -82,6 +80,27 @@ export class CombatSystem {
       }
     }
     this.finish(projectile, enemy);
+  }
+  // Projéteis Colisores: o chão conta como impacto. O alvo antigo deixa de ser deste projétil, e o pulo trava no mais perto
+  land(projectile) {
+    const { x, y, attack } = projectile;
+    this.supportEffects?.touchGround(x, y, attack);
+    projectile.hits.clear();
+    if (projectile.forks > 0) {
+      for (const side of [-1, 1]) this.fireProjectile(projectile, projectile.angleNow + side * SUPPORT_RULES.fork.angle, attack, { home: projectile.home, forks: 0, chains: projectile.chains });
+      this.remove(projectile);
+      return;
+    }
+    if (projectile.chains > 0) {
+      const next = this.getChainTarget(projectile);
+      if (next) { projectile.chains--; projectile.turn(Math.atan2(next.y - y, next.x - x)); return; }
+    }
+    this.finish(projectile);
+  }
+  getChainTarget(projectile, except) {
+    const far = (enemy) => Math.hypot(enemy.x - projectile.x, enemy.y - projectile.y);
+    return this.enemySystem.group.getChildren().filter((enemy) => enemy.active && enemy !== except && !projectile.hits.has(enemy) && far(enemy) <= SUPPORT_RULES.chain.range)
+      .sort((a, b) => far(a) - far(b))[0] ?? null;
   }
   // Fim do caminho: some, ou volta para quem atirou
   finish(projectile, enemy) {
@@ -112,7 +131,9 @@ export class CombatSystem {
         }
       }
       if (hitEnemy) continue;
-      if (!projectile.returning && (this.hitsWall(hitbox) || projectile.isOutOfRange())) this.finish(projectile);
+      if (!projectile.returning && (this.hitsWall(hitbox) || projectile.isOutOfRange())) {
+        if (projectile.attack.collides) { projectile.advance(-delta); this.land(projectile); } else this.finish(projectile); // -delta: sai de dentro da parede
+      }
     }
   }
 }

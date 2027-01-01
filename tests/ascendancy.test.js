@@ -18,18 +18,18 @@ test('todo personagem tem 2 pontos e 4 ou mais para escolher, todas soltas, dent
 
 test('quaisquer 2, em qualquer ordem; remover devolve o ponto', () => {
   const tree = new Ascendancy();
-  assert.equal(tree.take('asc-4'), true);
-  assert.equal(tree.take('asc-1'), true);
-  assert.equal(tree.take('asc-2'), false);
-  assert.equal(tree.remove('asc-4'), true);
-  assert.equal(tree.take('asc-2'), true);
+  assert.equal(tree.take('comb-4'), true);
+  assert.equal(tree.take('comb-1'), true);
+  assert.equal(tree.take('comb-2'), false);
+  assert.equal(tree.remove('comb-4'), true);
+  assert.equal(tree.take('comb-2'), true);
   assert.equal(tree.free, 0);
 });
 
 test('save antigo, com 4 pontos ou passiva que não existe mais, não quebra', () => {
   const tree = new Ascendancy();
-  tree.load(['asc-6', 'asc-3', 'asc-2', 'asc-1']);
-  assert.deepEqual([...tree.active].sort(), ['asc-2', 'asc-3']);
+  tree.load(['comb-6', 'comb-3', 'comb-2', 'comb-1']);
+  assert.deepEqual([...tree.active].sort(), ['comb-2', 'comb-3']);
   tree.load(undefined);
   assert.equal(tree.free, ASCENDANCY_POINTS);
 });
