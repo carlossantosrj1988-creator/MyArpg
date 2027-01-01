@@ -152,7 +152,7 @@ Números de nível 1.
 | 20 | Feeding Frenzy | Invocação, Duração | As criaturas ficam agressivas, e quando acertam dão um bônus de dano e velocidade a todas. | **Suporte**, sem mudar número. Descrição: *As criaturas caçam inimigos sozinhas. Ao acertar, 25% de chance de todas entrarem em frenesi por 4 segundos, batendo mais forte e mais rápido*. **[PENDENTE]** quanto o frenesi dá |
 | 21 | Fresh Meat | Crítico, Invocação | Criatura recém-invocada tem muito mais crítico por uns segundos. | **Futuro** (Carlos): decidir com o kit do invocador. Só serve para criatura temporária |
 | 22 | Frigid Bond | Gelo, Vínculo, Duração | O vínculo com um aliado congela quem estiver na linha entre vocês. | **Descartada**: sem vínculos (link) e sem selos (brand) no jogo (Carlos) |
-| 23 | Frostmage | Excepcional, Gelo, Arcano, Magia | A magia ganha gelo igual a 22% da sua Mana reservada, e custa mais. | |
+| 23 | Frostmage | Excepcional, Gelo, Arcano, Magia | A magia ganha gelo igual a 22% da sua Mana reservada, e custa mais. | **Descartada** |
 | 24 | Greater Kinetic Instability | Excepcional, Crítico, Área, Gatilho, Ataque, Duração | Ver a decisão ao lado. | **Descartada**: sem versões Greater (Carlos) |
 | 25 | Greater Spell Cascade | Área, Magia, Excepcional | Ver a decisão ao lado. | **Descartada**: sem versões Greater (Carlos) |
 | 26 | Greater Spell Echo | Excepcional, Magia, Área | Ver a decisão ao lado. | **Descartada**: sem versões Greater (Carlos) |
