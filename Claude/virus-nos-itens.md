@@ -37,3 +37,9 @@ Fonte: cfnboost.com, guia de corrupção, lido em 2027-01-01. Entre parênteses,
 | Varinha | +1 nível das magias de um elemento; 20–30% de dano de magia; 10–15% de conjuração |
 | Cajado | +1 nível das magias de um elemento; 40–60% de dano de magia; 10–15% de conjuração |
 | Cetro | 15–25% de Espírito (Aura); bônus para aliados por perto |
+
+## Decididos, item por item
+
+Regra: 3 ou 4 opções por item, de preferência o que nenhum afixo dá. Valores **[TESTE]**.
+
+1. **Corpo [DECIDIDO]:** +15 a 25% da Defesa, Evasão ou Escudo da peça; +5 a 8% de Vida máxima; +1% no máximo das resistências elementais. O "5% menos dano recebido" o Carlos tirou: forte demais aqui. Guardado: parte do dano levado volta como Vida (precisa de regra nova).
