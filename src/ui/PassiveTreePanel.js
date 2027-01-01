@@ -298,6 +298,12 @@ export class PassiveTreePanel extends PixelPen {
       if (action === 'activate') this.births = [{ node: focus, at: performance.now() / 1000 }];
       return;
     }
+    // O caminho passa por atributo à escolha: pergunta qual só agora, depois do ACENDER
+    if (action === 'activate' && this.getPathChoice(this.focus)) {
+      this.picking = true;
+      this.info = this.describeCard(this.focus);
+      return;
+    }
     if (action === 'activate' || action === 'choose') {
       if (this.tree.isActive(this.focus.id)) {
         if (Number(choice) === this.tree.active.get(this.focus.id)) return;
@@ -336,7 +342,14 @@ export class PassiveTreePanel extends PixelPen {
     this.open(null);
   }
 
+  // As opções de atributo do caminho até um nó que não é de atributo. null se não há o que escolher
+  getPathChoice(node) {
+    if (node.escolha || this.tree.isActive(node.id)) return null;
+    return this.path.map((id) => this.tree.nodes.get(id)).find(({ escolha }) => escolha)?.escolha ?? null;
+  }
+
   open(node) {
+    this.picking = false;
     this.focus = node;
     this.path = node && !this.isAscended(node) ? this.tree.getPath(node.id) : [];
     this.info = node && this.describeCard(node);
@@ -362,16 +375,23 @@ export class PassiveTreePanel extends PixelPen {
         blocked: active ? !undo : locked || !ascendancy.free, removable: ascendancy.canRemove(node.id)
       };
     }
+    if (this.picking) {
+      const count = this.path.filter((id) => this.tree.nodes.get(id).escolha).length;
+      return {
+        title: 'QUAL ATRIBUTO?', options: this.getPathChoice(node), active: false, current: null, wide: true, color: '#ffffff', removable: false, blocked: false,
+        notes: [[count === 1 ? 'PARA O PONTO DE ATRIBUTO DO CAMINHO.' : `PARA OS ${count} PONTOS DE ATRIBUTO DO CAMINHO.`, '#cbd3f4']]
+      };
+    }
     const active = this.tree.isActive(node.id);
     const cost = this.path.length;
     const missing = cost - this.freePoints();
-    const options = node.escolha ?? this.path.map((id) => this.tree.nodes.get(id)).find((step) => step.escolha)?.escolha ?? null;
+    const options = node.escolha ?? null; // só o nó de atributo mostra a escolha
     const undo = this.currency.get(UNDO);
     const figure = this.homes.get(node.id);
     const keystone = KEYSTONE.get(node.id);
     if (keystone) {
       const waiting = this.tree.isWaiting(node.id);
-      // As opções dela aparecem quando só falta ela. Antes disso, o caminho pede as dos atributos
+      // As opções dela aparecem quando só falta ela
       const own = keystone.options && (active || cost === 1);
       return {
         title: keystone.name, options: own ? keystone.options : null, active, color: keystone.color, wide: true, free: waiting,
@@ -383,9 +403,7 @@ export class PassiveTreePanel extends PixelPen {
           ...(!active && missing > 0 ? [[`FALTA${missing === 1 ? '' : 'M'} ${plural(missing)}`, '#ffd23f']] : []),
           ...(waiting ? [['A PRIMEIRA ESCOLHA É DE GRAÇA.', '#ffd23f']] : active ? [[`${own ? 'TROCAR OU REMOVER' : 'REMOVER'} CUSTA 1 DESFAZER. VOCÊ TEM ${undo}`, '#cbd3f4']] : [])
         ],
-        blocked: active ? !undo : missing > 0, removable: active && this.tree.canRemove(node.id),
-        // Acender o caminho até ela também pede a escolha dos nós de atributo
-        ...(!active && !own && options ? { options, current: null } : {})
+        blocked: active ? !undo : missing > 0, removable: active && this.tree.canRemove(node.id)
       };
     }
     const element = ELEMENTS[node.elemento];
