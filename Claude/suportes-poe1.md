@@ -19,7 +19,7 @@ Pedido do Carlos (0.20): ver as suportes do PoE 1 **uma por uma**, começando pe
 | Int | 58 | 13 | **pronto**: 16 passivas, 8 suportes, 3 Keystones, 6 para o futuro, 25 fora |
 | For e Dex | 11 | 1 | **pronto**: 2 passivas, 1 suporte, 8 fora |
 | For e Int | 30 | 3 | **pronto**: 2 passivas, 4 suportes, 1 Keystone, 9 para o futuro, 14 fora |
-| Dex e Int | 40 | 5 | **em andamento** |
+| Dex e Int | 40 | 5 | **pronto**: 1 passiva, 2 suportes, 2 Keystones, 9 para o futuro, 26 fora |
 
 ## 1. For
 
@@ -295,7 +295,7 @@ Números de nível 1.
 | 37 | Trinity | nenhuma | Alternar fogo, gelo e raio acumula ressonância: até 30% mais dano elemental e penetração. | **Keystone**, guardada (Carlos): para a build que bate com os 3 elementos |
 | 38 | Unbound Ailments | nenhuma | Efeitos duram 35% mais, e são mais fortes. | **Futuro** (Carlos): rever com os efeitos dos elementos e o dano com o tempo |
 | 39 | Unholy Trinity | Excepcional, Físico, Caos, Raio | Como a Trinity, com raio, físico e caos. | **Descartada** |
-| 40 | Void Manipulation | Caos | 20% mais dano de caos, mas não causa dano elemental. | |
+| 40 | Void Manipulation | Caos | 20% mais dano de caos, mas não causa dano elemental. | **Passiva**, sem mudar número. Descrição: *20% mais dano de caos. Você não causa dano elemental* |
 
 Awakened: Cast On Critical Strike, Cast While Channelling, Deadly Ailments, Unbound Ailments, Void Manipulation.
 

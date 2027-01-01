@@ -328,3 +328,4 @@ Testado em navegador com toque simulado (dano, morte, três reinícios, joystick
 - 0.19: Titã, ramificação elemental em cima do INT (`src/config/titan.js`, `src/ui/tree/elements.js`). O céu agora cresce com a árvore (`TREE_LAYOUT.bounds`).
 - 0.20: nomes das constelações só ao tocar; letreiros das regiões só de longe.
 - Começou a etapa das passivas: o Carlos olha as suportes do PoE 1 uma por uma, de Força primeiro (`Claude/suportes-poe1.md`).
+- Terminada a triagem das 224 suportes do PoE 1. O que ficou está em `Claude/passivas-e-suportes-escolhidas.md`. Próximo: lugar e números de cada passiva na árvore.
