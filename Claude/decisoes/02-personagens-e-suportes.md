@@ -17,7 +17,7 @@
 
 ### Habilidades do Combatente (em criação, nada no jogo ainda)
 
-1. **Golpe Duplo** (ataque, corpo a corpo, Strike): **[DECIDIDO]** dois golpes rápidos no mesmo alvo, a cada uso. É a Double Strike do PoE. **[DECIDIDO]** no nível 1, cada golpe dá **100%** do dano da arma (nerf do Carlos; era 144%). **[DECIDIDO]** cada nível soma **9,3** ao dano: 100% no 1, 183,7% no 10, e segue somando acima do 10. (Leitura do Claude: soma pontos, não multiplica.) **[DECIDIDO]** custo de Mana de **4** no nível 1 a **7** no 10 (4, 4, 5, 5, 5, 6, 6, 6, 7, 7). Velocidade: 80% da arma, sem mudança do Carlos. **[PENDENTE]** sangramento. No PoE, do 1 ao 20, o dano multiplica por 2,85. Original no nível 1: cada golpe dá 144% do dano da arma, com 80% da velocidade de ataque dela, 25% de chance de sangrar, e custa 7 de Mana.
+1. **Golpe Duplo** (ataque, corpo a corpo, Strike): **[DECIDIDO]** dois golpes rápidos no mesmo alvo, a cada uso. É a Double Strike do PoE. **[DECIDIDO]** no nível 1, cada golpe dá **100%** do dano da arma (nerf do Carlos; era 144%). **[DECIDIDO]** cada nível soma **9,3** ao dano: 100% no 1, 183,7% no 10, e segue somando acima do 10. Soma pontos, não multiplica (confirmado). **[DECIDIDO]** custo de Mana de **4** no nível 1 a **7** no 10 (4, 4, 5, 5, 5, 6, 6, 6, 7, 7). Velocidade: 80% da arma, sem mudança do Carlos. **[PENDENTE]** sangramento. No PoE, do 1 ao 20, o dano multiplica por 2,85. Original no nível 1: cada golpe dá 144% do dano da arma, com 80% da velocidade de ataque dela, 25% de chance de sangrar, e custa 7 de Mana.
 2. **[PENDENTE]**
 3. **[PENDENTE]**
 4. **[PENDENTE]**
