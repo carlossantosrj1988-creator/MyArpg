@@ -1,0 +1,76 @@
+# Modificadores dos monstros: um por um
+
+Pedido do Carlos (2027-01-01): passar pelos do **PoE 2**, que são menos, e depois pelos do **PoE 1**.
+
+- Situação: `[ ]` falta decidir, `[x]` entra, `[g]` guardado, `[-]` fora.
+- **Já decidido:** mágico tem 1 modificador e raro tem 2 (com o mod da pedra, 3). Cada modificador soma +1 no mínimo e no máximo do que cai. O bando mágico divide o mesmo modificador. Os comuns do raro herdam **parte** de tudo que ele tem. Atordoar e maldição estão fora do jogo.
+- No PoE 2 o mágico tem 1 e o raro de 2 a 4. Fontes: pathofmuffins.com, gamesteed.org e wikily.gg, lidos em 2027-01-01.
+
+## Simples: mágico e raro
+
+| | # | Modificador | No PoE 2 |
+|---|---:|---|---|
+| [ ] | 1 | **Dano extra** de um tipo | 40% do dano como fogo, gelo, raio ou caos |
+| [ ] | 2 | **Veloz** | +30% de movimento, ataque e conjuração |
+| [ ] | 3 | **Certeiro** (crítico) | +300% de chance de crítico |
+| [ ] | 4 | **Resistente** (Vida) | +50% de Vida |
+| [ ] | 5 | **Resistência** a um tipo | +50% a fogo, gelo, raio ou caos, e +10% no máximo nos elementais |
+| [ ] | 6 | **Blindado** | +100% de armadura |
+| [ ] | 7 | **Evasivo** | +100% de evasão |
+| [ ] | 8 | **Escudo** | 25% da Vida como escudo |
+| [ ] | 9 | **Contra crítico** | o seu bônus de crítico cai 80% |
+| [ ] | 10 | **Regenera** | 2% da Vida por segundo |
+| [ ] | 11 | **Projéteis** | +4 |
+| [ ] | 12 | **Ricochete** (Chain) | pula +2, e 50% de chance de pular na parede |
+| [ ] | 13 | **Gigante** (área) | dobro da área |
+| [ ] | 14 | **Tiro longo** | até 60% mais dano quanto mais longe |
+| [ ] | 15 | **Quebra de Defesa** | quebra quase tudo em poucos golpes |
+| [ ] | 16 | **Veneno ou sangramento** | todo golpe aplica |
+| [ ] | 17 | **Queima, esfria ou eletriza** | todo golpe aplica |
+| [ ] | 18 | **Livre** (contra lentidão) | lentidão vale metade |
+
+## Do bando: só raro
+
+| | # | Modificador | No PoE 2 |
+|---|---:|---|---|
+| [ ] | 19 | **Aura de velocidade** | +25% para todos a 5 m |
+| [ ] | 20 | **Aura de dano** | +40% de dano físico |
+| [ ] | 21 | **Aura de escudo** | 30% da Vida como escudo |
+| [ ] | 22 | **Aura de resistência** | +35% a fogo, gelo e raio |
+| [ ] | 23 | **Protetor** | a cada 12 s, o bando fica imune por 5 s |
+| [ ] | 24 | **Curandeiro** | a cada 8 s cura o bando e corta 60% da sua cura |
+| [ ] | 25 | **Necromante** | revive o bando morto |
+| [ ] | 26 | **Devora-almas** | cada morte perto dá 1% de velocidade e 1% menos dano, até 50 |
+| [ ] | 27 | **Covarde** | metade do dano que leva vai para o bando |
+| [ ] | 28 | **Campeão** | +50% de Vida e +25% de dano |
+
+## Contra você: só raro
+
+| | # | Modificador | No PoE 2 |
+|---|---:|---|---|
+| [ ] | 29 | **Intangível** | só leva dano de quem está a 3 m |
+| [ ] | 30 | **Suga Mana** | um anel que drena Mana e trava a volta dela |
+| [ ] | 31 | **Suga poções** | tira cargas de quem está a 3,6 m |
+| [ ] | 32 | **Ceifador** | perto dele, você não se cura acima de 50% |
+| [ ] | 33 | **Bolha do tempo** | 25% mais lento e recargas 60% mais lentas dentro dela |
+| [ ] | 34 | **Aura de lentidão** | 30% menos movimento perto dele |
+| [ ] | 35 | **Sombra** | teleporta até você e deixa fumaça |
+| [ ] | 36 | **Furioso** | de tempos em tempos, mais dano e +25% de velocidade |
+
+## Chão e explosão: só raro
+
+| | # | Modificador | No PoE 2 |
+|---|---:|---|---|
+| [ ] | 37 | **Rastro** de fogo, gelo ou raio | fica 3 a 4 s no chão |
+| [ ] | 38 | **Explosões** de um elemento | círculos no chão que estouram depois |
+| [ ] | 39 | **Explode ao morrer** | o corpo estoura |
+| [ ] | 40 | **Conjurador** | paredes de fogo, prisões de gelo ou tempestade de raio |
+| [ ] | 41 | **Orbes** | bolas que te perseguem e explodem |
+| [ ] | 42 | **Bombardeiro** | tiros de morteiro caem em volta de você |
+| [ ] | 43 | **Barreira** | um escudo segura 90% do dano e depois explode |
+
+Deixei de fora da lista: precisão, atordoar e contra maldição (o jogo não tem), e os que são de mecânicas próprias do PoE 2 (Abismo, sangue, chefes).
+
+## Decisões
+
+(em ordem)
