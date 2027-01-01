@@ -12,3 +12,4 @@ Valor **por pequena**. Sem número dito por ele: o do PoE 1, como [TESTE].
 - **CRISTAL** [DECIDIDO]: 4% de Escudo de Vida aumentado em cada uma das 4.
 - **CORUJA** [DECIDIDO]: ficam os dois caminhos. Curto (2): 10% de regeneração de Mana aumentada em cada. Longo (3): 4% de Vida máxima aumentada em cada. [TESTE] tronco (1), que ele não falou: 10% de regeneração de Mana aumentada.
 - **OLHO** [DECIDIDO]: vira **um caminho só**, com 10% de regeneração de Mana aumentada em cada. Ficam 5 pequenas (saem g6 e g7), 50% ao todo.
+- **LUA** [DECIDIDO]: 4% de Escudo de Vida aumentado em cada uma das 2.
