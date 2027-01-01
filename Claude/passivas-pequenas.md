@@ -87,3 +87,4 @@ FOR fechado.
 
 ## FOR + INT
 
+- **DRAGÃO** [DECIDIDO]: tronco (2) e lado FILHOTES FEROZES (3) com 10% de dano de lacaio aumentado em cada; lado BANDO VELOZ (3) com velocidade de lacaio em cada. [TESTE] 6% de ataque, conjuração e movimento. (Ele chama as criaturas de **lacaios**. Ainda não existem no jogo.)
