@@ -199,7 +199,16 @@ Deixei de fora o que já temos com outro nome, as maldições, atordoar, os esta
 
 - **[DECIDIDO]** Mods de pedra que somam: **mágicos +1** modificador, e **raros +1 a 2**. Com eles o raro passa de 4, até 6. O dos mágicos entrou no lugar do "+1 nos normais", que saiu (feito na 0.55).
 
+## Como aparecem na tela
+
+- **[DECIDIDO]** (2027-01-01) Os nomes dos modificadores de mágicos e raros aparecem **só por escrito, na barra de vida do alvo** (a do alto da tela), como no PoE.
+- **[DECIDIDO]** Além do nome, cada modificador pode ter a **própria animação no monstro**: ficar maior, um sinal no cantinho quando tem evasão, as auras desenhadas no chão. A ideia é a do PoE, em **pixel e mais animado**.
+- **[DECIDIDO]** O estilo é o de **Vampire Survivors**: animação e brilho de **cassino e máquina de pinball**.
+- **[TESTE]** (Claude) Uma cor e um desenho por família; quem herda do raro mostra só um brilho pequeno; e as marcas de perigo no chão ficam sempre por cima dos brilhos, para dar para desviar.
+
 ## Falta decidir
+
+- Grupos de chance sugeridos pelo Claude (comuns desde o começo, médios no nível 20+, terror no 45+): esperando resposta.
 
 - A chance (peso) de cada modificador e a partir de que nível aparece.
 - Tamanho das auras e dos efeitos de perto, e como aparecem na tela.
