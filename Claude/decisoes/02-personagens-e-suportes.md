@@ -90,6 +90,7 @@ Nomes **[DECIDIDO]** pelo Carlos: **Ataque Duplo**, **Ataque Elemental** e **Tir
   - são **nodos únicos**: um pouco maiores, com destaque e imagem caprichada;
   - **apagadas ficam em cinza**. Ao escolher, tem um **efeito de conquista**, e o nodo fica bonito e animado.
 - **Feito (0.32):** 4 medalhões no Combatente (`src/ui/tree/medallions.js`), com moldura de ferro que vira ouro.
+- **[DECIDIDO]** Primeiro se criam as 4 passivas; **depois as imagens são refeitas conforme a habilidade de cada uma**. As da 0.32 o Carlos achou **sem cara de combate**: as novas precisam ter (arma, golpe, sangue, guerra), e não símbolo mágico.
 - **[PENDENTE]** O efeito das 4 do Combatente. Propostas do Claude, **sem efeito no jogo**: Embalo (velocidade por acerto), Fôlego de Guerra (1 de Mana por acerto), Foco (mais dano seguido no mesmo alvo) e Ressonância (explosão a cada 10 acertos).
 - **[PENDENTE]** Como se ganham os 2 pontos. Hoje já vêm livres. Remover custa 1 Desfazer.
 - **[DECIDIDO]** Passivas médias **menores** (0.9), a pedido do Carlos, para dar contraste com os planetas. A disposição da árvore fica como está.
