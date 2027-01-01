@@ -71,7 +71,10 @@ O Carlos está explicando por partes (2027-01-01). **Nada no jogo até ele dizer
 - **[DECIDIDO]** **Nenhum item aparece no corpo** do personagem: o desenho dele fica intocado. A exceção são as **armas**.
 - **[DECIDIDO]** A arma na mão aparece com o **desenho daquela arma**, não um genérico, e a **pose** segue o jeito de empunhar: espada de duas mãos tem pose de duas mãos; com duas facas aparecem as duas, uma em cada mão, e ele mexe cada mão com a sua.
 - **[DECIDIDO]** Cada jeito de empunhar tem a **sua animação** (parado, andando, golpe), e cada **habilidade** também.
-- **[DECIDIDO]** Referência de movimento: **Path of Exile 2**, que é mais limpo e atual. Só a movimentação; o desenho é nosso.
-- **[PENDENTE]** O **escudo** na mão aparece?
+- **[DECIDIDO]** Referência: as **animações** do **Path of Exile 2**, mais limpas e atuais. O desenho é nosso.
+- **[DECIDIDO]** **O acerto sai da animação, e quem manda na colisão é a habilidade.** Exemplo dele: no Ataque Duplo, a **arma tem que encostar no colisor do monstro** para contar o acerto; só aí saem o dano e o efeito. Por isso existem as regras de Strike. Projétil: a bala encosta; área: a área encosta.
+  - Hoje o golpe corpo a corpo acerta na hora em que começa, pela distância (62 px). Os monstros já batem pelo contato (`attackHitbox`).
+  - **[TESTE]** leitura do Claude: Strike continua num alvo só, mesmo que a arma passe por dois; a animação acelera com a velocidade de ataque; se o monstro sair antes do contato, o golpe erra; alcance do golpe estica o colisor da arma.
+- **[DECIDIDO]** O **escudo** aparece na mão.
 - **[PENDENTE]** Arma de duas mãos com a de apoio (Ajuste de Armamento). Sugestão do Claude: a de apoio fica na cintura ou nas costas, porque só a primária ataca.
 - **[PENDENTE]** Como a imagem se comporta em relação ao cenário: ele vai explicar.
