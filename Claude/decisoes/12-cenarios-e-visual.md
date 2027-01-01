@@ -97,3 +97,11 @@ O Carlos está explicando por partes (2027-01-01). **Nada no jogo até ele dizer
 - **[DECIDIDO]** A arma de fogo é segurada apontada para a frente, pronta para atirar: essa pose é a base da animação de ataque. A pose da espada ficou aprovada. O personagem gira na tela de equipar arrastando o dedo (0.48).
 - **[DECIDIDO]** O personagem tem rosto dentro do capuz, condizente com a imagem da ascendência dele; não fica mais o preto com olhos acesos (0.49).
 - **[DECIDIDO]** Rosto do Combatente: fica no fundo do capuz e quase não aparece, tem uma cicatriz, e passa imponência. É um cara comum, mas que você olha e respeita (0.50).
+
+## Crítico e efeitos de combate
+
+- **[DECIDIDO]** (2027-01-01) **Os números de dano não aparecem na luta**, nem no crítico. (Hoje o crítico ainda mostra o número, em `src/ui/CombatEffects.js`; sai quando a animação entrar.)
+- **[DECIDIDO]** No crítico, **a própria habilidade fica com uma animação melhor**, diferente para cada habilidade, e acontece algo animado mostrando que deu crítico. Estilo de cassino, pinball e Vampire Survivors.
+- **[DECIDIDO]** Essas animações podem ser **desligadas nas opções**. Desligadas, aparece a animação normal da habilidade com um **sinal discreto** de crítico.
+- **[DECIDIDO]** Por mais espalhafatosas que sejam, **não afetam o combate**: são só desenho.
+- **[TESTE]** (Claude) O que isso quer dizer no código: não mudam área, dano nem tempo do golpe; não param nem aceleram o jogo; não piscam nem tremem a tela inteira; ficam por baixo das marcas de perigo; e, se tiver muito crítico junto, o excesso cai para o sinal discreto, para não travar o celular.
