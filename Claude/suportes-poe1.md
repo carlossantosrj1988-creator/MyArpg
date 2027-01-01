@@ -135,7 +135,7 @@ Números de nível 1.
 | 3 | Arcane Surge | Arcano, Magia, Duração | Depois de gastar um pouco de Mana, por 4 s: 14% mais dano de magia, 20% de velocidade de conjuração e 30% de regeneração de Mana. | **Passiva**, sem mudar número. Descrição: *Ao gastar Mana com magias, ganhe um surto por 4 segundos: 14% mais dano de magia, 20% de velocidade de conjuração e 30% de regeneração de Mana*. Começa a valer quando as habilidades gastarem Mana. **[PENDENTE]** quanta Mana (no PoE, 15 no nível 1) |
 | 4 | Archmage | Raio, Arcano, Magia | A magia ganha raio igual a 8% da sua Mana, e custa 5% dela a mais. | **Keystone**, guardada para o futuro (Carlos). Combina com a Bateria Arcana e a Mente Sobre o Corpo |
 | 5 | Blasphemy | Maldição, Aura | Ver a decisão ao lado. | **Descartada**: marcas e maldições fora por enquanto (Carlos) |
-| 6 | Communion | Excepcional, Magia, Invocação, Físico | Magias ganham dano físico por criatura permanente sua. | |
+| 6 | Communion | Excepcional, Magia, Invocação, Físico | Magias ganham dano físico por criatura permanente sua. | **Passiva**. Descrição: *Suas magias ganham dano físico para cada criatura permanente sua*. **[PENDENTE]** quanto por criatura |
 | 7 | Concentrated Effect | Área | 25% mais dano em área, com área 30% menor. | |
 | 8 | Congregation | Excepcional, Invocação | Você pode ter 30% mais criaturas. | |
 | 9 | Controlled Destruction | Magia, Crítico | 25% mais dano, com 80% menos chance de crítico. | |
