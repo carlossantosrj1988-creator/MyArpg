@@ -9,6 +9,8 @@ Valor **por pequena**. Sem número dito por ele: o do PoE 1, como [TESTE].
 
 **Médias a mudar junto (ao aplicar):** velocidade que veio de gema é **MAIS** (multiplica) [DECIDIDO]. Mão Veloz (Adaga, Faster Attacks): 25% **mais** velocidade de ataque. Tempo Curto (Ampulheta, Faster Casting): 25% **mais** velocidade de conjuração, pela mesma regra. Hoje as duas somam (`attackSpeed`/`castSpeed`); passam para `moreAttackSpeed`/`moreCastSpeed`. Oito Patas (Aranha) não é de gema e continua somando.
 
+**Depois das pequenas [DECIDIDO]:** o Carlos vai rever as **médias** uma por uma. Ele já avisou que **+8% nas três resistências** é forte demais e vai mudar.
+
 ## INT
 
 - **CHAVE** [DECIDIDO]: as 2 pequenas do tronco (g308 e g309) **saem**, porque os lados são opostos. Ela se divide logo na entrada: ABREVIAR com 2 pequenas de **10% de duração de habilidade reduzida**, PROLONGAR com 2 de **10% de duração de habilidade aumentada**. Reduzida e aumentada somam entre si; o mais/menos da média multiplica. (Duração ainda não existe no jogo; mudar o desenho ao aplicar.)
@@ -45,4 +47,4 @@ DES + INT fechado.
 - **BOTA** [DECIDIDO]: tronco (1) e um caminho (2) com 5% de Evasão aumentada em cada; o outro caminho (2) com 4% de Vida máxima aumentada em cada.
 - **ESCORPIÃO** [DECIDIDO]: 10% de dano de projétil aumentado em cada uma das 4.
 - **ARCO** [DECIDIDO]: tronco (2) com 10% de dano com armas de fogo aumentado em cada; caminho do LEQUE (2) com 6% de velocidade de ataque em cada; caminho do PERFURAR (2) com 10% de dano com armas de fogo em cada; no terceiro caminho a média **FLECHA ADICIONAL sai** e vira **+1 de bônus de crítico**, com 5% de chance de crítico aumentada em cada uma das 2 pequenas. Nome da média nova [DECIDIDO]: **HEADSHOT**, em inglês mesmo. ("Dano com armas de fogo", pistola e rifle, é atributo novo.)
-- **CERVO** [DECIDIDO]: sai o caminho de 2 (g219 e g220); ficam 4 do lado do centro e 4 do lado do Lobo, todas com 5% de Evasão aumentada. Nenhuma pequena dá resistência. [PENDENTE] "não aumenta res" vale também para a média (+8% nas três)?
+- **CERVO** [DECIDIDO]: sai o caminho de 2 (g219 e g220); ficam 4 do lado do centro e 4 do lado do Lobo, todas com 5% de Evasão aumentada. Nenhuma pequena dá resistência. A média fica como está por enquanto.
