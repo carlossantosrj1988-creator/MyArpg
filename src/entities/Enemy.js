@@ -47,7 +47,6 @@ export class Enemy extends Phaser.GameObjects.Container {
     this.vision.arrived();
     return false;
   }
-  say(mark, color) { this.scene.combatEffects?.text(this.x, this.y - 95 * (this.type.scale ?? 1), mark, color, 2); }
   beginStrike(angle) {
     this.state = 'strike'; this.attackDirection = angle; this.attackElapsed = 0;
     this.attackHitRegistered = false; this.attackHitbox = null;
@@ -66,8 +65,7 @@ export class Enemy extends Phaser.GameObjects.Container {
     const dx = target.x - this.x, dy = target.y - this.y;
     const distance = Math.hypot(dx, dy) || 1, angle = Math.atan2(dy, dx);
     if (this.state === 'chase') {
-      const change = this.vision.look(distance, delta);
-      if (change === 'noticed') this.say('!', '#ffd23f');
+      this.vision.look(distance, delta); // tudo escondido: nada aparece na tela
       if (!this.vision.awake && !this.goHome()) {
         this.body.setVelocity(0, 0); this.animationSystem?.idle(this.sprite, 'ashen-brute', this.facing);
         return;
@@ -135,7 +133,7 @@ export class Enemy extends Phaser.GameObjects.Container {
   takeDamage(amount) {
     if (this.invulnerable > 0) return false;
     this.sinceDamage = 0;
-    if (this.vision.hit()) this.say('?', '#ffffff');
+    this.vision.hit();
     const absorbed = Math.min(this.shield, amount); // o Escudo vem antes da Vida
     this.shield -= absorbed;
     this.hp = Math.max(this.hp - (amount - absorbed), 0);

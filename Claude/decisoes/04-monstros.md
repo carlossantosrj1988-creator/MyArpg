@@ -104,7 +104,8 @@ O sorteio é como um baralho: a quantidade de cada tipo é certa, e só o lugar 
 - **[DECIDIDO]** Quem bate no teto volta **até a metade do teto** antes de brigar de novo, para não ficar sendo puxado toda hora.
 - **[DECIDIDO]** Criatura nossa que bateu no teto e em **5 segundos** não conseguiu voltar até a metade (presa numa parede, lenta demais) **reaparece perto do jogador**. **Feito (0.37)** no Irmão de Combate; as criaturas usam o mesmo `RETURN_LIMIT`.
 - **[TESTE]** O monstro usa a mesma regra: você passou do teto, ele desiste e volta para o lugar dele. No caminho, só te percebe de novo dentro de metade do teto.
-- **Feito (0.36)** nos monstros e no Irmão de Combate. Aparece **!** quando ele te vê e **?** quando leva hit sem saber de quem.
+- **Feito (0.36)** nos monstros e no Irmão de Combate.
+- **[DECIDIDO]** O raio é **todo escondido**, como no PoE: nenhum aviso na tela de que o monstro viu, entrou em alerta ou desistiu. (Os sinais ! e ? da 0.36 saíram na 0.38.)
 - **[TESTE]** Números em `src/config/vision.js`: tela 400 px; corpo a corpo 200, à distância 300, chefe 300; alerta dura 5 s, dobra, e **triplica nos raros**.
 - **[PENDENTE]** Quem acorda chama os colados nele? No modo de ondas todos vêm direto? (sugestões do Claude)
 - No código: `src/systems/Vision.js`, lido em `Enemy.updateAI`. As criaturas usam `VISION_CAP.creature` quando existirem.
