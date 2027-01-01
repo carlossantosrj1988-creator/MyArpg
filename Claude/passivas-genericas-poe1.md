@@ -3,9 +3,10 @@
 Pedido do Carlos: completar os lugares que sobram com passivas comuns da árvore do PoE, como escudo e projétil adicional. Sobram **34 estrelas médias** depois das 49 passivas que vieram das suportes.
 
 - Fonte: árvore oficial do PoE 1 (`grindinggear/skilltree-export`). Das mais de 400 passivas médias de lá, o Claude separou estas, que funcionam com as nossas regras.
-- Ficou de fora o que usa o que não temos: precisão, atordoar, cargas, frascos, gritos, armadilhas, minas, maldições, marcas, selos, vínculos, roubo de Vida, machado, maça e garra.
+- Ficou de fora o que usa o que não temos: precisão, atordoar, cargas, gritos, armadilhas, minas, maldições, marcas, selos, vínculos, roubo de Vida, machado, maça e garra.
 - Descrições adaptadas pelo Claude. Os números são os do PoE. "% de dano" é aumento somado, e não multiplicado.
 - Os números fixos de Vida e Escudo (20, 30, 50) foram feitos para o PoE: aqui o personagem começa com 50 de Vida, então precisam de ajuste.
+- Temas que o Carlos pediu primeiro: **Vida, Defesa, Evasão, resistências, poção e movimentação**.
 - Coluna **Virou**: decisão do Carlos.
 
 | Nº | Tema | Nome | O que faz | Virou |
@@ -54,3 +55,11 @@ Pedido do Carlos: completar os lugares que sobram com passivas comuns da árvore
 | 42 | Atributos | Utmost Might | +40 de FOR e 8% de FOR | |
 | 43 | Atributos | Utmost Swiftness | +40 de DES e 8% de DES | |
 | 44 | Atributos | Utmost Intellect | +40 de INT e 8% de INT | |
+| 45 | Poção | Herbalism | 10% de Vida máxima e poções recuperam 30% mais rápido | |
+| 46 | Poção | Natural Remedies | Poções duram 20% mais e têm 10% mais efeito | |
+| 47 | Poção | Replenishing Remedies | As cargas das poções voltam 15% mais rápido | |
+| 48 | Poção | Field Medicine | A poção de Vida recupera 30% mais | |
+| 49 | Poção | Druidic Rite | 20% de Mana máxima e poções duram 20% mais | |
+| 50 | Movimentação | Quickstep | 6% de velocidade de movimento | |
+| 51 | Movimentação | Aspect of the Lynx | 20% de dano de ataque, 5% de velocidade de movimento e 20% de chance de crítico | |
+| 52 | Movimentação | Mysticism | 40% de regeneração de Mana depois de usar Rolar, Teleporte ou Corrida | |
