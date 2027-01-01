@@ -119,7 +119,7 @@ Números de nível 1.
 | 35 | Vile Toxins | nenhuma | Veneno 10% mais forte, e cada veneno no alvo faz o golpe dar 5% mais dano, até 5. | **Futuro** (Carlos): rever quando o veneno existir. Palpite do Claude era passiva |
 | 36 | Voidstorm | Excepcional, Ataque, Área, Duração, Arco | Tiros que caem do céu também criam uma tempestade do vazio. | **Descartada** |
 | 37 | Volley | Projétil | Mais 2 projéteis saindo lado a lado, com 12% menos dano. | **Descartada**: fica só a Multiple Projectiles (Carlos) |
-| 38 | Windburst | Ataque, Projétil, Gatilho, Área, Duração, Arco | Depois de andar 10 metros, o próximo acerto solta uma rajada de vento. | |
+| 38 | Windburst | Ataque, Projétil, Gatilho, Área, Duração, Arco | Depois de andar 10 metros, o próximo acerto solta uma rajada de vento. | **Suporte**, sem mudar número. Descrição: *A cada 10 metros andados, seu próximo ataque que acertar solta redemoinhos que vagam, atravessam inimigos e explodem* |
 | 39 | Withering Touch | Caos, Físico, Ataque, Duração | Ganha 10% do dano físico como caos, e 25% de chance de fazer definhar (o alvo recebe mais dano de caos). | |
 
 Awakened: Added Cold Damage, Arrow Nova, Chain, Cold Penetration, Enhance, Fork, Greater Multiple Projectiles, Swift Affliction, Vicious Projectiles.
