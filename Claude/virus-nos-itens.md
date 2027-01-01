@@ -43,3 +43,4 @@ Fonte: cfnboost.com, guia de corrupção, lido em 2027-01-01. Entre parênteses,
 Regra: 3 ou 4 opções por item, de preferência o que nenhum afixo dá. Valores **[TESTE]**.
 
 1. **Corpo [DECIDIDO]:** +15 a 25% da Defesa, Evasão ou Escudo da peça; +5 a 8% de Vida máxima; +1% no máximo das resistências elementais. O "5% menos dano recebido" o Carlos tirou: forte demais aqui. Guardado: parte do dano levado volta como Vida (precisa de regra nova).
+2. **Cabeça [DECIDIDO]:** +10 a 15 de Aura; +4 a 7% de Mana máxima; +10 a 15% de chance de crítico (aumentada). Desligado até existir lacaio: +1 nível dos lacaios.
