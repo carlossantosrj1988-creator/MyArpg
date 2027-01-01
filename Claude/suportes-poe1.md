@@ -18,8 +18,8 @@ Pedido do Carlos (0.20): ver as suportes do PoE 1 **uma por uma**, começando pe
 | Dex | 39 | 9 | **pronto**: 12 passivas, 7 suportes, 3 para o futuro, 17 fora |
 | Int | 58 | 13 | **pronto**: 16 passivas, 8 suportes, 3 Keystones, 6 para o futuro, 25 fora |
 | For e Dex | 11 | 1 | **pronto**: 2 passivas, 1 suporte, 8 fora |
-| For e Int | 30 | 3 | **em andamento** |
-| Dex e Int | 40 | 5 | depois |
+| For e Int | 30 | 3 | **pronto**: 2 passivas, 4 suportes, 1 Keystone, 9 para o futuro, 14 fora |
+| Dex e Int | 40 | 5 | **em andamento** |
 
 ## 1. For
 
@@ -243,7 +243,7 @@ Números de nível 1.
 | 24 | Physical to Lightning | Raio, Físico | Metade do dano físico vira raio, e ainda ganha 10% do físico como raio extra. | **Futuro** (Carlos): decidir junto com a Cold to Fire, a família de troca de elemento |
 | 25 | Scornful Herald | Excepcional, Crítico, Arauto | O arauto perde o bônus, mas ganha 8% de chance base de crítico. | **Descartada**: arauto é aura, e aura não tem encaixe |
 | 26 | Spell Totem | Magia, Totem | Um totem conjura a magia por você, com 55% menos dano e 40% mais devagar. | **Suporte**, sem mudar número (aceito pelo Carlos). Descrição: *Um totem conjura a magia por você durante 8 segundos, com 55% menos dano e 40% mais devagar*. Usa o mesmo totem da Earthbreaker e da Ballista |
-| 27 | Spellblade | Magia | Magias ganham 40% do dano da sua arma corpo a corpo de uma mão. | |
+| 27 | Spellblade | Magia | Magias ganham 40% do dano da sua arma corpo a corpo de uma mão. | **Keystone**, guardada para o futuro, com **50%** (buff do Carlos; era 40%) |
 | 28 | Transfusion | Excepcional, Magia, Invocação | A magia custa Vida, e a Vida gasta dá cargas às criaturas. | **Descartada**: sem cargas no jogo |
 | 29 | Vaal Sacrifice | Excepcional, Magia, Vaal | Repete uma magia Vaal gastando toda a Vida e todo o Escudo. | **Descartada**: sem Vaal no jogo (Carlos) |
 | 30 | Vaal Temptation | Excepcional, Vaal | Habilidade Vaal cobra Vida no lugar da espera. | **Descartada**: sem Vaal no jogo (Carlos) |
