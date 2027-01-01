@@ -95,3 +95,6 @@ FOR fechado.
 - **SOL** [DECIDIDO]: a **média Pele de Diamante cai de +15% para +5%** nas três resistências elementais. Pequenas em Defesa aumentada (5% [TESTE]), e **entra uma bifurcação igual** com 4% de Escudo de Vida aumentado em cada, chegando na mesma média. [TESTE] 4 de cada lado (8 no total), dividindo logo na entrada.
 - **BALANÇA** [DECIDIDO]: a passiva inicial (1) e o lado FÉ E AÇO (2) com Defesa aumentada (5% [TESTE]) em cada; lado CORPO E MENTE (2) com 10% de regeneração de Mana aumentada em cada. Saem as 3 que ligam com a parte de baixo (g334 a g336): deixa de ser ponte. **Média CORPO E MENTE:** a regeneração de Mana vira **15% de velocidade de regeneração de Mana** (`manaRegenerationSpeed`, o intervalo entre pulsos); Vida e Mana ficam. **Média FÉ E AÇO:** os +8% nas três resistências viram **+3% de resistência a fogo**; o resto fica (leitura do Claude, ele não contestou).
 - **FÊNIX** [DECIDIDO]: vira **um caminho só**: ficam 5 pequenas (saem g86 e g87), com 10% de Vida de lacaio aumentada em cada.
+- **SINO** [DECIDIDO]: as 4 pequenas com 1% de Aura máxima aumentada em cada; os dois caminhos ficam. Média Bênção Eterna: **10% MAIS Aura máxima** (multiplica), e **sai** a regra de uma aura só. Essa regra vai para uma **Keystone que dá uma aura grátis**.
+
+**Todas as pequenas definidas em 2027-01-01.** Ao aplicar, gerar o mapa.

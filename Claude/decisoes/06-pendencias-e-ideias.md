@@ -60,3 +60,4 @@ Não inventar resposta para nada desta lista. Perguntar ao Carlos, uma coisa por
 
 - **Keystone de bloqueio em área** (Carlos): bloqueia área com metade do bloqueio. Junto dela, o atributo **bloqueio máximo**. Detalhes em `08-numeros-e-armas.md`.
 - **Roubar um modificador de um raro ao matar, por 20 s** (era do Carrasco, Machado): o Carlos tirou da árvore e guardou para um **item único** ou para o futuro.
+- **Keystone da aura grátis** (Carlos): uma aura que não reserva Aura; a regra "só uma aura ativa", que era da Bênção Eterna (Sino), vai para ela. Falta nome, lugar e preço.
