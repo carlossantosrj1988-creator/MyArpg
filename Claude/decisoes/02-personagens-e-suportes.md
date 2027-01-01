@@ -233,12 +233,12 @@ Conversada em 31/12/2026. Base: Divine Shield do **PoE 1**. Nome provisório do 
 
 O Carlos separou para fazer depois. Falta o lugar e o número de cada uma.
 
-- **Movimentação melhorada** (original do Carlos) **[DECIDIDO]**: uma Keystone em que se **escolhe 1 de 3** opções, cada uma uma versão melhorada de uma movimentação. Usa o mesmo sistema de escolha da Intocável (`options`). As três, do Carlos:
+- **Movimentação melhorada** (original do Carlos) **[DECIDIDO]**: uma Keystone que **melhora a movimentação** do personagem. Cada uma das três ganha algo diferente, do Carlos:
   - **Rolamento:** a distância aumenta em **metade do seu bônus de velocidade de movimento**. Com +30% de movimento, rola 15% mais longe.
   - **Teletransporte:** guarda **2 usos**.
   - **Corrida:** apanhar correndo **não derruba mais** (hoje cai por 3 s), mas **ainda interrompe a corrida** (entendimento do Claude, confirmar).
   - **[PENDENTE]** Nome, lugar e se tem algum preço.
-  - A movimentação passa a ser **a que ele escolher na Keystone**, já melhorada, mesmo que no nível 10 tenha pegado outra (entendimento do Claude). Ao tirar a Keystone, volta a do nível 10 **[TESTE]**.
+  - **[DECIDIDO]** A movimentação **não muda**: a escolhida no nível 10 fica para sempre. A Keystone melhora a que o personagem já tem, sozinha, sem pedir escolha.
 - **Iron Grip** (PoE 1): Força aumenta o dano de **projétil**.
 - **Iron Will** (PoE 1): Força aumenta o dano de **magia**.
 - **Archmage** (PoE 1): magias ganham dano de raio igual a 8% da Mana máxima e custam 5% da Mana a mais. Combina com a **Bateria Arcana** e a **Mente Sobre o Corpo**.
