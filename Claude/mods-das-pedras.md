@@ -10,6 +10,7 @@ O Carlos pediu (2027-01-01): pegar **todos os mods de Waystone do PoE 2** e deci
 - **[TESTE]** O tier do mod segue a regra de nível dos itens (1, 11, 31, 51, 71), com o nível de queda da pedra: T5 em qualquer pedra, T4 da T3 em diante, T3 da T8, T2 da T13 e T1 da T18.
 - **[DECIDIDO]** A raridade também vem dos itens vestidos; a **quantidade só vem da pedra**.
 - **[DECIDIDO]** A regra da quantidade continua a mesma: arredonda para baixo, sem virar chance (o Carlos recusou a mudança).
+- **[DECIDIDO]** A separação entre prefixo e sufixo é **igual à do PoE**; não precisa rediscutir em cada mod. Cada um é visto só para saber se entra, fica fora ou entra desligado. **[PENDENTE]** Crítico e Velocidade: o Carlos disse sufixo, mas no PoE 2 são prefixo.
 - `*`: aparece na lista completa, mas não nas listas separadas por tier que consultei; pode ter saído do jogo ou ser raro.
 - Fonte: vhpg.com/poe-2-waystone-mods, dados de 20/12/2026, conferida com rankedboost.com. O poe2db e a wiki não abriram.
 
@@ -31,7 +32,7 @@ O Carlos pediu (2027-01-01): pegar **todos os mods de Waystone do PoE 2** e deci
 | [x] | 14 | **Sangramento** | Chance de sangrar ao acertar | 5 a 25% | monstros mais eficazes (13%) | prefixo |
 | [x] | 15 | **Quebra de armadura** | O dano físico quebra a sua armadura | 15 a 45% | mais mágicos e raros (19%) | prefixo |
 | [-] | 16 | **Atordoar** | Atordoam mais fácil | 50 a 110% | monstros mais eficazes (13%) | prefixo |
-| [ ] | 17 | **Área** | Habilidades em área maiores | 50% | só mais pedras | sufixo * |
+| [x] | 17 | **Área** | Habilidades em área maiores | 50% | só mais pedras | sufixo * |
 | [ ] | 18 | **Resistência elemental** | Mais resistência a fogo, gelo e raio | +20 a 40% | raridade (14%) | sufixo |
 | [ ] | 19 | **Blindados** | Monstros com armadura | sim ou não | mais mágicos e raros (18%) | sufixo |
 | [ ] | 20 | **Evasivos** | Monstros com evasão | sim ou não | tamanho de grupo (6%) | sufixo |
@@ -71,3 +72,4 @@ Onze são da mecânica Abismo, que não temos. Dos outros, ideias que servem sem
 14. **Sangramento** (prefixo, raridade): entra, **desligado** até a regra existir. T5 5 a 8%, T4 9 a 12%, T3 13 a 16%, T2 17 a 20%, T1 21 a 25%.
 15. **Quebra de armadura** (prefixo, raridade): entra. **[DECIDIDO]** é um **debuff** no jogador. T5 15 a 20%, T4 21 a 26%, T3 27 a 32%, T2 33 a 38%, T1 39 a 45% do dano físico, tirados do valor de Defesa. **[TESTE]** volta inteira após 4 s sem golpe físico.
 16. **Atordoar**: fora, porque o jogo não tem atordoar (`decisoes/06`).
+17. **Área maior** (sufixo, quantidade): entra. T5 10 a 17%, T4 18 a 25%, T3 26 a 33%, T2 34 a 41%, T1 42 a 50%.
