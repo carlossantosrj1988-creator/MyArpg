@@ -40,13 +40,13 @@ O Carlos pediu (2027-01-01): pegar **todos os mods de Waystone do PoE 2** e deci
 | [x] | 22 | **Firmeza** | Mais difíceis de atordoar e de pegar efeitos | 30 a 79% | monstros mais eficazes (13%) | sufixo |
 | [x] | 23 | **Efeitos elementais** | Aplicam mais queimar, gelar e eletrizar | 60 a 130% | raridade (11%) | sufixo |
 | [x] | 24 | **Contra crítico** | Recebem menos dano extra do seu crítico | 15 a 30% | mais mágicos e raros (18%) | sufixo |
-| [ ] | 25 | **Contra maldição** | Maldições pegam menos neles | 20 a 50% | raridade (10%) | sufixo |
+| [x] | 25 | **Contra maldição** | Maldições pegam menos neles | 20 a 50% | raridade (10%) | sufixo |
 | [ ] | 26 | **Chão em chamas** | Manchas de fogo no mapa | 4 a 7 por 100 quadros | monstros mais eficazes (15%) | sufixo |
 | [ ] | 27 | **Chão gelado** | Manchas de gelo no mapa | 3 a 6 por 100 quadros | raridade (12%) | sufixo |
 | [ ] | 28 | **Chão eletrizado** | Manchas de raio no mapa | 5 a 8 por 100 quadros | tamanho de grupo (7%) | sufixo |
-| [ ] | 29 | **Maldição: Enfraquecer** | Você é amaldiçoado de tempos em tempos e causa menos dano | sim ou não | monstros mais eficazes (16%) | sufixo |
-| [ ] | 30 | **Maldição: Lentidão** | Você é amaldiçoado de tempos em tempos e fica lento | sim ou não | tamanho de grupo (8%) | sufixo |
-| [ ] | 31 | **Maldição: Fraqueza Elemental** | Você é amaldiçoado de tempos em tempos e perde resistência | sim ou não | raridade (13%) | sufixo |
+| [x] | 29 | **Maldição: Enfraquecer** | Você é amaldiçoado de tempos em tempos e causa menos dano | sim ou não | monstros mais eficazes (16%) | sufixo |
+| [x] | 30 | **Maldição: Lentidão** | Você é amaldiçoado de tempos em tempos e fica lento | sim ou não | tamanho de grupo (8%) | sufixo |
+| [x] | 31 | **Maldição: Fraqueza Elemental** | Você é amaldiçoado de tempos em tempos e perde resistência | sim ou não | raridade (13%) | sufixo |
 | [ ] | 32 | **Resistência máxima** | Seu teto de resistência cai | 3 a 10 pontos | tamanho de grupo (10%) | sufixo |
 | [ ] | 33 | **Poções** | Suas poções carregam menos | 20 a 35% | tamanho de grupo (7%) | sufixo |
 | [ ] | 34 | **Recuperação** | Você recupera menos Vida e Escudo | 20 a 40% | raridade (15%) | sufixo |
@@ -80,3 +80,4 @@ Onze são da mecânica Abismo, que não temos. Dos outros, ideias que servem sem
 22. **Firmeza** (sufixo, quantidade): **desligado**; o Carlos vai rever quando queimar, gelar e eletrizar existirem. Sem a parte de atordoar. T5 30 a 39%, T4 40 a 49%, T3 50 a 59%, T2 60 a 69%, T1 70 a 79%.
 23. **Efeitos elementais fortes** (sufixo, quantidade): **desligado**, rever junto com o 22. T5 60 a 73%, T4 74 a 87%, T3 88 a 101%, T2 102 a 115%, T1 116 a 130%.
 24. **Proteção contra crítico** (sufixo, quantidade): entra modificado. **[DECIDIDO]** tira direto do multiplicador do crítico, e não em %: T5 0,5, T4 1, T3 1,5, T2 2, T1 2,5. **[TESTE]** O crítico nunca cai abaixo de x1.
+25, 29, 30 e 31. **Contra maldição e as três maldições no jogador** (sufixos, quantidade): **guardados, desligados**, até o jogo ter maldições. Ideia do Claude para quando voltar: as três como debuff que bate de tempos em tempos.
