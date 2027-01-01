@@ -108,3 +108,6 @@ O Carlos está explicando por partes (2027-01-01). **Nada no jogo até ele dizer
 - **[DECIDIDO]** As animações de crítico são ligadas **ao personagem e às habilidades dele**. **Sem** letreiro de sequência, "jackpot" ou outro enfeite solto na tela (sugestão do Claude, recusada).
 - **[DECIDIDO]** O personagem **não faz gesto diferente** no crítico. A habilidade é a mesma, com o mesmo movimento e o mesmo número de golpes: o que muda é o **desenho dela**, que fica mais extravagante, **sem mudar muito, para não confundir o jogo**.
   - Exemplo do Carlos: uma habilidade de dois cortes continua com os dois cortes; no crítico, o corte faz **jorrar sangue** do monstro atingido. A mesma ideia nas outras, sempre algo mais extravagante.
+- **[DECIDIDO]** O corte pode ter **mais brilho e sair colorido**.
+- Exemplos para as outras habilidades (**[TESTE]**, sugestão do Claude): pancada solta lascas e poeira; tiro espirra sangue pelas costas; fogo solta labareda; gelo estilhaça; raio salta pelo corpo do monstro. Quem não sangra solta outra coisa (caveira, osso; robô, parafuso).
+- **Ainda é só ideia:** o Carlos pediu para não aplicar no jogo por enquanto.

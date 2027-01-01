@@ -136,3 +136,7 @@ O sorteio é como um baralho: a quantidade de cada tipo é certa, e só o lugar 
 
 - **[DECIDIDO]** (2027-01-01) As listas do PoE 2 e do PoE 1 foram vistas uma por uma: **49 entram**, 4 guardados e 3 fora. Tudo em `Claude/modificadores-dos-monstros.md`. Ainda não estão no jogo.
 - **[DECIDIDO]** **Nenhuma combinação é proibida.** Um raro pode ser pior que um chefe, como no PoE.
+
+## A corrigir
+
+- O monstro de teste (Bruto Cinzento) bate com a **cauda** em vez da **garra**. Apontado pelo Carlos em 2027-01-01; não mexer até ele pedir.
