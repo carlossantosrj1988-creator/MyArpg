@@ -119,6 +119,7 @@ Nomes **[DECIDIDO]** pelo Carlos: **Ataque Duplo**, **Ataque Elemental** e **Tir
 - **[DECIDIDO]** A árvore precisa ter **espaço livre** em volta das médias para essa iluminação caber.
 - **[PENDENTE]** Bônus das passivas pequenas e médias. São 64 médias em 54 galhos: 8 galhos têm duas e o Arco tem três, então precisam de uma segunda figura de constelação.
 - **[DECIDIDO]** **Planetas ficam reservados para as Keystones**, no futuro. Não usar planeta em passiva média. O nome da Keystone **não aparece no céu**, só no cartão, ao tocar.
+- **[DECIDIDO]** (0.42) A árvore tem **busca**: apaga o céu inteiro e acende só o que foi achado, quantos forem. Acha pela figura (coruja), pelo nome da passiva e por qualquer palavra da descrição, com palavras próximas (block, crit, pistola, frio) e letra trocada. Vale para pequenas, médias, Keystones, ascendência e atributos. Regras em `src/ui/tree/search.js`.
 - **[DECIDIDO]** (0.41) A escolha de atributo (+5 FOR, DES, INT ou +2 em todos) **só aparece no cartão do nó de atributo**. Nas outras passivas o cartão tem só ACENDER; se o caminho passa por atributo à escolha, a pergunta vem depois do toque (**[TESTE]**).
 - **[DECIDIDO]** (0.20) O nome das constelações também **só aparece ao tocar**, mesmo com estrela acesa. **[TESTE]** Os letreiros INT, DES e FOR ficam só no mapa de longe (VER TUDO).
 - Resumo: **o suporte transforma a habilidade, e a árvore deixa ela forte.**

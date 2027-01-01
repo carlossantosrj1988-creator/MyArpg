@@ -13,6 +13,7 @@ import { Raster, toRgb } from './tree/Raster.js';
 import { drawElement } from './tree/elements.js';
 import { drawMedallion, drawAura, drawConquest } from './tree/medallions.js';
 import { drawPlanet } from './tree/planets.js';
+import { buildSearch } from './tree/search.js';
 import { Sky } from './tree/sky.js';
 
 // Tela da árvore: um mapa do céu em pixel. Cada galho de passivas é uma constelação, com a figura dela atrás.
@@ -94,6 +95,9 @@ export class PassiveTreePanel extends PixelPen {
     this.births = [];        // estrelas acabando de acender
     this.constellations = buildConstellations(this.tree.data);
     this.homes = new Map(this.constellations.flatMap((figure) => figure.ids.map((id) => [id, figure])));
+    this.search = buildSearch([...this.tree.data.nos, ...this.ascended], this.homes, this.ascendancy);
+    this.found = null; // ids achados na busca; null = busca fechada ou vazia
+    this.bindSearch();
 
     // Nada do que acontece aqui pode chegar ao jogo
     for (const type of ['touchstart', 'touchmove', 'touchend', 'touchcancel', 'mousedown', 'mousemove', 'mouseup', 'pointerdown', 'pointerup']) {
@@ -102,7 +106,8 @@ export class PassiveTreePanel extends PixelPen {
     this.bindGestures();
     document.getElementById('game').appendChild(this.root);
 
-    const resize = () => { if (this.visible) this.measure(); };
+    // O teclado aberto encolhe a tela em alguns celulares: enquanto ele escreve, o céu fica como estava
+    const resize = () => { if (this.visible && !(document.activeElement === this.input && this.root.clientWidth === this.size.width)) this.measure(); };
     window.addEventListener('resize', resize);
     scene.events.once('shutdown', () => {
       window.removeEventListener('resize', resize);
@@ -122,6 +127,55 @@ export class PassiveTreePanel extends PixelPen {
   }
 
   freePoints() { return getPassivePoints(this.player.stats.level) - this.tree.used; }
+
+  // ---- Busca ----
+  // Um campo invisível chama o teclado, e o cabeçalho desenha a letra
+  bindSearch() {
+    this.input = document.createElement('input');
+    Object.assign(this.input, { type: 'text', maxLength: 32, autocomplete: 'off', spellcheck: false, enterKeyHint: 'search', className: 'name-input', hidden: true });
+    this.input.setAttribute('aria-label', 'Buscar na árvore');
+    this.root.appendChild(this.input);
+    for (const type of ['keydown', 'keyup', 'keypress']) this.input.addEventListener(type, (event) => event.stopPropagation()); // letra não é comando do jogo
+    this.input.addEventListener('keydown', ({ key }) => { if (key === 'Enter') this.input.blur(); if (key === 'Escape') this.closeSearch(); });
+    this.input.addEventListener('input', () => this.runSearch());
+    this.input.addEventListener('blur', () => setTimeout(() => { if (this.visible) this.measure(); }, 300));
+    // Tocar no mapa fecha o teclado, mas o resultado fica
+    this.canvas.addEventListener('pointerdown', () => this.input.blur());
+    this.canvas.addEventListener('mousedown', (event) => event.preventDefault()); // senão o navegador tira o foco logo depois de abrir
+  }
+
+  openSearch() {
+    this.open(null);
+    this.input.hidden = false;
+    this.input.focus();
+  }
+
+  closeSearch() {
+    clearTimeout(this.searchTimer);
+    this.input.blur();
+    this.input.value = '';
+    this.input.hidden = true;
+    this.found = null;
+  }
+
+  runSearch() {
+    clearTimeout(this.searchTimer);
+    this.open(null);
+    const ready = this.input.value.trim().length > 1;
+    this.found = ready ? this.search(this.input.value) : null;
+    if (this.found?.size) this.searchTimer = setTimeout(() => this.showFound(), 450);
+  }
+
+  // Leva o céu até caber tudo que foi achado
+  showFound() {
+    const nodes = [...this.tree.data.nos, ...this.ascended].filter(({ id }) => this.found?.has(id));
+    if (!nodes.length) return;
+    const [xs, ys] = [nodes.map(({ x }) => x), nodes.map(({ y }) => y)];
+    const [left, right, top, bottom] = [Math.min(...xs), Math.max(...xs), Math.min(...ys), Math.max(...ys)];
+    const zoom = Math.min(0.8, this.size.width / (right - left + 220), this.area().height / (bottom - top + 220));
+    this.velocity = { x: 0, y: 0 };
+    this.centerOn((left + right) / 2, (top + bottom) / 2, Math.max(this.minZoom, zoom));
+  }
 
   // ---- Toque ----
   bindGestures() {
@@ -282,6 +336,8 @@ export class PassiveTreePanel extends PixelPen {
     this.velocity = { x: 0, y: 0 };
     if (action !== 'reset') this.setResetting(false);
     if (action === 'close') return this.hide();
+    if (action === 'search') return this.openSearch();
+    if (action === 'clear') return this.closeSearch();
     if (action === 'in') this.zoomBy(1.4);
     if (action === 'out') this.zoomBy(1 / 1.4);
     if (action === 'fit') { this.open(null); const { left, right, top, bottom } = this.tree.data.bounds; this.centerOn((left + right) / 2, (top + bottom) / 2, this.fitZoom()); }
@@ -501,6 +557,7 @@ export class PassiveTreePanel extends PixelPen {
       if (seen(spot, 14)) this.drawStar(node, spot, scale, t);
     }
     this.drawAscendancy(place, scale, t);
+    if (this.found) this.drawFound(place, scale, t);
     this.drawSigns(place, scale, t);
     raster.closeWindow();
     raster.show();
@@ -508,8 +565,40 @@ export class PassiveTreePanel extends PixelPen {
     this.drawInterface(t);
   }
 
+  // Busca: o céu inteiro se apaga, e só o que foi achado volta, aceso
+  drawFound(place, scale, t) {
+    const { raster, found } = this;
+    raster.dim(0.2);
+    for (const figure of this.constellations) if (figure.ids.every((id) => found.has(id))) this.drawFigure(figure, place, scale, t, 0.9); // achada pelo nome
+    if (this.focus) this.drawPath(place, t);
+    const beat = 0.5 + 0.5 * Math.sin(t * 4);
+    for (const node of this.tree.data.nos) {
+      if (!found.has(node.id)) continue;
+      const spot = place(node.x, node.y);
+      if (node.tipo === 'keystone') {
+        drawPlanet(raster, KEYSTONE.get(node.id), spot, scale, this.sky.near, t, true, this.tree.active.get(node.id));
+        raster.ring(...spot, Math.round(node.radius * scale) + 4 + Math.round(beat * 2), WHITE, 0.9);
+        continue;
+      }
+      const [x, y] = spot;
+      const size = Math.max(node.tipo === 'maior' ? 2 : 1, Math.round(TYPES[node.tipo].radius * scale));
+      const color = getRgb(this.starColor(node));
+      raster.glow(x, y, Math.round(size * 2.2) + 2, color, 0.8 + beat * 0.3);
+      raster.star(x, y, Math.round(size * 1.7) + 1, color, 1);
+      raster.disc(x, y, Math.max(node.tipo === 'maior' ? 1 : 0, Math.round(size * 0.45)), WHITE);
+      if (node.tipo === 'maior') raster.ring(x, y, size + 3 + Math.round(beat * 2), WHITE, 0.8);
+    }
+    if (scale >= 0.1) for (const node of this.ascended) {
+      if (!found.has(node.id)) continue;
+      const spot = place(node.x, node.y);
+      const radius = Math.max(4, Math.round(TYPES.ascendencia.radius * scale));
+      drawMedallion(raster, spot, radius, node, { live: true, open: false, t });
+      raster.ring(...spot, radius + 3 + Math.round(beat * 2), WHITE, 0.9);
+    }
+  }
+
   // Apagada é quase um fantasma; cada estrela acesa clareia, e completa ela brilha inteira
-  drawFigure(figure, place, scale, t) {
+  drawFigure(figure, place, scale, t, forced = 0) {
     const { raster } = this;
     const chosen = this.focus && this.homes.get(this.focus.id) === figure;
     const breath = 0.85 + 0.15 * Math.sin(t * 1.3 + figure.x);
@@ -518,7 +607,7 @@ export class PassiveTreePanel extends PixelPen {
       const zone = figure.zones?.[element] ?? figure; // no Titã, cada elemento acende por conta própria
       const part = zone.lit / zone.ids.length;
       const color = getRgb(own ?? figure.color);
-      const light = Math.min(0.95, 0.34 + part * 0.4 + (part === 1 ? 0.2 : 0) + (chosen ? 0.15 : 0)) * breath;
+      const light = Math.min(0.95, 0.34 + part * 0.4 + (part === 1 ? 0.2 : 0) + (chosen ? 0.15 : 0) + forced * 0.5) * breath;
       const path = points.map(([x, y]) => [x * scale + place(0, 0)[0], y * scale + place(0, 0)[1]]);
       if (filled && scale > 0.08) raster.fill(path, color, light * 0.28);
       // Um brilho corre pelo contorno
@@ -550,6 +639,7 @@ export class PassiveTreePanel extends PixelPen {
     }
     if (!seen) return;
     const side = (radius * 2 + 1) * pixel;
+    best.element.style.filter = this.found ? 'brightness(.22)' : '';
     Object.assign(best.element.style, { width: `${side}px`, height: `${side}px`, transform: `translate(${(x - radius) * pixel}px, ${(y - radius) * pixel}px)` });
     if (best.element.complete && best.element.naturalWidth) raster.open(x, y, radius);
     else raster.band(x, y, 0, radius, DARK);
@@ -659,7 +749,7 @@ export class PassiveTreePanel extends PixelPen {
   // Por cima das estrelas: quem pode acender, quem está aberta e quem acabou de nascer
   drawSigns(place, scale, t) {
     const { raster } = this;
-    if (this.freePoints() > 0) {
+    if (this.freePoints() > 0 && !this.found) {
       const wave = Math.round((t * 3) % 3);
       for (const node of this.openNodes) if (scale < 0.1) { if (t % 1 < 0.5) raster.add(...place(node.x, node.y), WHITE, 0.8); } else raster.ring(...place(node.x, node.y), Math.max(1, Math.round(sizeOf(node) * scale)) + 1 + wave, WHITE, 0.95 - wave * 0.27);
     }
@@ -723,6 +813,20 @@ export class PassiveTreePanel extends PixelPen {
     c.fillStyle = 'rgba(6, 5, 20, 0.82)';
     c.fillRect(0, 0, width, HEADER - 1);
     this.rect(0, HEADER - 1, width, 1, '#21e6ff');
+    if (!this.input.hidden) this.drawSearch(t); else this.drawHeader(t);
+    this.button('close', { x: width - 26, y: 1, w: 20, h: 16 }, 'X', WINDOW, '#ffffff');
+
+    const y = height - 24;
+    this.button('in', { x: 8, y, w: 22, h: 19 }, '+', WINDOW, '#ffffff');
+    this.button('out', { x: 32, y, w: 22, h: 19 }, '-', WINDOW, '#ffffff');
+    this.button('fit', { x: 56, y, w: 60, h: 19 }, 'VER TUDO', WINDOW, '#ffffff');
+    this.button('reset', { x: 118, y, w: 64, h: 19 }, this.resetting ? 'CONFIRMA?' : 'ZERAR', this.resetting ? { ...WINDOW, line: '#ff5a70' } : WINDOW, this.resetting ? '#ff7a8b' : '#8e9ac8');
+    this.button('search', { x: width - 60, y, w: 52, h: 19 }, 'BUSCAR', { ...WINDOW, line: '#21e6ff' }, '#a8f4ff');
+    if (this.focus) this.drawCard();
+  }
+
+  drawHeader(t) {
+    const { width } = this.canvas;
     this.text('PASSIVAS', 10, 6, '#21e6ff');
     const free = this.freePoints();
     const points = `${free} ${free === 1 ? 'PONTO' : 'PONTOS'}`;
@@ -737,15 +841,27 @@ export class PassiveTreePanel extends PixelPen {
     const used = `${this.tree.used} USADO${this.tree.used === 1 ? '' : 'S'}`;
     const after = 72 + textWidth(points) + 11;
     if (after + textWidth(used) < right) this.text(used, after, 6, '#8e86c8');
-    this.button('close', { x: width - 26, y: 1, w: 20, h: 16 }, 'X', WINDOW, '#ffffff');
-
-    const y = height - 24;
-    this.button('in', { x: 8, y, w: 22, h: 19 }, '+', WINDOW, '#ffffff');
-    this.button('out', { x: 32, y, w: 22, h: 19 }, '-', WINDOW, '#ffffff');
-    this.button('fit', { x: 56, y, w: 60, h: 19 }, 'VER TUDO', WINDOW, '#ffffff');
-    this.button('reset', { x: 118, y, w: 64, h: 19 }, this.resetting ? 'CONFIRMA?' : 'ZERAR', this.resetting ? { ...WINDOW, line: '#ff5a70' } : WINDOW, this.resetting ? '#ff7a8b' : '#8e9ac8');
-    if (this.focus) this.drawCard();
   }
+
+  // No lugar do cabeçalho, em cima: o teclado cobre a parte de baixo
+  drawSearch(t) {
+    const { width } = this.canvas;
+    const { found } = this;
+    const count = !found ? '' : found.size ? `${found.size} ${found.size === 1 ? 'ACHADO' : 'ACHADOS'}` : 'NADA';
+    const clear = { x: width - 76, y: 1, w: 48, h: 16 };
+    const field = { x: 6, y: 1, w: clear.x - 76, h: 16 };
+    this.panel(field, { line: '#21e6ff', side: '#2c3878', a: '#07041a', b: '#07041a' }, 3);
+    const room = Math.floor((field.w - 20) / 6);
+    const typed = this.input.value.toUpperCase();
+    const text = typed.slice(-room);
+    this.text(text || 'CORUJA, VIDA, CRÍTICO...'.slice(0, room), field.x + 9, 6, typed ? '#ffffff' : '#5a6290');
+    if (document.activeElement === this.input && t % 1 < 0.55) this.rect(field.x + 9 + text.length * 6, 5, 4, 8, '#21e6ff');
+    this.text(count, field.x + field.w + 5, 6, found?.size ? '#ffd23f' : '#ff7a8b');
+    this.button('clear', clear, 'LIMPAR', WINDOW, '#ffffff');
+    const { style } = this.input;
+    [style.left, style.top, style.width, style.height] = [field.x, field.y, field.w, field.h].map((value) => `${value * this.pixel}px`);
+  }
+
 
   drawCard() {
     const { title, subtitle, color, options, active, current, blocked, removable, free, grant } = this.info;
@@ -801,6 +917,7 @@ export class PassiveTreePanel extends PixelPen {
     this.held = null;
     this.velocity = { x: 0, y: 0 };
     this.setResetting(false);
+    this.closeSearch();
     this.onClose?.();
   }
 
