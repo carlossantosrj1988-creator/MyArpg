@@ -227,4 +227,8 @@ Vai ter mais moedas depois: com peso, a chance das outras cai sozinha.
 - **[TESTE]** Resultados do Vírus num item, 25% cada: nada muda; vira Raro com afixos novos; ganha um bônus extra como implícito; os números vão de 80% a 120% e podem passar do limite. Em todos, o item trava para sempre.
 - **[PENDENTE]** O bônus extra do Vírus terá uma **lista própria de implícitos de vírus**, que o Carlos vai criar depois. Até lá, ele é tirado dos afixos comuns do item.
 - **[DECIDIDO]** Dentro das fases não dá para fazer nada com os itens: nem identificar, nem equipar, nem usar moeda. Na arena de hoje pode, porque é um teste. (No modo Sobrevivência dá para identificar, ver `03-modos-fases-e-pedras.md`.)
-- **Continue** é uma moeda especial, à parte.
+- **[DECIDIDO]** Três moedas salvam da morte (Carlos, 01/01/2027):
+  - **Vida extra fraca:** encerra a fase e volta do **início da mesma fase**.
+  - **Vida extra forte:** volta **de onde parou**.
+  - **Continue:** evita o **game over**, e o personagem volta para a **fogueira** (a base). Também revive a duplicata dos **Irmãos de Combate**.
+  - **[PENDENTE]** nomes, pesos, a partir de que fase caem, se o jogador escolhe qual usar na hora da morte, e o que acontece com o que ele pegou na fase ao usar a fraca ou o continue.
