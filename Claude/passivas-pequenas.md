@@ -70,3 +70,4 @@ FOR + DES fechado.
 
 ## FOR
 
+- **TOURO** [DECIDIDO]: 4% de Vida máxima aumentada em cada uma das 5.
