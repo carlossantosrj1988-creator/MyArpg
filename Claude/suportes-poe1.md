@@ -91,8 +91,8 @@ Números de nível 1.
 | 7 | Chance to Poison | Caos | 40% de chance de envenenar e um pouco de dano de caos. | **Passiva**, sem mudar número. Descrição: *Seus golpes têm 40% de chance de envenenar e ganham um pouco de dano de caos*. **[PENDENTE]** quanto de caos fixo. **Falta criar** o veneno no jogo |
 | 8 | Cold Penetration | Gelo | O golpe ignora 20% da resistência a gelo. | **Passiva**, com **15%** (nerf do Carlos, igual à de fogo). Descrição: *Seus golpes ignoram 15% da resistência a gelo dos inimigos* |
 | 9 | Critical Strike Affliction | Crítico | Sangramento, veneno e queimadura causados por crítico ficam bem mais fortes. | **Descartada** |
-| 10 | Cull the Weak | Excepcional | Monstro comum ou mágico que ficar com menos de 30% da Vida morre na hora. | |
-| 11 | Culling Strike | nenhuma | Qualquer inimigo que ficar com menos de 10% da Vida morre na hora. | |
+| 10 | Cull the Weak | Excepcional | Monstro comum ou mágico que ficar com menos de 30% da Vida morre na hora. | **Descartada** |
+| 11 | Culling Strike | nenhuma | Qualquer inimigo que ficar com menos de 10% da Vida morre na hora. | **Passiva**, 10%. Descrição: *Inimigos que ficarem com menos de 10% da Vida após seu golpe morrem na hora*. Vale para chefe. **[TESTE]** No Uber, só na última camada |
 | 12 | Enhance | Excepcional | Sobe a qualidade da habilidade ligada. No nível 1 ainda não faz nada. | |
 | 13 | Faster Attacks | Ataque | 20% de velocidade de ataque. | |
 | 14 | Faster Projectiles | Projétil | Projéteis 50% mais rápidos e com 20% de dano. | |
