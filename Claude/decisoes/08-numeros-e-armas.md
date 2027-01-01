@@ -133,7 +133,7 @@ Dano, crítico e velocidade **[DECIDIDO]** pelo Carlos. **[DECIDIDO]** Só a Cav
 
 - O cajado não tem mais % de dano de magia no implícito. Isso vem dos afixos.
 - **[DECIDIDO]** O dano dobrado multiplica o **dano final**, por último, inclusive depois do crítico: um crítico x5 que dobra vira x10.
-- **[TESTE]** Bloqueio, uma defesa nova: anula o golpe inteiro, vem depois da Evasão e tem teto de 50%. Sugestão do Claude, sem resposta.
+- **[TESTE]** Bloqueio, uma defesa nova: anula o golpe inteiro, vem depois da Evasão. **[DECIDIDO]** teto de **50%**. Rever depois com os itens.
 - **[DECIDIDO]** **Cajados são de magia.** Os implícitos (inclusive o +2 do Druida) e os mods deles valem para magias.
 - **[TESTE]** Afixos de cajado valem de 2 a 2,5 vezes os de uma mão. Como ele ocupa dois espaços e tem só 2 prefixos e 2 sufixos, o dobro apenas empata com duas armas de uma mão.
 
@@ -290,7 +290,7 @@ Peças: Casaco, Capuz, Luvas e Calça.
 
 - Resistência elemental vale para fogo, gelo e raio ao mesmo tempo.
 
-- Bloqueio: anula o golpe inteiro, vem depois da Evasão, com teto de 50% (**[TESTE]**).
+- Bloqueio: anula o golpe inteiro, vem depois da Evasão, com teto de 50% (**[DECIDIDO]**).
 
 ## Golpe, dano por segundo e perda de Vida
 
