@@ -220,8 +220,8 @@ Números de nível 1.
 | 1 | Annihilation | Excepcional, Área | Quem você mata tem 25% de chance de explodir, com dano igual a 10% da Vida dele, num elemento sorteado. | **Descartada** |
 | 2 | Blessed Call | Grito, Duração | O grito de guerra cria chão consagrado. | **Descartada**: depende de grito de guerra |
 | 3 | Burning Damage | Fogo | 20% mais dano de queimadura. | **Futuro** (Carlos): rever com os efeitos dos elementos, quando queimar existir |
-| 4 | Cast on Melee Kill | Corpo a corpo, Ataque, Magia, Gatilho | Matar com golpe corpo a corpo solta uma magia sozinha. | |
-| 5 | Cast when Damage Taken | Magia, Gatilho | Depois de receber certo dano, solta uma magia sozinha, com 65% menos dano. | |
+| 4 | Cast on Melee Kill | Corpo a corpo, Ataque, Magia, Gatilho | Matar com golpe corpo a corpo solta uma magia sozinha. | **Futuro** (Carlos): a família "solta sozinha" volta junta |
+| 5 | Cast when Damage Taken | Magia, Gatilho | Depois de receber certo dano, solta uma magia sozinha, com 65% menos dano. | **Futuro** (Carlos): a família "solta sozinha" volta junta |
 | 6 | Cold to Fire | Gelo, Fogo | Metade do dano de gelo vira fogo, e ainda ganha 10% do gelo como fogo extra. | |
 | 7 | Combustion | Fogo | 25% de chance de queimar, 10% mais dano de fogo, e quem queima perde 10% de resistência a fogo. | **Futuro** (Carlos): rever com os efeitos dos elementos, quando queimar existir |
 | 8 | Cruelty | Duração | 15% mais dano no golpe, e o golpe deixa o seu dano com o tempo mais forte por 4 s. | |
@@ -259,11 +259,11 @@ O que cada uma faz entra quando chegar a vez do grupo.
 | 1 | Blastchain Mine | Mina | **Descartada**: armadilhas e minas só num futuro muito distante (Carlos) |
 | 2 | Block Chance Reduction | Duração | |
 | 3 | Bonechill | Gelo | |
-| 4 | Cast On Critical Strike | Crítico, Magia, Gatilho | |
-| 5 | Cast on Death | Magia, Gatilho | |
+| 4 | Cast On Critical Strike | Crítico, Magia, Gatilho | **Futuro** (Carlos): a família "solta sozinha" volta junta |
+| 5 | Cast on Death | Magia, Gatilho | **Futuro** (Carlos): a família "solta sozinha" volta junta |
 | 6 | Cast on Ward Break | Excepcional, Magia, Gatilho | |
 | 7 | Cast when Stunned | Magia, Gatilho | |
-| 8 | Cast while Channelling | Canalização, Magia, Gatilho | |
+| 8 | Cast while Channelling | Canalização, Magia, Gatilho | **Futuro** (Carlos): a família "solta sozinha" volta junta |
 | 9 | Chance to Flee | nenhuma | |
 | 10 | Charged Mines | Crítico, Mina | **Descartada**: armadilhas e minas só num futuro muito distante (Carlos) |
 | 11 | Charged Traps | Crítico, Armadilha | **Descartada**: armadilhas e minas só num futuro muito distante (Carlos) |
