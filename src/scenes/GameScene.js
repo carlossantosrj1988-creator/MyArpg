@@ -17,6 +17,7 @@ import { EnergyShieldSystem } from '../systems/EnergyShieldSystem.js';
 import { RegenerationSystem } from '../systems/RegenerationSystem.js';
 import { PotionSystem } from '../systems/PotionSystem.js';
 import { SpiritSystem } from '../systems/SpiritSystem.js';
+import { MonsterModSystem } from '../systems/MonsterModSystem.js';
 import { StageMods, StageDebuffs } from '../systems/StageMods.js';
 import { MobilitySystem } from '../systems/MobilitySystem.js';
 import { InventorySystem } from '../systems/InventorySystem.js';
@@ -113,6 +114,7 @@ export class GameScene extends Phaser.Scene {
       this, this.player, walls, this.characterAnimations, this.enemyMovement,
       (enemy) => this.onEnemyKilled(enemy)
     );
+    this.monsterMods = this.enemySystem.monsterMods = new MonsterModSystem(this);
     // As fases ainda usam todas a arena; o que muda é o nível dos monstros
     const stage = this.registry.get('stage');
     if (stage) {
@@ -121,7 +123,7 @@ export class GameScene extends Phaser.Scene {
     }
 
     this.combatSystem = new CombatSystem(this, this.enemySystem, walls, {
-      effects: this.combatEffects, onHit: () => {
+      owner: this.player, effects: this.combatEffects, onHit: () => {
         this.recover('OnHit');
         this.mobility.recharge(this.player.stats.sum('hitRecharge') * 1000); // ascendência Combate Técnico
       }
@@ -206,6 +208,7 @@ export class GameScene extends Phaser.Scene {
     this.mobility.move(direction);
     this.attacks.moving = !this.mobility.isCasting && (this.mobility.isRolling || Math.hypot(direction.x, direction.y) > 0);
     this.enemySystem.update(delta);
+    this.monsterMods.update(delta);
     this.playerLife.update(delta);
     if (this.playerLife.health.isDead) return;
     this.debuffs.update(delta);

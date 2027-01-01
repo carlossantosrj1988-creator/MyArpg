@@ -62,9 +62,10 @@ test('penetração fura só os elementos, e não passa de zero', () => {
   near(receiveHit(player(stage, ['resistFire', 10], ['life', 1000]), hit, no).damage, 100);
 });
 
-test('crítico do monstro: 1% que sobe, e o bônus soma no x2', () => {
-  const type = mods(['critical', 300, 5]).applyToMonster(monster());
-  near(type.critical.chance, 4);
+test('crítico do monstro: a base da raridade sobe, e o bônus soma no x2', () => {
+  const stage = mods(['critical', 300, 5]);
+  assert.deepEqual(['common', 'magic', 'rare', 'unique'].map((rank) => stage.applyToMonster(monster(rank)).critical.chance), [2, 4, 8, 12]);
+  const type = stage.applyToMonster(monster('magic'));
   const hit = rollMonsterHit(type, () => 0.03);
   assert.ok(hit.critical);
   near(hit.parts.physical, 350);

@@ -186,6 +186,7 @@
 .it-actions.test { flex-wrap: wrap; }
 .it-actions.test button { flex: 1 0 28%; min-height: 38px; font-size: 13px; }
 .it-actions.test .row { flex: 0 0 100%; }
+.it-mod { flex: 0 0 100%; min-height: 38px; padding: 0 8px; border: 2px solid #5a5f8a; background: #12153a; color: #fff; font: inherit; font-size: 14px; }
 
 /* Irmãos de Combate: a tela da duplicata */
 .items-panel .it-who { min-height: 40px; margin-left: auto; padding: 0 14px; font-size: 13px; color: #e8f4ff; background: #17345c; border: 1.5px solid #6fa8e8; }

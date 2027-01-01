@@ -1,10 +1,15 @@
 // O que os mods da Pedra de Fase fazem na luta. Regras em Claude/mods-das-pedras.md.
 import { MONSTER_CRITICAL } from '../config/enemies.js';
+import { EVASION_CATEGORIES } from '../config/attributes.js';
+import { PlayerStats } from '../entities/PlayerStats.js';
 import { getStonePay } from '../items/stoneMods.js';
+import { getBlock } from './DefenseSystem.js';
 
-const ELEMENTS = ['fire', 'cold', 'lightning'];
 const RESIST_KEYS = ['Physical', 'Fire', 'Cold', 'Lightning', 'Chaos'];
 const EXTRAS = { physical: 'extraPhysical', fire: 'extraFire', cold: 'extraCold', lightning: 'extraLightning', chaos: 'extraChaos' };
+// Os que a luta lê direto
+const PLAIN = ['penetration', 'armourBreak', 'maim', 'criticalGuard', 'extraProjectiles', 'chains', 'wallChain', 'farShot',
+  'regeneration', 'leech', 'executioner', 'berserk', 'berserkGuard', 'guard'];
 const more = (value) => 1 + value / 100;
 const BREAK_TIME = 4000;  // sem golpe físico, a Defesa volta inteira
 const MAIM = { time: 3000, slow: 20 };
@@ -19,29 +24,60 @@ export class StageMods {
   has(id) { return this.values.has(id); }
   get(id, index = 0) { return this.values.get(id)?.[index] ?? 0; }
 
-  // type: o monstro já com a raridade e o nível. Devolve outro, com os mods por cima
-  applyToMonster(type) {
-    const boss = type.category === 'unique';
-    const furious = boss ? [this.get('furiousBoss', 0), this.get('furiousBoss', 1)] : [0, 0];
-    const hp = Math.round(type.hp * more(this.get('life')));
-    const damage = type.damage * more(this.get('damage')) * more(furious[0]);
-    const speed = this.get('speed') + furious[1];
-    const extras = Object.fromEntries(Object.entries(EXTRAS).filter(([, id]) => this.has(id)).map(([kind, id]) => [kind, damage * this.get(id) / 100]));
-    const elemental = this.get('resistElemental');
-    const other = this.get('resistPhysicalChaos');
-    const modifiers = type.modifiers + (type.category === 'magic' && this.has('modifierMagic') ? 1 : 0) + (type.category === 'rare' ? this.get('modifierRare') : 0);
+  // Os mods da pedra na ficha do monstro
+  getMonsterModifiers(category) {
+    const list = [];
+    const put = (stat, id, kind = 'flat', index = 0) => { if (this.has(id)) list.push({ stat, kind, value: this.get(id, index) }); };
+    put('life', 'life', 'increased');
+    put('damage', 'damage', 'increased');
+    put('speed', 'speed', 'increased');
+    put('area', 'area', 'increased');
+    put('criticalChance', 'critical', 'increased');
+    put('criticalBonus', 'critical', 'flat', 1);
+    put('shieldFromLife', 'shield');
+    for (const id of [...Object.values(EXTRAS), 'penetration', 'armourBreak', 'maim', 'criticalGuard']) put(id, id);
+    for (const key of ['Fire', 'Cold', 'Lightning']) put(`resist${key}`, 'resistElemental');
+    for (const key of ['Physical', 'Chaos']) put(`resist${key}`, 'resistPhysicalChaos');
+    for (const key of EVASION_CATEGORIES) { put(`evasion${key}`, 'evasive'); put(`evasion${key}`, `dodge${key}`); }
+    put('extraProjectiles', 'projectiles');
+    put('chains', 'chain');
+    if (category === 'unique') { put('moreDamage', 'furiousBoss', 'more'); put('speed', 'furiousBoss', 'increased', 1); }
+    return list;
+  }
+
+  // Quantos modificadores a pedra soma
+  getExtraModifiers(category) { return category === 'magic' && this.has('modifierMagic') ? 1 : category === 'rare' ? this.get('modifierRare') : 0; }
+
+  // type: o monstro já com a raridade, o tipo e o nível. Devolve outro, com os mods por cima.
+  // A ficha é a do personagem: mesmas contas e mesmos tetos. Os aumentos da pedra e dos modificadores somam entre si.
+  applyToMonster(type, modifiers = []) {
+    const sheet = new PlayerStats();
+    sheet.level = type.level ?? 1;
+    Object.assign(sheet.base, { defense: type.defense ?? 0, evasion: type.evasion ?? 0 });
+    sheet.setModifiers('monster', [...this.getMonsterModifiers(type.category), ...modifiers]);
+    const { values } = sheet;
+    const sum = (stat) => sheet.sum(stat);
+    const inc = (stat) => more(sheet.sum(stat, 'increased'));
+    const hp = Math.round(type.hp * inc('life'));
+    const damage = type.damage * inc('damage') * sheet.product('moreDamage');
+    const speed = sheet.sum('speed', 'increased');
+    const extras = Object.fromEntries(Object.entries(EXTRAS).filter(([, id]) => sum(id)).map(([kind, id]) => [kind, damage * sum(id) / 100]));
     return {
-      ...type, hp, damage: Math.round(damage), modifiers,
+      ...type, hp, damage: Math.round(damage),
+      modifiers: type.modifiers + (type.rolled ? 0 : this.getExtraModifiers(type.category)),
       hit: { ...extras, physical: damage + (extras.physical ?? 0) },
-      shield: (type.shield ?? 0) + Math.round(hp * this.get('shield') / 100),
+      shield: (type.shield ?? 0) + Math.round(hp * sum('shieldFromLife') / 100),
       speed: type.speed * more(speed), increasedAttackSpeed: (type.increasedAttackSpeed ?? 0) + speed,
-      critical: { chance: MONSTER_CRITICAL.chance * more(this.get('critical', 0)), multiplier: MONSTER_CRITICAL.multiplier + this.get('critical', 1) },
-      penetration: this.get('penetration'), armourBreak: this.get('armourBreak'), maim: this.get('maim'),
-      resist: { physical: other, chaos: other, fire: elemental, cold: elemental, lightning: elemental },
-      dodge: Object.fromEntries([['melee', 'dodgeMelee'], ['projectile', 'dodgeProjectile'], ['area', 'dodgeArea']].map(([way, id]) => [way, this.get('evasive') + this.get(id)])),
-      criticalGuard: this.get('criticalGuard'),
+      critical: {
+        chance: (type.criticalChance ?? MONSTER_CRITICAL.chance[type.category]) * inc('criticalChance'),
+        multiplier: MONSTER_CRITICAL.multiplier + sum('criticalBonus')
+      },
+      defensePercent: values.effectiveDefense, block: getBlock(sheet),
+      resist: Object.fromEntries(RESIST_KEYS.map((key) => [key.toLowerCase(), values[`effectiveResist${key}`]])),
+      dodge: Object.fromEntries(EVASION_CATEGORIES.map((key) => [key.toLowerCase(), values[`totalEvasion${key}`]])),
+      ...Object.fromEntries(PLAIN.map((stat) => [stat, sum(stat)])),
       // Guardados para quando existirem monstros que atiram, batem em área e ficam lentos
-      extraProjectiles: this.get('projectiles'), chains: this.get('chain'), areaScale: more(this.get('area')), unstoppable: this.has('unstoppable')
+      areaScale: inc('area'), unstoppable: this.has('unstoppable')
     };
   }
 

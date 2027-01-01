@@ -6,9 +6,10 @@ import { SUPPORT_RULES } from '../config/supports.js';
 import { rollHit } from './AttackSystem.js';
 export class CombatSystem {
   // onHit: chamado uma vez por monstro acertado
-  constructor(scene, enemySystem, walls, { effects, onHit } = {}) {
+  // owner: de quem são estes golpes (o personagem ou a duplicata)
+  constructor(scene, enemySystem, walls, { effects, onHit, owner } = {}) {
     this.scene = scene; this.enemySystem = enemySystem; this.walls = walls;
-    this.effects = effects; this.onHit = onHit;
+    this.effects = effects; this.onHit = onHit; this.owner = owner;
     this.projectiles = new Set();
   }
   // hits: quem este projétil não acerta mais. home: para quem ele volta (suporte Bumerangue)
@@ -36,14 +37,18 @@ export class CombatSystem {
     return Math.min(1, Math.max(0, 1 - (distance - touch) / (attack.range + enemy.type.radius - touch)));
   }
   damage(enemy, attack, closeness = 0) {
-    if (enemy.invulnerable > 0) { this.effects?.immune(enemy); return; }
+    const rules = this.enemySystem.monsterMods;
+    if (enemy.invulnerable > 0 || enemy.ward > 0 || rules?.isOutOfReach(enemy, this.owner)) { this.effects?.immune(enemy); return; }
     if (this.dodged(enemy, attack)) { this.enemySystem.focusOn(enemy); this.effects?.missed(enemy); return; }
+    if (enemy.type.block && Math.random() * 100 < enemy.type.block) { this.enemySystem.focusOn(enemy); this.effects?.blocked(enemy); return; }
     const { amount: rolled, critical } = rollHit(attack, Math.random, enemy.type);
     const low = enemy.hp <= enemy.type.hp * LOW_LIFE ? attack.moreAgainstLowLife ?? 0 : 0;
-    const amount = Math.round(rolled * (1 + low / 100) * (1 + (attack.moreClose ?? 0) * closeness / 100));
+    const full = Math.round(rolled * (1 + low / 100) * (1 + (attack.moreClose ?? 0) * closeness / 100));
     this.enemySystem.focusOn(enemy);
-    if (critical) this.effects?.critical(enemy, amount);
+    if (critical) this.effects?.critical(enemy, full);
     if (!attack.minion) this.onHit?.(enemy);
+    const amount = rules ? rules.soften(enemy, full) : full; // o que o monstro segura por conta dos modificadores
+    if (rules && !enemy.active) return;
     const dead = enemy.takeDamage(amount);
     // Passiva Ceifar. No Uber, conta sobre a última camada de Vida
     const last = enemy.type.hp / (enemy.type.boss?.layers ?? 1);
@@ -51,7 +56,7 @@ export class CombatSystem {
     this.supportEffects?.onHit(enemy, attack, Boolean(dead || culled));
     if (dead || culled) this.enemySystem.kill(enemy);
   }
-  // Mods de Evasão da Pedra de Fase
+  // A Evasão dele, pelo tipo de golpe
   dodged({ type }, { delivery, mode }) {
     return Math.random() * 100 < (type.dodge?.[delivery ?? (mode === 'melee' ? 'melee' : 'projectile')] ?? 0);
   }

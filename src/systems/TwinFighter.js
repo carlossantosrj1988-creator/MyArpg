@@ -48,7 +48,7 @@ export class TwinFighter {
     this.body.add(this.bar);
     this.attacks = twin.attacks;
     this.combat = new CombatSystem(scene, enemySystem, walls, {
-      effects: combatEffects, onHit: () => this.recover('OnHit')
+      owner: this.body, effects: combatEffects, onHit: () => this.recover('OnHit')
     });
     this.effects = new SupportEffects({
       player: this.body, enemySystem, combatSystem: this.combat, attacks: this.attacks, art: new SupportArt(scene),

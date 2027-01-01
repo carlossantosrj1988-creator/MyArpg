@@ -12,6 +12,7 @@ import { STONES_PER_TIER, STONES_TO_COMBINE, makeStone } from '../systems/PhaseS
 import { currencyIcon, itemPicture } from './icons/index.js';
 import { slotIcon } from './itemArt.js';
 import { HeroFigure } from './HeroFigure.js';
+import { MONSTER_MODS } from '../config/monsterMods.js';
 import { compareItems, getItemLines } from './itemCompare.js';
 import { previewEquip, getSheet, diffSheets } from '../systems/equipPreview.js';
 
@@ -24,6 +25,7 @@ const CALLS = [
 ];
 const TITLES = { equip: 'EQUIPAR', craft: 'OFICINA', chest: 'BAÚ', stage: 'ITENS' };
 const DOLL = [['head', 'chest', 'gloves', 'legs', 'belt'], ['hand1', 'hand2', 'amulet', 'ring1', 'ring2']]; // os espaços, um lado e o outro do personagem
+const TEST_MODS = MONSTER_MODS.filter(({ waits, needs }) => !waits && !needs).sort((a, b) => a.name.localeCompare(b.name));
 const TEST_DROPS = [1, 10, 50];
 const DAMAGE_NAMES = { physical: 'físico', fire: 'de fogo', cold: 'de gelo', lightning: 'de raio', chaos: 'de caos' };
 const DEFENCE_NAMES = { defense: 'Defesa', evasion: 'Evasão', shield: 'Escudo' };
@@ -141,7 +143,8 @@ export class ItemsPanel {
     if (action === 'drops') this.game.dropMultiplier = TEST_DROPS[(TEST_DROPS.indexOf(this.game.dropMultiplier) + 1) % TEST_DROPS.length];
     if (action === 'call') {
       const [name, options] = CALLS[index];
-      this.game.enemySystem.call(options);
+      this.testMod = this.root.querySelector('.it-mod')?.value ?? '';
+      this.game.enemySystem.call({ ...options, first: this.testMod ? [this.testMod] : [] });
       this.message = `${name} chegou.`;
     }
     if (action === 'give') this.give(Number(index));
@@ -367,6 +370,7 @@ export class ItemsPanel {
         <button type="button" data-do="drops">Drop x${this.game.dropMultiplier}</button>
         <button type="button" data-do="give" data-index="5">+5 de tudo</button>
         <small class="row">CHAMAR INIMIGO</small>
+        <select class="it-mod" aria-label="Modificador que vem com certeza"><option value="">Modificador sorteado</option>${TEST_MODS.map(({ id, name }) => `<option value="${id}"${id === this.testMod ? ' selected' : ''}>${name}</option>`).join('')}</select>
         ${CALLS.map(([name], index) => `<button type="button" data-do="call" data-index="${index}">${name}</button>`).join('')}
       </div>`;
   }

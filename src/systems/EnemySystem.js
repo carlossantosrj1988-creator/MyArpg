@@ -1,6 +1,8 @@
 import { MAP, PLAYER } from '../config/constants.js';
 import { BOSSES } from '../config/bosses.js';
-import { ENEMY_TYPES, ENEMY_SPAWN, MONSTER_RANKS, RANK_ORDER, getMonsterStrength } from '../config/enemies.js';
+import { ENEMY_TYPES, ENEMY_SPAWN, MONSTER_CRITICAL, MONSTER_RANKS, RANK_ORDER, getMonsterRating, getMonsterStrength } from '../config/enemies.js';
+import { INHERITED, MONSTER_MOD_BY_ID, PACKS } from '../config/monsterMods.js';
+import { getInherited, rollMonsterMods, rollRareCount, toModifiers } from '../items/monsterMods.js';
 import { StageMods } from './StageMods.js';
 import { Enemy } from '../entities/Enemy.js';
 import { AnimationHitboxSystem } from './AnimationHitboxSystem.js';
@@ -16,24 +18,75 @@ export class EnemySystem {
     this.animationSystem = animationSystem; this.movementSystem = movementSystem;
     this.group = scene.physics.add.group();
     scene.physics.add.collider(this.group, walls); scene.physics.add.collider(this.group, this.group);
-    for (let i = 0; i < ENEMY_SPAWN.count; i++) this.spawn(ENEMY_SPAWN.types[i % ENEMY_SPAWN.types.length]);
+    this.populate();
   }
-  // category: raridade. bossId: chefe de config/bosses.js. once: não nasce de novo
-  spawn(typeName, { category, bossId, once = false } = {}) {
-    const base = ENEMY_TYPES[typeName];
-    const boss = BOSSES[bossId];
-    const rank = boss ? 'unique' : category ?? base.category;
+  // A arena de teste: os soltos e, conforme o nível, um bando mágico e um de raro
+  populate() {
+    this.turn = (this.turn ?? 0) + 1; // quem ia renascer na arena anterior não renasce nesta
+    for (let i = 0; i < ENEMY_SPAWN.count; i++) this.spawn(ENEMY_SPAWN.types[i % ENEMY_SPAWN.types.length]);
+    for (const rank of ['magic', 'rare']) if (this.level >= PACKS[rank].level) this.spawnPack(ENEMY_SPAWN.types[0], rank);
+  }
+  // A ficha de antes dos modificadores: a base da raridade, com o que o tipo do monstro aumenta (traits, em %)
+  getBase(typeName, rank, boss) {
+    const kind = ENEMY_TYPES[typeName];
     const { hp, damage } = getMonsterStrength(this.level);
     const force = boss ?? MONSTER_RANKS[rank];
-    const life = Math.round(hp * force.hp);
-    const type = this.mods.applyToMonster({
-      ...base, category: rank, level: this.level, modifiers: MONSTER_RANKS[rank].modifiers, boss, name: boss?.name ?? base.name,
-      hp: life, damage: Math.round(damage * force.damage), shield: Math.round(life * (boss?.shield ?? 0)), scale: force.scale, tint: force.tint
-    });
-    const { x, y } = this.findSpawnPoint(type.radius, once ? ENEMY_SPAWN.callDistance : ENEMY_SPAWN.distance);
-    const enemy = new Enemy(this.scene, x, y, type, this.animationSystem);
-    enemy.typeName = typeName; enemy.once = once; this.group.add(enemy); enemy.setupBody();
+    const own = (stat) => 1 + (kind.traits?.[stat] ?? 0) / 100;
+    const life = Math.round(hp * force.hp * own('life'));
+    return {
+      ...kind, category: rank, level: this.level, boss, name: boss?.name ?? kind.name,
+      hp: life, damage: Math.round(damage * force.damage * own('damage')), speed: kind.speed * own('speed'),
+      shield: Math.round(life * (boss?.shield ?? 0)), scale: force.scale, tint: force.tint,
+      defense: getMonsterRating(this.level) * own('defense'), evasion: getMonsterRating(this.level) * own('evasion'),
+      criticalChance: MONSTER_CRITICAL.chance[rank] * own('critical')
+    };
+  }
+  // extra: o que ele ganhou no meio da luta (aura, fúria)
+  buildType(base, mods, share, extra = []) {
+    const size = mods.reduce((total, id) => total * (1 + ((MONSTER_MOD_BY_ID.get(id).size ?? 1) - 1) * share), 1);
+    const counted = share === 1 ? mods.length : 0; // o bando herda, mas continua comum no XP e no que solta
+    return this.mods.applyToMonster({ ...base, scale: base.scale * size, modifiers: counted, rolled: true }, [...toModifiers(mods, share), ...extra]);
+  }
+  // category: raridade. bossId: chefe de config/bosses.js. once: não nasce de novo. at: onde nasce. mods, share e pack: ver Enemy
+  spawn(typeName, { category, bossId, once = false, at, mods = [], share = 1, pack = null } = {}) {
+    const boss = BOSSES[bossId];
+    const rank = boss ? 'unique' : category ?? ENEMY_TYPES[typeName].category;
+    const base = this.getBase(typeName, rank, boss);
+    const type = this.buildType(base, mods, share);
+    const { x, y } = at ?? this.findSpawnPoint(type.radius, once ? ENEMY_SPAWN.callDistance : ENEMY_SPAWN.distance);
+    const enemy = new Enemy(this.scene, x, y, type, this.animationSystem, { mods, share, pack });
+    enemy.base = base; enemy.typeName = typeName; enemy.once = once; this.group.add(enemy); enemy.setupBody();
     return enemy;
+  }
+  // Mágicos com os mesmos modificadores, ou um raro com comuns que herdam metade. first: modificadores certos (teste)
+  spawnPack(typeName, rank, { once = false, first = [] } = {}) {
+    const extra = this.mods.getExtraModifiers(rank);
+    const count = (rank === 'rare' ? rollRareCount(this.level) : 1) + extra;
+    const mods = rollMonsterMods({ level: this.level, rank, count, base: ENEMY_TYPES[typeName], first });
+    const [least, most] = PACKS[rank].size;
+    const size = least + Math.floor(Math.random() * (most - least + 1));
+    const center = this.findSpawnPoint(40, once ? ENEMY_SPAWN.callDistance : ENEMY_SPAWN.distance);
+    const pack = { rank, typeName, once, turn: this.turn, members: new Set(), leader: null };
+    const join = (options, at) => { const enemy = this.spawn(typeName, { once: true, pack, at, ...options }); pack.members.add(enemy); return enemy; };
+    if (rank === 'rare') pack.leader = join({ category: 'rare', mods }, center);
+    for (let i = 0; i < size; i++) {
+      const at = this.findSpotNear(center, 55 + (i % 2) * 40, i / size * Math.PI * 2);
+      if (rank === 'rare') join({ category: 'common', mods: getInherited(mods), share: INHERITED }, at); else join({ category: 'magic', mods }, at);
+    }
+    return pack;
+  }
+  isFree(x, y, radius) {
+    return x > radius && x < MAP.width - radius && y > radius && y < MAP.height - radius && !this.walls.getChildren().some((wall) => {
+      const b = wall.getBounds();
+      return x > b.left - radius && x < b.right + radius && y > b.top - radius && y < b.bottom + radius;
+    });
+  }
+  findSpotNear({ x, y }, distance, angle) {
+    for (let i = 0; i < 8; i++) {
+      const at = { x: x + Math.cos(angle + i * 0.8) * distance, y: y + Math.sin(angle + i * 0.8) * distance };
+      if (this.isFree(at.x, at.y, 20)) return at;
+    }
+    return { x, y };
   }
   // Quem aparece com nome no alto da tela: o último que levou golpe
   focusOn(enemy) {
@@ -55,23 +108,22 @@ export class EnemySystem {
   }
   // A fase começa: nível e mods da pedra
   setStage(level, mods) { this.mods = mods; this.rebuild(level); }
-  // Botão de teste. Com o mod Dois chefes, o chefe da fase vem em dobro
-  call(options) { for (let i = options.stageBoss && this.mods.has('twoBosses') ? 2 : 1; i > 0; i--) this.spawn('grunt', { ...options, once: true }); }
+  // Botão de teste. Mágico e raro vêm com o bando. Com o mod Dois chefes, o chefe da fase vem em dobro
+  call({ category, first, ...options }) {
+    if (category) { this.spawnPack('grunt', category, { once: true, first: first?.filter((id) => MONSTER_MOD_BY_ID.get(id).ranks.includes(category)) }); return; }
+    for (let i = options.stageBoss && this.mods.has('twoBosses') ? 2 : 1; i > 0; i--) this.spawn('grunt', { ...options, once: true });
+  }
   rebuild(level) {
     this.level = level;
-    for (const enemy of [...this.group.getChildren()]) { const { typeName, once } = enemy; this.group.remove(enemy); enemy.destroy(); if (!once) this.spawn(typeName); }
+    for (const enemy of [...this.group.getChildren()]) { this.group.remove(enemy); enemy.destroy(); }
+    this.populate();
   }
   findSpawnPoint(radius, distance) {
     for (let attempt = 0; attempt < 30; attempt++) {
       const angle = Math.random() * Math.PI * 2;
       const x = this.player.x + Math.cos(angle) * distance;
       const y = this.player.y + Math.sin(angle) * distance;
-      const inside = x > radius && x < MAP.width - radius && y > radius && y < MAP.height - radius;
-      const inWall = this.walls.getChildren().some(wall => {
-        const b = wall.getBounds();
-        return x > b.left - radius && x < b.right + radius && y > b.top - radius && y < b.bottom + radius;
-      });
-      if (inside && !inWall) return { x, y };
+      if (this.isFree(x, y, radius)) return { x, y };
     }
     return { x: radius * 2, y: radius * 2 };
   }
@@ -102,11 +154,14 @@ export class EnemySystem {
     return null;
   }
   kill(enemy) {
-    const { x, y, type, typeName, once } = enemy;
+    const { x, y, type, typeName, once, pack } = enemy;
     this.group.remove(enemy); enemy.destroy();
     const burst = this.scene.add.circle(x, y, type.radius, type.color, 0.6).setDepth(8);
     this.scene.tweens.add({ targets: burst, scale: 2.5, alpha: 0, duration: 250, onComplete: () => burst.destroy() });
     this.onKill?.({ x, y, type });
-    if (!once) this.scene.time.delayedCall(ENEMY_SPAWN.respawnDelay, () => this.spawn(typeName));
+    const { turn } = this;
+    const again = (delay, run) => this.scene.time.delayedCall(delay, () => { if (turn === this.turn) run(); });
+    if (!once) again(ENEMY_SPAWN.respawnDelay, () => this.spawn(typeName));
+    if (pack?.members.delete(enemy) && !pack.members.size && !pack.once) again(PACKS.respawn, () => this.spawnPack(pack.typeName, pack.rank));
   }
 }

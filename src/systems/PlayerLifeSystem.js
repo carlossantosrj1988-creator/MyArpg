@@ -20,14 +20,18 @@ export class PlayerLifeSystem {
     else this.player.showDamage(this.invulnerable, Infinity);
     if (this.invulnerable > 0 || this.health.isDead) return;
     // Cada ataque só acerta uma vez, então isto termina
-    for (let enemy = this.touching(); enemy && !this.health.isDead && !this.invulnerable; enemy = this.touching()) this.takeHit(enemy.type);
+    for (let enemy = this.touching(); enemy && !this.health.isDead && !this.invulnerable; enemy = this.touching()) this.takeHit(enemy);
   }
 
   touching() { return this.enemySystem.findTouching(this.player.x, this.player.y, PLAYER.radius + 2); }
 
-  takeHit(type) {
-    const hit = rollMonsterHit(type);
-    if (this.takeDamage(type.damage, hit) && hit.critical) this.onCritical?.();
+  takeHit(enemy) {
+    const hit = rollMonsterHit(enemy.type);
+    const factor = this.enemySystem.monsterMods?.getHitFactor(enemy, this.health) ?? 1;
+    for (const kind of Object.keys(hit.parts)) hit.parts[kind] *= factor;
+    if (!this.takeDamage(enemy.type.damage, hit)) return;
+    if (hit.critical) this.onCritical?.();
+    this.enemySystem.monsterMods?.onMonsterHit(enemy, this.outcome, this.player);
   }
 
   // Devolve se o golpe entrou.
@@ -35,6 +39,7 @@ export class PlayerLifeSystem {
   takeDamage(amount, hit = {}) {
     const outcome = receiveHit(this.player.stats, { amount, ...hit });
     if (outcome.result !== 'hit') { this.onDefend?.(outcome.result); return false; }
+    this.outcome = outcome;
     this.onDamage?.(outcome, hit);
     this.hurt = PLAYER_LIFE.hurtFlash;
     if (!this.health.isDead) return true;

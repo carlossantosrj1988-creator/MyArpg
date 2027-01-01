@@ -6,8 +6,10 @@ import { Vision } from '../systems/Vision.js';
 import { BOSS_INTRO } from '../config/bosses.js';
 const BAR = { width: 44, height: 6 };
 export class Enemy extends Phaser.GameObjects.Container {
-  constructor(scene, x, y, type, animationSystem) {
+  // mods: os modificadores dele. share: a parte que vale (o bando do raro leva metade)
+  constructor(scene, x, y, type, animationSystem, { mods = [], share = 1, pack = null } = {}) {
     super(scene, x, y);
+    Object.assign(this, { mods: new Set(mods), share, pack });
     this.type = type; this.animationSystem = animationSystem; this.hp = type.hp;
     this.shield = this.maxShield = type.shield ?? 0;
     this.sinceDamage = 0; // ms
@@ -22,7 +24,7 @@ export class Enemy extends Phaser.GameObjects.Container {
     this.walkClock = Math.random() * Math.PI * 2; this.baseSpriteY = 16;
     if (scene.textures.exists('ashen-brute')) {
       this.sprite = scene.add.sprite(0, this.baseSpriteY, 'ashen-brute').setOrigin(0.5, 1).setDisplaySize(78 * (type.scale ?? 1), 104 * (type.scale ?? 1));
-      if (type.tint) this.sprite.setTint(type.tint);
+      this.unit = { x: this.sprite.scaleX / (type.scale ?? 1), y: this.sprite.scaleY / (type.scale ?? 1) };
       this.add(this.sprite);
     } else {
       this.shape = scene.add.circle(0, 0, type.radius, type.color); this.add(this.shape);
@@ -33,11 +35,37 @@ export class Enemy extends Phaser.GameObjects.Container {
       const part = (y, height, color) => scene.add.rectangle(-BAR.width / 2, barY + y, BAR.width, height, color).setOrigin(0, 0);
       this.add(scene.add.rectangle(-BAR.width / 2 - 2, barY - 2, BAR.width + 4, BAR.height + 4, 0x080b10).setOrigin(0, 0));
       this.lifeParts = [part(0, BAR.height, 0x6abe3c), part(0, 2, 0xc4f0a0)];
-      this.shieldParts = this.maxShield ? [part(0, BAR.height, 0x3aa4ee), part(0, 2, 0xb8f0ff)] : [];
+      this.shieldParts = [part(0, BAR.height, 0x3aa4ee), part(0, 2, 0xb8f0ff)];
       this.add([...this.lifeParts, ...this.shieldParts]);
     }
+    this.paint(); this.drawBars();
     scene.add.existing(this);
     this.setSize(type.radius * 2, type.radius * 2); this.setDepth(9);
+  }
+  has(id) { return this.mods.has(id); }
+  // Não leva dano agora: chegando, ou protegido por alguém do bando
+  get immune() { return this.invulnerable > 0 || this.ward > 0; }
+  // A cor de agora: a do efeito do momento, ou a da raridade
+  paint() {
+    const color = this.glow ?? this.type.tint;
+    if (!this.sprite) return;
+    if (color) this.sprite.setTint(color); else this.sprite.clearTint();
+  }
+  // A ficha mudou no meio da luta (aura, fúria): a Vida e o Escudo que ele ganhou já vêm cheios
+  refresh(type) {
+    const [life, shield] = [this.type.hp, this.maxShield];
+    this.type = type;
+    this.hp = Math.min(type.hp, this.hp + Math.max(0, type.hp - life));
+    this.maxShield = type.shield;
+    this.shield = Math.min(type.shield, this.shield + Math.max(0, type.shield - shield));
+    // Pela escala, e não pelo tamanho: as folhas de animação têm quadros de tamanhos diferentes
+    this.sprite?.setScale(this.unit.x * (type.scale ?? 1), this.unit.y * (type.scale ?? 1));
+    this.drawBars();
+  }
+  heal(amount) {
+    if (amount <= 0 || this.hp <= 0 || this.hp >= this.type.hp) return;
+    this.hp = Math.min(this.type.hp, this.hp + amount);
+    this.drawBars();
   }
   setupBody() { this.body.setCircle(this.type.radius); this.body.setCollideWorldBounds(true); }
   // Desistiu: volta para o lugar dele. false quando já está lá
@@ -128,10 +156,10 @@ export class Enemy extends Phaser.GameObjects.Container {
   }
   drawBars() {
     for (const part of this.lifeParts ?? []) part.scaleX = this.hp / this.type.hp;
-    for (const part of this.shieldParts ?? []) part.scaleX = this.shield / this.maxShield;
+    for (const part of this.shieldParts ?? []) part.scaleX = this.maxShield ? this.shield / this.maxShield : 0;
   }
   takeDamage(amount) {
-    if (this.invulnerable > 0) return false;
+    if (this.immune) return false;
     this.sinceDamage = 0;
     this.vision.hit();
     const absorbed = Math.min(this.shield, amount); // o Escudo vem antes da Vida
@@ -140,7 +168,7 @@ export class Enemy extends Phaser.GameObjects.Container {
     this.drawBars();
     if (this.sprite) {
       const target = this.sprite; target.setTint(0xffffff);
-      this.scene.time.delayedCall(90, () => { if (!target.active) return; if (this.type.tint) target.setTint(this.type.tint); else target.clearTint(); });
+      this.scene.time.delayedCall(90, () => { if (target.active) this.paint(); });
     } else if (this.shape) {
       const target = this.shape; target.setFillStyle(0xffffff);
       this.scene.time.delayedCall(90, () => { if (target.active) target.setFillStyle(this.type.color); });

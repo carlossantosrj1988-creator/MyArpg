@@ -13,7 +13,16 @@ export class CombatEffects {
 
   critical(enemy, amount) { this.text(enemy.x, enemy.y - 60, `${amount.toLocaleString('pt-BR')}!`, '#ffd23f', 1.5); }
 
-  missed(enemy) { this.text(enemy.x, enemy.y - 60, 'ERROU', '#aeb8e2'); }
+  missed(enemy) {
+    const sly = enemy.has?.('evasive');
+    this.text(enemy.x + (sly ? 26 : 0), enemy.y - 60, sly ? 'ESQUIVA!' : 'ERROU', sly ? '#7dffc8' : '#aeb8e2');
+  }
+
+  // O monstro bloqueou: faísca de metal
+  blocked(enemy) {
+    this.text(enemy.x, enemy.y - 60, 'BLOQUEOU', '#dfe6ff');
+    this.scene.monsterMods?.art.clang(enemy);
+  }
 
   immune(enemy) {
     if (this.scene.time.now < (this.nextImmune ?? 0)) return;

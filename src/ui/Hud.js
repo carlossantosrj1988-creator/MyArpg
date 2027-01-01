@@ -9,6 +9,7 @@ import { HUD_BUTTONS, layoutButtons } from './hudLayout.js';
 import { getLifeLayer } from './lifeLayers.js';
 import { GEAR, PERSON, BAG, TREE, SWORDS, LOCK, CHOOSE, ROLL, TELEPORT, SPRINT } from './icons.js';
 import { drawFrame, drawShield } from './bossFrames.js';
+import { getModLines } from '../items/monsterMods.js';
 
 // HUD da partida, no mesmo pixel das telas: um canvas de fundo com as barras, e cada botão com o seu,
 // para poder mudar de tamanho sozinho (tela de Opções).
@@ -381,6 +382,8 @@ export class Hud extends PixelPen {
     const label = Math.round(middle - textWidth(tag) / 2);
     if (type.boss) this.rect(label - 4, y + 19, textWidth(tag) + 8, 10, '#7a2a12');
     this.text(tag, label, y + 21, type.boss ? '#ffe0b0' : rank.color);
+    // Os modificadores, só por escrito. O bando do raro não mostra os que herdou
+    if (enemy.share === 1) getModLines(enemy).forEach((line, i) => this.text(line, Math.round(middle - textWidth(line) / 2), y + 32 + i * 10, '#e8c8ff'));
     if (type.category === 'unique' && Math.floor(t * 6) % 9 === 0) this.border(box, '#ffffff');
   }
 
