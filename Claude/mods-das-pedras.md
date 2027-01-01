@@ -24,7 +24,7 @@ O Carlos pediu (2027-01-01): pegar **todos os mods de Waystone do PoE 2** e deci
 | [x] | 7 | **Físico extra** | Parte do dano também como físico | não existe lá; ideia do Carlos | | prefixo |
 | [x] | 8 | **Penetração** | O dano ignora parte das resistências elementais | 6 a 16% | raridade (16%) | prefixo |
 | [x] | 9 | **Crítico** | Mais chance e mais dano crítico | chance 80 a 300%, dano +11 a 30% | tamanho de grupo (9%) | prefixo |
-| [ ] | 10 | **Velocidade** | Ataque, magia e movimento mais rápidos | 10 a 15% | tamanho de grupo (9%) | prefixo * |
+| [x] | 10 | **Velocidade** | Ataque, magia e movimento mais rápidos | 10 a 15% | tamanho de grupo (9%) | prefixo * |
 | [ ] | 11 | **Projéteis** | Projéteis a mais | +2 ou +3 | tamanho de grupo (9%) | prefixo * |
 | [ ] | 12 | **Precisão** | Mais acerto | 10 a 50% | tamanho de grupo (7%) | prefixo |
 | [ ] | 13 | **Veneno** | Chance de envenenar ao acertar | 13 a 40% | tamanho de grupo (7%) | prefixo |
@@ -63,4 +63,5 @@ Onze são da mecânica Abismo, que não temos. Dos outros, ideias que servem sem
 2. **Dano** (prefixo, raridade): entra. T5 +5 a 8%, T4 +9 a 12%, T3 +13 a 16%, T2 +17 a 20%, T1 +21 a 24%.
 3 a 7. **Fogo, gelo, raio, caos e físico extra** (prefixos, raridade): entram os cinco, um mod cada. O físico entrou por ideia do Carlos, porque o jogo tem resistência física. T5 5 a 8%, T4 9 a 12%, T3 13 a 16%, T2 17 a 20%, T1 21 a 24%.
 8. **Penetração** (prefixo, raridade): entra, só nas resistências elementais. T5 6 a 7%, T4 8 a 9%, T3 10 a 11%, T2 12 a 13%, T1 14 a 16%.
-9. **Crítico** (prefixo, raridade): entra. Chance aumentada T5 +80 a 120%, T4 +121 a 165%, T3 +166 a 210%, T2 +211 a 255%, T1 +256 a 300%. Dano crítico pela nossa regra, em **bônus**: T5 +1, T4 +2, T3 +3, T2 +4, T1 +5 (x2 vira x3 até x7).
+9. **Crítico** (**sufixo**, quantidade; no PoE 2 é prefixo): entra. Chance aumentada T5 +80 a 120%, T4 +121 a 165%, T3 +166 a 210%, T2 +211 a 255%, T1 +256 a 300%. Dano crítico pela nossa regra, em **bônus**: T5 +1, T4 +2, T3 +3, T2 +4, T1 +5 (x2 vira x3 até x7).
+10. **Velocidade** de ataque, conjuração e movimento (**sufixo**, quantidade; no PoE 2 é prefixo): entra. T5 5 a 6%, T4 7 a 8%, T3 9 a 10%, T2 11 a 12%, T1 13 a 15%.
