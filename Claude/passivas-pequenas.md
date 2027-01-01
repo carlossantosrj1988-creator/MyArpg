@@ -28,3 +28,4 @@ INT fechado. O Carlos quis fazer o Titã logo em seguida, antes de DES + INT (pa
 - **LIBÉLULA** [DECIDIDO]: tronco (1) e lado CORPO E ALMA (2) com 10% de regeneração de Mana aumentada em cada; lado ASA DE VIDRO (2) com 4% de Escudo de Vida aumentado em cada.
 - **POLVO** [DECIDIDO]: tronco (2) com 10% de dano elemental aumentado em cada; depois **3 ramificações**, todas chegando na mesma média: fogo, gelo e raio, com **2 pequenas em cada**, e **5% de penetração** do seu tipo em cada pequena (8 no total, 10% por lado). Confirmado por ele. Redesenhar ao aplicar; penetração ainda não existe no jogo.
 - **MÁSCARA** [DECIDIDO]: 10% de dano de caos aumentado em cada uma das 3.
+- **ARANHA** [DECIDIDO]: lado da Máscara (g316 a g319) com 6% de velocidade de ataque em cada; lado do Polvo (g279 a g282) com 6% de velocidade de conjuração em cada.
