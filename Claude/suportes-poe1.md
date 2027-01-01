@@ -258,7 +258,7 @@ Números de nível 1.
 |---|---|---|---|---|
 | 1 | Blastchain Mine | Mina | Ver a decisão ao lado. | **Descartada**: armadilhas e minas só num futuro muito distante (Carlos) |
 | 2 | Block Chance Reduction | Duração | O inimigo bloqueia 10% menos. | **Descartada** |
-| 3 | Bonechill | Gelo | Resfriar fica 25% mais forte, e o resfriado também recebe mais dano de gelo. | |
+| 3 | Bonechill | Gelo | Resfriar fica 25% mais forte, e o resfriado também recebe mais dano de gelo. | **Futuro** (Carlos): rever com os efeitos dos elementos e o dano com o tempo |
 | 4 | Cast On Critical Strike | Crítico, Magia, Gatilho | Ver a decisão ao lado. | **Futuro** (Carlos): a família "solta sozinha" volta junta |
 | 5 | Cast on Death | Magia, Gatilho | Ver a decisão ao lado. | **Futuro** (Carlos): a família "solta sozinha" volta junta |
 | 6 | Cast on Ward Break | Excepcional, Magia, Gatilho | Quando a proteção Ward quebra, solta uma magia. | **Descartada**: não temos Ward |
@@ -270,8 +270,8 @@ Números de nível 1.
 | 12 | Cluster Traps | Armadilha | Ver a decisão ao lado. | **Descartada**: armadilhas e minas só num futuro muito distante (Carlos) |
 | 13 | Companionship | Excepcional, Invocação | Com uma criatura só, ela leva 24% menos dano e recebe 15% do seu dano no seu lugar. | |
 | 14 | Cooldown Recovery | Excepcional | 30% de velocidade de recarga. | |
-| 15 | Deadly Ailments | nenhuma | 30% mais dano de sangramento, veneno e queimadura, com 80% menos dano no golpe. | |
-| 16 | Decay | Caos | O golpe deixa dano de caos por 10 s. | |
+| 15 | Deadly Ailments | nenhuma | 30% mais dano de sangramento, veneno e queimadura, com 80% menos dano no golpe. | **Futuro** (Carlos): rever com os efeitos dos elementos e o dano com o tempo |
+| 16 | Decay | Caos | O golpe deixa dano de caos por 10 s. | **Futuro** (Carlos): rever com os efeitos dos elementos e o dano com o tempo |
 | 17 | Devour | nenhuma | Matar come o corpo e recupera 24 de Vida e 10 de Mana. | |
 | 18 | Focused Channelling | Canalização, Magia | Magia canalizada ganha 9% mais dano por segundo, até 60%, e fica mais cara. | |
 | 19 | Foulgrasp | Excepcional, Selo, Área, Magia, Raio, Gatilho | Ver a decisão ao lado. | **Descartada**: sem vínculos (link) e sem selos (brand) no jogo (Carlos) |
@@ -293,7 +293,7 @@ Números de nível 1.
 | 35 | Trap | Armadilha | Ver a decisão ao lado. | **Descartada**: armadilhas e minas só num futuro muito distante (Carlos) |
 | 36 | Trap and Mine Damage | Armadilha, Mina | Ver a decisão ao lado. | **Descartada**: armadilhas e minas só num futuro muito distante (Carlos) |
 | 37 | Trinity | nenhuma | Alternar fogo, gelo e raio acumula ressonância: até 30% mais dano elemental e penetração. | |
-| 38 | Unbound Ailments | nenhuma | Efeitos duram 35% mais, e são mais fortes. | |
+| 38 | Unbound Ailments | nenhuma | Efeitos duram 35% mais, e são mais fortes. | **Futuro** (Carlos): rever com os efeitos dos elementos e o dano com o tempo |
 | 39 | Unholy Trinity | Excepcional, Físico, Caos, Raio | Como a Trinity, com raio, físico e caos. | |
 | 40 | Void Manipulation | Caos | 20% mais dano de caos, mas não causa dano elemental. | |
 
