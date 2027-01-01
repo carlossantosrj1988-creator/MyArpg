@@ -137,7 +137,9 @@ export class AttackSystem {
     const added = (type, i) => sum(`${spell ? 'spell' : 'attack'}${cap(type)}Damage${i ? 'Max' : 'Min'}`) +
       (type === 'physical' ? trauma * SUPPORT_RULES.trauma.damage[i] : 0);
 
-    const shared = sum('globalDamage') + (spell ? sum('spellDamage') : 0) +
+    const gun = ['pistol', 'rifle'].includes(base?.item);
+    const shared = sum('globalDamage') + (spell ? sum('spellDamage') : sum('attackDamage')) + (gun ? sum('gunDamage') : 0) +
+      (gems.has('ballista') || gems.has('spell-totem') ? sum('totemDamage') : 0) +
       (mode === 'melee' ? sum('meleeDamage') : sum('projectileDamage'));
     const itemLevels = spell ? sum('spellSkillLevel') : sum(mode === 'melee' ? 'meleeSkillLevel' : 'projectileSkillLevel');
     const levels = skill ? 0 : itemLevels; // na habilidade, o nível dos itens soma no nível dela
@@ -147,12 +149,12 @@ export class AttackSystem {
     const blood = !spell && hp <= maxHp * LOW_LIFE ? maxHp * sum('lowLifePhysical') / 100 : 0; // passiva Fúria Ferida
     const fullLife = !spell && hp >= maxHp ? this.stats.product('moreOnFullLife') : 1;
     const damage = {};
+    let [whole, withArea] = [0, 0]; // quanto o dano em área aumentado renderia, só para a parte em área
     const steps = { base: 0, flat: 0 }; // média, para o painel mostrar a conta
     for (const type of TYPES) {
       const target = skill?.converts && type === 'physical' ? element : type;
       // O convertido recebe os bônus do que era e do que virou, como no PoE
-      const increased = shared + sum(`${type}DamagePercent`) + (target === type ? 0 : sum(`${target}DamagePercent`)) +
-        (!spell && ELEMENTS.includes(target) ? sum('attackElementalDamage') : 0);
+      const increased = shared + this.getIncreased(type, spell) + (target === type ? 0 : this.getIncreased(target, spell));
       // O nível de um tipo de magia vale para a magia daquele tipo; a de teste é de fogo.
       const level = levels + (spell ? sum('fireSpellLevel') : 0);
       const more = this.stats.product(...this.getMoreStats(type, mode, spell), ...this.getMoreStats(target, mode, spell)) * fullLife;
@@ -160,6 +162,8 @@ export class AttackSystem {
         ((own[type]?.[i] ?? 0) * this.share + added(type, i) + (type === 'physical' ? blood : 0)) * scale *
         percent(increased) * percent(level * MORE_PER_SKILL_LEVEL) * more * (spell ? 1 : this.stats.product(i ? 'moreAttackMaximum' : 'moreAttackMinimum')));
       if (range[0] > range[1]) range[0] = range[1];
+      whole += range[0] + range[1];
+      withArea += (range[0] + range[1]) * percent(increased + sum('areaDamage')) / percent(increased);
       if (range[1] > 0) damage[target] = range.map((value, i) => value + (damage[target]?.[i] ?? 0));
       for (const i of [0, 1]) {
         steps.base += (own[type]?.[i] ?? 0) * this.share / 2;
@@ -168,7 +172,7 @@ export class AttackSystem {
     }
     if (skill?.converts) delete damage.chaos;
 
-    this.addExtras(damage);
+    this.addExtras(damage, shared, spell);
 
     const criticalIncrease = sum('criticalChance') + (spell ? sum('spellCriticalChance') : 0);
     const criticalBase = spell ? TEST_SPELL.criticalChance : local?.criticalChance ?? UNARMED.criticalChance;
@@ -188,8 +192,8 @@ export class AttackSystem {
       moreAgainstLowLife: mode === 'melee' ? sum('moreAgainstLowLife') : 0,
       ...DELIVERY[mode]
     };
-    attack.areaScale = Math.sqrt(this.stats.product('moreAreaSize', mode === 'melee' && 'moreMeleeAreaSize'));
-    attack.areaMore = this.stats.product('moreArea', mode === 'melee' && 'moreMeleeArea'); // só para a parte em área
+    attack.areaScale = Math.sqrt(percent(sum('areaSize')) * this.stats.product('moreAreaSize', mode === 'melee' && 'moreMeleeAreaSize'));
+    attack.areaMore = this.stats.product('moreArea', mode === 'melee' && 'moreMeleeArea') * (whole ? withArea / whole : 1); // só para a parte em área
     if (mode === 'melee') attack.range += sum('strikeRange');
     if (skill) this.applySkill(attack, element);
     if (attack.speed) attack.speed *= percent(sum('projectileSpeed')) * this.stats.product('moreProjectileSpeed');
@@ -248,13 +252,13 @@ export class AttackSystem {
   getTriggeredSpell(type) {
     const sum = (stat) => this.stats.sum(stat);
     if (sum('noElemental')) return null;
-    const more = percent(sum('globalDamage') + sum('spellDamage') + sum(`${type}DamagePercent`)) *
+    const more = percent(sum('globalDamage') + sum('spellDamage') + sum('areaDamage') + this.getIncreased(type, true)) *
       this.stats.product(`more${cap(type)}`, 'moreElemental', 'moreSpell', 'moreArea');
     return {
       ...DELIVERY.spell, spell: true, triggered: true, gems: new Set(), damage: { [type]: getSpellDamage(this.stats.level).map((value) => value * more) },
       criticalChance: Math.min(100, TEST_SPELL.criticalChance * percent(sum('criticalChance') + sum('spellCriticalChance')) * this.stats.product('moreCriticalChance')),
       criticalMultiplier: BASE_CRITICAL_MULTIPLIER + sum('criticalBonus') + sum('spellCriticalBonus'),
-      doubleChance: sum('spellDoubleDamageChance'), cull: sum('cull'), areaScale: Math.sqrt(this.stats.product('moreAreaSize'))
+      doubleChance: sum('spellDoubleDamageChance'), cull: sum('cull'), areaScale: Math.sqrt(percent(sum('areaSize')) * this.stats.product('moreAreaSize'))
     };
   }
 
@@ -269,15 +273,23 @@ export class AttackSystem {
     ].filter(Boolean);
   }
 
+  // O "% aumentado" de um tipo de dano: o do tipo e, nos elementos, o elemental
+  getIncreased(type, spell) {
+    const sum = (stat) => this.stats.sum(stat);
+    return sum(`${type}DamagePercent`) + (ELEMENTS.includes(type) ? sum('elementalDamage') + (spell ? 0 : sum('attackElementalDamage')) : 0);
+  }
+
   // "Ganha X% do dano como extra" conta sobre o dano original: o extra de uma passiva não alimenta a outra.
   // O "% mais" do elemento também vale para o extra, sem contar duas vezes o que o dano original já recebeu
   // Por último, o que o personagem não pode causar some, inclusive o extra
-  addExtras(damage) {
+  // O % aumentado do elemento também, somando com os que o original já tinha (shared e os do tipo dele)
+  addExtras(damage, shared, spell) {
     const original = Object.entries(damage);
     for (const type of ELEMENTS) {
       const part = this.stats.sum(`extra${cap(type)}`) / 100; // vale para qualquer golpe (Carlos)
+      const gain = (from) => { const own = percent(shared + this.getIncreased(from, spell)); return own > 0 ? (own + this.getIncreased(type, spell) / 100) / own : 1; };
       if (part) damage[type] = [0, 1].map((i) => (damage[type]?.[i] ?? 0) + original.reduce((all, [from, range]) =>
-        all + range[i] * part * (from === type ? 1 : this.stats.product(`more${cap(type)}`, !ELEMENTS.includes(from) && 'moreElemental')), 0));
+        all + range[i] * part * (from === type ? 1 : gain(from) * this.stats.product(`more${cap(type)}`, !ELEMENTS.includes(from) && 'moreElemental')), 0));
     }
     if (this.stats.sum('noElemental')) for (const type of ELEMENTS) delete damage[type];
     if (this.stats.sum('noChaos')) delete damage.chaos;

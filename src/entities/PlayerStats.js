@@ -82,6 +82,7 @@ export class PlayerStats {
     for (const stat of Object.keys(this.base)) {
       if (!ATTRIBUTES.includes(stat)) values[stat] = total(stat, fromAttributes);
     }
+    values.aura = round(values.aura * this.product('moreAura')); // passiva Bênção Eterna
     // Keystone Corpo de Aço (Iron Reflexes): todo o valor de Evasão vira valor de Defesa, inclusive o que vem da DES.
     // O valor convertido aproveita os dois aumentos somados, o de Evasão e o de Defesa, como no PoE:
     //   Defesa = fixo de Defesa × (1 + % de Defesa) + fixo de Evasão × (1 + % de Evasão + % de Defesa)

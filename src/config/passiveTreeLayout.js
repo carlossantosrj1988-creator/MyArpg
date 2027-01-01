@@ -49,12 +49,14 @@ function getBranch(data, start) {
   return [...found];
 }
 
-function applyEdits(data, { cut, place, add, link }) {
+function applyEdits(data, { cut, remove, together, place, add, link }) {
+  const gone = new Set(remove);
   const same = (one, other) => one.includes(other[0]) && one.includes(other[1]);
   return {
     ...data,
-    nos: [...data.nos.map((node) => place[node.id] ? { ...node, x: place[node.id][0], y: place[node.id][1] } : node), ...add],
-    ligacoes: [...data.ligacoes.filter((pair) => !cut.some((other) => same(pair, other))), ...link]
+    together,
+    nos: [...data.nos.filter(({ id }) => !gone.has(id)).map((node) => place[node.id] ? { ...node, x: place[node.id][0], y: place[node.id][1] } : node), ...add],
+    ligacoes: [...data.ligacoes.filter((pair) => !pair.some((id) => gone.has(id)) && !cut.some((other) => same(pair, other))), ...link]
   };
 }
 

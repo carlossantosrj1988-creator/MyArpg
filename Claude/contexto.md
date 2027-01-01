@@ -329,7 +329,7 @@ Testado em navegador com toque simulado (dano, morte, três reinícios, joystick
 - 0.20: nomes das constelações só ao tocar; letreiros das regiões só de longe.
 - Começou a etapa das passivas: o Carlos olha as suportes do PoE 1 uma por uma, de Força primeiro (`Claude/suportes-poe1.md`).
 - Terminada a triagem das 224 suportes do PoE 1. O que ficou está em `Claude/passivas-e-suportes-escolhidas.md`. Próximo: lugar e números de cada passiva na árvore.
-- 0.21: as 74 passivas médias distribuídas (`src/config/mediumPassives.js`, mapa em `Claude/mapa-passivas-medias.md`). `PlayerStats.product` faz os "% mais". Verde no cartão funciona, cinza ainda não.
+- 0.21: as 74 passivas médias distribuídas (`src/config/mediumPassives.js`, mapa em `Claude/mapa-passivas.md`). `PlayerStats.product` faz os "% mais". Verde no cartão funciona, cinza ainda não.
 - 0.22: dano em passiva média é sempre "% mais" (more).
 - 0.23: ligadas 7 médias que só faltavam código: Golpes em Série, Terceiro Rugido, Cara a Cara, Eco, Esmagador, Concentrar e Expandir. Sequência de golpes em `AttackSystem.getBeat`. Hoje só o golpe corpo a corpo conta como área.
 - 0.24 [DECIDIDO, Carlos]: Multistrike e Echo têm lógicas diferentes. Golpes em Série: andando só ataca mais rápido; as repetições só saem PARADO, e os 30% a menos valem só nelas. Eco: trava o personagem até a repetição da magia sair.
@@ -346,3 +346,4 @@ Testado em navegador com toque simulado (dano, morte, três reinícios, joystick
 - 0.35: desenhos novos dos medalhões em `medallions.js` (arms, dash, shell, twins), feitos de traços grossos (`shape`/`body`). O cinza é calculado uma vez por tamanho.
 - 0.36: raio de visão (`config/vision.js`, `systems/Vision.js`): monstros dormem, acordam, entram em alerta com hit e desistem no teto.
 - 0.39: ataque básico fraco (`BASIC_SHARE`, `AttackSystem.isBasic`), pontos de ascendência ganhos (`Ascendancy.points/max/grant`, salvo em `ascendancyPoints`), nome do personagem (`src/title/NameBox.js`, `slot.name`). A ficha do Combatente está pronta; o Carlos vai mexer no corpo dele depois.
+- 0.40: as 279 passivas pequenas (`src/config/smallPassives.js`), 244 valendo. Desenho da árvore mudado em `passiveTreeEdits.js` (`remove`, `together`). Atributos novos em AttackSystem: `attackDamage`, `gunDamage`, `elementalDamage`, `areaDamage`, `areaSize`, `totemDamage`; em PlayerStats, `moreAura`. Mapa gerado por `tools/mapa-passivas.mjs`. Próximo combinado: o Carlos rever as médias uma por uma.

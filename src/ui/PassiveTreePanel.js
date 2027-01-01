@@ -1,6 +1,7 @@
 import { getPassivePoints } from '../config/experience.js';
 import { buildConstellations } from '../config/constellations.js';
 import { KEYSTONES } from '../config/keystones.js';
+import { SMALLS } from '../config/smallPassives.js';
 import { MEDIUMS } from '../config/mediumPassives.js';
 import { ELEMENTS } from '../config/titan.js';
 import { CENTER_RADIUS } from '../config/passiveTreeLayout.js';
@@ -396,7 +397,11 @@ export class PassiveTreePanel extends PixelPen {
       // Verde: já funciona. Apagado: a regra ainda não existe no jogo
       for (const [line, modifiers] of medium.lines) notes.push([line, modifiers ? '#8dffa0' : '#8e9ac8']);
       if (medium.lines.some(([, modifiers]) => !modifiers)) notes.push(['EM CINZA: AINDA NÃO FUNCIONA', '#ffb05a']);
-    } else if (node.tipo !== 'atributo') notes.push(['BÔNUS AINDA NÃO DEFINIDO', '#8e9ac8']);
+    } else if (SMALLS.has(node.id)) {
+      const [line, modifiers] = SMALLS.get(node.id).line;
+      notes.push([line, modifiers ? '#8dffa0' : '#8e9ac8']);
+      if (!modifiers) notes.push(['AINDA NÃO FUNCIONA', '#ffb05a']);
+    }
     if (!active) notes.push([`CUSTA ${plural(cost)}${cost > 1 && !medium ? ', ACENDE O CAMINHO TODO' : ''}`, '#cbd3f4']);
     if (!active && missing > 0) notes.push([`FALTA${missing === 1 ? '' : 'M'} ${plural(missing)}`, '#ff7a8b']);
     if (active) notes.push([`${options ? 'TROCAR OU REMOVER' : 'REMOVER'} CUSTA 1 DESFAZER. VOCÊ TEM ${undo}`, '#cbd3f4']);

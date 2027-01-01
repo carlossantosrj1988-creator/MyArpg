@@ -24,7 +24,7 @@ export const MEDIUM_PASSIVES = {
   TORRE: [{ name: 'MURALHA', lines: [['30% DE DEFESA', [more('defense', 30)]], LIFE(5), ['+1% NO MÁXIMO DAS RESISTÊNCIAS ELEMENTAIS', elements('maxResist', 1)]] }],
   ESCUDO: [{ name: 'GUARDA ALTA', lines: [LIFE(8), BLOCK(6), ['+5% DE RESISTÊNCIA FÍSICA', [flat('resistPhysical', 5)]]] }],
   MARTELO: [{ name: 'MÃO PESADA', lines: [['ATAQUES CORPO A CORPO DÃO 30% MAIS DANO FÍSICO', [flat('moreMeleePhysical', 30)]], ['VOCÊ ATACA 10% MAIS DEVAGAR', [flat('moreAttackSpeed', -10)]]] }],
-  MACHADO: [{ name: 'CARRASCO', lines: [['ATAQUES CORPO A CORPO DÃO 25% MAIS DANO EM INIMIGOS COM METADE DA VIDA OU MENOS', [flat('moreAgainstLowLife', 25)]], ['AO MATAR UM RARO, ROUBA UM MODIFICADOR DELE POR 20 S']] }],
+  MACHADO: [{ name: 'CARRASCO', lines: [['ATAQUES CORPO A CORPO DÃO 25% MAIS DANO EM INIMIGOS COM METADE DA VIDA OU MENOS', [flat('moreAgainstLowLife', 25)]]] }],
   VULCÃO: [{ name: 'LÂMINA EM BRASA', lines: [['VOCÊ GANHA 15% DO DANO COMO FOGO EXTRA', [flat('extraFire', 15)]]] }],
   BIGORNA: [{ name: 'ESMAGADOR', lines: [['ATAQUES CORPO A CORPO EM ÁREA DÃO 35% MAIS DANO, COM ÁREA 25% MAIOR', [flat('moreMeleeArea', 35), flat('moreMeleeAreaSize', 25)]], ['VOCÊ ATACA 15% MAIS DEVAGAR', [flat('moreAttackSpeed', -15)]]] }],
   URSO: [{ name: 'BRUTO', lines: [['20% MAIS DANO FÍSICO', [flat('morePhysical', 20)]], ['VOCÊ NÃO CAUSA DANO ELEMENTAL NEM DE CAOS', [flat('noElemental', 1), flat('noChaos', 1)]]] }],
@@ -44,20 +44,20 @@ export const MEDIUM_PASSIVES = {
   TUBARÃO: [{ name: 'SANGUE NA ÁGUA', lines: [['ATAQUES TÊM 25% DE CHANCE DE CAUSAR SANGRAMENTO'], ['SEU SANGRAMENTO DÁ 10% MAIS DANO']] }],
   GARRA: [{ name: 'MUTILAR', lines: [['ATAQUES DÃO 10% MAIS DANO FÍSICO', [flat('moreAttackPhysical', 10)]], ['ATAQUES TÊM 30% DE CHANCE DE MUTILAR']] }],
   LANÇA: [{ name: 'SEDE DE BATALHA', lines: [['ATAQUES RECUPERAM 3 DE VIDA POR INIMIGO ACERTADO', [flat('lifeOnHit', 3)]]] }],
-  FOICE: [{ name: 'CEIFAR', lines: [['INIMIGOS COM MENOS DE 10% DA VIDA APÓS SEU GOLPE MORREM NA HORA', [flat('cull', 10)]]] }],
+  FOICE: [{ name: 'CEIFAR', lines: [['INIMIGOS COM MENOS DE 5% DA VIDA APÓS SEU GOLPE MORREM NA HORA', [flat('cull', 5)]]] }],
   FALCÃO: [{ name: 'OLHO DO CAÇADOR', lines: [['SUAS BALISTAS SÓ ATIRAM COM VOCÊ, 25% MAIS RÁPIDO, E APARECEM 40% MAIS DEPRESSA']] }],
   // DES: Evasão pura, Vida e movimento
-  LOBO: [{ name: 'ALCATEIA', lines: [LIFE(8), DODGE('CORPO A CORPO', 'Melee', 10), MOVE(5)] }],
+  LOBO: [{ name: 'ALCATEIA', lines: [DODGE('CORPO A CORPO', 'Melee', 10), MOVE(5)] }],
   CERVO: [{ name: 'SOBREVIVENTE', lines: [['20% DE EVASÃO', [more('evasion', 20)]], LIFE(8), RESIST(8), DODGE('PROJÉTEIS', 'Projectile', 10)] }],
   BOTA: [{ name: 'PÉ LIGEIRO', lines: [['30% DE EVASÃO', [more('evasion', 30)]], LIFE(5), ['SUA MOVIMENTAÇÃO RECARREGA 30% MAIS RÁPIDO', [flat('mobilityRecharge', 30)]]] }],
-  ADAGA: [{ name: 'MÃO VELOZ', lines: [['25% DE VELOCIDADE DE ATAQUE', [flat('attackSpeed', 25)]]] }],
+  ADAGA: [{ name: 'MÃO VELOZ', lines: [['25% MAIS VELOCIDADE DE ATAQUE', [flat('moreAttackSpeed', 25)]]] }],
   FLECHA: [{ name: 'TIRO VELOZ', lines: [['PROJÉTEIS VOAM 50% MAIS RÁPIDO', [flat('projectileSpeed', 50)]], ['PROJÉTEIS DÃO 20% MAIS DANO', [flat('moreProjectile', 20)]]] }],
   CORVO: [{ name: 'VOO PESADO', lines: [['PROJÉTEIS VOAM 20% MAIS DEVAGAR', [flat('projectileSpeed', -20)]], ['PROJÉTEIS DÃO 10% MAIS DANO', [flat('moreProjectile', 10)]]] }],
   ESCORPIÃO: [{ name: 'FERRÃO', lines: [['ATAQUES DE PROJÉTIL DÃO 25% MAIS DANO FÍSICO', [flat('moreProjectilePhysical', 25)]], ['VOCÊ ATACA 10% MAIS DEVAGAR', [flat('moreAttackSpeed', -10)]], ['O VENENO E O SANGRAMENTO DELES SÃO 25% MAIS FORTES']] }],
   ARCO: [
     { name: 'LEQUE', lines: [['MAIS 2 PROJÉTEIS', [flat('additionalProjectiles', 2)]], ['PROJÉTEIS DÃO 15% MENOS DANO', [flat('moreProjectile', -15)]]] },
     { name: 'PERFURAR', lines: [['PROJÉTEIS ATRAVESSAM 2 INIMIGOS', [flat('pierce', 2)]]] },
-    { name: 'FLECHA ADICIONAL', lines: [['MAIS 1 PROJÉTIL', [flat('additionalProjectiles', 1)]]] }
+    { name: 'HEADSHOT', lines: [['+1 DE BÔNUS DE CRÍTICO', [flat('criticalBonus', 1)]]] }
   ],
   // DES + INT: Evasão com Escudo de Vida, um pouco de Vida e de Mana
   LIBÉLULA: [
@@ -82,7 +82,7 @@ export const MEDIUM_PASSIVES = {
   OLHO: [{ name: 'SURTO ARCANO', lines: [['AO GASTAR MANA COM MAGIAS, POR 4 S: 14% MAIS DANO DE MAGIA, 20% DE CONJURAÇÃO E 30% DE REGENERAÇÃO DE MANA']] }],
   MAGO: [{ name: 'ECO', lines: [['SUAS MAGIAS SE REPETEM MAIS 1 VEZ. VOCÊ FICA PRESO NO LUGAR ATÉ A REPETIÇÃO SAIR', [flat('spellRepeat', 1)]], ['VOCÊ CONJURA 40% MAIS RÁPIDO', [flat('moreCastSpeed', 40)]]] }],
   LIVRO: [{ name: 'MAGIA CALCULADA', lines: [['MAGIAS DÃO 25% MAIS DANO', [flat('moreSpell', 25)]], ['80% MENOS CHANCE DE CRÍTICO', [flat('moreCriticalChance', -80)]]] }],
-  AMPULHETA: [{ name: 'TEMPO CURTO', lines: [['25% DE VELOCIDADE DE CONJURAÇÃO', [flat('castSpeed', 25)]]] }],
+  AMPULHETA: [{ name: 'TEMPO CURTO', lines: [['25% MAIS VELOCIDADE DE CONJURAÇÃO', [flat('moreCastSpeed', 25)]]] }],
   CAJADO: [
     { name: 'CONCENTRAR', lines: [['25% MAIS DANO EM ÁREA', [flat('moreArea', 25)]], ['ÁREA 30% MENOR', [flat('moreAreaSize', -30)]]] },
     { name: 'EXPANDIR', lines: [['ÁREA 30% MAIOR', [flat('moreAreaSize', 30)]]] }
@@ -93,19 +93,19 @@ export const MEDIUM_PASSIVES = {
   ],
   // FOR + INT: Escudo de Vida com Defesa, um pouco de Vida e de Mana. Casa das criaturas, auras e totens
   BALANÇA: [
-    { name: 'FÉ E AÇO', lines: [['15% DE DEFESA', [more('defense', 15)]], SHIELD(10), LIFE(5), RESIST(8)] },
-    { name: 'CORPO E MENTE', lines: [LIFE(8), MANA(12), MANA_REGEN(15)] }
+    { name: 'FÉ E AÇO', lines: [['15% DE DEFESA', [more('defense', 15)]], SHIELD(10), LIFE(5), ['+3% DE RESISTÊNCIA A FOGO', [flat('resistFire', 3)]]] },
+    { name: 'CORPO E MENTE', lines: [LIFE(8), MANA(12), ['15% DE VELOCIDADE DE REGENERAÇÃO DE MANA', [more('manaRegenerationSpeed', 15)]]] }
   ],
   CÁLICE: [{ name: 'CÁLICE CHEIO', lines: [LIFE(10), REGEN(0.5), ['POÇÕES VOLTAM 15% MAIS RÁPIDO', [flat('potionRecharge', 15)]]] }],
-  CAVEIRA: [{ name: 'COMUNHÃO', lines: [['MAGIAS GANHAM DANO FÍSICO PARA CADA CRIATURA PERMANENTE SUA']] }],
+  CAVEIRA: [{ name: 'COMUNHÃO', lines: [['MAGIAS GANHAM DANO FÍSICO PARA CADA LACAIO PERMANENTE SEU']] }],
   DRAGÃO: [
-    { name: 'FILHOTES FEROZES', lines: [['CRIATURAS DÃO 25% MAIS DANO E TÊM 25% MENOS VIDA']] },
-    { name: 'BANDO VELOZ', lines: [['CRIATURAS ANDAM, ATACAM E CONJURAM 25% MAIS RÁPIDO']] }
+    { name: 'FILHOTES FEROZES', lines: [['LACAIOS DÃO 25% MAIS DANO E TÊM 25% MENOS VIDA']] },
+    { name: 'BANDO VELOZ', lines: [['LACAIOS ANDAM, ATACAM E CONJURAM 25% MAIS RÁPIDO']] }
   ],
-  FÊNIX: [{ name: 'RENASCIDOS', lines: [['CRIATURAS TÊM 30% MAIS VIDA']] }],
-  CHAMA: [{ name: 'EXÉRCITO ELEMENTAL', lines: [['CRIATURAS TÊM 19% DE RESISTÊNCIA ELEMENTAL E DÃO 10% MAIS DANO ELEMENTAL'], ['ELAS REDUZEM A RESISTÊNCIA DE QUEM ACERTAM']] }],
-  SINO: [{ name: 'BÊNÇÃO ETERNA', lines: [['10% DE AURA MÁXIMA', [more('aura', 10)]], ['VOCÊ SÓ PODE TER UMA AURA ATIVA. ELA NÃO RESERVA AURA']] }],
-  SOL: [{ name: 'PELE DE DIAMANTE', lines: [RESIST(15)] }],
+  FÊNIX: [{ name: 'RENASCIDOS', lines: [['LACAIOS TÊM 30% MAIS VIDA']] }],
+  CHAMA: [{ name: 'EXÉRCITO ELEMENTAL', lines: [['LACAIOS TÊM 19% DE RESISTÊNCIA ELEMENTAL E DÃO 10% MAIS DANO ELEMENTAL'], ['ELES REDUZEM A RESISTÊNCIA DE QUEM ACERTAM']] }],
+  SINO: [{ name: 'BÊNÇÃO ETERNA', lines: [['10% MAIS AURA MÁXIMA', [flat('moreAura', 10)]]] }],
+  SOL: [{ name: 'PELE DE DIAMANTE', lines: [RESIST(5)] }],
   MÃO: [{ name: 'MAIS TOTENS', lines: [['VOCÊ PODE TER MAIS 2 TOTENS'], ['TOTENS DÃO 40% MENOS DANO']] }]
 };
 

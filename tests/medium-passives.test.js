@@ -25,14 +25,14 @@ test('toda estrela média tem uma passiva, sem nome repetido', () => {
   assert.equal(new Set([...MEDIUMS.values()].map(({ name }) => name)).size, 74);
 });
 
-test('três ramos de Vida em toda região', () => {
+test('três médias com Vida em toda região; no DES são duas, porque o Carlos tirou a do Lobo', () => {
   const count = {};
   for (const { color, ids, zones } of buildConstellations()) {
     if (zones) continue;
     count[color] ??= 0;
     for (const id of ids) if (MEDIUMS.get(id)?.lines.some(([, m]) => m?.some(({ stat }) => stat === 'life'))) count[color]++;
   }
-  assert.deepEqual(Object.values(count), [3, 3, 3, 3, 3, 3]);
+  assert.deepEqual(Object.values(count).sort(), [2, 3, 3, 3, 3, 3]);
 });
 
 test('a árvore entrega os modificadores da média acesa', () => {
@@ -64,7 +64,7 @@ test('Vida cheia, pouca Vida, resistências e evasão secundária', () => {
   const wolf = setup('ALCATEIA', 'PELE DE DIAMANTE', 'MURALHA');
   assert.equal(wolf.stats.values.totalEvasionMelee, 10);
   assert.equal(wolf.stats.values.totalEvasionArea, 0);
-  assert.deepEqual([wolf.stats.values.effectiveResistFire, wolf.stats.values.maxResistFire], [15, 61]);
+  assert.deepEqual([wolf.stats.values.effectiveResistFire, wolf.stats.values.maxResistFire], [5, 61]);
 });
 
 test('dano em média é sempre % mais, e vale também para o extra do elemento', () => {

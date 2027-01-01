@@ -85,7 +85,7 @@ const parse = (figure) => figure.split(';').map((part) => ({
 export function buildConstellations(data = TREE_LAYOUT) {
   const nodes = new Map(data.nos.map((node) => [node.id, node]));
   const near = new Map(data.nos.map(({ id }) => [id, []]));
-  for (const [a, b] of data.ligacoes) { near.get(a).push(b); near.get(b).push(a); }
+  for (const [a, b] of [...data.ligacoes, ...(data.together ?? [])]) { near.get(a).push(b); near.get(b).push(a); }
   const seen = new Set();
   const counts = REGIONS.map(() => 0);
   const center = data.lado / 2;

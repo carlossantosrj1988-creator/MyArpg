@@ -1,5 +1,6 @@
 import { KEYSTONES } from '../config/keystones.js';
 import { MEDIUMS } from '../config/mediumPassives.js';
+import { SMALLS } from '../config/smallPassives.js';
 import { Ascendancy } from './Ascendancy.js';
 import { TREE_LAYOUT } from '../config/passiveTreeLayout.js';
 
@@ -102,6 +103,7 @@ export class PassiveTree {
     return [
       ...Object.entries(ATTRIBUTES).map(([key, stat]) => ({ stat, kind: 'flat', value: totals[key] })),
       ...[...this.active.keys()].flatMap((id) => MEDIUMS.get(id)?.lines.flatMap(([, modifiers]) => modifiers ?? []) ?? []),
+      ...[...this.active.keys()].flatMap((id) => SMALLS.get(id)?.line[1] ?? []),
       ...this.ascendancy.getModifiers(),
       ...KEYSTONES.filter(({ id }) => this.active.has(id) && !this.isWaiting(id))
         .flatMap(({ id, modifiers, options }) => [...modifiers, ...(options?.[this.active.get(id)].modifiers ?? [])])

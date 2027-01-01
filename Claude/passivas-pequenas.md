@@ -1,6 +1,6 @@
 # Passivas pequenas: decisões do Carlos
 
-Uma constelação por vez, em sentido horário, do INT até FOR + INT. **Nada no jogo até ele dizer que terminou.** Mandar sempre **uma média de cada vez**, curtinho.
+Uma constelação por vez, em sentido horário, do INT até FOR + INT. **Tudo aplicado na 0.40.** Mandar sempre **uma média de cada vez**, curtinho.
 Valor **por pequena**. Sem número dito por ele: o do PoE 1, como [TESTE].
 
 **Valores padrão [DECIDIDO]:** quando ele disser só o atributo, usar o número já definido antes: conjuração 6%, Escudo 4%, Vida 4%, regeneração de Mana 10%, dano de magia 10%, dano elemental 10%, dano de um elemento 10% (**12% só no Titã**, no topo), dano de caos 10%, dano de ataque 10%, velocidade de ataque 6%, chance de crítico 5%, Evasão 5%, dano de projétil 10% (todo dano aumentado é 10%), dano em área 10 a 12%, área de efeito 5%, duração 10%.
@@ -12,6 +12,8 @@ Valor **por pequena**. Sem número dito por ele: o do PoE 1, como [TESTE].
 **Médias a mudar junto (ao aplicar):** velocidade que veio de gema é **MAIS** (multiplica) [DECIDIDO]. Mão Veloz (Adaga, Faster Attacks): 25% **mais** velocidade de ataque. Tempo Curto (Ampulheta, Faster Casting): 25% **mais** velocidade de conjuração, pela mesma regra. Hoje as duas somam (`attackSpeed`/`castSpeed`); passam para `moreAttackSpeed`/`moreCastSpeed`. Oito Patas (Aranha) não é de gema e continua somando.
 
 **Depois das pequenas [DECIDIDO]:** o Carlos vai rever as **médias** uma por uma. Ele já avisou que **+8% nas três resistências** é forte demais e vai mudar.
+
+**Conta (0.40):** pequena soma (aumentado), média multiplica. O elemento ganho como extra recebe o aumentado do elemento e o do dano original, somados, como no PoE. Dano em área e área de efeito só mexem na parte em área do golpe. Esperam regra no jogo: duração, veneno, sangramento, penetração e lacaios.
 
 ## INT
 
