@@ -77,10 +77,10 @@ Fontes: a lista oficial da GGG (fórum do PoE, "What's Next for Archnemesis Modi
 
 | | # | Modificador | No PoE 1 |
 |---|---:|---|---|
-| [ ] | 44 | **Berserker** | quanto menos Vida, mais forte: até +40% de dano e movimento, +75% de ataque e -30% de dano sofrido |
-| [ ] | 45 | **Executor** | +15% de dano a cada 10% de Vida que falta em você |
-| [ ] | 46 | **Vampiro** | o dano que causa volta como Vida |
-| [ ] | 47 | **Sentinela** | 50% de bloqueio |
+| [x] | 44 | **Berserker** | quanto menos Vida, mais forte: até +40% de dano e movimento, +75% de ataque e -30% de dano sofrido |
+| [x] | 45 | **Executor** | +15% de dano a cada 10% de Vida que falta em você |
+| [x] | 46 | **Vampiro** | o dano que causa volta como Vida |
+| [x] | 47 | **Sentinela** | 50% de bloqueio |
 | [ ] | 48 | **Opressor** | perto dele, você causa 30% menos, sofre 30% mais e anda 20% mais devagar |
 | [ ] | 49 | **Camaleão** | troca de elemento a cada 4 s; só o elemento da vez machuca de verdade |
 | [ ] | 50 | **Repetidor** | repete a habilidade 2 vezes e depois fica parado 1,5 s |
@@ -149,3 +149,12 @@ Deixei de fora o que já temos com outro nome, as maldições, atordoar, os esta
 - 38, 41, 42 e 43 são exclusivos do raro. (Nos 38, 39 e 42 ficaram os números sugeridos.)
 
 **A lista do PoE 2 acabou.** Falta passar pela do PoE 1.
+
+### PoE 1
+
+- **44. Berserker**: entra. Conforme a Vida dele cai, ganha até **+30%** de dano, ataque e movimento, e até **15%** menos dano sofrido (**[DECIDIDO]** pelo Carlos).
+- **45. Executor**: entra, **+5%** de dano a cada 10% de Vida que falta no jogador.
+- **46. Vampiro**: entra. Todo o dano que ele causa volta como Vida.
+- **47. Sentinela**: entra, **30%** de bloqueio.
+- (O Carlos só mexeu no Berserker; nos outros três ficaram os números sugeridos.)
+- **Cuidado apontado pelo Carlos:** certas combinações podem deixar o raro imortal. Conferir as combinações no fim da lista e testar no jogo.
