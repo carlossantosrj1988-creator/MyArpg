@@ -44,3 +44,4 @@ DES + INT fechado.
 - **ADAGA** [DECIDIDO]: 6% de velocidade de ataque em cada uma das 2.
 - **BOTA** [DECIDIDO]: tronco (1) e um caminho (2) com 5% de Evasão aumentada em cada; o outro caminho (2) com 4% de Vida máxima aumentada em cada.
 - **ESCORPIÃO** [DECIDIDO]: 10% de dano de projétil aumentado em cada uma das 4.
+- **ARCO** [DECIDIDO]: tronco (2) com 10% de dano com armas de fogo aumentado em cada; caminho do LEQUE (2) com 6% de velocidade de ataque em cada; caminho do PERFURAR (2) com 10% de dano com armas de fogo em cada; no terceiro caminho a média **FLECHA ADICIONAL sai** e vira **+1 de bônus de crítico**, com 5% de chance de crítico aumentada em cada uma das 2 pequenas. [TESTE] nome da média nova: TIRO NA TESTA. ("Dano com armas de fogo", pistola e rifle, é atributo novo.)
