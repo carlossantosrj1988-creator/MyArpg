@@ -229,7 +229,7 @@ Vai ter mais moedas depois: com peso, a chance das outras cai sozinha.
 - **[DECIDIDO]** Dentro das fases não dá para fazer nada com os itens: nem identificar, nem equipar, nem usar moeda. Na arena de hoje pode, porque é um teste. (No modo Sobrevivência dá para identificar, ver `03-modos-fases-e-pedras.md`.)
 - **[DECIDIDO]** Três moedas salvam da morte (Carlos, 01/01/2027):
   - **Reboot** (vida extra fraca): encerra a fase e volta do **início da mesma fase**.
-  - **Backup** (vida extra forte): volta **de onde parou**.
+  - **Backup** (vida extra forte): levanta **de onde caiu**, com **3 segundos de invencibilidade**.
   - **Continue:** evita o **game over**, e o personagem volta para a **fogueira** (a base). Também revive a duplicata dos **Irmãos de Combate**.
   - O nome **Continue** é do Carlos e fica. **Reboot** e **Backup** são do Claude, a pedido dele, no estilo das outras moedas.
   - **[PENDENTE]** pesos, a partir de que fase caem, se o jogador escolhe qual usar na hora da morte, e o que acontece com o que ele pegou na fase ao usar a fraca ou o continue.
