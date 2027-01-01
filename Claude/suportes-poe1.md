@@ -148,7 +148,7 @@ Números de nível 1.
 | 16 | Elemental Proliferation | Gelo, Fogo, Raio, Área | 20% de chance de queimar, congelar e eletrificar, e o efeito se espalha para os inimigos perto. | **Futuro** (Carlos): rever quando queimar, congelar e eletrificar existirem. Palpite do Claude era suporte |
 | 17 | Energy Leech | nenhuma | Rouba 1,5% do dano como Escudo. 15% mais dano com o Escudo cheio. | **Descartada** |
 | 18 | Enlighten | Excepcional | Diminui o custo de Mana da habilidade. No nível 1 ainda não faz nada. | **Descartada** |
-| 19 | Faster Casting | Magia | 20% de velocidade de conjuração. | |
+| 19 | Faster Casting | Magia | 20% de velocidade de conjuração. | **Passiva**, com **25%** (aceito pelo Carlos, igual à Faster Attacks). Descrição: *25% de velocidade de conjuração* |
 | 20 | Feeding Frenzy | Invocação, Duração | As criaturas ficam agressivas, e quando acertam dão um bônus de dano e velocidade a todas. | |
 | 21 | Fresh Meat | Crítico, Invocação | Criatura recém-invocada tem muito mais crítico por uns segundos. | |
 | 22 | Frigid Bond | Gelo, Vínculo, Duração | O vínculo com um aliado congela quem estiver na linha entre vocês. | |
