@@ -93,7 +93,7 @@ Números de nível 1.
 | 9 | Critical Strike Affliction | Crítico | Sangramento, veneno e queimadura causados por crítico ficam bem mais fortes. | **Descartada** |
 | 10 | Cull the Weak | Excepcional | Monstro comum ou mágico que ficar com menos de 30% da Vida morre na hora. | **Descartada** |
 | 11 | Culling Strike | nenhuma | Qualquer inimigo que ficar com menos de 10% da Vida morre na hora. | **Passiva**, 10%. Descrição: *Inimigos que ficarem com menos de 10% da Vida após seu golpe morrem na hora*. Vale para chefe. **[TESTE]** No Uber, só na última camada |
-| 12 | Enhance | Excepcional | Sobe a qualidade da habilidade ligada. No nível 1 ainda não faz nada. | |
+| 12 | Enhance | Excepcional | Sobe a qualidade da habilidade ligada. No nível 1 ainda não faz nada. | **Descartada** |
 | 13 | Faster Attacks | Ataque | 20% de velocidade de ataque. | |
 | 14 | Faster Projectiles | Projétil | Projéteis 50% mais rápidos e com 20% de dano. | |
 | 15 | Focused Ballista | Projétil, Totem | As balistas só atiram quando você atira, 25% mais rápido. | |
