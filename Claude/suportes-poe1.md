@@ -136,7 +136,7 @@ Números de nível 1.
 | 4 | Archmage | Raio, Arcano, Magia | A magia ganha raio igual a 8% da sua Mana, e custa 5% dela a mais. | **Keystone**, guardada para o futuro (Carlos). Combina com a Bateria Arcana e a Mente Sobre o Corpo |
 | 5 | Blasphemy | Maldição, Aura | Ver a decisão ao lado. | **Descartada**: marcas e maldições fora por enquanto (Carlos) |
 | 6 | Communion | Excepcional, Magia, Invocação, Físico | Magias ganham dano físico por criatura permanente sua. | **Passiva**. Descrição: *Suas magias ganham dano físico para cada criatura permanente sua*. **[PENDENTE]** quanto por criatura |
-| 7 | Concentrated Effect | Área | 25% mais dano em área, com área 30% menor. | |
+| 7 | Concentrated Effect | Área | 25% mais dano em área, com área 30% menor. | **Passiva**, sem mudar número, na **mesma ramificação** da Increased Area of Effect (Carlos). Descrição: *25% mais dano em área. Área 30% menor* |
 | 8 | Congregation | Excepcional, Invocação | Você pode ter 30% mais criaturas. | |
 | 9 | Controlled Destruction | Magia, Crítico | 25% mais dano, com 80% menos chance de crítico. | |
 | 10 | Coursing Current | Excepcional, Gelo, Raio | Resfriar também eletrifica, e eletrificar também resfria. Os dois 20% mais fortes. | |
@@ -163,7 +163,7 @@ Números de nível 1.
 | 31 | Hextouch | Maldição, Gatilho | Ver a decisão ao lado. | **Descartada**: marcas e maldições fora por enquanto (Carlos) |
 | 32 | Hiveborn | Excepcional, Invocação, Gelo, Magia, Gatilho | Usar uma oferenda solta uma avalanche. | |
 | 33 | Impending Doom | Maldição, Magia, Área, Caos, Gatilho | Ver a decisão ao lado. | **Descartada**: marcas e maldições fora por enquanto (Carlos) |
-| 34 | Increased Area of Effect | Área | Área 30% maior. | |
+| 34 | Increased Area of Effect | Área | Área 30% maior. | **Passiva**, sem mudar número, na **mesma ramificação** da Concentrated Effect (Carlos). Descrição: *Área 30% maior* |
 | 35 | Increased Critical Damage | Crítico | O crítico dá 100% a mais de bônus. | |
 | 36 | Increased Critical Strikes | Crítico | 2% de chance base de crítico e 60% de chance de crítico. | |
 | 37 | Innervate | Raio, Duração | 20% de chance de eletrificar. Matar um eletrificado soma raio aos golpes por 8 s. | |
