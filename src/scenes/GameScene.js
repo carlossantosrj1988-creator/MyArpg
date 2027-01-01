@@ -20,6 +20,7 @@ import { SpiritSystem } from '../systems/SpiritSystem.js';
 import { MobilitySystem } from '../systems/MobilitySystem.js';
 import { InventorySystem } from '../systems/InventorySystem.js';
 import { EquipmentSystem } from '../systems/EquipmentSystem.js';
+import { PhaseStoneSystem } from '../systems/PhaseStoneSystem.js';
 import { CurrencySystem } from '../systems/CurrencySystem.js';
 import { DropGenerator } from '../systems/DropGenerator.js';
 import { GroundItemSystem } from '../systems/GroundItemSystem.js';
@@ -81,6 +82,7 @@ export class GameScene extends Phaser.Scene {
     this.inventory = new InventorySystem(this);
     this.equipment = new EquipmentSystem({ inventory: this.inventory, stats: this.player.stats });
     this.currency = new CurrencySystem(this);
+    this.stones = new PhaseStoneSystem(this);
     this.supports = new SupportSystem({ currency: this.currency });
     this.twin = new TwinSystem(this);
     this.fighter = null;
@@ -221,11 +223,16 @@ export class GameScene extends Phaser.Scene {
     this.gainExperience(enemy);
   }
 
-  // Equipamento vai para a mochila; moeda e pedra, para a bolsa
+  // Equipamento vai para a mochila; pedra, para as 20 do personagem; moeda e suporte, para a bolsa
   collect(drop) {
     if (drop.kind === 'equipment') {
       if (this.inventory.add(drop.item)) return true;
       this.combatEffects.text(this.player.x, this.player.y - 40, 'MOCHILA CHEIA', '#ff7a8b');
+      return false;
+    }
+    if (drop.kind === 'stone') {
+      if (this.stones.add(drop)) return true;
+      this.combatEffects.text(this.player.x, this.player.y - 40, 'JÁ TEM 20 PEDRAS', '#ff7a8b');
       return false;
     }
     this.currency.add(drop);
@@ -308,6 +315,8 @@ export class GameScene extends Phaser.Scene {
     hero.backpack = this.entry.backpack;
     hero.equipped = this.entry.equipped;
     hero.currency = this.entry.currency.map(([key, amount]) => [key, Math.min(amount, now.get(key) ?? 0)]).filter(([, amount]) => amount > 0);
+    const left = hero.stones.map((stone) => JSON.stringify(stone));
+    hero.stones = this.entry.stones.filter((stone) => { const at = left.indexOf(JSON.stringify(stone)); if (at >= 0) left.splice(at, 1); return at >= 0; });
     this.loaded = false; // nada mais grava por cima
     this.save.update(this.registry.get('slot'), { hero, level: hero.level });
   }

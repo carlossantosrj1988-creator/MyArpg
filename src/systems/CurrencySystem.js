@@ -2,12 +2,12 @@ import { CURRENCY_TYPES } from '../config/currency.js';
 import { SUPPORT_GEMS, getSupport } from '../config/supports.js';
 import { STONE_TYPES } from '../config/phaseStones.js';
 
-// Bolsa de moedas, suportes e pedras: empilham e não ocupam a mochila.
+// Bolsa de moedas e suportes: empilham e não ocupam a mochila. As pedras ficam em PhaseStoneSystem.
 export class CurrencySystem {
   constructor(context = null) {
     this.context = context;
     this.enabled = context !== null;
-    this.amounts = new Map(); // 'currency:spark' ou 'stone:phase:3' -> quantidade
+    this.amounts = new Map(); // 'currency:spark' -> quantidade
   }
 
   static key({ kind, id, tier }) { return [kind, id, tier].filter((part) => part !== undefined).join(':'); }
@@ -26,19 +26,14 @@ export class CurrencySystem {
     return true;
   }
 
-  // Na ordem do catálogo: moedas, depois pedras do maior tier para o menor.
+  // Na ordem do catálogo
   list() {
-    const currencies = CURRENCY_TYPES.map(({ id }) => ({ kind: 'currency', id }));
-    return this.withAmount([...currencies, ...this.allStones()]);
+    return this.withAmount(CURRENCY_TYPES.map(({ id }) => ({ kind: 'currency', id })));
   }
 
   // Os suportes soltos, do mais raro para o mais comum
   listSupports() {
     return this.withAmount([...SUPPORT_GEMS].sort((a, b) => a.weight - b.weight).map(({ id }) => ({ kind: 'support', id })));
-  }
-
-  allStones() {
-    return STONE_TYPES.flatMap(({ id }) => Array.from({ length: 20 }, (_, i) => ({ kind: 'stone', id, tier: 20 - i })));
   }
 
   withAmount(drops) {
@@ -56,5 +51,5 @@ export function describeDrop({ kind, id, tier }) {
     return { name, description: text };
   }
   const { name } = STONE_TYPES.find((entry) => entry.id === id);
-  return { name: `${name} T${tier}`, description: 'Será usada quando os modos de jogo existirem' };
+  return { name: `${name} T${tier}`, description: `Sobe o nível dos monstros em ${tier}` };
 }

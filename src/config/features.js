@@ -6,7 +6,7 @@ export const SYSTEM_FEATURES = Object.freeze({
   DropGenerator: true,
   CurrencySystem: true,
   CraftingSystem: false,
-  PhaseStoneSystem: false,
+  PhaseStoneSystem: true,
   SupportSystem: true,
   InventorySystem: true,
   StashSystem: true,

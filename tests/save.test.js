@@ -9,6 +9,7 @@ const { SaveSystem, SAVE_KEY } = await import('../src/systems/SaveSystem.js');
 const { captureHero, restoreHero, restoreResources } = await import('../src/systems/heroState.js');
 const { InventorySystem } = await import('../src/systems/InventorySystem.js');
 const { EquipmentSystem } = await import('../src/systems/EquipmentSystem.js');
+const { PhaseStoneSystem } = await import('../src/systems/PhaseStoneSystem.js');
 const { CurrencySystem } = await import('../src/systems/CurrencySystem.js');
 const { ExperienceSystem } = await import('../src/systems/ExperienceSystem.js');
 const { MobilitySystem } = await import('../src/systems/MobilitySystem.js');
@@ -25,7 +26,7 @@ const makeGame = () => {
   const inventory = new InventorySystem({});
   return {
     player, inventory, equipment: new EquipmentSystem({ inventory, stats: player.stats }),
-    currency: new CurrencySystem({}), experience: new ExperienceSystem(), mobility: new MobilitySystem(player)
+    currency: new CurrencySystem({}), stones: new PhaseStoneSystem({}), experience: new ExperienceSystem(), mobility: new MobilitySystem(player)
   };
 };
 

@@ -44,7 +44,7 @@
    - **[TESTE]** No treino ele usa a arma equipada, com os mesmos golpes e crítico da partida; mostra o DPS medido ao lado do DPS da conta. CONTAS abre o passo a passo.
    - **[TESTE]** O **estandarte com a espada** abre as habilidades (0.29). Na base a vida e a mana enchem.
    - A regra "identificar, equipar e craftar só na base" está valendo. Para testar, a partida tem um botão BASE que sai na hora.
-   - O baú guarda equipamentos. **[PENDENTE]** Se moedas e pedras também vão para o baú, porque quem morre perde o que carregava.
+   - O baú guarda equipamentos. **[DECIDIDO]** Pedras também vão para o baú, numa aba por tier (ver `03-modos-fases-e-pedras.md`). **[PENDENTE]** Se as moedas também vão, porque quem morre perde o que carregava.
    - No código: `src/scenes/CampScene.js`, `src/title/CampScreen.js`, `src/title/TrainingScreen.js`, `src/systems/DamageMeter.js`, `src/systems/StashSystem.js`.
 5. **Escolha da fase:** modo, fase, dificuldade e pedra (ver parte 3).
    - **[DECIDIDO]** Nada de grade de números. Cada fase é uma **imagem viva grande**, como na tela inicial, com a descrição do lugar e a mensagenzinha da história. Escolhe passando uma por uma, como no Need for Speed.

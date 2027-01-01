@@ -72,6 +72,16 @@
 - Antes do nível 5 nenhuma cai, e a parte das pedras vai para as outras categorias.
 - A cor (Normal, Mágica, Rara) usa a mesma tabela do equipamento.
 
+### Onde as pedras ficam (0.51)
+
+- **[DECIDIDO]** O personagem tem uma tela só para as pedras, junto dos equipamentos, e carrega **no máximo 20**.
+- **[DECIDIDO]** No baú, uma aba como a de mapas do PoE 2: dividida por **tier**, com **20 pedras em cada tier**.
+- **[TESTE]** As 20 do tier são somando os 4 tipos (Fase, Sobrevivência, Chefe e Infinito).
+- **[DECIDIDO]** Na oficina só aparecem as pedras que **estão com o personagem**; as do baú não.
+- **[TESTE]** Com 20 pedras, a que cair fica no chão. Cada pedra é uma peça e não empilha, porque cada uma vai ter os mods dela.
+- **[TESTE]** Combinar usa 3 pedras do mesmo tipo e do mesmo tier. T20 não sobe.
+- **[PENDENTE]** Parte 2: mods das pedras e quais moedas servem nelas. Por enquanto toda pedra é Normal.
+
 ### Pedra de Fase
 
 - **[DECIDIDO]** Do T1 ao **T20**. Começa no nível 5, e sai um tier novo **a cada 4 níveis**: `nível = 5 + 4 × (tier − 1)`.

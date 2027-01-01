@@ -3,7 +3,7 @@ import { STARTER_WEAPON } from '../config/attack.js';
 import { EQUIPMENT_SLOTS } from '../config/items/slots.js';
 
 // O personagem em forma de texto e de volta. A árvore vai à parte porque mora no painel dela.
-export function captureHero({ player, experience, inventory, equipment, currency, mobility, supports, twin }, tree) {
+export function captureHero({ player, experience, inventory, equipment, currency, stones, mobility, supports, twin }, tree) {
   const { life, mana } = player.stats;
   return {
     level: experience.level,
@@ -14,6 +14,7 @@ export function captureHero({ player, experience, inventory, equipment, currency
     backpack: inventory.items,
     equipped: equipment.slots,
     currency: [...currency.amounts],
+    stones: stones.save(),
     supports: supports?.save() ?? null,
     twin: twin?.save() ?? null,
     tree: [...tree.active],
@@ -26,7 +27,7 @@ export function captureHero({ player, experience, inventory, equipment, currency
 // Item cuja base saiu do jogo é deixado de lado, em vez de travar tudo
 const known = (item) => Boolean(item && getItemBase(item));
 
-export function restoreHero({ experience, player, inventory, equipment, currency, mobility, supports, twin }, hero) {
+export function restoreHero({ experience, player, inventory, equipment, currency, stones, mobility, supports, twin }, hero) {
   experience.level = hero.level;
   experience.experience = hero.experience;
   experience.validateState();
@@ -34,6 +35,7 @@ export function restoreHero({ experience, player, inventory, equipment, currency
   inventory.items = hero.backpack.filter(known).slice(0, inventory.capacity);
   for (const { id } of EQUIPMENT_SLOTS) equipment.slots[id] = known(hero.equipped[id]) ? hero.equipped[id] : null;
   currency.amounts = new Map(hero.currency);
+  stones.load(hero.stones, currency.amounts);
   supports?.load(hero.supports);
   twin?.load(hero.twin, known);
   mobility.setLevel(hero.level);

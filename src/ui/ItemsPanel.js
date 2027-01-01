@@ -6,6 +6,8 @@ import { getItemName, getLocalStats, describeMod, formatNumber, RARITY_NAMES } f
 import { CHARACTER_SKILLS } from '../config/skills.js';
 import { SUPPORT_GEMS, SUPPORT_RARITIES, SUPPORT_TAGS, getSupport } from '../config/supports.js';
 import { describeDrop } from '../systems/CurrencySystem.js';
+import { PHASE_STONE_MAX_TIER, STONE_TYPES } from '../config/phaseStones.js';
+import { STONES_PER_TIER, STONES_TO_COMBINE, makeStone } from '../systems/PhaseStoneSystem.js';
 import { currencyIcon, itemPicture } from './icons/index.js';
 import { slotIcon } from './itemArt.js';
 import { HeroFigure } from './HeroFigure.js';
@@ -50,10 +52,13 @@ function statLines(item) {
 
 export class ItemsPanel {
   // stash: só na base. Sem ele (dentro da fase), dá para olhar e jogar fora, e mais nada.
-  constructor(scene, game, onClose, { stash = null } = {}) {
+  constructor(scene, game, onClose, { stash = null, stoneStash = null } = {}) {
     this.game = game;
     this.main = game;
     this.stash = stash;
+    this.stones = game.stones;
+    this.stoneStash = stoneStash;
+    this.tier = 1; // tier aberto no baú de pedras
     this.mode = stash ? 'equip' : 'stage';
     this.inventory = game.inventory;
     this.equipment = game.equipment;
@@ -70,7 +75,7 @@ export class ItemsPanel {
     this.root.hidden = true;
     this.root.innerHTML = `
       <header><h2>ITENS</h2><p></p><button type="button" class="it-who" data-do="who" hidden></button><button type="button" class="st-close" data-do="close" aria-label="Fechar">✕</button></header>
-      <section class="it-side it-bag"><div class="it-tabs"><button type="button" data-do="tab" data-slot="items">MOCHILA <b></b></button><button type="button" data-do="tab" data-slot="currency">MOEDAS</button><button type="button" data-do="tab" data-slot="supports">SUPORTES</button></div><div class="it-scroll"></div></section>
+      <section class="it-side it-bag"><div class="it-tabs"><button type="button" data-do="tab" data-slot="items">MOCHILA <b></b></button><button type="button" data-do="tab" data-slot="stones">PEDRAS <b></b></button><button type="button" data-do="tab" data-slot="currency">MOEDAS</button><button type="button" data-do="tab" data-slot="supports">SUPORTES</button></div><div class="it-scroll"></div></section>
       <section class="it-stage"></section>
       <section class="it-side it-gear"><h3></h3><div class="it-scroll"></div></section>`;
     const find = (selector) => this.root.querySelector(selector);
@@ -78,7 +83,7 @@ export class ItemsPanel {
     this.sideTitle = find('.it-gear h3');
     this.note = find('header p');
     this.who = find('.it-who');
-    this.count = find('.it-tabs b');
+    [this.count, this.stoneCount] = this.root.querySelectorAll('.it-tabs b');
     this.tabs = [...this.root.querySelectorAll('.it-tabs button')];
     this.tab = 'items';
     this.bag = find('.it-bag .it-scroll');
@@ -108,6 +113,13 @@ export class ItemsPanel {
     if (action === 'bag') this.select(this.inventory.items[index]);
     if (action === 'gear') { if (this.fits.includes(slot)) this.target = slot; else if (this.equipment.slots[slot]) this.select(this.equipment.slots[slot]); }
     if (action === 'stash') this.select(this.stash.items[index]);
+    if (action === 'stone') this.select(this.stones.items[index]);
+    if (action === 'tier') { this.tier = Number(index); this.select(null); }
+    if (action === 'kept') this.select(this.stoneStash.getTier(this.tier)[index]);
+    if (action === 'keep') { if (this.stoneStash.store(item)) this.select(null); else this.message = `O T${item.tier} do baú está cheio.`; }
+    if (action === 'keep-all') { const left = this.stoneStash.storeAll(); this.select(null); this.message = left ? `${left} não couberam: o tier delas está cheio.` : ''; }
+    if (action === 'bring') { if (this.stoneStash.take(item)) this.select(null); else this.message = 'Você já carrega 20 pedras.'; }
+    if (action === 'combine') { const made = this.stones.combine(item); if (made) { this.select(made); this.flash = true; this.message = `Virou ${describeDrop(made).name}.`; } }
     if (action === 'store') { this.stash.store(item); this.select(null); }
     if (action === 'take') { if (this.stash.take(item)) this.select(null); else this.message = 'Mochila cheia.'; }
     if (action === 'back') this.select(null);
@@ -123,7 +135,7 @@ export class ItemsPanel {
     if (action === 'coin') this.crafting = slot;
     if (action === 'use') this.useCoin(item);
     if (action === 'discard') {
-      if (wasConfirming) { this.inventory.remove(item); this.select(null); } else this.confirming = true;
+      if (wasConfirming) { if (item.kind === 'stone') this.stones.remove(item); else this.inventory.remove(item); this.select(null); } else this.confirming = true;
     }
     if (action === 'drops') this.game.dropMultiplier = TEST_DROPS[(TEST_DROPS.indexOf(this.game.dropMultiplier) + 1) % TEST_DROPS.length];
     if (action === 'call') {
@@ -156,6 +168,7 @@ export class ItemsPanel {
   // Tocar de novo no mesmo item fecha a descrição.
   select(item) {
     this.selected = item === this.selected ? null : item ?? null;
+    if (this.mode === 'chest' && this.selected?.kind === 'stone') this.tier = this.selected.tier; // mostra onde ela vai ficar
     this.target = this.fits.find((slot) => !this.equipment.slots[slot] && !this.equipment.isBlocked(slot)) ?? this.fits[0] ?? null;
     // Na oficina, tocar no item já abre as moedas
     const bench = this.mode === 'craft' && this.selected && !this.selected.kind && this.selected.identified;
@@ -181,6 +194,10 @@ export class ItemsPanel {
   give(amount) {
     for (const { id } of CURRENCY_TYPES) this.game.currency.add({ kind: 'currency', id }, amount);
     for (const { id } of SUPPORT_GEMS) if (!this.game.currency.get({ kind: 'support', id })) this.game.currency.add({ kind: 'support', id });
+    const pick = (list) => list[Math.floor(Math.random() * list.length)];
+    const same = { id: 'phase', tier: 1 + Math.floor(Math.random() * 19) }; // 3 iguais, para testar a oficina
+    const loose = Array.from({ length: 2 }, () => ({ id: pick(STONE_TYPES).id, tier: 1 + Math.floor(Math.random() * PHASE_STONE_MAX_TIER) }));
+    for (const stone of [same, same, same, ...loose]) this.stones.add(makeStone(stone));
     for (let i = 0; i < amount; i++) {
       const item = generateItem({ monsterLevel: this.getTestLevel(), monsterCategory: 'rare' });
       if (!this.inventory.add(item)) { this.message = 'Mochila cheia.'; break; }
@@ -201,7 +218,59 @@ export class ItemsPanel {
       : '<span class="it-tile empty"></span>').join('');
   }
 
-  // Empilha: uma linha por moeda ou por tier de pedra
+  stoneTile(stone, attributes) {
+    return `<button type="button" class="it-tile stone ${stone.rarity} ${stone === this.selected ? 'on' : ''}" ${attributes} aria-label="${describeDrop(stone).name}"><i>${currencyIcon(stone)}</i><b>T${stone.tier}</b></button>`;
+  }
+
+  // Um espaço por pedra
+  stoneGrid(stones, capacity, action) {
+    return Array.from({ length: Math.max(capacity, stones.length) }, (_, index) => stones[index]
+      ? this.stoneTile(stones[index], `data-do="${action}" data-index="${index}"`) : '<span class="it-tile empty"></span>').join('');
+  }
+
+  // Baú de pedras: os 20 tiers em cima, e o que tem no tier aberto ao lado
+  buildTiers() {
+    const cells = Array.from({ length: PHASE_STONE_MAX_TIER }, (_, i) => {
+      const amount = this.stoneStash.getTier(i + 1).length;
+      const state = [i + 1 === this.tier ? 'on' : '', amount ? '' : 'none', amount >= STONES_PER_TIER ? 'full' : ''].join(' ');
+      return `<button type="button" class="it-tier ${state}" data-do="tier" data-index="${i + 1}" aria-label="Tier ${i + 1}: ${amount} de ${STONES_PER_TIER}">${currencyIcon({ kind: 'stone', id: 'phase', tier: i + 1 })}<b>T${i + 1}</b><small>${amount}</small></button>`;
+    }).join('');
+    return `<div class="it-tiers">${cells}</div><div class="it-actions"><button type="button" class="main" data-do="keep-all" ${this.stones.items.length ? '' : 'disabled'}>GUARDAR TODAS</button></div>`;
+  }
+
+  buildStoneCard(stone) {
+    const kept = this.stoneStash?.has(stone);
+    const discard = `<button type="button" class="danger" data-do="discard">${this.confirming ? 'CONFIRMA?' : 'JOGAR FORA'}</button>`;
+    const flash = this.flash ? 'flash' : '';
+    this.flash = false;
+    const actions = kept ? '<button type="button" class="main" data-do="bring">PEGAR</button>'
+      : this.mode === 'chest' ? `<button type="button" class="main" data-do="keep">GUARDAR</button>${discard}`
+        : this.mode === 'craft' ? '' : discard;
+    return `<article class="it-card coin stone ${stone.rarity} ${flash}">
+        <button type="button" class="it-back" data-do="back" aria-label="Voltar">‹</button>
+        <div class="it-stone">${currencyIcon(stone)}<div><h4>${describeDrop(stone).name}</h4>
+        <p class="type">Tier ${stone.tier} de ${PHASE_STONE_MAX_TIER} · ${RARITY_NAMES[stone.rarity]}</p></div></div>
+        <p class="what">${describeDrop(stone).description}.</p></article>${actions ? `<div class="it-actions">${actions}</div>` : ''}`;
+  }
+
+  // Oficina: 3 iguais viram 1 do tier seguinte. Só vale o que o personagem carrega
+  buildCombine(stone) {
+    if (!stone) {
+      const ready = this.stones.listCombinable();
+      return ready.length ? `<h4 class="it-label">DÁ PARA COMBINAR</h4>${ready.map((one) =>
+        `<button type="button" class="it-coin stone" data-do="stone" data-index="${this.stones.items.indexOf(one)}">${currencyIcon(one)}<span>${describeDrop(one).name}</span><b>${this.stones.getEqual(one).length}</b></button>`).join('')}`
+        : `<p class="it-none">${this.stones.items.length ? `Junte ${STONES_TO_COMBINE} pedras iguais para fazer 1 do tier seguinte.` : 'Você não está carregando pedras. Pegue no baú as que quer trabalhar.'}</p>`;
+    }
+    const last = stone.tier >= PHASE_STONE_MAX_TIER;
+    const equal = this.stones.getEqual(stone);
+    const inputs = Array.from({ length: STONES_TO_COMBINE }, (_, i) => `<span class="${equal[i] ? '' : 'lack'}">${currencyIcon(stone)}</span>`).join('');
+    const next = { kind: 'stone', id: stone.id, tier: stone.tier + 1 };
+    return last ? '<p class="it-none">T20 é o último tier. Não tem para onde subir.</p>' : `<div class="it-merge"><div>${inputs}<em>▸</em><span class="out">${currencyIcon(next)}</span></div>
+        <h4>${describeDrop(next).name}</h4><p>Você tem ${equal.length} de ${STONES_TO_COMBINE}</p></div>
+      <div class="it-actions"><button type="button" class="main" data-do="combine" ${this.stones.canCombine(stone) ? '' : 'disabled'}>COMBINAR</button></div>`;
+  }
+
+  // Empilha: uma linha por moeda
   buildCurrency() {
     const before = this.selected?.kind && `${this.selected.kind}${this.selected.id}${this.selected.tier}`;
     this.shown = this.game.currency.list();
@@ -253,6 +322,7 @@ export class ItemsPanel {
 
   buildCoinCard(entry) {
     if (entry.kind === 'support') return this.buildSupportCard(entry);
+    if (entry.kind === 'stone') return this.buildStoneCard(entry);
     const { name, description } = describeDrop(entry);
     return `<article class="it-card coin ${entry.kind}">
       <button type="button" class="it-back" data-do="back" aria-label="Voltar ao personagem">‹</button>
@@ -440,10 +510,11 @@ export class ItemsPanel {
     const { items, capacity } = this.inventory;
     this.root.classList.toggle('crafting', this.crafting !== null);
     this.count.textContent = `${items.length}/${capacity}`;
+    this.stoneCount.textContent = `${this.stones.items.length}/${this.stones.capacity}`;
     this.note.textContent = this.message;
     for (const tab of this.tabs) tab.classList.toggle('on', tab.dataset.slot === this.tab);
-    this.bag.classList.toggle('coins', this.tab !== 'items');
-    this.bag.innerHTML = this.tab === 'currency' ? this.buildCurrency() : this.tab === 'supports' ? this.buildSupports() : this.buildBag();
+    this.bag.classList.toggle('coins', this.tab === 'currency' || this.tab === 'supports');
+    this.bag.innerHTML = this.tab === 'currency' ? this.buildCurrency() : this.tab === 'supports' ? this.buildSupports() : this.tab === 'stones' ? this.stoneGrid(this.stones.items, this.stones.capacity, 'stone') : this.buildBag();
     this.title.textContent = this.game === this.main ? TITLES[this.mode] : 'IRMÃO';
     this.who.hidden = !this.main.twin?.enabled || this.mode === 'chest' || this.mode === 'craft';
     this.who.textContent = this.game === this.main ? 'VER IRMÃO' : 'VER VOCÊ';
@@ -459,6 +530,15 @@ export class ItemsPanel {
       this.sideTitle.textContent = !selected ? 'STATUS' : selected.kind ? 'DETALHES' : preview || this.target ? 'COMPARAR' : 'ITEM';
       this.stage.innerHTML = this.buildDoll(preview);
       this.gear.innerHTML = card ?? (selected ? this.buildChoice(selected, preview) : `<div class="it-stats">${this.buildSheet()}${this.buildTests()}</div>`);
+    } else if (this.tab === 'stones' && this.mode === 'chest') {
+      const kept = this.stoneStash.getTier(this.tier);
+      this.sideTitle.textContent = `T${this.tier}  ${kept.length}/${STONES_PER_TIER}`;
+      this.stage.innerHTML = this.buildTiers();
+      this.gear.innerHTML = card ?? `<div class="it-kept">${this.stoneGrid(kept, STONES_PER_TIER, 'kept')}</div>`;
+    } else if (this.tab === 'stones' && this.mode === 'craft') {
+      this.sideTitle.textContent = 'COMBINAR';
+      this.stage.innerHTML = card ?? this.buildHero();
+      this.gear.innerHTML = this.buildCombine(selected);
     } else {
       this.sideTitle.textContent = this.mode === 'chest' ? `BAÚ  ${this.stash.items.length}` : 'EQUIPADO';
       this.gear.innerHTML = this.mode === 'chest' ? this.buildStash() : this.buildGear();

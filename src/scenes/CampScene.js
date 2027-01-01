@@ -3,6 +3,7 @@ import { ExperienceSystem } from '../systems/ExperienceSystem.js';
 import { EXPERIENCE_CONFIG } from '../config/experience.js';
 import { InventorySystem } from '../systems/InventorySystem.js';
 import { EquipmentSystem } from '../systems/EquipmentSystem.js';
+import { PhaseStoneSystem, StoneStash } from '../systems/PhaseStoneSystem.js';
 import { CurrencySystem } from '../systems/CurrencySystem.js';
 import { MobilitySystem } from '../systems/MobilitySystem.js';
 import { SupportSystem } from '../systems/SupportSystem.js';
@@ -34,10 +35,11 @@ export class CampScene extends Phaser.Scene {
     const inventory = new InventorySystem(this);
     const equipment = new EquipmentSystem({ inventory, stats: player.stats });
     const currency = new CurrencySystem(this);
+    const stones = new PhaseStoneSystem(this);
     const supports = new SupportSystem({ currency });
     this.hero = {
       player, inventory, equipment,
-      experience: new ExperienceSystem({ level: 1 }), currency, supports,
+      experience: new ExperienceSystem({ level: 1 }), currency, stones, supports,
       mobility: new MobilitySystem(player), attacks: new AttackSystem({ stats: player.stats, equipment, supports })
     };
     this.hero.twin = new TwinSystem(this.hero);
@@ -58,7 +60,7 @@ export class CampScene extends Phaser.Scene {
     this.stash = new StashSystem({ items: this.save.data.chest, inventory });
     this.refreshTwin();
     this.status = new StatusPanel(this, this.hero, () => { this.training.busy = false; });
-    this.items = new ItemsPanel(this, this.hero, closed, { stash: this.stash });
+    this.items = new ItemsPanel(this, this.hero, closed, { stash: this.stash, stoneStash: new StoneStash({ items: this.save.data.stones, bag: stones }) });
 
     this.camp = new CampScreen({
       hasPoints: () => this.tree.freePoints() > 0,

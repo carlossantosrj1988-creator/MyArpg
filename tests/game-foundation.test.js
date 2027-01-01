@@ -71,7 +71,7 @@ test('XP, mochila, equipamento, drops e moedas estão ligados; os demais módulo
 
   assert.deepEqual(Object.keys(SYSTEM_FEATURES).sort(), Object.keys(SYSTEM_DEPENDENCIES).sort());
   for (const name of Object.keys(SYSTEM_FEATURES)) {
-    assert.equal(SYSTEM_FEATURES[name], ['ExperienceSystem', 'InventorySystem', 'EquipmentSystem', 'DropGenerator', 'CurrencySystem', 'SaveSystem', 'StashSystem', 'SupportSystem'].includes(name), name);
+    assert.equal(SYSTEM_FEATURES[name], ['ExperienceSystem', 'InventorySystem', 'EquipmentSystem', 'DropGenerator', 'CurrencySystem', 'SaveSystem', 'StashSystem', 'SupportSystem', 'PhaseStoneSystem'].includes(name), name);
     const module = await import(`../src/systems/${name}.js`);
     assert.equal(new module[name]().enabled, false, name);
   }

@@ -4,7 +4,7 @@ export const SAVE_KEY = 'dimensoes-e-planos';
 export const SAVE_VERSION = 2;
 export const SLOT_COUNT = 3;
 
-const empty = () => ({ version: SAVE_VERSION, slots: Array(SLOT_COUNT).fill(null), chest: [], last: null });
+const empty = () => ({ version: SAVE_VERSION, slots: Array(SLOT_COUNT).fill(null), chest: [], stones: [], last: null });
 const valid = (data) => data?.version === SAVE_VERSION && Array.isArray(data.chest) && Array.isArray(data.slots) &&
   data.slots.length === SLOT_COUNT && data.slots.every((slot) => slot === null || typeof slot === 'object');
 
@@ -37,7 +37,7 @@ export class SaveSystem {
     if (!text) return empty();
     try {
       const data = upgrade(JSON.parse(text));
-      if (valid(data)) return data;
+      if (valid(data)) return { ...data, stones: Array.isArray(data.stones) ? data.stones : [] }; // pedras no baú: desde a 0.51
     } catch { /* estragado: tratado abaixo */ }
     // Não apaga o que não entende: guarda uma cópia antes de começar outro
     try { this.adapter.setItem(`${SAVE_KEY}-copia`, text); } catch { this.working = false; }

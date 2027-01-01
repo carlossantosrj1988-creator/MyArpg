@@ -82,9 +82,10 @@ export class GroundItemSystem {
         if (distance < best) { best = distance; this.nearest = entry; }
         continue;
       }
-      if (distance > PULL) continue;
+      if (distance > PULL) { entry.refused = false; continue; }
+      if (entry.refused) continue; // não coube: fica no chão até o jogador sair e voltar
       const step = PULL_SPEED * delta / 1000;
-      if (distance <= step + 14) this.collect(entry);
+      if (distance <= step + 14) entry.refused = !this.collect(entry);
       else view.setPosition(view.x + dx / distance * step, view.y + dy / distance * step);
     }
   }

@@ -51,10 +51,10 @@ test('categorias, níveis mínimos e tier das pedras são respeitados', () => {
   }
 });
 
-test('bolsa empilha por moeda e por tier de pedra', () => {
+test('bolsa empilha por moeda', () => {
   const bag = new CurrencySystem({});
-  for (const drop of [{ kind: 'currency', id: 'spark' }, { kind: 'stone', id: 'phase', tier: 3 }, { kind: 'currency', id: 'spark' }, { kind: 'stone', id: 'phase', tier: 4 }]) bag.add(drop);
-  assert.deepEqual(bag.list().map(({ id, tier, amount }) => [id, tier, amount]), [['spark', undefined, 2], ['phase', 4, 1], ['phase', 3, 1]]);
+  for (const drop of [{ kind: 'currency', id: 'spark' }, { kind: 'currency', id: 'spark' }, { kind: 'currency', id: 'undo' }]) bag.add(drop);
+  assert.deepEqual(bag.list().map(({ id, amount }) => [id, amount]).sort(), [['spark', 2], ['undo', 1]]);
   assert.equal(bag.spend({ kind: 'currency', id: 'spark' }, 3), false);
   assert.equal(bag.spend({ kind: 'currency', id: 'spark' }, 2), true);
   assert.equal(bag.get({ kind: 'currency', id: 'spark' }), 0);
