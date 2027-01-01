@@ -146,6 +146,11 @@ Regra antiga que continua: no nível 10 o personagem escolhe uma para sempre (ro
 - Figura do Titã sugerida pelo Claude e aceita. Cada elemento acende por conta própria, com contagem própria no cartão.
 - No código: `src/config/titan.js`. A árvore tem `bounds`: o céu cresce sozinho para onde ela crescer.
 
+## Ramificações pedidas pelo Carlos, ainda sem lugar
+
+- **Crítico [DECIDIDO]:** uma ramificação que **se divide em duas pontas**. Uma dá **+1 de bônus de crítico** (x2 vira x3), a outra dá **100% de chance de crítico** (dobra a base da arma). **[PENDENTE]** Lugar e as pequenas do caminho. **[TESTE]** Dá para pegar as duas pontas.
+- **Área [DECIDIDO]:** uma ramificação com **Concentrated Effect** (25% mais dano, área 30% menor) e **Increased Area** (área 30% maior).
+
 ## Keystone Mente Sobre o Corpo
 
 - **Feito (0.8):** o Mind Over Matter do **PoE 1**, e não o do PoE 2 (**[DECIDIDO]** pelo Carlos). **40% do dano que iria para a Vida sai antes da Mana.** Sem penalidade.
