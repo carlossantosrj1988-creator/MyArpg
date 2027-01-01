@@ -134,4 +134,6 @@ O Carlos está explicando por partes (2027-01-01). **Nada no jogo até ele dizer
 
 - **[DECIDIDO]** Na **árvore de passivas**, quem anda pelos nós é a **setinha** (o cursor), e não o analógico.
 - **[TESTE]** (Claude) A setinha pula de um nó para o vizinho; o analógico direito arrasta o mapa; L2 e R2 afastam e aproximam.
-- Ainda não está no jogo: só mexer quando ele mandar.
+- **Feito (0.61): só o teste**, em Opções, CONTROLE. A tela pede um botão por vez, mostra o resultado e guarda em `settings.pad`. O botão **COPIAR** (ideia do Carlos) junta tudo em texto para ele colar na conversa. `src/title/GamepadScreen.js` e `src/systems/Gamepad.js`.
+- O jogo dele é o **app** (WebView), e não o Chrome. Cuidado: a bolinha pode valer como "voltar" do Android, e `Jogo.java` manda o app para o fundo.
+- Os botões na luta e nos menus **ainda não estão no jogo**: esperar o resultado do teste e o ok dele.

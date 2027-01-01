@@ -1,6 +1,8 @@
 import { PixelScreen, OFF, ON, inside } from './PixelScreen.js';
 import { ButtonsScreen } from './ButtonsScreen.js';
 import { FilterScreen } from './FilterScreen.js';
+import { GamepadScreen } from './GamepadScreen.js';
+import { textWidth } from './pixelFont.js';
 import { ArcadeSound } from './arcadeSound.js';
 import { settings, changeSetting } from '../systems/Settings.js';
 import { isFullscreen, isTouchDevice, toggleFullscreen } from '../ui/landscape.js';
@@ -12,16 +14,17 @@ export class OptionsScreen extends PixelScreen {
   // exits: [{ name, action }], os botões do pé. onClose(): fechou sem sair
   constructor({ exits = [], onClose }) {
     super('options-screen');
-    // Os dois primeiros do pé abrem outra tela e voltam para cá
-    this.exits = [{ name: 'BOTÕES', stay: true, action: () => this.openOther(ButtonsScreen) }, { name: 'FILTRO', stay: true, action: () => this.openOther(FilterScreen) }, ...exits];
+    // Os três primeiros do pé abrem outra tela e voltam para cá
+    this.exits = [{ name: 'BOTÕES', stay: true, action: () => this.openOther(ButtonsScreen) }, { name: 'FILTRO', stay: true, action: () => this.openOther(FilterScreen) },
+      { name: 'CONTROLE', stay: true, action: () => this.openOther(GamepadScreen) }, ...exits];
     this.onClose = onClose;
     this.sound = new ArcadeSound();
-    this.root.setAttribute('aria-label', 'Opções: música, efeitos, avisos de combate, tamanho dos botões e filtro de itens.');
+    this.root.setAttribute('aria-label', 'Opções: música, efeitos, avisos de combate, tamanho dos botões, filtro de itens e controle.');
     this.open();
   }
 
   arrange(width, height) {
-    const w = Math.min(width - 16, 286);
+    const w = Math.min(width - 16, 300);
     const x = Math.round((width - w) / 2);
     const h = Math.min(height - 8, 178);
     const y = Math.round((height - h) / 2);
@@ -31,12 +34,15 @@ export class OptionsScreen extends PixelScreen {
     const volume = (i) => ({
       y: line(i), less: { x: x + 72, y: line(i), w: 24, h: tall }, bar: { x: x + 100, y: line(i) + (tall - 14) / 2, w: w - 138, h: 14 }, more: { x: x + w - 34, y: line(i), w: 24, h: tall }
     });
-    const half = Math.round((w - 20) / Math.max(1, this.exits.length));
+    // Cada um do tamanho do nome, e a sobra dividida
+    const names = this.exits.map(({ name }) => textWidth(name));
+    const spare = (w - 20 - names.reduce((a, b) => a + b, 0)) / names.length;
+    const startOf = (i) => Math.round(x + 10 + names.slice(0, i).reduce((a, b) => a + b, 0) + spare * i);
     this.layout = {
       width, height, box: { x, y, w, h }, close: { x: x + w - 34, y: y + 4, w: 24, h: 16 },
       music: volume(0), effects: volume(1),
       numbers: { x: x + w - 74, y: line(2), w: 64, h: tall }, criticals: { x: x + w - 74, y: line(3), w: 64, h: tall }, screen: { x: x + w - 74, y: line(4), w: 64, h: tall },
-      exits: this.exits.map((_, i) => ({ x: x + 10 + i * half, y: y + h - 30, w: half - 2, h: 24 }))
+      exits: this.exits.map((_, i) => ({ x: startOf(i), y: y + h - 30, w: startOf(i + 1) - startOf(i) - 2, h: 24 }))
     };
   }
 
