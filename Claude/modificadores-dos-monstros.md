@@ -145,7 +145,7 @@ Deixei de fora o que já temos com outro nome, as maldições, atordoar, os esta
   - O primeiro dano começa uma contagem de **5 segundos**.
   - Estoura quando os 5 segundos acabam **ou** quando os 10% enchem, o que vier antes. A explosão causa **o dano que ela acumulou**.
   - Exemplo: raro com 1.800 de Vida, ela aguenta 180. Encheu, explode com 180. Acabou o tempo com 90 acumulados, explode com 90.
-  - **[PENDENTE]** Se ela volta depois de estourar (no PoE 1, volta após 10 s).
+  - **[DECIDIDO]** **5 segundos** depois de estourar, ela volta cheia, e o ciclo recomeça.
 - 38, 41, 42 e 43 são exclusivos do raro. (Nos 38, 39 e 42 ficaram os números sugeridos.)
 
 **A lista do PoE 2 acabou.** Falta passar pela do PoE 1.
