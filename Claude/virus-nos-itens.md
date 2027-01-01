@@ -58,4 +58,4 @@ Regra: 3 ou 4 opções por item, de preferência o que nenhum afixo dá. Valores
 - **De fora (global):** dano fixo de anel, luva ou passiva soma depois, e não recebe o % físico da arma. "% de dano elemental em ataques" também é de fora, mesmo quando vem na arma.
 - **Ordem:** (base da arma com os locais + fixo de fora) × (1 + todos os aumentados) × cada "mais". Velocidade: base da arma com o local × (1 + aumentados) × cada "mais".
 - Conferido em 2027-01-01: `getLocalStats` (itemStats.js) e `AttackSystem.build` já fazem assim. Os implícitos do Vírus em arma devem usar os mesmos stats `local...`.
-- **[PENDENTE]** +1 projétil em arma: hoje é global e soma nas duas mãos.
+- **[DECIDIDO]** +1 projétil que vem numa arma (afixo ou Vírus) vale **só nos tiros daquela arma**. No código de hoje ele é global e soma nas duas mãos: mudar ao montar o Vírus.
