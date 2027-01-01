@@ -56,3 +56,4 @@ DES fechado.
 
 ## FOR + DES
 
+- **LEÃO** [DECIDIDO]: 10% de dano de ataque aumentado em cada uma das 5.
