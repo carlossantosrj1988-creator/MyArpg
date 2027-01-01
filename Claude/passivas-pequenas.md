@@ -3,7 +3,7 @@
 Uma constelação por vez, em sentido horário, do INT até FOR + INT. **Nada no jogo até ele dizer que terminou.** Mandar sempre **uma média de cada vez**, curtinho.
 Valor **por pequena**. Sem número dito por ele: o do PoE 1, como [TESTE].
 
-**Valores padrão [DECIDIDO]:** quando ele disser só o atributo, usar o número já definido antes: conjuração 6%, Escudo 4%, Vida 4%, regeneração de Mana 10%, dano de magia 10%, dano elemental 10%, dano de um elemento 10% (**12% só no Titã**, no topo), dano de caos 10%, dano de ataque 10%, velocidade de ataque 6%, chance de crítico 5%, Evasão 5%, dano em área 10 a 12%, área de efeito 5%, duração 10%.
+**Valores padrão [DECIDIDO]:** quando ele disser só o atributo, usar o número já definido antes: conjuração 6%, Escudo 4%, Vida 4%, regeneração de Mana 10%, dano de magia 10%, dano elemental 10%, dano de um elemento 10% (**12% só no Titã**, no topo), dano de caos 10%, dano de ataque 10%, velocidade de ataque 6%, chance de crítico 5%, Evasão 5%, dano de projétil 10% (todo dano aumentado é 10%), dano em área 10 a 12%, área de efeito 5%, duração 10%.
 
 **Mana [DECIDIDO]:** em passiva pequena, "mana" quer dizer sempre **regeneração de Mana**. Nenhuma pequena dá Mana máxima aumentada.
 
@@ -43,3 +43,4 @@ DES + INT fechado.
 
 - **ADAGA** [DECIDIDO]: 6% de velocidade de ataque em cada uma das 2.
 - **BOTA** [DECIDIDO]: tronco (1) e um caminho (2) com 5% de Evasão aumentada em cada; o outro caminho (2) com 4% de Vida máxima aumentada em cada.
+- **ESCORPIÃO** [DECIDIDO]: 10% de dano de projétil aumentado em cada uma das 4.
