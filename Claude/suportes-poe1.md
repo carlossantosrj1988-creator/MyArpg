@@ -100,7 +100,7 @@ Números de nível 1.
 | 16 | Fork | Projétil | O projétil se divide em dois no primeiro inimigo, com 10% menos dano. | **Suporte**, sem mudar número. Descrição: *O projétil se divide em dois ao acertar o primeiro inimigo, com 10% menos dano* |
 | 17 | Greater Chain | Excepcional, Encadear, Projétil | Versão melhorada. | **Descartada**: sem versões Greater (Carlos) |
 | 18 | Greater Fork | Excepcional, Projétil | Versão melhorada. | **Descartada**: sem versões Greater (Carlos) |
-| 19 | Greater Multiple Projectiles | Projétil | Mais 4 projéteis, com 35% menos dano. | |
+| 19 | Greater Multiple Projectiles | Projétil | Mais 4 projéteis, com 35% menos dano. | **Descartada**: fica só a Multiple Projectiles (Carlos) |
 | 20 | Greater Volley | Projétil | Versão melhorada. | **Descartada**: sem versões Greater (Carlos) |
 | 21 | Hypothermia | Gelo | 20% mais dano em inimigo resfriado, e 20% de chance de congelar quem já está resfriado. | |
 | 22 | Ice Bite | Gelo | 15% de chance de congelar. Matar congelado pode dar carga de frenesi, e cada carga soma dano de gelo. | |
@@ -108,7 +108,7 @@ Números de nível 1.
 | 24 | Mana Leech | nenhuma | Rouba 2% do dano como Mana. | |
 | 25 | Mark On Hit | Marca, Gatilho | Acertar um raro ou único aplica a sua marca sozinha, 30% mais fraca. | |
 | 26 | Mirage Archer | Arco, Ataque, Duração | Ao acertar, aparece por 4 s uma miragem que atira por você, com 40% menos dano e bem mais devagar. Só arco. | |
-| 27 | Multiple Projectiles | Projétil | Mais 2 projéteis, com 15% menos dano. | |
+| 27 | Multiple Projectiles | Projétil | Mais 2 projéteis, com 15% menos dano. | **Passiva**, sem mudar número. Descrição: *Mais 2 projéteis, com 15% menos dano de projétil* |
 | 28 | Pacifism | Excepcional | Os golpes não matam, e podem fazer o inimigo fugir. | |
 | 29 | Pierce | Projétil | O projétil atravessa 2 inimigos. | |
 | 30 | Point Blank | Projétil, Ataque | O projétil bate mais forte de perto e mais fraco de longe. | |
@@ -118,7 +118,7 @@ Números de nível 1.
 | 34 | Vicious Projectiles | Projétil, Ataque, Físico, Caos | 30% mais dano físico de projétil, com 10% menos velocidade de ataque. | |
 | 35 | Vile Toxins | nenhuma | Veneno 10% mais forte, e cada veneno no alvo faz o golpe dar 5% mais dano, até 5. | |
 | 36 | Voidstorm | Excepcional, Ataque, Área, Duração, Arco | Tiros que caem do céu também criam uma tempestade do vazio. | |
-| 37 | Volley | Projétil | Mais 2 projéteis saindo lado a lado, com 12% menos dano. | |
+| 37 | Volley | Projétil | Mais 2 projéteis saindo lado a lado, com 12% menos dano. | **Descartada**: fica só a Multiple Projectiles (Carlos) |
 | 38 | Windburst | Ataque, Projétil, Gatilho, Área, Duração, Arco | Depois de andar 10 metros, o próximo acerto solta uma rajada de vento. | |
 | 39 | Withering Touch | Caos, Físico, Ataque, Duração | Ganha 10% do dano físico como caos, e 25% de chance de fazer definhar (o alvo recebe mais dano de caos). | |
 
