@@ -1,5 +1,5 @@
 import {
-  WEAPON_DELIVERY, UNARMED, DELIVERY, TEST_SPELL, getSpellDamage, MORE_PER_SKILL_LEVEL, BASE_CRITICAL_MULTIPLIER, LOW_LIFE, ELEMENT_COLORS
+  WEAPON_DELIVERY, UNARMED, BASIC_SHARE, DELIVERY, TEST_SPELL, getSpellDamage, MORE_PER_SKILL_LEVEL, BASE_CRITICAL_MULTIPLIER, LOW_LIFE, ELEMENT_COLORS
 } from '../config/attack.js';
 import { SUPPORT_RULES, METER } from '../config/supports.js';
 import { CHARACTER_SKILLS, getSkillWeaponDamage } from '../config/skills.js';
@@ -57,6 +57,9 @@ export class AttackSystem {
     const skill = CHARACTER_SKILLS[this.supports?.skill];
     return skill?.weapons.includes(type) ? skill : null;
   }
+
+  // O fraquinho: bate de perto com a arma que tiver na mão
+  isBasic(skill) { return !skill && Boolean(this.supports?.skill); }
 
   canPay({ cost, gems }) { return !cost || (gems.has('lifetap') ? this.stats.life.hp > cost : this.stats.mana.hp >= cost); }
 
@@ -119,16 +122,17 @@ export class AttackSystem {
   build(item, { skill: forced, element = this.element } = {}) {
     const sum = (stat) => this.stats.sum(stat);
     const base = item && getItemBase(item);
-    const mode = base ? WEAPON_DELIVERY[base.item] : 'melee';
+    const skill = forced === undefined ? this.getSkill(base?.item) : forced;
+    const basic = this.isBasic(skill);
+    const mode = base && !basic ? WEAPON_DELIVERY[base.item] : 'melee';
     const spell = mode === 'spell';
-    const local = base && !spell ? this.addSidearm(getLocalStats(item).stats, item) : null;
+    const local = base && WEAPON_DELIVERY[base.item] !== 'spell' ? this.addSidearm(getLocalStats(item).stats, item) : null;
     const own = spell ? { physical: [0, 0], fire: getSpellDamage(this.stats.level) }
       : local?.damage ?? { physical: UNARMED.damage };
 
-    const skill = forced === undefined ? this.getSkill(base?.item) : forced;
     const tags = spell ? ['spell', 'projectile'] : ['attack', mode, ...(mode === 'melee' ? ['strike'] : ['gun']), ...(base?.item === 'sword' ? ['sword'] : [])];
     if (skill) tags.push('cost');
-    const gems = this.supports?.getActive(tags) ?? new Set();
+    const gems = (!basic && this.supports?.getActive(tags)) || new Set();
     const trauma = gems.has('trauma') ? this.getTrauma() : 0;
     const added = (type, i) => sum(`${spell ? 'spell' : 'attack'}${cap(type)}Damage${i ? 'Max' : 'Min'}`) +
       (type === 'physical' ? trauma * SUPPORT_RULES.trauma.damage[i] : 0);
@@ -138,7 +142,7 @@ export class AttackSystem {
     const itemLevels = spell ? sum('spellSkillLevel') : sum(mode === 'melee' ? 'meleeSkillLevel' : 'projectileSkillLevel');
     const levels = skill ? 0 : itemLevels; // na habilidade, o nível dos itens soma no nível dela
     const skillLevel = skill ? this.supports.getLevel(skill.id) + itemLevels : 0;
-    const scale = skill ? getSkillWeaponDamage(skill, skillLevel) / 100 : 1;
+    const scale = skill ? getSkillWeaponDamage(skill, skillLevel) / 100 : basic && base ? BASIC_SHARE : 1;
     const { hp, maxHp } = this.stats.life;
     const blood = !spell && hp <= maxHp * LOW_LIFE ? maxHp * sum('lowLifePhysical') / 100 : 0; // passiva Fúria Ferida
     const fullLife = !spell && hp >= maxHp ? this.stats.product('moreOnFullLife') : 1;
@@ -178,7 +182,7 @@ export class AttackSystem {
       doubleChance: spell ? sum('spellDoubleDamageChance') : 0,
       projectiles: mode === 'melee' ? 1 : 1 + Math.floor(sum('additionalProjectiles')), // meio projétil, da arma de apoio, só vale com outra metade
       pierce: Math.floor(sum('pierce')),
-      repeats: Math.floor(mode === 'melee' ? sum('meleeRepeat') : spell ? sum('spellRepeat') : 0),
+      repeats: basic ? 0 : Math.floor(mode === 'melee' ? sum('meleeRepeat') : spell ? sum('spellRepeat') : 0),
       moreClose: base?.item === 'sword' ? sum('swordClose') : 0,
       cull: sum('cull'),
       moreAgainstLowLife: mode === 'melee' ? sum('moreAgainstLowLife') : 0,

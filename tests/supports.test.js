@@ -31,7 +31,7 @@ function fight(kind, ids, spots, { hp = 1e9, mods = [], random = () => 0.5, skil
   const base = WEAPON_BASES.find((entry) => entry.item === kind);
   const item = generateItem({ monsterLevel: 100, force: { baseId: base.id, rarity: 'normal' } });
   const attacks = new AttackSystem({ stats, supports, equipment: { slots: { hand1: item }, isActive: () => true } });
-  if (!skill) attacks.getSkill = () => null; // ataque básico
+  if (!skill) { attacks.getSkill = () => null; attacks.isBasic = () => false; } // a arma pura, sem habilidade
   const enemies = spots.map(([x, y, category = 'common']) => ({
     x, y, active: true, hp, shield: 0, taken: [], type: { hp, radius: 16, category },
     takeDamage(amount) { this.taken.push(amount); this.hp -= amount; return this.hp <= 0; }
@@ -235,7 +235,15 @@ test('sem Mana ou com a arma errada, vale o ataque básico', () => {
   assert.equal(dry.attacks.current().skill, null);
   dry.cast(); dry.run(1500);
   assert.deepEqual([dry.hits(), dry.stats.mana.hp], [[1], 3]);
-  assert.equal(fight('pistol', [], [[50, 0]], { skill: 'double' }).attacks.current().skill, null);
+  // Fraco, de perto e sem suportes, com qualquer arma
+  for (const [kind, skill] of [['sword', 'double'], ['pistol', 'multi'], ['pistol', 'double'], ['staff', 'multi']]) {
+    const weak = fight(kind, ['splash'], [[50, 0]], { skill });
+    weak.stats.mana.set(0);
+    const attack = weak.attacks.current();
+    assert.deepEqual([attack.skill, attack.mode, attack.spell, attack.gems.size, attack.projectiles], [null, 'melee', false, 0, 1], kind);
+    if (kind !== 'staff') near(attack.damage.physical[1], fight(kind, [], [[50, 0]]).attacks.current().damage.physical[1] / 2, kind);
+    weak.cast(); assert.deepEqual(weak.hits(), [1]);
+  }
   const save = fight('sword', ['inspiration'], [[50, 0]], { skill: 'double' });
   assert.equal(save.attacks.current().cost, 3);
   const blood = fight('sword', ['lifetap'], [[50, 0]], { skill: 'double' });

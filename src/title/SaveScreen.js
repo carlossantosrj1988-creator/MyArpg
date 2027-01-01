@@ -122,7 +122,7 @@ export class SaveScreen extends PixelScreen {
   // Para leitor de tela: o canvas não tem texto de verdade
   describe() {
     const { slot } = this;
-    const name = this.selected ? `Registro ${this.selected}: ${slot ? `${slot.place}, nível ${slot.level}` : 'vazio'}` : 'Novo jogo';
+    const name = this.selected ? `Registro ${this.selected}: ${slot ? `${slot.name ?? ''} ${slot.place}, nível ${slot.level}` : 'vazio'}` : 'Novo jogo';
     this.root.setAttribute('aria-label', `Tela de save. ${name}. Toque de novo para entrar.`);
   }
 
@@ -146,7 +146,7 @@ export class SaveScreen extends PixelScreen {
       this.panel(number, look);
       this.panel(name, look);
       this.center(String(i), number, look.text);
-      this.center(slot?.place ?? 'VAZIO', name, slot ? look.text : FAINT);
+      this.center(slot?.name ?? slot?.place ?? 'VAZIO', name, slot ? look.text : FAINT);
     });
 
     this.panel(layout.figure, OFF, 8);
@@ -182,6 +182,7 @@ export class SaveScreen extends PixelScreen {
       c.fillRect(x + 11, y + height - 5, 26, 2);
       c.drawImage(sheet, Math.floor(t * 8) % poses.walk * width, 0, width, height, x, y, width, height);
     }
+    if (slot.name) this.center(slot.place, { ...figure, h: 16 }, FAINT);
     const step = Math.floor((details.h - 24) / 3);
     if (this.erasing) {
       this.center('APAGAR?', { ...details, h: details.h - 34 }, ON.text);

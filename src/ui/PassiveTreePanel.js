@@ -54,6 +54,7 @@ export class PassiveTreePanel extends PixelPen {
   constructor(scene, onClose, player) {
     super();
     this.tree = new PassiveTree();
+    this.tree.ascendancy.points = 0; // ganhos no jogo; por enquanto, no botão de teste do cartão
     this.player = player;
     this.onClose = onClose;
     this.visible = false;
@@ -110,8 +111,10 @@ export class PassiveTreePanel extends PixelPen {
   }
 
   // Árvore vinda do save
-  load(entries, ascended) {
+  // points: pontos de ascendência ganhos. Save antigo não tem: valem os que já estavam gastos
+  load(entries, ascended, points = ascended?.length ?? 0) {
     this.tree.load(entries);
+    this.ascendancy.points = Math.min(this.ascendancy.max, points);
     this.ascendancy.load(ascended);
     this.changed();
     this.births = [];
@@ -282,6 +285,11 @@ export class PassiveTreePanel extends PixelPen {
     if (action === 'out') this.zoomBy(1 / 1.4);
     if (action === 'fit') { this.open(null); const { left, right, top, bottom } = this.tree.data.bounds; this.centerOn((left + right) / 2, (top + bottom) / 2, this.fitZoom()); }
     if (action === 'cancel') this.open(null);
+    if (action === 'grant') { // só para teste, até existir o jeito de ganhar
+      const { focus } = this;
+      if (this.ascendancy.grant()) { this.onChange?.(); this.open(focus); }
+      return;
+    }
     if (this.focus && this.isAscended(this.focus) && (action === 'activate' || action === 'remove')) {
       const { focus } = this;
       if (action === 'activate' ? !this.ascendancy.take(focus.id) : !(this.ascendancy.canRemove(focus.id) && this.currency.spend(UNDO) && this.ascendancy.remove(focus.id))) return;
@@ -345,10 +353,11 @@ export class PassiveTreePanel extends PixelPen {
       const notes = [[node.text, node.ready ? '#8dffa0' : '#8e9ac8'], ...(node.ready ? [] : [['AINDA SEM EFEITO.', '#8e9ac8']])];
       if (active) notes.push([`REMOVER CUSTA 1 DESFAZER. VOCÊ TEM ${undo}`, '#cbd3f4']);
       else if (locked) notes.push([`EXIGE A ASCENDÊNCIA ${this.ascended.find(({ id }) => id === node.requires).number}`, '#ff7a8b']);
-      else notes.push(ascendancy.free ? ['CUSTA 1 PONTO', '#cbd3f4'] : [`VOCÊ JÁ USOU OS ${ascendancy.points} PONTOS`, '#ff7a8b']);
+      else notes.push(ascendancy.free ? ['CUSTA 1 PONTO', '#cbd3f4'] : [ascendancy.points < ascendancy.max ? 'VOCÊ AINDA NÃO TEM PONTO' : `VOCÊ JÁ USOU OS ${ascendancy.max} PONTOS`, '#ff7a8b']);
       return {
         title: node.name, notes, options: null, active, color: node.color, wide: true,
-        subtitle: { name: ascendancy.data.name, count: `${ascendancy.free} DE ${ascendancy.points}`, full: false },
+        subtitle: { name: ascendancy.data.name, count: `${ascendancy.free} DE ${ascendancy.max}`, full: false },
+        grant: !active && !ascendancy.free && ascendancy.points < ascendancy.max,
         blocked: active ? !undo : locked || !ascendancy.free, removable: ascendancy.canRemove(node.id)
       };
     }
@@ -551,8 +560,8 @@ export class PassiveTreePanel extends PixelPen {
     const { points } = ascendancy.data;
     const gap = Math.max(5, Math.round(34 * scale));
     const [rx, ry] = place(middle + points.x * CENTER_RADIUS, middle + points.y * CENTER_RADIUS);
-    for (let i = 0; i < ascendancy.points; i++) {
-      const x = rx + Math.round((i - (ascendancy.points - 1) / 2) * gap);
+    for (let i = 0; i < ascendancy.max; i++) {
+      const x = rx + Math.round((i - (ascendancy.max - 1) / 2) * gap);
       const size = Math.max(2, Math.round(12 * scale));
       const full = i < ascendancy.free;
       if (full) raster.glow(x, ry, size + 4, gold, 0.6 + 0.25 * Math.sin(t * 3 + i));
@@ -716,7 +725,7 @@ export class PassiveTreePanel extends PixelPen {
   }
 
   drawCard() {
-    const { title, subtitle, color, options, active, current, blocked, removable, free } = this.info;
+    const { title, subtitle, color, options, active, current, blocked, removable, free, grant } = this.info;
     const card = this.card = this.layoutCard();
     const { x, w, lines, optionRows, columns } = card;
     this.boxes = this.boxes.filter(({ box }) => box.x + box.w < x || box.y + box.h < card.y);
@@ -743,6 +752,9 @@ export class PassiveTreePanel extends PixelPen {
         this.button('choose', box, attributes.label ?? (columns === 4 ? describe(attributes).replace(' EM TODOS', ' TODOS') : describe(attributes)), { ...WINDOW, line: shut && !on ? '#3a3f5e' : tone, ...(on ? { a: '#26307a', b: '#222b6e' } : {}) }, shut && !on ? '#6a7090' : tone, { choice: index, disabled: shut });
       });
       y += optionRows * 19 + 2;
+    } else if (grant) {
+      this.button('grant', { x: x + 5, y: y + 1, w: w - 10, h: 19 }, 'GANHAR PONTO (TESTE)', { ...WINDOW, line: '#7dff9a' }, '#7dff9a');
+      y += 22;
     } else if (!active) {
       this.button('activate', { x: x + 5, y: y + 1, w: w - 10, h: 19 }, 'ACENDER', blocked ? OFF : { line: '#ffd23f', side: '#b88a1a', a: '#3a2c0c', b: '#33270a' }, blocked ? OFF.text : '#ffe9a0', { disabled: blocked });
       y += 22;

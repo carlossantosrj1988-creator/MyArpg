@@ -57,10 +57,10 @@ export class SaveSystem {
   get freeSlot() { return this.slots.indexOf(null); }
 
   // Devolve o número do registro criado, ou -1 se não houver espaço.
-  create(character) {
+  create(character, name = null) {
     const index = this.freeSlot;
     if (index < 0) return -1;
-    this.slots[index] = { character, place: 'ARENA', level: 1, playedMs: 0, kills: 0, hero: null };
+    this.slots[index] = { character, name, place: 'ARENA', level: 1, playedMs: 0, kills: 0, hero: null };
     this.use(index);
     return index;
   }

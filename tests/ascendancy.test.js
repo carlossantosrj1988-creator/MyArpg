@@ -26,6 +26,13 @@ test('quaisquer 2, em qualquer ordem; remover devolve o ponto', () => {
   assert.equal(tree.free, 0);
 });
 
+test('pontos se ganham, até o máximo', () => {
+  const tree = new Ascendancy();
+  tree.points = 0;
+  assert.equal(tree.take('comb-1'), false);
+  assert.deepEqual([tree.grant(), tree.take('comb-1'), tree.grant(), tree.grant(), tree.points], [true, true, true, false, 2]);
+});
+
 test('save antigo, com 4 pontos ou passiva que não existe mais, não quebra', () => {
   const tree = new Ascendancy();
   tree.load(['comb-6', 'comb-3', 'comb-2', 'comb-1']);

@@ -27,7 +27,7 @@ export class MenuScene extends Phaser.Scene {
 
   openCharacters(save) {
     this.characters = new CharacterScreen({
-      onChoose: (id) => this.enter(save.create(id)),
+      onChoose: (id, name) => this.enter(save.create(id, name)),
       onBack: () => this.openSaves()
     });
   }

@@ -49,7 +49,7 @@ export class CampScene extends Phaser.Scene {
     this.tree.onChange = () => { equipment.refresh(); this.refreshTwin(); };
     if (this.slot.hero) {
       restoreHero(this.hero, this.slot.hero);
-      this.tree.load(this.slot.hero.tree, this.slot.hero.ascendancy);
+      this.tree.load(this.slot.hero.tree, this.slot.hero.ascendancy, this.slot.hero.ascendancyPoints);
     } else giveStarter(this.hero);
     equipment.refresh();
     this.hero.twin.refresh();

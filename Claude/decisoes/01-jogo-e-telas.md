@@ -31,6 +31,7 @@
    - **[DECIDIDO]** O Carlos aprovou a tela ("ficou muito bom"). O personagem que aparece nela é provisório.
    - No código: `src/title/CharacterScreen.js`, `src/title/skillDemo.js` (o palco) e `src/config/characters.js` (textos). Um plano por personagem; os quatro sem dono são sombras com "???" e EM BREVE.
    - **[TESTE]** NOVO JOGO abre esta tela, e o registro só é criado ao tocar em JOGAR. Parado, o personagem mostra uma habilidade por vez.
+   - **[DECIDIDO]** Ao escolher o personagem, aparece a caixa para o jogador dar o **nome** dele. **Feito (0.39):** até 12 letras, obrigatório; aparece na tela de save e no Status. Registros antigos ficam sem nome.
    - As habilidades aqui são só animação: na arena ele ainda usa o ataque básico. Esta tela ainda não tem música.
    - **[TESTE]** Tocar numa habilidade faz o personagem usá-la embaixo. Descrição curta, por causa do tamanho da tela.
 4. **Base.** **[DECIDIDO]** Tela de gerenciamento como a do Darkest Dungeon: imagem parada, e cada ponto tocado abre uma coisa.

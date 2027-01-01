@@ -26,3 +26,5 @@
 .update-notice[hidden] { display: none; }
 .update-notice.passing { pointer-events: none; }
 .update-notice canvas { image-rendering: pixelated; }
+/* Invisível: só chama o teclado. 16px ou mais, senão o celular dá zoom na página */
+.name-input { position: absolute; margin: 0; padding: 0; border: 0; opacity: 0; font-size: 20px; text-align: center; background: none; user-select: text; -webkit-user-select: text; }

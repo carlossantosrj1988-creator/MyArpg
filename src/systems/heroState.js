@@ -18,6 +18,7 @@ export function captureHero({ player, experience, inventory, equipment, currency
     twin: twin?.save() ?? null,
     tree: [...tree.active],
     ascendancy: [...tree.ascendancy.active],
+    ascendancyPoints: tree.ascendancy.points,
     mobility: mobility.selected
   };
 }

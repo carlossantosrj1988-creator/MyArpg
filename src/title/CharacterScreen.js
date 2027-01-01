@@ -1,6 +1,7 @@
 import { CHARACTERS } from '../config/characters.js';
 import { PlaneRenderer } from './PlaneRenderer.js';
 import { PixelScreen, OFF, ON, inside, wrap } from './PixelScreen.js';
+import { NameBox } from './NameBox.js';
 import { SkillDemo } from './skillDemo.js';
 import { SKILL_ICONS } from './skillIcons.js';
 import { CHARACTER_SKILLS } from '../config/skills.js';
@@ -16,7 +17,7 @@ const REST = 1.6; // parado esse tempo, mostra a próxima habilidade sozinho
 
 // Seleção de personagem: em cima quem ele é e o que faz; embaixo, ele ao vivo no plano dele.
 export class CharacterScreen extends PixelScreen {
-  // onChoose(id): chamado com a tela já preta. onBack: volta à tela de save
+  // onChoose(id, name): chamado com a tela já preta. onBack: volta à tela de save
   constructor({ onChoose, onBack }) {
     super('character-screen');
     this.onChoose = onChoose;
@@ -88,6 +89,7 @@ export class CharacterScreen extends PixelScreen {
   touch(x, y) {
     if (this.leaving !== undefined) return;
     this.sound.start();
+    if (this.naming) return this.naming.touch(x, y);
     const { back, previous, next, play, skills, scene } = this.layout;
     if (inside(x, y, back, 6)) return this.leave(null);
     if (inside(x, y, previous, 1)) return this.change(-1);
@@ -100,6 +102,7 @@ export class CharacterScreen extends PixelScreen {
 
   key(key) {
     if (this.leaving !== undefined) return;
+    if (this.naming) return this.naming.key(key);
     if (key === 'ArrowLeft') this.change(-1);
     else if (key === 'ArrowRight') this.change(1);
     else if (key === 'Enter') this.choose();
@@ -125,8 +128,19 @@ export class CharacterScreen extends PixelScreen {
 
   choose() {
     if (!this.character.id) { this.refusedAt = this.time; this.sound.refuse(); return; }
-    this.sound.heart();
-    this.leave(this.character.id);
+    this.sound.swap();
+    this.naming = new NameBox(this, {
+      onDone: (name) => { this.naming = null; this.name = name; this.sound.heart(); this.leave(this.character.id); },
+      onCancel: () => { this.naming = null; this.resize(); }
+    });
+  }
+
+  // O teclado aberto encolhe a tela em alguns celulares: enquanto ele escreve, o desenho fica como estava
+  resize() {
+    if (this.naming && this.root.clientWidth === this.wideAs) return;
+    super.resize();
+    this.wideAs = this.root.clientWidth;
+    this.naming?.place();
   }
 
   leave(target) {
@@ -183,6 +197,7 @@ export class CharacterScreen extends PixelScreen {
     this.drawInfo(look);
     this.drawScene(t, open);
     this.drawButtons(t, look);
+    this.naming?.draw(t, character.color);
 
     if (this.leaving === undefined) return;
     const gone = t - this.leaving;
@@ -315,6 +330,6 @@ export class CharacterScreen extends PixelScreen {
     if (this.closed) return;
     this.close();
     this.planes?.dispose();
-    if (this.target) this.onChoose(this.target); else this.onBack();
+    if (this.target) this.onChoose(this.target, this.name); else this.onBack();
   }
 }

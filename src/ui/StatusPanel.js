@@ -57,6 +57,8 @@ export class StatusPanel {
       <main></main>
       <footer>${TABS.map(({ key, label }) =>
         `<button type="button" data-tab="${key}">${label}</button>`).join('')}</footer>`;
+    const { slot } = game;
+    if (slot?.name) this.root.querySelector('h2').textContent = slot.name;
     this.body = this.root.querySelector('main');
     this.badges = [...this.root.querySelectorAll('[data-attribute]')];
     this.tabButtons = [...this.root.querySelectorAll('[data-tab]')];

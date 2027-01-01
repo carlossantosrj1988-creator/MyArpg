@@ -4,12 +4,14 @@ import { ASCENDANCIES, ASCENDANCY_POINTS } from '../config/ascendancies.js';
 export class Ascendancy {
   constructor(data = ASCENDANCIES.errante, points = ASCENDANCY_POINTS) {
     this.data = data;
-    this.points = points;
+    this.max = points;
+    this.points = points; // os ganhos até agora
     this.nodes = new Map(data.nodes.map((node) => [node.id, node]));
     this.reset();
   }
 
   reset() { this.active = new Set(); }
+  grant() { return this.points < this.max && Boolean(++this.points); }
   get free() { return this.points - this.active.size; }
   getModifiers() { return this.data.nodes.filter(({ id }) => this.active.has(id)).flatMap(({ modifiers = [] }) => modifiers.map((modifier) => ({ ...modifier, ascendancy: true }))); }
   isActive(id) { return this.active.has(id); }

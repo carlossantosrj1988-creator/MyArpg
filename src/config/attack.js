@@ -4,6 +4,8 @@ export const WEAPON_DELIVERY = Object.freeze({
   sword: 'melee', knife: 'melee', pistol: 'projectile', rifle: 'projectile', wand: 'spell', staff: 'spell'
 });
 
+// Ataque básico: sem Mana, ou com arma que não serve na habilidade. Corpo a corpo com qualquer arma, fraco, sem suportes
+export const BASIC_SHARE = 0.5; // parte do dano da arma
 export const UNARMED = Object.freeze({ damage: [1, 2], criticalChance: 1, attacksPerSecond: 1.2 });
 
 export const DELIVERY = Object.freeze({

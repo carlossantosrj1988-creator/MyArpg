@@ -156,3 +156,11 @@ test('o treino mede o mesmo DPS da conta', async () => {
   assert.ok(meter.hits > 10000);
   assert.ok(Math.abs(meter.dps / attacks.getDps() - 1) < 0.02, `${meter.dps} x ${attacks.getDps()}`);
 });
+
+test('o nome do personagem fica no registro, e só com letras que a tela desenha', async () => {
+  const { cleanName } = await import('../src/title/NameBox.js');
+  assert.equal(cleanName('  joão   da silva#sauro'), 'JOÃO DA SILV');
+  const save = new SaveSystem();
+  save.create('errante', 'JOÃO');
+  assert.equal(save.slots[0].name, 'JOÃO');
+});
