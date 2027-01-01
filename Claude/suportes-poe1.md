@@ -217,7 +217,7 @@ Números de nível 1.
 
 | Nº | Suporte | Tags | O que faz | Virou |
 |---|---|---|---|---|
-| 1 | Annihilation | Excepcional, Área | Quem você mata tem 25% de chance de explodir, com dano igual a 10% da Vida dele, num elemento sorteado. | |
+| 1 | Annihilation | Excepcional, Área | Quem você mata tem 25% de chance de explodir, com dano igual a 10% da Vida dele, num elemento sorteado. | **Descartada** |
 | 2 | Blessed Call | Grito, Duração | O grito de guerra cria chão consagrado. | **Descartada**: depende de grito de guerra |
 | 3 | Burning Damage | Fogo | 20% mais dano de queimadura. | |
 | 4 | Cast on Melee Kill | Corpo a corpo, Ataque, Magia, Gatilho | Matar com golpe corpo a corpo solta uma magia sozinha. | |
