@@ -285,7 +285,7 @@ Números de nível 1.
 | 27 | Manaforged Arrows | Arco, Gatilho | Gastar Mana com outros ataques de arco dispara esta habilidade sozinha, com 40% menos dano. | **Descartada** |
 | 28 | Minefield | Mina | Ver a decisão ao lado. | **Descartada**: armadilhas e minas só num futuro muito distante (Carlos) |
 | 29 | Multiple Traps | Armadilha | Ver a decisão ao lado. | **Descartada**: armadilhas e minas só num futuro muito distante (Carlos) |
-| 30 | Nightblade | Ataque, Crítico | Crítico com faca deixa você esquivo, o que aumenta a chance e o dano de crítico. | |
+| 30 | Nightblade | Ataque, Crítico | Crítico com faca deixa você esquivo, o que aumenta a chance e o dano de crítico. | **Descartada** |
 | 31 | Pinpoint | Projétil, Magia | Mais 3 projéteis de magia. Conjurar parado troca projétil por dano. | **Descartada**: usa a Intensidade, que ficou fora com a Intensify |
 | 32 | Prismatic Burst | Magia, Área, Fogo, Gelo, Raio, Prismático, Gatilho | O ataque solta uma explosão de um elemento sorteado. | |
 | 33 | Second Wind | nenhuma | A habilidade com recarga ganha mais 1 uso guardado, mas recarrega 24% mais devagar. | **Keystone**, guardada (Carlos) |
