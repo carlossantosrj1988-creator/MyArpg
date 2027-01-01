@@ -86,3 +86,9 @@ O Carlos está explicando por partes (2027-01-01). **Nada no jogo até ele dizer
 - **Feito (0.45 e 0.46):** 15 moedas, 80 pedras (20 tiers × 4 tipos, com plaquinha do tipo), 30 livros e os **216 itens**, todos com desenho próprio, na mochila, no baú, no equipado e no cartão. Roupas: 30 temas × 4 peças (`src/ui/icons/armour.js`). **[PENDENTE]** a arma na mão do personagem.
 - **[DECIDIDO]** No **chão** o drop continua como está (losango e nome), sem o desenho do item.
 - **[DECIDIDO]** **Tela de equipar:** sai o boneco genérico do meio e entra a **imagem do personagem**. Ali só muda **o que ele tem na mão**, para mostrar como ele fica usando aquele item. Ainda não fazer: o Carlos tem mais coisas para essa tela.
+- **[DECIDIDO]** **Como se equipa** (ainda não fazer):
+  1. Ao selecionar um item, a tela **mostra em quais espaços** ele pode entrar.
+  2. A tela de equipar tem os **status completos** do personagem. Com o item selecionado, os atributos que mudariam ficam **piscando** com o valor novo.
+  3. Se o espaço já tem item, aparece **o que cada um dá**, lado a lado.
+  4. Cor do atributo: **verde** se ganha, **vermelho** se perde, **sem mudar de cor** se fica igual.
+  - **[TESTE]** leitura do Claude: a conta é do personagem inteiro, com árvore e requisitos, e não só do item; com dois espaços possíveis (anel, faca), compara com o espaço tocado.
