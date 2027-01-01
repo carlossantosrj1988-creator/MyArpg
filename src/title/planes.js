@@ -1,5 +1,6 @@
 // Os planos da abertura, montados peça por peça em 3D. Nenhum modelo pronto.
 // Cada um devolve { scene, camera, palette, update(t) }. Unidades: 1 ≈ 1 metro.
+import { buildFace, FACE_COLORS } from './heroFace.js';
 import { getHold, buildProp } from './heroGrip.js';
 
 let T; // módulo three, carregado só na abertura
@@ -484,8 +485,10 @@ function wanderer() {
   put(hood, ball(0.31, 1), 0xb01830, 0, 0.12, 0).scale.set(1, 1.1, 1);
   put(hood, cone(0.22, 0.4, 6), 0xb01830, 0, 0.38, 0.1, 0.5);
   // De frente só aparecem o escuro do capuz e os olhos
-  put(hood, box(0.36, 0.36, 0.12), glow(0x140a1c), 0, 0.09, -0.27);
-  for (const side of [-1, 1]) put(hood, box(0.08, 0.09, 0.05), glow(0x21e6ff), side * 0.09, 0.12, -0.33);
+  put(hood, box(0.34, 0.34, 0.12), glow(0x140a1c), 0, 0.09, -0.22); // a sombra do capuz, atrás do rosto
+  const face = buildFace(T);
+  face.position.y = 0.29;
+  hood.add(face);
   body.add(hood);
   const cape = new T.PlaneGeometry(1.02, 1.3, 5, 6);
   const rest = cape.attributes.position.array.slice();
@@ -493,7 +496,7 @@ function wanderer() {
   scene.add(body);
   return {
     scene, camera, hero: true, body, legs, hold, tint, tintHex,
-    palette: [0x140a1c, 0x20243a, 0x2a2a4a, 0x3a3f66, 0x6a7498, 0x9aa8c8, 0xe8f0ff, 0x5a3a2a, 0x9a6a3a, 0xd79a2b, 0x6a1024, 0xa01830, 0xd42a40, 0xff6a60, 0x21e6ff],
+    palette: [0x140a1c, 0x20243a, 0x2a2a4a, 0x3a3f66, 0x6a7498, 0x9aa8c8, 0xe8f0ff, 0x5a3a2a, 0x9a6a3a, 0xd79a2b, 0x6a1024, 0xa01830, 0xd42a40, 0xff6a60, 0x21e6ff, 0x380812, 0x500c1a, ...FACE_COLORS],
     // pose: 'stand' | 'air' | 'walk' | 'strike' | 'throw' | 'cast' (nas três últimas, t vai de 0 a 1)
     update(t, pose = 'stand') {
       const air = pose === 'air';

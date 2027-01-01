@@ -95,3 +95,4 @@ O Carlos está explicando por partes (2027-01-01). **Nada no jogo até ele dizer
   - **[DECIDIDO]** Como no PoE, **deixa equipar** mesmo que a troca tire o atributo que outro item pede. O outro item continua vestido, para de valer e fica **em vermelho**. (A regra de parar de valer já existe em `EquipmentSystem.isActive`; o vermelho entrou na 0.47.)
   - **[TESTE]** Com dois espaços possíveis (anel, faca), compara com o espaço tocado.
 - **[DECIDIDO]** A arma de fogo é segurada apontada para a frente, pronta para atirar: essa pose é a base da animação de ataque. A pose da espada ficou aprovada. O personagem gira na tela de equipar arrastando o dedo (0.48).
+- **[DECIDIDO]** O personagem tem rosto dentro do capuz, condizente com a imagem da ascendência dele; não fica mais o preto com olhos acesos (0.49).
