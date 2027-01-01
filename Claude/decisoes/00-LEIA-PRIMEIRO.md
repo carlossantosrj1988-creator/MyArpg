@@ -10,6 +10,8 @@ Registro da conversa entre o Carlos e o Claude em 30/12/2026.
 - **[TESTE]** número ou ideia do Claude, só para começar. Pode mudar sem problema.
 - **[PENDENTE]** ainda não foi decidido. Não inventar.
 
+**[DECIDIDO]** Na dúvida sobre **como uma mecânica funciona**, a base é o **PoE 1**: conferir lá antes de perguntar ou inventar. O que o Carlos disser diferente vale mais. (A árvore continua inspirada no PoE 2.)
+
 ## Partes
 
 1. `01-jogo-e-telas.md`: tema, heist, telas, base, morte e salvamento
