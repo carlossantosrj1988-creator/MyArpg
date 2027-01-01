@@ -90,7 +90,7 @@ Nomes **[DECIDIDO]** pelo Carlos: **Ataque Duplo**, **Ataque Elemental** e **Tir
   - são **nodos únicos**: um pouco maiores, com destaque e imagem caprichada;
   - **apagadas ficam em cinza**. Ao escolher, tem um **efeito de conquista**, e o nodo fica bonito e animado.
 - **Feito (0.32):** 4 medalhões no Combatente (`src/ui/tree/medallions.js`), com moldura de ferro que vira ouro.
-- **[DECIDIDO]** O que é uma ascendência, para **todo personagem**: **utilidade passiva muito forte**. Não é questão de DPS. Pode ser defesa. Precisa ser útil e trazer **qualidade de vida** para a gameplay.
+- **[DECIDIDO]** O que é uma ascendência, para **todo personagem**: **utilidade passiva muito forte**. Pode ser defesa, e **pode aumentar o DPS desde que pegue a temática do personagem**, mas DPS puro não é o objetivo. Precisa ser útil e trazer **qualidade de vida** para a gameplay. No **Combatente**, o tema é **combate**.
 - **[DECIDIDO]** Primeiro se criam as 4 passivas; **depois as imagens são refeitas conforme a habilidade de cada uma**. As da 0.32 o Carlos achou **sem cara de combate**: as novas precisam ter (arma, golpe, sangue, guerra), e não símbolo mágico.
 - **[PENDENTE]** O efeito das 4 do Combatente. As da 0.32 (Embalo, Fôlego de Guerra, Foco e Ressonância) só existem para o desenho e serão trocadas.
 - **[PENDENTE]** Como se ganham os 2 pontos. Hoje já vêm livres. Remover custa 1 Desfazer.
