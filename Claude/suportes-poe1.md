@@ -126,68 +126,68 @@ Awakened: Added Cold Damage, Arrow Nova, Chain, Cold Penetration, Enhance, Fork,
 
 ## 3. Int
 
-O que cada uma faz entra quando chegar a vez do grupo.
+Números de nível 1.
 
-| Nº | Suporte | Tags | Virou |
-|---|---|---|---|
-| 1 | Added Chaos Damage | Caos | |
-| 2 | Added Lightning Damage | Raio | |
-| 3 | Arcane Surge | Arcano, Magia, Duração | |
-| 4 | Archmage | Raio, Arcano, Magia | |
-| 5 | Blasphemy | Maldição, Aura | **Descartada**: marcas e maldições fora por enquanto (Carlos) |
-| 6 | Communion | Excepcional, Magia, Invocação, Físico | |
-| 7 | Concentrated Effect | Área | |
-| 8 | Congregation | Excepcional, Invocação | |
-| 9 | Controlled Destruction | Magia, Crítico | |
-| 10 | Coursing Current | Excepcional, Gelo, Raio | |
-| 11 | Cursed Ground | Área, Duração, Maldição | **Descartada**: marcas e maldições fora por enquanto (Carlos) |
-| 12 | Efficacy | Duração | |
-| 13 | Eldritch Blasphemy | Excepcional, Maldição, Aura | **Descartada**: marcas e maldições fora por enquanto (Carlos) |
-| 14 | Elemental Focus | nenhuma | |
-| 15 | Elemental Penetration | nenhuma | |
-| 16 | Elemental Proliferation | Gelo, Fogo, Raio, Área | |
-| 17 | Energy Leech | nenhuma | |
-| 18 | Enlighten | Excepcional | |
-| 19 | Faster Casting | Magia | |
-| 20 | Feeding Frenzy | Invocação, Duração | |
-| 21 | Fresh Meat | Crítico, Invocação | |
-| 22 | Frigid Bond | Gelo, Vínculo, Duração | |
-| 23 | Frostmage | Excepcional, Gelo, Arcano, Magia | |
-| 24 | Greater Kinetic Instability | Excepcional, Crítico, Área, Gatilho, Ataque, Duração | **Descartada**: sem versões Greater (Carlos) |
-| 25 | Greater Spell Cascade | Área, Magia, Excepcional | **Descartada**: sem versões Greater (Carlos) |
-| 26 | Greater Spell Echo | Excepcional, Magia, Área | **Descartada**: sem versões Greater (Carlos) |
-| 27 | Greater Unleash | Excepcional, Magia | **Descartada**: sem versões Greater (Carlos) |
-| 28 | Hex Bloom | Maldição | **Descartada**: marcas e maldições fora por enquanto (Carlos) |
-| 29 | Hexpass | Excepcional, Maldição | **Descartada**: marcas e maldições fora por enquanto (Carlos) |
-| 30 | Hextoad | Excepcional, Área, Duração, Maldição, Magia, Caos | **Descartada**: marcas e maldições fora por enquanto (Carlos) |
-| 31 | Hextouch | Maldição, Gatilho | **Descartada**: marcas e maldições fora por enquanto (Carlos) |
-| 32 | Hiveborn | Excepcional, Invocação, Gelo, Magia, Gatilho | |
-| 33 | Impending Doom | Maldição, Magia, Área, Caos, Gatilho | **Descartada**: marcas e maldições fora por enquanto (Carlos) |
-| 34 | Increased Area of Effect | Área | |
-| 35 | Increased Critical Damage | Crítico | |
-| 36 | Increased Critical Strikes | Crítico | |
-| 37 | Innervate | Raio, Duração | |
-| 38 | Intensify | Área, Magia | |
-| 39 | Invert the Rules | Excepcional | |
-| 40 | Item Rarity | nenhuma | |
-| 41 | Kinetic Instability | Área, Gatilho, Ataque, Duração | |
-| 42 | Lightning Penetration | Raio | |
-| 43 | Living Lightning | Raio, Magia, Invocação, Duração, Gatilho | |
-| 44 | Meat Shield | Invocação | |
-| 45 | Minion Damage | Invocação | |
-| 46 | Minion Life | Invocação | |
-| 47 | Minion Speed | Movimento, Invocação | |
-| 48 | Overcharge | Raio | |
-| 49 | Overloaded Intensity | Excepcional, Magia, Crítico | |
-| 50 | Power Charge On Critical | Crítico | |
-| 51 | Predator | Invocação, Magia, Duração | |
-| 52 | Sacred Wisps | Ataque, Gatilho, Duração, Magia | |
-| 53 | Sacrifice | Caos, Magia | |
-| 54 | Spell Cascade | Área, Magia | |
-| 55 | Spell Echo | Magia | |
-| 56 | Summon Phantasm | Invocação | |
-| 57 | Swiftbrand | Selo | |
-| 58 | Unleash | Magia | |
+| Nº | Suporte | Tags | O que faz | Virou |
+|---|---|---|---|---|
+| 1 | Added Chaos Damage | Caos | Soma um valor fixo de dano de caos ao golpe. | |
+| 2 | Added Lightning Damage | Raio | Soma um valor fixo de dano de raio ao golpe, com mínimo bem baixo e máximo alto. | |
+| 3 | Arcane Surge | Arcano, Magia, Duração | Depois de gastar um pouco de Mana, por 4 s: 14% mais dano de magia, 20% de velocidade de conjuração e 30% de regeneração de Mana. | |
+| 4 | Archmage | Raio, Arcano, Magia | A magia ganha raio igual a 8% da sua Mana, e custa 5% dela a mais. | |
+| 5 | Blasphemy | Maldição, Aura | Ver a decisão ao lado. | **Descartada**: marcas e maldições fora por enquanto (Carlos) |
+| 6 | Communion | Excepcional, Magia, Invocação, Físico | Magias ganham dano físico por criatura permanente sua. | |
+| 7 | Concentrated Effect | Área | 25% mais dano em área, com área 30% menor. | |
+| 8 | Congregation | Excepcional, Invocação | Você pode ter 30% mais criaturas. | |
+| 9 | Controlled Destruction | Magia, Crítico | 25% mais dano, com 80% menos chance de crítico. | |
+| 10 | Coursing Current | Excepcional, Gelo, Raio | Resfriar também eletrifica, e eletrificar também resfria. Os dois 20% mais fortes. | |
+| 11 | Cursed Ground | Área, Duração, Maldição | Ver a decisão ao lado. | **Descartada**: marcas e maldições fora por enquanto (Carlos) |
+| 12 | Efficacy | Duração | 15% mais dano com o tempo e 15% mais duração. | |
+| 13 | Eldritch Blasphemy | Excepcional, Maldição, Aura | Ver a decisão ao lado. | **Descartada**: marcas e maldições fora por enquanto (Carlos) |
+| 14 | Elemental Focus | nenhuma | 20% mais dano elemental, mas não queima, não congela e não eletrifica. | |
+| 15 | Elemental Penetration | nenhuma | Ignora parte da resistência aos três elementos. | |
+| 16 | Elemental Proliferation | Gelo, Fogo, Raio, Área | 20% de chance de queimar, congelar e eletrificar, e o efeito se espalha para os inimigos perto. | |
+| 17 | Energy Leech | nenhuma | Rouba 1,5% do dano como Escudo. 15% mais dano com o Escudo cheio. | |
+| 18 | Enlighten | Excepcional | Diminui o custo de Mana da habilidade. No nível 1 ainda não faz nada. | |
+| 19 | Faster Casting | Magia | 20% de velocidade de conjuração. | |
+| 20 | Feeding Frenzy | Invocação, Duração | As criaturas ficam agressivas, e quando acertam dão um bônus de dano e velocidade a todas. | |
+| 21 | Fresh Meat | Crítico, Invocação | Criatura recém-invocada tem muito mais crítico por uns segundos. | |
+| 22 | Frigid Bond | Gelo, Vínculo, Duração | O vínculo com um aliado congela quem estiver na linha entre vocês. | |
+| 23 | Frostmage | Excepcional, Gelo, Arcano, Magia | A magia ganha gelo igual a 22% da sua Mana reservada, e custa mais. | |
+| 24 | Greater Kinetic Instability | Excepcional, Crítico, Área, Gatilho, Ataque, Duração | Ver a decisão ao lado. | **Descartada**: sem versões Greater (Carlos) |
+| 25 | Greater Spell Cascade | Área, Magia, Excepcional | Ver a decisão ao lado. | **Descartada**: sem versões Greater (Carlos) |
+| 26 | Greater Spell Echo | Excepcional, Magia, Área | Ver a decisão ao lado. | **Descartada**: sem versões Greater (Carlos) |
+| 27 | Greater Unleash | Excepcional, Magia | Ver a decisão ao lado. | **Descartada**: sem versões Greater (Carlos) |
+| 28 | Hex Bloom | Maldição | Ver a decisão ao lado. | **Descartada**: marcas e maldições fora por enquanto (Carlos) |
+| 29 | Hexpass | Excepcional, Maldição | Ver a decisão ao lado. | **Descartada**: marcas e maldições fora por enquanto (Carlos) |
+| 30 | Hextoad | Excepcional, Área, Duração, Maldição, Magia, Caos | Ver a decisão ao lado. | **Descartada**: marcas e maldições fora por enquanto (Carlos) |
+| 31 | Hextouch | Maldição, Gatilho | Ver a decisão ao lado. | **Descartada**: marcas e maldições fora por enquanto (Carlos) |
+| 32 | Hiveborn | Excepcional, Invocação, Gelo, Magia, Gatilho | Usar uma oferenda solta uma avalanche. | |
+| 33 | Impending Doom | Maldição, Magia, Área, Caos, Gatilho | Ver a decisão ao lado. | **Descartada**: marcas e maldições fora por enquanto (Carlos) |
+| 34 | Increased Area of Effect | Área | Área 30% maior. | |
+| 35 | Increased Critical Damage | Crítico | O crítico dá 100% a mais de bônus. | |
+| 36 | Increased Critical Strikes | Crítico | 2% de chance base de crítico e 60% de chance de crítico. | |
+| 37 | Innervate | Raio, Duração | 20% de chance de eletrificar. Matar um eletrificado soma raio aos golpes por 8 s. | |
+| 38 | Intensify | Área, Magia | Conjurar parado acumula: cada pilha dá 12% mais dano e reduz a área. Andar perde as pilhas. | |
+| 39 | Invert the Rules | Excepcional | 35% de chance de a resistência elemental do inimigo contar ao contrário. | |
+| 40 | Item Rarity | nenhuma | 40% de raridade nos itens de quem ela mata. | |
+| 41 | Kinetic Instability | Área, Gatilho, Ataque, Duração | Matar com varinha deixa uma carga que explode depois. | |
+| 42 | Lightning Penetration | Raio | O golpe ignora 20% da resistência a raio. | |
+| 43 | Living Lightning | Raio, Magia, Invocação, Duração, Gatilho | Acertar com raio invoca um raio vivo que ataca por conta própria. | |
+| 44 | Meat Shield | Invocação | As criaturas ficam perto e protegem você: levam 15% menos dano e dão 20% mais em quem está perto. | |
+| 45 | Minion Damage | Invocação | Criaturas dão 25% mais dano e têm 25% menos Vida. | |
+| 46 | Minion Life | Invocação | Criaturas têm 30% mais Vida. | |
+| 47 | Minion Speed | Movimento, Invocação | Criaturas andam, atacam e conjuram 25% mais rápido. | |
+| 48 | Overcharge | Raio | 50% de chance de eletrificar, e o efeito é muito mais forte. 25% menos dano. | |
+| 49 | Overloaded Intensity | Excepcional, Magia, Crítico | Perder a Intensidade cheia dá crítico forte por 10 s. | |
+| 50 | Power Charge On Critical | Crítico | Crítico tem 35% de chance de dar carga de poder, e cada carga dá 4% mais dano. | |
+| 51 | Predator | Invocação, Magia, Duração | Você escolhe um alvo, e todas as criaturas atacam ele com mais dano. | |
+| 52 | Sacred Wisps | Ataque, Gatilho, Duração, Magia | Acertar com varinha invoca fogos-fátuos que usam a mesma habilidade, com 60% menos dano. | |
+| 53 | Sacrifice | Caos, Magia | A magia gasta 20% da Vida atual e ganha caos igual a 35% do que gastou. | |
+| 54 | Spell Cascade | Área, Magia | A magia de área cai em mais dois lugares, um de cada lado, com 40% menos dano e área 25% menor. | |
+| 55 | Spell Echo | Magia | A magia se repete mais uma vez, 40% mais rápido. | |
+| 56 | Summon Phantasm | Invocação | Matar tem 50% de chance de invocar um fantasma que atira, até 5. | |
+| 57 | Swiftbrand | Selo | Selos ativam 30% mais rápido e duram bem menos. | |
+| 58 | Unleash | Magia | Enquanto não conjura, guarda cargas. A próxima magia sai repetida até 3 vezes, com 45% menos dano nas cópias. | |
 
 Awakened: Added Chaos Damage, Added Lightning Damage, Blasphemy, Controlled Destruction, Elemental Focus, Enlighten, Hextouch, Increased Area of Effect, Lightning Penetration, Minion Damage, Spell Cascade, Spell Echo, Unleash.
 
