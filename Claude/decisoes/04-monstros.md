@@ -118,3 +118,5 @@ O sorteio é como um baralho: a quantidade de cada tipo é certa, e só o lugar 
 - **Modificadores:** Veloz, Blindado, Explosivo, Incendiário, Congelante, Elétrico, Líder e Vampiro.
 - **Boss:** uma mulher pegando fogo, lembrada pelo Carlos do começo do PoE 1 como referência de boss que solta 1 a 3 itens. Criar uma versão própria.
 - **[DECIDIDO]** Cada monstro tem o crítico dele, definido na criação, seguindo a regra de crítico do jogo (`08-numeros-e-armas.md`): chance mínima e recompensa alta, começando em x2. **[PENDENTE]** O Carlos vai explicar como monta a base de cada monstro quando chegar essa parte.
+- **[DECIDIDO]** (2027-01-01) **Chance de crítico base dos monstros**, por raridade: Comum **0,5%**, Mágico **1%**, Raro **2%**, Único **3%**.
+- **[DECIDIDO]** **Ordem da conta:** base da raridade + o que o próprio monstro tem de crítico na criação (status e habilidades únicas dele) = base daquele monstro. Os aumentos (increased) dos modificadores e da pedra vêm **depois**, em cima dessa base. Ainda não está no jogo: lá todos usam 1% (`MONSTER_CRITICAL`, em `src/config/enemies.js`).

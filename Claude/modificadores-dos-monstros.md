@@ -73,4 +73,5 @@ Deixei de fora da lista: precisão, atordoar e contra maldição (o jogo não te
 
 ## Decisões
 
-(em ordem)
+- **Base do crítico** (antes dos modificadores): Comum 0,5%, Mágico 1%, Raro 2%, Único 3%. O que é próprio do monstro soma na base, e os aumentos dos modificadores vêm depois. Ver `decisoes/04-monstros.md`.
+- **1 a 4:** esperando a resposta do Carlos (entram? números?).
