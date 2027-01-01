@@ -275,7 +275,7 @@ Números de nível 1.
 | 17 | Devour | nenhuma | Matar come o corpo e recupera 24 de Vida e 10 de Mana. | **Descartada** |
 | 18 | Focused Channelling | Canalização, Magia | Magia canalizada ganha 9% mais dano por segundo, até 60%, e fica mais cara. | **Futuro** (Carlos): rever quando existir habilidade de canalizar |
 | 19 | Foulgrasp | Excepcional, Selo, Área, Magia, Raio, Gatilho | Ver a decisão ao lado. | **Descartada**: sem vínculos (link) e sem selos (brand) no jogo (Carlos) |
-| 20 | Gluttony | Excepcional, Projétil, Magia, Duração | A cada 10 magias de projétil, por 4 s elas soltam mais 5 projéteis em círculo. | |
+| 20 | Gluttony | Excepcional, Projétil, Magia, Duração | A cada 10 magias de projétil, por 4 s elas soltam mais 5 projéteis em círculo. | **Suporte**, sem mudar número. Descrição: *A cada 10 magias de projétil, por 4 segundos elas soltam mais 5 projéteis em círculo* |
 | 21 | Greater Devour | Excepcional | Ver a decisão ao lado. | **Descartada**: sem versões Greater (Carlos) |
 | 22 | High-Impact Mine | Mina, Área, Aura | Ver a decisão ao lado. | **Descartada**: armadilhas e minas só num futuro muito distante (Carlos) |
 | 23 | Infused Channelling | Canalização | Canalizando, 20% mais dano e 12% menos dano recebido. | **Futuro** (Carlos): rever quando existir habilidade de canalizar |
