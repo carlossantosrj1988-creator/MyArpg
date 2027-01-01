@@ -82,3 +82,4 @@ O Carlos está explicando por partes (2027-01-01). **Nada no jogo até ele dizer
 - **[DECIDIDO]** O **escudo** aparece na mão.
 - **[PENDENTE]** Arma de duas mãos com a de apoio (Ajuste de Armamento). Sugestão do Claude: a de apoio fica na cintura ou nas costas, porque só a primária ataca.
 - **[PENDENTE]** Como a imagem se comporta em relação ao cenário: ele vai explicar.
+- **[TESTE]** Amostra de estilo mostrada ao Carlos (2027-01-01), fora do jogo: 15 moedas, 20 tiers de pedra e 6 livros, em pixel de 32 × 32 feito por código (`tools/arte-icones`). Esperando a aprovação dele.
