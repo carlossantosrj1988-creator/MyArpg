@@ -199,7 +199,7 @@ Regra antiga que continua: no nível 10 o personagem escolhe uma para sempre (ro
 ## Dano na árvore
 
 - **[DECIDIDO]** O dano das passivas **médias** é sempre **more**: multiplica, e cada uma por conta própria. O motivo: as suportes não têm dano, então é a árvore que faz esse papel.
-- **[TESTE]** Velocidade de ataque, de conjuração e chance de crítico continuam somando com os itens. O dano somado (increased) fica para as pequenas.
+- **[DECIDIDO]** Velocidade de média que veio de **gema** é **mais** (Adaga e Ampulheta; aplicar junto com as pequenas). **[TESTE]** As outras velocidades e a chance de crítico continuam somando com os itens. O dano somado (increased) fica para as pequenas.
 
 ## Defesas na árvore
 
