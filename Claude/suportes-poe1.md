@@ -282,7 +282,7 @@ Números de nível 1.
 | 24 | Invention | Excepcional, Armadilha, Mina | Ver a decisão ao lado. | **Descartada**: armadilhas e minas só num futuro muito distante (Carlos) |
 | 25 | Locus Mine | Arco, Ataque, Projétil, Mina | Ver a decisão ao lado. | **Descartada**: armadilhas e minas só num futuro muito distante (Carlos) |
 | 26 | Machinations | Excepcional, Físico, Caos | Ganha 6% do dano físico como caos por Keystone que você tem, e a habilidade fica 10% mais cara por Keystone. | **Descartada**: a ideia das Keystones não é acumular, é mudar a gameplay (Carlos) |
-| 27 | Manaforged Arrows | Arco, Gatilho | Gastar Mana com outros ataques de arco dispara esta habilidade sozinha, com 40% menos dano. | |
+| 27 | Manaforged Arrows | Arco, Gatilho | Gastar Mana com outros ataques de arco dispara esta habilidade sozinha, com 40% menos dano. | **Descartada** |
 | 28 | Minefield | Mina | Ver a decisão ao lado. | **Descartada**: armadilhas e minas só num futuro muito distante (Carlos) |
 | 29 | Multiple Traps | Armadilha | Ver a decisão ao lado. | **Descartada**: armadilhas e minas só num futuro muito distante (Carlos) |
 | 30 | Nightblade | Ataque, Crítico | Crítico com faca deixa você esquivo, o que aumenta a chance e o dano de crítico. | |
