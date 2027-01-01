@@ -144,7 +144,7 @@ Números de nível 1.
 | 12 | Efficacy | Duração | 15% mais dano com o tempo e 15% mais duração. | **Futuro** (Carlos): decidir junto com a Swift Affliction, quando o dano com o tempo existir |
 | 13 | Eldritch Blasphemy | Excepcional, Maldição, Aura | Ver a decisão ao lado. | **Descartada**: marcas e maldições fora por enquanto (Carlos) |
 | 14 | Elemental Focus | nenhuma | 20% mais dano elemental, mas não queima, não congela e não eletrifica. | **Passiva**, sem mudar número. Descrição: *20% mais dano elemental. Seus golpes não queimam, não congelam e não eletrificam*. Sugestão do Claude: média do peito do Titã **[TESTE]** |
-| 15 | Elemental Penetration | nenhuma | Ignora parte da resistência aos três elementos. | |
+| 15 | Elemental Penetration | nenhuma | Ignora 14% da resistência aos três elementos. | **Passiva**, com **10%** (nerf do Carlos; era 14%). Descrição: *Seus golpes ignoram 10% das resistências a fogo, gelo e raio dos inimigos* |
 | 16 | Elemental Proliferation | Gelo, Fogo, Raio, Área | 20% de chance de queimar, congelar e eletrificar, e o efeito se espalha para os inimigos perto. | |
 | 17 | Energy Leech | nenhuma | Rouba 1,5% do dano como Escudo. 15% mais dano com o Escudo cheio. | |
 | 18 | Enlighten | Excepcional | Diminui o custo de Mana da habilidade. No nível 1 ainda não faz nada. | |
@@ -171,7 +171,7 @@ Números de nível 1.
 | 39 | Invert the Rules | Excepcional | 35% de chance de a resistência elemental do inimigo contar ao contrário. | |
 | 40 | Item Rarity | nenhuma | 40% de raridade nos itens de quem ela mata. | |
 | 41 | Kinetic Instability | Área, Gatilho, Ataque, Duração | Matar com varinha deixa uma carga que explode depois. | |
-| 42 | Lightning Penetration | Raio | O golpe ignora 20% da resistência a raio. | |
+| 42 | Lightning Penetration | Raio | O golpe ignora 20% da resistência a raio. | **Passiva**, com **15%** (nerf do Carlos, igual às de fogo e gelo). Descrição: *Seus golpes ignoram 15% da resistência a raio dos inimigos* |
 | 43 | Living Lightning | Raio, Magia, Invocação, Duração, Gatilho | Acertar com raio invoca um raio vivo que ataca por conta própria. | |
 | 44 | Meat Shield | Invocação | As criaturas ficam perto e protegem você: levam 15% menos dano e dão 20% mais em quem está perto. | |
 | 45 | Minion Damage | Invocação | Criaturas dão 25% mais dano e têm 25% menos Vida. | |
