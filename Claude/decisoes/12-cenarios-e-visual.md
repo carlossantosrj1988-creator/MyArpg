@@ -137,4 +137,7 @@ O Carlos está explicando por partes (2027-01-01). **Nada no jogo até ele dizer
 - **Feito (0.61): só o teste**, em Opções, CONTROLE. A tela pede um botão por vez, mostra o resultado e guarda em `settings.pad`. O botão **COPIAR** (ideia do Carlos) junta tudo em texto para ele colar na conversa. `src/title/GamepadScreen.js` e `src/systems/Gamepad.js`.
 - O jogo dele é o **app** (WebView), e não o Chrome. Cuidado: a bolinha pode valer como "voltar" do Android, e `Jogo.java` manda o app para o fundo.
 - O **touchpad não serve** de botão: no celular o Android faz dele um mouse (visto pelo Carlos no teste). Saiu do teste na 0.62. **[PENDENTE]** Outro botão para abrir a Árvore de passivas.
+- **Resultado do teste (2027-01-01), Moto G34, Android 15, no app:** controle `054c:09cc`, mapa `standard`, 17 botões, **treme: sim**. Os 14 botões e setinhas vieram **todos na ordem padrão**, e a **bolinha não tirou o jogo da tela**: não precisa refazer o APK.
+  - Os eixos do analógico saíram trocados no texto por **falha do teste**, e não do controle: ele avançava com a volta do analógico ao centro (E0 -1 e logo E0 +0,81; E1 +1 e logo E1 -1). Os valores batem com o padrão (E0 e E1 no esquerdo, E2 e E3 no direito).
+  - No código: com `mapping === 'standard'`, usar `STANDARD_PAD` e **ignorar os eixos salvos** em `settings.pad`. E o teste precisa esperar o analógico parar no meio.
 - Os botões na luta e nos menus **ainda não estão no jogo**: esperar o resultado do teste e o ok dele.
