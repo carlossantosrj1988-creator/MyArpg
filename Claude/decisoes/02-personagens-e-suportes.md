@@ -149,6 +149,7 @@ Regra antiga que continua: no nível 10 o personagem escolhe uma para sempre (ro
 ## Ramificações pedidas pelo Carlos, ainda sem lugar
 
 - **Crítico [DECIDIDO]:** uma ramificação que **se divide em duas pontas**. Uma dá **+1 de bônus de crítico** (x2 vira x3), a outra dá **100% de chance de crítico** (dobra a base da arma). **[PENDENTE]** Lugar e as pequenas do caminho. **[TESTE]** Dá para pegar as duas pontas.
+- **Criatura [DECIDIDO]:** uma ramificação só do invocador, com um caminho para **dano** (Minion Damage), um para **Vida** (Minion Life) e um para **velocidade** (Minion Speed). A **Communion** também é passiva de criatura.
 - **Área [DECIDIDO]:** uma ramificação com **Concentrated Effect** (25% mais dano, área 30% menor) e **Increased Area** (área 30% maior).
 
 ## Keystone Mente Sobre o Corpo

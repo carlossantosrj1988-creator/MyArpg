@@ -174,9 +174,9 @@ Números de nível 1.
 | 42 | Lightning Penetration | Raio | O golpe ignora 20% da resistência a raio. | **Passiva**, com **15%** (nerf do Carlos, igual às de fogo e gelo). Descrição: *Seus golpes ignoram 15% da resistência a raio dos inimigos* |
 | 43 | Living Lightning | Raio, Magia, Invocação, Duração, Gatilho | Acertar com raio invoca um raio vivo que ataca por conta própria. | **Suporte**. Descrição: *Ao acertar com dano de raio, surge um raio vivo que ataca os inimigos com choques em cadeia e some. Inimigos não o atacam*. **[PENDENTE]** dano, duração e máximo na tela |
 | 44 | Meat Shield | Invocação | As criaturas ficam perto e protegem você: levam 15% menos dano e dão 20% mais em quem está perto. | **Suporte**, sem mudar número. Descrição: *As criaturas ficam perto de você. Recebem 15% menos dano, dão 20% mais dano em inimigos perto de você e têm 20% de chance de provocar* |
-| 45 | Minion Damage | Invocação | Criaturas dão 25% mais dano e têm 25% menos Vida. | |
-| 46 | Minion Life | Invocação | Criaturas têm 30% mais Vida. | |
-| 47 | Minion Speed | Movimento, Invocação | Criaturas andam, atacam e conjuram 25% mais rápido. | |
+| 45 | Minion Damage | Invocação | Criaturas dão 25% mais dano e têm 25% menos Vida. | **Passiva**, sem mudar número, na **ramificação de criatura** (aceito pelo Carlos). Descrição: *Criaturas dão 25% mais dano e têm 25% menos Vida* |
+| 46 | Minion Life | Invocação | Criaturas têm 30% mais Vida. | **Passiva**, sem mudar número, na **ramificação de criatura** (aceito pelo Carlos). Descrição: *Criaturas têm 30% mais Vida* |
+| 47 | Minion Speed | Movimento, Invocação | Criaturas andam, atacam e conjuram 25% mais rápido. | **Passiva**, sem mudar número, na **ramificação de criatura** (aceito pelo Carlos). Descrição: *Criaturas andam, atacam e conjuram 25% mais rápido* |
 | 48 | Overcharge | Raio | 50% de chance de eletrificar, e o efeito é muito mais forte. 25% menos dano. | |
 | 49 | Overloaded Intensity | Excepcional, Magia, Crítico | Perder a Intensidade cheia dá crítico forte por 10 s. | **Descartada**: só funciona com a Intensify, que ficou fora |
 | 50 | Power Charge On Critical | Crítico | Crítico tem 35% de chance de dar carga de poder, e cada carga dá 4% mais dano. | |
