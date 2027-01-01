@@ -33,3 +33,9 @@ INT fechado. O Carlos quis fazer o Titã logo em seguida, antes de DES + INT (pa
 - **SERPENTE** [DECIDIDO]: tronco (3) com 10% de dano de caos aumentado em cada; um lado (2) com 10% de dano de caos aumentado em cada; o outro lado (2) com 5% de chance de envenenar em cada. (Veneno ainda não existe no jogo.)
 - **GATO** [DECIDIDO]: saem as 3 pequenas do lado do centro, perto do hexágono do personagem (g116, g117, g118): deixa de ser ponte. Ficam as 3 do lado de fora (g320 a g322, entrada m-F), com 4% de Vida máxima aumentada em cada.
 - **BORBOLETA** [DECIDIDO]: ganha **mais uma pequena** num dos lados, ficando 3 de um e 2 do outro (8 no total). Tronco (3) com 10% de dano de ataque aumentado em cada; lado de 3 com 6% de velocidade de ataque em cada; lado de 2 com 10% de dano de ataque aumentado em cada.
+- **PENA** [DECIDIDO]: 12% de dano de gelo aumentado em cada uma das 3.
+
+DES + INT fechado.
+
+## DES
+
