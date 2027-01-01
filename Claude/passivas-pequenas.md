@@ -50,3 +50,9 @@ DES + INT fechado.
 - **CERVO** [DECIDIDO]: sai o caminho de 2 (g219 e g220); ficam 4 do lado do centro e 4 do lado do Lobo, todas com 5% de Evasão aumentada. Nenhuma pequena dá resistência. A média fica como está por enquanto.
 - **CORVO** [DECIDIDO]: 10% de dano de projétil aumentado em cada uma das 3.
 - **LOBO** [DECIDIDO]: saem 2 pequenas (de 5 para 3), com 5% de Evasão aumentada em cada. A **média Alcateia perde os 8% de Vida máxima**: fica +10% de evasão contra corpo a corpo e 5% de velocidade de movimento.
+- **FLECHA** [DECIDIDO]: 10% de dano de projétil aumentado em cada uma das 2.
+
+DES fechado.
+
+## FOR + DES
+
