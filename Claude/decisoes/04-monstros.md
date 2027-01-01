@@ -123,3 +123,4 @@ O sorteio é como um baralho: a quantidade de cada tipo é certa, e só o lugar 
   - Exemplo do Carlos: um tipo de monstro com +20% de crítico. O comum dele é 0,5% + 20% = **0,6%**; o raro é 2% + 20% = **2,4%**. Com um modificador de +300%, o raro vai a 9,6%.
   - Assim o mesmo tipo de monstro serve para todas as raridades.
   - Ainda não está no jogo: lá todos usam 1% (`MONSTER_CRITICAL`, em `src/config/enemies.js`).
+- **[DECIDIDO]** **Monstro tem Defesa e Evasão em valor (flat), igual ao personagem.** Os modificadores e o tipo do monstro aumentam esse valor em %. Exemplo: +100% de Defesa dobra o valor de Defesa dele. Ainda não está no jogo. **[PENDENTE]** O valor base por nível e raridade.
