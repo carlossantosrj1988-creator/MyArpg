@@ -22,7 +22,7 @@ O Carlos pediu (2027-01-01): pegar **todos os mods de Waystone do PoE 2** e deci
 | [x] | 5 | **Raio extra** | Parte do dano também como raio | 5 a 24% | tamanho de grupo (8%) | prefixo |
 | [x] | 6 | **Caos extra** | Parte do dano também como caos | 5 a 24% | raridade (15%) | prefixo |
 | [x] | 7 | **Físico extra** | Parte do dano também como físico | não existe lá; ideia do Carlos | | prefixo |
-| [ ] | 8 | **Penetração** | O dano ignora parte das resistências elementais | 6 a 16% | raridade (16%) | prefixo |
+| [x] | 8 | **Penetração** | O dano ignora parte das resistências elementais | 6 a 16% | raridade (16%) | prefixo |
 | [ ] | 9 | **Crítico** | Mais chance e mais dano crítico | chance 80 a 300%, dano +11 a 30% | tamanho de grupo (9%) | prefixo |
 | [ ] | 10 | **Velocidade** | Ataque, magia e movimento mais rápidos | 10 a 15% | tamanho de grupo (9%) | prefixo * |
 | [ ] | 11 | **Projéteis** | Projéteis a mais | +2 ou +3 | tamanho de grupo (9%) | prefixo * |
@@ -62,3 +62,4 @@ Onze são da mecânica Abismo, que não temos. Dos outros, ideias que servem sem
 1. **Vida** (prefixo, raridade): entra. T5 +10 a 13%, T4 +14 a 17%, T3 +18 a 21%, T2 +22 a 25%, T1 +26 a 30%.
 2. **Dano** (prefixo, raridade): entra. T5 +5 a 8%, T4 +9 a 12%, T3 +13 a 16%, T2 +17 a 20%, T1 +21 a 24%.
 3 a 7. **Fogo, gelo, raio, caos e físico extra** (prefixos, raridade): entram os cinco, um mod cada. O físico entrou por ideia do Carlos, porque o jogo tem resistência física. T5 5 a 8%, T4 9 a 12%, T3 13 a 16%, T2 17 a 20%, T1 21 a 24%.
+8. **Penetração** (prefixo, raridade): entra, só nas resistências elementais. T5 6 a 7%, T4 8 a 9%, T3 10 a 11%, T2 12 a 13%, T1 14 a 16%.
