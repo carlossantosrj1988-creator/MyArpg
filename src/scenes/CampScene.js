@@ -15,6 +15,7 @@ import { PassiveTreePanel } from '../ui/PassiveTreePanel.js';
 import { CampScreen } from '../title/CampScreen.js';
 import { OptionsScreen } from '../title/OptionsScreen.js';
 import { TrainingScreen } from '../title/TrainingScreen.js';
+import { TwinSystem } from '../systems/TwinSystem.js';
 import { SkillScreen } from '../title/SkillScreen.js';
 import { getItemBase, generateItem } from '../items/generateItem.js';
 import { ITEM_BASES } from '../config/items/bases.js';
@@ -39,20 +40,23 @@ export class CampScene extends Phaser.Scene {
       experience: new ExperienceSystem({ level: 1 }), currency, supports,
       mobility: new MobilitySystem(player), attacks: new AttackSystem({ stats: player.stats, equipment, supports })
     };
+    this.hero.twin = new TwinSystem(this.hero);
     this.hero.experience.setEnabled(EXPERIENCE_CONFIG.enabled);
 
     const closed = () => { this.saveNow(); this.camp.busy = false; };
     this.tree = new PassiveTreePanel(this, closed, player);
     this.tree.currency = this.hero.currency;
-    this.tree.onChange = () => equipment.refresh();
+    this.tree.onChange = () => { equipment.refresh(); this.refreshTwin(); };
     if (this.slot.hero) {
       restoreHero(this.hero, this.slot.hero);
       this.tree.load(this.slot.hero.tree, this.slot.hero.ascendancy);
     } else giveStarter(this.hero);
     equipment.refresh();
+    this.hero.twin.refresh();
     restoreResources(this.hero, {}); // na base ele descansa: vida e mana cheias
 
     this.stash = new StashSystem({ items: this.save.data.chest, inventory });
+    this.refreshTwin();
     this.status = new StatusPanel(this, this.hero, () => { this.training.busy = false; });
     this.items = new ItemsPanel(this, this.hero, closed, { stash: this.stash });
 
@@ -87,12 +91,20 @@ export class CampScene extends Phaser.Scene {
     if (mode) this.items.show(mode);
   }
 
+  // Sem a passiva, o que o irmão vestia vai para o baú
+  refreshTwin() {
+    const { twin } = this.hero;
+    if (!twin.enabled) twin.strip((item) => this.stash?.items.push(item));
+    twin.refresh();
+  }
+
   hasSkillPoints() { return this.hero.supports.freePoints(this.hero.experience.level) > 0; }
 
   openSkills() {
     this.skills = new SkillScreen({
-      character: this.slot.character, hero: { ...this.hero, weaponType: (item) => getItemBase(item).item, giveWeapon: (type) => this.giveWeapon(type) },
-      onBack: () => { this.saveNow(); this.camp.busy = false; }
+      character: this.slot.character, twin: this.hero.twin.enabled ? { ...this.hero.twin.getView(), weaponType: (item) => getItemBase(item).item } : null,
+      hero: { ...this.hero, weaponType: (item) => getItemBase(item).item, giveWeapon: (type) => this.giveWeapon(type) },
+      onBack: () => { this.hero.twin.refresh(); this.saveNow(); this.camp.busy = false; }
     });
   }
 

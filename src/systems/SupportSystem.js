@@ -6,13 +6,14 @@ export const SUPPORT_SLOTS = 2; // por habilidade (Carlos)
 // As habilidades do personagem: o nível de cada uma, qual está em uso e quais suportes estão nos encaixes.
 // Os suportes soltos ficam na bolsa de moedas, empilhados.
 export class SupportSystem {
-  constructor({ currency } = {}) {
+  constructor({ currency, slots = SUPPORT_SLOTS } = {}) {
+    this.size = slots;
     this.currency = currency;
     this.enabled = Boolean(currency);
     this.load(null);
   }
 
-  of(skill) { return skill ? this.sets[skill] ??= Array(SUPPORT_SLOTS).fill(null) : Array(SUPPORT_SLOTS).fill(null); }
+  of(skill) { return skill ? this.sets[skill] ??= Array(this.size).fill(null) : Array(this.size).fill(null); }
   get slots() { return this.of(this.skill); }
 
   load(saved) {
@@ -27,7 +28,7 @@ export class SupportSystem {
       if (level > 0) this.levels[id] = Math.min(SKILL_MAX, level);
     }
     for (const [id, slots] of Object.entries(old.sets ?? {})) {
-      const known = Array.from({ length: SUPPORT_SLOTS }, (_, i) => getSupport(slots[i]) ? slots[i] : null);
+      const known = Array.from({ length: this.size }, (_, i) => getSupport(slots[i]) ? slots[i] : null);
       if (this.levels[id]) this.sets[id] = known;
       else for (const support of known) if (support) this.currency?.add({ kind: 'support', id: support });
     }
@@ -55,7 +56,7 @@ export class SupportSystem {
     if (!this.getLevel(id) || !this.currency.spend({ kind: 'currency', id: 'undo' })) return false;
     if (--this.levels[id]) return true;
     delete this.levels[id];
-    for (let slot = 0; slot < SUPPORT_SLOTS; slot++) this.unequip(slot, id);
+    for (let slot = 0; slot < this.size; slot++) this.unequip(slot, id);
     if (this.skill === id) this.skill = Object.keys(this.levels)[0] ?? null;
     return true;
   }
@@ -77,6 +78,8 @@ export class SupportSystem {
     slots[slot] = null;
     return { ok: true };
   }
+
+  take(slot, skill) { return this.unequip(slot, skill); }
 
   // Os que valem para uma habilidade com estes tipos
   getActive(tags) { return new Set(this.slots.filter((id) => id && getSupport(id).tags.every((tag) => tags.includes(tag)))); }

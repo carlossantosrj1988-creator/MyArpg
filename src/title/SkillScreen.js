@@ -20,10 +20,11 @@ const number = (value) => String(value).replace('.', ',');
 // Vale para qualquer personagem: o fundo é o tema dele (plane em config/characters.js). A escolhida é a que ele usa.
 export class SkillScreen extends PixelScreen {
   // hero: { supports, currency, attacks, experience, weaponType(item), giveWeapon(tipo) }. onBack(): volta à base
-  constructor({ character, hero, onBack }) {
+  // twin: o mesmo, da duplicata, ou null
+  constructor({ character, hero, twin = null, onBack }) {
     super('skill-screen');
     this.character = CHARACTERS.find(({ id }) => id === character) ?? CHARACTERS[0];
-    Object.assign(this, { hero, onBack });
+    Object.assign(this, { hero, main: hero, twin, onBack });
     this.sound = new ArcadeSound();
     this.demo = new SkillDemo(this.sound);
     this.scroll = 0;
@@ -76,10 +77,11 @@ export class SkillScreen extends PixelScreen {
       sheet = { ...side, y, h: Math.min(178, Math.round(height * 0.5)) };
       y += sheet.h + 4;
     }
+    const switcher = wide ? { x: sheet.x + sheet.w - 58, y: pad, w: 58, h: 16 } : { x: width - pad - 58, y: pad, w: 58, h: 16 };
     const sockets = [0, 1].map((i) => ({ x: side.x, y: y + i * 20, w: side.w, h: 18 }));
     const sceneY = y + 42;
     const scene = { x: side.x, y: sceneY, w: side.w, h: height - sceneY - pad };
-    this.layout = { width, height, back, title: { x: pad + 30, y: pad, w: (wide ? sheet.w : side.w) - 30, h: 16 }, sheet, skills, sockets, scene };
+    this.layout = { width, height, back, switcher, title: { x: pad + 30, y: pad, w: (wide ? sheet.w : side.w) - 30, h: 16 }, sheet, skills, sockets, scene };
     this.demo.place(scene, scene.y + scene.h - 8);
     if (this.backdrop) { // o meio do cenário fica atrás dele, e não atrás da ficha
       this.backdrop.resize(width + 4, height + 4, 0); // sobra que esconde a moldura, mesmo tremendo
@@ -114,9 +116,10 @@ export class SkillScreen extends PixelScreen {
     const stat = (label, value, note = '') => ({ text: label, color: INK.text, value, note, h: LINE });
     return [
       { text: skill.name, color: INK.title, h: LINE + 2 },
+      ...(this.hero === this.twin ? this.paragraph(own ? 'O IRMÃO USA ESTA, NO SEU NÍVEL.' : 'VOCÊ AINDA NÃO LIBEROU ESTA.', own ? INK.number : INK.warn, 3) : []),
       ...(!points || own >= SKILL_MAX ? [] : [{ button: own ? `SUBIR PARA O NÍVEL ${own + 1}` : this.supports.skill ? 'LIBERAR' : 'ESCOLHER ESTA', act: 'learn', h: 20 }]),
       ...(own ? [{ text: own >= SKILL_MAX ? 'NÍVEL 10, O MÁXIMO' : `NÍVEL ${own} DE ${SKILL_MAX}`, color: INK.number, h: LINE + 1 }]
-        : points ? [] : this.paragraph(`TRANCADA. O PRÓXIMO PONTO VEM NO NÍVEL ${(Math.floor(this.hero.experience.level / 5) + 1) * 5}.`, INK.warn, 3)),
+        : points || this.hero === this.twin ? [] : this.paragraph(`TRANCADA. O PRÓXIMO PONTO VEM NO NÍVEL ${(Math.floor(this.hero.experience.level / 5) + 1) * 5}.`, INK.warn, 3)),
       ...this.paragraph(skill.tags.join(', '), INK.tags, 3),
       ...skill.lines.flatMap(([text, ready]) => this.paragraph(text, ready ? INK.text : INK.off, 2)),
       { text: '', h: 2, line: true },
@@ -128,7 +131,7 @@ export class SkillScreen extends PixelScreen {
       { text: '', h: 2, line: true },
       ...this.paragraph(`USA ${skill.needs}.`, fits ? INK.off : INK.warn),
       ...(fits ? [] : this.paragraph('SUA ARMA DE AGORA NÃO SERVE.', INK.warn)),
-      ...(own && this.hero.currency.get({ kind: 'currency', id: 'undo' }) ? [{ text: '', h: 4 }, { button: 'TIRAR 1 PONTO: 1 DESFAZER', act: 'forget', h: 19 }] : [])
+      ...(own && this.hero !== this.twin && this.hero.currency.get({ kind: 'currency', id: 'undo' }) ? [{ text: '', h: 4 }, { button: 'TIRAR 1 PONTO: 1 DESFAZER', act: 'forget', h: 19 }] : [])
     ];
   }
 
@@ -170,11 +173,12 @@ export class SkillScreen extends PixelScreen {
     this.drag = null;
     if (moved) return;
     this.sound.start();
-    const { back, skills, sockets, sheet, scene } = this.layout;
+    const { back, switcher, skills, sockets, sheet, scene } = this.layout;
+    if (this.twin && inside(x, y, switcher, 3)) return this.swap();
     if (inside(x, y, back, 6)) { if (this.picking === null) this.leave(); else this.pick(null); return; }
     const skill = skills.findIndex((box) => inside(x, y, box, 1));
     if (skill >= 0) return this.choose(skill);
-    const socket = sockets.findIndex((box) => inside(x, y, box, 1));
+    const socket = sockets.slice(0, this.supports.size).findIndex((box) => inside(x, y, box, 1));
     if (socket >= 0) return this.pick(this.picking === socket ? null : socket);
     if (inside(x, y, scene)) return this.cast();
     if (!inside(x, y, sheet)) return;
@@ -187,6 +191,14 @@ export class SkillScreen extends PixelScreen {
     if (key === 'Escape') { if (this.picking === null) this.leave(); else this.pick(null); }
     else if (key >= '1' && key <= String(this.character.skills.length)) this.choose(Number(key) - 1);
     else if (key === 'ArrowDown' || key === 'ArrowUp') this.scrollTo(this.scroll + (key === 'ArrowDown' ? LINE : -LINE));
+  }
+
+  // Você ou o irmão
+  swap() {
+    this.hero = this.hero === this.twin ? this.main : this.twin;
+    this.viewing = this.supports.skill ?? this.character.skills[0];
+    this.sound.swap();
+    this.pick(null);
   }
 
   choose(index) {
@@ -283,7 +295,11 @@ export class SkillScreen extends PixelScreen {
     this.center('<', back, '#ffffff');
     const { points } = this;
     const call = this.supports.skill ? `${points} PONTO${points > 1 ? 'S' : ''} PARA USAR` : 'ESCOLHA A SUA PRIMEIRA';
-    this.text(points ? call : this.character.name, title.x, title.y + 5, points && Math.floor(t * 2) % 3 ? '#ffe14a' : '#ffffff');
+    if (this.twin) {
+      this.panel(layout.switcher, { ...look, line: '#6fa8e8' }, 3);
+      this.center(this.hero === this.twin ? 'VOCÊ' : 'IRMÃO', layout.switcher, '#ffffff');
+    }
+    this.text(this.hero === this.twin ? 'HABILIDADE DO IRMÃO' : points ? call : this.character.name, title.x, title.y + 5, points && Math.floor(t * 2) % 3 ? '#ffe14a' : '#ffffff');
     this.drawSkills(look);
     this.drawSockets(look);
     this.drawSheet(look);
@@ -316,7 +332,7 @@ export class SkillScreen extends PixelScreen {
 
   drawSockets(look) {
     const slots = this.supports.of(this.skill.id);
-    this.layout.sockets.forEach((box, i) => {
+    this.layout.sockets.slice(0, this.supports.size).forEach((box, i) => {
       const gem = slots[i] && getSupport(slots[i]);
       const tone = gem ? TONES[gem.rarity] : '#a89a88';
       const open = this.picking === i;

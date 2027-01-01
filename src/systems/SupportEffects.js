@@ -257,6 +257,12 @@ export class SupportEffects {
     totem.view.destroy();
   }
 
+  // Some com tudo que está na tela
+  clear() {
+    for (const { view } of [...this.totems, ...this.phantasms, ...this.sparks, ...this.winds, ...(this.mirage ? [this.mirage] : [])]) view.destroy();
+    this.totems = []; this.phantasms = []; this.sparks = []; this.winds = []; this.mirage = null; this.queue = [];
+  }
+
   // ---- A cada quadro ----
 
   update(delta) {

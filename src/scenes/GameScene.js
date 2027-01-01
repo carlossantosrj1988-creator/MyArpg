@@ -24,6 +24,8 @@ import { CurrencySystem } from '../systems/CurrencySystem.js';
 import { DropGenerator } from '../systems/DropGenerator.js';
 import { GroundItemSystem } from '../systems/GroundItemSystem.js';
 import { SupportSystem } from '../systems/SupportSystem.js';
+import { TwinSystem } from '../systems/TwinSystem.js';
+import { TwinFighter } from '../systems/TwinFighter.js';
 import { SupportEffects } from '../systems/SupportEffects.js';
 import { SupportArt } from '../ui/SupportArt.js';
 import { AttackSystem } from '../systems/AttackSystem.js';
@@ -80,6 +82,9 @@ export class GameScene extends Phaser.Scene {
     this.equipment = new EquipmentSystem({ inventory: this.inventory, stats: this.player.stats });
     this.currency = new CurrencySystem(this);
     this.supports = new SupportSystem({ currency: this.currency });
+    this.twin = new TwinSystem(this);
+    this.fighter = null;
+    this.walls = walls;
     this.dropGenerator = new DropGenerator(this);
     this.dropMultiplier = 50; // teste: na regra real o comum quase não solta
     this.ground = new GroundItemSystem(this, this.player, walls, (drop) => this.collect(drop));
@@ -151,6 +156,9 @@ export class GameScene extends Phaser.Scene {
       treePanel.load(this.slot.hero.tree, this.slot.hero.ascendancy);
       restoreResources(this, this.slot.hero);
     }
+    this.twin.refresh();
+    this.twin.rest();
+    this.callTwin();
     this.loaded = true;
     this.saveNow();
     this.entry = JSON.parse(JSON.stringify(captureHero(this, treePanel.tree))); // como entrou na fase
@@ -195,6 +203,7 @@ export class GameScene extends Phaser.Scene {
     this.regeneration.update(delta);
     this.potions.update(delta);
     if (!this.mobility.isStunned) this.skillSystem.update(delta); // caído não ataca
+    this.fighter?.update(delta, this.skillSystem.enabled);
     this.supportEffects.update(delta);
     this.combatSystem.update(delta);
     this.ground.update(delta);
@@ -244,9 +253,18 @@ export class GameScene extends Phaser.Scene {
     if (!result.levelsGained) return;
     this.player.stats.setLevel(result.level);
     this.equipment.refresh();
+    this.twin.refresh();
     this.mobility.setLevel(result.level);
     showLevelUp(this, this.player);
     this.events.emit('level-up', result.level);
+  }
+
+  // Irmãos de Combate: a duplicata entra, ou sai se a passiva foi tirada
+  callTwin() {
+    const here = this.fighter?.active;
+    const wanted = this.twin.enabled && !this.twin.dead;
+    if (wanted && !here) this.fighter = new TwinFighter(this, this.twin, { walls: this.walls, onDeath: () => this.saveNow() });
+    if (!wanted && here) { this.fighter.remove(); this.fighter = null; }
   }
 
   // Enquanto a fase não tem fim, dá para sair quando quiser (teste)

@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 
 globalThis.Phaser = {
-  GameObjects: { Arc: class { constructor(scene, x, y) { this.x = x; this.y = y; this.active = true; } setDepth() { return this; } destroy() { this.active = false; } } },
+  GameObjects: { Container: class {}, Arc: class { constructor(scene, x, y) { this.x = x; this.y = y; this.active = true; } setDepth() { return this; } destroy() { this.active = false; } } },
   Events: { EventEmitter: class { emit() {} on() {} } },
   Math: { Clamp: (v, a, b) => Math.min(Math.max(v, a), b) }
 };
@@ -109,4 +109,77 @@ test('Projéteis Colisores: o chão solta o alvo antigo, e o Ricochete trava nel
   // Parede conta como chão, e o tiro não fica preso nela
   const wall = shoot({ names, gems: ['chain'], spots: [[40, 80]], walls: [{ left: 120, right: 160, top: -100, bottom: 100, x: 120, y: -100, width: 40, height: 200 }] });
   assert.deepEqual([wall.taken, wall.left], [[1], 0]);
+});
+
+const { TwinSystem } = await import('../src/systems/TwinSystem.js');
+const { chooseMove } = await import('../src/systems/TwinFighter.js').catch(() => ({}));
+const { CurrencySystem } = await import('../src/systems/CurrencySystem.js');
+const { SupportSystem } = await import('../src/systems/SupportSystem.js');
+const { Ascendancy } = await import('../src/systems/Ascendancy.js');
+
+function pair(...extra) {
+  const game = hero();
+  const ascendancy = new Ascendancy();
+  ascendancy.take('comb-4'); ascendancy.take('comb-1');
+  game.stats.setLevel(21);
+  game.stats.setModifiers('passive-tree', [...ascendancy.getModifiers(), ...extra]);
+  game.stats.setModifiers('equipment', [{ stat: 'life', kind: 'flat', value: 500 }]);
+  const currency = new CurrencySystem({});
+  const supports = new SupportSystem({ currency });
+  supports.load({ skill: 'double', levels: { double: 4 } });
+  const twin = new TwinSystem({ player: { stats: game.stats }, inventory: game.inventory, currency, supports });
+  twin.load(null); twin.refresh(); twin.rest();
+  return { ...game, currency, supports, twin };
+}
+
+test('Irmãos de Combate: metade da base e das passivas, sem os itens e sem o outro ponto', () => {
+  const plain = new PlayerStats(); plain.setLevel(21);
+  const { twin } = pair({ stat: 'life', kind: 'increased', value: 20 }, { stat: 'morePhysical', kind: 'flat', value: 30 });
+  assert.equal(twin.enabled, true);
+  const sameBase = (stat) => plain.values[stat] / 2;
+  assert.equal(twin.stats.values.strength, sameBase('strength'));
+  assert.ok(Math.abs(twin.stats.values.life - plain.values.life / 2 * 1.1) <= 2, `${twin.stats.values.life} ${plain.values.life}`);
+  assert.equal(twin.stats.sum('morePhysical'), 15);
+  assert.equal(twin.stats.sum('armamentFit'), 0);
+});
+
+test('Irmãos de Combate: veste os seus itens pela metade e usa a habilidade escolhida com 1 suporte', () => {
+  const { twin, inventory, currency, supports } = pair();
+  const sword = make('sword');
+  sword.affixes = [{ id: 'x', kind: 'suffix', stat: 'strength', tier: 1, values: [10] }];
+  inventory.add(sword);
+  const before = twin.stats.values.strength;
+  assert.ok(twin.equipment.equip(sword, 'hand1').ok);
+  assert.equal(twin.stats.values.strength, before + 5);
+  const [attack] = twin.attacks.getAttacks();
+  assert.deepEqual([attack.skill.id, attack.skillLevel], ['double', 4]);
+  near(attack.damage.physical[1], 5 / 2 * 1.279);
+  currency.add({ kind: 'support', id: 'splash' });
+  assert.ok(twin.supports.equip('splash', 0, 'double').ok);
+  assert.equal(twin.supports.slots.length, 1);
+  assert.equal(supports.slots.length, 2);
+  // Salva e volta igual; caída, só com Continue
+  twin.dead = true;
+  const copy = pair().twin;
+  copy.load(JSON.parse(JSON.stringify(twin.save())));
+  assert.deepEqual([copy.dead, copy.supports.slots, copy.equipment.slots.hand1.baseId], [true, ['splash'], sword.baseId]);
+  assert.equal(twin.revive(), false);
+  currency.add({ kind: 'currency', id: 'continue' });
+  assert.ok(twin.revive() && !twin.dead);
+  const back = [];
+  twin.strip((item) => back.push(item));
+  assert.deepEqual([back.length, currency.get({ kind: 'support', id: 'splash' })], [1, 1]);
+});
+
+test('Irmãos de Combate: de perto vai para cima, de longe recua, e os dois voltam se você se afasta', () => {
+  const player = { x: 0, y: 0 };
+  const enemies = [{ x: 150, y: 0 }];
+  const melee = chooseMove({ twin: { x: 40, y: 0 }, player, enemies, ranged: false, range: 62 });
+  assert.ok(melee.move.x > 0.9);
+  const ranged = chooseMove({ twin: { x: 40, y: 0 }, player, enemies, ranged: true, range: 340 });
+  assert.ok(ranged.move.x < 0);
+  for (const far of [false, true]) {
+    const back = chooseMove({ twin: { x: 400, y: 0 }, player, enemies: [{ x: 420, y: 0 }], ranged: far, range: 62 });
+    assert.ok(back.returning && back.move.x < 0);
+  }
 });

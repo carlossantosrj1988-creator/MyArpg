@@ -17,7 +17,8 @@ const percent = (value) => 1 + value / 100;
 // Com duas armas, os golpes alternam entre as mãos.
 export class AttackSystem {
   // supports: SupportSystem. Sem ele, o ataque sai puro
-  constructor({ stats, equipment, supports = null }) {
+  constructor({ stats, equipment, supports = null, share = 1 }) {
+    this.share = share; // quanto do dano da arma vale: metade na duplicata
     this.supports = supports;
     this.getTrauma = () => 0; // pilhas de Trauma, contadas em SupportEffects
     this.stats = stats;
@@ -152,12 +153,12 @@ export class AttackSystem {
       const level = levels + (spell ? sum('fireSpellLevel') : 0);
       const more = this.stats.product(...this.getMoreStats(type, mode, spell), ...this.getMoreStats(target, mode, spell)) * fullLife;
       const range = [0, 1].map((i) =>
-        ((own[type]?.[i] ?? 0) + added(type, i) + (type === 'physical' ? blood : 0)) * scale *
+        ((own[type]?.[i] ?? 0) * this.share + added(type, i) + (type === 'physical' ? blood : 0)) * scale *
         percent(increased) * percent(level * MORE_PER_SKILL_LEVEL) * more * (spell ? 1 : this.stats.product(i ? 'moreAttackMaximum' : 'moreAttackMinimum')));
       if (range[0] > range[1]) range[0] = range[1];
       if (range[1] > 0) damage[target] = range.map((value, i) => value + (damage[target]?.[i] ?? 0));
       for (const i of [0, 1]) {
-        steps.base += (own[type]?.[i] ?? 0) / 2;
+        steps.base += (own[type]?.[i] ?? 0) * this.share / 2;
         steps.flat += added(type, i) / 2;
       }
     }
@@ -177,7 +178,7 @@ export class AttackSystem {
       doubleChance: spell ? sum('spellDoubleDamageChance') : 0,
       projectiles: mode === 'melee' ? 1 : 1 + Math.floor(sum('additionalProjectiles')), // meio projétil, da arma de apoio, só vale com outra metade
       pierce: Math.floor(sum('pierce')),
-      repeats: mode === 'melee' ? sum('meleeRepeat') : spell ? sum('spellRepeat') : 0,
+      repeats: Math.floor(mode === 'melee' ? sum('meleeRepeat') : spell ? sum('spellRepeat') : 0),
       moreClose: base?.item === 'sword' ? sum('swordClose') : 0,
       cull: sum('cull'),
       moreAgainstLowLife: mode === 'melee' ? sum('moreAgainstLowLife') : 0,

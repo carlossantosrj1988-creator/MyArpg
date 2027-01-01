@@ -9,6 +9,7 @@ const RANK_HOLD = 1200; // um raro não perde a mira para o comum do lado logo e
 export class EnemySystem {
   constructor(scene, player, walls, animationSystem, movementSystem, onKill) {
     this.level = 1;
+    this.allies = new Set(); // quem mais eles atacam, além do personagem
     this.onKill = onKill; this.scene = scene; this.player = player; this.walls = walls;
     this.animationSystem = animationSystem; this.movementSystem = movementSystem;
     this.group = scene.physics.add.group();
@@ -68,7 +69,12 @@ export class EnemySystem {
   }
   update(delta) {
     const enemies = this.group.getChildren();
-    for (const enemy of enemies) enemy.updateAI(this.player, delta, PLAYER.radius, this.movementSystem, enemies);
+    for (const enemy of enemies) enemy.updateAI(this.getTarget(enemy), delta, PLAYER.radius, this.movementSystem, enemies);
+  }
+  // O mais perto: o personagem ou a duplicata
+  getTarget(enemy) {
+    const far = (one) => Math.hypot(one.x - enemy.x, one.y - enemy.y);
+    return [...this.allies].reduce((best, ally) => far(ally) < far(best) ? ally : best, this.player);
   }
   findNearest(x, y, range) {
     let nearest = null, best = range;

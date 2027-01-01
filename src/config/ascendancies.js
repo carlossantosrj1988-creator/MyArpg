@@ -23,9 +23,9 @@ export const ASCENDANCIES = {
       { id: 'comb-3', x: -0.56, y: 0.56, art: 'eye', effect: 'reticle', color: '#ffc83c', name: 'PROJÉTEIS COLISORES', ready: true,
         text: 'PROJÉTEIS SEM ALVO BATEM NO CHÃO NO FIM DO ALCANCE, EM VEZ DE SUMIR. 50% MENOS VELOCIDADE DE PROJÉTIL.',
         modifiers: [flat('terrainCollision', 1), flat('moreProjectileSpeed', -50)] },
-      { id: 'comb-4', x: 0.69, y: 0.36, art: 'quake', effect: 'pulse', color: '#b07aff', name: 'IRMÃOS DE COMBATE', ready: false,
-        text: 'CRIA UMA DUPLICATA SUA COM METADE DE TUDO QUE VOCÊ TEM. VOCÊ A EQUIPA E ESCOLHE A HABILIDADE DELA.',
-        modifiers: [] }
+      { id: 'comb-4', x: 0.69, y: 0.36, art: 'quake', effect: 'pulse', color: '#b07aff', name: 'IRMÃOS DE COMBATE', ready: true,
+        text: 'CRIA UMA DUPLICATA SUA COM METADE DE TUDO QUE VOCÊ TEM. VOCÊ A EQUIPA E ESCOLHE A HABILIDADE DELA, COM 1 SUPORTE. SE MORRER, CUSTA 1 CONTINUE.',
+        modifiers: [flat('comrade', 1)] }
     ]
   }
 };

@@ -106,6 +106,11 @@ Nomes **[DECIDIDO]** pelo Carlos: **Ataque Duplo**, **Ataque Elemental** e **Tir
      - **Não recebe** o efeito do **outro ponto** de ascendência.
      - **[DECIDIDO]** O jeito dela depende da habilidade: **corpo a corpo** é **na loucura**, vai para cima; **à distância** é **mais defensivo**, mantém distância e recua. **Sempre seguindo** o jogador. No Ataque Elemental, quem decide é a arma dela.
      - **[TESTE]** Anda, ataca e usa a movimentação sozinha, e os monstros também a atacam. A base dela (Vida, Mana, atributos) é metade da sua **sem contar os seus itens**; por cima entram os dela pela metade.
+     - **Feito (0.34):** luta, veste e escolhe sozinha. Na base, a tela de itens tem o botão VER IRMÃO e a de habilidades o botão IRMÃO.
+     - **[TESTE]** leitura do Claude: a base dela (vida, mana, atributos) é metade da sua **sem os seus itens**; os itens dela entram pela metade, e o requisito deles também é metade. Ela usa uma habilidade que você já liberou, no seu nível.
+     - **[TESTE]** de perto ela caça inimigos a até 260 px de você; de longe fica atrás de você e recua se alguém chega a 130 px. Passou de 300 px de você, ela volta. Usa a mesma movimentação que você escolheu, menos a Corrida.
+     - **[TESTE]** os monstros atacam quem estiver mais perto, você ou ela. Só dá para reviver na base. Sem a passiva, o que ela vestia vai para o baú.
+     - **[PENDENTE]** auras dela (as auras ainda não existem).
 - **[DECIDIDO]** **Velocidade de projétil muda o alcance**, como no PoE 1: mais rápido vai mais longe, mais devagar cai antes. **Feito (0.33)** para todos os projéteis: 340 px na velocidade normal.
 - As 4 do Combatente estão definidas; falta o Carlos dizer que terminou para aplicar e refazer as imagens.
 - **[PENDENTE]** Como se ganham os 2 pontos. Hoje já vêm livres. Remover custa 1 Desfazer.

@@ -47,6 +47,7 @@ export class ItemsPanel {
   // stash: só na base. Sem ele (dentro da fase), dá para olhar e jogar fora, e mais nada.
   constructor(scene, game, onClose, { stash = null } = {}) {
     this.game = game;
+    this.main = game;
     this.stash = stash;
     this.mode = stash ? 'equip' : 'stage';
     this.inventory = game.inventory;
@@ -61,7 +62,7 @@ export class ItemsPanel {
     this.root.className = 'items-panel';
     this.root.hidden = true;
     this.root.innerHTML = `
-      <header><h2>ITENS</h2><p></p><button type="button" class="st-close" data-do="close" aria-label="Fechar">✕</button></header>
+      <header><h2>ITENS</h2><p></p><button type="button" class="it-who" data-do="who" hidden></button><button type="button" class="st-close" data-do="close" aria-label="Fechar">✕</button></header>
       <section class="it-side it-bag"><div class="it-tabs"><button type="button" data-do="tab" data-slot="items">MOCHILA <b></b></button><button type="button" data-do="tab" data-slot="currency">MOEDAS</button><button type="button" data-do="tab" data-slot="supports">SUPORTES</button></div><div class="it-scroll"></div></section>
       <section class="it-stage"></section>
       <section class="it-side it-gear"><h3></h3><div class="it-scroll"></div></section>`;
@@ -69,6 +70,7 @@ export class ItemsPanel {
     this.title = find('header h2');
     this.sideTitle = find('.it-gear h3');
     this.note = find('header p');
+    this.who = find('.it-who');
     this.count = find('.it-tabs b');
     this.tabs = [...this.root.querySelectorAll('.it-tabs button')];
     this.tab = 'items';
@@ -94,6 +96,8 @@ export class ItemsPanel {
     this.confirming = false;
     this.message = '';
     if (action === 'close') return this.hide();
+    if (action === 'who') this.look(!this.game.twin?.getView || this.game === this.main);
+    if (action === 'revive' && !this.game.twin.revive()) this.message = 'Você não tem um Continue.';
     if (action === 'bag') this.select(this.inventory.items[index]);
     if (action === 'gear') this.select(this.equipment.slots[slot]);
     if (action === 'stash') this.select(this.stash.items[index]);
@@ -122,6 +126,15 @@ export class ItemsPanel {
     }
     if (action === 'give') this.give(Number(index));
     this.render();
+  }
+
+  // Você ou o irmão (ascendência Irmãos de Combate): troca quem a tela mostra e veste
+  look(atTwin) {
+    const { twin } = this.main;
+    twin?.refresh();
+    this.game = atTwin && twin?.enabled ? { ...this.main.twin.getView(), enemySystem: this.main.enemySystem } : this.main;
+    this.equipment = this.game.equipment;
+    this.select(null);
   }
 
   // Tocar de novo no mesmo item fecha a descrição.
@@ -253,9 +266,11 @@ export class ItemsPanel {
     const show = (value) => formatNumber(Math.round(value * 10) / 10);
     const numbers = [['VIDA', show(stats.life.maxHp)], ['DANO/S', show(this.game.attacks.getDps())],
       ['DEFESA', `${show(stats.values.effectiveDefense)}%`], ['EVASÃO', `${show(stats.values.effectiveEvasion)}%`]];
-    return `<div class="it-hero">${heroArt(shape('hand1'), shape('hand2'))}<p>NÍVEL <b>${stats.level}</b></p>
+    const down = this.game !== this.main && this.game.twin.dead;
+    return `<div class="it-hero ${this.game === this.main ? '' : 'twin'}">${heroArt(shape('hand1'), shape('hand2'))}<p>NÍVEL <b>${stats.level}</b></p>
         <dl>${numbers.map(([name, value]) => `<div><dt>${name}</dt><dd>${value}</dd></div>`).join('')}</dl></div>
-      ${this.stash ? '' : `<div class="it-actions test"><small>TESTE</small>
+      ${down ? `<div class="it-actions"><small>CAÍDO</small>${this.stash ? '<button type="button" class="main" data-do="revive">REVIVER: 1 CONTINUE</button>' : '<small>Só dá para reviver na base</small>'}</div>` : ''}
+      ${this.stash || this.game !== this.main ? '' : `<div class="it-actions test"><small>TESTE</small>
         <button type="button" data-do="drops">Drop x${this.game.dropMultiplier}</button>
         <button type="button" data-do="give" data-index="5">+5 de tudo</button>
         <small class="row">CHAMAR INIMIGO</small>
@@ -331,7 +346,9 @@ export class ItemsPanel {
     for (const tab of this.tabs) tab.classList.toggle('on', tab.dataset.slot === this.tab);
     this.bag.classList.toggle('coins', this.tab !== 'items');
     this.bag.innerHTML = this.tab === 'currency' ? this.buildCurrency() : this.tab === 'supports' ? this.buildSupports() : this.buildBag();
-    this.title.textContent = TITLES[this.mode];
+    this.title.textContent = this.game === this.main ? TITLES[this.mode] : 'IRMÃO';
+    this.who.hidden = !this.main.twin?.enabled || this.mode === 'chest' || this.mode === 'craft';
+    this.who.textContent = this.game === this.main ? 'VER IRMÃO' : 'VER VOCÊ';
     this.sideTitle.textContent = this.mode === 'chest' ? `BAÚ  ${this.stash.items.length}` : 'EQUIPADO';
     this.gear.innerHTML = this.mode === 'chest' ? this.buildStash() : this.buildGear();
     const scrolled = [this.stage.querySelector('.it-coins')?.scrollLeft ?? 0, this.stage.querySelector('.it-card')?.scrollTop ?? 0];
@@ -356,6 +373,7 @@ export class ItemsPanel {
     this.crafting = null;
     this.message = '';
     this.confirming = false;
+    this.look(false);
     this.equipment.refresh();
     this.render();
   }

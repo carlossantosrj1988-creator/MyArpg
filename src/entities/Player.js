@@ -4,12 +4,13 @@ import { PlayerStats } from './PlayerStats.js';
 const STEP = Math.PI / 4; // 45 graus = 8 direções
 
 export class Player extends Phaser.GameObjects.Container {
-  constructor(scene, x, y) {
+  constructor(scene, x, y, { stats = new PlayerStats(), color = COLORS.player } = {}) {
     super(scene, x, y);
-    this.stats = new PlayerStats();
+    this.stats = stats;
+    this.color = color;
     this.facing = 0; // ângulo para onde está virado
 
-    this.shape = scene.add.circle(0, 0, PLAYER.radius, COLORS.player);
+    this.shape = scene.add.circle(0, 0, PLAYER.radius, color);
     this.pointer = scene.add.circle(PLAYER.radius, 0, 6, COLORS.facing);
     this.add([this.shape, this.pointer]);
 
@@ -23,7 +24,7 @@ export class Player extends Phaser.GameObjects.Container {
 
   // Vermelho no momento do golpe e piscando enquanto está invulnerável
   showDamage(remaining, total) {
-    this.shape.setFillStyle(remaining > total - 150 ? 0xff4d4d : COLORS.player);
+    this.shape.setFillStyle(remaining > total - 150 ? 0xff4d4d : this.color);
     this.setAlpha(Math.floor(remaining / 100) % 2 ? 0.35 : 1);
   }
 

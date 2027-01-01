@@ -9,9 +9,10 @@ export const SIDEARM_SHARE = 0.5;
 
 // Quem veste o quê, e o que isso dá ao personagem.
 export class EquipmentSystem {
-  // context: { inventory, stats }
+  // context: { inventory, stats, share }. share: quanto dos itens vale, e quanto do requisito é pedido (a duplicata usa metade)
   constructor(context = null) {
     this.context = context;
+    this.share = context?.share ?? 1;
     this.enabled = context !== null;
     this.slots = Object.fromEntries(EQUIPMENT_SLOTS.map(({ id }) => [id, null]));
     this.active = new Set(); // vestidos cujo requisito está cumprido
@@ -54,7 +55,7 @@ export class EquipmentSystem {
   getRequirements(item) {
     const { category, requirements } = getItemBase(item);
     const more = category === 'weapon' ? 1 + this.context.stats.sum('weaponRequirementMore') / 100 : 1;
-    return Object.fromEntries(Object.entries(requirements).map(([attribute, value]) => [attribute, Math.ceil(value * more)]));
+    return Object.fromEntries(Object.entries(requirements).map(([attribute, value]) => [attribute, Math.ceil(value * more * this.share)]));
   }
 
   // Espaços em que o item cabe, sem olhar requisito.
@@ -126,7 +127,7 @@ export class EquipmentSystem {
         if (this.getMissing(item, attributes).length) continue;
         waiting.delete(item);
         this.active.add(item);
-        const part = item === this.slots.hand2 && this.fitsSidearm(this.slots.hand1, item) ? SIDEARM_SHARE : 1;
+        const part = this.share * (item === this.slots.hand2 && this.fitsSidearm(this.slots.hand1, item) ? SIDEARM_SHARE : 1);
         modifiers.push(...getItemModifiers(item).map((modifier) => part === 1 ? modifier : { ...modifier, value: modifier.value * part }));
         changed = true;
       }
