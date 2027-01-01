@@ -115,7 +115,7 @@ Números de nível 1.
 | 31 | Returning Projectiles | Projétil | O projétil volta para você e acerta de novo na volta, com 70% menos dano. | **Suporte**, volta com **60% menos dano** (buff do Carlos; era 70%). Descrição: *O projétil volta para você, atravessando todos no caminho. Na volta, dá 60% menos dano* |
 | 32 | Slower Projectiles | Projétil | Projéteis 20% mais lentos e com 10% mais dano. | **Passiva**, sem mudar número. Descrição: *Projéteis voam 20% mais devagar e dão 10% mais dano* |
 | 33 | Swift Affliction | Duração | 25% mais dano com o tempo, durando 25% menos. | **Futuro** (Carlos): rever quando o dano com o tempo existir. Palpite do Claude era passiva |
-| 34 | Vicious Projectiles | Projétil, Ataque, Físico, Caos | 30% mais dano físico de projétil, com 10% menos velocidade de ataque. | |
+| 34 | Vicious Projectiles | Projétil, Ataque, Físico, Caos | 30% mais dano físico de projétil, com 10% menos velocidade de ataque. | **Passiva**, com **25%** (nerf do Carlos; era 30%). Descrição: *Ataques de projétil dão 25% mais dano físico, e o veneno e o sangramento deles são 25% mais fortes. Você ataca 10% mais devagar* |
 | 35 | Vile Toxins | nenhuma | Veneno 10% mais forte, e cada veneno no alvo faz o golpe dar 5% mais dano, até 5. | |
 | 36 | Voidstorm | Excepcional, Ataque, Área, Duração, Arco | Tiros que caem do céu também criam uma tempestade do vazio. | |
 | 37 | Volley | Projétil | Mais 2 projéteis saindo lado a lado, com 12% menos dano. | **Descartada**: fica só a Multiple Projectiles (Carlos) |
