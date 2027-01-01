@@ -43,6 +43,7 @@ const CONQUEST = 1.9; // s da conquista de uma ascendência
 const WINDOW = { line: '#4a5cae', side: '#2c3878', a: '#0c1030', b: '#0a0d28' };
 const WHITE = [255, 255, 255];
 const DARK = [9, 11, 30];
+const FOUND = [255, 226, 110]; // brilho da busca
 const rgb = new Map();
 const sizeOf = (node) => node.radius ?? TYPES[node.tipo].radius;
 const getRgb = (color) => rgb.get(color) ?? rgb.set(color, toRgb(color)).get(color);
@@ -151,7 +152,6 @@ export class PassiveTreePanel extends PixelPen {
   }
 
   closeSearch() {
-    clearTimeout(this.searchTimer);
     this.input.blur();
     this.input.value = '';
     this.input.hidden = true;
@@ -159,22 +159,9 @@ export class PassiveTreePanel extends PixelPen {
   }
 
   runSearch() {
-    clearTimeout(this.searchTimer);
     this.open(null);
     const ready = this.input.value.trim().length > 1;
     this.found = ready ? this.search(this.input.value) : null;
-    if (this.found?.size) this.searchTimer = setTimeout(() => this.showFound(), 450);
-  }
-
-  // Leva o céu até caber tudo que foi achado
-  showFound() {
-    const nodes = [...this.tree.data.nos, ...this.ascended].filter(({ id }) => this.found?.has(id));
-    if (!nodes.length) return;
-    const [xs, ys] = [nodes.map(({ x }) => x), nodes.map(({ y }) => y)];
-    const [left, right, top, bottom] = [Math.min(...xs), Math.max(...xs), Math.min(...ys), Math.max(...ys)];
-    const zoom = Math.min(0.8, this.size.width / (right - left + 220), this.area().height / (bottom - top + 220));
-    this.velocity = { x: 0, y: 0 };
-    this.centerOn((left + right) / 2, (top + bottom) / 2, Math.max(this.minZoom, zoom));
   }
 
   // ---- Toque ----
@@ -565,40 +552,25 @@ export class PassiveTreePanel extends PixelPen {
     this.drawInterface(t);
   }
 
-  // Busca: o céu inteiro se apaga, e só o que foi achado volta, aceso
+  // Busca, como no PoE 1: o céu fica como está, e o que foi achado ganha um brilho que pulsa e um anel que abre e fecha
   drawFound(place, scale, t) {
     const { raster, found } = this;
-    raster.dim(0.2);
-    for (const figure of this.constellations) if (figure.ids.every((id) => found.has(id))) this.drawFigure(figure, place, scale, t, 0.9); // achada pelo nome
-    if (this.focus) this.drawPath(place, t);
-    const beat = 0.5 + 0.5 * Math.sin(t * 4);
-    for (const node of this.tree.data.nos) {
+    const beat = 0.5 + 0.5 * Math.sin(t * 5);
+    for (const figure of this.constellations) if (figure.ids.every((id) => found.has(id))) this.drawFigure(figure, place, scale, t); // achada pelo nome: o desenho também clareia
+    for (const node of [...this.tree.data.nos, ...this.ascended]) {
       if (!found.has(node.id)) continue;
-      const spot = place(node.x, node.y);
-      if (node.tipo === 'keystone') {
-        drawPlanet(raster, KEYSTONE.get(node.id), spot, scale, this.sky.near, t, true, this.tree.active.get(node.id));
-        raster.ring(...spot, Math.round(node.radius * scale) + 4 + Math.round(beat * 2), WHITE, 0.9);
-        continue;
-      }
-      const [x, y] = spot;
-      const size = Math.max(node.tipo === 'maior' ? 2 : 1, Math.round(TYPES[node.tipo].radius * scale));
-      const color = getRgb(this.starColor(node));
-      raster.glow(x, y, Math.round(size * 2.2) + 2, color, 0.8 + beat * 0.3);
-      raster.star(x, y, Math.round(size * 1.7) + 1, color, 1);
-      raster.disc(x, y, Math.max(node.tipo === 'maior' ? 1 : 0, Math.round(size * 0.45)), WHITE);
-      if (node.tipo === 'maior') raster.ring(x, y, size + 3 + Math.round(beat * 2), WHITE, 0.8);
-    }
-    if (scale >= 0.1) for (const node of this.ascended) {
-      if (!found.has(node.id)) continue;
-      const spot = place(node.x, node.y);
-      const radius = Math.max(4, Math.round(TYPES.ascendencia.radius * scale));
-      drawMedallion(raster, spot, radius, node, { live: true, open: false, t });
-      raster.ring(...spot, radius + 3 + Math.round(beat * 2), WHITE, 0.9);
+      const [x, y] = place(node.x, node.y);
+      const size = Math.max(1, Math.round(sizeOf(node) * scale)); // de longe, o brilho tem um tamanho mínimo
+      const far = size + 3 + Math.round(beat * Math.max(2, size * 0.35));
+      if (x < -far * 2 || y < -far * 2 || x > raster.width + far * 2 || y > raster.height + far * 2) continue;
+      raster.glow(x, y, far + 3, FOUND, 0.45 + beat * 0.55);
+      raster.ring(x, y, far, FOUND, 1);
+      raster.ring(x, y, far - 1, WHITE, 0.35 + beat * 0.4);
     }
   }
 
   // Apagada é quase um fantasma; cada estrela acesa clareia, e completa ela brilha inteira
-  drawFigure(figure, place, scale, t, forced = 0) {
+  drawFigure(figure, place, scale, t) {
     const { raster } = this;
     const chosen = this.focus && this.homes.get(this.focus.id) === figure;
     const breath = 0.85 + 0.15 * Math.sin(t * 1.3 + figure.x);
@@ -607,7 +579,7 @@ export class PassiveTreePanel extends PixelPen {
       const zone = figure.zones?.[element] ?? figure; // no Titã, cada elemento acende por conta própria
       const part = zone.lit / zone.ids.length;
       const color = getRgb(own ?? figure.color);
-      const light = Math.min(0.95, 0.34 + part * 0.4 + (part === 1 ? 0.2 : 0) + (chosen ? 0.15 : 0) + forced * 0.5) * breath;
+      const light = Math.min(0.95, 0.34 + part * 0.4 + (part === 1 ? 0.2 : 0) + (chosen ? 0.15 : 0)) * breath;
       const path = points.map(([x, y]) => [x * scale + place(0, 0)[0], y * scale + place(0, 0)[1]]);
       if (filled && scale > 0.08) raster.fill(path, color, light * 0.28);
       // Um brilho corre pelo contorno
@@ -639,7 +611,6 @@ export class PassiveTreePanel extends PixelPen {
     }
     if (!seen) return;
     const side = (radius * 2 + 1) * pixel;
-    best.element.style.filter = this.found ? 'brightness(.22)' : '';
     Object.assign(best.element.style, { width: `${side}px`, height: `${side}px`, transform: `translate(${(x - radius) * pixel}px, ${(y - radius) * pixel}px)` });
     if (best.element.complete && best.element.naturalWidth) raster.open(x, y, radius);
     else raster.band(x, y, 0, radius, DARK);

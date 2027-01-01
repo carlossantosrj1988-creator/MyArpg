@@ -59,12 +59,6 @@ export class Raster {
     this.scan(cx, cy, Math.ceil(outer), (at, far) => { if (far >= inner * inner && far < outer * outer) this.words[at] = paint; });
   }
 
-  // Escurece tudo, menos o que é transparente
-  dim(keep) {
-    const { bytes } = this;
-    for (let at = 0; at < bytes.length; at += 4) { bytes[at] *= keep; bytes[at + 1] *= keep; bytes[at + 2] *= keep; }
-  }
-
   darken(cx, cy, radius, keep) {
     for (let y = -radius; y <= radius; y++) for (let x = -radius; x <= radius; x++) {
       const [px, py] = [cx + x, cy + y];
