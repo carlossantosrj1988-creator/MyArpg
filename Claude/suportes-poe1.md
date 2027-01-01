@@ -149,7 +149,7 @@ Números de nível 1.
 | 17 | Energy Leech | nenhuma | Rouba 1,5% do dano como Escudo. 15% mais dano com o Escudo cheio. | **Descartada** |
 | 18 | Enlighten | Excepcional | Diminui o custo de Mana da habilidade. No nível 1 ainda não faz nada. | **Descartada** |
 | 19 | Faster Casting | Magia | 20% de velocidade de conjuração. | **Passiva**, com **25%** (aceito pelo Carlos, igual à Faster Attacks). Descrição: *25% de velocidade de conjuração* |
-| 20 | Feeding Frenzy | Invocação, Duração | As criaturas ficam agressivas, e quando acertam dão um bônus de dano e velocidade a todas. | |
+| 20 | Feeding Frenzy | Invocação, Duração | As criaturas ficam agressivas, e quando acertam dão um bônus de dano e velocidade a todas. | **Suporte**, sem mudar número. Descrição: *As criaturas caçam inimigos sozinhas. Ao acertar, 25% de chance de todas entrarem em frenesi por 4 segundos, batendo mais forte e mais rápido*. **[PENDENTE]** quanto o frenesi dá |
 | 21 | Fresh Meat | Crítico, Invocação | Criatura recém-invocada tem muito mais crítico por uns segundos. | |
 | 22 | Frigid Bond | Gelo, Vínculo, Duração | O vínculo com um aliado congela quem estiver na linha entre vocês. | |
 | 23 | Frostmage | Excepcional, Gelo, Arcano, Magia | A magia ganha gelo igual a 22% da sua Mana reservada, e custa mais. | |
