@@ -62,3 +62,4 @@ DES fechado.
 - **CAVALO** [DECIDIDO]: tronco (2) com 4% de Vida máxima aumentada em cada; lado FÔLEGO (2) com 3% de efeito das poções em cada; lado CAVALARIA (2) com +1% de bloqueio em cada. Teto do bloqueio: 50%, já é assim no jogo.
 - **GARRA** [DECIDIDO]: 10% de dano de ataque aumentado em cada uma das 3.
 - **FOICE** [DECIDIDO]: 10% de dano de ataque aumentado em cada uma das 4. A **média Ceifar cai de 10% para 5%** da vida: nerf do Carlos, forte demais.
+- **LANÇA** [DECIDIDO]: 4% de Vida máxima aumentada em cada uma das 3.
