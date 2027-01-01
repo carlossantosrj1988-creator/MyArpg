@@ -83,4 +83,6 @@ O Carlos está explicando por partes (2027-01-01). **Nada no jogo até ele dizer
 - **[PENDENTE]** Arma de duas mãos com a de apoio (Ajuste de Armamento). Sugestão do Claude: a de apoio fica na cintura ou nas costas, porque só a primária ataca.
 - **[PENDENTE]** Como a imagem se comporta em relação ao cenário: ele vai explicar.
 - **[DECIDIDO]** Estilo **aprovado** pelo Carlos. Amostra mostrada ao Carlos (2027-01-01), fora do jogo: 15 moedas, 20 tiers de pedra e 6 livros, em pixel de 32 × 32 feito por código (`tools/arte-icones`). Ordem: moedas, pedras e livros no jogo; depois os 216 itens.
-- **Feito (0.45 e 0.46):** 15 moedas, 80 pedras (20 tiers × 4 tipos, com plaquinha do tipo), 30 livros e os **216 itens**, todos com desenho próprio, na mochila, no baú, no equipado e no cartão. Roupas: 30 temas × 4 peças (`src/ui/icons/armour.js`). **[PENDENTE]** a arma na mão do personagem e a imagem no chão da arena.
+- **Feito (0.45 e 0.46):** 15 moedas, 80 pedras (20 tiers × 4 tipos, com plaquinha do tipo), 30 livros e os **216 itens**, todos com desenho próprio, na mochila, no baú, no equipado e no cartão. Roupas: 30 temas × 4 peças (`src/ui/icons/armour.js`). **[PENDENTE]** a arma na mão do personagem.
+- **[DECIDIDO]** No **chão** o drop continua como está (losango e nome), sem o desenho do item.
+- **[DECIDIDO]** **Tela de equipar:** sai o boneco genérico do meio e entra a **imagem do personagem**. Ali só muda **o que ele tem na mão**, para mostrar como ele fica usando aquele item. Ainda não fazer: o Carlos tem mais coisas para essa tela.
