@@ -226,7 +226,7 @@ Números de nível 1.
 | 7 | Combustion | Fogo | 25% de chance de queimar, 10% mais dano de fogo, e quem queima perde 10% de resistência a fogo. | **Futuro** (Carlos): rever com os efeitos dos elementos, quando queimar existir |
 | 8 | Cruelty | Duração | 15% mais dano no golpe, e o golpe deixa o seu dano com o tempo mais forte por 4 s. | **Futuro** (Carlos): rever quando o dano com o tempo existir |
 | 9 | Divine Blessing | Aura, Duração, Bênção | A aura não reserva nada e fica ligada só por um tempo, gastando Mana. | **Descartada**: aura não tem encaixe de suporte (Carlos) |
-| 10 | Divine Sentinel | Excepcional, Área, Invocação | As sentinelas invocadas vêm com uma aura sorteada. | |
+| 10 | Divine Sentinel | Excepcional, Área, Invocação | As sentinelas invocadas vêm com uma aura sorteada. | **Descartada** |
 | 11 | Elemental Army | Invocação | Criaturas têm 19% de resistência elemental, dão 10% mais dano elemental e enfraquecem a resistência de quem acertam. | |
 | 12 | Elemental Damage with Attacks | Ataque | Ataques dão 20% mais dano elemental. | |
 | 13 | Excommunicate | Raio, Fogo, Físico, Corpo a corpo, Ataque, Duração | Ataques corpo a corpo ganham 8% do físico como raio e 7% como fogo. | |
