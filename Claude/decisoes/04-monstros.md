@@ -90,6 +90,14 @@ O sorteio é como um baralho: a quantidade de cada tipo é certa, e só o lugar 
 - **[PENDENTE]** Quais ataques, em quais chefes, como o jogador reconhece um deles e se o Bloqueio ainda segura. Decidir ao criar cada chefe.
 - No código, entra como uma marca no golpe, lida em `DefenseSystem.receiveHit`. Ainda não existe.
 
+## Raio de visão (atributo da IA)
+
+- **[DECIDIDO]** Existe o atributo **raio de visão**: a área em que a IA percebe um inimigo. Vale para os **monstros** e também para as **nossas criaturas**.
+- **[DECIDIDO]** Os suportes de comportamento das criaturas mexem nele: **Guarda-costas** (Meat Shield) diminui, e elas ficam perto de você; **Frenesi da Matilha** (Feeding Frenzy) aumenta, e elas rodam tudo caçando.
+- **[PENDENTE]** Depois de ver você, o monstro persegue até morrer ou desiste? Sugestão do Claude: até morrer.
+- **[PENDENTE]** Sugestões do Claude, sem resposta: levou dano, acorda na hora; quem acorda chama os colados nele; no modo de ondas todos continuam vindo direto; o Irmão de Combate também acorda monstros; a visão das criaturas conta a partir do jogador. Falta o número de cada um.
+- No código: ainda não existe. Hoje todo monstro nasce perseguindo (`Enemy.updateAI`).
+
 ## Ideias de monstros e modificadores
 
 **[TESTE]** Ideias do Claude, ainda sem resposta do Carlos. Os monstros seriam a segurança do lugar assaltado:
