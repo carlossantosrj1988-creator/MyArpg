@@ -10,7 +10,7 @@
 - **[DECIDIDO]** Ao escolher o personagem, o **jogador dá um nome** a ele. **Não fazer ainda:** o Carlos avisa quando.
 - **[DECIDIDO]** O primeiro personagem é o **Errante** (visual e pintura continuam), mas a classe dele passa a ser **Combatente**. As 5 habilidades serão refeitas pelo Carlos; as de baixo eram só para preencher.
 - **[DECIDIDO]** O **limitador principal da build são as habilidades** do personagem. A árvore é livre, mas as habilidades puxam para um trajeto de gameplay. O jogo não deve ser 100% livre como o PoE 1. Fugir do trajeto só com uma loucura, usando coisas que o Carlos pode dar no futuro (item, Keystone, suporte).
-- **[DECIDIDO]** As habilidades do Combatente são de **alvo único**, tanto **corpo a corpo** quanto **projétil**. O que junta as 5 é o alvo único, e não a arma.
+- **[DECIDIDO]** As habilidades do Combatente são de **alvo único**, tanto **corpo a corpo** quanto **projétil**. O que junta as 5 é o alvo único, e não a arma. **Todas** começam com alvo único; acertar mais gente vem depois, com suporte, árvore ou item. Exemplo do Carlos: a Heavy Strike do PoE.
 - **[DECIDIDO]** O Combatente é o personagem da **quantidade de ataques**: rápido nos dois lados. No **Strike** ele bate **um pouco mais forte**; na **arma de fogo** ele bate **mais rápido**.
 - **[DECIDIDO]** As habilidades de **projétil** do Combatente são tiros **retos**, como o tiro básico que já está no jogo: **pouco dano por tiro, mas muito rápidos**. O jeito Strike fica para as de corpo a corpo.
 - **[PENDENTE]** Arma, habilidades e ascendência do Combatente. Em criação com o Carlos desde 01/01/2027: nada vai para o jogo até ele dizer que terminou.
