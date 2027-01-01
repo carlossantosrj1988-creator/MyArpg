@@ -125,7 +125,7 @@ Fontes: exiledbench.com/map-regex e poewiki. Números de lá; os nossos tiers se
 
 46 a 55 (2027-01-01): **entram** Imparáveis, Golpe curto, Guarda baixa e Mancar. **Desligado até as auras existirem:** Aura fraca. Chefe gigante, Chefe possuído, Mais raros, Atiradores e Mais mágicos o Carlos não citou: ficam fora.
 
-### Tiers dos que vieram do PoE 1 (proposta do Claude, [TESTE], esperando o Carlos)
+### Tiers dos que vieram do PoE 1 (números [TESTE], aceitos pelo Carlos; tiers dos únicos [DECIDIDO] por ele)
 
 | Mod | T5 | T4 | T3 | T2 | T1 |
 |---|---|---|---|---|---|
@@ -134,6 +134,8 @@ Fontes: exiledbench.com/map-regex e poewiki. Números de lá; os nossos tiers se
 | Golpe curto: área menor | 15–16% | 17–18% | 19–20% | 21–22% | 23–25% |
 | Guarda baixa: bloqueio menor | 10–15% | 16–20% | 21–25% | 26–30% | 31–40% |
 | Mancar: chance de ficar 20% mais lento por 3 s | 10–13% | 14–17% | 18–21% | 22–25% | 26–30% |
-| Imparáveis | — | — | único | — | — |
-| Dois chefes, Sem regeneração, Sangue seco | — | — | — | — | único |
+| Imparáveis, Dois chefes | — | — | único | — | — |
+| Sem regeneração, Sangue seco | — | — | — | único | — |
+
+- **[DECIDIDO]** Todos os mods podem cair juntos na mesma pedra, sem trava. Motivo do Carlos: uma build que não depende de regeneração, como a de lacaios, nem sente esses.
 
