@@ -5,4 +5,4 @@ Valor **por pequena**. Sem número dito por ele: o do PoE 1, como [TESTE].
 
 ## INT
 
-- **CHAVE** [DECIDIDO]: caminho do ABREVIAR: 10% de duração **reduzida** em cada. Caminho do PROLONGAR: 10% de duração **aumentada** em cada. (Duração ainda não existe no jogo.)
+- **CHAVE** [DECIDIDO]: as 2 pequenas do tronco (g308 e g309) **saem**, porque os lados são opostos. Ela se divide logo na entrada: ABREVIAR com 2 pequenas de **10% de duração de habilidade reduzida**, PROLONGAR com 2 de **10% de duração de habilidade aumentada**. Reduzida e aumentada somam entre si; o mais/menos da média multiplica. (Duração ainda não existe no jogo; mudar o desenho ao aplicar.)
