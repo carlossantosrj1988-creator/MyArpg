@@ -57,3 +57,4 @@ DES fechado.
 ## FOR + DES
 
 - **LEÃO** [DECIDIDO]: 10% de dano de ataque aumentado em cada uma das 5.
+- **FALCÃO** [DECIDIDO]: tronco (2) e um caminho (2) com 10% de dano de ataque aumentado em cada; o outro caminho (2) com 6% de velocidade de ataque em cada.
