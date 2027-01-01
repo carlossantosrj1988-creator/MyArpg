@@ -81,10 +81,10 @@ Fontes: a lista oficial da GGG (fórum do PoE, "What's Next for Archnemesis Modi
 | [x] | 45 | **Executor** | +15% de dano a cada 10% de Vida que falta em você |
 | [x] | 46 | **Vampiro** | o dano que causa volta como Vida |
 | [x] | 47 | **Sentinela** | 50% de bloqueio |
-| [ ] | 48 | **Opressor** | perto dele, você causa 30% menos, sofre 30% mais e anda 20% mais devagar |
-| [ ] | 49 | **Camaleão** | troca de elemento a cada 4 s; só o elemento da vez machuca de verdade |
-| [ ] | 50 | **Repetidor** | repete a habilidade 2 vezes e depois fica parado 1,5 s |
-| [ ] | 51 | **Clones** | cria cópias que duram 5 s e não dão item |
+| [x] | 48 | **Opressor** | perto dele, você causa 30% menos, sofre 30% mais e anda 20% mais devagar |
+| [x] | 49 | **Camaleão** | troca de elemento a cada 4 s; só o elemento da vez machuca de verdade |
+| [x] | 50 | **Repetidor** | repete a habilidade 2 vezes e depois fica parado 1,5 s |
+| [x] | 51 | **Clones** | cria cópias que duram 5 s e não dão item |
 | [ ] | 52 | **Último suspiro** | ao morrer, um fantasma imortal dele luta por 5 s |
 | [ ] | 53 | **Condutor de almas** | ao morrer, revive até 30 monstros em volta |
 | [ ] | 54 | **União** (só mágico) | cada morte no bando deixa os outros maiores e com +40% de Vida |
@@ -158,3 +158,8 @@ Deixei de fora o que já temos com outro nome, as maldições, atordoar, os esta
 - **47. Sentinela**: entra, **30%** de bloqueio.
 - (O Carlos só mexeu no Berserker; nos outros três ficaram os números sugeridos.)
 - **Cuidado apontado pelo Carlos:** certas combinações podem deixar o raro imortal. Conferir as combinações no fim da lista e testar no jogo.
+- **48. Opressor**: entra. Perto dele, o jogador causa **15%** menos dano e sofre **15%** mais, sem lentidão.
+- **49. Camaleão**: entra **igual ao PoE 1** (**[DECIDIDO]**). A cada 4 s muda de elemento: sofre **50% mais** do elemento da vez e **90% menos** dos outros. Vale **só entre os elementos** (fogo, gelo e raio); entendimento do Claude: físico e caos passam normal.
+- **50. Repetidor**: entra. Repete a habilidade mais 2 vezes bem rápido e depois trava por 1,5 s.
+- **51. Clones**: entra. **2 cópias** de 5 s, com metade do dano, sem XP nem item.
+- (O Carlos só comentou o Camaleão; nos outros ficaram os números sugeridos.)
