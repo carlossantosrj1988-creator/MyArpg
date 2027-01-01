@@ -6,7 +6,7 @@ Resumo de `suportes-poe1.md`, depois de o Carlos ver as 224. Se mudar lá, mudar
 
 **For**
 
-- **Added Fire Damage**: Ataques corpo a corpo ganham 15% do dano como dano de fogo extra
+- **Added Fire Damage**: Você ganha 15% do dano como dano de fogo extra
 - **Behead**: Ataques corpo a corpo dão 25% mais dano em inimigos com pouca Vida. Ao matar um monstro raro, você rouba um modificador dele por 20 segundos
 - **Bloodthirst**: Com pouca Vida, seus ataques ganham dano físico igual a 2% da sua Vida máxima
 - **Brutality**: 20% mais dano físico. Você não causa dano elemental nem de caos
@@ -25,7 +25,7 @@ Resumo de `suportes-poe1.md`, depois de o Carlos ver as 224. Se mudar lá, mudar
 
 **Dex**
 
-- **Added Cold Damage**: Projéteis ganham 15% do dano como dano de gelo extra
+- **Added Cold Damage**: Você ganha 15% do dano como dano de gelo extra
 - **Chance to Poison**: Seus golpes têm 40% de chance de envenenar e ganham um pouco de dano de caos
 - **Cold Penetration**: Seus golpes ignoram 15% da resistência a gelo dos inimigos
 - **Culling Strike**: Inimigos que ficarem com menos de 10% da Vida após seu golpe morrem na hora
@@ -40,7 +40,7 @@ Resumo de `suportes-poe1.md`, depois de o Carlos ver as 224. Se mudar lá, mudar
 
 **Int**
 
-- **Added Lightning Damage**: Magias ganham 15% do dano como dano de raio extra
+- **Added Lightning Damage**: Você ganha 15% do dano como dano de raio extra
 - **Arcane Surge**: Ao gastar Mana com magias, ganhe um surto por 4 segundos: 14% mais dano de magia, 20% de velocidade de conjuração e 30% de regeneração de Mana
 - **Communion**: Suas magias ganham dano físico para cada criatura permanente sua
 - **Concentrated Effect**: 25% mais dano em área. Área 30% menor

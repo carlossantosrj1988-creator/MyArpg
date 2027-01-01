@@ -25,7 +25,7 @@ export const MEDIUM_PASSIVES = {
   ESCUDO: [{ name: 'GUARDA ALTA', lines: [LIFE(8), BLOCK(6), ['+5% DE RESISTÊNCIA FÍSICA', [flat('resistPhysical', 5)]]] }],
   MARTELO: [{ name: 'MÃO PESADA', lines: [['ATAQUES CORPO A CORPO DÃO 30% MAIS DANO FÍSICO', [flat('moreMeleePhysical', 30)]], ['VOCÊ ATACA 10% MAIS DEVAGAR', [flat('moreAttackSpeed', -10)]]] }],
   MACHADO: [{ name: 'CARRASCO', lines: [['ATAQUES CORPO A CORPO DÃO 25% MAIS DANO EM INIMIGOS COM METADE DA VIDA OU MENOS', [flat('moreAgainstLowLife', 25)]], ['AO MATAR UM RARO, ROUBA UM MODIFICADOR DELE POR 20 S']] }],
-  VULCÃO: [{ name: 'LÂMINA EM BRASA', lines: [['ATAQUES CORPO A CORPO GANHAM 15% DO DANO COMO FOGO EXTRA', [flat('meleeExtraFire', 15)]]] }],
+  VULCÃO: [{ name: 'LÂMINA EM BRASA', lines: [['VOCÊ GANHA 15% DO DANO COMO FOGO EXTRA', [flat('extraFire', 15)]]] }],
   BIGORNA: [{ name: 'ESMAGADOR', lines: [['ATAQUES CORPO A CORPO EM ÁREA DÃO 35% MAIS DANO, COM ÁREA 25% MAIOR', [flat('moreMeleeArea', 35), flat('moreMeleeAreaSize', 25)]], ['VOCÊ ATACA 15% MAIS DEVAGAR', [flat('moreAttackSpeed', -15)]]] }],
   URSO: [{ name: 'BRUTO', lines: [['20% MAIS DANO FÍSICO', [flat('morePhysical', 20)]], ['VOCÊ NÃO CAUSA DANO ELEMENTAL NEM DE CAOS', [flat('noElemental', 1), flat('noChaos', 1)]]] }],
   JAVALI: [{ name: 'FÚRIA FERIDA', lines: [['COM METADE DA VIDA OU MENOS, ATAQUES GANHAM DANO FÍSICO IGUAL A 2% DA VIDA MÁXIMA', [flat('lowLifePhysical', 2)]]] }],
@@ -72,7 +72,7 @@ export const MEDIUM_PASSIVES = {
   ],
   MÁSCARA: [{ name: 'ROSTO DO VAZIO', lines: [['20% MAIS DANO DE CAOS', [flat('moreChaos', 20)]], ['VOCÊ NÃO CAUSA DANO ELEMENTAL', [flat('noElemental', 1)]]] }],
   BORBOLETA: [{ name: 'EFEITO BORBOLETA', lines: [['ATAQUES TÊM 50% MENOS DANO MÍNIMO', [flat('moreAttackMinimum', -50)]], ['ATAQUES TÊM 30% MAIS DANO MÁXIMO', [flat('moreAttackMaximum', 30)]]] }],
-  PENA: [{ name: 'PENA GELADA', lines: [['PROJÉTEIS GANHAM 15% DO DANO COMO GELO EXTRA', [flat('projectileExtraCold', 15)]]] }],
+  PENA: [{ name: 'PENA GELADA', lines: [['VOCÊ GANHA 15% DO DANO COMO GELO EXTRA', [flat('extraCold', 15)]]] }],
   POLVO: [{ name: 'TRÊS MARÉS', lines: [['IGNORA 10% DAS RESISTÊNCIAS A FOGO, GELO E RAIO']] }],
   ARANHA: [{ name: 'OITO PATAS', lines: [['8% DE VELOCIDADE DE ATAQUE', [flat('attackSpeed', 8)]], ['6% DE VELOCIDADE DE CONJURAÇÃO', [flat('castSpeed', 6)]], MOVE(5)] }],
   // INT: Escudo de Vida puro, um pouco de Vida e de Mana
@@ -120,7 +120,7 @@ const TITAN_PASSIVES = {
   'tita-gelo-9': { name: 'HIPOTERMIA', lines: [['20% MAIS DANO EM INIMIGOS RESFRIADOS'], ['20% DE CHANCE DE CONGELAR INIMIGOS RESFRIADOS']] },
   'tita-raio-3': { name: 'CORAÇÃO DE RAIO', lines: heart('RAIO', 'Lightning') },
   'tita-raio-6': { name: 'CONDUZIR', lines: [['IGNORA 15% DA RESISTÊNCIA A RAIO']] },
-  'tita-raio-9': { name: 'PALAVRA ELÉTRICA', lines: [['MAGIAS GANHAM 15% DO DANO COMO RAIO EXTRA', [flat('spellExtraLightning', 15)]]] }
+  'tita-raio-9': { name: 'PALAVRA ELÉTRICA', lines: [['VOCÊ GANHA 15% DO DANO COMO RAIO EXTRA', [flat('extraLightning', 15)]]] }
 };
 
 // Estrela média -> passiva

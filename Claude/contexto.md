@@ -336,3 +336,4 @@ Testado em navegador com toque simulado (dano, morte, três reinícios, joystick
 - 0.25 [DECIDIDO, Carlos]: os 30% a menos de Golpes em Série valem em todos os golpes, andando ou parado, como no PoE (substitui a regra da 0.24). Parado dá uns 15% a mais de dano por segundo; andando, 5% a menos.
 - 0.26: as 30 suportes no jogo, com peso, 2 espaços e aba SUPORTES. 19 funcionam. `SupportSystem` (espaços), `AttackSystem.applySupports` (parte parada), `SupportEffects` (o que acontece na luta), `SupportArt` (desenho provisório). Detalhes em `Claude/suportes-no-jogo.md`.
 - 0.27 [DECIDIDO, Carlos]: suportes só caem a partir da fase 5.
+- 0.28 [DECIDIDO, Carlos]: Lâmina em Brasa, Pena Gelada e Palavra Elétrica (15% de dano extra) viraram globais. Ele pensa nos mods como globais. Combatente em criação: 2 das 4 habilidades fechadas em `decisoes/02`, nada no jogo ainda.

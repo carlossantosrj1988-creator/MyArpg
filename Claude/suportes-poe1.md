@@ -25,7 +25,7 @@ Pedido do Carlos (0.20): ver as suportes do PoE 1 **uma por uma**, começando pe
 
 | Nº | Suporte | Tags | O que faz | Virou |
 |---|---|---|---|---|
-| 1 | Added Fire Damage | Fogo, Físico | Ganha 25% do dano físico como fogo extra. | **Passiva**, com **15% do dano** (nerf do Carlos). Descrição: *Ataques corpo a corpo ganham 15% do dano como dano de fogo extra*. Vale sobre todo o dano, não só o físico (mudança dele) |
+| 1 | Added Fire Damage | Fogo, Físico | Ganha 25% do dano físico como fogo extra. | **Passiva**, com **15% do dano** (nerf do Carlos). Descrição: *Você ganha 15% do dano como dano de fogo extra*. Vale sobre todo o dano, não só o físico (mudança dele) |
 | 2 | Ancestral Call | Corpo a corpo, Ataque, Golpe direto | O golpe acerta 2 alvos a mais ao mesmo tempo, com 19% menos dano neles. | **Suporte**, sem mudar número |
 | 3 | Arrogance | Aura | Auras 10% mais fortes, mas reservam Vida no lugar de Mana. | **Descartada** |
 | 4 | Behead | Corpo a corpo, Ataque, Golpe direto | Mais alcance e 30% mais dano em inimigo com pouca Vida. Ao matar um raro, rouba um modificador dele por 20 s. | **Passiva**, com **25%** (nerf do Carlos). Descrição: *Ataques corpo a corpo dão 25% mais dano em inimigos com pouca Vida. Ao matar um monstro raro, você rouba um modificador dele por 20 segundos*. O roubo fica (Carlos); o alcance extra saiu |
@@ -82,7 +82,7 @@ Números de nível 1.
 
 | Nº | Suporte | Tags | O que faz | Virou |
 |---|---|---|---|---|
-| 1 | Added Cold Damage | Gelo | Soma 4 a 6 de dano de gelo ao golpe. | **Passiva**, com **15% do dano** (Carlos). Descrição: *Projéteis ganham 15% do dano como dano de gelo extra*. Vale sobre todo o dano, não só o físico |
+| 1 | Added Cold Damage | Gelo | Soma 4 a 6 de dano de gelo ao golpe. | **Passiva**, com **15% do dano** (Carlos). Descrição: *Você ganha 15% do dano como dano de gelo extra*. Vale sobre todo o dano, não só o físico |
 | 2 | Advanced Traps | Armadilha | Armadilhas recarregam 50% mais rápido e são jogadas 15% mais rápido. | **Descartada**: armadilhas e minas só num futuro muito distante (Carlos) |
 | 3 | Arrow Nova | Arco, Ataque, Projétil | A flecha sobe e, onde cai, solta 4 flechas a mais em círculo, com 30% menos dano. Só arco. | **Suporte**, sem mudar número, para **pistola e rifle** **[TESTE]** (não temos arco). Descrição: *O tiro sobe, cai no alvo e solta os projéteis em círculo. Mais 4 projéteis, com 30% menos dano* |
 | 4 | Barrage Support | Arco, Ataque, Projétil | Os projéteis saem em rajada, um atrás do outro, com mais 4 e 50% menos dano. Arco e varinha. | **Suporte**, com **30% menos dano** (buff do Carlos; era 50%), para **pistola e rifle** **[TESTE]**. Descrição: *Os projéteis saem em rajada, um atrás do outro. Mais 4 projéteis, com 30% menos dano. O ataque demora 10% a mais por projétil* |
@@ -131,7 +131,7 @@ Números de nível 1.
 | Nº | Suporte | Tags | O que faz | Virou |
 |---|---|---|---|---|
 | 1 | Added Chaos Damage | Caos | Soma um valor fixo de dano de caos ao golpe. | **Futuro**, junto com a Withering Touch (aceito pelo Carlos) |
-| 2 | Added Lightning Damage | Raio | Soma um valor fixo de dano de raio ao golpe, com mínimo bem baixo e máximo alto. | **Passiva**, com **15% do dano** (aceito pelo Carlos). Descrição: *Magias ganham 15% do dano como dano de raio extra* |
+| 2 | Added Lightning Damage | Raio | Soma um valor fixo de dano de raio ao golpe, com mínimo bem baixo e máximo alto. | **Passiva**, com **15% do dano** (aceito pelo Carlos). Descrição: *Você ganha 15% do dano como dano de raio extra* |
 | 3 | Arcane Surge | Arcano, Magia, Duração | Depois de gastar um pouco de Mana, por 4 s: 14% mais dano de magia, 20% de velocidade de conjuração e 30% de regeneração de Mana. | **Passiva**, sem mudar número. Descrição: *Ao gastar Mana com magias, ganhe um surto por 4 segundos: 14% mais dano de magia, 20% de velocidade de conjuração e 30% de regeneração de Mana*. Começa a valer quando as habilidades gastarem Mana. **[PENDENTE]** quanta Mana (no PoE, 15 no nível 1) |
 | 4 | Archmage | Raio, Arcano, Magia | A magia ganha raio igual a 8% da sua Mana, e custa 5% dela a mais. | **Keystone**, guardada para o futuro (Carlos). Combina com a Bateria Arcana e a Mente Sobre o Corpo |
 | 5 | Blasphemy | Maldição, Aura | Ver a decisão ao lado. | **Descartada**: marcas e maldições fora por enquanto (Carlos) |

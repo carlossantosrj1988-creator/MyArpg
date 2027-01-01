@@ -23,7 +23,7 @@ O Carlos pediu para não esquecer nenhum atributo que já existe no jogo. Estes 
 | TORRE | MURALHA | 30% de defesa. 5% de vida máxima. +1% no máximo das resistências elementais |
 | ESCUDO | GUARDA ALTA | 8% de vida máxima. +6% de bloqueio. +5% de resistência física |
 | JAVALI | FÚRIA FERIDA | Com metade da vida ou menos, ataques ganham dano físico igual a 2% da vida máxima |
-| VULCÃO | LÂMINA EM BRASA | Ataques corpo a corpo ganham 15% do dano como fogo extra |
+| VULCÃO | LÂMINA EM BRASA | Você ganha 15% do dano como fogo extra |
 | URSO | BRUTO | 20% mais dano físico. Você não causa dano elemental nem de caos |
 
 ## FOR + DES
@@ -67,7 +67,7 @@ O Carlos pediu para não esquecer nenhum atributo que já existe no jogo. Estes 
 | MÁSCARA | ROSTO DO VAZIO | 20% mais dano de caos. Você não causa dano elemental |
 | LIBÉLULA | ASA DE VIDRO | 20% de evasão. 12% de escudo de vida. 5% de vida máxima. +10% de evasão contra área |
 | LIBÉLULA | CORPO E ALMA | 8% de vida máxima. 12% de mana máxima. 15% de regeneração de mana. +8% nas três resistências elementais |
-| PENA | PENA GELADA | Projéteis ganham 15% do dano como gelo extra |
+| PENA | PENA GELADA | Você ganha 15% do dano como gelo extra |
 | RAPOSA | GOLPE CERTEIRO | +1 de bônus de crítico: o x2 vira x3 |
 | RAPOSA | OLHO VIVO | 100% de chance de crítico: dobra a chance da arma |
 | POLVO | TRÊS MARÉS | Ignora 10% das resistências a fogo, gelo e raio *(falta ligar)* |
@@ -118,4 +118,4 @@ O Carlos pediu para não esquecer nenhum atributo que já existe no jogo. Estes 
 | TITÃ | RACHAR | Ignora 15% da resistência a gelo *(falta ligar)* |
 | TITÃ | HIPOTERMIA | 20% mais dano em inimigos resfriados *(falta ligar)*. 20% de chance de congelar inimigos resfriados *(falta ligar)* |
 | TITÃ | CONDUZIR | Ignora 15% da resistência a raio *(falta ligar)* |
-| TITÃ | PALAVRA ELÉTRICA | Magias ganham 15% do dano como raio extra |
+| TITÃ | PALAVRA ELÉTRICA | Você ganha 15% do dano como raio extra |

@@ -144,3 +144,11 @@ test('Golpes em Série só repete parado; o Eco repete sempre e prende o persona
   assert.equal(locks.length, 1);
   assert.equal(castBasicAttack(context), 0);
 });
+
+test('os 15% de dano extra são globais: valem para corpo a corpo, tiro e magia, e os três somam', () => {
+  const { stats } = setup('LÂMINA EM BRASA', 'PENA GELADA', 'PALAVRA ELÉTRICA');
+  const attacks = new AttackSystem({ stats, equipment: { slots: {}, isActive: () => false } });
+  const damage = { physical: [100, 100] };
+  attacks.addExtras(damage);
+  for (const type of ['fire', 'cold', 'lightning']) assert.ok(Math.abs(damage[type][0] - 15) < 1e-9, type);
+});
