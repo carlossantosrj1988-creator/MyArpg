@@ -124,3 +124,5 @@ O sorteio é como um baralho: a quantidade de cada tipo é certa, e só o lugar 
   - Assim o mesmo tipo de monstro serve para todas as raridades.
   - Ainda não está no jogo: lá todos usam 1% (`MONSTER_CRITICAL`, em `src/config/enemies.js`).
 - **[DECIDIDO]** **Monstro tem Defesa e Evasão em valor (flat), igual ao personagem.** Os modificadores e o tipo do monstro aumentam esse valor em %. Exemplo: +100% de Defesa dobra o valor de Defesa dele. Ainda não está no jogo. **[PENDENTE]** O valor base por nível e raridade.
+- **[DECIDIDO]** **O monstro usa literalmente os mesmos status do personagem**: Defesa, Evasão geral, as três evasões secundárias (corpo a corpo, projétil e área), as cinco resistências (com a física), Escudo, crítico e o resto, com as mesmas contas. Entendimento do Claude: os tetos também são os mesmos (Defesa e Evasão 20%, secundárias 60%, total 80%, resistências 60%), e um tipo de monstro pode nascer com teto maior, como o personagem consegue por passiva.
+  - No código: usar o mesmo cálculo do `PlayerStats` nos monstros, em vez de um separado. Os mods da pedra passam a entrar como modificadores desses status.
