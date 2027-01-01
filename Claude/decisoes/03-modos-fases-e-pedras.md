@@ -83,6 +83,7 @@
 - **[DECIDIDO]** Na oficina também dá para **craftar a pedra com as moedas**, como um item, além de combinar. Ainda não montado: o Carlos pediu para esperar.
 - **[DECIDIDO]** A tela de fases tem um **encaixe de pedra em cada modo**, e eles são **diferentes**: cada modo só aceita a pedra dele. Tocar no encaixe abre as pedras que o personagem carrega (0.52).
 - **[TESTE]** Formatos: Fase hexágono verde, Sobrevivência círculo vermelho, Chefe escudo claro, Infinito octógono azul. Só a Pedra de Fase funciona por enquanto: soma o tier ao nível e é gasta ao entrar. As outras encaixam, mas os modos ainda estão em breve.
+- **Em andamento:** mods da Pedra de Fase, um por um, a partir dos do PoE 2: ver `Claude/mods-das-pedras.md`.
 - **[PENDENTE]** Parte 2: mods das pedras e quais moedas servem nelas. Por enquanto toda pedra é Normal.
 
 ### Pedra de Fase
