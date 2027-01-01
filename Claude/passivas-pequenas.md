@@ -3,6 +3,8 @@
 Uma constelação por vez, em sentido horário, do INT até FOR + INT. **Nada no jogo até ele dizer que terminou.** Mandar sempre **uma média de cada vez**, curtinho.
 Valor **por pequena**. Sem número dito por ele: o do PoE 1, como [TESTE].
 
+**Valores padrão [DECIDIDO]:** quando ele disser só o atributo, usar o número já definido antes: conjuração 6%, Escudo 4%, Vida 4%, regeneração de Mana 10%, Mana máxima 10%, dano de magia 10%, dano elemental 10%, dano de um elemento 12%, dano em área 10 a 12%, área de efeito 5%, duração 10%.
+
 ## INT
 
 - **CHAVE** [DECIDIDO]: as 2 pequenas do tronco (g308 e g309) **saem**, porque os lados são opostos. Ela se divide logo na entrada: ABREVIAR com 2 pequenas de **10% de duração de habilidade reduzida**, PROLONGAR com 2 de **10% de duração de habilidade aumentada**. Reduzida e aumentada somam entre si; o mais/menos da média multiplica. (Duração ainda não existe no jogo; mudar o desenho ao aplicar.)
@@ -21,3 +23,4 @@ INT fechado. O Carlos quis fazer o Titã logo em seguida, antes de DES + INT (pa
 
 ## DES + INT
 
+- **LIBÉLULA** [DECIDIDO]: tronco (1) com 10% de Mana máxima aumentada; lado CORPO E ALMA (2) com 10% de regeneração de Mana aumentada em cada; lado ASA DE VIDRO (2) com 4% de Escudo de Vida aumentado em cada.
