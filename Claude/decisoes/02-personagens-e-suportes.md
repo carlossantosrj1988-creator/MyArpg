@@ -10,7 +10,7 @@
 - **[DECIDIDO]** Ao escolher o personagem, o **jogador dá um nome** a ele. **Não fazer ainda:** o Carlos avisa quando.
 - **[DECIDIDO]** O primeiro personagem é o **Errante** (visual e pintura continuam), mas a classe dele passa a ser **Combatente**. As 5 habilidades serão refeitas pelo Carlos; as de baixo eram só para preencher.
 - **[DECIDIDO]** O **limitador principal da build são as habilidades** do personagem. A árvore é livre, mas as habilidades puxam para um trajeto de gameplay. O jogo não deve ser 100% livre como o PoE 1. Fugir do trajeto só com uma loucura, usando coisas que o Carlos pode dar no futuro (item, Keystone, suporte).
-- **Ideia do Carlos:** pela pintura, o Combatente pode ter habilidades de arma a distância ou corpo a corpo. Falta decidir a divisão.
+- **[DECIDIDO]** As habilidades do Combatente são de **alvo único**, tanto **corpo a corpo** quanto **projétil**. O que junta as 5 é o alvo único, e não a arma.
 - **[PENDENTE]** Arma, habilidades e ascendência do Combatente. Em criação com o Carlos desde 01/01/2027: nada vai para o jogo até ele dizer que terminou.
 - **[TESTE]** Só para preencher a tela até lá, o **Errante**, o encapuzado da tela inicial: espada e pistola de laser, perto e longe. O Carlos pediu para ver na tela antes de decidir; nomes e habilidades são sugestão do Claude:
   1. **Corte Largo** (ataque, corpo a corpo, área): um arco que pega todo mundo em volta.
@@ -25,6 +25,8 @@
 - **[DECIDIDO]** Uma habilidade pode ter vários tipos. Bola de fogo = magia, projétil e área.
 - **[DECIDIDO]** Corpo a corpo é diferente de ataque. Bônus de ataque não vale para magia corpo a corpo.
 - Tipos citados até agora: ataque, magia, projétil, corpo a corpo e área.
+- **[DECIDIDO]** Tipo novo: **Strike** (golpe direto). Diz que a habilidade corpo a corpo acerta **um alvo só**. Um Strike **com área** ainda bate num alvo único, e é desse golpe que o efeito **ressoa** na área em volta: sem acertar alguém, não há área.
+- **[PENDENTE]** No PoE, Ancestral Call, Melee Splash e Trauma pedem Strike. Passar a pedir aqui também quando o tipo entrar no jogo.
 - O tipo vale para suportes, árvore e itens: cada bônus precisa dizer para qual tipo serve.
 
 ## Suportes
