@@ -17,7 +17,7 @@
 
 ### Habilidades do Combatente (em criação, nada no jogo ainda)
 
-1. **Golpe Duplo** (ataque, corpo a corpo, Strike): **[DECIDIDO]** dois golpes rápidos no mesmo alvo, a cada uso. É a Double Strike do PoE. **[PENDENTE]** números. Original no nível 1: cada golpe dá 144% do dano da arma, com 80% da velocidade de ataque dela, 25% de chance de sangrar, e custa 7 de Mana.
+1. **Golpe Duplo** (ataque, corpo a corpo, Strike): **[DECIDIDO]** dois golpes rápidos no mesmo alvo, a cada uso. É a Double Strike do PoE. **[DECIDIDO]** no nível 1, cada golpe dá **100%** do dano da arma (nerf do Carlos; era 144%). **[PENDENTE]** o quanto cresce até o nível 10; no PoE, do 1 ao 20, o dano multiplica por 2,85 (uns 5,7% por nível). Original no nível 1: cada golpe dá 144% do dano da arma, com 80% da velocidade de ataque dela, 25% de chance de sangrar, e custa 7 de Mana.
 2. **[PENDENTE]**
 3. **[PENDENTE]**
 4. **[PENDENTE]**
@@ -102,7 +102,7 @@ Regra antiga que continua: no nível 10 o personagem escolhe uma para sempre (ro
 - **[DECIDIDO]** As 4 habilidades já vêm liberadas no nível 1 do personagem.
 - **[DECIDIDO]** A cada 5 níveis do personagem, ganha 1 ponto de habilidade. São 20 pontos no nível 100.
 - **[DECIDIDO]** Cada habilidade vai até o nível 10.
-- Conta: levar uma habilidade do 1 ao 10 custa 9 pontos. Com 20, dá para ter duas no 10 e sobram 2. Todas no 10 custariam 45.
+- Conta: levar uma habilidade do 1 ao 10 custa 9 pontos. Com 20, dá para ter duas no 10 e sobram 2. As 4 no 10 custariam 36.
 - Existe o afixo "+ nível de habilidades corpo a corpo" na espada (`10-afixos.md`).
 - **[DECIDIDO]** Níveis dados por item **passam do 10**, como no PoE. O 10 é o máximo só com pontos (no lugar do 21 do PoE).
 - **[PENDENTE]** O que cada nível aumenta.
