@@ -6,3 +6,4 @@ Valor **por pequena**. Sem número dito por ele: o do PoE 1, como [TESTE].
 ## INT
 
 - **CHAVE** [DECIDIDO]: as 2 pequenas do tronco (g308 e g309) **saem**, porque os lados são opostos. Ela se divide logo na entrada: ABREVIAR com 2 pequenas de **10% de duração de habilidade reduzida**, PROLONGAR com 2 de **10% de duração de habilidade aumentada**. Reduzida e aumentada somam entre si; o mais/menos da média multiplica. (Duração ainda não existe no jogo; mudar o desenho ao aplicar.)
+- **AMPULHETA** [DECIDIDO]: 6% de velocidade de conjuração em cada uma das 3.
