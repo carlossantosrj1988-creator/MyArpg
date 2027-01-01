@@ -105,4 +105,6 @@ O Carlos está explicando por partes (2027-01-01). **Nada no jogo até ele dizer
 - **[DECIDIDO]** Essas animações podem ser **desligadas nas opções**. Desligadas, aparece a animação normal da habilidade com um **sinal discreto** de crítico.
 - **[DECIDIDO]** Por mais espalhafatosas que sejam, **não afetam o combate**: são só desenho.
 - **[TESTE]** (Claude) O que isso quer dizer no código: não mudam área, dano nem tempo do golpe; não param nem aceleram o jogo; não piscam nem tremem a tela inteira; ficam por baixo das marcas de perigo; e, se tiver muito crítico junto, o excesso cai para o sinal discreto, para não travar o celular.
-- **[DECIDIDO]** As animações de crítico são ligadas **ao personagem e às habilidades dele**: o gesto do personagem e o desenho da própria habilidade. **Sem** letreiro de sequência, "jackpot" ou outro enfeite solto na tela (sugestão do Claude, recusada).
+- **[DECIDIDO]** As animações de crítico são ligadas **ao personagem e às habilidades dele**. **Sem** letreiro de sequência, "jackpot" ou outro enfeite solto na tela (sugestão do Claude, recusada).
+- **[DECIDIDO]** O personagem **não faz gesto diferente** no crítico. A habilidade é a mesma, com o mesmo movimento e o mesmo número de golpes: o que muda é o **desenho dela**, que fica mais extravagante, **sem mudar muito, para não confundir o jogo**.
+  - Exemplo do Carlos: uma habilidade de dois cortes continua com os dois cortes; no crítico, o corte faz **jorrar sangue** do monstro atingido. A mesma ideia nas outras, sempre algo mais extravagante.
