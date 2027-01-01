@@ -20,11 +20,11 @@ Pedido do Carlos (2027-01-01): passar pelos do **PoE 2**, que são menos, e depo
 | [x] | 8 | **Escudo** | 25% da Vida como escudo |
 | [x] | 9 | **Contra crítico** | o seu bônus de crítico cai 80% |
 | [x] | 10 | **Regenera** | 2% da Vida por segundo |
-| [ ] | 11 | **Projéteis** | +4 |
-| [ ] | 12 | **Ricochete** (Chain) | pula +2, e 50% de chance de pular na parede |
-| [ ] | 13 | **Gigante** (área) | dobro da área |
-| [ ] | 14 | **Tiro longo** | até 60% mais dano quanto mais longe |
-| [ ] | 15 | **Quebra de Defesa** | quebra quase tudo em poucos golpes |
+| [x] | 11 | **Projéteis** | +4 |
+| [x] | 12 | **Ricochete** (Chain) | pula +2, e 50% de chance de pular na parede |
+| [x] | 13 | **Gigante** (área) | dobro da área |
+| [x] | 14 | **Tiro longo** | até 60% mais dano quanto mais longe |
+| [x] | 15 | **Quebra de Defesa** | quebra quase tudo em poucos golpes |
 | [ ] | 16 | **Veneno ou sangramento** | todo golpe aplica |
 | [ ] | 17 | **Queima, esfria ou eletriza** | todo golpe aplica |
 | [ ] | 18 | **Livre** (contra lentidão) | lentidão vale metade |
@@ -84,3 +84,9 @@ Deixei de fora da lista: precisão, atordoar e contra maldição (o jogo não te
 - **8. Escudo**: entra, **20%** da Vida também como Escudo.
 - **9. Contra crítico**: entra, tira **1** do multiplicador do crítico do jogador (x3 vira x2).
 - **10. Regenera**: entra, **2%** da Vida por segundo.
+- **11. Projéteis**: entra, **+2**. (Sugestão do Claude; o Carlos respondeu os outros quatro e não mexeu neste.)
+- **12. Ricochete** (Chain): entra, **+2** pulos, e **50% de chance de pular ao bater na parede**, como no PoE 2.
+- **13. Gigante**: entra, **o dobro da área** (+100%).
+- **14. Tiro longo**: entra, até **+30%** de dano conforme a distância.
+- **15. Quebra de Defesa**: entra, **30%** do dano físico do golpe, tirado da Defesa do jogador. Soma com o da pedra.
+- Do 11 ao 14 só saem em monstro que atira ou bate em área (sugestão do Claude, igual ao PoE 2).
