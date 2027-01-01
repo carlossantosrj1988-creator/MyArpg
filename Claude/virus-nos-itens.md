@@ -62,3 +62,6 @@ Regra: 3 ou 4 opções por item, de preferência o que nenhum afixo dá. Valores
 
 10. **Varinha [DECIDIDO]:** 12 a 18% de dano de magia; 4 a 6% de velocidade de conjuração; +1 nível das magias de um tipo (o mais raro); 3 a 5% de penetração elemental, só em magias. Tudo global: magia não tem base de arma.
 11. **Cajado [DECIDIDO]:** 24 a 36% de dano de magia; 4 a 6% de velocidade de conjuração; +1 nível das magias de um tipo (o mais raro); 6 a 10% de penetração elemental, só em magias.
+12. **Cetro [DECIDIDO]:** 12 a 18% a mais na Aura do próprio cetro (local); 10 a 15% de dano dos aliados por perto; 3 a 5% de velocidade de ataque e conjuração deles; área de presença 10 a 15% maior. Desligado até existir lacaio: +1 nível das habilidades de invocação.
+
+**Fechado em 2027-01-01.** Falta montar no jogo, junto com os mods e as moedas das pedras.
