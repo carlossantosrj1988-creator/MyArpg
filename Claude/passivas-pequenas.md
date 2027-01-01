@@ -90,4 +90,4 @@ FOR fechado.
 - **DRAGÃO** [DECIDIDO]: tronco (2) e lado FILHOTES FEROZES (3) com 10% de dano de lacaio aumentado em cada; lado BANDO VELOZ (3) com velocidade de lacaio em cada. [TESTE] 6% de ataque, conjuração e movimento. (Ele chama as criaturas de **lacaios**. Ainda não existem no jogo.)
 - **CÁLICE** [DECIDIDO]: 3% de efeito das poções em cada uma das 2.
 - **MÃO** [DECIDIDO]: 10% de dano de totem aumentado em cada uma das 3.
-- **CHAMA** [DECIDIDO]: 10% de Vida de lacaio aumentada em cada uma das 7. Os dois caminhos ficam (ele não falou deles).
+- **CHAMA** [DECIDIDO]: tronco (2) e caminho de 3 com 10% de Vida de lacaio aumentada em cada; caminho de 2 com 10% de dano de lacaio aumentado em cada.
