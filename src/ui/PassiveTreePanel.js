@@ -563,7 +563,13 @@ export class PassiveTreePanel extends PixelPen {
       const size = Math.max(1, Math.round(sizeOf(node) * scale)); // de longe, o brilho tem um tamanho mínimo
       const far = size + 3 + Math.round(beat * Math.max(2, size * 0.35));
       if (x < -far * 2 || y < -far * 2 || x > raster.width + far * 2 || y > raster.height + far * 2) continue;
-      raster.glow(x, y, far + 3, FOUND, 0.45 + beat * 0.55);
+      if (scale < 0.14) { // de longe elas quase se encostam: um anel fino e pouca luz, senão vira um borrão
+        raster.glow(x, y, 5, FOUND, 0.14 + beat * 0.16);
+        if (node.tipo === 'pequena' || node.tipo === 'atributo') raster.disc(x, y, 1, beat > 0.5 ? WHITE : FOUND);
+        else raster.ring(x, y, 3 + Math.round(beat), FOUND, 0.9);
+        continue;
+      }
+      raster.glow(x, y, far + 2, FOUND, 0.25 + beat * 0.4);
       raster.ring(x, y, far, FOUND, 1);
       raster.ring(x, y, far - 1, WHITE, 0.35 + beat * 0.4);
     }
