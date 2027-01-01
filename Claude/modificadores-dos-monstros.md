@@ -14,12 +14,12 @@ Pedido do Carlos (2027-01-01): passar pelos do **PoE 2**, que são menos, e depo
 | [x] | 2 | **Veloz** | +30% de movimento, ataque e conjuração |
 | [x] | 3 | **Certeiro** (crítico) | +300% de chance de crítico |
 | [x] | 4 | **Resistente** (Vida) | +50% de Vida |
-| [ ] | 5 | **Resistência** a um tipo | +50% a fogo, gelo, raio ou caos, e +10% no máximo nos elementais |
+| [x] | 5 | **Resistência** a um tipo | +50% a fogo, gelo, raio ou caos, e +10% no máximo nos elementais |
 | [x] | 6 | **Blindado** | +100% de armadura |
 | [x] | 7 | **Evasivo** | +100% de evasão |
-| [ ] | 8 | **Escudo** | 25% da Vida como escudo |
-| [ ] | 9 | **Contra crítico** | o seu bônus de crítico cai 80% |
-| [ ] | 10 | **Regenera** | 2% da Vida por segundo |
+| [x] | 8 | **Escudo** | 25% da Vida como escudo |
+| [x] | 9 | **Contra crítico** | o seu bônus de crítico cai 80% |
+| [x] | 10 | **Regenera** | 2% da Vida por segundo |
 | [ ] | 11 | **Projéteis** | +4 |
 | [ ] | 12 | **Ricochete** (Chain) | pula +2, e 50% de chance de pular na parede |
 | [ ] | 13 | **Gigante** (área) | dobro da área |
@@ -80,4 +80,7 @@ Deixei de fora da lista: precisão, atordoar e contra maldição (o jogo não te
 4. **Resistente**: entra, **+30%** de Vida.
 6. **Blindado**: entra, **+100% de Defesa**, em cima do valor que o monstro tem.
 7. **Evasivo**: entra, **+100% de Evasão**, em cima do valor que o monstro tem.
-- **5 (Resistência) e 8 (Escudo):** esperando os números e o teto de resistência dos monstros.
+- **5. Resistência**: entra, **+30%**. Um modificador para cada tipo: fogo, gelo, raio, caos e físico. Teto de 60%, igual ao do personagem.
+- **8. Escudo**: entra, **20%** da Vida também como Escudo.
+- **9. Contra crítico**: entra, tira **1** do multiplicador do crítico do jogador (x3 vira x2).
+- **10. Regenera**: entra, **2%** da Vida por segundo.
