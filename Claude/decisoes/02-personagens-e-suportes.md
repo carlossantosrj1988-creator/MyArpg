@@ -94,10 +94,10 @@ Nomes **[DECIDIDO]** pelo Carlos: **Ataque Duplo**, **Ataque Elemental** e **Tir
 - **[DECIDIDO]** Primeiro se criam as 4 passivas; **depois as imagens são refeitas conforme a habilidade de cada uma**. As da 0.32 o Carlos achou **sem cara de combate**: as novas precisam ter (arma, golpe, sangue, guerra), e não símbolo mágico.
 - Ascendência do **Combatente**, criada pelo Carlos (nada no jogo até ele dizer que terminou):
   1. **Ajuste de Armamento**: **[DECIDIDO]** armas de 2 mãos aceitam uma **arma de 1 mão na mão secundária**. **50% dos efeitos da arma secundária são somados à arma primária**. Só a **primária ataca**. Na mão 2 entram só **pistolas e facas**. Vale também para **arma de fogo de 2 mãos** (rifle). São 50% do **item completo**: dano base, chance de crítico, velocidade de ataque, dano crítico, implícitos e afixos. Conta do Claude no nível alto, sem afixos: sabre + pistola vai de 53,9 para 111 de DPS (2,1x), e rifle + pistola de 58 para 135 (2,3x), quase tudo pela velocidade. **[DECIDIDO]** fica tudo em 50%, velocidade inclusive: **"é pra impactar"**. Vale como medida para as outras: ascendência tem que ser muito forte. **[TESTE]** dano crítico: metade do que passa de x1 (x2 dá +0,5).
-  2. **[PENDENTE]**
+  2. **Combate Técnico**: **[DECIDIDO]** cada **hit** reduz em **1 segundo** a recarga da habilidade de movimentação.
   3. **[PENDENTE]**
   4. **[PENDENTE]**
-- **[PENDENTE]** O efeito das outras 3 do Combatente. As da 0.32 (Embalo, Fôlego de Guerra, Foco e Ressonância) só existem para o desenho e serão trocadas.
+- **[PENDENTE]** O efeito das outras 2 do Combatente. As da 0.32 (Embalo, Fôlego de Guerra, Foco e Ressonância) só existem para o desenho e serão trocadas.
 - **[PENDENTE]** Como se ganham os 2 pontos. Hoje já vêm livres. Remover custa 1 Desfazer.
 - **[DECIDIDO]** Passivas médias **menores** (0.9), a pedido do Carlos, para dar contraste com os planetas. A disposição da árvore fica como está.
 - **[DECIDIDO]** A árvore precisa ter **espaço livre** em volta das médias para essa iluminação caber.
