@@ -6,7 +6,8 @@ import { getItemName, getLocalStats, describeMod, formatNumber, RARITY_NAMES } f
 import { CHARACTER_SKILLS } from '../config/skills.js';
 import { SUPPORT_GEMS, SUPPORT_RARITIES, SUPPORT_TAGS, getSupport } from '../config/supports.js';
 import { describeDrop } from '../systems/CurrencySystem.js';
-import { itemIcon, slotIcon, heroArt, currencyIcon } from './itemArt.js';
+import { currencyIcon } from './icons/index.js';
+import { itemIcon, slotIcon, heroArt } from './itemArt.js';
 
 // Tela Itens: mochila de um lado, personagem no meio e equipamento do outro.
 // Tocar num item troca o personagem pela descrição dele.

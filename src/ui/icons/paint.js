@@ -50,13 +50,20 @@ export class Icon {
   glow(shape, color, reach, power = 1) { this.light.push({ shape, color: hex(color), reach, power }); return this; }
   dots(color, ...list) { const c = hex(color); for (const [x, y] of list) this.px.set(y * N + x, c); return this; }
   render(out, W, ox, oy, line = [8, 6, 14]) {
-    const put = (x, y, c, a = 1) => { const at = ((oy + y) * W + ox + x) * 4; for (let i = 0; i < 3; i++) out[at + i] = out[at + i] * (1 - a) + c[i] * a; out[at + 3] = 255; };
+    const put = (x, y, c, a = 255) => { const at = ((oy + y) * W + ox + x) * 4; if (out[at + 3] > a) return; out[at] = c[0]; out[at + 1] = c[1]; out[at + 2] = c[2]; out[at + 3] = a; };
     for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) {
-      for (const { shape, color, reach, power } of this.light) { const d = shape(x + 0.5, y + 0.5); if (d < reach) { let a = Math.max(0, 1 - Math.max(0, d) / reach) ** 1.6 * power; a = Math.floor(a * 5 + BAYER[(y & 3) * 4 + (x & 3)] / 16) / 5; put(x, y, color, Math.min(1, a) * 0.75); } }
       const c = this.px.get(y * N + x);
       if (c) { put(x, y, c); continue; }
-      const near = [[1, 0], [-1, 0], [0, 1], [0, -1]].some(([dx, dy]) => x + dx >= 0 && x + dx < N && this.px.has((y + dy) * N + x + dx));
-      if (near) put(x, y, line);
+      if ([[1, 0], [-1, 0], [0, 1], [0, -1]].some(([dx, dy]) => x + dx >= 0 && x + dx < N && this.px.has((y + dy) * N + x + dx))) { put(x, y, line); continue; }
+      for (const { shape, color, reach, power } of this.light) { // brilho em degraus, com pontilhado
+        const d = shape(x + 0.5, y + 0.5);
+        if (d >= reach) continue;
+        const a = Math.floor(Math.max(0, 1 - Math.max(0, d) / reach) ** 1.6 * power * 5 + BAYER[(y & 3) * 4 + (x & 3)] / 16) / 5;
+        if (a > 0) put(x, y, color, Math.round(Math.min(1, a) * 190));
+      }
     }
   }
 }
+
+export const star = (cx, cy, r, inner, n, turn = 0) => poly(...Array.from({ length: n * 2 }, (_, i) => { const a = turn + i * Math.PI / n - Math.PI / 2, f = i % 2 ? inner : r; return [cx + Math.cos(a) * f, cy + Math.sin(a) * f]; }));
+export const bolt = (x, y, s = 1) => poly([x + 3 * s, y - 9 * s], [x - 5 * s, y + 1.5 * s], [x - 0.5 * s, y + 1.5 * s], [x - 3 * s, y + 9 * s], [x + 5.5 * s, y - 2.5 * s], [x + 0.8 * s, y - 2.5 * s]);

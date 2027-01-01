@@ -349,3 +349,4 @@ Testado em navegador com toque simulado (dano, morte, três reinícios, joystick
 - 0.40: as 279 passivas pequenas (`src/config/smallPassives.js`), 244 valendo. Desenho da árvore mudado em `passiveTreeEdits.js` (`remove`, `together`). Atributos novos em AttackSystem: `attackDamage`, `gunDamage`, `elementalDamage`, `areaDamage`, `areaSize`, `totemDamage`; em PlayerStats, `moreAura`. Mapa gerado por `tools/mapa-passivas.mjs`.
 - 0.42: busca na árvore (`src/ui/tree/search.js`, `PassiveTreePanel.openSearch/runSearch/drawFound`). Passiva nova entra na busca sozinha, pela descrição.
 - **Árvore 1.0 pronta** (decretada pelo Carlos, jogo na 0.44).
+- 0.45: ícones em pixel de 32 × 32 feitos por código em `src/ui/icons` (`paint.js` o pincel, `coins.js`, `books.js`, `stones.js`, `index.js`). `tools/arte-icones/folha.mjs` monta a folha para conferir.

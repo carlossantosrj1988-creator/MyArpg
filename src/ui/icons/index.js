@@ -1,0 +1,26 @@
+import { N } from './paint.js';
+import { COINS } from './coins.js';
+import { BOOKS } from './books.js';
+import { stone } from './stones.js';
+
+// Desenhos em pixel dos itens, feitos por código. Cada um é pintado uma vez, na primeira vez que aparece.
+const urls = new Map();
+function toUrl(key, make) {
+  if (!urls.has(key)) {
+    const canvas = document.createElement('canvas');
+    canvas.width = canvas.height = N;
+    const context = canvas.getContext('2d');
+    const image = context.createImageData(N, N);
+    make().render(image.data, N, 0, 0);
+    context.putImageData(image, 0, 0);
+    urls.set(key, canvas.toDataURL());
+  }
+  return urls.get(key);
+}
+const img = (key, make) => `<img class="px" src="${toUrl(key, make)}" alt="" draggable="false">`;
+
+// entry: { kind, id, tier } da bolsa
+export function currencyIcon({ kind, id, tier }) {
+  if (kind === 'stone') return img(`stone:${id}:${tier}`, () => stone(id, tier));
+  return kind === 'support' ? img(`support:${id}`, BOOKS[id]) : img(`currency:${id}`, COINS[id]);
+}
