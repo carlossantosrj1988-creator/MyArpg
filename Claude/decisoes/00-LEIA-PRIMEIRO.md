@@ -12,6 +12,8 @@ Registro da conversa entre o Carlos e o Claude em 30/12/2026.
 
 **[DECIDIDO]** Na dúvida sobre **como uma mecânica funciona**, a base é o **PoE 1**: conferir lá antes de perguntar ou inventar. O que o Carlos disser diferente vale mais. (A árvore continua inspirada no PoE 2.)
 
+**[DECIDIDO]** O **arco** do PoE equivale às nossas **armas de fogo** (pistola e rifle): o que lá tem a tag arco, aqui vale para elas.
+
 ## Partes
 
 1. `01-jogo-e-telas.md`: tema, heist, telas, base, morte e salvamento
