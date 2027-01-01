@@ -31,3 +31,4 @@ INT fechado. O Carlos quis fazer o Titã logo em seguida, antes de DES + INT (pa
 - **ARANHA** [DECIDIDO]: lado da Máscara (g316 a g319) com 6% de velocidade de ataque em cada; lado do Polvo (g279 a g282) com 6% de velocidade de conjuração em cada.
 - **RAPOSA** [DECIDIDO]: 5% de chance de crítico aumentada em cada uma das 6 (tronco e os dois lados). Aumentada, nunca na base: confirmado por ele.
 - **SERPENTE** [DECIDIDO]: tronco (3) com 10% de dano de caos aumentado em cada; um lado (2) com 10% de dano de caos aumentado em cada; o outro lado (2) com 5% de chance de envenenar em cada. (Veneno ainda não existe no jogo.)
+- **GATO** [DECIDIDO]: saem as 3 pequenas do lado do centro, perto do hexágono do personagem (g116, g117, g118): deixa de ser ponte. Ficam as 3 do lado de fora (g320 a g322, entrada m-F), com 4% de Vida máxima aumentada em cada.
