@@ -172,7 +172,7 @@ Números de nível 1.
 | 40 | Item Rarity | nenhuma | 40% de raridade nos itens de quem ela mata. | **Descartada**: raridade só nos itens |
 | 41 | Kinetic Instability | Área, Gatilho, Ataque, Duração | Matar com varinha deixa uma carga que explode depois. | **Suporte**, sem mudar número, para **ataques com varinha** (Carlos), tipo a Kinetic Blast do PoE. Descrição: *Ao matar com um ataque de varinha, deixa uma bolha de energia que explode quando um inimigo chega perto* |
 | 42 | Lightning Penetration | Raio | O golpe ignora 20% da resistência a raio. | **Passiva**, com **15%** (nerf do Carlos, igual às de fogo e gelo). Descrição: *Seus golpes ignoram 15% da resistência a raio dos inimigos* |
-| 43 | Living Lightning | Raio, Magia, Invocação, Duração, Gatilho | Acertar com raio invoca um raio vivo que ataca por conta própria. | |
+| 43 | Living Lightning | Raio, Magia, Invocação, Duração, Gatilho | Acertar com raio invoca um raio vivo que ataca por conta própria. | **Suporte**. Descrição: *Ao acertar com dano de raio, surge um raio vivo que ataca os inimigos com choques em cadeia e some. Inimigos não o atacam*. **[PENDENTE]** dano, duração e máximo na tela |
 | 44 | Meat Shield | Invocação | As criaturas ficam perto e protegem você: levam 15% menos dano e dão 20% mais em quem está perto. | |
 | 45 | Minion Damage | Invocação | Criaturas dão 25% mais dano e têm 25% menos Vida. | |
 | 46 | Minion Life | Invocação | Criaturas têm 30% mais Vida. | |
