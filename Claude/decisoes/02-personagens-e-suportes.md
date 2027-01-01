@@ -238,7 +238,7 @@ O Carlos separou para fazer depois. Falta o lugar e o número de cada uma.
   - **Teletransporte:** guarda **2 usos**.
   - **Corrida:** apanhar correndo **não derruba mais** (hoje cai por 3 s), mas **ainda interrompe a corrida** (entendimento do Claude, confirmar).
   - **[PENDENTE]** Nome, lugar e se tem algum preço.
-  - **[PENDENTE]** Hoje o personagem escolhe uma movimentação só, no nível 10, e não troca. A opção da Keystone só serve se for a mesma que ele já tem.
+  - A movimentação passa a ser **a que ele escolher na Keystone**, já melhorada, mesmo que no nível 10 tenha pegado outra (entendimento do Claude). Ao tirar a Keystone, volta a do nível 10 **[TESTE]**.
 - **Iron Grip** (PoE 1): Força aumenta o dano de **projétil**.
 - **Iron Will** (PoE 1): Força aumenta o dano de **magia**.
 - **Archmage** (PoE 1): magias ganham dano de raio igual a 8% da Mana máxima e custam 5% da Mana a mais. Combina com a **Bateria Arcana** e a **Mente Sobre o Corpo**.
