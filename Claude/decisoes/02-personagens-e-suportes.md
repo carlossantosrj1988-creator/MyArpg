@@ -224,6 +224,7 @@ O Carlos separou para fazer depois. Falta o lugar e o número de cada uma.
 
 - **Iron Grip** (PoE 1): Força aumenta o dano de **projétil**.
 - **Iron Will** (PoE 1): Força aumenta o dano de **magia**.
+- **Archmage** (PoE 1): magias ganham dano de raio igual a 8% da Mana máxima e custam 5% da Mana a mais. Combina com a **Bateria Arcana** e a **Mente Sobre o Corpo**.
 - **[PENDENTE]** No PoE a Força já dá dano corpo a corpo, e elas estendem isso. No nosso jogo ela não dá dano. Sugestão do Claude: 1% a cada 10 de Força.
 
 ## Keystones de espada
