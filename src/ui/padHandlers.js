@@ -53,9 +53,10 @@ export class PixelPad {
   cancel() { if (this.screen.padCancel) this.screen.padCancel(); else this.screen.key?.('Escape'); }
   side(step) { this.screen.padSide?.(step); }
   scroll(x, y, delta) { this.screen.padScroll?.(y, delta); }
+  get label() { return this.spot?.label ?? ''; }
   rect() {
     const { spot } = this;
-    if (!spot) return null;
+    if (!spot || spot.own) return null; // own: a própria tela mostra que ele está marcado
     const { left, top } = this.screen.canvas.getBoundingClientRect();
     const p = this.screen.pixel;
     return { left: left + spot.x * p, top: top + spot.y * p, width: spot.w * p, height: spot.h * p };

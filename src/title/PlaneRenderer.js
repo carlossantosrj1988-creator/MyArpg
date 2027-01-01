@@ -169,6 +169,7 @@ export class PlaneRenderer {
 
   resize(width, height, slant) {
     const { three } = this;
+    this.outlines?.clear();
     this.cell = { width, height, slant };
     this.cells = this.views.map((view, i) => view.hero
       ? { x: i * width, y: 0, ...this.heroCell } : { x: i * width, y: 0, width, height });
@@ -224,6 +225,42 @@ export class PlaneRenderer {
       this.palettes[i].forEach((color, n) => uniforms.colors.value[n].copy(color));
       renderer.render(this.finalScene, this.finalCamera);
     });
+  }
+
+  // Um canvas do tamanho da célula com a silhueta de um objeto do plano (view.shapes): beirada clara por dentro e escura por fora.
+  // Desenha uma vez e guarda, até a tela mudar de tamanho.
+  outline(index, name, color) {
+    const { three, renderer } = this;
+    const { width, height } = this.cells[index];
+    const key = [index, name, color, width, height].join();
+    this.outlines ??= new Map();
+    if (this.outlines.has(key)) return this.outlines.get(key);
+    const view = this.views[index];
+    const scene = new three.Scene();
+    scene.add(view.shapes[name]);
+    scene.overrideMaterial = new three.MeshBasicMaterial({ color: 0xffffff });
+    const target = new three.WebGLRenderTarget(width, height, { minFilter: three.NearestFilter, magFilter: three.NearestFilter });
+    renderer.setRenderTarget(target);
+    renderer.setScissorTest(false);
+    renderer.setClearColor(0, 0);
+    renderer.clear();
+    renderer.render(scene, view.camera);
+    const seen = new Uint8Array(width * height * 4);
+    renderer.readRenderTargetPixels(target, 0, 0, width, height, seen);
+    renderer.setRenderTarget(null);
+    target.dispose();
+    const solid = (x, y) => x >= 0 && y >= 0 && x < width && y < height && seen[((height - 1 - y) * width + x) * 4 + 3] > 127;
+    const near = (x, y, reach) => { for (let dy = -reach; dy <= reach; dy++) for (let dx = -reach; dx <= reach; dx++) if (Math.abs(dx) + Math.abs(dy) <= reach && solid(x + dx, y + dy)) return true; return false; };
+    const sheet = document.createElement('canvas');
+    Object.assign(sheet, { width, height });
+    const context = sheet.getContext('2d');
+    for (let y = 0; y < height; y++) for (let x = 0; x < width; x++) {
+      if (solid(x, y) || !near(x, y, 2)) continue;
+      context.fillStyle = near(x, y, 1) ? color : '#050507';
+      context.fillRect(x, y, 1, 1);
+    }
+    this.outlines.set(key, sheet);
+    return sheet;
   }
 
   // Copia uma célula para outro canvas. O WebGL conta de baixo para cima.

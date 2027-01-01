@@ -3,6 +3,7 @@ import { PixelScreen, OFF, inside } from './PixelScreen.js';
 import { ArcadeSound } from './arcadeSound.js';
 import { GEAR } from '../ui/icons.js';
 import { textWidth } from './pixelFont.js';
+import { padControl } from '../systems/PadControl.js';
 
 const SPOTS = [
   { id: 'portal', name: 'FASES' }, { id: 'tree', name: 'PASSIVAS' }, { id: 'forge', name: 'OFICINA' },
@@ -66,7 +67,7 @@ export class CampScreen extends PixelScreen {
   getPadSpots() {
     if (this.busy || this.chosen || (!this.camp && !this.failed)) return [];
     const { exit, options } = this.layout;
-    return [...SPOTS.map(({ id }) => ({ ...this.boxes[id], key: id, home: id === 'portal', run: () => this.choose(id) })), { ...exit, key: 'exit' }, { ...options, key: 'options' }];
+    return [...SPOTS.map(({ id }) => ({ ...this.boxes[id], key: id, home: id === 'portal', own: Boolean(this.camp), run: () => this.choose(id) })), { ...exit, key: 'exit', label: 'SAIR' }, { ...options, key: 'options', label: 'OPÇÕES' }];
   }
   padCancel() {} // sair da base é só no botão
 
@@ -97,6 +98,31 @@ export class CampScreen extends PixelScreen {
     this.sound.tap();
   }
 
+  // O objeto marcado: o que foi tocado, ou onde o controle está
+  get marked() {
+    if (this.chosen) return this.chosen;
+    if (padControl.mode !== 'pad') return null;
+    const key = this.padHandler.spot?.key;
+    return SPOTS.some(({ id }) => id === key) ? key : null;
+  }
+
+  // O contorno no formato do objeto
+  drawMark(t) {
+    const { context: c } = this;
+    const on = this.chosen ? Math.floor(t * 14) % 2 : Math.floor(t * 3) % 2;
+    c.drawImage(this.camp.outline(0, this.marked, on ? '#ffffff' : '#ffe14a'), -1, -1);
+  }
+
+  drawName() {
+    const { width } = this.layout;
+    const { x, y, w } = this.boxes[this.marked];
+    const { name } = SPOTS.find(({ id }) => id === this.marked);
+    const wide = textWidth(name) + 14;
+    const plate = { x: Math.max(3, Math.min(width - wide - 3, Math.round(x + w / 2 - wide / 2))), y: Math.max(4, Math.round(y) - 17), w: wide, h: 14 };
+    this.panel(plate, { line: '#ffe14a', side: '#8a6a18', a: '#1c1412', b: '#17100e' }, 3);
+    this.center(name, plate, '#fff0b0');
+  }
+
   draw(t) {
     if (this.busy) return; // tem painel por cima: não gasta bateria
     const { context: c, layout: { width, height, exit, options } } = this;
@@ -104,8 +130,9 @@ export class CampScreen extends PixelScreen {
     c.fillStyle = '#070a14';
     c.fillRect(0, 0, width, height);
     if (this.camp) {
-      this.camp.render(t, { active: this.chosen, bright: this.hasPoints(), call: this.hasSkillPoints() });
+      this.camp.render(t, { active: this.marked, bright: this.hasPoints(), call: this.hasSkillPoints() });
       this.camp.copy(c, 0, -1, -1);
+      if (this.marked) this.drawMark(t);
       const dark = 1 - (t - this.builtAt) / 0.7; // a cena surge do escuro
       if (dark > 0) {
         c.globalAlpha = Math.min(1, dark);
@@ -126,13 +153,8 @@ export class CampScreen extends PixelScreen {
       c.fillStyle = '#fff0b0';
       for (let row = -size; row <= size; row++) c.fillRect(Math.round(x + w / 2) - size + Math.abs(row), Math.round(y + h / 2) + row, (size - Math.abs(row)) * 2 + 1, 1);
     }
+    if (this.camp && this.marked) this.drawName();
     if (!this.chosen) return;
-    if (this.camp) {
-      const { x, y, w } = this.boxes[this.chosen];
-      const { name } = SPOTS.find(({ id }) => id === this.chosen);
-      const left = Math.max(3, Math.min(width - textWidth(name) - 3, Math.round(x + w / 2 - textWidth(name) / 2)));
-      this.text(name, left, Math.max(26, Math.round(y) - 11), '#fff0b0');
-    }
     if (t - this.chosenAt > OPENING) {
       const { chosen } = this;
       this.chosen = null;

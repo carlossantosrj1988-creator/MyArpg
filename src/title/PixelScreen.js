@@ -49,7 +49,7 @@ export class PixelScreen extends PixelPen {
   // No fim do construtor de quem herda, com tudo pronto
   open() {
     document.getElementById('game').appendChild(this.root);
-    padControl.add(this.root, this.padHandler ?? new PixelPad(this));
+    padControl.add(this.root, this.padHandler ??= new PixelPad(this));
     window.addEventListener('keydown', this.onKey);
     window.addEventListener('resize', this.onResize);
     this.resize();

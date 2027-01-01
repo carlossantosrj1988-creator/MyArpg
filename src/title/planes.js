@@ -790,8 +790,9 @@ function camp(wide) {
   const places = wide
     ? { tree: [-7.2, -2.2], rack: [-3.9, -3], portal: [0.4, -4.7], forge: [5, -2.6], post: [7.5, 1.6], chest: [-5.4, 2.6], banner: [4.3, 3.6], fire: [0.9, 1.5] }
     : { tree: [-2.9, -4.1], rack: [-2.9, 3], portal: [0, -8.3], forge: [2.5, -4], post: [3, 3], chest: [-1, 6.9], banner: [2.5, 6.7], fire: [0.9, 0.2] };
+  const groups = {};
   const at = (name) => {
-    const group = new T.Group();
+    const group = groups[name] = new T.Group();
     group.position.set(places[name][0], 0, places[name][1]);
     scene.add(group);
     return group;
@@ -895,9 +896,12 @@ function camp(wide) {
 
   const touched = new T.PointLight(0xffe0b0, 0, 6, 1); // acende o objeto tocado
   scene.add(touched);
+  shine.visible = false;
+  // Uma cópia de cada objeto, para achar o contorno dele: bake() junta os de verdade num só
+  const shapes = Object.fromEntries(Object.entries(groups).filter(([name]) => name !== 'fire').map(([name, group]) => [name, group.clone(true)]));
   const height = { portal: 4.1, tree: 4.2, forge: 3.3, rack: 2.7, chest: 1.4, post: 2.6, banner: 3.1 };
   return {
-    scene, camera, palette: NIGHT,
+    scene, camera, palette: NIGHT, shapes,
     spots: Object.fromEntries(Object.entries(height).map(([name, tall]) => [name, { x: places[name][0], z: places[name][1], tall }])),
     // active: ponto tocado. bright: há pontos de passiva para gastar
     update(t, { active = null, bright = false, call = false } = {}) {
