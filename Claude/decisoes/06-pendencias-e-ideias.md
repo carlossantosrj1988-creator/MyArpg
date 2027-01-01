@@ -50,3 +50,4 @@ Não inventar resposta para nada desta lista. Perguntar ao Carlos, uma coisa por
 - **Ideia guardada (Carlos):** **empalar** do PoE (o golpe crava um espinho com parte do dano físico, que os próximos golpes no mesmo alvo repetem; acumula) não entra na árvore, mas pode virar um **personagem específico**.
 - **[DECIDIDO]** Sem **armadilhas** (e minas, que são o mesmo sistema). Talvez num futuro muito distante, com as passivas bem longe na árvore.
 - **[DECIDIDO]** Vai ter **veneno**, pedido pela passiva do Chance to Poison: dano de caos com o tempo. **[TESTE]** Acumula sem limite, como no PoE: sangramento é de golpe forte (FOR), veneno é de golpe rápido (DES). **[PENDENTE]** Números.
+- **[DECIDIDO]** Vai ter **congelar** (e resfriar, que deixa lento), mas **não agora**. Atordoar (stun) continua fora: só o gelo para o inimigo. **[PENDENTE]** Números, e se fogo queima e raio faz receber mais dano.
