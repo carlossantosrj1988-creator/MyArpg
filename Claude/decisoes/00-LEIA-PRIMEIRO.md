@@ -32,7 +32,7 @@ Registro da conversa entre o Carlos e o Claude em 30/12/2026.
 | 50 fases | 40 fases |
 | 3 modos de jogo | 4 modos, com o Infinito |
 | Objetivo "eliminar todos os raros" | saiu |
-| 1 habilidade exclusiva por personagem | arvorezinha com 5 habilidades |
+| 1 habilidade exclusiva por personagem | arvorezinha com 4 habilidades |
 | Pedra: tier novo a cada 2 níveis | a cada 4 níveis, até o T20 |
 | Árvore inspirada no PoE 1 | árvore inspirada no PoE 2 |
 | 4 moedas | 11 moedas, com nomes próprios |
@@ -55,7 +55,7 @@ Regra: uma etapa por vez. O Claude faz, o Carlos testa no celular, e só com o o
 | 3 | Defesas no combate | Defesa, Evasão, Resistências e Escudo valendo; sai a proteção de 0,8 s |
 | 4 | Drops e mochila | itens caindo e mochila na partida |
 | 5 | Base e salvamento | baú, identificar, equipar, perder tudo ao morrer, voltar de onde parou |
-| 6 | Primeiro personagem | 5 habilidades e os primeiros suportes |
+| 6 | Primeiro personagem | 4 habilidades e os primeiros suportes |
 | 7 | Craft e pedras | as 11 moedas e a Pedra de Fase até o T20 |
 | 8 | Telas de fliperama | ficha e seleção de personagem |
 | 9 | Outros modos | Sobrevivência, Chefes e Infinito, com as pedras deles |

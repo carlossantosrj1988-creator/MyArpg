@@ -15,8 +15,8 @@ Não inventar resposta para nada desta lista. Perguntar ao Carlos, uma coisa por
 | Lista de afixos, com pesos e valores | 4 |
 | Tamanho da mochila | 4 |
 | Devolver pontos da árvore durante a partida? | 5 |
-| Primeiro personagem e suas 5 habilidades | 6 |
-| Usa as 5 habilidades juntas ou escolhe? | 6 |
+| Primeiro personagem e suas 4 habilidades | 6 |
+| Usa as 4 habilidades juntas ou escolhe? | 6 |
 | Como o personagem adquire as características | 6 |
 | Ordem dos processos dos suportes | 6 |
 | Mod da pedra de +1 modificador: monstro normal ou mágico? | 7 |

@@ -4,16 +4,24 @@
 
 - **[DECIDIDO]** Cada personagem é como uma ascendência do PoE 1 e já vem com características próprias.
 - **[PENDENTE]** Como ele adquire essas características.
-- **[DECIDIDO]** Diferente dos PoEs, as habilidades vêm do personagem: uma arvorezinha própria com **5 habilidades**.
-- **[PENDENTE]** Se usa as 5 ao mesmo tempo ou escolhe algumas.
-- **[DECIDIDO]** Os personagens quem cria é o **Carlos**: nome, jeito, arma e as 5 habilidades. O Claude só pergunta, organiza e monta.
+- **[DECIDIDO]** Diferente dos PoEs, as habilidades vêm do personagem: uma arvorezinha própria com **4 habilidades** (eram 5; o Carlos mudou em 01/01/2027).
+- **[PENDENTE]** Se usa as 4 ao mesmo tempo ou escolhe algumas.
+- **[DECIDIDO]** Os personagens quem cria é o **Carlos**: nome, jeito, arma e as 4 habilidades. O Claude só pergunta, organiza e monta.
 - **[DECIDIDO]** Ao escolher o personagem, o **jogador dá um nome** a ele. **Não fazer ainda:** o Carlos avisa quando.
-- **[DECIDIDO]** O primeiro personagem é o **Errante** (visual e pintura continuam), mas a classe dele passa a ser **Combatente**. As 5 habilidades serão refeitas pelo Carlos; as de baixo eram só para preencher.
+- **[DECIDIDO]** O primeiro personagem é o **Errante** (visual e pintura continuam), mas a classe dele passa a ser **Combatente**. As habilidades serão refeitas pelo Carlos; as de baixo eram só para preencher.
 - **[DECIDIDO]** O **limitador principal da build são as habilidades** do personagem. A árvore é livre, mas as habilidades puxam para um trajeto de gameplay. O jogo não deve ser 100% livre como o PoE 1. Fugir do trajeto só com uma loucura, usando coisas que o Carlos pode dar no futuro (item, Keystone, suporte).
-- **[DECIDIDO]** As habilidades do Combatente são de **alvo único**, tanto **corpo a corpo** quanto **projétil**. O que junta as 5 é o alvo único, e não a arma. **Todas** começam com alvo único; acertar mais gente vem depois, com suporte, árvore ou item. A Heavy Strike do PoE foi só exemplo de alvo único: o Combatente não terá.
+- **[DECIDIDO]** As habilidades do Combatente são de **alvo único**, tanto **corpo a corpo** quanto **projétil**. O que junta as 4 é o alvo único, e não a arma. **Todas** começam com alvo único; acertar mais gente vem depois, com suporte, árvore ou item. A Heavy Strike do PoE foi só exemplo de alvo único: o Combatente não terá.
 - **[DECIDIDO]** O Combatente é o personagem da **quantidade de ataques**: rápido nos dois lados. No **Strike** ele bate **um pouco mais forte**; na **arma de fogo** ele bate **mais rápido**.
 - **[DECIDIDO]** As habilidades de **projétil** do Combatente são tiros **retos**, como o tiro básico que já está no jogo: **pouco dano por tiro, mas muito rápidos**. O jeito Strike fica para as de corpo a corpo.
 - **[PENDENTE]** Arma, habilidades e ascendência do Combatente.
+
+### Habilidades do Combatente (em criação, nada no jogo ainda)
+
+1. **Golpe Duplo** (ataque, corpo a corpo, Strike): **[DECIDIDO]** dois golpes rápidos no mesmo alvo, a cada uso. É a Double Strike do PoE. **[PENDENTE]** números. Original no nível 1: cada golpe dá 144% do dano da arma, com 80% da velocidade de ataque dela, 25% de chance de sangrar, e custa 7 de Mana.
+2. **[PENDENTE]**
+3. **[PENDENTE]**
+4. **[PENDENTE]**
+
 - **[DECIDIDO]** Haverá no futuro um personagem **mais brutal**. Fica guardada para ele uma habilidade no estilo da **Heavy Strike** do PoE. Em criação com o Carlos desde 01/01/2027: nada vai para o jogo até ele dizer que terminou.
 - **[TESTE]** Só para preencher a tela até lá, o **Errante**, o encapuzado da tela inicial: espada e pistola de laser, perto e longe. O Carlos pediu para ver na tela antes de decidir; nomes e habilidades são sugestão do Claude:
   1. **Corte Largo** (ataque, corpo a corpo, área): um arco que pega todo mundo em volta.
@@ -91,7 +99,7 @@ Regra antiga que continua: no nível 10 o personagem escolhe uma para sempre (ro
 
 ## Nível das habilidades
 
-- **[DECIDIDO]** As 5 habilidades já vêm liberadas no nível 1 do personagem.
+- **[DECIDIDO]** As 4 habilidades já vêm liberadas no nível 1 do personagem.
 - **[DECIDIDO]** A cada 5 níveis do personagem, ganha 1 ponto de habilidade. São 20 pontos no nível 100.
 - **[DECIDIDO]** Cada habilidade vai até o nível 10.
 - Conta: levar uma habilidade do 1 ao 10 custa 9 pontos. Com 20, dá para ter duas no 10 e sobram 2. Todas no 10 custariam 45.
