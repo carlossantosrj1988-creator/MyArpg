@@ -252,50 +252,50 @@ Awakened: Burning Damage, Elemental Damage with Attacks, Generosity.
 
 ## 6. Dex e Int
 
-O que cada uma faz entra quando chegar a vez do grupo.
+Números de nível 1.
 
-| Nº | Suporte | Tags | Virou |
-|---|---|---|---|
-| 1 | Blastchain Mine | Mina | **Descartada**: armadilhas e minas só num futuro muito distante (Carlos) |
-| 2 | Block Chance Reduction | Duração | |
-| 3 | Bonechill | Gelo | |
-| 4 | Cast On Critical Strike | Crítico, Magia, Gatilho | **Futuro** (Carlos): a família "solta sozinha" volta junta |
-| 5 | Cast on Death | Magia, Gatilho | **Futuro** (Carlos): a família "solta sozinha" volta junta |
-| 6 | Cast on Ward Break | Excepcional, Magia, Gatilho | |
-| 7 | Cast when Stunned | Magia, Gatilho | |
-| 8 | Cast while Channelling | Canalização, Magia, Gatilho | **Futuro** (Carlos): a família "solta sozinha" volta junta |
-| 9 | Chance to Flee | nenhuma | |
-| 10 | Charged Mines | Crítico, Mina | **Descartada**: armadilhas e minas só num futuro muito distante (Carlos) |
-| 11 | Charged Traps | Crítico, Armadilha | **Descartada**: armadilhas e minas só num futuro muito distante (Carlos) |
-| 12 | Cluster Traps | Armadilha | **Descartada**: armadilhas e minas só num futuro muito distante (Carlos) |
-| 13 | Companionship | Excepcional, Invocação | |
-| 14 | Cooldown Recovery | Excepcional | |
-| 15 | Deadly Ailments | nenhuma | |
-| 16 | Decay | Caos | |
-| 17 | Devour | nenhuma | |
-| 18 | Focused Channelling | Canalização, Magia | |
-| 19 | Foulgrasp | Excepcional, Selo, Área, Magia, Raio, Gatilho | **Descartada**: sem vínculos (link) e sem selos (brand) no jogo (Carlos) |
-| 20 | Gluttony | Excepcional, Projétil, Magia, Duração | |
-| 21 | Greater Devour | Excepcional | **Descartada**: sem versões Greater (Carlos) |
-| 22 | High-Impact Mine | Mina, Área, Aura | **Descartada**: armadilhas e minas só num futuro muito distante (Carlos) |
-| 23 | Infused Channelling | Canalização | |
-| 24 | Invention | Excepcional, Armadilha, Mina | **Descartada**: armadilhas e minas só num futuro muito distante (Carlos) |
-| 25 | Locus Mine | Arco, Ataque, Projétil, Mina | **Descartada**: armadilhas e minas só num futuro muito distante (Carlos) |
-| 26 | Machinations | Excepcional, Físico, Caos | |
-| 27 | Manaforged Arrows | Arco, Gatilho | |
-| 28 | Minefield | Mina | **Descartada**: armadilhas e minas só num futuro muito distante (Carlos) |
-| 29 | Multiple Traps | Armadilha | **Descartada**: armadilhas e minas só num futuro muito distante (Carlos) |
-| 30 | Nightblade | Ataque, Crítico | |
-| 31 | Pinpoint | Projétil, Magia | |
-| 32 | Prismatic Burst | Magia, Área, Fogo, Gelo, Raio, Prismático, Gatilho | |
-| 33 | Second Wind | nenhuma | |
-| 34 | Swift Assembly | Armadilha, Mina | **Descartada**: armadilhas e minas só num futuro muito distante (Carlos) |
-| 35 | Trap | Armadilha | **Descartada**: armadilhas e minas só num futuro muito distante (Carlos) |
-| 36 | Trap and Mine Damage | Armadilha, Mina | **Descartada**: armadilhas e minas só num futuro muito distante (Carlos) |
-| 37 | Trinity | nenhuma | |
-| 38 | Unbound Ailments | nenhuma | |
-| 39 | Unholy Trinity | Excepcional, Físico, Caos, Raio | |
-| 40 | Void Manipulation | Caos | |
+| Nº | Suporte | Tags | O que faz | Virou |
+|---|---|---|---|---|
+| 1 | Blastchain Mine | Mina | Ver a decisão ao lado. | **Descartada**: armadilhas e minas só num futuro muito distante (Carlos) |
+| 2 | Block Chance Reduction | Duração | O inimigo bloqueia 10% menos. | |
+| 3 | Bonechill | Gelo | Resfriar fica 25% mais forte, e o resfriado também recebe mais dano de gelo. | |
+| 4 | Cast On Critical Strike | Crítico, Magia, Gatilho | Ver a decisão ao lado. | **Futuro** (Carlos): a família "solta sozinha" volta junta |
+| 5 | Cast on Death | Magia, Gatilho | Ver a decisão ao lado. | **Futuro** (Carlos): a família "solta sozinha" volta junta |
+| 6 | Cast on Ward Break | Excepcional, Magia, Gatilho | Quando a proteção Ward quebra, solta uma magia. | **Descartada**: não temos Ward |
+| 7 | Cast when Stunned | Magia, Gatilho | Ao ser atordoado, solta uma magia. | **Descartada**: sem atordoamento no jogo |
+| 8 | Cast while Channelling | Canalização, Magia, Gatilho | Ver a decisão ao lado. | **Futuro** (Carlos): a família "solta sozinha" volta junta |
+| 9 | Chance to Flee | nenhuma | 25% de chance de o inimigo fugir. | |
+| 10 | Charged Mines | Crítico, Mina | Ver a decisão ao lado. | **Descartada**: armadilhas e minas só num futuro muito distante (Carlos) |
+| 11 | Charged Traps | Crítico, Armadilha | Ver a decisão ao lado. | **Descartada**: armadilhas e minas só num futuro muito distante (Carlos) |
+| 12 | Cluster Traps | Armadilha | Ver a decisão ao lado. | **Descartada**: armadilhas e minas só num futuro muito distante (Carlos) |
+| 13 | Companionship | Excepcional, Invocação | Com uma criatura só, ela leva 24% menos dano e recebe 15% do seu dano no seu lugar. | |
+| 14 | Cooldown Recovery | Excepcional | 30% de velocidade de recarga. | |
+| 15 | Deadly Ailments | nenhuma | 30% mais dano de sangramento, veneno e queimadura, com 80% menos dano no golpe. | |
+| 16 | Decay | Caos | O golpe deixa dano de caos por 10 s. | |
+| 17 | Devour | nenhuma | Matar come o corpo e recupera 24 de Vida e 10 de Mana. | |
+| 18 | Focused Channelling | Canalização, Magia | Magia canalizada ganha 9% mais dano por segundo, até 60%, e fica mais cara. | |
+| 19 | Foulgrasp | Excepcional, Selo, Área, Magia, Raio, Gatilho | Ver a decisão ao lado. | **Descartada**: sem vínculos (link) e sem selos (brand) no jogo (Carlos) |
+| 20 | Gluttony | Excepcional, Projétil, Magia, Duração | A cada 10 magias de projétil, por 4 s elas soltam mais 5 projéteis em círculo. | |
+| 21 | Greater Devour | Excepcional | Ver a decisão ao lado. | **Descartada**: sem versões Greater (Carlos) |
+| 22 | High-Impact Mine | Mina, Área, Aura | Ver a decisão ao lado. | **Descartada**: armadilhas e minas só num futuro muito distante (Carlos) |
+| 23 | Infused Channelling | Canalização | Canalizando, 20% mais dano e 12% menos dano recebido. | |
+| 24 | Invention | Excepcional, Armadilha, Mina | Ver a decisão ao lado. | **Descartada**: armadilhas e minas só num futuro muito distante (Carlos) |
+| 25 | Locus Mine | Arco, Ataque, Projétil, Mina | Ver a decisão ao lado. | **Descartada**: armadilhas e minas só num futuro muito distante (Carlos) |
+| 26 | Machinations | Excepcional, Físico, Caos | Ganha 6% do dano físico como caos por Keystone que você tem, e a habilidade fica 10% mais cara por Keystone. | |
+| 27 | Manaforged Arrows | Arco, Gatilho | Gastar Mana com outros ataques de arco dispara esta habilidade sozinha, com 40% menos dano. | |
+| 28 | Minefield | Mina | Ver a decisão ao lado. | **Descartada**: armadilhas e minas só num futuro muito distante (Carlos) |
+| 29 | Multiple Traps | Armadilha | Ver a decisão ao lado. | **Descartada**: armadilhas e minas só num futuro muito distante (Carlos) |
+| 30 | Nightblade | Ataque, Crítico | Crítico com faca deixa você esquivo, o que aumenta a chance e o dano de crítico. | |
+| 31 | Pinpoint | Projétil, Magia | Mais 3 projéteis de magia. Conjurar parado troca projétil por dano. | **Descartada**: usa a Intensidade, que ficou fora com a Intensify |
+| 32 | Prismatic Burst | Magia, Área, Fogo, Gelo, Raio, Prismático, Gatilho | O ataque solta uma explosão de um elemento sorteado. | |
+| 33 | Second Wind | nenhuma | A habilidade com recarga ganha mais 1 uso guardado, mas recarrega 24% mais devagar. | |
+| 34 | Swift Assembly | Armadilha, Mina | Ver a decisão ao lado. | **Descartada**: armadilhas e minas só num futuro muito distante (Carlos) |
+| 35 | Trap | Armadilha | Ver a decisão ao lado. | **Descartada**: armadilhas e minas só num futuro muito distante (Carlos) |
+| 36 | Trap and Mine Damage | Armadilha, Mina | Ver a decisão ao lado. | **Descartada**: armadilhas e minas só num futuro muito distante (Carlos) |
+| 37 | Trinity | nenhuma | Alternar fogo, gelo e raio acumula ressonância: até 30% mais dano elemental e penetração. | |
+| 38 | Unbound Ailments | nenhuma | Efeitos duram 35% mais, e são mais fortes. | |
+| 39 | Unholy Trinity | Excepcional, Físico, Caos, Raio | Como a Trinity, com raio, físico e caos. | |
+| 40 | Void Manipulation | Caos | 20% mais dano de caos, mas não causa dano elemental. | |
 
 Awakened: Cast On Critical Strike, Cast While Channelling, Deadly Ailments, Unbound Ailments, Void Manipulation.
 
