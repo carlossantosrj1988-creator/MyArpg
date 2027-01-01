@@ -145,6 +145,7 @@ O Carlos está explicando por partes (2027-01-01). **Nada no jogo até ele dizer
   - Menus: setinha ou analógico esquerdo andam, X aciona, bolinha volta, L1 e R1 trocam a aba ou a fase, analógico direito rola. O marcado tem um contorno piscando. Na base, a bolinha não sai, para ninguém sair sem querer.
   - Árvore: setinha anda pelos nós, X abre os botões do cartão e X de novo acende, analógico direito arrasta, L2 e R2 dão zoom, triângulo vai para VER TUDO, ZERAR e BUSCAR.
   - **[DECIDIDO]** (0.64) A **ascendência é um alvo só**: marca ela inteira, X entra, a setinha anda só entre as passivas dela, e a bolinha sai dela de volta para a árvore.
+  - **[DECIDIDO]** (0.65) Na tela de itens, o **analógico direito** para os lados **gira o personagem**; para cima e para baixo, rola a lista.
   - Usando o controle, os botões de menu somem e os outros diminuem, com o sinal do botão no canto. Tocou na tela, volta tudo. Se ele desligar no meio da luta, o jogo pausa com aviso.
   - Sem teclado, o nome do personagem novo sai ERRANTE. Digitar o nome e buscar na árvore ainda pedem o toque.
   - No código: `src/systems/PadControl.js` (leitura e quem recebe), `src/ui/padHandlers.js` (como anda em cada tipo de tela), `src/config/padActions.js`. Tela em pixel nova precisa de `getPadSpots()`.

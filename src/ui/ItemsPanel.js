@@ -104,7 +104,7 @@ export class ItemsPanel {
       if (button && !button.disabled) this.press(button.dataset);
     });
     document.getElementById('game').appendChild(this.root);
-    padControl.add(this.root, new DomPad(this.root, { cancel: () => { if (this.selected) this.press({ do: 'back' }); else this.hide(); }, side: (step) => this.tabs[(this.tabs.findIndex((tab) => tab.dataset.slot === this.tab) + step + this.tabs.length) % this.tabs.length].click() }));
+    padControl.add(this.root, new DomPad(this.root, { turn: (side, delta) => this.figure.turnBy(side, delta), cancel: () => { if (this.selected) this.press({ do: 'back' }); else this.hide(); }, side: (step) => this.tabs[(this.tabs.findIndex((tab) => tab.dataset.slot === this.tab) + step + this.tabs.length) % this.tabs.length].click() }));
     scene.events.once('shutdown', () => { this.figure.stop(); this.root.remove(); });
   }
 

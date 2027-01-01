@@ -64,7 +64,7 @@ export class PixelPad {
 
 // Painéis de HTML: anda entre os botões que aparecem
 export class DomPad {
-  constructor(root, { cancel, side } = {}) { Object.assign(this, { root, onCancel: cancel, onSide: side }); }
+  constructor(root, { cancel, side, turn } = {}) { Object.assign(this, { root, onCancel: cancel, onSide: side, onTurn: turn }); }
 
   boxes() {
     return [...this.root.querySelectorAll('button:not([disabled]), select, textarea')].map((element) => {
@@ -100,7 +100,9 @@ export class DomPad {
   }
   cancel() { this.onCancel?.(); }
   side(step) { this.onSide?.(step); }
+  // Analógico direito: de lado gira o personagem, na tela que tem; para cima e para baixo rola
   scroll(x, y, delta) {
+    if (this.onTurn && Math.abs(x) > Math.abs(y)) { this.onTurn(x, delta); return; }
     const rolls = (element) => element.scrollHeight > element.clientHeight + 4 && /auto|scroll/.test(getComputedStyle(element).overflowY);
     let element = this.current()?.element ?? null;
     while (element && element !== this.root && !rolls(element)) element = element.parentElement;

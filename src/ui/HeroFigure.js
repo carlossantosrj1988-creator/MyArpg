@@ -4,6 +4,7 @@ import { getPixels } from './icons/index.js';
 const FRAME = 1000 / 12;
 const SMOOTH = 1000 / 40; // enquanto gira
 const SPIN = 0.014; // radianos por ponto arrastado
+const STICK = 0.0032; // radianos por ms, com o analógico todo de lado
 
 // O personagem de verdade, vivo, com o que ele tem na mão. Uma tela só, que o painel põe onde quiser.
 export class HeroFigure {
@@ -22,6 +23,9 @@ export class HeroFigure {
     });
     for (const type of ['pointerup', 'pointercancel']) this.canvas.addEventListener(type, () => { this.grab = null; });
   }
+
+  // Pelo analógico direito do controle: para o mesmo lado que o dedo giraria
+  turnBy(side, delta) { this.goal = this.angle -= side * STICK * delta; }
 
   // main e off: bases de item ou null. two: a principal usa as duas mãos
   hold(main, off, two, twin = false) {
