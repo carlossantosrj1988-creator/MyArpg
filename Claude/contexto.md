@@ -348,3 +348,4 @@ Testado em navegador com toque simulado (dano, morte, três reinícios, joystick
 - 0.39: ataque básico fraco (`BASIC_SHARE`, `AttackSystem.isBasic`), pontos de ascendência ganhos (`Ascendancy.points/max/grant`, salvo em `ascendancyPoints`), nome do personagem (`src/title/NameBox.js`, `slot.name`). A ficha do Combatente está pronta; o Carlos vai mexer no corpo dele depois.
 - 0.40: as 279 passivas pequenas (`src/config/smallPassives.js`), 244 valendo. Desenho da árvore mudado em `passiveTreeEdits.js` (`remove`, `together`). Atributos novos em AttackSystem: `attackDamage`, `gunDamage`, `elementalDamage`, `areaDamage`, `areaSize`, `totemDamage`; em PlayerStats, `moreAura`. Mapa gerado por `tools/mapa-passivas.mjs`.
 - 0.42: busca na árvore (`src/ui/tree/search.js`, `PassiveTreePanel.openSearch/runSearch/drawFound`). Passiva nova entra na busca sozinha, pela descrição.
+- **Árvore 1.0 pronta** (decretada pelo Carlos, jogo na 0.44).
