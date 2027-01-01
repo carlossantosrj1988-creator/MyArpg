@@ -5,7 +5,7 @@ Pedido do Carlos (0.20): ver as suportes do PoE 1 **uma por uma**, começando pe
 - Separadas pelo atributo que a gema **pede**, e não pela cor. Nome em inglês, como no jogo.
 - **Números da gema no nível 1** (pedido do Carlos: com os de nível 20 as passivas ficariam fortes demais). A descrição é um resumo do Claude, não o texto do jogo.
 - Fonte dos dados: Path of Building Community 2.69.1 (`src/Data/Gems.lua` e `src/Data/Skills/sup_*.lua`).
-- Coluna **Virou**: cada uma vai para uma de três caixas: **passiva**, **suporte** ou **descartada**. Algumas viram **Keystone** e ficam guardadas. Na ordem da lista. Nesta etapa só se separa e já se ajusta o número (nerf ou buff). **Quem fala nerf ou buff é o Carlos:** se ele não falar de número, fica o original. Constelação e divisão entre pequenas e médias ficam para depois.
+- Coluna **Virou**: cada uma vai para uma de três caixas: **passiva**, **suporte** ou **descartada**. Algumas viram **Keystone** e ficam guardadas. **Futuro** quer dizer que volta à conversa depois. Na ordem da lista. Nesta etapa só se separa e já se ajusta o número (nerf ou buff). **Quem fala nerf ou buff é o Carlos:** se ele não falar de número, fica o original. Constelação e divisão entre pequenas e médias ficam para depois.
 - As de Força são para **corpo a corpo** no nosso jogo, mesmo que no PoE sirvam para outros golpes. Não vão para o Titã.
 - Coluna **Tags**: as do PoE, traduzidas. Servem para saber em qual habilidade a **suporte** encaixa. Se virar **passiva**, a tag não manda: vale o que a descrição da passiva disser.
 - **[TESTE]** Passivas de "ganha X% do dano como extra" contam sobre o dano original do golpe. O extra de uma não alimenta a outra: com fogo e gelo, um golpe de 100 dá 100 + 15 + 15.
@@ -114,7 +114,7 @@ Números de nível 1.
 | 30 | Point Blank | Projétil, Ataque | O projétil bate mais forte de perto e mais fraco de longe. | **Descartada** |
 | 31 | Returning Projectiles | Projétil | O projétil volta para você e acerta de novo na volta, com 70% menos dano. | **Suporte**, volta com **60% menos dano** (buff do Carlos; era 70%). Descrição: *O projétil volta para você, atravessando todos no caminho. Na volta, dá 60% menos dano* |
 | 32 | Slower Projectiles | Projétil | Projéteis 20% mais lentos e com 10% mais dano. | **Passiva**, sem mudar número. Descrição: *Projéteis voam 20% mais devagar e dão 10% mais dano* |
-| 33 | Swift Affliction | Duração | 25% mais dano com o tempo, durando 25% menos. | |
+| 33 | Swift Affliction | Duração | 25% mais dano com o tempo, durando 25% menos. | **Futuro** (Carlos): rever quando o dano com o tempo existir. Palpite do Claude era passiva |
 | 34 | Vicious Projectiles | Projétil, Ataque, Físico, Caos | 30% mais dano físico de projétil, com 10% menos velocidade de ataque. | |
 | 35 | Vile Toxins | nenhuma | Veneno 10% mais forte, e cada veneno no alvo faz o golpe dar 5% mais dano, até 5. | |
 | 36 | Voidstorm | Excepcional, Ataque, Área, Duração, Arco | Tiros que caem do céu também criam uma tempestade do vazio. | |
