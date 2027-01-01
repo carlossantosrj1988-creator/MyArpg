@@ -37,12 +37,12 @@ Pedido do Carlos (2027-01-01): passar pelos do **PoE 2**, que são menos, e depo
 | [x] | 20 | **Aura de dano** | +40% de dano físico |
 | [x] | 21 | **Aura de escudo** | 30% da Vida como escudo |
 | [x] | 22 | **Aura de resistência** | +35% a fogo, gelo e raio |
-| [ ] | 23 | **Protetor** | a cada 12 s, o bando fica imune por 5 s |
-| [ ] | 24 | **Curandeiro** | a cada 8 s cura o bando e corta 60% da sua cura |
-| [ ] | 25 | **Necromante** | revive o bando morto |
-| [ ] | 26 | **Devora-almas** | cada morte perto dá 1% de velocidade e 1% menos dano, até 50 |
-| [ ] | 27 | **Covarde** | metade do dano que leva vai para o bando |
-| [ ] | 28 | **Campeão** | +50% de Vida e +25% de dano |
+| [x] | 23 | **Protetor** | a cada 12 s, o bando fica imune por 5 s |
+| [x] | 24 | **Curandeiro** | a cada 8 s cura o bando e corta 60% da sua cura |
+| [x] | 25 | **Necromante** | revive o bando morto |
+| [x] | 26 | **Devora-almas** | cada morte perto dá 1% de velocidade e 1% menos dano, até 50 |
+| [x] | 27 | **Covarde** | metade do dano que leva vai para o bando |
+| [x] | 28 | **Campeão** | +50% de Vida e +25% de dano |
 
 ## Contra você: só raro
 
@@ -95,3 +95,10 @@ Deixei de fora da lista: precisão, atordoar e contra maldição (o jogo não te
 - **Auras do raro (19 a 22)**: entram. Velocidade **+15%**, Dano **+20%** de todo dano, Escudo **15%** da Vida, Resistência **+20%** a fogo, gelo e raio.
   - **[DECIDIDO]** Diferente da herança (que é parte): quem está na aura recebe o valor **inteiro**; ela pega **qualquer monstro perto**, até de outro grupo; e **some na hora** em que o raro morre.
   - **[PENDENTE]** O tamanho da aura (no PoE 2, 5 metros) e como ela aparece na tela.
+- **23. Protetor**: entra. A cada 12 s, o bando perto fica imune por **3 s**. O próprio raro **não** fica imune.
+- **24. Curandeiro**: entra. A cada 8 s cura o bando em **15%** da Vida e corta **30%** da cura do jogador. **[PENDENTE]** Quanto tempo dura o corte.
+- **25. Necromante**: entra, **normal, sem limite de vezes** (**[DECIDIDO]** pelo Carlos). Monstro revivido **não dá XP nem item**. **[PENDENTE]** De quanto em quanto tempo revive.
+- **26. Devora-almas**: entra. Cada morte perto dá +1% de velocidade e 1% menos dano sofrido, até **20**.
+- **27. Covarde**: entra. **Metade** do dano que leva vai para o bando, enquanto tiver bando vivo.
+- **28. Campeão**: entra, **+40%** de Vida e **+20%** de dano.
+- (Nos 23, 24, 26, 27 e 28 o Carlos só comentou o Necromante; ficaram os números sugeridos.)
