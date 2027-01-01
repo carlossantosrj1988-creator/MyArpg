@@ -14,7 +14,7 @@ export function captureHero({ player, experience, inventory, equipment, currency
     backpack: inventory.items,
     equipped: equipment.slots,
     currency: [...currency.amounts],
-    supports: [...supports?.slots ?? []],
+    supports: supports?.save() ?? null,
     tree: [...tree.active],
     ascendancy: [...tree.ascendancy.active],
     mobility: mobility.selected

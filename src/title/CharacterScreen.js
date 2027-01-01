@@ -2,6 +2,8 @@ import { CHARACTERS } from '../config/characters.js';
 import { PlaneRenderer } from './PlaneRenderer.js';
 import { PixelScreen, OFF, ON, inside, wrap } from './PixelScreen.js';
 import { SkillDemo } from './skillDemo.js';
+import { SKILL_ICONS } from './skillIcons.js';
+import { CHARACTER_SKILLS } from '../config/skills.js';
 import { ArcadeSound } from './arcadeSound.js';
 import { textWidth } from './pixelFont.js';
 
@@ -9,14 +11,8 @@ const INK = '#07041a';
 const PORTRAIT = { width: 66, height: 82 };
 const CHANGE = 0.42; // troca de personagem: fecha na primeira metade, abre na segunda
 const LEAVE = 0.8;
-const REST = 3.2; // parado esse tempo, mostra a próxima habilidade sozinho
-const ICONS = {
-  slash: ['.......###..', '.........##.', '..........##', '..........##', '..........##', '.........###', '........###.', '......####..', '..######....', '####........'],
-  stray: ['............', '.#........#.', '.##......##.', '..##....##..', '...##..##.##', '....####...#', '.....##.....', '............', '.##..##..##.', '............'],
-  boomerang: ['..........##', '.........##.', '........##..', '.......##...', '......##....', '..#..##.....', '...###......', '...##.......', '..#..#......', '.#..........'],
-  meteor: ['#...#.......', '.#...#......', '..#...#.....', '#..#.####...', '.#..######..', '..#.#######.', '....#######.', '....#######.', '.....#####..', '......###...'],
-  rift: ['.....##.....', '....#..#....', '...#.##.#...', '..#.####.#..', '.#..####..#.', '.#..####..#.', '..#.####.#..', '...#.##.#...', '....#..#....', '.....##.....']
-};
+const SLOTS = 3; // caixas de habilidade
+const REST = 1.6; // parado esse tempo, mostra a próxima habilidade sozinho
 
 // Seleção de personagem: em cima quem ele é e o que faz; embaixo, ele ao vivo no plano dele.
 export class CharacterScreen extends PixelScreen {
@@ -32,7 +28,7 @@ export class CharacterScreen extends PixelScreen {
     this.open();
     this.describe();
     Promise.all([
-      PlaneRenderer.heroSheet({ poses: { walk: 8, strike: 10, throw: 10, cast: 6 }, turn: Math.PI - 1.15 }),
+      PlaneRenderer.heroSheet({ poses: { stand: 12, strike: 10, cast: 6 }, turn: Math.PI - 1.15 }),
       PlaneRenderer.heroSheet({ poses: { stand: 12 }, turn: Math.PI - 0.4, cell: PORTRAIT, close: true })
     ]).then(async ([hero, portrait]) => {
       const planes = await PlaneRenderer.scenery();
@@ -56,6 +52,7 @@ export class CharacterScreen extends PixelScreen {
   }
 
   get character() { return CHARACTERS[this.index]; }
+  get skills() { return (this.character.skills ?? []).map((id) => CHARACTER_SKILLS[id]); }
 
   arrange(width, height, wide) {
     const w = wide ? Math.min(206, Math.round(width * 0.5) - 8) : Math.min(width - 12, 230);
@@ -65,8 +62,8 @@ export class CharacterScreen extends PixelScreen {
     const face = { x, y: top + 19, w: wide ? 62 : 70, h: low ? 41 : wide ? 62 : 84 };
     const skillY = face.y + face.h + 4;
     const skillH = low ? 17 : wide ? 23 : 28;
-    const step = (w + 3) / 5;
-    const skills = Array.from({ length: 5 }, (_, i) => ({ x: Math.round(x + i * step), y: skillY, w: Math.round(step - 1), h: skillH }));
+    const step = (w + 3) / SLOTS;
+    const skills = Array.from({ length: SLOTS }, (_, i) => ({ x: Math.round(x + i * step), y: skillY, w: Math.round(step - 1), h: skillH }));
     const info = { x, y: skillY + skillH + 4, w, h: wide ? Math.min(58, height - skillY - skillH - 8) : 54 };
     const sceneX = wide ? x + w + 6 : x;
     const sceneW = wide ? Math.min(width - sceneX - 6, 230) : w;
@@ -107,13 +104,13 @@ export class CharacterScreen extends PixelScreen {
     else if (key === 'ArrowRight') this.change(1);
     else if (key === 'Enter') this.choose();
     else if (key === 'Escape') this.leave(null);
-    else if (key >= '1' && key <= '5') this.show(Number(key) - 1);
+    else if (key >= '1' && key <= String(SLOTS)) this.show(Number(key) - 1);
   }
 
   show(skill) {
-    if (!this.character.id || !this.hero || this.changing !== undefined) return;
+    if (!this.skills[skill] || !this.hero || this.changing !== undefined) return;
     this.skill = skill;
-    this.demo.use(this.character.skills[skill].id, this.time);
+    this.demo.use(this.skills[skill].id, this.time);
     this.restedAt = this.time;
     this.describe();
   }
@@ -122,8 +119,7 @@ export class CharacterScreen extends PixelScreen {
     if (this.changing !== undefined || !this.planes) return;
     this.changing = this.time;
     this.step = step;
-    this.demo.skill = null;
-    this.demo.sparks = [];
+    this.demo.stop();
     this.sound.swap();
   }
 
@@ -140,9 +136,9 @@ export class CharacterScreen extends PixelScreen {
 
   // Para leitor de tela: o canvas não tem texto de verdade
   describe() {
-    const { id, name, skills } = this.character;
+    const { character: { id, name }, skills } = this;
     this.root.setAttribute('aria-label', id
-      ? `Seleção de personagem. ${name}. Habilidade ${skills[this.skill].name}: ${skills[this.skill].text}`
+      ? `Seleção de personagem. ${name}. Habilidade ${skills[this.skill].name}: ${skills[this.skill].short}`
       : 'Seleção de personagem. Ainda não disponível.');
   }
 
@@ -166,7 +162,7 @@ export class CharacterScreen extends PixelScreen {
       if (p >= 1) { this.changing = undefined; this.restedAt = t; open = 1; slide = 0; }
     }
     const { character } = this;
-    if (character.id && this.hero && this.changing === undefined && !this.demo.busy && t - this.restedAt > REST) this.show((this.skill + 1) % 5);
+    if (character.id && this.hero && this.changing === undefined && !this.demo.busy && t - this.restedAt > REST) this.show((this.skill + 1) % this.skills.length);
     if (this.demo.busy) this.restedAt = t;
     this.demo.update(t, delta);
 
@@ -228,16 +224,12 @@ export class CharacterScreen extends PixelScreen {
   big(value, middle, y, color, size) { this.text(value, Math.round(middle - textWidth(value) * size / 2), Math.round(y), color, size); }
 
   drawSkills(look) {
-    const { context: c, character } = this;
+    const { character } = this;
     this.layout.skills.forEach((box, i) => {
       const on = character.id && i === this.skill;
       this.panel(box, on ? { ...ON, a: '#3a2c74', b: '#322566' } : look, 4);
       if (!character.id) return this.center('?', box, '#5a5290');
-      const icon = ICONS[character.skills[i].id];
-      const x = box.x + Math.round((box.w - 12) / 2);
-      const y = box.y + Math.round((box.h - icon.length) / 2);
-      c.fillStyle = on ? '#ffffff' : character.color;
-      icon.forEach((line, row) => [...line].forEach((key, column) => { if (key === '#') c.fillRect(x + column, y + row, 1, 1); }));
+      if (this.skills[i]) this.bitmap(SKILL_ICONS[this.skills[i].id], box, on ? '#ffffff' : character.color);
     });
   }
 
@@ -245,9 +237,12 @@ export class CharacterScreen extends PixelScreen {
     const { character, layout: { info } } = this;
     this.panel(info, look, 4);
     if (!character.id) return this.center('???', info, '#5a5290');
-    const { name, tags, text } = character.skills[this.skill];
+    const { name, tags: types, short: text } = this.skills[this.skill];
     const columns = Math.floor((info.w - 15) / 6);
     const x = info.x + 7;
+    let amount = types.length; // só os tipos que cabem numa linha
+    while (types.slice(0, amount).join(', ').length > columns - 1) amount--;
+    const tags = types.slice(0, amount).join(', ') + (amount < types.length ? '+' : '');
     const kinds = tags.length > columns ? tags.replaceAll(', ', ',') : tags;
     const lines = [[name, '#ffffff'], [kinds, '#ffe14a'], ...wrap(text, columns).map((line) => [line, look.text])];
     const step = info.h < 52 ? 10 : 11;
@@ -277,9 +272,8 @@ export class CharacterScreen extends PixelScreen {
     c.clip();
     if (character.id) {
       const pose = demo.pose(t);
-      demo.drawTargets(c, t);
       this.drawHero(this.hero.sheet, pose, demo.ground);
-      demo.drawEffects(c, t, pose);
+      demo.drawEffects(c, t);
     } else {
       const frame = (t * 0.2) % 1;
       this.drawHero(this.shadows[0], { x: scene.x + scene.w / 2, right: Math.floor(t * 0.3) % 2 > 0, name: 'cast', frame: frame * 0.1 }, demo.ground, character.size);

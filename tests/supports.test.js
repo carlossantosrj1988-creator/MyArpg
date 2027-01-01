@@ -179,3 +179,23 @@ test('Arma Elemental, Explosão Prismática, Raio Vivo e Redemoinho', () => {
   wind.player.x = 0; wind.cast(); wind.run(50); assert.equal(wind.effects.winds.length, 3);
   wind.run(5000); assert.equal(wind.effects.winds.length, 0);
 });
+
+test('cada habilidade tem os seus 2 encaixes, e o save antigo cai na padrão', async () => {
+  const { CHARACTER_SKILLS, DEFAULT_SKILL, getSkillWeaponDamage } = await import('../src/config/skills.js');
+  const { CHARACTERS } = await import('../src/config/characters.js');
+  const { SKILL_ICONS } = await import('../src/title/skillIcons.js');
+  const currency = new CurrencySystem({});
+  const supports = new SupportSystem({ currency });
+  supports.load(['chain', null]); // até a 0.28
+  assert.deepEqual(supports.of(DEFAULT_SKILL), ['chain', null]);
+  currency.add({ kind: 'support', id: 'chain' });
+  assert.ok(supports.equip('chain', 0, 'multi').ok);
+  supports.skill = 'multi';
+  const other = new SupportSystem({ currency });
+  other.load(JSON.parse(JSON.stringify(supports.save())));
+  assert.deepEqual([other.skill, other.slots, other.of('elemental')], ['multi', ['chain', null], ['chain', null]]);
+  // Números do Carlos
+  const at = (id, level) => getSkillWeaponDamage(CHARACTER_SKILLS[id], level);
+  assert.deepEqual(['double', 'elemental', 'multi'].map((id) => [at(id, 1), at(id, 10)]), [[100, 183.7], [92, 169.4], [117, 189.9]]);
+  for (const { skills = [] } of CHARACTERS) for (const id of skills) assert.ok(CHARACTER_SKILLS[id] && SKILL_ICONS[id] && CHARACTER_SKILLS[id].mana.length === 10, id);
+});

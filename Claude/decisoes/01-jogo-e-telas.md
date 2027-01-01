@@ -41,7 +41,7 @@
    - **[DECIDIDO]** Tocar no DPS leva a um cenário onde se vê o dano saindo de verdade, com botão de voltar.
    - **[TESTE]** Arco em ruínas = fases, árvore seca = passivas (brilha quando há ponto), forja = oficina, armadura no suporte = equipar, baú = baú, tronco de treino = DPS. O objeto acende e o nome aparece só no instante do toque. Tocar no vazio mostra onde dá para tocar.
    - **[TESTE]** No treino ele usa a arma equipada, com os mesmos golpes e crítico da partida; mostra o DPS medido ao lado do DPS da conta. CONTAS abre o passo a passo.
-   - Habilidades e suportes ainda não têm lugar na base: entram quando existirem. Na base a vida e a mana enchem.
+   - **[TESTE]** O **estandarte com a espada** abre as habilidades (0.29). Na base a vida e a mana enchem.
    - A regra "identificar, equipar e craftar só na base" está valendo. Para testar, a partida tem um botão BASE que sai na hora.
    - O baú guarda equipamentos. **[PENDENTE]** Se moedas e pedras também vão para o baú, porque quem morre perde o que carregava.
    - No código: `src/scenes/CampScene.js`, `src/title/CampScreen.js`, `src/title/TrainingScreen.js`, `src/systems/DamageMeter.js`, `src/systems/StashSystem.js`.
@@ -76,3 +76,11 @@ Tudo **[DECIDIDO]**. O motivo da árvore na partida: um ponto na hora certa pode
 - **[DECIDIDO]** Morreu de vez: perde o personagem e o que carregava. O baú da base fica.
 - **[DECIDIDO]** Se o jogo fechar no meio da fase, volta de onde parou.
 - **[TESTE]** Salvar o tempo todo, com vida e inimigos como estavam, para ninguém fechar o jogo fugindo da morte.
+
+## Tela de habilidades
+
+- **[DECIDIDO]** Ideia do Carlos, feita na 0.29: o jogador **seleciona a habilidade**, vê a **descrição completa** e os **encaixes**, e **embaixo o bonequinho** usa a habilidade **no vento**, com os efeitos de quem acertou alguém.
+- **[DECIDIDO]** Vale para **todos os personagens**, e **cada um tem o seu tema de fundo**. O do **Combatente** é um cenário de guerra: Primeira Guerra Mundial misturada com a Idade Média.
+- **[PENDENTE]** Nome novo para as gemas/suportes: o Carlos vai mudar. Por enquanto a tela diz **ENCAIXE**.
+- **[TESTE]** A habilidade selecionada é a que está em uso. Cada uma guarda os seus 2 encaixes, e só aparece para escolher o que serve nela.
+- Código: `src/title/SkillScreen.js`, `skillDemo.js` (demonstrações), `warfront` em `planes.js` (fundo), `src/config/skills.js` (fichas).

@@ -3,6 +3,7 @@ import { generateItem, getItemBase } from '../items/generateItem.js';
 import { canCraft, craft, isCraftingCurrency } from '../items/crafting.js';
 import { CURRENCY_TYPES } from '../config/currency.js';
 import { getItemName, getLocalStats, describeMod, formatNumber, RARITY_NAMES } from '../items/itemStats.js';
+import { CHARACTER_SKILLS } from '../config/skills.js';
 import { SUPPORT_GEMS, SUPPORT_RARITIES, SUPPORT_TAGS, getSupport } from '../config/supports.js';
 import { describeDrop } from '../systems/CurrencySystem.js';
 import { itemIcon, slotIcon, heroArt, currencyIcon } from './itemArt.js';
@@ -198,7 +199,7 @@ export class ItemsPanel {
       ? row({ kind: 'support', id, slot }, 'socket', slot, supports.getMissing(id, now) ? 'NÃO ESTÁ VALENDO' : 'VALENDO')
       : `<div class="it-coin support none"><span>Espaço ${slot + 1}<small>VAZIO</small></span></div>`).join('');
     const loose = this.shown.map((entry, index) => row(entry, 'currency', index, getSupport(entry.id).ready ? '' : 'AINDA SEM EFEITO', entry.amount)).join('');
-    return `<h4 class="it-label">ATAQUE BÁSICO</h4>${sockets}<h4 class="it-label">GUARDADOS</h4>${loose || '<p class="it-none">Nenhum ainda. Eles caem dos monstros.</p>'}`;
+    return `<h4 class="it-label">${CHARACTER_SKILLS[supports.skill].name}</h4>${sockets}<h4 class="it-label">GUARDADOS</h4>${loose || '<p class="it-none">Nenhum ainda. Eles caem dos monstros.</p>'}`;
   }
 
   buildSupportCard(entry) {

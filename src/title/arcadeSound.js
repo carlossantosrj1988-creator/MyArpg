@@ -50,11 +50,12 @@ export class ArcadeSound {
   refuse() { this.tone(140, 0, 0.12); this.tone(110, 0.13, 0.18); }
   pop() { this.tone(520, 0, 0.09, { to: 160, volume: 0.05 }); }
   skill(id) {
-    if (id === 'slash') { this.noise(0.12, 0.18, 0.2); this.tone(700, 0.12, 0.16, { type: 'sawtooth', to: 160, volume: 0.05 }); }
-    if (id === 'stray') [0, 0.13, 0.28].forEach((at, i) => this.tone(1300 + i * 260, at, 0.12, { to: 420, volume: 0.05 }));
-    if (id === 'boomerang') for (let i = 0; i < 6; i++) this.tone(420 + Math.sin(i * 0.6) * 200, i * 0.13, 0.08, { type: 'triangle', volume: 0.12 });
-    if (id === 'meteor') { this.tone(1100, 0, 0.45, { type: 'sawtooth', to: 120, volume: 0.05 }); this.noise(0.48, 0.5, 0.3); this.tone(120, 0.48, 0.5, { type: 'sine', to: 35, volume: 0.4 }); }
-    if (id === 'rift') { this.tone(60, 0, 1, { type: 'sawtooth', to: 260, volume: 0.07 }); this.noise(1, 0.5, 0.28); this.tone(160, 1, 0.5, { type: 'sine', to: 32, volume: 0.4 }); }
+    if (id === 'double') { this.noise(0, 0.1, 0.16); this.tone(820, 0, 0.1, { type: 'sawtooth', to: 220, volume: 0.05 }); }
+    if (id === 'shot') this.tone(1400, 0, 0.12, { to: 380, volume: 0.05 });
+    if (id === 'volley') [0, 0.02, 0.05, 0.08, 0.1].forEach((at, i) => this.tone(1250 + i * 130, at, 0.1, { to: 400, volume: 0.035 }));
+    if (id === 'fire') { this.noise(0, 0.35, 0.24); this.tone(150, 0, 0.35, { type: 'sine', to: 50, volume: 0.3 }); }
+    if (id === 'ice') { [1900, 2500, 3100].forEach((note, i) => this.tone(note, i * 0.03, 0.16, { type: 'triangle', volume: 0.05 })); this.noise(0, 0.08, 0.1); }
+    if (id === 'bolt') { this.noise(0, 0.14, 0.22); this.tone(90, 0, 0.2, { type: 'sawtooth', to: 600, volume: 0.06 }); }
   }
   thud(critical) { this.tone(critical ? 190 : 140, 0, 0.12, { type: 'sine', to: 55, volume: critical ? 0.4 : 0.22 }); this.noise(0, 0.05, critical ? 0.14 : 0.07); }
   tap() { this.tone(660, 0, 0.06, { volume: 0.05 }); this.tone(990, 0.05, 0.09, { volume: 0.05 }); }

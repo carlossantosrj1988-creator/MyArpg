@@ -1,16 +1,11 @@
 // Personagens da seleção. Textos em maiúsculas: a letra da tela é em pixel.
-// plane: índice em src/title/planes.js. A vila do queijo (4) fica de fora: é piada para as fases altas. As habilidades ainda são só demonstração.
+// plane: o tema de fundo de cada um, índice em SCENERY (src/title/planes.js). A vila do queijo (4) fica de fora: é piada para as fases altas.
+// skills: ids de CHARACTER_SKILLS.
 export const CHARACTERS = [
   {
-    id: 'errante', name: 'ERRANTE', style: 'PERTO E LONGE', plane: 0, color: '#ff5a6e',
+    id: 'errante', name: 'COMBATENTE', style: 'MUITOS ATAQUES', plane: 6, color: '#ff5a6e',
     phrase: 'NÃO SABE ONDE ESTÁ. NEM HÁ QUANTO TEMPO.',
-    skills: [
-      { id: 'slash', name: 'CORTE LARGO', tags: 'ATAQUE, CORPO A CORPO, ÁREA', text: 'UM ARCO QUE PEGA TODO MUNDO EM VOLTA.' },
-      { id: 'stray', name: 'TIRO PERDIDO', tags: 'ATAQUE, PROJÉTIL', text: 'QUICA DE UM MONSTRO PARA O OUTRO.' },
-      { id: 'boomerang', name: 'ESPADA BUMERANGUE', tags: 'ATAQUE, PROJÉTIL', text: 'ATRAVESSA TODO MUNDO E VOLTA.' },
-      { id: 'meteor', name: 'METEORO DE BOLSO', tags: 'MAGIA, PROJÉTIL, ÁREA', text: 'CAI DO CÉU E EXPLODE.' },
-      { id: 'rift', name: 'RASGO', tags: 'MAGIA, ÁREA', text: 'UM BURACO SUGA OS MONSTROS E ESTOURA.' }
-    ]
+    skills: ['double', 'elemental', 'multi']
   },
   // Ainda sem dono: só a sombra. size = largura e altura da sombra
   { id: null, plane: 1, color: '#7dffc8', size: [1.25, 1.05] },

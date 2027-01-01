@@ -15,6 +15,8 @@ import { PassiveTreePanel } from '../ui/PassiveTreePanel.js';
 import { CampScreen } from '../title/CampScreen.js';
 import { OptionsScreen } from '../title/OptionsScreen.js';
 import { TrainingScreen } from '../title/TrainingScreen.js';
+import { SkillScreen } from '../title/SkillScreen.js';
+import { getItemBase } from '../items/generateItem.js';
 import { StageScreen } from '../title/StageScreen.js';
 
 // A base. Monta o personagem sem luta nenhuma e usa os mesmos painéis da partida.
@@ -77,8 +79,16 @@ export class CampScene extends Phaser.Scene {
     if (spot === 'portal') this.openStages();
     if (spot === 'tree') this.tree.show();
     if (spot === 'post') this.openTraining();
+    if (spot === 'banner') this.openSkills();
     const mode = { forge: 'craft', rack: 'equip', chest: 'chest' }[spot];
     if (mode) this.items.show(mode);
+  }
+
+  openSkills() {
+    this.skills = new SkillScreen({
+      character: this.slot.character, hero: { ...this.hero, weaponType: (item) => getItemBase(item).item },
+      onBack: () => { this.saveNow(); this.camp.busy = false; }
+    });
   }
 
   openTraining() {

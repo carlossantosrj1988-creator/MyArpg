@@ -506,10 +506,154 @@ function wanderer() {
 
 const PLANES = [castle, cemetery, space, crimeCity, cheeseVillage, neonCity];
 
-// Só os planos, sem o herói
+// Frente de batalha: uma Primeira Guerra que aconteceu na Idade Média. Trincheira, arame farpado e canhão, com espada, catapulta e castelo.
+function warfront() {
+  const random = seeded(1914);
+  const { scene, camera, sway } = stage({
+    sky: 0x6a5240, fog: [0x7a5c44, 9, 40], sun: [0xffc88a, 2.1], sunFrom: [7, 4, -3], ambient: [0xc8a888, 0x2a2018, 1.45], position: [0, 2.5, 10.5], target: [0, 2.9, 0]
+  });
+  put(scene, ball(2.7, 2), glow(0xe8a05a), 5.5, 7.4, -30);
+  put(scene, box(90, 1, 70), 0x4c3a2c, 0, -0.5, -10);
+  for (let i = 0; i < 40; i++) put(scene, ball(0.5 + random() * 1.1, 0), random() < 0.5 ? 0x54402f : 0x3c2e24, (random() - 0.5) * 34, -0.15, 5 - random() * 24, random(), random()).scale.y = 0.3;
+  // Poças nas crateras
+  for (const [x, z, r] of [[-3.4, 2.2, 1.1], [4.3, 0.2, 1.4], [0.4, -4, 1.5]]) put(scene, tube(r, r, 0.04, 9), glow(0x8a7460), x, 0.03, z).scale.z = 0.5;
+
+  // Castelo bombardeado ao longe
+  const keep = (x, z, r, h, broken) => {
+    put(scene, tube(r, r * 1.1, h, 8), 0x5e4c42, x, h / 2, z);
+    for (let i = 0; i < 6; i++) if (!broken || i % 3) put(scene, box(r * 0.55, 0.7, r * 0.55), 0x6c584a, x + Math.cos(i * 1.05) * r * 0.85, h + (broken ? random() * 0.5 - 0.5 : 0.3), z + Math.sin(i * 1.05) * r * 0.85);
+    put(scene, box(0.35, 0.8, 0.1), glow(0xff9a3c), x, h * 0.62, z + r + 0.05);
+  };
+  keep(-8.5, -16, 1.7, 7.4, false); keep(-3.6, -18, 1.4, 5, true); keep(-12.5, -18, 1.5, 5.6, true);
+  put(scene, box(8, 3, 1), 0x564438, -8, 1.5, -17);
+  for (let i = 0; i < 5; i++) put(scene, box(0.8, 0.7, 1.1), 0x6c584a, -11 + i * 1.5, 3.2 - (i === 3 ? 0.7 : 0), -17);
+
+  // Catapulta
+  const engine = new T.Group();
+  for (const side of [-0.7, 0.7]) {
+    put(engine, box(3.4, 0.28, 0.24), 0x4a3424, 0, 0.5, side);
+    put(engine, box(0.24, 2.9, 0.24), 0x5a402c, -0.55, 1.8, side, 0, 0, -0.35);
+    put(engine, box(0.24, 2.9, 0.24), 0x5a402c, 0.55, 1.8, side, 0, 0, 0.35);
+    for (const x of [-1.3, 1.3]) put(engine, tube(0.5, 0.5, 0.16, 9), 0x3a281c, x, 0.5, side * 1.25, Math.PI / 2);
+  }
+  const arm = new T.Group();
+  put(arm, box(5, 0.24, 0.24), 0x6a4c34, 0.9, 0, 0);
+  put(arm, box(1, 1, 1), 0x3a3430, -1.7, -0.3, 0);
+  put(arm, ball(0.42, 1), 0x3a3430, 3.4, 0.2, 0);
+  arm.position.set(0, 3.1, 0);
+  engine.add(arm);
+  engine.position.set(8.4, 0, -8);
+  engine.rotation.y = -0.5;
+  scene.add(engine);
+
+  // Canhão em roda de carroça
+  const cannon = new T.Group();
+  put(cannon, tube(0.3, 0.42, 2.8, 8), 0x4a4640, 0.5, 1.05, 0, 0, 0, -1.15);
+  put(cannon, tube(0.38, 0.38, 0.2, 8), 0x6a645a, 1.65, 1.58, 0, 0, 0, -1.15);
+  put(cannon, box(2, 0.25, 0.3), 0x5a402c, -0.9, 0.5, 0, 0, 0, 0.35);
+  for (const side of [-0.5, 0.5]) {
+    put(cannon, new T.TorusGeometry(0.72, 0.1, 5, 12), 0x5a402c, 0, 0.72, side);
+    for (let i = 0; i < 4; i++) put(cannon, box(1.35, 0.08, 0.06), 0x6a4c34, 0, 0.72, side, 0, 0, i * Math.PI / 4);
+  }
+  cannon.position.set(2.9, 0, -2.4);
+  scene.add(cannon);
+  const muzzle = put(scene, ball(0.55, 0), glow(0xffd88a), 4.9, 1.9, -2.4);
+
+  // Sacos de areia e tábuas: a beira da trincheira
+  const bags = (x, z, across, rows) => {
+    for (let row = 0; row < rows; row++) for (let i = 0; i < across - row; i++) {
+      put(scene, ball(0.42, 1), (i + row) % 2 ? 0x8a7458 : 0x786448, x + (i + row / 2) * 0.72, 0.22 + row * 0.38, z, 0, random() * 0.4).scale.set(1, 0.56, 0.7);
+    }
+  };
+  bags(-9.4, 0.6, 5, 3); bags(-5.2, -3, 5, 3); bags(7.6, 2.2, 4, 2);
+  for (let i = 0; i < 9; i++) put(scene, box(0.34, 1.1 + random() * 0.5, 0.12), i % 2 ? 0x5a402c : 0x4a3424, 9 - i * 0.05 - i * 0.36, 0.5, 1.4, 0, 0, (random() - 0.5) * 0.12);
+
+  // Arame farpado em cavaletes
+  for (const [from, z] of [[-4.6, -5.6], [1, -6.2], [-11, -4.4]]) {
+    for (let i = 0; i < 4; i++) for (const tilt of [-0.7, 0.7]) put(scene, box(0.11, 1.6, 0.11), 0x3a281c, from + i * 1.5, 0.6, z, 0, 0, tilt);
+    for (let i = 0; i < 9; i++) put(scene, new T.TorusGeometry(0.42, 0.028, 4, 9), 0x8a8276, from + i * 0.52, 0.72, z, 0, 0.9);
+  }
+
+  // Espadas fincadas, lanças, escudos e um elmo: quem passou por aqui não voltou
+  const sword = (x, z, size, lean) => {
+    const group = new T.Group();
+    put(group, box(0.13, 1.5, 0.05), 0xb8b4a8, 0, 0.7, 0);
+    put(group, box(0.62, 0.11, 0.12), 0x9a7434, 0, 1.45, 0);
+    put(group, box(0.1, 0.36, 0.1), 0x3a281c, 0, 1.68, 0);
+    put(group, ball(0.09, 0), 0x9a7434, 0, 1.9, 0);
+    group.position.set(x, 0, z);
+    group.rotation.set(0, random() - 0.5, lean);
+    group.scale.setScalar(size);
+    scene.add(group);
+  };
+  for (const [x, z, size, lean] of [[-1.9, 0.2, 1.15, 0.16], [1.1, -2.2, 1.15, -0.2], [5.3, 0.9, 1.25, 0.14], [-7.1, 2.3, 1.1, -0.14], [-3.2, -3.6, 0.9, 0.22], [6.7, -4.4, 1, 0.1], [0.3, -7.6, 1, -0.1]]) sword(x, z, size, lean);
+  for (const [x, z, lean] of [[6.4, 0.2, -0.3], [-8.2, -1.6, 0.25], [1.4, -5, 0.15]]) {
+    put(scene, tube(0.04, 0.05, 3.2, 4), 0x5a402c, x, 1.5, z, 0, 0, lean);
+    put(scene, cone(0.1, 0.4, 4), 0xb8b4a8, x - Math.sin(lean) * 1.75, 1.5 + Math.cos(lean) * 1.75, z, 0, 0, lean);
+  }
+  put(scene, tube(0.62, 0.62, 0.1, 9), 0x8a2a2a, -2.5, 0.34, 1.9, 0.95, 0, 0.3);
+  put(scene, ball(0.14, 0), 0xb8b4a8, -2.5, 0.42, 1.98);
+  put(scene, ball(0.34, 1), 0x8a8276, -4.9, 0.2, 3.3).scale.y = 0.8;
+  put(scene, box(0.34, 0.06, 0.1), glow(0x1c140e), -4.9, 0.2, 3.62);
+
+  // Estandartes rasgados
+  const cloths = [[-6.6, -0.6, 4.4, 0x9a2430], [7.4, -2.2, 4.8, 0x9a2430], [-0.9, -10, 5, 0x6a2028]].map(([x, z, tall, color]) => {
+    put(scene, tube(0.05, 0.07, tall, 4), 0x3a281c, x, tall / 2, z);
+    const cloth = new T.Group();
+    for (let i = 0; i < 4; i++) put(cloth, box(0.4, 1.25 - i * 0.16 - (i === 2 ? 0.28 : 0), 0.05), glow(color), 0.24 + i * 0.38, -0.55 + i * 0.05, 0);
+    cloth.position.set(x, tall - 0.15, z);
+    scene.add(cloth);
+    return cloth;
+  });
+  // Dirigível com a cruz dos cavaleiros, no meio da fumaça
+  const airship = new T.Group();
+  put(airship, ball(1.5, 1), 0x6a584a, 0, 0, 0).scale.set(2.6, 0.9, 0.9);
+  put(airship, box(1.5, 0.4, 0.5), 0x3a281c, 0, -1.6, 0);
+  for (const tilt of [0, Math.PI / 2]) put(airship, box(1.1, 1, 0.1), 0x5a4638, -3.5, 0, 0, tilt);
+  put(airship, box(1.1, 0.3, 0.1), glow(0x9a2430), 0.3, 0.1, 1.32);
+  put(airship, box(0.3, 1.1, 0.1), glow(0x9a2430), 0.3, 0.1, 1.32);
+  scene.add(airship);
+  // Fumaça que sobe, clarões no horizonte e brasa no ar
+  const smoke = [[-10.6, -15], [3.4, -19], [10.5, -14]].flatMap(([x, z], column) => Array.from({ length: 6 }, (_, i) => [put(scene, ball(1, 0), glow(0x4a3a30, 0.5)), x, z, i / 6 + column * 0.1]));
+  const blasts = [[-2, -22], [5.5, -21], [12, -20], [-14, -21]].map(([x, z]) => put(scene, ball(1.6, 1), glow(0xffc060), x, 0.6, z));
+  const embers = Array.from({ length: 26 }, () => [put(scene, box(0.06, 0.06, 0.06), glow(random() < 0.5 ? 0xffc060 : 0xff7a2c)), random() * 18 - 9, random() * 7, random() * 11 - 5]);
+  return {
+    scene, camera, palette: [0x1c140e, 0x2e221a, 0x3c2e24, 0x4c3a2c, 0x54402f, 0x6a5240, 0x7a5c44, 0x8a7458, 0xa88a68, 0xb8b4a8, 0x6a1c24, 0x9a2430, 0xff7a2c, 0xffc060, 0xffe8b0, 0x4a4640],
+    update(t) {
+      sway(t, 0.35);
+      cloths.forEach((cloth, n) => { cloth.rotation.y = Math.sin(t * 2.4 + n * 2) * 0.35; cloth.children.forEach((strip, i) => { strip.position.z = Math.sin(t * 5 - i * 1.1 + n) * 0.1 * i; }); });
+      airship.position.set(((t * 0.35 + 9) % 34) - 17, 9.2 + Math.sin(t * 0.4) * 0.2, -19);
+      smoke.forEach(([puff, x, z, phase]) => {
+        const p = (t * 0.07 + phase) % 1;
+        puff.position.set(x + p * p * 5, 0.5 + p * 11, z);
+        puff.scale.setScalar(0.7 + p * 2.2);
+      });
+      blasts.forEach((blast, i) => {
+        const p = (t * 0.32 + i * 0.27) % 1;
+        blast.scale.setScalar(p < 0.09 ? 0.3 + p * 13 : 0.001);
+      });
+      // O canhão atira de tempos em tempos e recua
+      const shot = (t * 0.22) % 1;
+      muzzle.scale.setScalar(shot < 0.03 ? 1.4 - shot * 20 : 0.001);
+      cannon.position.x = 2.9 - (shot < 0.12 ? 0.35 * (1 - shot / 0.12) : 0);
+      arm.rotation.z = 0.5 + Math.max(0, Math.sin(t * 0.5)) ** 8 * -0.9;
+      embers.forEach(([ember, x, y, z], i) => ember.position.set(((x + 9 + t * (0.5 + i % 3 * 0.2)) % 18) - 9, (y + t * (0.25 + i % 4 * 0.1)) % 7, z));
+    }
+  };
+}
+
+// Temas de fundo dos personagens: os planos da abertura e os que só existem para eles
+const SCENERY = [...PLANES, warfront];
+
 export function buildScenery(three) {
   T = three;
-  return PLANES.map((build) => build({ clear: true }));
+  return SCENERY.map((build) => build({ clear: true }));
+}
+
+// Um tema só, para a tela de habilidades
+export function buildBackdrop(three, index) {
+  T = three;
+  return SCENERY[index]({ clear: true });
 }
 
 // Noite, mar parado e uma luz só: a da fogueira. Usado na base e no treino.
@@ -593,8 +737,8 @@ function camp(wide) {
     position: wide ? [0, 7, 14] : [0, 16, 20.5], target: wide ? [0, 1, -0.4] : [0, 0.8, -0.6], light: wide ? 26 : 34
   });
   const places = wide
-    ? { tree: [-7.2, -2.2], rack: [-3.9, -3], portal: [0.4, -4.7], forge: [5, -2.6], post: [7.5, 1.6], chest: [-5.4, 2.6], fire: [0.9, 1.5] }
-    : { tree: [-2.9, -4.1], rack: [-2.9, 3], portal: [0, -8.3], forge: [2.5, -4], post: [3, 3], chest: [0.1, 6.6], fire: [0.9, 0.2] };
+    ? { tree: [-7.2, -2.2], rack: [-3.9, -3], portal: [0.4, -4.7], forge: [5, -2.6], post: [7.5, 1.6], chest: [-5.4, 2.6], banner: [4.3, 3.6], fire: [0.9, 1.5] }
+    : { tree: [-2.9, -4.1], rack: [-2.9, 3], portal: [0, -8.3], forge: [2.5, -4], post: [3, 3], chest: [-1, 6.9], banner: [2.5, 6.7], fire: [0.9, 0.2] };
   const at = (name) => {
     const group = new T.Group();
     group.position.set(places[name][0], 0, places[name][1]);
@@ -668,6 +812,22 @@ function camp(wide) {
 
   const post = trainingPost(at('post'));
 
+  // Estandarte com a espada ao pé: habilidades
+  const banner = at('banner');
+  put(banner, tube(0.06, 0.08, 3, 5), 0x6e4a2c, 0, 1.5, 0);
+  put(banner, box(1.5, 0.1, 0.1), 0x6e4a2c, 0, 2.75, 0);
+  put(banner, ball(0.13, 0), 0xf0b050, 0, 3.08, 0);
+  const cloth = new T.Group();
+  cloth.position.set(0, 2.7, 0.08);
+  put(cloth, box(1.25, 1.35, 0.05), 0x8a1c34, 0, -0.7, 0);
+  for (const x of [-0.42, 0, 0.42]) put(cloth, cone(0.24, 0.42, 4), 0x8a1c34, x, -1.5, 0, Math.PI).scale.z = 0.15;
+  put(cloth, box(0.11, 0.86, 0.04), glow(0xf0b050), 0, -0.68, 0.05);
+  put(cloth, box(0.44, 0.11, 0.04), glow(0xf0b050), 0, -0.42, 0.05);
+  banner.add(cloth);
+  put(banner, box(0.1, 1.2, 0.06), 0xc4d0e0, 0.75, 0.6, 0.25, 0, 0, -0.16);
+  put(banner, box(0.42, 0.09, 0.1), 0x8e6a30, 0.85, 1.18, 0.25, 0, 0, -0.16);
+  put(banner, ball(0.42, 0), 0x5a5e6a, 0, 0, 0).scale.y = 0.5;
+
   // Fogueira, e ele sentado num tronco
   const fire = at('fire');
   const burn = campfire(fire);
@@ -683,7 +843,7 @@ function camp(wide) {
 
   const touched = new T.PointLight(0xffe0b0, 0, 6, 1); // acende o objeto tocado
   scene.add(touched);
-  const height = { portal: 4.1, tree: 4.2, forge: 3.3, rack: 2.7, chest: 1.4, post: 2.6 };
+  const height = { portal: 4.1, tree: 4.2, forge: 3.3, rack: 2.7, chest: 1.4, post: 2.6, banner: 3.1 };
   return {
     scene, camera, palette: NIGHT,
     spots: Object.fromEntries(Object.entries(height).map(([name, tall]) => [name, { x: places[name][0], z: places[name][1], tall }])),
@@ -705,6 +865,7 @@ function camp(wide) {
       ember.scale.y = 0.95 + Math.sin(t * 6) * 0.08;
       lid.rotation.x = active === 'chest' ? -0.8 : 0;
       gleam.scale.x = active === 'chest' ? 1 : 0.9;
+      cloth.rotation.x = Math.sin(t * 1.7) * (active === 'banner' ? 0.28 : 0.06);
       post.rotation.z = active === 'post' ? Math.sin(t * 24) * 0.06 : 0;
     }
   };

@@ -6,7 +6,8 @@ import { textWidth } from './pixelFont.js';
 
 const SPOTS = [
   { id: 'portal', name: 'FASES' }, { id: 'tree', name: 'PASSIVAS' }, { id: 'forge', name: 'OFICINA' },
-  { id: 'rack', name: 'EQUIPAR' }, { id: 'chest', name: 'BAÚ' }, { id: 'post', name: 'TREINO' }
+  { id: 'rack', name: 'EQUIPAR' }, { id: 'chest', name: 'BAÚ' }, { id: 'post', name: 'TREINO' },
+  { id: 'banner', name: 'HABILIDADES' }
 ];
 const OPENING = 0.45; // o objeto acende antes de a tela dele abrir
 const HINT = 1.4;
@@ -20,7 +21,7 @@ export class CampScreen extends PixelScreen {
     Object.assign(this, { hasPoints, onOpen, onOptions, onExit });
     this.sound = new ArcadeSound();
     this.boxes = {};
-    this.root.setAttribute('aria-label', 'Base. Teclas: 1 fases, 2 passivas, 3 oficina, 4 equipar, 5 baú, 6 treino.');
+    this.root.setAttribute('aria-label', 'Base. Teclas: 1 fases, 2 passivas, 3 oficina, 4 equipar, 5 baú, 6 treino, 7 habilidades.');
     this.open();
   }
 

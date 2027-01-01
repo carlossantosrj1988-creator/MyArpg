@@ -1,31 +1,46 @@
+import { CHARACTER_SKILLS, DEFAULT_SKILL } from '../config/skills.js';
 import { getSupport, SUPPORT_TAGS, FUTURE_TAGS } from '../config/supports.js';
 
-export const SUPPORT_SLOTS = 2; // por habilidade (Carlos). Hoje só existe o ataque básico
+export const SUPPORT_SLOTS = 2; // por habilidade (Carlos)
 
-// Quais suportes estão na habilidade. Os soltos ficam na bolsa de moedas, empilhados.
+// Qual habilidade está em uso e quais suportes estão em cada uma. Os soltos ficam na bolsa de moedas, empilhados.
 export class SupportSystem {
   constructor({ currency } = {}) {
     this.currency = currency;
     this.enabled = Boolean(currency);
-    this.slots = Array(SUPPORT_SLOTS).fill(null);
+    this.skill = DEFAULT_SKILL;
+    this.sets = {};
   }
 
-  load(slots = []) {
-    this.slots = Array.from({ length: SUPPORT_SLOTS }, (_, i) => getSupport(slots[i]) ? slots[i] : null);
+  of(skill) { return this.sets[skill] ??= Array(SUPPORT_SLOTS).fill(null); }
+  get slots() { return this.of(this.skill); }
+
+  // Até a 0.28 havia um conjunto só, em lista: vai para a habilidade padrão
+  load(saved) {
+    const { skill, sets = {} } = Array.isArray(saved) ? { sets: { [DEFAULT_SKILL]: saved } } : saved ?? {};
+    this.skill = CHARACTER_SKILLS[skill] ? skill : DEFAULT_SKILL;
+    this.sets = {};
+    for (const [id, slots] of Object.entries(sets)) {
+      if (CHARACTER_SKILLS[id]) this.sets[id] = Array.from({ length: SUPPORT_SLOTS }, (_, i) => getSupport(slots[i]) ? slots[i] : null);
+    }
   }
 
-  equip(id, slot) {
-    if (this.slots.some((other, i) => other === id && i !== slot)) return { ok: false, reason: 'Esse suporte já está no outro espaço.' };
-    if (this.slots[slot] === id) return { ok: true };
+  save() { return { skill: this.skill, sets: this.sets }; }
+
+  equip(id, slot, skill = this.skill) {
+    const slots = this.of(skill);
+    if (slots.some((other, i) => other === id && i !== slot)) return { ok: false, reason: 'Esse suporte já está no outro espaço.' };
+    if (slots[slot] === id) return { ok: true };
     if (!this.currency.spend({ kind: 'support', id })) return { ok: false, reason: 'Você não tem esse suporte.' };
-    this.unequip(slot);
-    this.slots[slot] = id;
+    this.unequip(slot, skill);
+    slots[slot] = id;
     return { ok: true };
   }
 
-  unequip(slot) {
-    if (this.slots[slot]) this.currency.add({ kind: 'support', id: this.slots[slot] });
-    this.slots[slot] = null;
+  unequip(slot, skill = this.skill) {
+    const slots = this.of(skill);
+    if (slots[slot]) this.currency.add({ kind: 'support', id: slots[slot] });
+    slots[slot] = null;
     return { ok: true };
   }
 
