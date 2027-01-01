@@ -17,42 +17,43 @@ O Carlos pediu (2027-01-01): pegar **todos os mods de Waystone do PoE 2** e deci
 |---|---:|---|---|---|---|---|
 | [x] | 1 | **Vida** | Mais Vida nos monstros | 10 a 30% | mais monstros mágicos e raros (23%) | prefixo |
 | [x] | 2 | **Dano** | Mais dano dos monstros | 5 a 24% | mais mágicos e raros (25%) | prefixo |
-| [ ] | 3 | **Fogo extra** | Parte do dano também como fogo | 5 a 24% | monstros mais eficazes (16%) | prefixo |
-| [ ] | 4 | **Gelo extra** | Parte do dano também como gelo | 5 a 24% | raridade (14%) | prefixo |
-| [ ] | 5 | **Raio extra** | Parte do dano também como raio | 5 a 24% | tamanho de grupo (8%) | prefixo |
-| [ ] | 6 | **Caos extra** | Parte do dano também como caos | 5 a 24% | raridade (15%) | prefixo |
-| [ ] | 7 | **Penetração** | O dano ignora parte das resistências elementais | 6 a 16% | raridade (16%) | prefixo |
-| [ ] | 8 | **Crítico** | Mais chance e mais dano crítico | chance 80 a 300%, dano +11 a 30% | tamanho de grupo (9%) | prefixo |
-| [ ] | 9 | **Velocidade** | Ataque, magia e movimento mais rápidos | 10 a 15% | tamanho de grupo (9%) | prefixo * |
-| [ ] | 10 | **Projéteis** | Projéteis a mais | +2 ou +3 | tamanho de grupo (9%) | prefixo * |
-| [ ] | 11 | **Precisão** | Mais acerto | 10 a 50% | tamanho de grupo (7%) | prefixo |
-| [ ] | 12 | **Veneno** | Chance de envenenar ao acertar | 13 a 40% | tamanho de grupo (7%) | prefixo |
-| [ ] | 13 | **Sangramento** | Chance de sangrar ao acertar | 5 a 25% | monstros mais eficazes (13%) | prefixo |
-| [ ] | 14 | **Quebra de armadura** | O dano físico quebra a sua armadura | 15 a 45% | mais mágicos e raros (19%) | prefixo |
-| [ ] | 15 | **Atordoar** | Atordoam mais fácil | 50 a 110% | monstros mais eficazes (13%) | prefixo |
-| [ ] | 16 | **Área** | Habilidades em área maiores | 50% | só mais pedras | sufixo * |
-| [ ] | 17 | **Resistência elemental** | Mais resistência a fogo, gelo e raio | +20 a 40% | raridade (14%) | sufixo |
-| [ ] | 18 | **Blindados** | Monstros com armadura | sim ou não | mais mágicos e raros (18%) | sufixo |
-| [ ] | 19 | **Evasivos** | Monstros com evasão | sim ou não | tamanho de grupo (6%) | sufixo |
-| [ ] | 20 | **Escudo de Energia** | Ganham escudo igual a parte da Vida | 12 a 25% | raridade (13%) | sufixo |
-| [ ] | 21 | **Firmeza** | Mais difíceis de atordoar e de pegar efeitos | 30 a 79% | monstros mais eficazes (13%) | sufixo |
-| [ ] | 22 | **Efeitos elementais** | Aplicam mais queimar, gelar e eletrizar | 60 a 130% | raridade (11%) | sufixo |
-| [ ] | 23 | **Contra crítico** | Recebem menos dano extra do seu crítico | 15 a 30% | mais mágicos e raros (18%) | sufixo |
-| [ ] | 24 | **Contra maldição** | Maldições pegam menos neles | 20 a 50% | raridade (10%) | sufixo |
-| [ ] | 25 | **Chão em chamas** | Manchas de fogo no mapa | 4 a 7 por 100 quadros | monstros mais eficazes (15%) | sufixo |
-| [ ] | 26 | **Chão gelado** | Manchas de gelo no mapa | 3 a 6 por 100 quadros | raridade (12%) | sufixo |
-| [ ] | 27 | **Chão eletrizado** | Manchas de raio no mapa | 5 a 8 por 100 quadros | tamanho de grupo (7%) | sufixo |
-| [ ] | 28 | **Maldição: Enfraquecer** | Você é amaldiçoado de tempos em tempos e causa menos dano | sim ou não | monstros mais eficazes (16%) | sufixo |
-| [ ] | 29 | **Maldição: Lentidão** | Você é amaldiçoado de tempos em tempos e fica lento | sim ou não | tamanho de grupo (8%) | sufixo |
-| [ ] | 30 | **Maldição: Fraqueza Elemental** | Você é amaldiçoado de tempos em tempos e perde resistência | sim ou não | raridade (13%) | sufixo |
-| [ ] | 31 | **Resistência máxima** | Seu teto de resistência cai | 3 a 10 pontos | tamanho de grupo (10%) | sufixo |
-| [ ] | 32 | **Poções** | Suas poções carregam menos | 20 a 35% | tamanho de grupo (7%) | sufixo |
-| [ ] | 33 | **Recuperação** | Você recupera menos Vida e Escudo | 20 a 40% | raridade (15%) | sufixo |
-| [ ] | 34 | **Recarga** | Suas habilidades com recarga demoram mais | 15 a 30% | raridade (12%) | sufixo |
+| [x] | 3 | **Fogo extra** | Parte do dano também como fogo | 5 a 24% | monstros mais eficazes (16%) | prefixo |
+| [x] | 4 | **Gelo extra** | Parte do dano também como gelo | 5 a 24% | raridade (14%) | prefixo |
+| [x] | 5 | **Raio extra** | Parte do dano também como raio | 5 a 24% | tamanho de grupo (8%) | prefixo |
+| [x] | 6 | **Caos extra** | Parte do dano também como caos | 5 a 24% | raridade (15%) | prefixo |
+| [x] | 7 | **Físico extra** | Parte do dano também como físico | não existe lá; ideia do Carlos | | prefixo |
+| [ ] | 8 | **Penetração** | O dano ignora parte das resistências elementais | 6 a 16% | raridade (16%) | prefixo |
+| [ ] | 9 | **Crítico** | Mais chance e mais dano crítico | chance 80 a 300%, dano +11 a 30% | tamanho de grupo (9%) | prefixo |
+| [ ] | 10 | **Velocidade** | Ataque, magia e movimento mais rápidos | 10 a 15% | tamanho de grupo (9%) | prefixo * |
+| [ ] | 11 | **Projéteis** | Projéteis a mais | +2 ou +3 | tamanho de grupo (9%) | prefixo * |
+| [ ] | 12 | **Precisão** | Mais acerto | 10 a 50% | tamanho de grupo (7%) | prefixo |
+| [ ] | 13 | **Veneno** | Chance de envenenar ao acertar | 13 a 40% | tamanho de grupo (7%) | prefixo |
+| [ ] | 14 | **Sangramento** | Chance de sangrar ao acertar | 5 a 25% | monstros mais eficazes (13%) | prefixo |
+| [ ] | 15 | **Quebra de armadura** | O dano físico quebra a sua armadura | 15 a 45% | mais mágicos e raros (19%) | prefixo |
+| [ ] | 16 | **Atordoar** | Atordoam mais fácil | 50 a 110% | monstros mais eficazes (13%) | prefixo |
+| [ ] | 17 | **Área** | Habilidades em área maiores | 50% | só mais pedras | sufixo * |
+| [ ] | 18 | **Resistência elemental** | Mais resistência a fogo, gelo e raio | +20 a 40% | raridade (14%) | sufixo |
+| [ ] | 19 | **Blindados** | Monstros com armadura | sim ou não | mais mágicos e raros (18%) | sufixo |
+| [ ] | 20 | **Evasivos** | Monstros com evasão | sim ou não | tamanho de grupo (6%) | sufixo |
+| [ ] | 21 | **Escudo de Energia** | Ganham escudo igual a parte da Vida | 12 a 25% | raridade (13%) | sufixo |
+| [ ] | 22 | **Firmeza** | Mais difíceis de atordoar e de pegar efeitos | 30 a 79% | monstros mais eficazes (13%) | sufixo |
+| [ ] | 23 | **Efeitos elementais** | Aplicam mais queimar, gelar e eletrizar | 60 a 130% | raridade (11%) | sufixo |
+| [ ] | 24 | **Contra crítico** | Recebem menos dano extra do seu crítico | 15 a 30% | mais mágicos e raros (18%) | sufixo |
+| [ ] | 25 | **Contra maldição** | Maldições pegam menos neles | 20 a 50% | raridade (10%) | sufixo |
+| [ ] | 26 | **Chão em chamas** | Manchas de fogo no mapa | 4 a 7 por 100 quadros | monstros mais eficazes (15%) | sufixo |
+| [ ] | 27 | **Chão gelado** | Manchas de gelo no mapa | 3 a 6 por 100 quadros | raridade (12%) | sufixo |
+| [ ] | 28 | **Chão eletrizado** | Manchas de raio no mapa | 5 a 8 por 100 quadros | tamanho de grupo (7%) | sufixo |
+| [ ] | 29 | **Maldição: Enfraquecer** | Você é amaldiçoado de tempos em tempos e causa menos dano | sim ou não | monstros mais eficazes (16%) | sufixo |
+| [ ] | 30 | **Maldição: Lentidão** | Você é amaldiçoado de tempos em tempos e fica lento | sim ou não | tamanho de grupo (8%) | sufixo |
+| [ ] | 31 | **Maldição: Fraqueza Elemental** | Você é amaldiçoado de tempos em tempos e perde resistência | sim ou não | raridade (13%) | sufixo |
+| [ ] | 32 | **Resistência máxima** | Seu teto de resistência cai | 3 a 10 pontos | tamanho de grupo (10%) | sufixo |
+| [ ] | 33 | **Poções** | Suas poções carregam menos | 20 a 35% | tamanho de grupo (7%) | sufixo |
+| [ ] | 34 | **Recuperação** | Você recupera menos Vida e Escudo | 20 a 40% | raridade (15%) | sufixo |
+| [ ] | 35 | **Recarga** | Suas habilidades com recarga demoram mais | 15 a 30% | raridade (12%) | sufixo |
 
 ## Profanados do PoE 2 (19, só por crafting especial)
 
-Onze são da mecânica Abismo, que não temos. Dos outros, ideias que servem sem ela: raros comem a alma de quem morre perto e você rouba; você não causa dano 3 de cada 10 segundos; cada habilidade usada deixa você 3% mais lento; matar um raro deixa você marcado por 10 segundos; chão que suga Mana; monstros prendem com cipó. Ver depois dos 34.
+Onze são da mecânica Abismo, que não temos. Dos outros, ideias que servem sem ela: raros comem a alma de quem morre perto e você rouba; você não causa dano 3 de cada 10 segundos; cada habilidade usada deixa você 3% mais lento; matar um raro deixa você marcado por 10 segundos; chão que suga Mana; monstros prendem com cipó. Ver depois dos 35.
 
 ## Decisões
 
@@ -60,3 +61,4 @@ Onze são da mecânica Abismo, que não temos. Dos outros, ideias que servem sem
 
 1. **Vida** (prefixo, raridade): entra. T5 +10 a 13%, T4 +14 a 17%, T3 +18 a 21%, T2 +22 a 25%, T1 +26 a 30%.
 2. **Dano** (prefixo, raridade): entra. T5 +5 a 8%, T4 +9 a 12%, T3 +13 a 16%, T2 +17 a 20%, T1 +21 a 24%.
+3 a 7. **Fogo, gelo, raio, caos e físico extra** (prefixos, raridade): entram os cinco, um mod cada. O físico entrou por ideia do Carlos, porque o jogo tem resistência física. T5 5 a 8%, T4 9 a 12%, T3 13 a 16%, T2 17 a 20%, T1 21 a 24%.
