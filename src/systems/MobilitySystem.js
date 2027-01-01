@@ -15,6 +15,7 @@ export class MobilitySystem {
     this.sprinting = false;
     this.stunRemaining = 0;
     this.rollRemaining = 0;
+    this.castRemaining = 0; // preso pela repetição de uma magia (Eco)
     this.rollAngle = 0;
   }
 
@@ -25,6 +26,8 @@ export class MobilitySystem {
 
   isUnlocked() { return this.level >= MOBILITY_UNLOCK_LEVEL; }
   get isStunned() { return this.stunRemaining > 0; }
+  get isCasting() { return this.castRemaining > 0; }
+  lock(duration) { if (!this.isRolling) this.castRemaining = duration; }
   get isRolling() { return this.rollRemaining > 0; }
   get option() { return this.selected ? MOBILITY_OPTIONS[this.selected] : null; }
 
@@ -39,7 +42,7 @@ export class MobilitySystem {
       cooldownRemaining: this.cooldownRemaining, sprinting: this.sprinting, stunned: this.isStunned };
   }
 
-  canUse() { return !!this.option && this.cooldownRemaining <= 0 && !this.isStunned && !this.isRolling; }
+  canUse() { return !!this.option && this.cooldownRemaining <= 0 && !this.isStunned && !this.isRolling && !this.isCasting; }
   get cooldown() { return this.option.cooldown / (1 + (this.player.stats.sum?.('mobilityRecharge') ?? 0) / 100); }
   startCooldown() { this.cooldownRemaining = this.cooldown; }
 
@@ -101,7 +104,7 @@ export class MobilitySystem {
 
   // Move o jogador levando em conta rolamento, corrida e queda
   move(direction) {
-    if (this.isStunned) return this.player.move({ x: 0, y: 0 });
+    if (this.isStunned || this.isCasting) return this.player.move({ x: 0, y: 0 });
     if (this.isRolling) {
       const speed = this.option.distance / (this.option.duration / 1000);
       return this.player.body.setVelocity(Math.cos(this.rollAngle) * speed, Math.sin(this.rollAngle) * speed);
@@ -114,5 +117,6 @@ export class MobilitySystem {
     this.cooldownRemaining = Math.max(0, this.cooldownRemaining - delta);
     this.stunRemaining = Math.max(0, this.stunRemaining - delta);
     this.rollRemaining = Math.max(0, this.rollRemaining - delta);
+    this.castRemaining = Math.max(0, this.castRemaining - delta);
   }
 }

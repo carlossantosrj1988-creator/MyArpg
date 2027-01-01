@@ -108,7 +108,8 @@ export class GameScene extends Phaser.Scene {
       effects: this.combatEffects, onHit: () => this.recover('OnHit')
     });
     this.skillSystem = new SkillSystem({
-      player: this.player, enemySystem: this.enemySystem, combatSystem: this.combatSystem, attacks: this.attacks
+      player: this.player, enemySystem: this.enemySystem, combatSystem: this.combatSystem, attacks: this.attacks,
+      lock: (duration) => this.mobility.lock(duration)
     });
     this.energyShield = new EnergyShieldSystem(this.player.stats);
     this.faith = new FaithShieldSystem(this.player.stats);
@@ -166,7 +167,9 @@ export class GameScene extends Phaser.Scene {
 
   update(time, delta) {
     this.mobility.update(delta);
-    this.mobility.move(this.inputSystem.getDirection());
+    const direction = this.inputSystem.getDirection();
+    this.mobility.move(direction);
+    this.attacks.moving = !this.mobility.isCasting && (this.mobility.isRolling || Math.hypot(direction.x, direction.y) > 0);
     this.enemySystem.update(delta);
     this.playerLife.update(delta);
     if (this.playerLife.health.isDead) return;

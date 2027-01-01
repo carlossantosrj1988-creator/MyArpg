@@ -31,7 +31,7 @@ O Carlos pediu para não esquecer nenhum atributo que já existe no jogo. Estes 
 | Constelação | Passiva | O que faz |
 |---|---|---|
 | ESPADA | CARA A CARA | Ataques com espada dão até 25% mais dano quanto mais perto o inimigo estiver |
-| ESPADA | GOLPES EM SÉRIE | Ataques corpo a corpo se repetem mais 2 vezes. Eles são 35% mais rápidos e dão 30% menos dano. As repetições dão 22% e 44% mais dano |
+| ESPADA | GOLPES EM SÉRIE | Ataques corpo a corpo são 35% mais rápidos. Parado, eles se repetem mais 2 vezes. As repetições dão 30% menos dano, e depois 22% e 44% mais |
 | LEÃO | TERCEIRO RUGIDO | A cada três ataques corpo a corpo, o terceiro dá 70% mais dano |
 | TUBARÃO | SANGUE NA ÁGUA | Ataques têm 25% de chance de causar sangramento *(falta ligar)*. Seu sangramento dá 10% mais dano *(falta ligar)* |
 | GARRA | MUTILAR | Ataques dão 10% mais dano físico. Ataques têm 30% de chance de mutilar *(falta ligar)* |
@@ -85,7 +85,7 @@ O Carlos pediu para não esquecer nenhum atributo que já existe no jogo. Estes 
 | CAJADO | EXPANDIR | Área 30% maior |
 | AMPULHETA | TEMPO CURTO | 25% de velocidade de conjuração |
 | CRISTAL | BARREIRA DE CRISTAL | 20% de escudo de vida. 5% de vida máxima. 10% de recuperação do escudo |
-| MAGO | ECO | Suas magias se repetem mais 1 vez. Você conjura 40% mais rápido |
+| MAGO | ECO | Suas magias se repetem mais 1 vez. você fica preso no lugar até a repetição sair. Você conjura 40% mais rápido |
 | CHAVE | ABREVIAR | Habilidades duram 40% menos e dão 10% mais dano *(falta ligar)* |
 | CHAVE | PROLONGAR | Habilidades duram 30% mais *(falta ligar)* |
 

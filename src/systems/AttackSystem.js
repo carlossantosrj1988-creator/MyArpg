@@ -4,7 +4,6 @@ import {
 import { getItemBase } from '../items/generateItem.js';
 import { getLocalStats } from '../items/itemStats.js';
 
-const BEATS = 12; // múltiplo de todas as sequências (2, 3 e 4 golpes)
 const REPEAT_PACE = 0.55; // as repetições saem em pouco mais da metade do tempo
 const TYPES = ['physical', 'fire', 'cold', 'lightning', 'chaos'];
 const ELEMENTS = ['fire', 'cold', 'lightning'];
@@ -18,7 +17,10 @@ export class AttackSystem {
     this.stats = stats;
     this.equipment = equipment;
     this.turn = 0;
-    this.count = 0; // golpes dados, para as sequências
+    this.count = 0; // golpes dados, para o Terceiro Rugido
+    this.beat = 0; // em que ponto da repetição está
+    this.debt = 0; // ms que as repetições adiantaram
+    this.moving = false; // a cena avisa a cada quadro
   }
 
   getWeapons() {
@@ -35,23 +37,40 @@ export class AttackSystem {
   current() {
     const attacks = this.getAttacks();
     const attack = attacks[this.turn % attacks.length];
-    return { ...attack, ...this.getBeat(attack, this.count) };
+    return { ...attack, ...this.getBeat(attack, this) };
   }
 
   advance() {
-    this.turn = (this.turn + 1) % 2;
-    this.count = (this.count + 1) % BEATS;
+    const { beat, debt, mode, chained } = this.current();
+    if (!(mode === 'spell' && chained)) this.turn = (this.turn + 1) % 2; // a repetição da magia sai pela mesma arma
+    this.count = (this.count + 1) % 3;
+    this.beat = beat;
+    this.debt = debt;
   }
 
-  // Sequência: cada uso bate 1 + repeats vezes, mais juntas, e depois espera o que economizou. O ritmo médio não muda.
-  // boost: quanto este golpe bate a mais. repeat: se é repetição. wait: até o próximo.
-  getBeat({ mode, spell, interval, repeats }, count) {
-    const size = repeats + 1;
-    const beat = count % size;
+  // Sem alvo: a próxima sequência começa do primeiro golpe
+  rest() { this.beat = this.debt = 0; }
+
+  // Sequência de golpes. Corpo a corpo (Golpes em Série): só repete PARADO; andando, sobra a velocidade.
+  // Magia (Eco): repete sempre, e quem conjura fica preso até a repetição sair (ver basicAttack).
+  // As repetições saem mais juntas, e o tempo economizado (debt) é pago na pausa do fim, ou ao começar a andar.
+  // boost: quanto este golpe bate a mais. repeat: se é repetição. wait: até o próximo. beat e debt: como fica depois dele.
+  getBeat({ mode, interval, repeats }, { beat = 0, count = 0, debt = 0, moving = false } = {}) {
     const melee = mode === 'melee';
-    const boost = (melee ? percent(this.stats.sum('meleeRepeatMore') * beat) : 1) *
-      (melee && count % 3 === 2 ? percent(this.stats.sum('thirdStrike')) : 1);
-    return { boost, repeat: beat > 0, wait: interval * (beat < repeats ? REPEAT_PACE : size - REPEAT_PACE * repeats) };
+    const active = melee && moving ? 0 : repeats;
+    const now = active ? beat % (active + 1) : 0;
+    const third = (active >= 2 ? now : count) % 3 === 2;
+    const boost = (melee && now ? percent(-this.stats.sum('meleeRepeatLess')) * percent(this.stats.sum('meleeRepeatMore') * now) : 1) *
+      (melee && third ? percent(this.stats.sum('thirdStrike')) : 1);
+    const chained = now < active;
+    const wait = chained ? interval * REPEAT_PACE : interval + debt;
+    return { boost, repeat: now > 0, chained, wait, beat: chained ? now + 1 : 0, debt: chained ? debt + interval - wait : 0 };
+  }
+
+  // Média da sequência parado, para o painel e o DPS
+  getSequence(attack) {
+    const beats = (attack.repeats + 1) * 3;
+    return Array.from({ length: beats }, (_, count) => this.getBeat(attack, { beat: count, count }).boost).reduce((a, b) => a + b) / beats;
   }
 
   build(item) {
@@ -116,7 +135,7 @@ export class AttackSystem {
     steps.increased = steps.base + steps.flat > 0 ? hit / (steps.base + steps.flat) / steps.level : 1;
     steps.critical = 1 + attack.criticalChance / 100 * (attack.criticalMultiplier - 1);
     steps.double = percent(attack.doubleChance);
-    steps.sequence = Array.from({ length: BEATS }, (_, count) => this.getBeat(attack, count).boost).reduce((a, b) => a + b) / BEATS;
+    steps.sequence = this.getSequence(attack);
     attack.steps = steps;
     attack.average = hit * steps.critical * steps.double * steps.sequence;
     return attack;

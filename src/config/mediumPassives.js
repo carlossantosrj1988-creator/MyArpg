@@ -38,7 +38,7 @@ export const MEDIUM_PASSIVES = {
   ],
   ESPADA: [
     { name: 'CARA A CARA', lines: [['ATAQUES COM ESPADA DÃO ATÉ 25% MAIS DANO QUANTO MAIS PERTO O INIMIGO ESTIVER', [flat('swordClose', 25)]]] },
-    { name: 'GOLPES EM SÉRIE', lines: [['ATAQUES CORPO A CORPO SE REPETEM MAIS 2 VEZES', [flat('meleeRepeat', 2)]], ['ELES SÃO 35% MAIS RÁPIDOS E DÃO 30% MENOS DANO', [flat('moreMeleeSpeed', 35), flat('moreMelee', -30)]], ['AS REPETIÇÕES DÃO 22% E 44% MAIS DANO', [flat('meleeRepeatMore', 22)]]] }
+    { name: 'GOLPES EM SÉRIE', lines: [['ATAQUES CORPO A CORPO SÃO 35% MAIS RÁPIDOS', [flat('moreMeleeSpeed', 35)]], ['PARADO, ELES SE REPETEM MAIS 2 VEZES', [flat('meleeRepeat', 2)]], ['AS REPETIÇÕES DÃO 30% MENOS DANO, E DEPOIS 22% E 44% MAIS', [flat('meleeRepeatLess', 30), flat('meleeRepeatMore', 22)]]] }
   ],
   LEÃO: [{ name: 'TERCEIRO RUGIDO', lines: [['A CADA TRÊS ATAQUES CORPO A CORPO, O TERCEIRO DÁ 70% MAIS DANO', [flat('thirdStrike', 70)]]] }],
   TUBARÃO: [{ name: 'SANGUE NA ÁGUA', lines: [['ATAQUES TÊM 25% DE CHANCE DE CAUSAR SANGRAMENTO'], ['SEU SANGRAMENTO DÁ 10% MAIS DANO']] }],
@@ -80,7 +80,7 @@ export const MEDIUM_PASSIVES = {
   LUA: [{ name: 'MARÉ DA LUA', lines: [LIFE(8), SHIELD(12), ['20% DE RECARGA DO ESCUDO DE VIDA', [more('energyShieldRecharge', 20)]]] }],
   CORUJA: [{ name: 'NOITE EM CLARO', lines: [MANA(20), MANA_REGEN(20), LIFE(5)] }],
   OLHO: [{ name: 'SURTO ARCANO', lines: [['AO GASTAR MANA COM MAGIAS, POR 4 S: 14% MAIS DANO DE MAGIA, 20% DE CONJURAÇÃO E 30% DE REGENERAÇÃO DE MANA']] }],
-  MAGO: [{ name: 'ECO', lines: [['SUAS MAGIAS SE REPETEM MAIS 1 VEZ', [flat('spellRepeat', 1)]], ['VOCÊ CONJURA 40% MAIS RÁPIDO', [flat('moreCastSpeed', 40)]]] }],
+  MAGO: [{ name: 'ECO', lines: [['SUAS MAGIAS SE REPETEM MAIS 1 VEZ. VOCÊ FICA PRESO NO LUGAR ATÉ A REPETIÇÃO SAIR', [flat('spellRepeat', 1)]], ['VOCÊ CONJURA 40% MAIS RÁPIDO', [flat('moreCastSpeed', 40)]]] }],
   LIVRO: [{ name: 'MAGIA CALCULADA', lines: [['MAGIAS DÃO 25% MAIS DANO', [flat('moreSpell', 25)]], ['80% MENOS CHANCE DE CRÍTICO', [flat('moreCriticalChance', -80)]]] }],
   AMPULHETA: [{ name: 'TEMPO CURTO', lines: [['25% DE VELOCIDADE DE CONJURAÇÃO', [flat('castSpeed', 25)]]] }],
   CAJADO: [

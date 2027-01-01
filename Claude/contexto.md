@@ -332,3 +332,4 @@ Testado em navegador com toque simulado (dano, morte, três reinícios, joystick
 - 0.21: as 74 passivas médias distribuídas (`src/config/mediumPassives.js`, mapa em `Claude/mapa-passivas-medias.md`). `PlayerStats.product` faz os "% mais". Verde no cartão funciona, cinza ainda não.
 - 0.22: dano em passiva média é sempre "% mais" (more).
 - 0.23: ligadas 7 médias que só faltavam código: Golpes em Série, Terceiro Rugido, Cara a Cara, Eco, Esmagador, Concentrar e Expandir. Sequência de golpes em `AttackSystem.getBeat`. Hoje só o golpe corpo a corpo conta como área.
+- 0.24 [DECIDIDO, Carlos]: Multistrike e Echo têm lógicas diferentes. Golpes em Série: andando só ataca mais rápido; as repetições só saem PARADO, e os 30% a menos valem só nelas. Eco: trava o personagem até a repetição da magia sair.
