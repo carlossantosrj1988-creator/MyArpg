@@ -117,4 +117,21 @@ O Carlos está explicando por partes (2027-01-01). **Nada no jogo até ele dizer
 - **[DECIDIDO]** O jogo vai aceitar controle Bluetooth, pareado com o celular, para jogar com a imagem na TV. O dele é no formato do PS4 (DualShock 4).
 - **[DECIDIDO]** Em **Opções** dá para **trocar os botões** do controle.
 - Os botões são pela **posição**, e não pela letra, porque cada controle dá um nome.
-- **[PENDENTE]** Que botão faz o quê. Ainda não está no jogo: só mexer quando ele mandar.
+- **[DECIDIDO]** Botões (o Carlos aprovou a lista e mudou o ataque):
+
+| Botão (PS4) | Na luta | Nos menus |
+|---|---|---|
+| Analógico esquerdo | andar | |
+| X | pegar item | **aciona** o que está marcado |
+| Bolinha | rolar, teleportar ou correr | **cancela** ou volta |
+| **Quadrado** | **liga e desliga a habilidade** | |
+| Triângulo | Itens | |
+| L1 / R1 | poção de Vida / de Mana | |
+| Options / Share | Opções / Status | |
+| Touchpad (apertar) | Árvore de passivas | |
+| Setinhas | | andam pelos botões |
+| L2, R2, analógico direito | livres, para as habilidades que ainda vêm | |
+
+- **[DECIDIDO]** Na **árvore de passivas**, quem anda pelos nós é a **setinha** (o cursor), e não o analógico.
+- **[TESTE]** (Claude) A setinha pula de um nó para o vizinho; o analógico direito arrasta o mapa; L2 e R2 afastam e aproximam.
+- Ainda não está no jogo: só mexer quando ele mandar.
