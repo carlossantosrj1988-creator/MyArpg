@@ -42,4 +42,4 @@ DES + INT fechado.
 ## DES
 
 - **ADAGA** [DECIDIDO]: 6% de velocidade de ataque em cada uma das 2.
-- **BOTA** [DECIDIDO]: 5% de Evasão aumentada em cada uma das 5. Os dois caminhos ficam como estão (ele não pediu para tirar).
+- **BOTA** [DECIDIDO]: tronco (1) e um caminho (2) com 5% de Evasão aumentada em cada; o outro caminho (2) com 4% de Vida máxima aumentada em cada.
