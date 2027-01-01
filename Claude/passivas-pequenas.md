@@ -3,7 +3,7 @@
 Uma constelação por vez, em sentido horário, do INT até FOR + INT. **Nada no jogo até ele dizer que terminou.** Mandar sempre **uma média de cada vez**, curtinho.
 Valor **por pequena**. Sem número dito por ele: o do PoE 1, como [TESTE].
 
-**Valores padrão [DECIDIDO]:** quando ele disser só o atributo, usar o número já definido antes: conjuração 6%, Escudo 4%, Vida 4%, regeneração de Mana 10%, dano de magia 10%, dano elemental 10%, dano de um elemento 12%, dano em área 10 a 12%, área de efeito 5%, duração 10%.
+**Valores padrão [DECIDIDO]:** quando ele disser só o atributo, usar o número já definido antes: conjuração 6%, Escudo 4%, Vida 4%, regeneração de Mana 10%, dano de magia 10%, dano elemental 10%, dano de um elemento 10% (**12% só no Titã**, no topo), dano de caos 10%, dano de ataque 10%, velocidade de ataque 6%, chance de crítico 5%, dano em área 10 a 12%, área de efeito 5%, duração 10%.
 
 **Mana [DECIDIDO]:** em passiva pequena, "mana" quer dizer sempre **regeneração de Mana**. Nenhuma pequena dá Mana máxima aumentada.
 
@@ -33,7 +33,7 @@ INT fechado. O Carlos quis fazer o Titã logo em seguida, antes de DES + INT (pa
 - **SERPENTE** [DECIDIDO]: tronco (3) com 10% de dano de caos aumentado em cada; um lado (2) com 10% de dano de caos aumentado em cada; o outro lado (2) com 5% de chance de envenenar em cada. (Veneno ainda não existe no jogo.)
 - **GATO** [DECIDIDO]: saem as 3 pequenas do lado do centro, perto do hexágono do personagem (g116, g117, g118): deixa de ser ponte. Ficam as 3 do lado de fora (g320 a g322, entrada m-F), com 4% de Vida máxima aumentada em cada.
 - **BORBOLETA** [DECIDIDO]: ganha **mais uma pequena** num dos lados, ficando 3 de um e 2 do outro (8 no total). Tronco (3) com 10% de dano de ataque aumentado em cada; lado de 3 com 6% de velocidade de ataque em cada; lado de 2 com 10% de dano de ataque aumentado em cada.
-- **PENA** [DECIDIDO]: 12% de dano de gelo aumentado em cada uma das 3.
+- **PENA** [DECIDIDO]: 10% de dano de gelo aumentado em cada uma das 3.
 
 DES + INT fechado.
 
