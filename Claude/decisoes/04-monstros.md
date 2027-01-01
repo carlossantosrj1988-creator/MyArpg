@@ -102,6 +102,7 @@ O sorteio é como um baralho: a quantidade de cada tipo é certa, e só o lugar 
 - **[DECIDIDO]** Consequência desejada: um hit vindo de além do teto acerta o grupo e ele **não sabe o que está acontecendo**. Levar dano não acorda sempre; só aumenta a área.
 - **[TESTE]** O tamanho da tela seria um número fixo, igual em todos os celulares, para a dificuldade não mudar com o aparelho.
 - **[DECIDIDO]** Quem bate no teto volta **até a metade do teto** antes de brigar de novo, para não ficar sendo puxado toda hora.
+- **[DECIDIDO]** Criatura nossa que bateu no teto e em **5 segundos** não conseguiu voltar até a metade (presa numa parede, lenta demais) **reaparece perto do jogador**. **Feito (0.37)** no Irmão de Combate; as criaturas usam o mesmo `RETURN_LIMIT`.
 - **[TESTE]** O monstro usa a mesma regra: você passou do teto, ele desiste e volta para o lugar dele. No caminho, só te percebe de novo dentro de metade do teto.
 - **Feito (0.36)** nos monstros e no Irmão de Combate. Aparece **!** quando ele te vê e **?** quando leva hit sem saber de quem.
 - **[TESTE]** Números em `src/config/vision.js`: tela 400 px; corpo a corpo 200, à distância 300, chefe 300; alerta dura 5 s, dobra, e **triplica nos raros**.

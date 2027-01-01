@@ -1,4 +1,5 @@
-import { RETURN_SHARE, VISION_CAP } from '../config/vision.js';
+import { RETURN_LIMIT, RETURN_SHARE, VISION_CAP } from '../config/vision.js';
+import { MAP } from '../config/constants.js';
 import { Player } from '../entities/Player.js';
 import { CombatSystem } from './CombatSystem.js';
 import { SkillSystem } from './SkillSystem.js';
@@ -12,7 +13,7 @@ import { SupportArt } from '../ui/SupportArt.js';
 export const TWIN_COLOR = 0x6fa8e8;
 // Distâncias em px. Testes do Claude
 // leash: o teto, igual ao das nossas criaturas. Bateu nele, larga a briga e volta até a metade
-const AI = { leash: VISION_CAP.creature, back: VISION_CAP.creature * RETURN_SHARE, lost: 720, rush: VISION_CAP.creature, side: 64, scared: 130, hurry: 1.35 };
+const AI = { leash: VISION_CAP.creature, back: VISION_CAP.creature * RETURN_SHARE, rush: VISION_CAP.creature, side: 64, scared: 130, hurry: 1.35 };
 const distance = (a, b) => Math.hypot(a.x - b.x, a.y - b.y);
 const toward = (from, to, strength = 1) => { const far = distance(from, to) || 1; return { x: (to.x - from.x) / far * strength, y: (to.y - from.y) / far * strength }; };
 
@@ -38,7 +39,7 @@ export function chooseMove({ twin, player, enemies, ranged, range, returning }) 
 // A duplicata na luta: corpo, vida, ataque e cabeça próprios.
 export class TwinFighter {
   constructor(scene, twin, { walls, onDeath }) {
-    Object.assign(this, { scene, twin, onDeath });
+    Object.assign(this, { scene, twin, walls, onDeath });
     const { player, enemySystem, combatEffects } = scene;
     this.body = new Player(scene, player.x - 60, player.y + 30, { stats: twin.stats, color: TWIN_COLOR });
     this.collider = scene.physics.add.collider(this.body, walls);
@@ -78,7 +79,7 @@ export class TwinFighter {
     this.mobility.setLevel(scene.player.stats.level);
     this.mobility.selected = scene.mobility.selected;
     this.mobility.update(delta);
-    this.think();
+    this.think(delta);
     this.life.update(delta);
     if (!this.active) return;
     this.shield.update(delta);
@@ -93,14 +94,33 @@ export class TwinFighter {
     body.setDepth(9.5);
   }
 
-  think() {
+  // Volta para perto do personagem, num ponto sem parede
+  reappear() {
+    const { scene, body } = this;
+    const { player } = scene;
+    const walls = this.walls.getChildren().map((wall) => wall.getBounds());
+    const free = ({ x, y }) => x > 30 && y > 30 && x < MAP.width - 30 && y < MAP.height - 30
+      && !walls.some((wall) => x > wall.left - 22 && x < wall.right + 22 && y > wall.top - 22 && y < wall.bottom + 22);
+    const spots = Array.from({ length: 8 }, (_, i) => ({ x: player.x + Math.cos(i * Math.PI / 4) * 55, y: player.y + Math.sin(i * Math.PI / 4) * 55 }));
+    const spot = spots.find(free) ?? player;
+    for (const at of [{ x: body.x, y: body.y }, spot]) {
+      const ring = scene.add.circle(at.x, at.y, 18, TWIN_COLOR, 0.6).setDepth(8);
+      scene.tweens.add({ targets: ring, scale: 2.4, alpha: 0, duration: 300, onComplete: () => ring.destroy() });
+    }
+    body.body.reset(spot.x, spot.y);
+    this.returning = false;
+    this.returningFor = 0;
+  }
+
+  think(delta) {
     const { scene, body, mobility } = this;
     const { player } = scene;
-    if (distance(body, player) > AI.lost) body.body.reset(player.x - 50, player.y); // ficou presa: aparece do lado dele
     const [attack] = this.attacks.getAttacks();
     const enemies = scene.enemySystem.group.getChildren().filter((enemy) => enemy.active && !(enemy.invulnerable > 0));
     const plan = chooseMove({ twin: body, player, enemies, ranged: attack.mode !== 'melee', range: attack.range, returning: this.returning });
     this.returning = Boolean(plan.returning);
+    this.returningFor = this.returning ? (this.returningFor ?? 0) + delta : 0;
+    if (this.returningFor >= RETURN_LIMIT) return this.reappear(); // presa em algum lugar
     const still = !plan.move.x && !plan.move.y;
     this.attacks.moving = !still;
     // Movimentação sozinha: a de longe foge; a de perto alcança. A Corrida ela não usa
