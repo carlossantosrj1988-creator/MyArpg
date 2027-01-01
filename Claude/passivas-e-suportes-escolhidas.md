@@ -136,7 +136,7 @@ Resumo de `suportes-poe1.md`, depois de o Carlos ver as 224. Se mudar lá, mudar
 
 **For e Int**
 
-- **Spellblade**: Magias ganham 40% do dano da sua arma corpo a corpo de uma mão.
+- **Spellblade**: Magias ganham 50% do dano da sua arma corpo a corpo de uma mão.
 
 **Dex e Int**
 
@@ -175,9 +175,9 @@ Resumo de `suportes-poe1.md`, depois de o Carlos ver as 224. Se mudar lá, mudar
 **Dex e Int**
 
 - **Bonechill**: Resfriar fica 25% mais forte, e o resfriado também recebe mais dano de gelo.
-- **Cast On Critical Strike**: Ver a decisão ao lado.
-- **Cast on Death**: Ver a decisão ao lado.
-- **Cast while Channelling**: Ver a decisão ao lado.
+- **Cast On Critical Strike**: Dar crítico com um ataque solta uma magia sozinha.
+- **Cast on Death**: Ao morrer, solta uma magia sozinha.
+- **Cast while Channelling**: Canalizando, solta outra magia de tempos em tempos.
 - **Deadly Ailments**: 30% mais dano de sangramento, veneno e queimadura, com 80% menos dano no golpe.
 - **Decay**: O golpe deixa dano de caos por 10 s.
 - **Focused Channelling**: Magia canalizada ganha 9% mais dano por segundo, até 60%, e fica mais cara.
