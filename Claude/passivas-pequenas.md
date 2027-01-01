@@ -71,3 +71,4 @@ FOR + DES fechado.
 ## FOR
 
 - **TOURO** [DECIDIDO]: 4% de Vida máxima aumentada em cada uma das 5.
+- **VULCÃO** [DECIDIDO]: 10% de dano de fogo aumentado em cada uma das 4.
