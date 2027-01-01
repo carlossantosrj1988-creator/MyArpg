@@ -256,13 +256,15 @@ export class PassiveTreePanel extends PixelPen {
 
   // ---- Para o controle ----
   get centerId() { return TREE_CENTER; }
+  // A ascendência inteira conta como um nó só, até entrar nela
+  get padCenter() { const middle = this.tree.data.lado / 2; return this.padWhole ??= { id: TREE_CENTER, x: middle, y: middle, radius: CENTER_RADIUS, whole: true }; }
   getNodeSize(node) { return sizeOf(node); }
   getCardLeft() { return this.focus && this.info ? this.layoutCard().x * this.pixel : this.size.width; }
   // Onde o cursor começa: o nó mais perto do meio da tela
   getPadHome() {
     const middle = { x: (this.size.width / 2 - this.view.x) / this.view.zoom, y: (this.size.height / 2 - this.view.y) / this.view.zoom };
     const far = (node) => Math.hypot(node.x - middle.x, node.y - middle.y);
-    return this.tree.data.nos.filter(({ id }) => id !== TREE_CENTER).reduce((best, node) => (far(node) < far(best) ? node : best));
+    return [this.padCenter, ...this.tree.data.nos.filter(({ id }) => id !== TREE_CENTER)].reduce((best, node) => (far(node) < far(best) ? node : best));
   }
 
   // ---- Câmera ----

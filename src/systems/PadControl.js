@@ -135,6 +135,8 @@ class PadControl {
     const rect = this.mode === 'pad' && !this.capture ? top?.rect?.() : null;
     this.mark.hidden = !rect;
     if (!rect) return;
+    this.mark.dataset.label = top.label ?? '';
+    this.mark.classList.toggle('round', Boolean(top.round));
     const home = this.mark.parentElement.getBoundingClientRect();
     Object.assign(this.mark.style, { left: `${rect.left - home.left - 4}px`, top: `${rect.top - home.top - 4}px`, width: `${rect.width + 8}px`, height: `${rect.height + 8}px` });
   }

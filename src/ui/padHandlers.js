@@ -117,12 +117,13 @@ export class DomPad {
 
 // A árvore: a setinha anda pelos nós. X abre o cartão do nó, e de novo acende. Triângulo vai para os botões de cima.
 export class TreePad {
-  constructor(panel) { this.panel = panel; this.noStick = true; this.zone = 'nodes'; }
+  constructor(panel) { this.panel = panel; this.noStick = true; this.zone = 'nodes'; this.inside = false; }
 
-  get nodes() { const { panel } = this; return [...panel.tree.data.nos.filter(({ id }) => id !== panel.centerId), ...panel.ascended]; }
+  // Fora: os nós da árvore e a ascendência como um só. Dentro dela: só os dela
+  get nodes() { const { panel } = this; return this.inside ? panel.ascended : [panel.padCenter, ...panel.tree.data.nos.filter(({ id }) => id !== panel.centerId)]; }
   get node() {
     const { panel } = this;
-    if (panel.focus) this.last = panel.focus;
+    if (panel.focus && panel.focus !== this.last) { this.last = panel.focus; this.inside = panel.isAscended(panel.focus); } // aberto com o dedo
     return this.last ?? panel.getPadHome();
   }
   // Os botões do último quadro: do cartão, ou os de cima
@@ -150,15 +151,15 @@ export class TreePad {
       if (other === node) continue;
       const [x, y] = [other.x - node.x, other.y - node.y];
       const ahead = x * dx + y * dy, far = Math.hypot(x, y);
-      if (ahead <= 0 || ahead < far * 0.5) continue; // até 60 graus para o lado
-      const value = far * (2 - ahead / far) * (linked.has(other.id) ? 0.55 : 1); // quem está ligado vem antes
+      if (ahead <= 0 || ahead < far * (this.inside ? 0.2 : 0.5)) continue; // até 60 graus para o lado; lá dentro são poucos, e vale quase todo lado
+      const value = Math.max(8, far - (other.whole ? other.radius : 0)) * (2 - ahead / far) * (linked.has(other.id) ? 0.55 : 1); // quem está ligado vem antes
       if (value < score) { score = value; best = other; }
     }
     if (best) this.goTo(best);
   }
   goTo(node) {
     this.last = node;
-    this.panel.open(node);
+    this.panel.open(node.whole ? null : node);
     this.follow = node;
   }
   press() {
@@ -172,6 +173,11 @@ export class TreePad {
       else if (this.zone === 'card' && !panel.focus) { this.zone = 'nodes'; panel.open(focus); } // acendeu: continua no mesmo nó
       return;
     }
+    if (this.node.whole) { // entra na ascendência
+      this.inside = true;
+      this.goTo(panel.ascended[0]);
+      return;
+    }
     if (!panel.focus) { this.goTo(this.node); return; }
     this.zone = 'card';
     this.pick = null;
@@ -183,9 +189,12 @@ export class TreePad {
   alt() { this.zone = this.zone === 'bar' ? 'nodes' : 'bar'; this.pick = null; this.at = null; }
   cancel() {
     if (this.zone !== 'nodes') { this.zone = 'nodes'; return; }
+    if (this.inside) { this.inside = false; this.goTo(this.panel.padCenter); return; } // sai dela, e não da árvore
     this.follow = null;
     this.panel.hide();
   }
+  get label() { return this.zone !== 'nodes' ? '' : this.inside ? 'BOLINHA: SAIR' : this.node.whole ? 'X: ENTRAR NA ASCENDÊNCIA' : ''; }
+  get round() { return this.zone === 'nodes' && Boolean(this.node.whole); }
   scroll(x, y, delta) { this.follow = null; this.panel.pan(-x * delta * 0.7, -y * delta * 0.7); }
   zoom(way, delta) { this.panel.zoomBy(Math.exp(way * delta * 0.0016)); }
 
