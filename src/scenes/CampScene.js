@@ -128,9 +128,10 @@ export class CampScene extends Phaser.Scene {
 
   openStages() {
     this.stages = new StageScreen({
-      last: this.registry.get('stage') ?? null,
+      last: this.registry.get('stage') ?? null, stones: this.hero.stones,
       onBack: () => { this.camp.busy = false; },
       onEnter: (stage) => {
+        if (stage.stone) this.hero.stones.remove(stage.stone); // gasta ao usar
         this.saveNow();
         this.registry.set('stage', stage);
         this.scene.start('Game');

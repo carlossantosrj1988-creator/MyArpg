@@ -1,6 +1,8 @@
 import {
   MODES, OPEN_AT_START, STAGE_CONFIG, BOSS_COUNT, STAGE_VIEWS, getPlace, getBoss, getStageLevel, getSurvivalSeconds
 } from '../config/stages.js';
+import { StoneSocket } from './StoneSocket.js';
+import { getPhaseMonsterLevel } from '../config/phaseStones.js';
 import { PlaneRenderer } from './PlaneRenderer.js';
 import { PixelScreen, OFF, ON, inside, wrap } from './PixelScreen.js';
 import { textWidth } from './pixelFont.js';
@@ -15,11 +17,12 @@ const look = { line: '#5a4ea0', side: '#3a3470', a: '#171038', b: '#120c2e' };
 // Escolha do lugar, um por vez, como carro no Need for Speed: a imagem viva grande, o que tem lá
 // e a mensagem da história. FASE, TEMPO e CHEFE usam a mesma tela.
 export class StageScreen extends PixelScreen {
-  // onEnter({ phase, hard, level }): chamado com a tela já preta. onBack(): volta à base
-  constructor({ unlocked = OPEN_AT_START, last = null, onEnter, onBack }) {
+  // stones: as pedras que o personagem carrega. onEnter({ phase, hard, level, stone }): chamado com a tela já preta. onBack(): volta à base
+  constructor({ unlocked = OPEN_AT_START, last = null, stones, onEnter, onBack }) {
     super('stage-screen');
     Object.assign(this, { unlocked, onEnter, onBack });
     this.mode = 0;
+    this.socket = new StoneSocket(this, stones);
     this.places = [last?.phase ?? 1, last?.phase ?? 1, 1, 1]; // onde parou em cada modo
     if (this.places[0] > unlocked) this.unlocked = STAGE_CONFIG.count; // veio do botão de teste
     this.hard = last?.hard ?? false;
@@ -41,6 +44,8 @@ export class StageScreen extends PixelScreen {
     if (this.id === 'infinite') return INFINITE;
     return this.id === 'boss' ? getBoss(this.number) : getPlace(this.number, this.hard);
   }
+  // Com a pedra, o nível sobe o tier dela
+  get level() { return getPhaseMonsterLevel(getStageLevel(this.number, this.hard), this.socket.stone?.tier ?? 0).cappedLevel; }
   get locked() { return (this.id === 'stage' || this.id === 'survival') && this.number > this.unlocked; }
 
   arrange(width, height, wide) {
@@ -77,6 +82,7 @@ export class StageScreen extends PixelScreen {
       easy: { x: infoX, y: levelY, w: half, h: buttonH }, hard: { x: infoX + half + 2, y: levelY, w: half, h: buttonH },
       enter: { x: infoX, y: enterY, w: sideW, h: buttonH }
     };
+    this.socket.arrange(view, { x, y: viewY, w, h: height - viewY - 5 });
     this.views?.resize(view.w, view.h, 8);
   }
 
@@ -84,6 +90,7 @@ export class StageScreen extends PixelScreen {
     if (this.leaving !== undefined) return;
     this.sound.start();
     const { back, modes, view, previous, next, strip, easy, hard, enter, test } = this.layout;
+    if (this.changing === undefined && this.socket.touch(x, y)) return;
     if (inside(x, y, back, 3)) return this.goBack();
     const mode = modes.findIndex((box) => inside(x, y, box, 1));
     if (mode >= 0) return this.change({ mode });
@@ -95,24 +102,25 @@ export class StageScreen extends PixelScreen {
     if (inside(x, y, previous, 6)) return this.swipe(-1);
     if (inside(x, y, next, 6)) return this.swipe(1);
     if (inside(x, y, strip, 5)) return this.change({ number: Math.min(this.count, Math.max(1, Math.ceil((x - strip.x) / strip.w * this.count))) });
-    if (this.hasLevels && inside(x, y, easy)) return this.level(false);
-    if (this.hasLevels && inside(x, y, hard)) return this.level(true);
+    if (this.hasLevels && inside(x, y, easy)) return this.setHard(false);
+    if (this.hasLevels && inside(x, y, hard)) return this.setHard(true);
     if (inside(x, y, enter) || inside(x, y, view)) this.enter();
   }
 
   get hasLevels() { return this.id === 'stage' || this.id === 'survival'; }
 
   swipe(step) {
-    if (this.leaving !== undefined || this.count < 2) return;
+    if (this.leaving !== undefined || this.socket.picking || this.count < 2) return;
     this.sound.start();
     this.change({ number: (this.number - 1 + step + this.count) % this.count + 1 });
   }
 
   key(key) {
     if (this.leaving !== undefined) return;
+    if (this.socket.picking) { if (key === 'Escape') this.socket.picking = false; return; }
     if (key === 'ArrowLeft') this.swipe(-1);
     else if (key === 'ArrowRight') this.swipe(1);
-    else if (key === 'ArrowUp' || key === 'ArrowDown') this.level(key === 'ArrowUp');
+    else if (key === 'ArrowUp' || key === 'ArrowDown') this.setHard(key === 'ArrowUp');
     else if (key === 'Tab') this.change({ mode: (this.mode + 1) % MODES.length });
     else if (key === 'Enter') this.enter();
     else if (key === 'Escape') this.goBack();
@@ -125,7 +133,7 @@ export class StageScreen extends PixelScreen {
     this.sound.swap();
   }
 
-  level(hard) {
+  setHard(hard) {
     if (!this.hasLevels || hard === this.hard) return;
     this.hard = hard;
     this.sound.tap();
@@ -197,6 +205,7 @@ export class StageScreen extends PixelScreen {
     this.panel(layout.enter, problem ? OFF : { ...ON, line: '#ffe14a', a: '#5a3a08', b: '#4c3006' });
     this.center(problem || 'ENTRAR', layout.enter, !problem || refused ? '#ffffff' : OFF.text);
 
+    this.socket.drawPicker(t);
     if (this.leaving === undefined) return;
     const gone = t - this.leaving; // a imagem cresce, como se ele entrasse nela
     if (this.views && place.view) {
@@ -213,7 +222,7 @@ export class StageScreen extends PixelScreen {
     if (gone >= LEAVE && !this.closed) {
       this.close();
       this.views?.dispose();
-      this.onEnter({ phase: this.number, hard: this.hard, level: getStageLevel(this.number, this.hard) });
+      this.onEnter({ phase: this.number, hard: this.hard, level: this.level, stone: this.socket.stone });
     }
   }
 
@@ -247,6 +256,7 @@ export class StageScreen extends PixelScreen {
       this.center('<', { ...previous, x: previous.x - nudge }, '#ffffff');
       this.center('>', { ...next, x: next.x + nudge }, '#ffffff');
     }
+    this.socket.draw(t);
     const { back } = this.layout;
     this.panel(back, OFF, 3);
     this.center('X', back, '#ffffff');
@@ -310,13 +320,15 @@ export class StageScreen extends PixelScreen {
   }
 
   drawInfo() {
-    const { place, locked, hard, number, layout: { info } } = this;
+    const { place, locked, number, layout: { info } } = this;
+    const { stone } = this.socket;
     const box = this.hasLevels ? info : { ...info, h: info.h + this.layout.enter.h + 3 };
     this.panel(box, { ...look, line: place.color }, 4);
     const columns = Math.floor((box.w - 16) / 6);
-    const lead = { stage: `FASE ${number}  NÍVEL ${getStageLevel(number, hard)}`, survival: `NÍVEL ${getStageLevel(number, hard)}  ${clock(getSurvivalSeconds(number))}`, boss: `CHEFE ${number}`, infinite: '' }[this.id];
+    const lead = { stage: `FASE ${number}  NÍVEL ${this.level}`, survival: `NÍVEL ${this.level}  ${clock(getSurvivalSeconds(number))}`, boss: `CHEFE ${number}`, infinite: '' }[this.id];
     const lines = [...wrap(place.name, columns).map((line) => [line, place.color])];
     if (lead) lines.push([lead, '#ffffff']);
+    if (stone) lines.push([this.id === 'stage' ? `PEDRA T${stone.tier}: NÍVEL +${stone.tier}` : `PEDRA T${stone.tier}`, this.socket.rule.color]);
     if (locked) lines.push(...wrap('TERMINE AS FASES ABERTAS PARA CHEGAR AQUI.', columns).map((line) => [line, '#8e86c8']));
     else {
       lines.push(...wrap(place.about, columns).map((line) => [line, '#c9c4f0']), null);

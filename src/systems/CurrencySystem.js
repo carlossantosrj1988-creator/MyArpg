@@ -51,5 +51,5 @@ export function describeDrop({ kind, id, tier }) {
     return { name, description: text };
   }
   const { name } = STONE_TYPES.find((entry) => entry.id === id);
-  return { name: `${name} T${tier}`, description: `Sobe o nível dos monstros em ${tier}` };
+  return { name: `${name} T${tier}`, description: id === 'phase' ? `Sobe o nível dos monstros da fase em ${tier}` : 'Encaixa no modo dela. O que ela faz vem junto com o modo' };
 }

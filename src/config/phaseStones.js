@@ -12,6 +12,14 @@ export const STONE_TYPES = Object.freeze([
   Object.freeze({ id: 'boss', name: 'Pedra de Chefe', weight: 8, level: 30 })
 ]);
 
+// O encaixe de cada modo: só aceita a pedra dele. O formato e o símbolo também são só dele.
+export const STONE_SOCKETS = Object.freeze({
+  stage: { stone: 'phase', color: '#5dff7a', shape: 'hexagon' },
+  survival: { stone: 'survival', color: '#ff5a5a', shape: 'circle' },
+  boss: { stone: 'boss', color: '#ffe9c8', shape: 'shield' },
+  infinite: { stone: 'infinite', color: '#4fe3ff', shape: 'octagon' }
+});
+
 // T1 no nível 5 e um tier novo a cada 4 níveis.
 export const getPhaseStoneStartLevel = (tier) => 5 + 4 * (tier - 1);
 

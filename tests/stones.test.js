@@ -44,3 +44,25 @@ test('pedras antigas, empilhadas na bolsa, viram peças soltas', () => {
   assert.deepEqual(bag.items.map(({ id, tier }) => [id, tier]), [['boss', 7], ['phase', 3], ['phase', 3]]);
   assert.deepEqual([...currency.keys()], ['currency:spark']);
 });
+
+test('cada modo tem o encaixe dele, e só a pedra dele entra', async () => {
+  const { STONE_SOCKETS, STONE_TYPES } = await import('../src/config/phaseStones.js');
+  const { MODES } = await import('../src/config/stages.js');
+  assert.deepEqual(MODES.map(({ id }) => STONE_SOCKETS[id].stone).sort(), STONE_TYPES.map(({ id }) => id).sort());
+  const { StoneSocket } = await import('../src/title/StoneSocket.js');
+  const bag = new PhaseStoneSystem({});
+  fill(bag, 2); fill(bag, 1, { id: 'boss', tier: 9 });
+  const pen = { id: 'stage', sound: { tap() {}, swap() {} } };
+  const socket = new StoneSocket(pen, bag);
+  socket.arrange({ x: 0, y: 20, w: 200, h: 100 }, { x: 0, y: 20, w: 300, h: 150 });
+  const middle = ({ x, y, w, h }) => [x + w / 2, y + h / 2];
+  assert.equal(socket.fitting.length, 2);
+  socket.touch(...middle(socket.box)); socket.touch(...middle(socket.cell(1)));
+  assert.equal(socket.stone, socket.fitting[1]);
+  pen.id = 'boss'; // outro modo, outro encaixe
+  assert.equal(socket.stone, null);
+  assert.deepEqual(socket.fitting.map(({ tier }) => tier), [9]);
+  pen.id = 'stage';
+  socket.touch(...middle(socket.box)); socket.touch(...middle(socket.remove));
+  assert.equal(socket.stone, null);
+});
