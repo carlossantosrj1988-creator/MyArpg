@@ -104,7 +104,8 @@ Nomes **[DECIDIDO]** pelo Carlos: **Ataque Duplo**, **Ataque Elemental** e **Tir
      - **Não é lacaio** (criatura): conta como **personagem**. Bônus de criatura não valem para ela.
      - Se **morrer**, precisa gastar **1 continue** para reviver.
      - **Não recebe** o efeito do **outro ponto** de ascendência.
-     - **[PENDENTE]** como ela se move e escolhe alvo, e se os monstros a atacam. Leitura do Claude: a base dela (Vida, Mana, atributos) é metade da sua **sem contar os seus itens**; por cima entram os dela pela metade.
+     - **[DECIDIDO]** O jeito dela depende da habilidade: **corpo a corpo** é **na loucura**, vai para cima; **à distância** é **mais defensivo**, mantém distância e recua. **Sempre seguindo** o jogador. No Ataque Elemental, quem decide é a arma dela.
+     - **[TESTE]** Anda, ataca e usa a movimentação sozinha, e os monstros também a atacam. A base dela (Vida, Mana, atributos) é metade da sua **sem contar os seus itens**; por cima entram os dela pela metade.
 - **[DECIDIDO]** **Velocidade de projétil muda o alcance**, como no PoE 1: mais rápido vai mais longe, mais devagar cai antes. Hoje o jogo usa alcance fixo (340 px) e a velocidade só muda o tempo: mudar para todos os projéteis ao aplicar.
 - As 4 do Combatente estão definidas; falta o Carlos dizer que terminou para aplicar e refazer as imagens.
 - **[PENDENTE]** Como se ganham os 2 pontos. Hoje já vêm livres. Remover custa 1 Desfazer.
