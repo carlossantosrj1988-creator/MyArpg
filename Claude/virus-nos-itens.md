@@ -4,7 +4,7 @@ Pedido do Carlos (2027-01-01): o Vírus dos itens **segue a mesma lógica do da 
 
 Isto substitui os 4 resultados de 25% de `decisoes/05`, quando o Carlos fechar. No código ainda valem os antigos.
 
-## Resultados (proposta do Claude, [PENDENTE])
+## Resultados (chances [TESTE])
 
 | Chance | Resultado |
 |---:|---|
@@ -15,7 +15,7 @@ Isto substitui os 4 resultados de 25% de `decisoes/05`, quando o Carlos fechar. 
 | 12% | ganha um implícito de vírus |
 | 8% | ganha um afixo além do máximo (Raro com 5) |
 
-**[PENDENTE]** se os 20% valem para um afixo sorteado ou para todos.
+**[DECIDIDO]** Os 20% caem em **um afixo só**, sorteado. **[TESTE]** Em número pequeno, sobe ou cai 1 ponto, nunca abaixo de 1.
 
 Dobrar ou dividir por 2, da pedra, ficou de fora nos itens: um afixo de dano em dobro quebraria o jogo. No PoE 1 são 4 resultados de 25% (implícito, cor dos encaixes, item novo aleatório, nada).
 
