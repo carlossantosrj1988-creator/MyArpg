@@ -228,7 +228,8 @@ Vai ter mais moedas depois: com peso, a chance das outras cai sozinha.
 - **[PENDENTE]** O bônus extra do Vírus terá uma **lista própria de implícitos de vírus**, que o Carlos vai criar depois. Até lá, ele é tirado dos afixos comuns do item.
 - **[DECIDIDO]** Dentro das fases não dá para fazer nada com os itens: nem identificar, nem equipar, nem usar moeda. Na arena de hoje pode, porque é um teste. (No modo Sobrevivência dá para identificar, ver `03-modos-fases-e-pedras.md`.)
 - **[DECIDIDO]** Três moedas salvam da morte (Carlos, 01/01/2027):
-  - **Vida extra fraca:** encerra a fase e volta do **início da mesma fase**.
-  - **Vida extra forte:** volta **de onde parou**.
+  - **Reboot** (vida extra fraca): encerra a fase e volta do **início da mesma fase**.
+  - **Backup** (vida extra forte): volta **de onde parou**.
   - **Continue:** evita o **game over**, e o personagem volta para a **fogueira** (a base). Também revive a duplicata dos **Irmãos de Combate**.
-  - **[PENDENTE]** nomes, pesos, a partir de que fase caem, se o jogador escolhe qual usar na hora da morte, e o que acontece com o que ele pegou na fase ao usar a fraca ou o continue.
+  - O nome **Continue** é do Carlos e fica. **Reboot** e **Backup** são do Claude, a pedido dele, no estilo das outras moedas.
+  - **[PENDENTE]** pesos, a partir de que fase caem, se o jogador escolhe qual usar na hora da morte, e o que acontece com o que ele pegou na fase ao usar a fraca ou o continue.
