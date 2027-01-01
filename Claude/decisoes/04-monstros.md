@@ -97,6 +97,8 @@ O sorteio é como um baralho: a quantidade de cada tipo é certa, e só o lugar 
 - **[DECIDIDO]** **Corpo a corpo e à distância** têm raio de visão diferente.
 - **[DECIDIDO]** **Alerta:** se o monstro leva um hit e não está vendo quem bateu, o raio dele **dobra**; em alguns monstros, **triplica**.
 - **[DECIDIDO]** **Teto do raio**, já com o alerta: **chefes**, a tela de visão do jogo; **outros monstros**, a tela **mais metade** (1,5 tela).
+- **[DECIDIDO]** O teto é **geral**, e vale também para as **nossas criaturas**: a tela do jogo. O **Frenesi da Matilha** põe o teto **um pouco além** da tela, e elas passam a sair da nossa visão.
+- **[DECIDIDO]** Criatura nossa que **bate no teto larga a briga e volta a seguir** o jogador. Nunca fica parada lá batendo.
 - **[DECIDIDO]** Consequência desejada: um hit vindo de além do teto acerta o grupo e ele **não sabe o que está acontecendo**. Levar dano não acorda sempre; só aumenta a área.
 - **[TESTE]** O tamanho da tela seria um número fixo, igual em todos os celulares, para a dificuldade não mudar com o aparelho.
 - **[PENDENTE]** Depois de ver você, o monstro persegue até morrer ou desiste? Sugestão do Claude: até morrer.
