@@ -10,10 +10,15 @@ import { getLifeLayer } from './lifeLayers.js';
 import { GEAR, PERSON, BAG, TREE, SWORDS, LOCK, CHOOSE, ROLL, TELEPORT, SPRINT } from './icons.js';
 import { drawFrame, drawShield } from './bossFrames.js';
 import { getModLines } from '../items/monsterMods.js';
+import { PAD_SIGNS } from '../config/padActions.js';
+import { padControl } from '../systems/PadControl.js';
+import { settings } from '../systems/Settings.js';
 
 // HUD da partida, no mesmo pixel das telas: um canvas de fundo com as barras, e cada botão com o seu,
 // para poder mudar de tamanho sozinho (tela de Opções).
 // Só deitado: o polegar esquerdo anda e o direito luta. Só os botões recebem toque; o resto deixa o dedo passar para o joystick.
+const PAD_SIZE = 75; // com o controle, os botões viram só aviso: menores, em %
+const PAD_TAGS = { skills: 'attack', move: 'move', life: 'life', mana: 'mana', pick: 'pick', passives: 'tree' };
 const FRAME = 1000 / 30;
 const LEVEL_UP = 1.6;
 const EDGE = 6; // sobra em volta do desenho de cada botão, para etiquetas e números
@@ -123,8 +128,24 @@ export class Hud extends PixelPen {
     this.context = this.pens[id];
     this.context.clearRect(-EDGE, -EDGE, w + EDGE * 2, h + EDGE * 2);
     draw(this.boxes[id]);
+    if (this.padMode && PAD_TAGS[id]) this.tag(PAD_SIGNS[settings.padMap[PAD_TAGS[id]]]);
     if (this.selected === id) this.frame(this.boxes[id]);
     this.context = this.main;
+  }
+
+  // O botão do controle que faz isto, no canto
+  tag({ text, lines, color = '#ffe14a' }) {
+    const w = text ? textWidth(text) + 4 : 11;
+    this.rect(-5, -6, w, 11, '#050507');
+    this.rect(-4, -5, w - 2, 9, '#2a2c48');
+    if (text) this.text(text, -3, -4, color); else this.bitmap(lines, { x: -5, y: -6, w: 11, h: 11 }, color);
+  }
+
+  // Usando o controle, os botões de menu saem da tela. O das passivas só aparece com ponto sobrando
+  followPad() {
+    const padMode = padControl.mode === 'pad' && !this.root.classList.contains('editing');
+    if (padMode !== this.padMode) { this.padMode = padMode; this.resize(); }
+    for (const id of ['items', 'status', 'options', 'passives']) this.buttons[id].style.visibility = padMode && !(id === 'passives' && this.passiveTree.freePoints() > 0) ? 'hidden' : '';
   }
 
   // Botão escolhido na tela de tamanhos
@@ -167,7 +188,7 @@ export class Hud extends PixelPen {
     const low = height - bottom;
     // Em cima: a vida à esquerda, os ícones à direita, e o alvo ou o chefe no meio.
     // Embaixo, à direita: o canto é a habilidade, e o resto cerca o polegar.
-    const spots = layoutButtons({ left: x, top: y, right: edge, bottom: low }, sizeOf, this.places);
+    const spots = layoutButtons({ left: x, top: y, right: edge, bottom: low }, this.padMode ? () => PAD_SIZE : sizeOf, this.places);
     const start = x + 24 + 78;
     const end = Math.max(start + 150, spots.iconsLeft);
     const middle = Math.round(Math.min(Math.max(width / 2, start + 70), end - 70));
@@ -194,6 +215,7 @@ export class Hud extends PixelPen {
     const delta = Math.min(0.1, (now - this.lastDraw) / 1000);
     this.lastDraw = now;
     const t = now / 1000;
+    this.followPad();
     this.context = this.main;
     this.context.clearRect(0, 0, this.layout.width, this.layout.height);
     this.drawJoystick();

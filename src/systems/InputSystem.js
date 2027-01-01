@@ -1,4 +1,6 @@
-// Junta teclado (testes no PC) e joystick (celular) em uma única direção
+import { padControl } from './PadControl.js';
+
+// Junta teclado (testes no PC), joystick (celular) e controle em uma única direção
 export class InputSystem {
   constructor(scene) {
     this.scene = scene;
@@ -9,6 +11,8 @@ export class InputSystem {
   getDirection() {
     const stick = this.scene.scene.get('UI').joystick?.value;
     if (stick && (stick.x || stick.y)) return stick;
+
+    if (padControl.stick.x || padControl.stick.y) return padControl.stick;
 
     const c = this.cursors;
     const k = this.wasd;

@@ -86,6 +86,17 @@ export class CharacterScreen extends PixelScreen {
     this.planes?.resize(scene.w, scene.h, 6);
   }
 
+  getPadSpots() {
+    if (this.leaving !== undefined) return [];
+    if (this.naming) { // sem teclado, sai com um nome pronto
+      const { naming } = this;
+      return [{ ...naming.done, key: 'done', home: true, run: () => { if (!naming.name) naming.input.value = 'ERRANTE'; naming.confirm(); } }, { ...naming.back, key: 'undo' }];
+    }
+    const { back, previous, next, play, skills } = this.layout;
+    return [{ ...play, key: 'play', home: true }, { ...previous, key: 'previous' }, { ...next, key: 'next' }, ...skills.map((box, i) => ({ ...box, key: `skill${i}` })), { ...back, key: 'back' }];
+  }
+  padSide(step) { if (!this.naming && this.leaving === undefined) this.change(step); }
+
   touch(x, y) {
     if (this.leaving !== undefined) return;
     this.sound.start();

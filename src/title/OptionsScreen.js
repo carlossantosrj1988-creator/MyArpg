@@ -1,7 +1,7 @@
 import { PixelScreen, OFF, ON, inside } from './PixelScreen.js';
 import { ButtonsScreen } from './ButtonsScreen.js';
 import { FilterScreen } from './FilterScreen.js';
-import { GamepadScreen } from './GamepadScreen.js';
+import { PadMapScreen } from './PadMapScreen.js';
 import { textWidth } from './pixelFont.js';
 import { ArcadeSound } from './arcadeSound.js';
 import { settings, changeSetting } from '../systems/Settings.js';
@@ -12,12 +12,14 @@ const LOOK = { line: '#21e6ff', side: '#1a6a8a', a: '#12153a', b: '#0e102e' };
 // Opções, por cima da partida ou da base.
 export class OptionsScreen extends PixelScreen {
   // exits: [{ name, action }], os botões do pé. onClose(): fechou sem sair
-  constructor({ exits = [], onClose }) {
+  // notice: aviso no alto (ex.: controle desligado)
+  constructor({ exits = [], onClose, notice = '' }) {
     super('options-screen');
     // Os três primeiros do pé abrem outra tela e voltam para cá
     this.exits = [{ name: 'BOTÕES', stay: true, action: () => this.openOther(ButtonsScreen) }, { name: 'FILTRO', stay: true, action: () => this.openOther(FilterScreen) },
-      { name: 'CONTROLE', stay: true, action: () => this.openOther(GamepadScreen) }, ...exits];
+      { name: 'CONTROLE', stay: true, action: () => this.openOther(PadMapScreen) }, ...exits];
     this.onClose = onClose;
+    this.notice = notice;
     this.sound = new ArcadeSound();
     this.root.setAttribute('aria-label', 'Opções: música, efeitos, avisos de combate, tamanho dos botões, filtro de itens e controle.');
     this.open();
@@ -44,6 +46,11 @@ export class OptionsScreen extends PixelScreen {
       numbers: { x: x + w - 74, y: line(2), w: 64, h: tall }, criticals: { x: x + w - 74, y: line(3), w: 64, h: tall }, screen: { x: x + w - 74, y: line(4), w: 64, h: tall },
       exits: this.exits.map((_, i) => ({ x: startOf(i), y: y + h - 30, w: startOf(i + 1) - startOf(i) - 2, h: 24 }))
     };
+  }
+
+  getPadSpots() {
+    const { music, effects, numbers, criticals, screen, exits, close } = this.layout;
+    return [{ ...numbers, home: true }, criticals, ...(isTouchDevice() ? [] : [screen]), ...[music, effects].flatMap(({ less, more }) => [less, more]), ...exits, close];
   }
 
   touch(x, y) {
@@ -95,6 +102,7 @@ export class OptionsScreen extends PixelScreen {
     c.fillRect(0, 0, width, height);
     this.panel(box, LOOK, 6);
     this.text('OPÇÕES', box.x + 14, box.y + 9, '#21e6ff');
+    if (this.notice) this.text(this.notice, box.x + 70, box.y + 9, '#ff9a5a');
     this.panel(close, OFF, 3);
     this.center('X', close, '#ffffff');
     for (const [name, label, color] of [['music', 'MÚSICA', '#ff3fd0'], ['effects', 'EFEITOS', '#ffd23f']]) {

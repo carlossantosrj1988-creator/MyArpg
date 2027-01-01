@@ -44,6 +44,11 @@ export class FilterScreen extends PixelScreen {
     }
   }
 
+  getPadSpots() {
+    const { close, show, rows } = this.layout;
+    return [...rows.flatMap(({ cells }) => cells.map(({ box, key }) => ({ ...box, key }))), show, close];
+  }
+
   touch(x, y) {
     this.sound.start();
     const { box, close, show, rows } = this.layout;

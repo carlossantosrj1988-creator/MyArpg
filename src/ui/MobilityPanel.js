@@ -1,3 +1,5 @@
+import { padControl } from '../systems/PadControl.js';
+import { DomPad } from './padHandlers.js';
 import { MOBILITY_OPTIONS } from '../config/mobility.js';
 
 // Escolha permanente da mobilidade. Tocar no cartão só seleciona; o botão de baixo confirma.
@@ -35,6 +37,7 @@ export class MobilityPanel {
       if (this.mobility.choose(this.option)) this.hide();
     });
     document.getElementById('game').appendChild(this.root);
+    padControl.add(this.root, new DomPad(this.root, { cancel: () => this.hide() }));
     scene.events.once('shutdown', () => this.root.remove());
   }
 

@@ -1,4 +1,6 @@
 import { PixelPen } from './PixelPen.js';
+import { PixelPad } from '../ui/padHandlers.js';
+import { padControl } from '../systems/PadControl.js';
 
 export { SHADE } from './PixelPen.js';
 export const OFF = { line: '#6c7078', side: '#44474e', a: '#17181c', b: '#131417', text: '#8e929c' };
@@ -47,6 +49,7 @@ export class PixelScreen extends PixelPen {
   // No fim do construtor de quem herda, com tudo pronto
   open() {
     document.getElementById('game').appendChild(this.root);
+    padControl.add(this.root, this.padHandler ?? new PixelPad(this));
     window.addEventListener('keydown', this.onKey);
     window.addEventListener('resize', this.onResize);
     this.resize();

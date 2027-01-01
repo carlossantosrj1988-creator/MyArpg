@@ -136,8 +136,15 @@ O Carlos está explicando por partes (2027-01-01). **Nada no jogo até ele dizer
 - **[TESTE]** (Claude) A setinha pula de um nó para o vizinho; o analógico direito arrasta o mapa; L2 e R2 afastam e aproximam.
 - **Feito (0.61): só o teste**, em Opções, CONTROLE. A tela pede um botão por vez, mostra o resultado e guarda em `settings.pad`. O botão **COPIAR** (ideia do Carlos) junta tudo em texto para ele colar na conversa. `src/title/GamepadScreen.js` e `src/systems/Gamepad.js`.
 - O jogo dele é o **app** (WebView), e não o Chrome. Cuidado: a bolinha pode valer como "voltar" do Android, e `Jogo.java` manda o app para o fundo.
-- O **touchpad não serve** de botão: no celular o Android faz dele um mouse (visto pelo Carlos no teste). Saiu do teste na 0.62. **[PENDENTE]** Outro botão para abrir a Árvore de passivas.
+- O **touchpad não serve** de botão: no celular o Android faz dele um mouse (visto pelo Carlos no teste). Saiu do teste na 0.62. A Árvore foi para o L2.
 - **Resultado do teste (2027-01-01), Moto G34, Android 15, no app:** controle `054c:09cc`, mapa `standard`, 17 botões, **treme: sim**. Os 14 botões e setinhas vieram **todos na ordem padrão**, e a **bolinha não tirou o jogo da tela**: não precisa refazer o APK.
   - Os eixos do analógico saíram trocados no texto por **falha do teste**, e não do controle: ele avançava com a volta do analógico ao centro (E0 -1 e logo E0 +0,81; E1 +1 e logo E1 -1). Os valores batem com o padrão (E0 e E1 no esquerdo, E2 e E3 no direito).
   - No código: com `mapping === 'standard'`, usar `STANDARD_PAD` e **ignorar os eixos salvos** em `settings.pad`. E o teste precisa esperar o analógico parar no meio.
-- Os botões na luta e nos menus **ainda não estão no jogo**: esperar o resultado do teste e o ok dele.
+- **Feito (0.63): o controle no jogo inteiro**, sem tremer (**[DECIDIDO]**: o Carlos não curte).
+  - Luta: a tabela acima, com a Árvore no **L2** (sugestão do Claude). Em Opções, CONTROLE, dá para trocar os botões; quem já usava o botão fica com o antigo.
+  - Menus: setinha ou analógico esquerdo andam, X aciona, bolinha volta, L1 e R1 trocam a aba ou a fase, analógico direito rola. O marcado tem um contorno piscando. Na base, a bolinha não sai, para ninguém sair sem querer.
+  - Árvore: setinha anda pelos nós, X abre os botões do cartão e X de novo acende, analógico direito arrasta, L2 e R2 dão zoom, triângulo vai para VER TUDO, ZERAR e BUSCAR.
+  - Usando o controle, os botões de menu somem e os outros diminuem, com o sinal do botão no canto. Tocou na tela, volta tudo. Se ele desligar no meio da luta, o jogo pausa com aviso.
+  - Sem teclado, o nome do personagem novo sai ERRANTE. Digitar o nome e buscar na árvore ainda pedem o toque.
+  - No código: `src/systems/PadControl.js` (leitura e quem recebe), `src/ui/padHandlers.js` (como anda em cada tipo de tela), `src/config/padActions.js`. Tela em pixel nova precisa de `getPadSpots()`.
+- O Carlos pensou os layouts **como se jogasse num SNES**, com controle: manter telas em grade, com botões que se alcançam pela setinha.

@@ -6,6 +6,8 @@ import { MEDIUMS } from '../config/mediumPassives.js';
 import { ELEMENTS } from '../config/titan.js';
 import { CENTER_RADIUS } from '../config/passiveTreeLayout.js';
 import { PassiveTree, TREE_CENTER } from '../systems/PassiveTree.js';
+import { padControl } from '../systems/PadControl.js';
+import { TreePad } from './padHandlers.js';
 import { PixelPen } from '../title/PixelPen.js';
 import { getPixelSize, inside, wrap, OFF } from '../title/PixelScreen.js';
 import { textWidth } from '../title/pixelFont.js';
@@ -106,6 +108,7 @@ export class PassiveTreePanel extends PixelPen {
     }
     this.bindGestures();
     document.getElementById('game').appendChild(this.root);
+    padControl.add(this.root, new TreePad(this));
 
     // O teclado aberto encolhe a tela em alguns celulares: enquanto ele escreve, o céu fica como estava
     const resize = () => { if (this.visible && !(document.activeElement === this.input && this.root.clientWidth === this.size.width)) this.measure(); };
@@ -249,6 +252,17 @@ export class PassiveTreePanel extends PixelPen {
       if (gap < Math.max(26 / view.zoom, 26, sizeOf(node)) && gap < distance) { distance = gap; best = node; }
     }
     this.open(best !== this.focus ? best : null);
+  }
+
+  // ---- Para o controle ----
+  get centerId() { return TREE_CENTER; }
+  getNodeSize(node) { return sizeOf(node); }
+  getCardLeft() { return this.focus && this.info ? this.layoutCard().x * this.pixel : this.size.width; }
+  // Onde o cursor começa: o nó mais perto do meio da tela
+  getPadHome() {
+    const middle = { x: (this.size.width / 2 - this.view.x) / this.view.zoom, y: (this.size.height / 2 - this.view.y) / this.view.zoom };
+    const far = (node) => Math.hypot(node.x - middle.x, node.y - middle.y);
+    return this.tree.data.nos.filter(({ id }) => id !== TREE_CENTER).reduce((best, node) => (far(node) < far(best) ? node : best));
   }
 
   // ---- Câmera ----

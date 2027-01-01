@@ -31,3 +31,28 @@ test('sem controle não quebra, e o salvo estranho é ignorado', () => {
   assert.deepEqual(PAD_BUTTONS.map(({ id }) => id).sort(), Object.keys(STANDARD_PAD).sort());
   assert.deepEqual([describeLink({ b: 2 }), describeLink(STANDARD_PAD.leftX), describeLink(null)], ['B2', 'E0+', '-']);
 });
+
+const { PAD_ACTIONS, PAD_SIGNS, cleanPadMap, swapPad } = await import('../src/config/padActions.js');
+const { pickNext } = await import('../src/ui/padHandlers.js');
+
+test('trocar botão: quem usava ele fica com o antigo, e mapa estranho volta ao padrão', () => {
+  const map = cleanPadMap(null);
+  assert.deepEqual([map.attack, map.pick, map.move, map.life, map.tree], ['square', 'cross', 'circle', 'l1', 'l2']);
+  const next = swapPad(map, 'attack', 'cross');
+  assert.deepEqual([next.attack, next.pick], ['cross', 'square']);
+  assert.equal(swapPad(map, 'attack', 'r2').attack, 'r2');
+  assert.deepEqual(cleanPadMap(next), next);
+  assert.deepEqual(cleanPadMap({ ...map, attack: 'cross' }), map); // repetido
+  assert.deepEqual(cleanPadMap({ attack: 'x' }), map);
+  for (const { button } of PAD_ACTIONS) assert.ok(PAD_SIGNS[button], button);
+});
+
+test('a setinha vai para o mais perto naquele sentido', () => {
+  const box = (x, y) => ({ x, y, w: 20, h: 10 });
+  const grid = [box(0, 0), box(30, 0), box(60, 0), box(0, 20), box(30, 20)];
+  assert.equal(pickNext(grid[0], grid, 1, 0), grid[1]);
+  assert.equal(pickNext(grid[1], grid, 0, 1), grid[4]);
+  assert.equal(pickNext(grid[4], grid, -1, 0), grid[3]);
+  assert.equal(pickNext(grid[2], grid, 1, 0), null);
+  assert.equal(pickNext(grid[2], grid, 0, 1), grid[4]); // não há nada embaixo: vale o da diagonal
+});

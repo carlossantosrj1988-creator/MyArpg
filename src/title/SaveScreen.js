@@ -79,6 +79,14 @@ export class SaveScreen extends PixelScreen {
 
   get slot() { return this.save.slots[this.selected - 1] ?? null; }
 
+  getPadSpots() {
+    if (this.leaving !== undefined) return [];
+    const { rows, erase, yes, no } = this.layout;
+    if (this.erasing) return [{ ...no, key: 'no', home: true }, { ...yes, key: 'yes' }];
+    return [...rows.map((box, i) => ({ ...box, key: `row${i}`, home: i === this.selected, focus: () => { if (i !== this.selected) this.press(i); } })), ...(this.slot ? [{ ...erase, key: 'erase' }] : [])];
+  }
+  padCancel() { this.erasing = false; }
+
   touch(x, y) {
     if (this.leaving !== undefined) return;
     this.sound.start();

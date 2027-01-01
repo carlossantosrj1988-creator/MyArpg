@@ -63,6 +63,13 @@ export class CampScreen extends PixelScreen {
     });
   }
 
+  getPadSpots() {
+    if (this.busy || this.chosen || (!this.camp && !this.failed)) return [];
+    const { exit, options } = this.layout;
+    return [...SPOTS.map(({ id }) => ({ ...this.boxes[id], key: id, home: id === 'portal', run: () => this.choose(id) })), { ...exit, key: 'exit' }, { ...options, key: 'options' }];
+  }
+  padCancel() {} // sair da base é só no botão
+
   touch(x, y) {
     if (this.busy || this.chosen) return;
     this.sound.start();

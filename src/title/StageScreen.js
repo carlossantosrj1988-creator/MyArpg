@@ -87,6 +87,16 @@ export class StageScreen extends PixelScreen {
     this.views?.resize(view.w, view.h, 8);
   }
 
+  getPadSpots() {
+    if (this.leaving !== undefined) return [];
+    const { socket } = this;
+    if (socket.picking) return [...socket.fitting.map((_, i) => ({ ...socket.cell(i), key: `stone${i}` })), { ...socket.close, key: 'shut' }];
+    const { back, modes, previous, next, easy, hard, enter } = this.layout;
+    const keyed = (boxes) => Object.entries(boxes).map(([key, box]) => ({ ...box, key }));
+    return [{ ...enter, key: 'enter', home: true }, ...modes.map((box, i) => ({ ...box, key: `mode${i}` })), ...keyed({ previous, next, back }), ...(this.hasLevels ? keyed({ easy, hard }) : []), { ...socket.box, key: 'socket' }];
+  }
+  padSide(step) { this.swipe(step); }
+
   touch(x, y) {
     if (this.leaving !== undefined) return;
     this.sound.start();

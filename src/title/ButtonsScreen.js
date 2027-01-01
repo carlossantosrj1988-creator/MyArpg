@@ -83,6 +83,16 @@ export class ButtonsScreen extends PixelScreen {
     this.sound.tap();
   }
 
+  getPadSpots() {
+    const { less, more, allLess, allMore, reset, done } = this.layout;
+    const home = this.canvas.getBoundingClientRect();
+    const buttons = Object.entries(this.hud?.buttons ?? {}).map(([id, button]) => {
+      const box = button.getBoundingClientRect(), p = this.pixel;
+      return { x: (box.left - home.left) / p, y: (box.top - home.top) / p, w: box.width / p, h: box.height / p, key: id, run: () => this.select(id) };
+    }).filter(({ w }) => w > 0);
+    return [{ ...more, key: 'more', home: true }, { ...less, key: 'less' }, { ...allLess, key: 'allLess' }, { ...allMore, key: 'allMore' }, { ...reset, key: 'reset' }, { ...done, key: 'done' }, ...buttons];
+  }
+
   touch(x, y) {
     this.sound.start();
     const { less, more, allLess, allMore, reset, done } = this.layout;

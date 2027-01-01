@@ -1,3 +1,5 @@
+import { padControl } from '../systems/PadControl.js';
+import { DomPad } from './padHandlers.js';
 import { EQUIPMENT_SLOTS, ITEM_TYPE_NAMES, ATTRIBUTE_NAMES } from '../config/items/slots.js';
 import { generateItem, getItemBase, getBaseTier } from '../items/generateItem.js';
 import { canCraft, craft, isCraftingCurrency } from '../items/crafting.js';
@@ -102,6 +104,7 @@ export class ItemsPanel {
       if (button && !button.disabled) this.press(button.dataset);
     });
     document.getElementById('game').appendChild(this.root);
+    padControl.add(this.root, new DomPad(this.root, { cancel: () => { if (this.selected) this.press({ do: 'back' }); else this.hide(); }, side: (step) => this.tabs[(this.tabs.findIndex((tab) => tab.dataset.slot === this.tab) + step + this.tabs.length) % this.tabs.length].click() }));
     scene.events.once('shutdown', () => { this.figure.stop(); this.root.remove(); });
   }
 

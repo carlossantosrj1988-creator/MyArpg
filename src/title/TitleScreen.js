@@ -1,3 +1,4 @@
+import { padControl } from '../systems/PadControl.js';
 import { VERSION } from '../config/version.js';
 import { PlaneRenderer } from './PlaneRenderer.js';
 import { ArcadeSound } from './arcadeSound.js';
@@ -47,6 +48,7 @@ export class TitleScreen {
     this.root.addEventListener('pointerup', () => this.touch());
     this.onKey = (event) => { if (event.key === 'Enter' || event.key === ' ') this.touch(); };
     window.addEventListener('keydown', this.onKey);
+    padControl.add(this.root, { press: () => this.touch() });
     this.onResize = () => this.resize();
     window.addEventListener('resize', this.onResize);
     document.getElementById('game').appendChild(this.root);

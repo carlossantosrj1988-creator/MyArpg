@@ -6,7 +6,7 @@ import { VERSION } from '../config/version.js';
 
 const LOOK = { line: '#21e6ff', side: '#1a6a8a', a: '#12153a', b: '#0e102e' };
 const LOG = 90; // linhas do registro
-const CALM = 180; // ms solto antes de pedir o próximo
+const CALM = 350; // ms solto antes de pedir o próximo
 const COLORS = { cross: '#7ab8ff', circle: '#ff6a7a', square: '#ff8ad8', triangle: '#5affb0' };
 const SIGNS = {
   cross: ['#...#', '.#.#.', '..#..', '.#.#.', '#...#'], circle: ['.###.', '#...#', '#...#', '#...#', '.###.'],
@@ -42,6 +42,7 @@ export class GamepadScreen extends PixelScreen {
     document.addEventListener('visibilitychange', this.onHide);
     for (const type of ['pointermove', 'pointerdown']) window.addEventListener(type, this.onMouse, true);
     this.poll = setInterval(() => this.read(), 16);
+    this.padHandler = { raw: true }; // aqui os botões só são testados
     this.open();
   }
 
@@ -118,6 +119,10 @@ export class GamepadScreen extends PixelScreen {
       const ask = isDown(pad, this.links.cross);
       if (ask && !this.asked && !this.held && !this.root.querySelector('.pad-text')) this.showText();
       this.asked = ask;
+      // Bolinha fecha o texto, e depois a tela
+      const back = isDown(pad, this.links.circle);
+      if (back && !this.backed && !this.held) { const sheet = this.root.querySelector('.pad-text'); if (sheet) sheet.remove(); else { this.leave(); return; } }
+      this.backed = back;
       if (!findInput(pad, this.rest)) this.held = false;
       return;
     }

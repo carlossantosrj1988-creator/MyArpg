@@ -35,3 +35,9 @@
 .pad-text textarea { flex: 1; min-height: 0; padding: 8px; border: 1px solid #5a5f8a; background: #050614; color: #d8e0ff; font: 12px/1.4 monospace; resize: none; user-select: text; -webkit-user-select: text; }
 .pad-text div { display: flex; gap: 8px; }
 .pad-text button { flex: 1; min-height: 40px; border: 2px solid #ffe14a; background: #3a2a08; color: #fff; font: 700 15px system-ui, sans-serif; }
+
+/* Controle: o contorno do que está marcado */
+.pad-focus { position: absolute; z-index: 40; pointer-events: none; box-sizing: border-box; border: 3px solid #ffe14a; box-shadow: 0 0 0 2px #050507, 0 0 14px 3px rgba(255, 225, 74, .75); animation: pad-blink .5s steps(2, jump-none) infinite alternate; }
+.pad-focus[hidden] { display: none; }
+@keyframes pad-blink { to { border-color: #ffffff; box-shadow: 0 0 0 2px #050507, 0 0 6px 1px rgba(255, 255, 255, .6); } }
+.pad-mode, .pad-mode * { cursor: none !important; }

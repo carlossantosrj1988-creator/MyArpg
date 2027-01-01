@@ -36,6 +36,9 @@ export class DeathScreen extends PixelScreen {
 
   get ready() { return this.time - this.bornAt > WAIT; }
 
+  getPadSpots() { return [...this.layout.cards, this.layout.end]; }
+  padCancel() {} // voltar sem querer acabaria com a partida
+
   touch(x, y) {
     if (!this.ready || this.chosen) return;
     this.sound.start();

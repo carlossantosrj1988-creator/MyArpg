@@ -5,6 +5,7 @@ import { Hud } from '../ui/Hud.js';
 import { StatusPanel } from '../ui/StatusPanel.js';
 import { ItemsPanel } from '../ui/ItemsPanel.js';
 import { PassiveTreePanel } from '../ui/PassiveTreePanel.js';
+import { padControl } from '../systems/PadControl.js';
 
 export class UIScene extends Phaser.Scene {
   constructor() {
@@ -38,13 +39,26 @@ export class UIScene extends Phaser.Scene {
       pickUp: () => game.ground.collectNearest(),
       useMobility: () => game.mobility.use(game.inputSystem.getDirection())
     }, this.joystick);
+
+    const battle = {
+      isActive: () => this.scene.isActive('Game') && this.scene.isActive('UI') && !this.panelOpen(),
+      onLost: () => this.openOptions(game, 'O CONTROLE DESLIGOU'),
+      actions: {
+        attack: () => game.skillSystem.toggle(), pick: () => game.ground.collectNearest(),
+        life: () => game.potions.use('life'), mana: () => game.potions.use('mana'),
+        move: () => { const { unlocked, selected } = game.mobility.getState(); if (selected) game.mobility.use(game.inputSystem.getDirection()); else if (unlocked) open(this.mobilityPanel); },
+        items: () => open(this.itemsPanel), tree: () => open(this.passiveTreePanel), status: () => open(this.statusPanel), options: () => this.openOptions(game)
+      }
+    };
+    padControl.battle = battle;
+    this.events.once('shutdown', () => { if (padControl.battle === battle) padControl.battle = null; });
   }
 
-  openOptions(game) {
+  openOptions(game, notice) {
     this.joystick.reset();
     this.scene.pause('Game');
     const done = () => { this.options = null; this.scene.resume('Game'); };
-    this.options = new OptionsScreen({ onClose: done, exits: [{ name: 'VOLTAR À BASE', action: () => { this.options = null; game.backToCamp(); } }] });
+    this.options = new OptionsScreen({ notice, onClose: done, exits: [{ name: 'VOLTAR À BASE', action: () => { this.options = null; game.backToCamp(); } }] });
     this.events.once('shutdown', () => this.options?.close());
   }
 

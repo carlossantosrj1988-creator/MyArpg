@@ -63,6 +63,8 @@ export class TrainingScreen extends PixelScreen {
     this.spot = { x: middle.x, y: middle.y, ground: this.scene.project(0, x, 0, z).y };
   }
 
+  getPadSpots() { const { reset, details, back } = this.layout; return [{ ...details, home: true }, reset, back]; }
+
   touch(x, y) {
     if (this.busy) return;
     this.sound.start();

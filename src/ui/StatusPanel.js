@@ -1,3 +1,5 @@
+import { padControl } from '../systems/PadControl.js';
+import { DomPad } from './padHandlers.js';
 import { getBlock } from '../systems/DefenseSystem.js';
 import { getShieldLimit } from '../systems/EnergyShieldSystem.js';
 import { getItemName } from '../items/itemStats.js';
@@ -75,6 +77,7 @@ export class StatusPanel {
 
     // Dentro de #game para continuar visível em tela cheia
     document.getElementById('game').appendChild(this.root);
+    padControl.add(this.root, new DomPad(this.root, { cancel: () => this.hide(), side: (step) => { const tabs = [...this.root.querySelectorAll('[data-tab]')]; tabs[(tabs.findIndex((tab) => tab.dataset.tab === this.activeTab) + step + tabs.length) % tabs.length].click(); } }));
     scene.events.once('shutdown', () => this.root.remove());
   }
 

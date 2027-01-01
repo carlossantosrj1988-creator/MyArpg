@@ -168,6 +168,23 @@ export class SkillScreen extends PixelScreen {
 
   // ---- Toque ----
 
+  getPadSpots() {
+    const { back, switcher, skills, sockets, sheet } = this.layout;
+    const keyed = (boxes, name) => boxes.map((box, i) => ({ ...box, key: `${name}${i}` }));
+    let top = sheet.y + 6 - this.scroll;
+    const rows = this.rows.flatMap((row, i) => {
+      const y = top;
+      top += row.h;
+      const show = () => { // rola a ficha até a linha aparecer
+        const from = y - sheet.y - 6, room = sheet.h - 12;
+        if (from < 0) this.scrollTo(this.scroll + from); else if (from + row.h > room) this.scrollTo(this.scroll + from + row.h - room);
+      };
+      return row.act ? [{ x: sheet.x + 3, y, w: sheet.w - 6, h: row.h, key: `row${i}`, focus: show, run: () => this.act(row) }] : [];
+    });
+    return [...keyed(skills, 'skill'), ...keyed(sockets.slice(0, this.supports.size), 'socket'), ...rows, ...(this.twin ? [{ ...switcher, key: 'twin' }] : []), { ...back, key: 'back' }];
+  }
+  padScroll(y, delta) { this.scrollTo(this.scroll + y * delta * 0.25); }
+
   touch(x, y) {
     const moved = this.drag?.moved;
     this.drag = null;
