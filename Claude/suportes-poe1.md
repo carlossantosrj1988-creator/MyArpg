@@ -106,7 +106,7 @@ Números de nível 1.
 | 22 | Ice Bite | Gelo | 15% de chance de congelar. Matar congelado pode dar carga de frenesi, e cada carga soma dano de gelo. | **Descartada** |
 | 23 | Lethal Dose | Excepcional, Caos | Aplica 3 venenos de uma vez em quem não está envenenado, cada um 40% mais fraco. | **Descartada** |
 | 24 | Mana Leech | nenhuma | Rouba 2% do dano como Mana. | **Descartada** |
-| 25 | Mark On Hit | Marca, Gatilho | Acertar um raro ou único aplica a sua marca sozinha, 30% mais fraca. | |
+| 25 | Mark On Hit | Marca, Gatilho | Acertar um raro ou único aplica a sua marca sozinha, 30% mais fraca. | **Descartada**: marcas e maldições fora por enquanto (Carlos) |
 | 26 | Mirage Archer | Arco, Ataque, Duração | Ao acertar, aparece por 4 s uma miragem que atira por você, com 40% menos dano e bem mais devagar. Só arco. | |
 | 27 | Multiple Projectiles | Projétil | Mais 2 projéteis, com 15% menos dano. | **Passiva**, sem mudar número. Descrição: *Mais 2 projéteis, com 15% menos dano de projétil* |
 | 28 | Pacifism | Excepcional | Os golpes não matam, e podem fazer o inimigo fugir. | |
@@ -134,15 +134,15 @@ O que cada uma faz entra quando chegar a vez do grupo.
 | 2 | Added Lightning Damage | Raio | |
 | 3 | Arcane Surge | Arcano, Magia, Duração | |
 | 4 | Archmage | Raio, Arcano, Magia | |
-| 5 | Blasphemy | Maldição, Aura | |
+| 5 | Blasphemy | Maldição, Aura | **Descartada**: marcas e maldições fora por enquanto (Carlos) |
 | 6 | Communion | Excepcional, Magia, Invocação, Físico | |
 | 7 | Concentrated Effect | Área | |
 | 8 | Congregation | Excepcional, Invocação | |
 | 9 | Controlled Destruction | Magia, Crítico | |
 | 10 | Coursing Current | Excepcional, Gelo, Raio | |
-| 11 | Cursed Ground | Área, Duração, Maldição | |
+| 11 | Cursed Ground | Área, Duração, Maldição | **Descartada**: marcas e maldições fora por enquanto (Carlos) |
 | 12 | Efficacy | Duração | |
-| 13 | Eldritch Blasphemy | Excepcional, Maldição, Aura | |
+| 13 | Eldritch Blasphemy | Excepcional, Maldição, Aura | **Descartada**: marcas e maldições fora por enquanto (Carlos) |
 | 14 | Elemental Focus | nenhuma | |
 | 15 | Elemental Penetration | nenhuma | |
 | 16 | Elemental Proliferation | Gelo, Fogo, Raio, Área | |
@@ -157,12 +157,12 @@ O que cada uma faz entra quando chegar a vez do grupo.
 | 25 | Greater Spell Cascade | Área, Magia, Excepcional | **Descartada**: sem versões Greater (Carlos) |
 | 26 | Greater Spell Echo | Excepcional, Magia, Área | **Descartada**: sem versões Greater (Carlos) |
 | 27 | Greater Unleash | Excepcional, Magia | **Descartada**: sem versões Greater (Carlos) |
-| 28 | Hex Bloom | Maldição | |
-| 29 | Hexpass | Excepcional, Maldição | |
-| 30 | Hextoad | Excepcional, Área, Duração, Maldição, Magia, Caos | |
-| 31 | Hextouch | Maldição, Gatilho | |
+| 28 | Hex Bloom | Maldição | **Descartada**: marcas e maldições fora por enquanto (Carlos) |
+| 29 | Hexpass | Excepcional, Maldição | **Descartada**: marcas e maldições fora por enquanto (Carlos) |
+| 30 | Hextoad | Excepcional, Área, Duração, Maldição, Magia, Caos | **Descartada**: marcas e maldições fora por enquanto (Carlos) |
+| 31 | Hextouch | Maldição, Gatilho | **Descartada**: marcas e maldições fora por enquanto (Carlos) |
 | 32 | Hiveborn | Excepcional, Invocação, Gelo, Magia, Gatilho | |
-| 33 | Impending Doom | Maldição, Magia, Área, Caos, Gatilho | |
+| 33 | Impending Doom | Maldição, Magia, Área, Caos, Gatilho | **Descartada**: marcas e maldições fora por enquanto (Carlos) |
 | 34 | Increased Area of Effect | Área | |
 | 35 | Increased Critical Damage | Crítico | |
 | 36 | Increased Critical Strikes | Crítico | |
