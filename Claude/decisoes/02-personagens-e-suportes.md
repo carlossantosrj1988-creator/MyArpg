@@ -233,6 +233,7 @@ Conversada em 31/12/2026. Base: Divine Shield do **PoE 1**. Nome provisório do 
 
 O Carlos separou para fazer depois. Falta o lugar e o número de cada uma.
 
+- **Movimentação melhorada** (original do Carlos) **[DECIDIDO]**: uma Keystone em que se **escolhe 1 de 3** opções, cada uma uma versão melhorada de uma movimentação. Usa o mesmo sistema de escolha da Intocável (`options`). **[PENDENTE]** O que cada uma ganha, o nome e o lugar.
 - **Iron Grip** (PoE 1): Força aumenta o dano de **projétil**.
 - **Iron Will** (PoE 1): Força aumenta o dano de **magia**.
 - **Archmage** (PoE 1): magias ganham dano de raio igual a 8% da Mana máxima e custam 5% da Mana a mais. Combina com a **Bateria Arcana** e a **Mente Sobre o Corpo**.

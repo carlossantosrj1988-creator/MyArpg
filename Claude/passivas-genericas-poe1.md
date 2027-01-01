@@ -19,19 +19,19 @@ Pedido do Carlos: completar os lugares que sobram com passivas comuns da árvore
 | 6 | Escudo e bloqueio | Command of Steel | Com escudo na mão, +8% de bloqueio. O escudo dá 50% mais Defesa, Evasão e Escudo de Vida | |
 | 7 | Escudo e bloqueio | Safeguard | Com cajado ou escudo, +10% de bloqueio. Ao bloquear, recupera 50 de Escudo de Vida | |
 | 8 | Escudo e bloqueio | Defiance | Com escudo na mão, +3% de bloqueio e 24% de dano de ataque | |
-| 9 | Vida | Constitution | +20 de Vida e 10% de Vida máxima | |
-| 10 | Vida | Robust | Regenera 10 de Vida mais 1,2% da Vida por segundo | |
-| 11 | Vida | Surge of Vigour | A cada 4 segundos, regenera 15% da Vida em 1 segundo | |
-| 12 | Vida | Infused Flesh | 18% do dano recebido volta como Vida aos poucos | |
-| 13 | Defesas | Juggernaut | 24% de Defesa e 8% de Vida máxima | |
-| 14 | Defesas | Bravery | 24% de Defesa e Evasão, e 8% de Vida máxima | |
-| 15 | Defesas | Fleetfoot | 30% de Evasão, 5% de velocidade de movimento e recarga de Corrida e Rolar 30% mais rápida | |
-| 16 | Defesas | Foresight | +20 de Escudo de Vida, 14% de Escudo de Vida e 10% de recuperação do Escudo | |
-| 17 | Defesas | Essence Infusion | O Escudo de Vida começa a recarregar 15% mais cedo e enche 30% mais rápido | |
+| 9 | Vida | Constitution | +20 de Vida e 10% de Vida máxima | **Fica** (palpite do Claude, sem objeção do Carlos) |
+| 10 | Vida | Robust | Regenera 10 de Vida mais 1,2% da Vida por segundo | **Fica** (palpite do Claude, sem objeção do Carlos) |
+| 11 | Vida | Surge of Vigour | A cada 4 segundos, regenera 15% da Vida em 1 segundo | **Fora** (parecida com a 10) |
+| 12 | Vida | Infused Flesh | 18% do dano recebido volta como Vida aos poucos | **Fica** (palpite do Claude, sem objeção do Carlos) |
+| 13 | Defesas | Juggernaut | 24% de Defesa e 8% de Vida máxima | **Fica** (palpite do Claude, sem objeção do Carlos) |
+| 14 | Defesas | Bravery | 24% de Defesa e Evasão, e 8% de Vida máxima | **Fica** (palpite do Claude, sem objeção do Carlos) |
+| 15 | Defesas | Fleetfoot | 30% de Evasão, 5% de velocidade de movimento e recarga de Corrida e Rolar 30% mais rápida | **Fica** (palpite do Claude, sem objeção do Carlos) |
+| 16 | Defesas | Foresight | +20 de Escudo de Vida, 14% de Escudo de Vida e 10% de recuperação do Escudo | **Fica** (palpite do Claude, sem objeção do Carlos) |
+| 17 | Defesas | Essence Infusion | O Escudo de Vida começa a recarregar 15% mais cedo e enche 30% mais rápido | **Fica** (palpite do Claude, sem objeção do Carlos) |
 | 18 | Defesas | Purity of Flesh | 8% de Escudo de Vida, 10% de Vida máxima e +8% de resistência a caos | |
-| 19 | Resistências | Diamond Skin | +15% nas três resistências elementais | |
-| 20 | Resistências | Prismatic Skin | +2% no máximo das resistências elementais | |
-| 21 | Resistências | Tolerance | +19% de resistência a caos. 30% de chance de evitar veneno e sangramento | |
+| 19 | Resistências | Diamond Skin | +15% nas três resistências elementais | **Fica** (palpite do Claude, sem objeção do Carlos) |
+| 20 | Resistências | Prismatic Skin | +2% no máximo das resistências elementais | **Fica** (palpite do Claude, sem objeção do Carlos) |
+| 21 | Resistências | Tolerance | +19% de resistência a caos. 30% de chance de evitar veneno e sangramento | **Fica** (palpite do Claude, sem objeção do Carlos) |
 | 22 | Mana | Deep Thoughts | 20% de Mana máxima, 20% de regeneração de Mana e +20 de INT | |
 | 23 | Mana | Battle Rouse | 15% de Mana máxima. 10% do dano recebido volta como Mana | |
 | 24 | Mana | Prodigal Perfection | 20% de Mana máxima. 2% de dano de magia a cada 100 de Mana, até 40% | |
@@ -55,11 +55,12 @@ Pedido do Carlos: completar os lugares que sobram com passivas comuns da árvore
 | 42 | Atributos | Utmost Might | +40 de FOR e 8% de FOR | |
 | 43 | Atributos | Utmost Swiftness | +40 de DES e 8% de DES | |
 | 44 | Atributos | Utmost Intellect | +40 de INT e 8% de INT | |
-| 45 | Poção | Herbalism | 10% de Vida máxima e poções recuperam 30% mais rápido | |
-| 46 | Poção | Natural Remedies | Poções duram 20% mais e têm 10% mais efeito | |
-| 47 | Poção | Replenishing Remedies | As cargas das poções voltam 15% mais rápido | |
+| 45 | Poção | Herbalism | 10% de Vida máxima e poções recuperam 30% mais rápido | **Fica** (palpite do Claude, sem objeção do Carlos) |
+| 46 | Poção | Natural Remedies | Poções duram 20% mais e têm 10% mais efeito | **Fica** (palpite do Claude, sem objeção do Carlos) |
+| 47 | Poção | Replenishing Remedies | As cargas das poções voltam 15% mais rápido | **Fica** (palpite do Claude, sem objeção do Carlos) |
 | 48 | Poção | Field Medicine | A poção de Vida recupera 30% mais | |
 | 49 | Poção | Druidic Rite | 20% de Mana máxima e poções duram 20% mais | |
-| 50 | Movimentação | Quickstep | 6% de velocidade de movimento | |
-| 51 | Movimentação | Aspect of the Lynx | 20% de dano de ataque, 5% de velocidade de movimento e 20% de chance de crítico | |
+| 50 | Movimentação | Quickstep | 6% de velocidade de movimento | **Fica** (palpite do Claude, sem objeção do Carlos) |
+| 51 | Movimentação | Aspect of the Lynx | 20% de dano de ataque, 5% de velocidade de movimento e 20% de chance de crítico | **Fica** (palpite do Claude, sem objeção do Carlos) |
 | 52 | Movimentação | Mysticism | 40% de regeneração de Mana depois de usar Rolar, Teleporte ou Corrida | |
+| 53 | Movimentação | Recarga da movimentação | Rolamento, Teletransporte e Corrida recarregam 30% mais rápido | **Fica** (pedida pelo Carlos). Número **[TESTE]** |
