@@ -1,8 +1,9 @@
 // Regras de Pedras de Fase confirmadas. Fonte: Claude/decisoes/03-modos-fases-e-pedras.md.
 export const PHASE_STONES_ENABLED = false;
-export const MONSTER_LEVEL_CAP = 100;
+export const MONSTER_LEVEL_CAP = 101; // só com a T21, que nasce do Vírus
 
-export const PHASE_STONE_MAX_TIER = 20;
+export const PHASE_STONE_MAX_TIER = 20; // a maior que cai ou que sai de combinar
+export const STONE_TOP_TIER = 21; // só pelo Vírus
 
 // Peso de cada tipo de pedra e nível do monstro em que começa a cair.
 export const STONE_TYPES = Object.freeze([

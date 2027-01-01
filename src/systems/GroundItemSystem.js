@@ -1,4 +1,6 @@
 import { getItemName } from '../items/itemStats.js';
+import { getItemBase, getBaseTier } from '../items/generateItem.js';
+import { ITEM_TYPE_NAMES } from '../config/items/slots.js';
 import { pixelText } from '../ui/pixelText.js';
 import { describeDrop } from './CurrencySystem.js';
 
@@ -40,7 +42,7 @@ export class GroundItemSystem {
   add(drop, { x, y }) {
     const equipment = drop.kind === 'equipment';
     const tone = equipment ? drop.item.rarity : drop.kind;
-    const color = COLORS[tone];
+    const color = drop.kind === 'stone' && drop.rarity !== 'normal' ? COLORS[drop.rarity] : COLORS[tone];
     const name = equipment ? getItemName(drop.item) : describeDrop(drop).name;
     const parts = [];
     if (tone === 'rare') parts.push(this.scene.add.rectangle(0, 0, 5, 130, color, 0.35).setOrigin(0.5, 1));
@@ -49,6 +51,11 @@ export class GroundItemSystem {
       : this.scene.add.circle(0, 0, 7, color).setStrokeStyle(2, 0x070818));
     const label = pixelText(this.scene, 0, -22, name, css(color));
     parts.push(this.scene.add.rectangle(0, -20, label.width + 8, label.height, 0x070818, 0.8), label);
+    if (equipment) { // categoria e tier em cima do nome; é o que o filtro de itens vai ler
+      const base = getItemBase(drop.item);
+      const kind = pixelText(this.scene, 0, -22 - label.height, `${ITEM_TYPE_NAMES[base.item]} T${getBaseTier(base)}`, '#aeb8e2');
+      parts.push(this.scene.add.rectangle(0, -20 - label.height, kind.width + 8, label.height, 0x070818, 0.8), kind);
+    }
     const view = this.scene.add.container(x, y, parts).setDepth(tone === 'rare' ? 7 : 6).setScale(0.2);
     this.scene.tweens.add({ targets: view, scale: 1, duration: 220, ease: 'Back.easeOut' });
     this.drops.add({ drop, view, tone, color: css(color), name });

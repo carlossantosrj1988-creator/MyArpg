@@ -266,7 +266,7 @@
 .it-tile.stone { position: relative; --tone: #3fe0c0; }
 .it-tile.stone.magic { --tone: var(--magic); } .it-tile.stone.rare { --tone: var(--rare); }
 .it-tile.stone b { position: absolute; left: 3px; top: 1px; font-size: 11px; line-height: 1.2; color: #fff; text-shadow: 0 0 3px #000, 0 0 3px #000; }
-.it-tiers { flex: 1; min-height: 0; display: grid; grid-template: repeat(4, minmax(0, 1fr)) / repeat(5, minmax(0, 1fr)); gap: 4px; padding-bottom: 6px; }
+.it-tiers { flex: 1; min-height: 0; display: grid; grid-template: repeat(4, minmax(0, 1fr)) / repeat(6, minmax(0, 1fr)); gap: 4px; padding-bottom: 6px; }
 .items-panel .it-tier { position: relative; display: grid; place-items: center; min-width: 0; min-height: 0; padding: 0; overflow: hidden; background: linear-gradient(160deg, #1c2450, #0c1029); border: 1.5px solid #3fe0c0; }
 .it-tier .px { height: 100%; max-height: 54px; width: auto; }
 .it-tier b, .it-tier small { position: absolute; font-size: 12px; line-height: 1.2; text-shadow: 0 0 3px #000, 0 0 3px #000; }
@@ -286,3 +286,14 @@
 .items-panel .it-stone h4, .items-panel .it-stone .type { padding: 0; margin: 0; text-align: left; } .it-gear .it-stone { margin-left: 26px; gap: 6px; }
 .it-tier.none small { display: none; }
 @media (max-height: 320px) { .it-tier b, .it-tier small { font-size: 10px; } }
+.it-card.coin.stone.magic { --tone: var(--magic); } .it-card.coin.stone.rare { --tone: var(--rare); }
+.items-panel .it-card.stone ul { padding: 3px 0; text-align: left; } .it-card.stone .mods li { font-size: 12.5px; line-height: 1.2; padding: 1px 0; }
+.it-card.stone .it-stone { margin-bottom: 2px; } .crafting .it-stone .px, .it-gear .it-stone .px { width: 48px; }
+.it-card.stone { padding: 6px 10px; } .items-panel .it-card.stone .type { display: block; }
+.it-card.stone .it-stone .type { display: block; }
+.items-panel .bench.tight .it-hint { flex: 1 1 0; font-size: 12px; line-height: 1.15; }
+.items-panel .bench.tight .main { flex: 0 0 84px; }
+@media (max-height: 320px) {
+  .crafting .it-stone .px { width: 32px; } .crafting .it-card.stone .type { display: none; } .crafting .it-card.stone { padding: 3px 8px; }
+  .bench.tight .it-coins button { min-height: 42px; } .bench.tight .it-coins .px { width: 32px; }
+}

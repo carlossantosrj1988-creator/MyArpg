@@ -1,4 +1,5 @@
-import { PHASE_STONE_MAX_TIER, STONE_TYPES, getPhaseStoneCombinedTier } from '../config/phaseStones.js';
+import { PHASE_STONE_MAX_TIER, STONE_TOP_TIER, STONE_TYPES, getPhaseStoneCombinedTier } from '../config/phaseStones.js';
+import { isStoneMod } from '../items/stoneMods.js';
 
 export const STONES_CARRIED = 20;    // no personagem
 export const STONES_PER_TIER = 20;   // no baú, em cada tier, os 4 tipos juntos
@@ -9,7 +10,7 @@ export const makeStone = ({ id, tier }) => ({ kind: 'stone', id, tier, rarity: '
 
 const ORDER = STONE_TYPES.map(({ id }) => id);
 const byTier = (a, b) => b.tier - a.tier || ORDER.indexOf(a.id) - ORDER.indexOf(b.id);
-const known = (stone) => ORDER.includes(stone?.id) && Number.isInteger(stone.tier) && stone.tier >= 1 && stone.tier <= PHASE_STONE_MAX_TIER;
+const known = (stone) => ORDER.includes(stone?.id) && Number.isInteger(stone.tier) && stone.tier >= 1 && stone.tier <= STONE_TOP_TIER;
 
 // As pedras que o personagem carrega
 export class PhaseStoneSystem {
@@ -36,8 +37,11 @@ export class PhaseStoneSystem {
     return true;
   }
 
-  // As iguais a esta: mesmo tipo e mesmo tier. A própria vem primeiro
-  getEqual(stone) { return [stone, ...this.items.filter((one) => one !== stone && one.id === stone.id && one.tier === stone.tier)]; }
+  // As iguais a esta: mesmo tipo e mesmo tier. A própria vem primeiro, e depois as que menos valem
+  getEqual(stone) {
+    return [stone, ...this.items.filter((one) => one !== stone && one.id === stone.id && one.tier === stone.tier)
+      .sort((a, b) => a.affixes.length - b.affixes.length)];
+  }
 
   canCombine(stone) { return this.items.includes(stone) && stone.tier < PHASE_STONE_MAX_TIER && this.getEqual(stone).length >= STONES_TO_COMBINE; }
 
@@ -60,7 +64,7 @@ export class PhaseStoneSystem {
 
   // currency: as pedras de antes da 0.51, que empilhavam na bolsa. Ninguém perde nada, mesmo passando de 20
   load(stones, currency = null) {
-    this.items = (stones ?? []).filter(known);
+    this.items = (stones ?? []).filter(known).map((stone) => Object.assign(stone, { affixes: stone.affixes.filter(isStoneMod) }));
     for (const [key, amount] of [...currency ?? []]) {
       const [kind, id, tier] = key.split(':');
       if (kind !== 'stone') continue;

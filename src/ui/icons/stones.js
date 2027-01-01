@@ -1,18 +1,18 @@
 import { Icon, disc, seg, poly, box, ringOf, join, both, star, MAT } from './paint.js';
 
 const P = Math.PI;
-// Pedra: 20 níveis, sempre PEDRA. O que cresce é a força dentro dela: rachaduras acesas, depois um miolo aberto de luz,
+// Pedra: 21 níveis, sempre PEDRA. O que cresce é a força dentro dela: rachaduras acesas, depois um miolo aberto de luz,
 // depois ela se parte e os pedaços flutuam em volta. A cor da força muda a cada nível; nas últimas são duas cores.
 const mix = (a, b, t) => a.map((v, i) => Math.round(v + (b[i] - v) * t));
 const hsl = (h, s, l) => { const f = (n) => { const k = (n + h / 30) % 12; return Math.round(255 * (l - s * Math.min(l, 1 - l) * Math.max(-1, Math.min(k - 3, 9 - k, 1)))); }; return [f(0), f(8), f(4)]; };
 const toHex = (c) => '#' + c.map((v) => v.toString(16).padStart(2, '0')).join('');
-const HUES = [0, 0, 28, 95, 190, 45, 150, 215, 10, 65, 175, 330, 100, 200, 25, 140, 265, 190, 350, 48];
+const HUES = [0, 0, 28, 95, 190, 45, 150, 215, 10, 65, 175, 330, 100, 200, 25, 140, 265, 190, 350, 48, 305]; // a 21ª só nasce do Vírus: magenta e ciano
 const force = (hue) => [0.1, 0.25, 0.42, 0.58, 0.76, 0.95].map((l, k) => hsl(hue, 0.95, l));
 function rock(tier) {
-  const p = (tier - 1) / 19, i = new Icon();
+  const p = Math.min(1, (tier - 1) / 19), i = new Icon();
   let seed = tier * 7919 + 101; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
   for (let k = 0; k < 5; k++) rnd();
-  const hue = HUES[tier - 1], light = force(hue), second = force((hue + 150) % 360);
+  const hue = HUES[tier - 1], light = force(hue), second = force(tier > 20 ? 185 : (hue + 150) % 360);
   const body = MAT.rock.map((c, k) => mix(c, hsl((hue + 210) % 360, 0.3, [0.05, 0.11, 0.2, 0.32, 0.5, 0.74][k]), tier < 3 ? 0 : 0.25 + p * 0.6));
   const sides = 8, size = 8.6 + p * 3.2, cx = 16, cy = 16.5;
   const rim = Array.from({ length: sides }, (_, k) => { const a = (k + rnd() * 0.45) / sides * P * 2 - P / 2, r = size * (0.82 + rnd() * 0.3); return [cx + Math.cos(a) * r, cy + Math.sin(a) * r * 0.94]; });

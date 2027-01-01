@@ -1,12 +1,13 @@
 import { EQUIPMENT_SLOTS, ITEM_TYPE_NAMES, ATTRIBUTE_NAMES } from '../config/items/slots.js';
-import { generateItem, getItemBase } from '../items/generateItem.js';
+import { generateItem, getItemBase, getBaseTier } from '../items/generateItem.js';
 import { canCraft, craft, isCraftingCurrency } from '../items/crafting.js';
 import { CURRENCY_TYPES } from '../config/currency.js';
 import { getItemName, getLocalStats, describeMod, formatNumber, RARITY_NAMES } from '../items/itemStats.js';
 import { CHARACTER_SKILLS } from '../config/skills.js';
 import { SUPPORT_GEMS, SUPPORT_RARITIES, SUPPORT_TAGS, getSupport } from '../config/supports.js';
 import { describeDrop } from '../systems/CurrencySystem.js';
-import { PHASE_STONE_MAX_TIER, STONE_TYPES } from '../config/phaseStones.js';
+import { describeStoneMod, getStonePay, hasStoneMods, rollStone } from '../items/stoneMods.js';
+import { PHASE_STONE_MAX_TIER, STONE_TOP_TIER, STONE_TYPES } from '../config/phaseStones.js';
 import { STONES_PER_TIER, STONES_TO_COMBINE, makeStone } from '../systems/PhaseStoneSystem.js';
 import { currencyIcon, itemPicture } from './icons/index.js';
 import { slotIcon } from './itemArt.js';
@@ -174,6 +175,7 @@ export class ItemsPanel {
     const bench = this.mode === 'craft' && this.selected && !this.selected.kind && this.selected.identified;
     this.crafting = bench ? this.crafting ?? '' : this.selected ? this.crafting : null;
     if (this.selected?.kind || (this.selected && !this.selected.identified)) this.crafting = null;
+    if (this.mode === 'craft' && this.selected?.kind === 'stone' && hasStoneMods(this.selected)) this.crafting = ''; // a pedra também recebe moeda
     this.stage.scrollTop = 0;
   }
 
@@ -197,7 +199,7 @@ export class ItemsPanel {
     const pick = (list) => list[Math.floor(Math.random() * list.length)];
     const same = { id: 'phase', tier: 1 + Math.floor(Math.random() * 19) }; // 3 iguais, para testar a oficina
     const loose = Array.from({ length: 2 }, () => ({ id: pick(STONE_TYPES).id, tier: 1 + Math.floor(Math.random() * PHASE_STONE_MAX_TIER) }));
-    for (const stone of [same, same, same, ...loose]) this.stones.add(makeStone(stone));
+    for (const stone of [same, same, same, ...loose].map(makeStone)) this.stones.add(hasStoneMods(stone) ? rollStone(stone, pick(['normal', 'magic', 'rare'])) : stone);
     for (let i = 0; i < amount; i++) {
       const item = generateItem({ monsterLevel: this.getTestLevel(), monsterCategory: 'rare' });
       if (!this.inventory.add(item)) { this.message = 'Mochila cheia.'; break; }
@@ -228,9 +230,9 @@ export class ItemsPanel {
       ? this.stoneTile(stones[index], `data-do="${action}" data-index="${index}"`) : '<span class="it-tile empty"></span>').join('');
   }
 
-  // Baú de pedras: os 20 tiers em cima, e o que tem no tier aberto ao lado
+  // Baú de pedras: todos os tiers em cima, e o que tem no tier aberto ao lado
   buildTiers() {
-    const cells = Array.from({ length: PHASE_STONE_MAX_TIER }, (_, i) => {
+    const cells = Array.from({ length: STONE_TOP_TIER }, (_, i) => {
       const amount = this.stoneStash.getTier(i + 1).length;
       const state = [i + 1 === this.tier ? 'on' : '', amount ? '' : 'none', amount >= STONES_PER_TIER ? 'full' : ''].join(' ');
       return `<button type="button" class="it-tier ${state}" data-do="tier" data-index="${i + 1}" aria-label="Tier ${i + 1}: ${amount} de ${STONES_PER_TIER}">${currencyIcon({ kind: 'stone', id: 'phase', tier: i + 1 })}<b>T${i + 1}</b><small>${amount}</small></button>`;
@@ -245,12 +247,17 @@ export class ItemsPanel {
     this.flash = false;
     const actions = kept ? '<button type="button" class="main" data-do="bring">PEGAR</button>'
       : this.mode === 'chest' ? `<button type="button" class="main" data-do="keep">GUARDAR</button>${discard}`
-        : this.mode === 'craft' ? '' : discard;
-    return `<article class="it-card coin stone ${stone.rarity} ${flash}">
+        : this.mode === 'craft' ? this.crafting !== null ? this.buildBench(stone, true) : '' : discard;
+    const pay = getStonePay(stone);
+    const paid = [['raridade', pay.rarity], ['quantidade', pay.quantity]].filter(([, value]) => value)
+      .map(([name, value]) => `+${formatNumber(value)}% ${name}`).join(' · ');
+    const mods = stone.affixes.map((mod) => `<li><small>T${mod.tier}</small>${describeStoneMod(mod)}</li>`).join('');
+    return `<article class="it-card coin stone ${stone.rarity} ${stone.corrupted ? 'corrupted' : ''} ${flash}">
         <button type="button" class="it-back" data-do="back" aria-label="Voltar">‹</button>
         <div class="it-stone">${currencyIcon(stone)}<div><h4>${describeDrop(stone).name}</h4>
-        <p class="type">Tier ${stone.tier} de ${PHASE_STONE_MAX_TIER} · ${RARITY_NAMES[stone.rarity]}</p></div></div>
-        <p class="what">${describeDrop(stone).description}.</p></article>${actions ? `<div class="it-actions">${actions}</div>` : ''}`;
+        <p class="type">${{ normal: 'Normal', magic: 'Mágica', rare: 'Rara' }[stone.rarity]} · ${hasStoneMods(stone) ? `nível dos monstros +${stone.tier}` : 'usada no modo dela'}</p></div></div>
+        ${paid ? `<ul class="implicits"><li>${paid}</li></ul>` : ''}${mods ? `<ul class="mods">${mods}</ul>` : ''}
+        ${stone.corrupted ? '<p class="infected">INFECTADA: não aceita mais moedas</p>' : ''}</article>${actions ? `<div class="it-actions ${this.mode === 'craft' ? 'bench tight' : ''}">${actions}</div>` : ''}`;
   }
 
   // Oficina: 3 iguais viram 1 do tier seguinte. Só vale o que o personagem carrega
@@ -265,7 +272,7 @@ export class ItemsPanel {
     const equal = this.stones.getEqual(stone);
     const inputs = Array.from({ length: STONES_TO_COMBINE }, (_, i) => `<span class="${equal[i] ? '' : 'lack'}">${currencyIcon(stone)}</span>`).join('');
     const next = { kind: 'stone', id: stone.id, tier: stone.tier + 1 };
-    return last ? '<p class="it-none">T20 é o último tier. Não tem para onde subir.</p>' : `<div class="it-merge"><div>${inputs}<em>▸</em><span class="out">${currencyIcon(next)}</span></div>
+    return last ? '<p class="it-none">Daqui não sobe combinando. A T21 só nasce do Vírus.</p>' : `<div class="it-merge"><div>${inputs}<em>▸</em><span class="out">${currencyIcon(next)}</span></div>
         <h4>${describeDrop(next).name}</h4><p>Você tem ${equal.length} de ${STONES_TO_COMBINE}</p></div>
       <div class="it-actions"><button type="button" class="main" data-do="combine" ${this.stones.canCombine(stone) ? '' : 'disabled'}>COMBINAR</button></div>`;
   }
@@ -412,7 +419,7 @@ export class ItemsPanel {
     const hands = base.hands ? ` · ${this.equipment.getHands(item) === 2 ? '2 mãos' : '1 mão'}` : '';
     return `<article class="it-small ${item.rarity} ${item.corrupted ? 'corrupted' : ''}"><small class="it-tag">${title}</small>
         <h4>${getItemName(item)}</h4>
-        <p class="type">${ITEM_TYPE_NAMES[base.item]}${hands}</p>
+        <p class="type">${ITEM_TYPE_NAMES[base.item]} T${getBaseTier(base)}${hands}</p>
         <ul>${lines.map(({ text, way }) => `<li class="${way > 0 ? 'gain' : way < 0 ? 'loss' : ''}">${text}</li>`).join('')}</ul>
         ${item.identified ? '' : '<p class="unknown">Não identificado</p>'}
         <p class="need">Requer ${need.map(([text, met]) => `<b class="${met ? '' : 'miss'}">${text}</b>`).join(', ')}</p></article>`;
@@ -479,7 +486,7 @@ export class ItemsPanel {
     return `<article class="it-card ${item.rarity} ${item.corrupted ? 'corrupted' : ''} ${flash}">
         <button type="button" class="it-back" data-do="back" aria-label="Voltar ao personagem">‹</button>
         <div class="it-face">${itemPicture(base)}<h4>${getItemName(item)}</h4></div>
-        <p class="type">${ITEM_TYPE_NAMES[base.item]}${hands} · ${RARITY_NAMES[item.rarity]} · nível do item ${item.itemLevel}</p>
+        <p class="type">${ITEM_TYPE_NAMES[base.item]} T${getBaseTier(base)}${hands} · ${RARITY_NAMES[item.rarity]} · nível do item ${item.itemLevel}</p>
         <ul class="stats">${statLines(item)}</ul>
         ${item.implicits.length ? `<ul class="implicits">${item.implicits.map((mod) => `<li class="${mod.virus ? 'virus' : ''}">${describeMod(mod)}</li>`).join('')}</ul>` : ''}
         ${mods}
@@ -491,7 +498,7 @@ export class ItemsPanel {
   }
 
   // Bancada: moedas embaixo do item; escolhe uma, lê o que faz e usa quantas vezes quiser
-  buildBench(item) {
+  buildBench(item, fixed = false) { // fixed: a bancada não fecha
     const { currency } = this.game;
     const amount = (id) => currency.get({ kind: 'currency', id });
     const coins = CURRENCY_TYPES.filter(({ id }) => isCraftingCurrency(id));
@@ -502,7 +509,7 @@ export class ItemsPanel {
       `<button type="button" class="${id === this.crafting ? 'on' : ''} ${amount(id) && canCraft(item, id) ? '' : 'off'}" data-do="coin" data-slot="${id}" aria-label="${name}">` +
       `${currencyIcon({ kind: 'currency', id })}<b>${amount(id)}</b></button>`).join('')}</div>
       <p class="it-hint">${hint}</p>
-      <button type="button" data-do="craft">VOLTAR</button>
+      ${fixed ? '' : '<button type="button" data-do="craft">VOLTAR</button>'}
       <button type="button" class="main ${this.crafting === 'virus' ? 'risk' : ''}" data-do="use" ${usable ? '' : 'disabled'}>USAR</button>`;
   }
 

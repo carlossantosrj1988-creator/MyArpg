@@ -234,3 +234,9 @@ Vai ter mais moedas depois: com peso, a chance das outras cai sozinha.
   - O nome **Continue** é do Carlos e fica. **Reboot** e **Backup** são do Claude, a pedido dele, no estilo das outras moedas.
   - **Feito (0.33):** tela VOCÊ CAIU, em que o jogador escolhe a moeda. **[TESTE]** pesos 10, 3 e 2; caem a partir do monstro de nível 5, 15 e 10; nível, experiência e pontos ganhos na fase ficam. Na arena de teste, FIM volta à base sem apagar o personagem.
   - **[TESTE]** O Continue também perde o que foi pego na fase: ele saiu sem terminar. Só o Backup salva.
+
+## Filtro de itens (ideia do Carlos, 2027-01-01)
+
+- **[DECIDIDO]** O item no chão mostra a **categoria e o tier** dele; a cor é a raridade (0.53).
+- **[DECIDIDO]** Depois, um filtro simples que separa por tier e por raridade, só para **esconder** o que cai.
+- **[TESTE]** O tier é o da base: são 5 bases por tipo, e a melhor é T1, como nos afixos.

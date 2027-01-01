@@ -29,8 +29,9 @@ export const AFFIX_LIMITS = Object.freeze({
 // O nível do item fica nos 10 últimos níveis até o do monstro.
 export const ITEM_LEVEL_WINDOW = 10;
 export function getItemLevelRange(monsterLevel) {
-  if (!Number.isInteger(monsterLevel) || monsterLevel < 1 || monsterLevel > 100) {
-    throw new RangeError('Nível de monstro deve ser um inteiro entre 1 e 100.');
+  if (!Number.isInteger(monsterLevel) || monsterLevel < 1 || monsterLevel > 101) {
+    throw new RangeError('Nível de monstro deve ser um inteiro entre 1 e 101.');
   }
-  return { minimum: Math.max(1, monsterLevel - ITEM_LEVEL_WINDOW + 1), maximum: monsterLevel };
+  const maximum = Math.min(100, monsterLevel); // o item para no 100
+  return { minimum: Math.max(1, maximum - ITEM_LEVEL_WINDOW + 1), maximum };
 }

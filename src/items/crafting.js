@@ -1,5 +1,6 @@
 // O que cada moeda faz com um equipamento. Fonte: Claude/decisoes/05-drops-itens-e-moedas.md.
 import { ITEM_AFFIXES, getAvailableAffixes } from '../config/items/affixes.js';
+import { canCraftStone, craftStone } from './stoneMods.js';
 import { AFFIX_LIMITS } from '../config/items/dropWeights.js';
 import { addAffix, fillAffixes, getItemBase, getRequiredLevel, pickWeighted, rollAffix, rollRange } from './generateItem.js';
 
@@ -84,11 +85,13 @@ const CRAFTS = {
 export const isCraftingCurrency = (id) => Object.hasOwn(CRAFTS, id);
 
 export function canCraft(item, id) {
+  if (item.kind === 'stone') return canCraftStone(item, id);
   return isCraftingCurrency(id) && item.identified && !item.corrupted && CRAFTS[id].can(item);
 }
 
 // Muda o item no lugar. Devolve false se a moeda não serve, ou o aviso (texto vazio se não houver).
 export function craft(item, id, random = Math.random) {
+  if (item.kind === 'stone') return craftStone(item, id, random);
   if (!canCraft(item, id)) return false;
   const message = CRAFTS[id].use(item, random) ?? '';
   item.identified = true;

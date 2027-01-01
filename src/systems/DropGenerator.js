@@ -3,7 +3,8 @@ import { CURRENCY_TYPES } from '../config/currency.js';
 import { STONE_TYPES, getPhaseStoneTierWeights } from '../config/phaseStones.js';
 import { getPhaseBaseDropRange, getPhaseOfLevel, COMMON_DROP, BOSS_DROP_RANGE, MONSTER_MODIFIERS, STEP_DOWN, calculateDropRange, getGuaranteedLevelPromotions } from '../config/dropRules.js';
 import { SUPPORT_GEMS, SUPPORT_FIRST_PHASE } from '../config/supports.js';
-import { generateItem, pickWeighted } from '../items/generateItem.js';
+import { hasStoneMods, rollStone } from '../items/stoneMods.js';
+import { generateItem, pickWeighted, rollRarity } from '../items/generateItem.js';
 
 const byWeight = (list) => list.map((entry) => [entry, entry.weight]);
 
@@ -49,7 +50,8 @@ export class DropGenerator {
     if (kind === 'currency') return { kind, id: pickWeighted(byWeight(currencies), random).id };
     if (kind === 'support') return { kind, id: pickWeighted(byWeight(SUPPORT_GEMS), random).id };
     const stone = pickWeighted(byWeight(stones), random);
-    return { kind, id: stone.id, tier: this.rollStoneTier(level, rarityPercent, random) };
+    const made = { kind, id: stone.id, tier: this.rollStoneTier(level, rarityPercent, random), rarity: 'normal', affixes: [] };
+    return hasStoneMods(made) ? rollStone(made, rollRarity(category, rarityPercent, random), random) : made;
   }
 
   // A raridade empurra o tier para cima, sem passar do tier mais alto daquele nível.

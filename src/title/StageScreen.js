@@ -1,6 +1,7 @@
 import {
   MODES, OPEN_AT_START, STAGE_CONFIG, BOSS_COUNT, STAGE_VIEWS, getPlace, getBoss, getStageLevel, getSurvivalSeconds
 } from '../config/stages.js';
+import { getStonePay, shortStoneMod } from '../items/stoneMods.js';
 import { StoneSocket } from './StoneSocket.js';
 import { getPhaseMonsterLevel } from '../config/phaseStones.js';
 import { PlaneRenderer } from './PlaneRenderer.js';
@@ -330,7 +331,10 @@ export class StageScreen extends PixelScreen {
     if (lead) lines.push([lead, '#ffffff']);
     if (stone) lines.push([this.id === 'stage' ? `PEDRA T${stone.tier}: NÍVEL +${stone.tier}` : `PEDRA T${stone.tier}`, this.socket.rule.color]);
     if (locked) lines.push(...wrap('TERMINE AS FASES ABERTAS PARA CHEGAR AQUI.', columns).map((line) => [line, '#8e86c8']));
-    else {
+    else if (stone?.affixes.length) {
+      const pay = getStonePay(stone);
+      lines.push([[pay.rarity && `RARI. +${pay.rarity}%`, pay.quantity && `QUANT. +${pay.quantity}%`].filter(Boolean).join(' ').replaceAll('.5', ',5'), '#ffe9a8'], ...stone.affixes.map((mod) => [shortStoneMod(mod), '#ff9aa6']));
+    } else {
       lines.push(...wrap(place.about, columns).map((line) => [line, '#c9c4f0']), null);
       if (place.story) lines.push(...wrap(`"${place.story}"`, columns).map((line) => [line, '#ffe9a8']));
     }

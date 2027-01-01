@@ -106,7 +106,7 @@ export class StoneSocket {
       const cell = this.cell(index);
       if (cell.y + cell.h > area.y + area.h) return;
       const on = stone === this.stone;
-      pen.rect(cell.x, cell.y, cell.w, cell.h, on ? (t % 0.8 < 0.5 ? '#ffffff' : rule.color) : '#3a3470');
+      pen.rect(cell.x, cell.y, cell.w, cell.h, on ? (t % 0.8 < 0.5 ? '#ffffff' : rule.color) : { magic: '#5c9bff', rare: '#ffd23f' }[stone.rarity] ?? '#3a3470');
       pen.rect(cell.x + 1, cell.y + 1, cell.w - 2, cell.h - 2, on ? '#2b2a66' : '#120c2e');
       pen.context.drawImage(stoneCanvas(stone), cell.x + 1, cell.y + 1);
       pen.text(`T${stone.tier}`, cell.x + 2, cell.y + 2, '#ffffff');

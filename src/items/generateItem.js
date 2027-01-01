@@ -1,6 +1,6 @@
 // Faz um item nascer. Regras e pesos vêm de src/config/items; aqui só fica o sorteio.
 // Ordem: tipo → nível do item → promoção do nível → base → cor → promoção da cor → afixos.
-import { ITEM_BASES, getBaseWeight } from '../config/items/bases.js';
+import { ITEM_BASES, BASE_LEVELS, getBaseWeight } from '../config/items/bases.js';
 import { getAvailableAffixes } from '../config/items/affixes.js';
 import {
   EQUIPMENT_TYPE_WEIGHTS, WEAPON_WEIGHTS, ARMOUR_PIECE_WEIGHTS, FAMILY_WEIGHTS,
@@ -42,7 +42,7 @@ function rollItemLevel(monsterLevel, rarityPercent, random) {
   return Math.min(maximum, level + extra);
 }
 
-function rollRarity(category, rarityPercent, random) {
+export function rollRarity(category, rarityPercent, random) {
   const rarity = pickFrom(RARITY_WEIGHTS[category], random);
   const promoted = random() * 100 < getEquipmentRarityUpgradeChance(rarityPercent);
   return promoted ? NEXT_RARITY[rarity] ?? rarity : rarity;
@@ -97,6 +97,9 @@ export function fillAffixes(item, base, random) {
 export function getRequiredLevel(base, affixes) {
   return Math.max(base.level, ...affixes.map((affix) => Math.floor(affix.ilv * AFFIX_LEVEL_FACTOR)));
 }
+
+// Tier da base, para o nome no chão e para o filtro: T1 é a melhor, como nos afixos
+export const getBaseTier = ({ level }) => BASE_LEVELS.length - BASE_LEVELS.reduce((best, start, i) => (level >= start ? i : best), 0);
 
 export const getItemBase = (item) => ITEM_BASES.find((base) => base.id === item.baseId);
 

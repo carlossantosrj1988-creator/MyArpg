@@ -59,7 +59,7 @@ test('Pedras de Fase preservam combinação garantida e pendências de teto', ()
   assert.deepEqual(getPhaseStoneTierWeights(17), { 1: 15, 2: 9, 3: 6, 4: 70 });
   assert.equal(getPhaseStoneTierWeights(100)[20], 70);
   assert.deepEqual(getPhaseMonsterLevel(99, 3), {
-    requestedLevel: 102, cappedLevel: 100, exceedsCap: true, overCapPolicyConfirmed: false
+    requestedLevel: 102, cappedLevel: 101, exceedsCap: true, overCapPolicyConfirmed: false
   });
 });
 
