@@ -273,12 +273,12 @@ Números de nível 1.
 | 15 | Deadly Ailments | nenhuma | 30% mais dano de sangramento, veneno e queimadura, com 80% menos dano no golpe. | **Futuro** (Carlos): rever com os efeitos dos elementos e o dano com o tempo |
 | 16 | Decay | Caos | O golpe deixa dano de caos por 10 s. | **Futuro** (Carlos): rever com os efeitos dos elementos e o dano com o tempo |
 | 17 | Devour | nenhuma | Matar come o corpo e recupera 24 de Vida e 10 de Mana. | **Descartada** |
-| 18 | Focused Channelling | Canalização, Magia | Magia canalizada ganha 9% mais dano por segundo, até 60%, e fica mais cara. | |
+| 18 | Focused Channelling | Canalização, Magia | Magia canalizada ganha 9% mais dano por segundo, até 60%, e fica mais cara. | **Futuro** (Carlos): rever quando existir habilidade de canalizar |
 | 19 | Foulgrasp | Excepcional, Selo, Área, Magia, Raio, Gatilho | Ver a decisão ao lado. | **Descartada**: sem vínculos (link) e sem selos (brand) no jogo (Carlos) |
 | 20 | Gluttony | Excepcional, Projétil, Magia, Duração | A cada 10 magias de projétil, por 4 s elas soltam mais 5 projéteis em círculo. | |
 | 21 | Greater Devour | Excepcional | Ver a decisão ao lado. | **Descartada**: sem versões Greater (Carlos) |
 | 22 | High-Impact Mine | Mina, Área, Aura | Ver a decisão ao lado. | **Descartada**: armadilhas e minas só num futuro muito distante (Carlos) |
-| 23 | Infused Channelling | Canalização | Canalizando, 20% mais dano e 12% menos dano recebido. | |
+| 23 | Infused Channelling | Canalização | Canalizando, 20% mais dano e 12% menos dano recebido. | **Futuro** (Carlos): rever quando existir habilidade de canalizar |
 | 24 | Invention | Excepcional, Armadilha, Mina | Ver a decisão ao lado. | **Descartada**: armadilhas e minas só num futuro muito distante (Carlos) |
 | 25 | Locus Mine | Arco, Ataque, Projétil, Mina | Ver a decisão ao lado. | **Descartada**: armadilhas e minas só num futuro muito distante (Carlos) |
 | 26 | Machinations | Excepcional, Físico, Caos | Ganha 6% do dano físico como caos por Keystone que você tem, e a habilidade fica 10% mais cara por Keystone. | |
