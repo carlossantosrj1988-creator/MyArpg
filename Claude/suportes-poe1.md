@@ -234,7 +234,7 @@ Números de nível 1.
 | 15 | Flamewood | Totem, Magia, Área, Fogo, Projétil, Gatilho | Totem que apanha revida com um raio de fogo. | **Descartada** |
 | 16 | Generosity | Aura | A aura fica 20% mais forte nos aliados, mas não vale para você. | **Descartada**: aura não tem encaixe de suporte (Carlos) |
 | 17 | Guardian's Blessing | Aura, Bênção, Invocação | A aura não reserva nada enquanto uma criatura sua estiver viva, mas machuca ela e fica 30% mais fraca. | **Descartada**: aura não tem encaixe de suporte (Carlos) |
-| 18 | Hallow | Físico, Fogo, Corpo a corpo, Ataque | Golpe corpo a corpo marca o inimigo com chama sagrada por 6 s, e os próximos golpes dão mais dano. | |
+| 18 | Hallow | Físico, Fogo, Corpo a corpo, Ataque | Golpe corpo a corpo deixa chama sagrada no inimigo por 6 s: o próximo ataque de um aliado nele ganha fogo extra. Não vale para você. | **Descartada** |
 | 19 | Ignite Proliferation | Fogo, Área | A queimadura se espalha para os inimigos perto e dá 15% mais dano. | **Futuro** (Carlos): rever com os efeitos dos elementos, quando queimar existir |
 | 20 | Immolate | Fogo | Soma dano de fogo contra quem está queimando. | **Futuro** (Carlos): rever com os efeitos dos elementos, quando queimar existir |
 | 21 | Infernal Legion | Fogo, Área, Invocação | As criaturas pegam fogo: queimam quem está perto e perdem Vida aos poucos. | **Suporte** (aceito pelo Carlos). Descrição: *As criaturas pegam fogo: causam dano de fogo em volta e perdem Vida aos poucos*. **[PENDENTE]** números |
