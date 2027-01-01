@@ -333,3 +333,4 @@ Testado em navegador com toque simulado (dano, morte, três reinícios, joystick
 - 0.22: dano em passiva média é sempre "% mais" (more).
 - 0.23: ligadas 7 médias que só faltavam código: Golpes em Série, Terceiro Rugido, Cara a Cara, Eco, Esmagador, Concentrar e Expandir. Sequência de golpes em `AttackSystem.getBeat`. Hoje só o golpe corpo a corpo conta como área.
 - 0.24 [DECIDIDO, Carlos]: Multistrike e Echo têm lógicas diferentes. Golpes em Série: andando só ataca mais rápido; as repetições só saem PARADO, e os 30% a menos valem só nelas. Eco: trava o personagem até a repetição da magia sair.
+- 0.25 [DECIDIDO, Carlos]: os 30% a menos de Golpes em Série valem em todos os golpes, andando ou parado, como no PoE (substitui a regra da 0.24). Parado dá uns 15% a mais de dano por segundo; andando, 5% a menos.

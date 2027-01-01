@@ -60,7 +60,7 @@ export class AttackSystem {
     const active = melee && moving ? 0 : repeats;
     const now = active ? beat % (active + 1) : 0;
     const third = (active >= 2 ? now : count) % 3 === 2;
-    const boost = (melee && now ? percent(-this.stats.sum('meleeRepeatLess')) * percent(this.stats.sum('meleeRepeatMore') * now) : 1) *
+    const boost = (melee && now ? percent(this.stats.sum('meleeRepeatMore') * now) : 1) *
       (melee && third ? percent(this.stats.sum('thirdStrike')) : 1);
     const chained = now < active;
     const wait = chained ? interval * REPEAT_PACE : interval + debt;

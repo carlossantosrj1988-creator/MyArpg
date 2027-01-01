@@ -85,11 +85,11 @@ test('sequências: a Série repete 2 vezes, o Terceiro Rugido soma nela e o ritm
   const beats = (attacks) => Array.from({ length: 3 }, () => { const { boost, repeat, wait, interval } = attacks.current(); attacks.advance(); return { boost, repeat, wait: wait / interval }; });
   const serie = beats(system('GOLPES EM SÉRIE', 'TERCEIRO RUGIDO'));
   assert.deepEqual(serie.map(({ repeat }) => repeat), [false, true, true]);
-  assert.deepEqual(serie.map(({ boost }) => Math.round(boost * 1000)), [1000, 854, 1714]);
+  assert.deepEqual(serie.map(({ boost }) => Math.round(boost * 1000)), [1000, 1220, 2448]);
   assert.ok(Math.abs(serie.reduce((sum, { wait }) => sum + wait, 0) - 3) < 1e-9);
   const plain = system();
   const strong = system('GOLPES EM SÉRIE');
-  assert.ok(Math.abs(strong.getDps() / plain.getDps() - 1.35 * (1 + 0.7 * 1.22 + 0.7 * 1.44) / 3) < 1e-9);
+  assert.ok(Math.abs(strong.getDps() / plain.getDps() - 0.7 * 1.35 * (1 + 1.22 + 1.44) / 3) < 1e-9);
   // O medidor da tela de treino bate com a conta (dano grande, para o arredondamento não atrapalhar)
   const big = system('GOLPES EM SÉRIE', 'TERCEIRO RUGIDO');
   big.stats.addModifier({ stat: 'attackPhysicalDamageMin', kind: 'flat', value: 1000 });
@@ -125,7 +125,7 @@ test('Golpes em Série só repete parado; o Eco repete sempre e prende o persona
   const attacks = new AttackSystem({ stats, equipment: { slots: {}, isActive: () => false } });
   attacks.advance();
   assert.equal(attacks.current().repeat, true);
-  attacks.moving = true; // andou no meio: volta ao golpe normal, sem penalidade
+  attacks.moving = true; // andou no meio: volta ao golpe normal
   assert.equal(attacks.current().repeat, false);
   assert.equal(attacks.current().boost, 1);
   attacks.advance();

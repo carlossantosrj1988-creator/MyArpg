@@ -38,7 +38,7 @@ export const MEDIUM_PASSIVES = {
   ],
   ESPADA: [
     { name: 'CARA A CARA', lines: [['ATAQUES COM ESPADA DÃO ATÉ 25% MAIS DANO QUANTO MAIS PERTO O INIMIGO ESTIVER', [flat('swordClose', 25)]]] },
-    { name: 'GOLPES EM SÉRIE', lines: [['ATAQUES CORPO A CORPO SÃO 35% MAIS RÁPIDOS', [flat('moreMeleeSpeed', 35)]], ['PARADO, ELES SE REPETEM MAIS 2 VEZES', [flat('meleeRepeat', 2)]], ['AS REPETIÇÕES DÃO 30% MENOS DANO, E DEPOIS 22% E 44% MAIS', [flat('meleeRepeatLess', 30), flat('meleeRepeatMore', 22)]]] }
+    { name: 'GOLPES EM SÉRIE', lines: [['ATAQUES CORPO A CORPO SÃO 35% MAIS RÁPIDOS E DÃO 30% MENOS DANO', [flat('moreMeleeSpeed', 35), flat('moreMelee', -30)]], ['PARADO, ELES SE REPETEM MAIS 2 VEZES', [flat('meleeRepeat', 2)]], ['AS REPETIÇÕES DÃO 22% E 44% MAIS DANO', [flat('meleeRepeatMore', 22)]]] }
   ],
   LEÃO: [{ name: 'TERCEIRO RUGIDO', lines: [['A CADA TRÊS ATAQUES CORPO A CORPO, O TERCEIRO DÁ 70% MAIS DANO', [flat('thirdStrike', 70)]]] }],
   TUBARÃO: [{ name: 'SANGUE NA ÁGUA', lines: [['ATAQUES TÊM 25% DE CHANCE DE CAUSAR SANGRAMENTO'], ['SEU SANGRAMENTO DÁ 10% MAIS DANO']] }],

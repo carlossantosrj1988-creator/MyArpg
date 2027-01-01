@@ -31,7 +31,7 @@ O Carlos pediu para não esquecer nenhum atributo que já existe no jogo. Estes 
 | Constelação | Passiva | O que faz |
 |---|---|---|
 | ESPADA | CARA A CARA | Ataques com espada dão até 25% mais dano quanto mais perto o inimigo estiver |
-| ESPADA | GOLPES EM SÉRIE | Ataques corpo a corpo são 35% mais rápidos. Parado, eles se repetem mais 2 vezes. As repetições dão 30% menos dano, e depois 22% e 44% mais |
+| ESPADA | GOLPES EM SÉRIE | Ataques corpo a corpo são 35% mais rápidos e dão 30% menos dano. Parado, eles se repetem mais 2 vezes. As repetições dão 22% e 44% mais dano |
 | LEÃO | TERCEIRO RUGIDO | A cada três ataques corpo a corpo, o terceiro dá 70% mais dano |
 | TUBARÃO | SANGUE NA ÁGUA | Ataques têm 25% de chance de causar sangramento *(falta ligar)*. Seu sangramento dá 10% mais dano *(falta ligar)* |
 | GARRA | MUTILAR | Ataques dão 10% mais dano físico. Ataques têm 30% de chance de mutilar *(falta ligar)* |
