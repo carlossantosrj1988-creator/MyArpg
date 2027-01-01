@@ -141,7 +141,7 @@ Números de nível 1.
 | 9 | Controlled Destruction | Magia, Crítico | 25% mais dano, com 80% menos chance de crítico. | **Passiva**, sem mudar número. Descrição: *Magias dão 25% mais dano. 80% menos chance de crítico* |
 | 10 | Coursing Current | Excepcional, Gelo, Raio | Resfriar também eletrifica, e eletrificar também resfria. Os dois 20% mais fortes. | **Descartada** |
 | 11 | Cursed Ground | Área, Duração, Maldição | Ver a decisão ao lado. | **Descartada**: marcas e maldições fora por enquanto (Carlos) |
-| 12 | Efficacy | Duração | 15% mais dano com o tempo e 15% mais duração. | |
+| 12 | Efficacy | Duração | 15% mais dano com o tempo e 15% mais duração. | **Futuro** (Carlos): decidir junto com a Swift Affliction, quando o dano com o tempo existir |
 | 13 | Eldritch Blasphemy | Excepcional, Maldição, Aura | Ver a decisão ao lado. | **Descartada**: marcas e maldições fora por enquanto (Carlos) |
 | 14 | Elemental Focus | nenhuma | 20% mais dano elemental, mas não queima, não congela e não eletrifica. | |
 | 15 | Elemental Penetration | nenhuma | Ignora parte da resistência aos três elementos. | |
