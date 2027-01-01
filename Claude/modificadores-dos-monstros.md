@@ -117,7 +117,13 @@ Deixei de fora da lista: precisão, atordoar e contra maldição (o jogo não te
 - **39. Explode ao morrer**: entra. Avisa por 1 s e estoura com **100%** do golpe. O mágico pode ter e o bando do raro herda.
 - **41. Orbes**: entra **sem enfraquecer**, como no PoE 2 (**[DECIDIDO]**): sem o limite de 3 e sem poder destruir no tiro.
 - **42. Bombardeiro**: entra. **3 tiros** em volta do jogador, com a marca no chão antes.
-- **43. Barreira**: entra. Segura **90%** do dano e explode com **o dano que ela segurou** (**[DECIDIDO]** pelo Carlos), e não com uma % do golpe do monstro. **[PENDENTE]** Quanto ela aguenta antes de estourar.
+- **43. Barreira**: entra. **[DECIDIDO]** A mecânica, pelo Carlos:
+  - O monstro **já nasce com ela ativa**. Ela protege **90%** do dano que ele recebe, e vai **acumulando** esse dano.
+  - Ela aguenta **10% da Vida** do monstro.
+  - O primeiro dano começa uma contagem de **5 segundos**.
+  - Estoura quando os 5 segundos acabam **ou** quando os 10% enchem, o que vier antes. A explosão causa **o dano que ela acumulou**.
+  - Exemplo: raro com 1.800 de Vida, ela aguenta 180. Encheu, explode com 180. Acabou o tempo com 90 acumulados, explode com 90.
+  - **[PENDENTE]** Se ela volta depois de estourar.
 - 38, 41, 42 e 43 são exclusivos do raro. (Nos 38, 39 e 42 ficaram os números sugeridos.)
 
 **A lista do PoE 2 acabou.** Falta passar pela do PoE 1.
