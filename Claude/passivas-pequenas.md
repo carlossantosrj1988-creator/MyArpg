@@ -64,3 +64,9 @@ DES fechado.
 - **FOICE** [DECIDIDO]: 10% de dano de ataque aumentado em cada uma das 4. A **média Ceifar cai de 10% para 5%** da vida: nerf do Carlos, forte demais.
 - **LANÇA** [DECIDIDO]: 4% de Vida máxima aumentada em cada uma das 3.
 - **ESPADA** [DECIDIDO]: tronco (2) e lado CARA A CARA (3) com 10% de dano de ataque aumentado em cada; lado GOLPES EM SÉRIE (3) com 6% de velocidade de ataque em cada.
+- **TUBARÃO** [DECIDIDO]: saem as 3 que ligam perto do Martelo (g327 a g329): deixa de ser ponte. Caminho de 2 com 10% de dano de ataque aumentado em cada; caminho de 3 com **efeito de sangramento** em cada. [TESTE] tronco (1), que ele não falou: dano de ataque; efeito de sangramento em 10%. (Sangramento ainda não existe no jogo.)
+
+FOR + DES fechado.
+
+## FOR
+
