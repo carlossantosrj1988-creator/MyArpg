@@ -16,7 +16,7 @@ O Carlos pediu (2027-01-01): pegar **todos os mods de Waystone do PoE 2** e deci
 | | # | Mod | O que faz | Números no PoE 2 | Recompensa no PoE 2 | Tipo |
 |---|---:|---|---|---|---|---|
 | [x] | 1 | **Vida** | Mais Vida nos monstros | 10 a 30% | mais monstros mágicos e raros (23%) | prefixo |
-| [ ] | 2 | **Dano** | Mais dano dos monstros | 5 a 24% | mais mágicos e raros (25%) | prefixo |
+| [x] | 2 | **Dano** | Mais dano dos monstros | 5 a 24% | mais mágicos e raros (25%) | prefixo |
 | [ ] | 3 | **Fogo extra** | Parte do dano também como fogo | 5 a 24% | monstros mais eficazes (16%) | prefixo |
 | [ ] | 4 | **Gelo extra** | Parte do dano também como gelo | 5 a 24% | raridade (14%) | prefixo |
 | [ ] | 5 | **Raio extra** | Parte do dano também como raio | 5 a 24% | tamanho de grupo (8%) | prefixo |
@@ -59,3 +59,4 @@ Onze são da mecânica Abismo, que não temos. Dos outros, ideias que servem sem
 (em ordem)
 
 1. **Vida** (prefixo, raridade): entra. T5 +10 a 13%, T4 +14 a 17%, T3 +18 a 21%, T2 +22 a 25%, T1 +26 a 30%.
+2. **Dano** (prefixo, raridade): entra. T5 +5 a 8%, T4 +9 a 12%, T3 +13 a 16%, T2 +17 a 20%, T1 +21 a 24%.
