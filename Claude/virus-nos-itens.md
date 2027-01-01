@@ -1,0 +1,36 @@
+# Vírus nos itens
+
+Pedido do Carlos (2027-01-01): o Vírus dos itens **segue a mesma lógica do da pedra** (ver `mods-das-pedras.md`). A diferença é que o item pode ganhar **mods nos implícitos**, de uma lista por tipo de item.
+
+Isto substitui os 4 resultados de 25% de `decisoes/05`, quando o Carlos fechar. No código ainda valem os antigos.
+
+## Resultados (proposta do Claude, [PENDENTE])
+
+| Chance | Resultado |
+|---:|---|
+| 30% | um afixo desce 1 tier |
+| 25% | um afixo sobe 1 tier |
+| 20% | troca todos os afixos |
+| 15% | ganha um implícito de vírus |
+| 10% | ganha um afixo além do máximo (Raro com 5) |
+
+Dobrar ou dividir por 2, da pedra, ficou de fora nos itens: um afixo de dano em dobro quebraria o jogo. No PoE 1 são 4 resultados de 25% (implícito, cor dos encaixes, item novo aleatório, nada).
+
+## Implícitos por item (base PoE 2 1.0, [PENDENTE])
+
+Fonte: cfnboost.com, guia de corrupção, lido em 2027-01-01. Entre parênteses, a adaptação.
+
+| Item | Pode ganhar |
+|---|---|
+| Corpo | 15–25% da defesa da peça; +30–40 Vida; +1% no máximo das resistências elementais; 10–20% do dano levado volta como Vida ou Mana |
+| Cabeça | +20–30 Espírito (Aura); +1 nível de lacaios; carga de poder (não temos) |
+| Luvas | 10–15% de penetração de fogo, gelo ou raio; +1 nível de habilidades corpo a corpo; carga de frenesi e ouro (não temos) |
+| Pernas | 3–5% de movimento; +20–25% de uma resistência elemental; 20–30% menos lentidão em você |
+| Cinto | +30–40 Vida; +20–25% de uma resistência elemental; carga de resistência (não temos) |
+| Amuleto | +1 nível de todas as habilidades; +1% no máximo das resistências elementais; 10–15% de raridade |
+| Anel | 4–6% de velocidade de ataque e conjuração; 20–30% de dano; +13–19% de resistência a caos; 10–15% de raridade |
+| Escudo | 10–15% de bloqueio; +3% no máximo de bloqueio; 20–25 Vida ou 10–15 Mana ao bloquear |
+| Espada, faca, pistola, rifle | 15–25% de dano físico; 6–8% de velocidade de ataque; +1 projétil (pistola e rifle) |
+| Varinha | +1 nível das magias de um elemento; 20–30% de dano de magia; 10–15% de conjuração |
+| Cajado | +1 nível das magias de um elemento; 40–60% de dano de magia; 10–15% de conjuração |
+| Cetro | 15–25% de Espírito (Aura); bônus para aliados por perto |
