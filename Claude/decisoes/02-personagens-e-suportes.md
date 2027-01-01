@@ -232,6 +232,7 @@ O Carlos separou para fazer depois. Falta o lugar e o número de cada uma.
 - **Iron Will** (PoE 1): Força aumenta o dano de **magia**.
 - **Archmage** (PoE 1): magias ganham dano de raio igual a 8% da Mana máxima e custam 5% da Mana a mais. Combina com a **Bateria Arcana** e a **Mente Sobre o Corpo**.
 - **Invert the Rules** (PoE 1): golpes elementais têm 35% de chance de contar a resistência do inimigo ao contrário (50% vira -50%).
+- **Sacrifice** (PoE 1): cada magia gasta 20% da Vida atual e ganha dano de caos igual a 35% do que gastou.
 - **[PENDENTE]** No PoE a Força já dá dano corpo a corpo, e elas estendem isso. No nosso jogo ela não dá dano. Sugestão do Claude: 1% a cada 10 de Força.
 
 ## Keystones de espada

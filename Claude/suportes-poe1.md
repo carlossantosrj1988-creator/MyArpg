@@ -182,7 +182,7 @@ Números de nível 1.
 | 50 | Power Charge On Critical | Crítico | Crítico tem 35% de chance de dar carga de poder, e cada carga dá 4% mais dano. | **Descartada**: sem cargas no jogo |
 | 51 | Predator | Invocação, Magia, Duração | Você escolhe um alvo, e todas as criaturas atacam ele com mais dano. | **Descartada** |
 | 52 | Sacred Wisps | Ataque, Gatilho, Duração, Magia | Acertar com varinha invoca fogos-fátuos que usam a mesma habilidade, com 60% menos dano. | **Suporte**, sem mudar número, para **ataques com varinha**. Descrição: *Ao acertar, surgem fogos-fátuos em volta de você. Eles usam a mesma habilidade quando você a usa, com 60% menos dano*. **[PENDENTE]** quantos e por quanto tempo |
-| 53 | Sacrifice | Caos, Magia | A magia gasta 20% da Vida atual e ganha caos igual a 35% do que gastou. | |
+| 53 | Sacrifice | Caos, Magia | A magia gasta 20% da Vida atual e ganha caos igual a 35% do que gastou. | **Keystone**, guardada para o futuro (Carlos) |
 | 54 | Spell Cascade | Área, Magia | A magia de área cai em mais dois lugares, um de cada lado, com 40% menos dano e área 25% menor. | |
 | 55 | Spell Echo | Magia | A magia se repete mais uma vez, 40% mais rápido. | |
 | 56 | Summon Phantasm | Invocação | Matar tem 50% de chance de invocar um fantasma que atira, até 5. | |
