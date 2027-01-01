@@ -74,7 +74,7 @@ Onze são da mecânica Abismo, que não temos. Dos outros, ideias que servem sem
 16. **Atordoar**: fora, porque o jogo não tem atordoar (`decisoes/06`).
 17. **Área maior** (sufixo, quantidade): entra. T5 10 a 17%, T4 18 a 25%, T3 26 a 33%, T2 34 a 41%, T1 42 a 50%.
 18. **Resistência elemental dos monstros** (sufixo, quantidade): entra como no PoE, um mod só para fogo, gelo e raio. T5 +20 a 23%, T4 +24 a 27%, T3 +28 a 31%, T2 +32 a 35%, T1 +36 a 40%.
-19. **Blindados** (sufixo, quantidade): entra modificado. Em vez de armadura, os monstros ganham **resistência física**: T5 +20 a 23%, T4 +24 a 27%, T3 +28 a 31%, T2 +32 a 35%, T1 +36 a 40%.
+19. **Blindados** (sufixo, quantidade): entra modificado. **[DECIDIDO]** um mod só com **resistência física e a caos juntas** (o elemental fica no 18): T5 +20 a 23%, T4 +24 a 27%, T3 +28 a 31%, T2 +32 a 35%, T1 +36 a 40%.
 20. **Evasivos** (**prefixo**, raridade, como o Carlos falou; no PoE 2 é sufixo): entra. Chance de o golpe do jogador errar: T5 4 a 7%, T4 8 a 10%, T3 11 a 13%, T2 14 a 16%, T1 17 a 20%.
 21. **Escudo de Vida nos monstros** (sufixo, quantidade): entra. T5 12 a 14%, T4 15 a 17%, T3 18 a 20%, T2 21 a 22%, T1 23 a 25% da Vida máxima. **[DECIDIDO]** Recarrega pela mesma regra do jogador: **5 segundos sem levar dano** e o escudo volta.
 22. **Firmeza** (sufixo, quantidade): **desligado**; o Carlos vai rever quando queimar, gelar e eletrizar existirem. Sem a parte de atordoar. T5 30 a 39%, T4 40 a 49%, T3 50 a 59%, T2 60 a 69%, T1 70 a 79%.
@@ -139,3 +139,8 @@ Fontes: exiledbench.com/map-regex e poewiki. Números de lá; os nossos tiers se
 
 - **[DECIDIDO]** Todos os mods podem cair juntos na mesma pedra, sem trava. Motivo do Carlos: uma build que não depende de regeneração, como a de lacaios, nem sente esses.
 
+## Fechamento (2027-01-01)
+
+- **[DECIDIDO]** Não há mod de "bando maior": o tamanho dos grupos já muda com a própria pedra.
+- **[DECIDIDO]** Três sufixos novos, **um para cada tipo de Evasão** (corpo a corpo, projétil e área). **[TESTE]** nos monstros; valores a confirmar.
+- **[PENDENTE]** O mod de +1 modificador (normais e raros): se ainda existe como mod ou se também já vem da pedra.
