@@ -96,9 +96,17 @@ Nomes **[DECIDIDO]** pelo Carlos: **Ataque Duplo**, **Ataque Elemental** e **Tir
   1. **Ajuste de Armamento**: **[DECIDIDO]** armas de 2 mãos aceitam uma **arma de 1 mão na mão secundária**. **50% dos efeitos da arma secundária são somados à arma primária**. Só a **primária ataca**. Na mão 2 entram só **pistolas e facas**. Vale também para **arma de fogo de 2 mãos** (rifle). São 50% do **item completo**: dano base, chance de crítico, velocidade de ataque, dano crítico, implícitos e afixos. Conta do Claude no nível alto, sem afixos: sabre + pistola vai de 53,9 para 111 de DPS (2,1x), e rifle + pistola de 58 para 135 (2,3x), quase tudo pela velocidade. **[DECIDIDO]** fica tudo em 50%, velocidade inclusive: **"é pra impactar"**. Vale como medida para as outras: ascendência tem que ser muito forte. **[TESTE]** dano crítico: metade do que passa de x1 (x2 dá +0,5).
   2. **Combate Técnico**: **[DECIDIDO]** cada **hit** reduz em **1 segundo** a recarga da habilidade de movimentação. **Sem limite mínimo**: o Carlos lembrou que quem se move bate menos (as repetições só saem parado), então quem rola sem parar perde hits. A recarga normal é de 10 s. Observar no teste o **tiro**, que não perde nada andando, junto com o rolamento (0,3 s intocável).
   3. **Projéteis Colisores**: **[DECIDIDO]** o projétil sem alvo fixo, ao chegar na distância máxima, **colide com o terreno** em vez de sumir. **50% less velocidade de projétil**, o que **encurta o alcance pela metade**. **[DECIDIDO]** lógica com o Ricochete (chain), explicada pelo Carlos: o tiro **perfura** o alvo, segue e **bate no chão**; aí o alvo antigo **deixa de ser da flecha**, e o chain **trava de novo no alvo mais perto**, que pode ser o mesmo. Cada pulo do chão gasta 1 chain. Assim, em alvo único: acerta, chão, acerta, chão, acerta. Precisa chegar no chão: perfurando ou sem ter acertado ninguém. A colisão não tem explosão própria: ela conta como impacto e ativa o que já existe (círculo do Ataque Elemental, Ricochete, Bifurcação, Bumerangue).
-  4. **[PENDENTE]**
+  4. **Irmãos de Combate**: **[DECIDIDO]** cria uma **duplicata** do personagem.
+     - Tem **metade de tudo** que você tem, e as **suas passivas** valem nela **pela metade**.
+     - Ela tem **equipamento próprio**: você a veste como veste o seu personagem, e os itens dela valem **metade**.
+     - Usa a **habilidade que você escolher** para ela, se ela cumprir os requisitos, com só **1 suporte**.
+     - Pode ter **auras**, com **metade do efeito** e **sem as árvores** das auras. Auras iguais às suas **não somam**.
+     - **Não é lacaio** (criatura): conta como **personagem**. Bônus de criatura não valem para ela.
+     - Se **morrer**, precisa gastar **1 continue** para reviver.
+     - **Não recebe** o efeito do **outro ponto** de ascendência.
+     - **[PENDENTE]** como ela se move e escolhe alvo, e se os monstros a atacam. Leitura do Claude: a base dela (Vida, Mana, atributos) é metade da sua **sem contar os seus itens**; por cima entram os dela pela metade.
 - **[DECIDIDO]** **Velocidade de projétil muda o alcance**, como no PoE 1: mais rápido vai mais longe, mais devagar cai antes. Hoje o jogo usa alcance fixo (340 px) e a velocidade só muda o tempo: mudar para todos os projéteis ao aplicar.
-- **[PENDENTE]** O efeito da 4ª do Combatente. As da 0.32 (Embalo, Fôlego de Guerra, Foco e Ressonância) só existem para o desenho e serão trocadas.
+- As 4 do Combatente estão definidas; falta o Carlos dizer que terminou para aplicar e refazer as imagens.
 - **[PENDENTE]** Como se ganham os 2 pontos. Hoje já vêm livres. Remover custa 1 Desfazer.
 - **[DECIDIDO]** Passivas médias **menores** (0.9), a pedido do Carlos, para dar contraste com os planetas. A disposição da árvore fica como está.
 - **[DECIDIDO]** A árvore precisa ter **espaço livre** em volta das médias para essa iluminação caber.
