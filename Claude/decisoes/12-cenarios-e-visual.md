@@ -68,4 +68,10 @@
 O Carlos está explicando por partes (2027-01-01). **Nada no jogo até ele dizer que terminou.**
 
 - **[DECIDIDO]** Cada item tem a **sua própria imagem**, conforme o que ele é. Exemplo dele: o cobertor tem a imagem de um cobertor. Hoje há um ícone por tipo; são 216 bases (`src/config/items/bases.js`).
-- **[PENDENTE]** Como a imagem geral se comporta no personagem e em relação ao cenário: ele vai explicar.
+- **[DECIDIDO]** **Nenhum item aparece no corpo** do personagem: o desenho dele fica intocado. A exceção são as **armas**.
+- **[DECIDIDO]** A arma na mão aparece com o **desenho daquela arma**, não um genérico, e a **pose** segue o jeito de empunhar: espada de duas mãos tem pose de duas mãos; com duas facas aparecem as duas, uma em cada mão, e ele mexe cada mão com a sua.
+- **[DECIDIDO]** Cada jeito de empunhar tem a **sua animação** (parado, andando, golpe), e cada **habilidade** também.
+- **[DECIDIDO]** Referência de movimento: **Path of Exile 2**, que é mais limpo e atual. Só a movimentação; o desenho é nosso.
+- **[PENDENTE]** O **escudo** na mão aparece?
+- **[PENDENTE]** Arma de duas mãos com a de apoio (Ajuste de Armamento). Sugestão do Claude: a de apoio fica na cintura ou nas costas, porque só a primária ataca.
+- **[PENDENTE]** Como a imagem se comporta em relação ao cenário: ele vai explicar.
