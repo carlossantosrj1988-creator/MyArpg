@@ -59,3 +59,6 @@ Regra: 3 ou 4 opções por item, de preferência o que nenhum afixo dá. Valores
 - **Ordem:** (base da arma com os locais + fixo de fora) × (1 + todos os aumentados) × cada "mais". Velocidade: base da arma com o local × (1 + aumentados) × cada "mais".
 - Conferido em 2027-01-01: `getLocalStats` (itemStats.js) e `AttackSystem.build` já fazem assim. Os implícitos do Vírus em arma devem usar os mesmos stats `local...`.
 - **[DECIDIDO]** +1 projétil que vem numa arma (afixo ou Vírus) vale **só nos tiros daquela arma**. No código de hoje ele é global e soma nas duas mãos: mudar ao montar o Vírus.
+
+10. **Varinha [DECIDIDO]:** 12 a 18% de dano de magia; 4 a 6% de velocidade de conjuração; +1 nível das magias de um tipo (o mais raro); 3 a 5% de penetração elemental, só em magias. Tudo global: magia não tem base de arma.
+11. **Cajado [DECIDIDO]:** 24 a 36% de dano de magia; 4 a 6% de velocidade de conjuração; +1 nível das magias de um tipo (o mais raro); 6 a 10% de penetração elemental, só em magias.
