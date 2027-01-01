@@ -18,7 +18,7 @@
 ### Habilidades do Combatente (em criação, nada no jogo ainda)
 
 1. **Golpe Duplo** (ataque, corpo a corpo, Strike): **[DECIDIDO]** dois golpes rápidos no mesmo alvo, a cada uso. É a Double Strike do PoE. **Fechada.** **[DECIDIDO]** no nível 1, cada golpe dá **100%** do dano da arma (nerf do Carlos; era 144%). **[DECIDIDO]** cada nível soma **9,3** ao dano: 100% no 1, 183,7% no 10, e segue somando acima do 10. Soma pontos, não multiplica (confirmado). **[DECIDIDO]** custo de Mana de **4** no nível 1 a **7** no 10 (4, 4, 5, 5, 5, 6, 6, 6, 7, 7). Velocidade: 80% da arma, sem mudança do Carlos. **[DECIDIDO]** tem **25% de chance de sangrar**, mas a linha aparece **apagada** (cinza, como nas passivas) até o sangramento existir no jogo. No PoE, do 1 ao 20, o dano multiplica por 2,85. Original no nível 1: cada golpe dá 144% do dano da arma, com 80% da velocidade de ataque dela, 25% de chance de sangrar, e custa 7 de Mana.
-2. **[PENDENTE]**
+2. **Golpe Elemental** (ataque, corpo a corpo, Strike, área, fogo, gelo, raio): **[DECIDIDO]** pedida pelo Carlos, é a Elemental Hit do PoE. **[PENDENTE]** detalhes e números. Original no nível 1: sorteia fogo, gelo ou raio a cada golpe, sem repetir o anterior; só causa dano do elemento sorteado (o físico da arma não conta); soma dano fixo (fogo 22 a 41, gelo 18 a 33, raio 3 a 67, para personagem de nível 12); ao acertar, dá dano em área de 1,4 metro em volta, 80% maior se o alvo já sofre daquele elemento; 10% mais dano por efeito elemental no alvo; 30% de chance de queimar, congelar ou eletrificar; 120% da velocidade da arma; 5 a 8 de Mana.
 3. **[PENDENTE]**
 4. **[PENDENTE]**
 
