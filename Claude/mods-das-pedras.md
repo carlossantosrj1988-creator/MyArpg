@@ -94,20 +94,31 @@ Onze são da mecânica Abismo, que não temos. Dos outros, ideias que servem sem
 - **Fora (2):** Precisão, Atordoar.
 - **Faltam, já decididos antes:** mais monstros num grupo (número fixo) e +1 modificador (um para os normais, outro para os raros): tipo e valores **[PENDENTE]**.
 
-## Ideias do PoE 1 (10, esperando o Carlos escolher)
+## Ideias do PoE 1
 
 Fontes: exiledbench.com/map-regex e poewiki. Números de lá; os nossos tiers se decidem depois.
 
 | | # | Mod | O que faz | No PoE 1 | Tipo |
 |---|---:|---|---|---|---|
-| [ ] | 36 | **Invasão** | Monstros de outro plano aparecem na fase | "área habitada por" mortos, demônios, animais etc. | prefixo |
-| [ ] | 37 | **Dois chefes** | O chefe vem em dobro | 2 | prefixo |
-| [ ] | 38 | **Chefe furioso** | Chefe com mais dano e mais rápido | +15 a 25% e +20 a 30% | prefixo |
-| [ ] | 39 | **Espinhos** | Bater num raro machuca você | dano fixo por golpe | prefixo |
-| [ ] | 40 | **Ricochete** | Os projéteis deles pulam | 2 vezes a mais | prefixo |
-| [ ] | 41 | **Totens** | Fase cheia de totens inimigos | muitos | prefixo |
-| [ ] | 42 | **Bomba-relógio** | Alguns soltam um núcleo que explode ao morrer | 25% (mapa especial) | prefixo (sugestão) |
-| [ ] | 43 | **Sem regeneração** | Você não regenera Vida, Mana nem Escudo | sim ou não | sufixo |
-| [ ] | 44 | **Sangue seco** | Vida e Mana ao acertar não funcionam neles | não podem ser drenados | sufixo |
-| [ ] | 45 | **Chão sagrado** | Manchas que curam os monstros | sim ou não | sufixo |
+| [-] | 36 | **Invasão** | Monstros de outro plano aparecem na fase | "área habitada por" mortos, demônios, animais etc. | prefixo |
+| [x] | 37 | **Dois chefes** | O chefe vem em dobro | 2 | prefixo |
+| [x] | 38 | **Chefe furioso** | Chefe com mais dano e mais rápido | +15 a 25% e +20 a 30% | prefixo |
+| [-] | 39 | **Espinhos** | Bater num raro machuca você | dano fixo por golpe | prefixo |
+| [x] | 40 | **Ricochete** | Os projéteis deles pulam | 2 vezes a mais | prefixo |
+| [-] | 41 | **Totens** | Fase cheia de totens inimigos | muitos | prefixo |
+| [-] | 42 | **Bomba-relógio** | Alguns soltam um núcleo que explode ao morrer | 25% (mapa especial) | prefixo (sugestão) |
+| [x] | 43 | **Sem regeneração** | Você não regenera Vida, Mana nem Escudo | sim ou não | sufixo |
+| [x] | 44 | **Sangue seco** | Vida e Mana ao acertar não funcionam neles | não podem ser drenados | sufixo |
+| [x] | 45 | **Chão sagrado** | Manchas que curam os monstros | sim ou não | sufixo |
+| [ ] | 46 | **Chefe gigante** | Chefe com mais Vida e área maior | +25 a 35% e +45 a 70% | prefixo |
+| [ ] | 47 | **Chefe possuído** | O chefe ganha um modificador a mais | possuído por um espírito | prefixo |
+| [ ] | 48 | **Mais raros** | Mais monstros raros na fase | +20 a 30% | prefixo |
+| [ ] | 49 | **Atiradores** | A fase é habitada por monstros de longe | tipo de habitante | prefixo |
+| [ ] | 50 | **Imparáveis** | Nada deixa os monstros mais lentos | velocidade nunca abaixo da base | prefixo |
+| [ ] | 51 | **Mais mágicos** | Mais monstros mágicos na fase | +20 a 30% | sufixo |
+| [ ] | 52 | **Golpe curto** | A sua área fica menor | 15 a 25% | sufixo |
+| [ ] | 53 | **Guarda baixa** | Você bloqueia menos | menos chance de bloqueio | sufixo |
+| [ ] | 54 | **Aura fraca** | As suas auras rendem menos | menos efeito de aura | sufixo |
+| [ ] | 55 | **Mancar** | O golpe deles deixa você lento por um tempo | chance ao acertar | sufixo |
 
+36 a 45 (2027-01-01): **entram** Dois chefes, Chefe furioso, Ricochete, Sem regeneração e Sangue seco. **Guardado:** Chão sagrado. Invasão, Espinhos, Totens e Bomba-relógio o Carlos não citou: ficam fora. Os tiers dos que entraram são **[PENDENTE]**.
