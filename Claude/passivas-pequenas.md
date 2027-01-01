@@ -26,4 +26,4 @@ INT fechado. O Carlos quis fazer o Titã logo em seguida, antes de DES + INT (pa
 ## DES + INT
 
 - **LIBÉLULA** [DECIDIDO]: tronco (1) e lado CORPO E ALMA (2) com 10% de regeneração de Mana aumentada em cada; lado ASA DE VIDRO (2) com 4% de Escudo de Vida aumentado em cada.
-- **POLVO** [DECIDIDO]: tronco (2) com 10% de dano elemental aumentado em cada; depois **3 ramificações**, todas chegando na mesma média: fogo, gelo e raio, cada uma dando **5% de penetração** do seu tipo. [TESTE] 1 pequena por ramificação (5 no total). Redesenhar ao aplicar; penetração ainda não existe no jogo.
+- **POLVO** [DECIDIDO]: tronco (2) com 10% de dano elemental aumentado em cada; depois **3 ramificações**, todas chegando na mesma média: fogo, gelo e raio, com **2 pequenas em cada**, e **5% de penetração** do seu tipo em cada pequena (8 no total, 10% por lado). [TESTE] leitura do Claude de "pode ser 2 mesmo". Redesenhar ao aplicar; penetração ainda não existe no jogo.
