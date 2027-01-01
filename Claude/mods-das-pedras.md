@@ -36,7 +36,7 @@ O Carlos pediu (2027-01-01): pegar **todos os mods de Waystone do PoE 2** e deci
 | [x] | 18 | **Resistência elemental** | Mais resistência a fogo, gelo e raio | +20 a 40% | raridade (14%) | sufixo |
 | [x] | 19 | **Blindados** | Monstros com armadura | sim ou não | mais mágicos e raros (18%) | sufixo |
 | [x] | 20 | **Evasivos** | Monstros com evasão | sim ou não | tamanho de grupo (6%) | sufixo |
-| [ ] | 21 | **Escudo de Energia** | Ganham escudo igual a parte da Vida | 12 a 25% | raridade (13%) | sufixo |
+| [x] | 21 | **Escudo de Energia** | Ganham escudo igual a parte da Vida | 12 a 25% | raridade (13%) | sufixo |
 | [ ] | 22 | **Firmeza** | Mais difíceis de atordoar e de pegar efeitos | 30 a 79% | monstros mais eficazes (13%) | sufixo |
 | [ ] | 23 | **Efeitos elementais** | Aplicam mais queimar, gelar e eletrizar | 60 a 130% | raridade (11%) | sufixo |
 | [ ] | 24 | **Contra crítico** | Recebem menos dano extra do seu crítico | 15 a 30% | mais mágicos e raros (18%) | sufixo |
@@ -76,3 +76,4 @@ Onze são da mecânica Abismo, que não temos. Dos outros, ideias que servem sem
 18. **Resistência elemental dos monstros** (sufixo, quantidade): entra como no PoE, um mod só para fogo, gelo e raio. T5 +20 a 23%, T4 +24 a 27%, T3 +28 a 31%, T2 +32 a 35%, T1 +36 a 40%.
 19. **Blindados** (sufixo, quantidade): entra modificado. Em vez de armadura, os monstros ganham **resistência física**: T5 +20 a 23%, T4 +24 a 27%, T3 +28 a 31%, T2 +32 a 35%, T1 +36 a 40%.
 20. **Evasivos** (**prefixo**, raridade, como o Carlos falou; no PoE 2 é sufixo): entra. Chance de o golpe do jogador errar: T5 4 a 7%, T4 8 a 10%, T3 11 a 13%, T2 14 a 16%, T1 17 a 20%.
+21. **Escudo de Vida nos monstros** (sufixo, quantidade): entra. T5 12 a 14%, T4 15 a 17%, T3 18 a 20%, T2 21 a 22%, T1 23 a 25% da Vida máxima. **[DECIDIDO]** Recarrega pela mesma regra do jogador: **5 segundos sem levar dano** e o escudo volta.
