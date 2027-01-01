@@ -105,7 +105,7 @@ Números de nível 1.
 | 21 | Hypothermia | Gelo | 20% mais dano em inimigo resfriado, e 20% de chance de congelar quem já está resfriado. | **Passiva**, sem mudar número. Descrição: *20% mais dano em inimigos resfriados. 20% de chance de congelar inimigos resfriados*. **Falta criar** resfriar e congelar |
 | 22 | Ice Bite | Gelo | 15% de chance de congelar. Matar congelado pode dar carga de frenesi, e cada carga soma dano de gelo. | **Descartada** |
 | 23 | Lethal Dose | Excepcional, Caos | Aplica 3 venenos de uma vez em quem não está envenenado, cada um 40% mais fraco. | **Descartada** |
-| 24 | Mana Leech | nenhuma | Rouba 2% do dano como Mana. | |
+| 24 | Mana Leech | nenhuma | Rouba 2% do dano como Mana. | **Descartada** |
 | 25 | Mark On Hit | Marca, Gatilho | Acertar um raro ou único aplica a sua marca sozinha, 30% mais fraca. | |
 | 26 | Mirage Archer | Arco, Ataque, Duração | Ao acertar, aparece por 4 s uma miragem que atira por você, com 40% menos dano e bem mais devagar. Só arco. | |
 | 27 | Multiple Projectiles | Projétil | Mais 2 projéteis, com 15% menos dano. | **Passiva**, sem mudar número. Descrição: *Mais 2 projéteis, com 15% menos dano de projétil* |
