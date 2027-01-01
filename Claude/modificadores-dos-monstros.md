@@ -48,14 +48,14 @@ Pedido do Carlos (2027-01-01): passar pelos do **PoE 2**, que são menos, e depo
 
 | | # | Modificador | No PoE 2 |
 |---|---:|---|---|
-| [ ] | 29 | **Intangível** | só leva dano de quem está a 3 m |
-| [ ] | 30 | **Suga Mana** | um anel que drena Mana e trava a volta dela |
-| [ ] | 31 | **Suga poções** | tira cargas de quem está a 3,6 m |
-| [ ] | 32 | **Ceifador** | perto dele, você não se cura acima de 50% |
-| [ ] | 33 | **Bolha do tempo** | 25% mais lento e recargas 60% mais lentas dentro dela |
-| [ ] | 34 | **Aura de lentidão** | 30% menos movimento perto dele |
-| [ ] | 35 | **Sombra** | teleporta até você e deixa fumaça |
-| [ ] | 36 | **Furioso** | de tempos em tempos, mais dano e +25% de velocidade |
+| [x] | 29 | **Intangível** | só leva dano de quem está a 3 m |
+| [x] | 30 | **Suga Mana** | um anel que drena Mana e trava a volta dela |
+| [x] | 31 | **Suga poções** | tira cargas de quem está a 3,6 m |
+| [x] | 32 | **Ceifador** | perto dele, você não se cura acima de 50% |
+| [x] | 33 | **Bolha do tempo** | 25% mais lento e recargas 60% mais lentas dentro dela |
+| [x] | 34 | **Aura de lentidão** | 30% menos movimento perto dele |
+| [-] | 35 | **Sombra** | teleporta até você e deixa fumaça |
+| [x] | 36 | **Furioso** | de tempos em tempos, mais dano e +25% de velocidade |
 
 ## Chão e explosão: só raro
 
@@ -102,3 +102,13 @@ Deixei de fora da lista: precisão, atordoar e contra maldição (o jogo não te
 - **27. Covarde**: entra. **Metade** do dano que leva vai para o bando, enquanto tiver bando vivo.
 - **28. Campeão**: entra, **+40%** de Vida e **+20%** de dano.
 - (Nos 23, 24, 26, 27 e 28 o Carlos só comentou o Necromante; ficaram os números sugeridos.)
+- **Contra você (29 a 36): [DECIDIDO] exclusivos dos raros.** O bando **não herda** nenhum deles.
+- **29. Intangível**: entra. Só leva dano de quem está a 3 m.
+- **30. Suga Mana**: entra. Um anel drena a Mana e trava a volta dela; colado nele é seguro.
+- **31. Suga poções**: entra. Perto dele, a poção **não recarrega**.
+- **32. Ceifador**: entra. Perto dele, o jogador não se cura acima de **50%**. **[TESTE]** (Claude) Nunca junto com o Intangível no mesmo raro.
+- **33. Bolha do tempo**: entra. **20%** mais lento e recargas **40%** mais lentas dentro dela.
+- **34. Aura de lentidão**: entra, **20%** menos movimento.
+- **35. Sombra**: **fora**.
+- **36. Furioso**: entra. **+20%** de dano e **+25%** de velocidade por 4 s, a cada 12 s.
+- (O Carlos tirou a Sombra e não mexeu nos outros números sugeridos.)
