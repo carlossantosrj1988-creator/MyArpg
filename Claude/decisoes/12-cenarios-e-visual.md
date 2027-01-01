@@ -100,7 +100,7 @@ O Carlos está explicando por partes (2027-01-01). **Nada no jogo até ele dizer
 
 ## Crítico e efeitos de combate
 
-- **[DECIDIDO]** (2027-01-01) **Os números de dano não aparecem na luta**, nem no crítico. (Hoje o crítico ainda mostra o número, em `src/ui/CombatEffects.js`; sai quando a animação entrar.)
+- **[DECIDIDO]** (2027-01-01) **Os números de dano não aparecem na luta**, nem no crítico. **Feito (0.59).** A sala de treino continua mostrando.
 - **[DECIDIDO]** No crítico, **a própria habilidade fica com uma animação melhor**, diferente para cada habilidade, e acontece algo animado mostrando que deu crítico. Estilo de cassino, pinball e Vampire Survivors.
 - **[DECIDIDO]** Essas animações podem ser **desligadas nas opções**. Desligadas, aparece a animação normal da habilidade com um **sinal discreto** de crítico.
 - **[DECIDIDO]** Por mais espalhafatosas que sejam, **não afetam o combate**: são só desenho.
@@ -110,4 +110,4 @@ O Carlos está explicando por partes (2027-01-01). **Nada no jogo até ele dizer
   - Exemplo do Carlos: uma habilidade de dois cortes continua com os dois cortes; no crítico, o corte faz **jorrar sangue** do monstro atingido. A mesma ideia nas outras, sempre algo mais extravagante.
 - **[DECIDIDO]** O corte pode ter **mais brilho e sair colorido**.
 - Exemplos para as outras habilidades (**[TESTE]**, sugestão do Claude): pancada solta lascas e poeira; tiro espirra sangue pelas costas; fogo solta labareda; gelo estilhaça; raio salta pelo corpo do monstro. Quem não sangra solta outra coisa (caveira, osso; robô, parafuso).
-- **Ainda é só ideia:** o Carlos pediu para não aplicar no jogo por enquanto.
+- **No jogo desde a 0.59** (`src/ui/CriticalArt.js`), com a opção **CRÍTICO ANIMADO** em Opções. O golpe comum ganhou um respingo pequeno.

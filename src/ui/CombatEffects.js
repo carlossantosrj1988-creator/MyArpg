@@ -1,9 +1,10 @@
 import { settings } from '../systems/Settings.js';
 import { pixelText } from './pixelText.js';
+import { CriticalArt } from './CriticalArt.js';
 
-// Avisos curtos do combate: só o que importa ver (crítico, evasão e bloqueio) e o corte da arma.
+// Avisos curtos do combate: só o que importa ver (evasão e bloqueio), o corte da arma e o que salta do monstro.
 export class CombatEffects {
-  constructor(scene) { this.scene = scene; }
+  constructor(scene) { this.scene = scene; this.art = new CriticalArt(scene); }
 
   text(x, y, value, color, size = 1) {
     if (!settings.numbers) return;
@@ -11,7 +12,8 @@ export class CombatEffects {
     this.scene.tweens.add({ targets: text, y: y - 34, alpha: { from: 1, to: 0 }, duration: 700, ease: 'Quad.easeIn', onComplete: () => text.destroy() });
   }
 
-  critical(enemy, amount) { this.text(enemy.x, enemy.y - 60, `${amount.toLocaleString('pt-BR')}!`, '#ffd23f', 1.5); }
+  // Nenhum número de dano aparece na luta
+  hit(enemy, attack, from, critical) { this.art.hit(enemy, attack, from, critical); }
 
   missed(enemy) {
     const sly = enemy.has?.('evasive');

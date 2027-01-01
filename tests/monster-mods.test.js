@@ -166,3 +166,9 @@ test('a explosão só pega quem está dentro, e não quem está protegido', () =
   zone.explode({ x: 0, y: 0, radius: 46, kind: 'fire', amount: 30 });
   assert.deepEqual(hits, [[30, 'area']]);
 });
+
+test('crítico: a cor do efeito é a do maior dano do golpe', async () => {
+  const { getMainDamage } = await import('../src/ui/CriticalArt.js');
+  assert.equal(getMainDamage({ damage: { physical: [5, 9], fire: [8, 12] } }), 'fire');
+  assert.equal(getMainDamage({ damage: { physical: [5, 9] } }), 'physical');
+});

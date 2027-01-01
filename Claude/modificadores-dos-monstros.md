@@ -206,9 +206,25 @@ Deixei de fora o que já temos com outro nome, as maldições, atordoar, os esta
 - **[DECIDIDO]** O estilo é o de **Vampire Survivors**: animação e brilho de **cassino e máquina de pinball**.
 - **[TESTE]** (Claude) Uma cor e um desenho por família; quem herda do raro mostra só um brilho pequeno; e as marcas de perigo no chão ficam sempre por cima dos brilhos, para dar para desviar.
 
+## No jogo (0.56 a 0.59)
+
+**Feito:** 44 dos 49. Esperando regra ou monstro: **Projéteis, Ricochete, Tiro longo e Gigante** (falta monstro que atira ou bate em área) e **Livre** (ainda não existe lentidão nos monstros). O sorteio já pula esses.
+
+- Lista e números: `src/config/monsterMods.js`. Sorteio: `src/items/monsterMods.js`. O que fazem na luta: `src/systems/MonsterModSystem.js`. Explosões, orbes e marcas: `src/systems/Hazards.js`. Corpos: `src/systems/Corpses.js`. Desenhos: `src/ui/MonsterArt.js`. Ficha: `StageMods.applyToMonster`, que usa o `PlayerStats`.
+- Para testar: Itens, CHAMAR INIMIGO, com a lista para escolher um modificador que vem com certeza. Mágico e raro chegam com o bando.
+
+**[TESTE]** O que o Claude escolheu para poder fazer funcionar:
+
+- 1 metro = 40 pontos da tela.
+- Defesa e Evasão base de todo monstro: uns 5% em qualquer nível (`getMonsterRating`).
+- Arena: um bando mágico do nível 2 em diante (3 a 5) e um de raro do nível 5 em diante (1 + 5 a 8 comuns). Voltam 10 s depois de cair o último.
+- Grupos de chance: comuns no nível 1, médios no 20, terror no 45. Clones, Detonador, Opressor, Camaleão e Repetidor entraram nos médios.
+- Berserker, Executor, Vampiro e Sentinela também saem em mágico.
+- Necromante levanta todos os caídos do bando dele, a cada 5 s.
+- Explosões e Bombardeiro: 3 marcas a cada 5 s. Orbes: 3 a cada 6 s. Clones: a cada 10 s. Detonador: até 3 corpos a cada 6 s, e o corpo que estoura some.
+- Último suspiro: o fantasma luta com os outros modificadores do raro.
+- Até 150 corpos no mapa; passou disso, o mais velho some, por causa do celular.
+
 ## Falta decidir
 
-- **[TESTE]** Grupos de chance sugeridos pelo Claude, sem resposta do Carlos ainda: comuns (os simples) desde o começo, com peso alto; médios (auras, Protetor, Curandeiro, Explosões, Bombardeiro, Vampiro, Berserker) no nível 20+; terror (Necromante, Intangível, Ceifador, Barreira, Orbes, Bolha do tempo, Último suspiro) no 45+, com peso baixo.
-
-- A chance (peso) de cada modificador e a partir de que nível aparece.
-- Quantos pontos da tela valem 1 metro (auras de 4 m, Intangível de 3 m).
+- Os valores [TESTE] acima.

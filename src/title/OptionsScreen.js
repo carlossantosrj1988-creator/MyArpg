@@ -22,9 +22,9 @@ export class OptionsScreen extends PixelScreen {
   arrange(width, height) {
     const w = Math.min(width - 16, 250);
     const x = Math.round((width - w) / 2);
-    const h = Math.min(height - 8, 168);
+    const h = Math.min(height - 8, 178);
     const y = Math.round((height - h) / 2);
-    const step = Math.min(25, Math.floor((h - 58) / 4)); // tela baixa: linhas mais juntas
+    const step = Math.min(25, Math.floor((h - 58) / (isTouchDevice() ? 4 : 5))); // tela baixa: linhas mais juntas
     const tall = Math.min(20, step - 2);
     const line = (i) => y + 24 + i * step;
     const volume = (i) => ({
@@ -34,14 +34,14 @@ export class OptionsScreen extends PixelScreen {
     this.layout = {
       width, height, box: { x, y, w, h }, close: { x: x + w - 34, y: y + 4, w: 24, h: 16 },
       music: volume(0), effects: volume(1),
-      numbers: { x: x + w - 74, y: line(2), w: 64, h: tall }, screen: { x: x + w - 74, y: line(3), w: 64, h: tall },
+      numbers: { x: x + w - 74, y: line(2), w: 64, h: tall }, criticals: { x: x + w - 74, y: line(3), w: 64, h: tall }, screen: { x: x + w - 74, y: line(4), w: 64, h: tall },
       exits: this.exits.map((_, i) => ({ x: x + 10 + i * half, y: y + h - 30, w: half - 2, h: 24 }))
     };
   }
 
   touch(x, y) {
     this.sound.start();
-    const { box, close, numbers, screen, exits } = this.layout;
+    const { box, close, numbers, criticals, screen, exits } = this.layout;
     if (inside(x, y, close, 5) || !inside(x, y, box)) return this.leave();
     for (const name of ['music', 'effects']) {
       const { less, bar, more } = this.layout[name];
@@ -50,6 +50,7 @@ export class OptionsScreen extends PixelScreen {
       if (inside(x, y, bar, 4)) return this.volume(name, Math.round((x - bar.x) / bar.w * 10));
     }
     if (inside(x, y, numbers, 2)) { changeSetting('numbers', !settings.numbers); this.sound.tap(); return; }
+    if (inside(x, y, criticals, 2)) { changeSetting('criticals', !settings.criticals); this.sound.tap(); return; }
     if (!isTouchDevice() && inside(x, y, screen, 2)) { this.sound.tap(); toggleFullscreen(); return; }
     const exit = exits.findIndex((button) => inside(x, y, button));
     if (exit >= 0) { this.sound.tap(); if (!this.exits[exit].stay) this.close(); this.exits[exit].action(); }
@@ -81,7 +82,7 @@ export class OptionsScreen extends PixelScreen {
 
   draw() {
     if (this.sizes) return;
-    const { context: c, layout: { width, height, box, close, numbers, screen, exits } } = this;
+    const { context: c, layout: { width, height, box, close, numbers, criticals, screen, exits } } = this;
     c.clearRect(0, 0, width, height);
     c.fillStyle = 'rgba(5, 3, 16, .72)';
     c.fillRect(0, 0, width, height);
@@ -96,7 +97,7 @@ export class OptionsScreen extends PixelScreen {
       const step = bar.w / 10;
       for (let i = 0; i < 10; i++) this.rect(bar.x + i * step, bar.y + (9 - i) * 0.8, step - 2, bar.h - (9 - i) * 0.8, i < settings[name] ? color : '#2a2850');
     }
-    for (const [button, label, on] of [[numbers, 'AVISOS DE COMBATE', settings.numbers], ...(isTouchDevice() ? [] : [[screen, 'TELA CHEIA', isFullscreen()]])]) { // no celular é sempre cheia
+    for (const [button, label, on] of [[numbers, 'AVISOS DE COMBATE', settings.numbers], [criticals, 'CRÍTICO ANIMADO', settings.criticals], ...(isTouchDevice() ? [] : [[screen, 'TELA CHEIA', isFullscreen()]])]) { // no celular é sempre cheia
       this.text(label, box.x + 12, button.y + ((button.h - 7) >> 1), '#ffffff');
       this.panel(button, on ? { ...ON, line: '#1fff3c' } : OFF, 4);
       this.center(on ? 'LIGADO' : 'DESLIGADO', button, on ? '#ffffff' : OFF.text);

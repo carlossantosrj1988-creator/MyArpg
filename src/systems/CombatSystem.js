@@ -46,7 +46,7 @@ export class CombatSystem {
     const low = enemy.hp <= enemy.type.hp * LOW_LIFE ? attack.moreAgainstLowLife ?? 0 : 0;
     const full = Math.round(rolled * (1 + low / 100) * (1 + (attack.moreClose ?? 0) * closeness / 100) * (rules?.getDealt(this.owner) ?? 1));
     this.enemySystem.focusOn(enemy);
-    if (critical) this.effects?.critical(enemy, full);
+    this.effects?.hit?.(enemy, attack, this.owner, critical);
     if (!attack.minion) this.onHit?.(enemy);
     const amount = rules ? rules.soften(enemy, full) : full; // o que o monstro segura por conta dos modificadores
     if (rules && !enemy.active) return;
