@@ -50,3 +50,12 @@ Regra: 3 ou 4 opções por item, de preferência o que nenhum afixo dá. Valores
 6. **Amuleto [DECIDIDO]:** +1 nível de todas as habilidades (o mais raro); +6 a 10 de FOR, DES e INT juntos; 5 a 8% de raridade; +1% no máximo da resistência física e a caos.
 7. **Anel [DECIDIDO]:** 2 a 3% de velocidade de ataque e conjuração; 8 a 12% de dano de qualquer tipo (aumentado); 4 a 7% de resistência a caos; 3 a 5% de raridade.
 8. **Escudo [DECIDIDO]:** 8 a 12% a mais no bloqueio da própria peça; +2% no máximo de bloqueio (o mais raro); 1 a 2% da Vida ao bloquear; 1 a 2% do Escudo de Vida ao bloquear (o Carlos baixou: há builds tanque só disso).
+9. **Espada, faca, pistola e rifle [DECIDIDO]:** 12 a 18% de dano físico **da arma** (local); 4 a 6% de velocidade de ataque **da arma** (local); 5 a 8% do dano físico como extra de um elemento. Só espada e faca: 8 a 12% de alcance do golpe. Só pistola e rifle: +1 projétil (o mais raro).
+
+### Local e global (regra do PoE 1, **[DECIDIDO]**)
+
+- **Da arma (local):** dano fixo, % de dano físico, velocidade, chance e bônus de crítico que vêm **na própria arma** mudam a base dela. O % físico da arma pega a base e o fixo físico **da arma**, e mais nada.
+- **De fora (global):** dano fixo de anel, luva ou passiva soma depois, e não recebe o % físico da arma. "% de dano elemental em ataques" também é de fora, mesmo quando vem na arma.
+- **Ordem:** (base da arma com os locais + fixo de fora) × (1 + todos os aumentados) × cada "mais". Velocidade: base da arma com o local × (1 + aumentados) × cada "mais".
+- Conferido em 2027-01-01: `getLocalStats` (itemStats.js) e `AttackSystem.build` já fazem assim. Os implícitos do Vírus em arma devem usar os mesmos stats `local...`.
+- **[PENDENTE]** +1 projétil em arma: hoje é global e soma nas duas mãos.
