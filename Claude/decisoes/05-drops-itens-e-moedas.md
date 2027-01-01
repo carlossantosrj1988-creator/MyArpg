@@ -238,5 +238,10 @@ Vai ter mais moedas depois: com peso, a chance das outras cai sozinha.
 ## Filtro de itens (ideia do Carlos, 2027-01-01)
 
 - **[DECIDIDO]** O item no chão mostra a **categoria e o tier** dele; a cor é a raridade (0.53).
-- **[DECIDIDO]** Depois, um filtro simples que separa por tier e por raridade, só para **esconder** o que cai.
+- **[DECIDIDO]** Filtro simples, só para **esconder**: botões de liga e desliga para o **tier**, a **raridade** (com o **Único**, que ainda não existe) e o **tipo** do equipamento. **Feito (0.60)**, em Opções, FILTRO.
+  - Basta **um** botão apagado para o item sumir. O escondido não mostra nome nem raio, e o botão PEGAR pula ele. Continua no chão: acendeu de novo, volta.
+  - Moeda, suporte e pedra aparecem sempre.
+  - **[DECIDIDO]** Isto é só o básico. O Carlos tem mais ideias para o filtro; ele ainda vai contar.
+  - **[TESTE]** (Claude) Botão MOSTRAR TUDO. Vale para todos os personagens do aparelho. Com o chão cheio (60), o escondido some primeiro.
+  - No código: fileira nova entra em `src/config/itemFilter.js`. A conta está em `src/items/itemFilter.js`, e a tela em `src/title/FilterScreen.js`.
 - **[TESTE]** O tier é o da base: são 5 bases por tipo, e a melhor é T1, como nos afixos.

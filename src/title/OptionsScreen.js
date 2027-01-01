@@ -1,5 +1,6 @@
 import { PixelScreen, OFF, ON, inside } from './PixelScreen.js';
 import { ButtonsScreen } from './ButtonsScreen.js';
+import { FilterScreen } from './FilterScreen.js';
 import { ArcadeSound } from './arcadeSound.js';
 import { settings, changeSetting } from '../systems/Settings.js';
 import { isFullscreen, isTouchDevice, toggleFullscreen } from '../ui/landscape.js';
@@ -11,16 +12,16 @@ export class OptionsScreen extends PixelScreen {
   // exits: [{ name, action }], os botões do pé. onClose(): fechou sem sair
   constructor({ exits = [], onClose }) {
     super('options-screen');
-    // O primeiro do pé abre a tela de tamanhos e volta para cá
-    this.exits = [{ name: 'BOTÕES', stay: true, action: () => this.openButtons() }, ...exits];
+    // Os dois primeiros do pé abrem outra tela e voltam para cá
+    this.exits = [{ name: 'BOTÕES', stay: true, action: () => this.openOther(ButtonsScreen) }, { name: 'FILTRO', stay: true, action: () => this.openOther(FilterScreen) }, ...exits];
     this.onClose = onClose;
     this.sound = new ArcadeSound();
-    this.root.setAttribute('aria-label', 'Opções: música, efeitos, avisos de combate e tamanho dos botões.');
+    this.root.setAttribute('aria-label', 'Opções: música, efeitos, avisos de combate, tamanho dos botões e filtro de itens.');
     this.open();
   }
 
   arrange(width, height) {
-    const w = Math.min(width - 16, 250);
+    const w = Math.min(width - 16, 286);
     const x = Math.round((width - w) / 2);
     const h = Math.min(height - 8, 178);
     const y = Math.round((height - h) / 2);
@@ -56,17 +57,17 @@ export class OptionsScreen extends PixelScreen {
     if (exit >= 0) { this.sound.tap(); if (!this.exits[exit].stay) this.close(); this.exits[exit].action(); }
   }
 
-  openButtons() {
+  openOther(Screen) {
     this.root.hidden = true;
-    this.sizes = new ButtonsScreen({ onClose: () => { this.sizes = null; this.root.hidden = false; this.resize(); } });
+    this.other = new Screen({ onClose: () => { this.other = null; this.root.hidden = false; this.resize(); } });
   }
 
   close() {
-    this.sizes?.close();
+    this.other?.close();
     super.close();
   }
 
-  key(key) { if (!this.sizes && key === 'Escape') this.leave(); }
+  key(key) { if (!this.other && key === 'Escape') this.leave(); }
 
   volume(name, value) {
     changeSetting(name, Math.min(10, Math.max(0, value)));
@@ -81,7 +82,7 @@ export class OptionsScreen extends PixelScreen {
   }
 
   draw() {
-    if (this.sizes) return;
+    if (this.other) return;
     const { context: c, layout: { width, height, box, close, numbers, criticals, screen, exits } } = this;
     c.clearRect(0, 0, width, height);
     c.fillStyle = 'rgba(5, 3, 16, .72)';

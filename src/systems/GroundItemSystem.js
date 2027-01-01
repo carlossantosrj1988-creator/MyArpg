@@ -3,6 +3,8 @@ import { getItemBase, getBaseTier } from '../items/generateItem.js';
 import { ITEM_TYPE_NAMES } from '../config/items/slots.js';
 import { pixelText } from '../ui/pixelText.js';
 import { describeDrop } from './CurrencySystem.js';
+import { isHidden } from '../items/itemFilter.js';
+import { onSettings, settings } from './Settings.js';
 
 const LIMIT = 60;       // itens no chão ao mesmo tempo
 const PULL = 110;       // px: moeda, suporte e pedra vêm sozinhas
@@ -19,6 +21,16 @@ export class GroundItemSystem {
     this.scene = scene; this.player = player; this.walls = walls; this.onCollect = onCollect;
     this.drops = new Set();
     this.nearest = null;
+    this.filter = settings.hidden;
+    const stop = onSettings(() => this.applyFilter());
+    scene.events?.once('shutdown', stop);
+  }
+
+  // O filtro mudou: o que já está no chão some ou volta
+  applyFilter() {
+    if (this.filter === settings.hidden) return;
+    this.filter = settings.hidden;
+    for (const entry of this.drops) entry.view.setVisible(!(entry.hidden = isHidden(entry.drop, this.filter)));
   }
 
   spawn(x, y, drops) {
@@ -27,9 +39,10 @@ export class GroundItemSystem {
       const distance = drops.length > 1 ? 24 + index * 9 : 0;
       this.add(drop, this.freePoint(x, y, x + Math.cos(angle) * distance, y + Math.sin(angle) * distance));
     });
-    // Sem espaço no chão, some primeiro o que vale menos, e o mais antigo
+    // Sem espaço no chão, some primeiro o escondido, depois o que vale menos, e o mais antigo
+    const worth = (entry) => (entry.hidden ? -1 : RANK[entry.tone]);
     while (this.drops.size > LIMIT) {
-      this.remove([...this.drops].reduce((worst, entry) => RANK[entry.tone] < RANK[worst.tone] ? entry : worst));
+      this.remove([...this.drops].reduce((worst, entry) => worth(entry) < worth(worst) ? entry : worst));
     }
   }
 
@@ -58,7 +71,9 @@ export class GroundItemSystem {
     }
     const view = this.scene.add.container(x, y, parts).setDepth(tone === 'rare' ? 7 : 6).setScale(0.2);
     this.scene.tweens.add({ targets: view, scale: 1, duration: 220, ease: 'Back.easeOut' });
-    this.drops.add({ drop, view, tone, color: css(color), name });
+    const hidden = isHidden(drop, this.filter);
+    view.setVisible(!hidden);
+    this.drops.add({ drop, view, tone, color: css(color), name, hidden });
   }
 
   remove(entry) {
@@ -86,7 +101,7 @@ export class GroundItemSystem {
       const dy = this.player.y - view.y;
       const distance = Math.hypot(dx, dy);
       if (drop.kind === 'equipment') {
-        if (distance < best) { best = distance; this.nearest = entry; }
+        if (!entry.hidden && distance < best) { best = distance; this.nearest = entry; }
         continue;
       }
       if (distance > PULL) { entry.refused = false; continue; }
