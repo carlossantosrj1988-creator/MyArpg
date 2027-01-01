@@ -48,7 +48,30 @@ export const MONSTER_MODS = Object.freeze([
   rare('soulEater', 'DEVORA-ALMAS', 'medium'),
   rare('coward', 'COVARDE', 'medium'),
   rare('champion', 'CAMPEÃO', 'medium', { stats: [up('life', 40), up('damage', 20)], size: 1.2 }),
-  mod('union', 'UNIÃO', 'medium', { ranks: ['magic'] })
+  mod('union', 'UNIÃO', 'medium', { ranks: ['magic'] }),
+  // Contra quem chega perto: só o raro
+  rare('intangible', 'INTANGÍVEL', 'terror'),
+  rare('manaSiphon', 'SUGA MANA', 'medium'),
+  rare('flaskSiphon', 'SUGA POÇÕES', 'medium'),
+  rare('reaper', 'CEIFADOR', 'terror'),
+  rare('timeBubble', 'BOLHA DO TEMPO', 'terror'),
+  rare('slowAura', 'LENTIDÃO', 'medium'),
+  rare('furious', 'FURIOSO', 'medium'),
+  rare('oppressor', 'OPRESSOR', 'medium'),
+  // Explosões. Tudo avisa no chão antes
+  rare('blastFire', 'EXPLOSÃO FOGO', 'medium', { share: 0.4 }),
+  rare('blastCold', 'EXPLOSÃO GELO', 'medium', { share: 0.4 }),
+  rare('blastLightning', 'EXPLOSÃO RAIO', 'medium', { share: 0.4 }),
+  mod('deathBlast', 'CORPO EXPLOSIVO', 'medium', { inherits: true }),
+  rare('orbs', 'ORBES', 'terror'),
+  rare('bombardier', 'BOMBARDEIRO', 'medium'),
+  rare('barrier', 'BARREIRA', 'terror'),
+  rare('detonator', 'DETONADOR', 'medium'),
+  // Do PoE 1
+  rare('chameleon', 'CAMALEÃO', 'medium'),
+  rare('repeater', 'REPETIDOR', 'medium'),
+  rare('clones', 'CLONES', 'medium'),
+  rare('lastGasp', 'ÚLTIMO SUSPIRO', 'terror')
 ]);
 export const MONSTER_MOD_BY_ID = new Map(MONSTER_MODS.map((entry) => [entry.id, entry]));
 
@@ -59,7 +82,25 @@ export const MOD_RULES = Object.freeze({
   necromancer: { every: 5000 },
   soulEater: { most: 20, range: AURA }, // +1% de velocidade e 1% menos dano sofrido por morte
   coward: { share: 50 },
-  union: { life: 20, grow: 0.08 }
+  union: { life: 20, grow: 0.08 },
+  intangible: { range: 3 * METER },
+  manaSiphon: { from: 48, to: 96, drain: 10 }, // % da Mana por segundo. Colado nele é seguro
+  flaskSiphon: { range: NEAR },
+  reaper: { range: Math.round(4.2 * METER), limit: 50 },
+  timeBubble: { range: Math.round(3.2 * METER), slow: 20, recharge: 40 },
+  slowAura: { range: NEAR, slow: 20 },
+  furious: { every: 12000, time: 4000, damage: 20, speed: 25 },
+  oppressor: { range: NEAR, dealt: 15, taken: 15 },
+  blast: { every: 5000, wait: 1500, radius: 46, count: 3, around: 95 },
+  deathBlast: { wait: 1000, radius: 62 },
+  orbs: { every: 6000, count: 3, speed: 125, life: 7000, touch: 22, radius: 46 },
+  bombardier: { every: 5000, wait: 1200, radius: 40, count: 3, around: 80 },
+  barrier: { guard: 90, holds: 10, time: 5000, back: 5000, radius: 100 },
+  detonator: { every: 6000, wait: 1500, radius: 62, count: 3, range: 240 },
+  chameleon: { every: 4000, weak: 1.5, strong: 0.1, order: ['fire', 'cold', 'lightning'] },
+  repeater: { strikes: 3, rush: 3, stuck: 1500 },
+  clones: { every: 10000, count: 2, time: 5000, less: 50 },
+  lastGasp: { time: 5000 }
 });
 
 // Quantos o raro tem, pelo nível: [quantidade, peso]. Teste

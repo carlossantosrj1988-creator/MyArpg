@@ -331,7 +331,7 @@ export class AttackSystem {
 export function rollHit(attack, random = Math.random, foe = null) {
   const pass = (type) => {
     const own = foe?.resist?.[type] ?? 0;
-    return (1 - (foe?.defensePercent ?? 0) / 100) * (1 - (ELEMENTS.includes(type) ? Math.max(Math.min(own, 0), own - (attack.penetration ?? 0)) : own) / 100);
+    return (foe?.elements?.[type] ?? 1) * (1 - (foe?.defensePercent ?? 0) / 100) * (1 - (ELEMENTS.includes(type) ? Math.max(Math.min(own, 0), own - (attack.penetration ?? 0)) : own) / 100);
   };
   let amount = Object.entries(attack.damage).reduce((total, [type, [min, max]]) => total + (min + random() * (max - min)) * pass(type), 0);
   const critical = random() * 100 < attack.criticalChance;

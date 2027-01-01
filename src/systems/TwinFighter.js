@@ -120,7 +120,7 @@ export class TwinFighter {
     const { scene, body, mobility } = this;
     const { player } = scene;
     const [attack] = this.attacks.getAttacks();
-    const enemies = scene.enemySystem.group.getChildren().filter((enemy) => enemy.active && !(enemy.invulnerable > 0));
+    const enemies = scene.enemySystem.group.getChildren().filter((enemy) => enemy.active && !enemy.ghost && !(enemy.invulnerable > 0));
     const plan = chooseMove({ twin: body, player, enemies, ranged: attack.mode !== 'melee', range: attack.range, returning: this.returning });
     this.returning = Boolean(plan.returning);
     this.returningFor = this.returning ? (this.returningFor ?? 0) + delta : 0;

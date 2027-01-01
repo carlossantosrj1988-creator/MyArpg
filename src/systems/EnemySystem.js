@@ -44,7 +44,7 @@ export class EnemySystem {
   // extra: o que ele ganhou no meio da luta (aura, fúria)
   buildType(base, mods, share, extra = []) {
     const size = mods.reduce((total, id) => total * (1 + ((MONSTER_MOD_BY_ID.get(id).size ?? 1) - 1) * share), 1);
-    const counted = share === 1 ? mods.length : 0; // o bando herda, mas continua comum no XP e no que solta
+    const counted = share === 1 ? Math.max(mods.length, MONSTER_RANKS[base.category]?.modifiers ?? 0) : 0; // o bando herda, mas continua comum no XP e no que solta
     const growth = extra.reduce((total, { stat, value }) => stat === 'growth' ? total + value : total, 1);
     return this.mods.applyToMonster({ ...base, scale: base.scale * size * growth, modifiers: counted, rolled: true }, [...toModifiers(mods, share), ...extra]);
   }
@@ -142,6 +142,7 @@ export class EnemySystem {
   findNearest(x, y, range) {
     let nearest = null, best = range;
     for (const enemy of this.group.getChildren()) {
+      if (enemy.ghost) continue; // ninguém acerta o último suspiro
       const distance = Math.hypot(enemy.x - x, enemy.y - y);
       if (distance <= best) { nearest = enemy; best = distance; }
     }

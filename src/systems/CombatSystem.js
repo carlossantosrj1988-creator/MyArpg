@@ -37,13 +37,14 @@ export class CombatSystem {
     return Math.min(1, Math.max(0, 1 - (distance - touch) / (attack.range + enemy.type.radius - touch)));
   }
   damage(enemy, attack, closeness = 0) {
+    if (enemy.ghost) return;
     const rules = this.enemySystem.monsterMods;
     if (enemy.invulnerable > 0 || enemy.ward > 0 || rules?.isOutOfReach(enemy, this.owner)) { this.effects?.immune(enemy); return; }
     if (this.dodged(enemy, attack)) { this.enemySystem.focusOn(enemy); this.effects?.missed(enemy); return; }
     if (enemy.type.block && Math.random() * 100 < enemy.type.block) { this.enemySystem.focusOn(enemy); this.effects?.blocked(enemy); return; }
     const { amount: rolled, critical } = rollHit(attack, Math.random, enemy.type);
     const low = enemy.hp <= enemy.type.hp * LOW_LIFE ? attack.moreAgainstLowLife ?? 0 : 0;
-    const full = Math.round(rolled * (1 + low / 100) * (1 + (attack.moreClose ?? 0) * closeness / 100));
+    const full = Math.round(rolled * (1 + low / 100) * (1 + (attack.moreClose ?? 0) * closeness / 100) * (rules?.getDealt(this.owner) ?? 1));
     this.enemySystem.focusOn(enemy);
     if (critical) this.effects?.critical(enemy, full);
     if (!attack.minion) this.onHit?.(enemy);
@@ -109,7 +110,7 @@ export class CombatSystem {
   }
   getChainTarget(projectile, except) {
     const far = (enemy) => Math.hypot(enemy.x - projectile.x, enemy.y - projectile.y);
-    return this.enemySystem.group.getChildren().filter((enemy) => enemy.active && enemy !== except && !projectile.hits.has(enemy) && far(enemy) <= SUPPORT_RULES.chain.range)
+    return this.enemySystem.group.getChildren().filter((enemy) => enemy.active && !enemy.ghost && enemy !== except && !projectile.hits.has(enemy) && far(enemy) <= SUPPORT_RULES.chain.range)
       .sort((a, b) => far(a) - far(b))[0] ?? null;
   }
   // Fim do caminho: some, ou volta para quem atirou
@@ -136,7 +137,7 @@ export class CombatSystem {
       const hitbox = projectile.getHitbox();
       let hitEnemy = false;
       for (const enemy of [...this.enemySystem.group.getChildren()]) {
-        if (enemy.active && !projectile.hits.has(enemy) && AnimationHitboxSystem.overlapsCircle(hitbox, enemy.x, enemy.y, enemy.type.radius)) {
+        if (enemy.active && !enemy.ghost && !projectile.hits.has(enemy) && AnimationHitboxSystem.overlapsCircle(hitbox, enemy.x, enemy.y, enemy.type.radius)) {
           this.hit(projectile, enemy); hitEnemy = !projectile.active; break;
         }
       }

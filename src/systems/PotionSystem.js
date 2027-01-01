@@ -4,6 +4,7 @@ import { POTIONS } from '../config/potions.js';
 export class PotionSystem {
   constructor(stats) {
     this.stats = stats;
+    this.pace = 1; // velocidade da recarga (modificadores de monstro)
     this.potions = {
       life: this.createPotion(stats.life),
       mana: this.createPotion(stats.mana)
@@ -28,7 +29,7 @@ export class PotionSystem {
   update(delta) {
     for (const potion of Object.values(this.potions)) {
       if (potion.cooldown > 0) {
-        potion.cooldown = Math.max(0, potion.cooldown - delta);
+        potion.cooldown = Math.max(0, potion.cooldown - delta * this.pace);
         if (potion.cooldown === 0) potion.charges = Math.min(potion.charges + 1, POTIONS.maxCharges);
       }
       if (potion.remaining > 0) {

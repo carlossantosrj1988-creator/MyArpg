@@ -27,7 +27,7 @@ export class PlayerLifeSystem {
 
   takeHit(enemy) {
     const hit = rollMonsterHit(enemy.type);
-    const factor = this.enemySystem.monsterMods?.getHitFactor(enemy, this.health) ?? 1;
+    const factor = this.enemySystem.monsterMods?.getHitFactor(enemy, this.health, this.player) ?? 1;
     for (const kind of Object.keys(hit.parts)) hit.parts[kind] *= factor;
     if (!this.takeDamage(enemy.type.damage, hit)) return;
     if (hit.critical) this.onCritical?.();

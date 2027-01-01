@@ -37,7 +37,7 @@ export function castBasicAttack({ player, enemySystem, combatSystem, attacks, lo
 }
 
 function pickNear(enemySystem, player, attack) {
-  const near = enemySystem.group.getChildren().filter((enemy) => enemy.active && !(enemy.invulnerable > 0) &&
+  const near = enemySystem.group.getChildren().filter((enemy) => enemy.active && !enemy.ghost && !(enemy.invulnerable > 0) &&
     Math.hypot(enemy.x - player.x, enemy.y - player.y) <= attack.range + enemy.type.radius);
   return near[Math.floor(Math.random() * near.length)];
 }

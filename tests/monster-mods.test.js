@@ -48,7 +48,7 @@ test('o bando do raro leva metade, e a pedra soma com o modificador', () => {
   const type = build(['resistFire', 'tough'], 1, stone);
   assert.equal(type.resist.fire, 60); // 70 no teto de 60
   assert.equal(type.hp, 1600); // 30 + 30
-  for (const id of getInherited(MONSTER_MODS.map((mod) => mod.id))) assert.ok(toModifiers([id], INHERITED).length, id);
+  for (const id of getInherited(MONSTER_MODS.map((mod) => mod.id))) assert.ok(id === 'deathBlast' || toModifiers([id], INHERITED).length, id); // esse vale metade na explosão
 });
 
 test('raro: 2 no começo, 3 do 30 em diante e 4 do 60 em diante', () => {
@@ -76,4 +76,93 @@ test('os nomes cabem na barra de vida, dois por linha', () => {
   for (const { name } of MONSTER_MODS) assert.ok(textWidth(name) <= 100, name);
   assert.deepEqual(getModLines({ mods: new Set(['fast', 'vampire', 'tough']) }), ['VELOZ - VAMPIRO', 'RESISTENTE']);
   assert.ok(rollMonsterHit(build(['extraCold']), () => 0.99).parts.cold === 20);
+});
+
+const { MonsterModSystem } = await import('../src/systems/MonsterModSystem.js');
+const { Hazards } = await import('../src/systems/Hazards.js');
+const { PlayerStats } = await import('../src/entities/PlayerStats.js');
+const quiet = new Proxy({}, { get: () => () => {} });
+const arena = (...foes) => {
+  const system = Object.create(MonsterModSystem.prototype);
+  const blasts = [];
+  const body = { x: 0, y: 0 };
+  const stats = new PlayerStats();
+  Object.assign(system, {
+    time: 0, wait: 1e9, signs: new Map(), art: quiet, blasts, body, stats, corpses: { list: [], add() {}, remove() {} },
+    hazards: { mark: (one) => blasts.push(one), explode: (one) => blasts.push(one), update() {}, orbs: [] },
+    enemySystem: { group: { getChildren: () => foes }, kill: (one) => { one.active = false; } },
+    scene: { player: Object.assign(body, { stats }), playerLife: {}, mobility: {}, potions: {}, skillSystem: {} }
+  });
+  return system;
+};
+const foe = (ids, { x = 50, ...rest } = {}) => ({
+  x, y: 0, active: true, hp: 1000, share: 1, mods: new Set(ids), type: { hp: 1000, hit: { physical: 80, fire: 20 } }, vision: { awake: true },
+  has(id) { return this.mods.has(id); }, heal(amount) { this.hp = Math.min(1000, this.hp + amount); }, takeDamage(amount) { this.hp -= amount; return this.hp <= 0; }, paint() {}, ...rest
+});
+
+test('Barreira: segura 90%, estoura com o que segurou em 5 s ou ao encher, e volta 5 s depois', () => {
+  const one = foe(['barrier']);
+  const system = arena(one);
+  assert.equal(system.soften(one, 50), 5);
+  system.update(4900);
+  assert.equal(system.blasts.length, 0);
+  system.update(200);
+  assert.equal(system.blasts[0].amount, 45);
+  assert.equal(system.soften(one, 50), 50); // sem ela
+  system.update(5100);
+  assert.equal(system.soften(one, 500), 400); // aguenta 100
+  assert.equal(system.blasts[1].amount, 100);
+});
+
+test('Covarde passa metade para o bando vivo; Intangível só de perto; Opressor', () => {
+  const [lord, a, b] = [foe(['coward']), foe([]), foe([])];
+  lord.pack = { members: new Set([lord, a, b]) };
+  const system = arena(lord, a, b);
+  assert.equal(system.soften(lord, 100), 50);
+  assert.deepEqual([a.hp, b.hp], [975, 975]);
+  a.active = b.active = false;
+  assert.equal(system.soften(lord, 100), 100);
+  const far = foe(['intangible'], { x: 121 });
+  assert.equal(system.isOutOfReach(far, system.body), true);
+  far.x = 119;
+  assert.equal(system.isOutOfReach(far, system.body), false);
+  const tyrant = arena(foe(['oppressor']));
+  tyrant.curse(tyrant.victims[0]);
+  near(tyrant.getDealt(tyrant.body), 0.85); near(tyrant.getTaken(tyrant.body), 1.15);
+});
+
+test('Curandeiro: cura o bando em 15% e corta 30% da sua cura por 4 s', () => {
+  const [healer, hurt] = [foe(['healer']), foe([], { hp: 500 })];
+  const system = arena(healer, hurt);
+  system.update(4001);
+  assert.equal(hurt.hp, 650);
+  system.curse(system.victims[0]);
+  near(system.stats.product('moreRecovery'), 0.7);
+  system.time += 4001;
+  system.curse(system.victims[0]);
+  near(system.stats.product('moreRecovery'), 1);
+});
+
+test('Ceifador trava a cura na metade, e Suga Mana drena 10% por segundo no anel', () => {
+  const system = arena(foe(['reaper', 'manaSiphon'], { x: 70 }));
+  const { life, mana } = system.stats;
+  life.set(10);
+  system.update(1000);
+  life.set(50);
+  assert.equal(life.hp, 25);
+  near(mana.hp, 18);
+  mana.set(20);
+  near(mana.hp, 18);
+});
+
+test('a explosão só pega quem está dentro, e não quem está protegido', () => {
+  const hits = [];
+  const life = { invulnerable: 0, health: { isDead: false }, takeDamage: (amount, hit) => hits.push([amount, hit.delivery]) };
+  const body = { x: 0, y: 0 };
+  const zone = Object.assign(Object.create(Hazards.prototype), { system: { art: quiet, victims: [{ body, life }], getTaken: () => 1 } });
+  zone.explode({ x: 60, y: 0, radius: 46, kind: 'fire', amount: 30 });
+  zone.explode({ x: 70, y: 0, radius: 46, kind: 'fire', amount: 30 });
+  life.invulnerable = 100;
+  zone.explode({ x: 0, y: 0, radius: 46, kind: 'fire', amount: 30 });
+  assert.deepEqual(hits, [[30, 'area']]);
 });

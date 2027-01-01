@@ -12,6 +12,7 @@ export class MobilitySystem {
     this.level = player.stats.level || 1;
     this.selected = null;
     this.cooldownRemaining = 0;
+    this.pace = 1; // velocidade da recarga (modificadores de monstro)
     this.sprinting = false;
     this.stunRemaining = 0;
     this.rollRemaining = 0;
@@ -115,7 +116,7 @@ export class MobilitySystem {
   }
 
   update(delta) {
-    this.cooldownRemaining = Math.max(0, this.cooldownRemaining - delta);
+    this.cooldownRemaining = Math.max(0, this.cooldownRemaining - delta * this.pace);
     this.stunRemaining = Math.max(0, this.stunRemaining - delta);
     this.rollRemaining = Math.max(0, this.rollRemaining - delta);
     this.castRemaining = Math.max(0, this.castRemaining - delta);

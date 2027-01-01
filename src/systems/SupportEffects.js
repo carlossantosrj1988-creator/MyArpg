@@ -32,7 +32,7 @@ export class SupportEffects {
     this.ready[name] = this.time + time;
     return true;
   }
-  enemies() { return [...this.enemySystem.group.getChildren()].filter((enemy) => enemy.active && !(enemy.invulnerable > 0)); }
+  enemies() { return [...this.enemySystem.group.getChildren()].filter((enemy) => enemy.active && !enemy.ghost && !(enemy.invulnerable > 0)); }
   nearest(from, range, skip) {
     return this.enemies().filter((enemy) => !skip?.has(enemy) && distance(enemy, from) <= range + enemy.type.radius)
       .sort((a, b) => distance(a, from) - distance(b, from))[0] ?? null;

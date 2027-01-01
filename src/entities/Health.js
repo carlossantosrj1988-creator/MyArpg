@@ -4,6 +4,7 @@ export class Health extends Phaser.Events.EventEmitter {
     super();
     this.maxHp = maxHp;
     this.hp = maxHp;
+    this.ceiling = null; // até onde dá para recuperar agora (modificadores de monstro). null = sem limite
   }
 
   get isDead() {
@@ -15,10 +16,12 @@ export class Health extends Phaser.Events.EventEmitter {
   }
 
   refill() {
+    this.ceiling = null;
     this.set(this.maxHp);
   }
 
   set(value) {
+    if (this.ceiling !== null && value > this.hp) value = Math.min(value, Math.max(this.hp, this.ceiling));
     this.hp = Phaser.Math.Clamp(value, 0, this.maxHp);
     this.emit('change', this.hp, this.maxHp);
   }

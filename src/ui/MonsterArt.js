@@ -1,11 +1,11 @@
-import { AURA } from '../config/monsterMods.js';
+import { AURA, MOD_RULES } from '../config/monsterMods.js';
+import { ELEMENT } from '../systems/Hazards.js';
 import { pixelText } from './pixelText.js';
 
 // Os desenhos dos modificadores em cima e embaixo dos monstros, em blocos de pixel. Só desenho: não mexe em nada da luta.
 const P = 4; // lado do bloco
 const TAU = Math.PI * 2;
 const snap = (value) => Math.round(value / P) * P;
-const ELEMENT = { fire: 0xff7a2c, cold: 0x7fe4ff, lightning: 0xffee6a, chaos: 0xb45aff, physical: 0xe8d8c0 };
 const TRAIL = 110; // ms entre os vultos do Veloz
 
 const height = (enemy) => 64 * (enemy.type.scale ?? 1); // o corpo ocupa só a parte de baixo da imagem
@@ -36,6 +36,23 @@ const aura = (color, order) => (art, enemy, t) => {
     const angle = i / count * TAU;
     const on = (i + (order % 2 ? lit : 8 - lit)) % 8 === 0;
     art.low(enemy.x + Math.cos(angle) * radius, enemy.y + Math.sin(angle) * radius, on ? 0xffffff : color(i), on ? 1 : 0.85, on || i % 2 ? 2 : 1);
+  }
+};
+// O alcance do que atrapalha quem chega perto: tracinhos girando
+const reach = (radius, color, turn) => (art, enemy, t) => {
+  const count = Math.round(radius / 2.6);
+  for (let i = 0; i < count; i++) {
+    if (i % 4 === 3) continue;
+    const angle = i / count * TAU + t * turn;
+    art.low(enemy.x + Math.cos(angle) * radius, enemy.y + Math.sin(angle) * radius, i % 4 === 1 ? 0xffffff : color, i % 4 === 1 ? 0.8 : 0.75);
+  }
+};
+const both = (...looks) => (...all) => looks.forEach((look) => look(...all));
+// Uma bola do elemento quicando de uma mão para a outra
+const juggle = (color) => (art, enemy, t) => {
+  for (let i = 0; i < 3; i++) {
+    const life = (t * 1.1 + i / 3) % 1;
+    art.top(enemy.x - 20 + life * 40, enemy.y - height(enemy) * (0.5 + Math.sin(life * Math.PI) * 0.75), i ? color : 0xffffff, 1, 2);
   }
 };
 const AURA_COLORS = { auraSpeed: 0x4dffea, auraDamage: 0xff4a3c, auraShield: 0x3a8cff, auraResist: 0xffee6a };
@@ -156,7 +173,81 @@ const LOOKS = {
   },
   union(art, enemy, t) {
     for (let i = 0; i < 2 + (enemy.union ?? 0); i++) { const angle = -t * 3 + i * 1.3; art.low(enemy.x + Math.cos(angle) * 24, enemy.y + 12 + Math.sin(angle) * 8, 0xff8ad8, 0.9, 2); }
-  }
+  },
+  // Quase não está aqui: só quem entra no anel acerta
+  intangible: both(reach(MOD_RULES.intangible.range, 0xa8c8ff, 0.3), (art, enemy, t) => { for (let i = 0; i < 8; i++) art.top(enemy.x + Math.sin(i * 2.2 + t * 3) * 20, enemy.y + 12 - i / 8 * height(enemy), 0xd8e8ff, 0.5 + 0.4 * Math.sin(t * 7 + i)); }),
+  manaSiphon(art, enemy, t) { // raios correndo dentro do anel
+    const { from, to } = MOD_RULES.manaSiphon;
+    for (let i = 0; i < 44; i++) {
+      const angle = i / 44 * TAU + t * 0.9, far = from + (to - from) * ((i * 0.37 + t * 1.5) % 1);
+      art.low(enemy.x + Math.cos(angle) * far, enemy.y + Math.sin(angle) * far, i % 5 ? 0x4a7aff : 0xffffff, 0.85, i % 3 ? 1 : 2);
+    }
+    for (const edge of [from, to]) for (let i = 0; i < 24; i++) art.low(enemy.x + Math.cos(i / 24 * TAU) * edge, enemy.y + Math.sin(i / 24 * TAU) * edge, 0x2a4ad8, 0.9);
+  },
+  flaskSiphon: both(reach(MOD_RULES.flaskSiphon.range - 8, 0xff9a3c, -0.5), (art, enemy, t) => { // a garrafinha vazia
+    const x = enemy.x + 24, y = enemy.y - height(enemy) * 0.5 + Math.sin(t * 4) * 4;
+    for (let row = 0; row < 5; row++) for (let i = row < 2 ? 0 : -1; i <= (row < 2 ? 0 : 1); i++) art.top(x + i * P, y + row * P, row === 4 && Math.floor(t * 3) % 2 ? 0xff9a3c : 0xd8f4ff);
+  }),
+  reaper: both(reach(MOD_RULES.reaper.range, 0xb0102a, 0.4), (art, enemy, t) => { // a foice
+    const x = enemy.x + 22, y = enemy.y + 14 - height(enemy) * 1.15 + Math.sin(t * 2.5) * 3;
+    for (let i = 0; i < 9; i++) art.top(x, y + i * P, 0x8a6a4a);
+    for (const [dx, dy] of [[0, 0], [-1, 0], [-2, 0], [-3, 1], [-4, 2], [-5, 4], [-1, 1], [-2, 1], [-4, 3]]) art.top(x + dx * P, y + dy * P, dy > 1 ? 0xffffff : 0xd8e0f0);
+  }),
+  timeBubble(art, enemy, t) { // um relógio do tamanho da bolha
+    const radius = MOD_RULES.timeBubble.range;
+    art.under.fillStyle(0x3a6aa8, 0.16).fillCircle(enemy.x, enemy.y, radius);
+    for (let i = 0; i < 12; i++) art.low(enemy.x + Math.cos(i / 12 * TAU) * (radius - 6), enemy.y + Math.sin(i / 12 * TAU) * (radius - 6), i % 3 ? 0x8ad0ff : 0xffffff, 1, i % 3 ? 1 : 2);
+    for (const [speed, long] of [[0.9, 0.8], [0.15, 0.5]]) for (let i = 2; i < 12 * long; i++) art.low(enemy.x + Math.cos(t * speed) * i * radius / 12, enemy.y + Math.sin(t * speed) * i * radius / 12, 0x8ad0ff, 0.7);
+  },
+  slowAura: both(reach(MOD_RULES.slowAura.range + 6, 0x6a8ad8, -0.25), (art, enemy, t) => { for (let i = 0; i < 6; i++) art.low(enemy.x + Math.cos(i / 6 * TAU - t) * 26, enemy.y + 12 + Math.sin(i / 6 * TAU - t) * 9, i % 2 ? 0x9ab0e8 : 0x4a5a98, 1, 2); }),
+  furious(art, enemy, t) {
+    const hot = enemy.fury > 0;
+    for (let i = 0; i < (hot ? 14 : 3); i++) { const life = (t * 2 + i * 0.31) % 1; art.top(enemy.x + Math.sin(i * 2.7) * 22, enemy.y + 12 - life * height(enemy) * 1.1, i % 3 ? 0xff3a24 : 0xffd23f, 1 - life, hot ? 2 : 1); }
+  },
+  oppressor: both(reach(MOD_RULES.oppressor.range - 16, 0x8a3ad8, 0.6), (art, enemy, t) => { // setas para baixo
+    for (let i = 0; i < 3; i++) { const life = (t * 1.2 + i / 3) % 1; for (const [dx, dy] of [[-2, 0], [-1, 1], [0, 2], [1, 1], [2, 0]]) art.top(enemy.x - 2 + dx * P, enemy.y + 6 - height(enemy) * (1.35 - life * 0.4) + dy * P, 0xb45aff, 1 - life); }
+  }),
+  blastFire: juggle(ELEMENT.fire), blastCold: juggle(ELEMENT.cold), blastLightning: juggle(ELEMENT.lightning),
+  deathBlast(art, enemy, t) { // o pavio aceso
+    const y = enemy.y + 10 - height(enemy);
+    for (let i = 0; i < 4; i++) art.top(enemy.x + i * 3, y - i * P, 0xc8b890);
+    art.star(enemy.x + 12, y - 16, Math.floor(t * 12) % 2 ? 0xffee6a : 0xff7a2c, 1);
+  },
+  orbs(art, enemy, t) {
+    for (let i = 0; i < 3; i++) { const angle = t * 3 + i * TAU / 3; art[Math.sin(angle) < 0 ? 'low' : 'top'](enemy.x - 4 + Math.cos(angle) * 26, enemy.y - height(enemy) * 0.35 + Math.sin(angle) * 12, i ? 0xff3a3a : 0xffc62a, 1, 2); }
+  },
+  bombardier(art, enemy, t) { // o canhão no ombro, soltando fumaça
+    for (let i = 0; i < 4; i++) art.top(enemy.x + 10 + i * P, enemy.y + 12 - height(enemy) * 0.85 - i * P, 0x6a7088, 1, 2);
+    const life = (t * 0.9) % 1;
+    art.top(enemy.x + 26 + life * 8, enemy.y - 4 - height(enemy) * 0.85 - life * 26, 0xc8c8d0, 0.8 * (1 - life), 2);
+  },
+  // As luzes de pinball acendem conforme ela enche
+  barrier(art, enemy, t) {
+    const state = enemy.barrier;
+    if (!state || state.back > 0) return;
+    const full = state.held / (enemy.type.hp * MOD_RULES.barrier.holds / 100);
+    const fast = state.held > 0 ? 6 + (1 - state.left / MOD_RULES.barrier.time) * 22 : 3;
+    for (let i = 0; i < 24; i++) {
+      const angle = i / 24 * TAU - Math.PI / 2;
+      const on = i / 24 < full, flash = Math.floor(t * fast + i) % 2;
+      art.top(enemy.x - 4 + Math.cos(angle) * 34, enemy.y + 12 - height(enemy) * 0.5 + Math.sin(angle) * height(enemy) * 0.68, on ? (flash ? 0xffffff : 0xff3a24) : flash ? 0xffc62a : 0x8a4a1a, 1, on ? 2 : 1);
+    }
+    if (state.held > 0) reach(MOD_RULES.barrier.radius, 0xff3a24, 1)(art, enemy, t);
+  },
+  detonator(art, enemy, t) { // caveira em cima
+    const x = enemy.x - 2, y = enemy.y - height(enemy) + Math.round(Math.sin(t * 3)) * 2;
+    for (let row = 0; row < 4; row++) for (let i = -2; i <= 2; i++) if (row < 3 || i % 2 === 0) art.top(x + i * P, y + row * P - 6, row === 1 && Math.abs(i) === 1 ? 0xff5a24 : 0xf0ead8);
+  },
+  chameleon(art, enemy, t) {
+    const color = ELEMENT[MOD_RULES.chameleon.order[enemy.face ?? 0]];
+    for (let i = 0; i < 12; i++) { const life = (t * 0.9 + i / 12) % 1; art.top(enemy.x + Math.cos(i * 2.1 + t * 2) * 22, enemy.y + 14 - life * height(enemy) * 1.1, i % 4 ? color : 0xffffff, 1 - life * 0.6, 2); }
+  },
+  repeater(art, enemy, t) {
+    if (enemy.stuck > 0) { for (let i = 0; i < 3; i++) art.star(enemy.x + Math.cos(t * 5 + i * TAU / 3) * 20, enemy.y + 6 - height(enemy) + Math.sin(t * 5 + i * TAU / 3) * 6, 0xffe27a, 1); return; } // tonto: a hora de bater
+    for (let i = 0; i < 3; i++) for (const [dx, dy] of [[0, -1], [1, 0], [0, 1]]) art.top(enemy.x - 14 + i * 12 + dx * P, enemy.y - height(enemy) + dy * P, Math.floor(t * 8) % 3 === i ? 0xffffff : 0xff8a3c);
+  },
+  clones(art, enemy, t) { for (const side of [-1, 1]) for (let i = 0; i < 6; i++) art.low(enemy.x + side * (20 + Math.sin(t * 4) * 5) + (i % 2) * 4, enemy.y + 12 - i * height(enemy) * 0.16, 0xb49aff, 0.7, 2); },
+  lastGasp(art, enemy, t, seed) { for (let i = 0; i < 5; i++) { const life = (t * 0.6 + i / 5 + seed) % 1; art.top(enemy.x + Math.sin(t * 2 + i * 1.8) * 16, enemy.y - height(enemy) * (0.5 + life * 0.8), 0x8ff0ff, 0.9 * (1 - life), 2); } }
 };
 
 export class MonsterArt {
@@ -237,6 +328,24 @@ export class MonsterArt {
   raise(from, to) {
     this.fly(from, to, 0xa050ff, { count: 6, duration: 260 });
     this.burst(to.x, to.y, [0xa050ff, 0x9dff6a, 0xe0c0ff], { count: 10, angle: -Math.PI / 2, wide: 1.4, reach: 50, duration: 480 });
+  }
+
+  // Fogos de artifício do tamanho certo da área
+  explosion(x, y, radius, color) {
+    const flash = this.scene.add.circle(x, y, radius, color, 0.55).setDepth(8.3).setScale(0.4);
+    this.fade(flash, 260, { scale: 1 });
+    this.burst(x, y, [color, 0xffffff, 0xffd23f], { count: 22, reach: radius, duration: 420, size: 2 });
+  }
+
+  // O morteiro sobe e cai na marca
+  shell(from, to, duration) {
+    const view = this.scene.add.rectangle(from.x, from.y - 50, P * 3, P * 3, 0x2a2c3a).setStrokeStyle(2, 0xff7a2c).setDepth(13);
+    const path = { t: 0 };
+    this.scene.tweens.add({
+      targets: path, t: 1, duration,
+      onUpdate: () => view.setPosition(from.x + (to.x - from.x) * path.t, from.y - 50 + (to.y - from.y + 50) * path.t - Math.sin(path.t * Math.PI) * 170).setRotation(path.t * 9),
+      onComplete: () => view.destroy()
+    });
   }
 
   // Os vultos do Veloz

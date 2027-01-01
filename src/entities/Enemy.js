@@ -3,6 +3,7 @@ import { AttackSpeedSystem } from '../systems/AttackSpeedSystem.js';
 import { ENERGY_SHIELD } from '../config/energyShield.js';
 import { getShieldRecovery } from '../systems/EnergyShieldSystem.js';
 import { Vision } from '../systems/Vision.js';
+import { MOD_RULES } from '../config/monsterMods.js';
 import { BOSS_INTRO } from '../config/bosses.js';
 const BAR = { width: 44, height: 6 };
 export class Enemy extends Phaser.GameObjects.Container {
@@ -44,7 +45,7 @@ export class Enemy extends Phaser.GameObjects.Container {
   }
   has(id) { return this.mods.has(id); }
   // Não leva dano agora: chegando, ou protegido por alguém do bando
-  get immune() { return this.invulnerable > 0 || this.ward > 0; }
+  get immune() { return this.ghost || this.invulnerable > 0 || this.ward > 0; }
   // A cor de agora: a do efeito do momento, ou a da raridade
   paint() {
     const color = this.glow ?? this.type.tint;
@@ -75,10 +76,23 @@ export class Enemy extends Phaser.GameObjects.Container {
     this.vision.arrived();
     return false;
   }
-  beginStrike(angle) {
+  // Acabou o golpe. O Repetidor bate mais duas vezes, bem rápido, e depois fica parado
+  endStrike(angle) {
+    this.attackHitbox = null;
+    const rule = MOD_RULES.repeater;
+    if (this.has('repeater')) {
+      this.combo = (this.combo ?? 0) + 1;
+      if (this.combo < rule.strikes) { this.beginStrike(angle, rule.rush); return; }
+      this.combo = 0; this.stuck = rule.stuck;
+    }
+    this.state = 'chase';
+    this.animationSystem?.idle(this.sprite, 'ashen-brute', angle);
+  }
+  beginStrike(angle, rush = 1) {
     this.state = 'strike'; this.attackDirection = angle; this.attackElapsed = 0;
     this.attackHitRegistered = false; this.attackHitbox = null;
     this.attackSpeed = AttackSpeedSystem.calculate(this.type.baseAttackSpeed || 1, this.type.increasedAttackSpeed || 0, this.type.moreAttackSpeed || []);
+    this.attackSpeed *= rush;
     this.attackDuration = AttackSpeedSystem.durationMs(this.type.attackAnimationDurationMs || 1000, this.attackSpeed);
     // A direção fica travada durante o golpe; o próximo golpe readquire a posição atual do jogador.
     this.animationSystem?.play(this.sprite, 'ashen-brute', 'attack', angle, this.attackSpeed);
@@ -90,6 +104,7 @@ export class Enemy extends Phaser.GameObjects.Container {
       return;
     }
     this.rechargeShield(delta);
+    if (this.stuck > 0) { this.stuck -= delta; this.body.setVelocity(0, 0); return; }
     const dx = target.x - this.x, dy = target.y - this.y;
     const distance = Math.hypot(dx, dy) || 1, angle = Math.atan2(dy, dx);
     if (this.state === 'chase') {
@@ -128,13 +143,7 @@ export class Enemy extends Phaser.GameObjects.Container {
       AnimationHitboxSystem.capsuleAtProgress(this.x, this.y, this.attackDirection, hitProgress, this.type.attackHitbox);
 
     // O golpe não persegue o jogador. Ao terminar, volta a persegui-lo e atualiza a orientação.
-    if (progress >= activeEnd && previousProgress > activeEnd) {
-      this.state = 'chase'; this.attackHitbox = null;
-      this.animationSystem?.idle(this.sprite, 'ashen-brute', angle);
-    } else if (progress >= 1) {
-      this.state = 'chase'; this.attackHitbox = null;
-      this.animationSystem?.idle(this.sprite, 'ashen-brute', angle);
-    }
+    if (progress >= 1 || (progress >= activeEnd && previousProgress > activeEnd)) this.endStrike(angle);
   }
   animateWalk(delta) {
     if (!this.sprite) return;
