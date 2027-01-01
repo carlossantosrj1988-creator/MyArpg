@@ -1,6 +1,6 @@
 # Passivas pequenas: decisões do Carlos
 
-Uma constelação por vez, em sentido horário, do INT até FOR + INT; o Titã por último. **Nada no jogo até ele dizer que terminou.** Mandar sempre **uma média de cada vez**, curtinho.
+Uma constelação por vez, em sentido horário, do INT até FOR + INT. **Nada no jogo até ele dizer que terminou.** Mandar sempre **uma média de cada vez**, curtinho.
 Valor **por pequena**. Sem número dito por ele: o do PoE 1, como [TESTE].
 
 ## INT
@@ -15,7 +15,9 @@ Valor **por pequena**. Sem número dito por ele: o do PoE 1, como [TESTE].
 - **LUA** [DECIDIDO]: 4% de Escudo de Vida aumentado em cada uma das 2.
 - **LIVRO** [DECIDIDO]: 10% de dano de magia aumentado em cada uma das 5.
 
-INT fechado, fora o Titã.
+INT fechado. O Carlos quis fazer o Titã logo em seguida, antes de DES + INT (parado na Libélula).
+
+- **TITÃ** [DECIDIDO]: tronco (3) com 10% de dano elemental aumentado em cada. Lado do fogo (6) com 12% de dano de fogo aumentado em cada, lado do gelo (6) com 12% de gelo, lado do raio (6) com 12% de raio, braços e chifres inclusos.
 
 ## DES + INT
 
