@@ -5,6 +5,8 @@ Valor **por pequena**. Sem número dito por ele: o do PoE 1, como [TESTE].
 
 **Valores padrão [DECIDIDO]:** quando ele disser só o atributo, usar o número já definido antes: conjuração 6%, Escudo 4%, Vida 4%, regeneração de Mana 10%, dano de magia 10%, dano elemental 10%, dano de um elemento 10% (**12% só no Titã**, no topo), dano de caos 10%, dano de ataque 10%, velocidade de ataque 6%, chance de crítico 5%, Evasão 5%, dano de projétil 10% (todo dano aumentado é 10%), dano em área 10 a 12%, área de efeito 5%, duração 10%.
 
+**Área [DECIDIDO]:** em passiva pequena, só "área" quer dizer **área de efeito** (5%). Dano em área ele fala "dano em área".
+
 **Mana [DECIDIDO]:** em passiva pequena, "mana" quer dizer sempre **regeneração de Mana**. Nenhuma pequena dá Mana máxima aumentada.
 
 **Médias a mudar junto (ao aplicar):** velocidade que veio de gema é **MAIS** (multiplica) [DECIDIDO]. Mão Veloz (Adaga, Faster Attacks): 25% **mais** velocidade de ataque. Tempo Curto (Ampulheta, Faster Casting): 25% **mais** velocidade de conjuração, pela mesma regra. Hoje as duas somam (`attackSpeed`/`castSpeed`); passam para `moreAttackSpeed`/`moreCastSpeed`. Oito Patas (Aranha) não é de gema e continua somando.
@@ -76,4 +78,4 @@ FOR + DES fechado.
 - **MARTELO** [DECIDIDO]: vira **um caminho só**, com 10% de dano corpo a corpo aumentado em cada. [TESTE] fica o caminho curto: 3 pequenas (saem g159, g160 e g161).
 - **JAVALI** [DECIDIDO]: 4% de Vida máxima aumentada em cada uma das 4.
 - **ESCUDO** [DECIDIDO]: +1% de bloqueio em cada uma das 4.
-- **BIGORNA** [DECIDIDO]: "área" em cada uma das 3. [TESTE] leitura do Claude: 10% de dano em área aumentado (e não área de efeito).
+- **BIGORNA** [DECIDIDO]: 5% de área de efeito aumentada em cada uma das 3.
