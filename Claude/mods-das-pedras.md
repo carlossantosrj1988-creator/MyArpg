@@ -27,8 +27,8 @@ O Carlos pediu (2027-01-01): pegar **todos os mods de Waystone do PoE 2** e deci
 | [x] | 10 | **Velocidade** | Ataque, magia e movimento mais rápidos | 10 a 15% | tamanho de grupo (9%) | prefixo * |
 | [x] | 11 | **Projéteis** | Projéteis a mais | +2 ou +3 | tamanho de grupo (9%) | prefixo * |
 | [-] | 12 | **Precisão** | Mais acerto | 10 a 50% | tamanho de grupo (7%) | prefixo |
-| [ ] | 13 | **Veneno** | Chance de envenenar ao acertar | 13 a 40% | tamanho de grupo (7%) | prefixo |
-| [ ] | 14 | **Sangramento** | Chance de sangrar ao acertar | 5 a 25% | monstros mais eficazes (13%) | prefixo |
+| [x] | 13 | **Veneno** | Chance de envenenar ao acertar | 13 a 40% | tamanho de grupo (7%) | prefixo |
+| [x] | 14 | **Sangramento** | Chance de sangrar ao acertar | 5 a 25% | monstros mais eficazes (13%) | prefixo |
 | [ ] | 15 | **Quebra de armadura** | O dano físico quebra a sua armadura | 15 a 45% | mais mágicos e raros (19%) | prefixo |
 | [ ] | 16 | **Atordoar** | Atordoam mais fácil | 50 a 110% | monstros mais eficazes (13%) | prefixo |
 | [ ] | 17 | **Área** | Habilidades em área maiores | 50% | só mais pedras | sufixo * |
@@ -67,3 +67,5 @@ Onze são da mecânica Abismo, que não temos. Dos outros, ideias que servem sem
 10. **Velocidade** de ataque, conjuração e movimento (**sufixo**, quantidade; no PoE 2 é prefixo): entra. T5 5 a 6%, T4 7 a 8%, T3 9 a 10%, T2 11 a 12%, T1 13 a 15%.
 11. **Projéteis a mais** (prefixo, raridade): entra, com 3 tiers: T3 +1, T2 +2, T1 +3. Cada alvo só leva um projétil de cada leque.
 12. **Precisão**: fora.
+13. **Veneno** (prefixo, raridade): entra, **desligado** até a regra de veneno existir. T5 13 a 17%, T4 18 a 23%, T3 24 a 29%, T2 30 a 35%, T1 36 a 40%.
+14. **Sangramento** (prefixo, raridade): entra, **desligado** até a regra existir. T5 5 a 8%, T4 9 a 12%, T3 13 a 16%, T2 17 a 20%, T1 21 a 25%.
