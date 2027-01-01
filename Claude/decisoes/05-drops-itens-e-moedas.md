@@ -32,7 +32,7 @@
 
 ## Quantidade e raridade
 
-Vêm dos implícitos da pedra e de itens como o Anel de Ouro. Não mexem no XP.
+A raridade vem dos implícitos da pedra e de itens como o Anel de Ouro. **[DECIDIDO]** A quantidade vem **só da pedra** (ver `../mods-das-pedras.md`). Não mexem no XP.
 
 **Quantidade** **[DECIDIDO]**
 - Aumenta o mínimo e o máximo da faixa.

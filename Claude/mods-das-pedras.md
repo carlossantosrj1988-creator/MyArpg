@@ -6,14 +6,16 @@ O Carlos pediu (2027-01-01): pegar **todos os mods de Waystone do PoE 2** e deci
 - No PoE 2 todo mod também dá de 10% a 25% a mais de Waystones, além da recompensa da tabela.
 - **Já decidido antes, e diferente do PoE:** não existe "tamanho de grupo" em porcentagem. O nosso põe um **número fixo** de monstros num grupo que já existe. E há o mod de **+1 modificador** nos monstros, um para os normais e outro para os raros.
 - **[DECIDIDO]** No nosso jogo a recompensa dos mods é **quantidade e raridade** (regras em `decisoes/05-drops-itens-e-moedas.md`), e não as do PoE 2. Aparecem no implícito da pedra e somam as de todos os mods.
-- **[DECIDIDO]** **Prefixo paga raridade, sufixo paga quantidade.** O valor é **2% por tier do mod**, igual para as duas (substitui os 10% e 20% falados antes). **[PENDENTE]** quantos tiers o mod tem; proposta: 5, como os dos itens, do T5 = 2% ao T1 = 10%.
+- **[DECIDIDO]** **Prefixo paga raridade, sufixo paga quantidade.** O valor é **2% por tier do mod**, igual para as duas (substitui os 10% e 20% falados antes). São **5 tiers**, como nos itens: T5 = 2%, T4 = 4%, T3 = 6%, T2 = 8%, T1 = 10%.
+- **[TESTE]** O tier do mod segue a regra de nível dos itens (1, 11, 31, 51, 71), com o nível de queda da pedra: T5 em qualquer pedra, T4 da T3 em diante, T3 da T8, T2 da T13 e T1 da T18.
+- **[DECIDIDO]** A raridade também vem dos itens vestidos; a **quantidade só vem da pedra**.
 - **[DECIDIDO]** A regra da quantidade continua a mesma: arredonda para baixo, sem virar chance (o Carlos recusou a mudança).
 - `*`: aparece na lista completa, mas não nas listas separadas por tier que consultei; pode ter saído do jogo ou ser raro.
 - Fonte: vhpg.com/poe-2-waystone-mods, dados de 20/12/2026, conferida com rankedboost.com. O poe2db e a wiki não abriram.
 
 | | # | Mod | O que faz | Números no PoE 2 | Recompensa no PoE 2 | Tipo |
 |---|---:|---|---|---|---|---|
-| [ ] | 1 | **Vida** | Mais Vida nos monstros | 10 a 30% | mais monstros mágicos e raros (23%) | prefixo |
+| [x] | 1 | **Vida** | Mais Vida nos monstros | 10 a 30% | mais monstros mágicos e raros (23%) | prefixo |
 | [ ] | 2 | **Dano** | Mais dano dos monstros | 5 a 24% | mais mágicos e raros (25%) | prefixo |
 | [ ] | 3 | **Fogo extra** | Parte do dano também como fogo | 5 a 24% | monstros mais eficazes (16%) | prefixo |
 | [ ] | 4 | **Gelo extra** | Parte do dano também como gelo | 5 a 24% | raridade (14%) | prefixo |
@@ -55,3 +57,5 @@ Onze são da mecânica Abismo, que não temos. Dos outros, ideias que servem sem
 ## Decisões
 
 (em ordem)
+
+1. **Vida** (prefixo, raridade): entra. T5 +10 a 13%, T4 +14 a 17%, T3 +18 a 21%, T2 +22 a 25%, T1 +26 a 30%.
