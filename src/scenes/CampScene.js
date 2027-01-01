@@ -16,7 +16,8 @@ import { CampScreen } from '../title/CampScreen.js';
 import { OptionsScreen } from '../title/OptionsScreen.js';
 import { TrainingScreen } from '../title/TrainingScreen.js';
 import { SkillScreen } from '../title/SkillScreen.js';
-import { getItemBase } from '../items/generateItem.js';
+import { getItemBase, generateItem } from '../items/generateItem.js';
+import { ITEM_BASES } from '../config/items/bases.js';
 import { StageScreen } from '../title/StageScreen.js';
 
 // A base. Monta o personagem sem luta nenhuma e usa os mesmos painéis da partida.
@@ -57,6 +58,7 @@ export class CampScene extends Phaser.Scene {
 
     this.camp = new CampScreen({
       hasPoints: () => this.tree.freePoints() > 0,
+      hasSkillPoints: () => this.hasSkillPoints(),
       onOpen: (spot) => this.open(spot),
       onOptions: () => new OptionsScreen({ onClose: () => { this.camp.busy = false; } }),
       onExit: () => { this.saveNow(); this.scene.start('Menu', { skipTitle: true }); }
@@ -72,6 +74,7 @@ export class CampScene extends Phaser.Scene {
     });
     this.save.update(this.index, { place: 'BASE' });
     this.saveNow();
+    if (!supports.skill) this.open('banner'); // ainda sem habilidade: a primeira escolha é agora
   }
 
   open(spot) {
@@ -84,11 +87,21 @@ export class CampScene extends Phaser.Scene {
     if (mode) this.items.show(mode);
   }
 
+  hasSkillPoints() { return this.hero.supports.freePoints(this.hero.experience.level) > 0; }
+
   openSkills() {
     this.skills = new SkillScreen({
-      character: this.slot.character, hero: { ...this.hero, weaponType: (item) => getItemBase(item).item },
+      character: this.slot.character, hero: { ...this.hero, weaponType: (item) => getItemBase(item).item, giveWeapon: (type) => this.giveWeapon(type) },
       onBack: () => { this.saveNow(); this.camp.busy = false; }
     });
+  }
+
+  // Com a primeira habilidade vem uma arma simples que serve nela
+  giveWeapon(type) {
+    const { inventory, equipment } = this.hero;
+    const base = ITEM_BASES.find(({ item }) => item === type);
+    const weapon = generateItem({ monsterLevel: 1, force: { baseId: base.id, rarity: 'normal' } });
+    if (inventory.add(weapon)) equipment.equip(weapon);
   }
 
   openTraining() {

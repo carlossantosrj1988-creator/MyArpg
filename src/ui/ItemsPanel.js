@@ -199,7 +199,7 @@ export class ItemsPanel {
       ? row({ kind: 'support', id, slot }, 'socket', slot, supports.getMissing(id, now) ? 'NÃO ESTÁ VALENDO' : 'VALENDO')
       : `<div class="it-coin support none"><span>Espaço ${slot + 1}<small>VAZIO</small></span></div>`).join('');
     const loose = this.shown.map((entry, index) => row(entry, 'currency', index, getSupport(entry.id).ready ? '' : 'AINDA SEM EFEITO', entry.amount)).join('');
-    return `<h4 class="it-label">${CHARACTER_SKILLS[supports.skill].name}</h4>${sockets}<h4 class="it-label">GUARDADOS</h4>${loose || '<p class="it-none">Nenhum ainda. Eles caem dos monstros.</p>'}`;
+    return `<h4 class="it-label">${CHARACTER_SKILLS[supports.skill]?.name ?? 'NENHUMA HABILIDADE'}</h4>${sockets}<h4 class="it-label">GUARDADOS</h4>${loose || '<p class="it-none">Nenhum ainda. Eles caem dos monstros.</p>'}`;
   }
 
   buildSupportCard(entry) {

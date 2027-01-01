@@ -1,33 +1,67 @@
-import { CHARACTER_SKILLS, DEFAULT_SKILL } from '../config/skills.js';
+import { CHARACTER_SKILLS, SKILL_MAX, getSkillPoints } from '../config/skills.js';
 import { getSupport, SUPPORT_TAGS, FUTURE_TAGS } from '../config/supports.js';
 
 export const SUPPORT_SLOTS = 2; // por habilidade (Carlos)
 
-// Qual habilidade está em uso e quais suportes estão em cada uma. Os soltos ficam na bolsa de moedas, empilhados.
+// As habilidades do personagem: o nível de cada uma, qual está em uso e quais suportes estão nos encaixes.
+// Os suportes soltos ficam na bolsa de moedas, empilhados.
 export class SupportSystem {
   constructor({ currency } = {}) {
     this.currency = currency;
     this.enabled = Boolean(currency);
-    this.skill = DEFAULT_SKILL;
-    this.sets = {};
+    this.load(null);
   }
 
-  of(skill) { return this.sets[skill] ??= Array(SUPPORT_SLOTS).fill(null); }
+  of(skill) { return skill ? this.sets[skill] ??= Array(SUPPORT_SLOTS).fill(null) : Array(SUPPORT_SLOTS).fill(null); }
   get slots() { return this.of(this.skill); }
 
-  // Até a 0.28 havia um conjunto só, em lista: vai para a habilidade padrão
   load(saved) {
-    const { skill, sets = {} } = Array.isArray(saved) ? { sets: { [DEFAULT_SKILL]: saved } } : saved ?? {};
-    this.skill = CHARACTER_SKILLS[skill] ? skill : DEFAULT_SKILL;
+    // Até a 0.29 não havia níveis: o que estava encaixado volta para a bolsa, e ele escolhe a primeira habilidade
+    const old = Array.isArray(saved) ? { sets: { old: saved } } : saved ?? {};
+    this.skill = null;
+    this.levels = {};
     this.sets = {};
-    for (const [id, slots] of Object.entries(sets)) {
-      if (CHARACTER_SKILLS[id]) this.sets[id] = Array.from({ length: SUPPORT_SLOTS }, (_, i) => getSupport(slots[i]) ? slots[i] : null);
+    this.started = Boolean(old.started); // já escolheu a primeira alguma vez
+    for (const id of Object.keys(CHARACTER_SKILLS)) {
+      const level = Math.floor(Number(old.levels?.[id]) || 0);
+      if (level > 0) this.levels[id] = Math.min(SKILL_MAX, level);
     }
+    for (const [id, slots] of Object.entries(old.sets ?? {})) {
+      const known = Array.from({ length: SUPPORT_SLOTS }, (_, i) => getSupport(slots[i]) ? slots[i] : null);
+      if (this.levels[id]) this.sets[id] = known;
+      else for (const support of known) if (support) this.currency?.add({ kind: 'support', id: support });
+    }
+    this.skill = this.levels[old.skill] ? old.skill : Object.keys(this.levels)[0] ?? null;
   }
 
-  save() { return { skill: this.skill, sets: this.sets }; }
+  save() { return { skill: this.skill, levels: this.levels, sets: this.sets, started: this.started }; }
+
+  // ---- Pontos ----
+
+  getLevel(id) { return this.levels[id] ?? 0; }
+  freePoints(heroLevel) { return getSkillPoints(heroLevel) - Object.values(this.levels).reduce((total, level) => total + level, 0); }
+
+  // O primeiro ponto libera; os outros sobem o nível
+  learn(id, heroLevel) {
+    if (this.freePoints(heroLevel) < 1 || this.getLevel(id) >= SKILL_MAX) return false;
+    this.levels[id] = this.getLevel(id) + 1;
+    this.skill ??= id;
+    this.started = true;
+    return true;
+  }
+
+  // 1 Desfazer tira 1 ponto. Sem nível, a habilidade tranca e os suportes dela voltam para a bolsa
+  forget(id) {
+    if (!this.getLevel(id) || !this.currency.spend({ kind: 'currency', id: 'undo' })) return false;
+    if (--this.levels[id]) return true;
+    delete this.levels[id];
+    for (let slot = 0; slot < SUPPORT_SLOTS; slot++) this.unequip(slot, id);
+    if (this.skill === id) this.skill = Object.keys(this.levels)[0] ?? null;
+    return true;
+  }
 
   equip(id, slot, skill = this.skill) {
+    if (!this.getLevel(skill)) return { ok: false, reason: 'Escolha uma habilidade primeiro, no estandarte.' };
     const slots = this.of(skill);
     if (slots.some((other, i) => other === id && i !== slot)) return { ok: false, reason: 'Esse suporte já está no outro espaço.' };
     if (slots[slot] === id) return { ok: true };

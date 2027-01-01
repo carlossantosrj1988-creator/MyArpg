@@ -26,6 +26,7 @@ function fight(kind, ids, spots, { hp = 1e9, mods = [], random = () => 0.5 } = {
   stats.setModifiers('t', mods);
   const currency = new CurrencySystem({});
   const supports = new SupportSystem({ currency });
+  supports.load({ levels: { elemental: 1 } });
   ids.forEach((id, slot) => { currency.add({ kind: 'support', id }); assert.ok(supports.equip(id, slot).ok); });
   const base = WEAPON_BASES.find((entry) => entry.item === kind);
   const item = generateItem({ monsterLevel: 100, force: { baseId: base.id, rarity: 'normal' } });
@@ -65,13 +66,14 @@ test('são 30 suportes, com peso, e o mais forte cai menos', () => {
 test('espaços: gasta o da bolsa, devolve ao trocar e não repete', () => {
   const currency = new CurrencySystem({});
   const supports = new SupportSystem({ currency });
+  supports.load({ levels: { elemental: 1 } });
   currency.add({ kind: 'support', id: 'chain' }, 2); currency.add({ kind: 'support', id: 'fork' });
   assert.equal(supports.equip('nova', 0).ok, false);
   assert.ok(supports.equip('chain', 0).ok);
   assert.equal(supports.equip('chain', 1).ok, false);
   assert.ok(supports.equip('fork', 0).ok);
   assert.deepEqual([supports.slots, currency.get({ kind: 'support', id: 'chain' }), currency.get({ kind: 'support', id: 'fork' })], [['fork', null], 2, 0]);
-  supports.load(['sumiu', 'chain']);
+  supports.load({ levels: { elemental: 1 }, sets: { elemental: ['sumiu', 'chain'] } });
   assert.deepEqual(supports.slots, [null, 'chain']);
 });
 
@@ -180,20 +182,29 @@ test('Arma Elemental, Explosão Prismática, Raio Vivo e Redemoinho', () => {
   wind.run(5000); assert.equal(wind.effects.winds.length, 0);
 });
 
-test('cada habilidade tem os seus 2 encaixes, e o save antigo cai na padrão', async () => {
-  const { CHARACTER_SKILLS, DEFAULT_SKILL, getSkillWeaponDamage } = await import('../src/config/skills.js');
+test('habilidades: a primeira no nível 1, mais 1 ponto a cada 5 níveis, e encaixes próprios', async () => {
+  const { CHARACTER_SKILLS, getSkillWeaponDamage, getSkillPoints } = await import('../src/config/skills.js');
   const { CHARACTERS } = await import('../src/config/characters.js');
   const { SKILL_ICONS } = await import('../src/title/skillIcons.js');
   const currency = new CurrencySystem({});
   const supports = new SupportSystem({ currency });
-  supports.load(['chain', null]); // até a 0.28
-  assert.deepEqual(supports.of(DEFAULT_SKILL), ['chain', null]);
-  currency.add({ kind: 'support', id: 'chain' });
-  assert.ok(supports.equip('chain', 0, 'multi').ok);
-  supports.skill = 'multi';
+  supports.load(['chain', null]); // save antigo: o suporte volta para a bolsa
+  assert.deepEqual([supports.skill, currency.get({ kind: 'support', id: 'chain' })], [null, 1]);
+  assert.equal(supports.equip('chain', 0).ok, false); // sem habilidade, sem encaixe
+  assert.deepEqual([1, 4, 5, 100].map(getSkillPoints), [1, 1, 2, 21]);
+  assert.ok(supports.learn('multi', 1));
+  assert.equal(supports.learn('double', 1), false);
+  assert.equal(supports.skill, 'multi');
+  assert.ok(supports.learn('double', 5));
+  assert.ok(supports.equip('chain', 1, 'multi').ok);
   const other = new SupportSystem({ currency });
   other.load(JSON.parse(JSON.stringify(supports.save())));
-  assert.deepEqual([other.skill, other.slots, other.of('elemental')], ['multi', ['chain', null], ['chain', null]]);
+  assert.deepEqual([other.skill, other.levels, other.slots], ['multi', { double: 1, multi: 1 }, [null, 'chain']]);
+  // Tirar o ponto custa 1 Desfazer, tranca e devolve o suporte
+  assert.equal(other.forget('multi'), false);
+  currency.add({ kind: 'currency', id: 'undo' });
+  assert.ok(other.forget('multi'));
+  assert.deepEqual([other.skill, other.freePoints(5), currency.get({ kind: 'support', id: 'chain' })], ['double', 1, 1]);
   // Números do Carlos
   const at = (id, level) => getSkillWeaponDamage(CHARACTER_SKILLS[id], level);
   assert.deepEqual(['double', 'elemental', 'multi'].map((id) => [at(id, 1), at(id, 10)]), [[100, 183.7], [92, 169.4], [117, 189.9]]);

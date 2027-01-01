@@ -103,7 +103,8 @@ Regra antiga que continua: no nível 10 o personagem escolhe uma para sempre (ro
 
 ## Nível das habilidades
 
-- **[DECIDIDO]** As 4 habilidades já vêm liberadas no nível 1 do personagem.
+- **[DECIDIDO]** (mudou em 01/01/2027) No **nível 1** o jogador **escolhe 1 habilidade inicial**. Antes, todas vinham liberadas. Feito na 0.30.
+- **[TESTE]** As outras ficam trancadas: o primeiro ponto numa habilidade a libera, e os outros sobem o nível. Então são 1 ponto no nível 1 e mais 1 a cada 5 níveis (21 no nível 100). Tirar 1 ponto custa 1 Desfazer. Se a arma da mão não serve na primeira escolhida, ele ganha uma simples que serve.
 - **[DECIDIDO]** A cada 5 níveis do personagem, ganha 1 ponto de habilidade. São 20 pontos no nível 100.
 - **[DECIDIDO]** Cada habilidade vai até o nível 10.
 - Conta: levar uma habilidade do 1 ao 10 custa 9 pontos. Com 20, dá para ter duas no 10 e sobram 2. As 4 no 10 custariam 36.

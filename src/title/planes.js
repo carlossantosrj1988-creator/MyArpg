@@ -823,6 +823,7 @@ function camp(wide) {
   for (const x of [-0.42, 0, 0.42]) put(cloth, cone(0.24, 0.42, 4), 0x8a1c34, x, -1.5, 0, Math.PI).scale.z = 0.15;
   put(cloth, box(0.11, 0.86, 0.04), glow(0xf0b050), 0, -0.68, 0.05);
   put(cloth, box(0.44, 0.11, 0.04), glow(0xf0b050), 0, -0.42, 0.05);
+  const shine = put(banner, ball(0.24, 0), glow(0xfff0b0), 0, 3.3, 0.1);
   banner.add(cloth);
   put(banner, box(0.1, 1.2, 0.06), 0xc4d0e0, 0.75, 0.6, 0.25, 0, 0, -0.16);
   put(banner, box(0.42, 0.09, 0.1), 0x8e6a30, 0.85, 1.18, 0.25, 0, 0, -0.16);
@@ -848,7 +849,7 @@ function camp(wide) {
     scene, camera, palette: NIGHT,
     spots: Object.fromEntries(Object.entries(height).map(([name, tall]) => [name, { x: places[name][0], z: places[name][1], tall }])),
     // active: ponto tocado. bright: há pontos de passiva para gastar
-    update(t, { active = null, bright = false } = {}) {
+    update(t, { active = null, bright = false, call = false } = {}) {
       waves(t);
       burn(t);
       hero.update(t, 'sit');
@@ -866,6 +867,8 @@ function camp(wide) {
       lid.rotation.x = active === 'chest' ? -0.8 : 0;
       gleam.scale.x = active === 'chest' ? 1 : 0.9;
       cloth.rotation.x = Math.sin(t * 1.7) * (active === 'banner' ? 0.28 : 0.06);
+      shine.visible = call; // há ponto de habilidade
+      shine.scale.setScalar(1 + Math.sin(t * 4) * 0.35);
       post.rotation.z = active === 'post' ? Math.sin(t * 24) * 0.06 : 0;
     }
   };

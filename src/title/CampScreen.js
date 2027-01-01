@@ -15,10 +15,10 @@ const HINT = 1.4;
 // A base, no espírito do Darkest Dungeon: só a cena. Nada escrito; os objetos são os botões.
 // O nome aparece só no instante do toque. Tocar no vazio mostra onde dá para tocar.
 export class CampScreen extends PixelScreen {
-  // hasPoints(): há passiva para gastar. onOpen(ponto). onOptions(). onExit(): volta à tela de save
-  constructor({ hasPoints, onOpen, onOptions, onExit }) {
+  // hasPoints(): há passiva para gastar. hasSkillPoints(): há ponto de habilidade. onOpen(ponto). onOptions(). onExit(): volta à tela de save
+  constructor({ hasPoints, hasSkillPoints, onOpen, onOptions, onExit }) {
     super('camp-screen');
-    Object.assign(this, { hasPoints, onOpen, onOptions, onExit });
+    Object.assign(this, { hasPoints, hasSkillPoints, onOpen, onOptions, onExit });
     this.sound = new ArcadeSound();
     this.boxes = {};
     this.root.setAttribute('aria-label', 'Base. Teclas: 1 fases, 2 passivas, 3 oficina, 4 equipar, 5 baú, 6 treino, 7 habilidades.');
@@ -97,7 +97,7 @@ export class CampScreen extends PixelScreen {
     c.fillStyle = '#070a14';
     c.fillRect(0, 0, width, height);
     if (this.camp) {
-      this.camp.render(t, { active: this.chosen, bright: this.hasPoints() });
+      this.camp.render(t, { active: this.chosen, bright: this.hasPoints(), call: this.hasSkillPoints() });
       this.camp.copy(c, 0, -1, -1);
       const dark = 1 - (t - this.builtAt) / 0.7; // a cena surge do escuro
       if (dark > 0) {

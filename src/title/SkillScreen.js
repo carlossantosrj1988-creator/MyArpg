@@ -1,5 +1,5 @@
 import { CHARACTERS } from '../config/characters.js';
-import { CHARACTER_SKILLS, getSkillWeaponDamage } from '../config/skills.js';
+import { CHARACTER_SKILLS, SKILL_MAX, getSkillWeaponDamage } from '../config/skills.js';
 import { SUPPORT_RARITIES, SUPPORT_TAGS, getSupport } from '../config/supports.js';
 import { PlaneRenderer } from './PlaneRenderer.js';
 import { PixelScreen, OFF, ON, inside, wrap } from './PixelScreen.js';
@@ -12,13 +12,14 @@ const LINE = 10;
 const REST = 0.45; // pausa entre uma demonstração e outra
 const INK = { text: '#e6dcc8', title: '#ffffff', tags: '#ffe14a', off: '#7c7468', number: '#8affb0', warn: '#ff7a5a' };
 const TONES = { common: '#c9d2f2', uncommon: '#6fb0ff', rare: '#ffd23f', epic: '#d88aff', legendary: '#ff9a4c' };
+const LOCK = ['.###.', '#...#', '#...#', '#####', '##.##', '#####'];
 const upper = (text) => text.toUpperCase();
 const number = (value) => String(value).replace('.', ',');
 
 // Habilidades do personagem: a ficha completa e os encaixes em cima, e ele embaixo usando a habilidade no vento.
 // Vale para qualquer personagem: o fundo é o tema dele (plane em config/characters.js). A escolhida é a que ele usa.
 export class SkillScreen extends PixelScreen {
-  // hero: { supports, currency, equipment, attacks, player }. onBack(): volta à base
+  // hero: { supports, currency, attacks, experience, weaponType(item), giveWeapon(tipo) }. onBack(): volta à base
   constructor({ character, hero, onBack }) {
     super('skill-screen');
     this.character = CHARACTERS.find(({ id }) => id === character) ?? CHARACTERS[0];
@@ -26,6 +27,7 @@ export class SkillScreen extends PixelScreen {
     this.sound = new ArcadeSound();
     this.demo = new SkillDemo(this.sound);
     this.scroll = 0;
+    this.viewing = hero.supports.skill ?? this.character.skills[0];
     this.picking = null; // encaixe aberto para escolher
     this.expanded = null; // suporte com o texto à mostra
     this.root.addEventListener('pointerdown', (event) => { this.drag = { y: event.clientY, scroll: this.scroll, moved: false }; });
@@ -48,7 +50,9 @@ export class SkillScreen extends PixelScreen {
   }
 
   get supports() { return this.hero.supports; }
-  get skill() { return CHARACTER_SKILLS[this.supports.skill]; }
+  get skill() { return CHARACTER_SKILLS[this.viewing]; }
+  get level() { return this.supports.getLevel(this.viewing); }
+  get points() { return this.supports.freePoints(this.hero.experience.level); }
 
   arrange(width, height, wide) {
     const pad = 6;
@@ -103,24 +107,28 @@ export class SkillScreen extends PixelScreen {
   getWeapons() { return this.hero.attacks.getAttacks().map(({ item, mode }) => (item ? this.hero.weaponType(item) : mode)); }
 
   writeSkill() {
-    const skill = this.skill;
-    const level = 1; // os pontos de habilidade ainda não existem
+    const { skill, points } = this;
+    const own = this.level; // 0 = trancada
+    const level = own || 1;
     const fits = this.getWeapons().some((type) => skill.weapons.includes(type));
-    const [low, high] = [skill.mana[0], skill.mana.at(-1)];
     const stat = (label, value, note = '') => ({ text: label, color: INK.text, value, note, h: LINE });
     return [
       { text: skill.name, color: INK.title, h: LINE + 2 },
+      ...(!points || own >= SKILL_MAX ? [] : [{ button: own ? `SUBIR PARA O NÍVEL ${own + 1}` : this.supports.skill ? 'LIBERAR' : 'ESCOLHER ESTA', act: 'learn', h: 20 }]),
+      ...(own ? [{ text: own >= SKILL_MAX ? 'NÍVEL 10, O MÁXIMO' : `NÍVEL ${own} DE ${SKILL_MAX}`, color: INK.number, h: LINE + 1 }]
+        : points ? [] : this.paragraph(`TRANCADA. O PRÓXIMO PONTO VEM NO NÍVEL ${(Math.floor(this.hero.experience.level / 5) + 1) * 5}.`, INK.warn, 3)),
       ...this.paragraph(skill.tags.join(', '), INK.tags, 3),
       ...skill.lines.flatMap(([text, ready]) => this.paragraph(text, ready ? INK.text : INK.off, 2)),
       { text: '', h: 2, line: true },
       stat('DANO', `${number(getSkillWeaponDamage(skill, level))}%`, skill.unit),
       stat('POR NÍVEL', `+${number(skill.damage[1])}%`, `(${number(getSkillWeaponDamage(skill, 10))}% NO 10)`),
       stat('VELOCIDADE', `${skill.speed}%`, 'DA ARMA'),
-      ...(skill.shots ? [stat('TIROS', `${skill.shots[0]} A ${skill.shots.at(-1)}`, 'DO 1 AO 10')] : []),
-      stat('MANA', `${low} A ${high}`, 'DO 1 AO 10'),
+      ...(skill.shots ? [stat('TIROS', `${skill.shots[level - 1]}`, `(${skill.shots.at(-1)} NO 10)`)] : []),
+      stat('MANA', `${skill.mana[level - 1]}`, `(${skill.mana.at(-1)} NO 10)`),
       { text: '', h: 2, line: true },
       ...this.paragraph(`USA ${skill.needs}.`, fits ? INK.off : INK.warn),
-      ...(fits ? [] : this.paragraph('SUA ARMA DE AGORA NÃO SERVE.', INK.warn))
+      ...(fits ? [] : this.paragraph('SUA ARMA DE AGORA NÃO SERVE.', INK.warn)),
+      ...(own && this.hero.currency.get({ kind: 'currency', id: 'undo' }) ? [{ text: '', h: 4 }, { button: 'TIRAR 1 PONTO: 1 DESFAZER', act: 'forget', h: 19 }] : [])
     ];
   }
 
@@ -182,13 +190,15 @@ export class SkillScreen extends PixelScreen {
   }
 
   choose(index) {
-    this.supports.skill = this.character.skills[index];
+    this.viewing = this.character.skills[index];
+    if (this.level) this.supports.skill = this.viewing; // a liberada que ele abre é a que ele usa
     this.sound.tap();
     this.pick(null);
     this.cast();
   }
 
   pick(slot) {
+    if (slot !== null && !this.level) { this.sound.refuse(); return; } // trancada
     this.picking = slot;
     this.expanded = null;
     this.scroll = 0;
@@ -202,8 +212,20 @@ export class SkillScreen extends PixelScreen {
     if (act === 'back') return this.pick(null);
     if (act === 'expand') this.expanded = this.expanded === id ? null : id;
     if (act === 'put' && supports.equip(id, this.picking, skill.id).ok) { this.sound.coin(); return this.pick(null); }
+    if (act === 'learn') this.learn();
+    if (act === 'forget' && supports.forget(skill.id)) this.scroll = 0;
     if (act === 'remove') supports.unequip(this.picking, skill.id);
     this.refresh();
+  }
+
+  learn() {
+    const { supports, skill, hero } = this;
+    const first = !supports.started;
+    if (!supports.learn(skill.id, hero.experience.level)) return this.sound.refuse();
+    supports.skill = skill.id;
+    if (first && !this.getWeapons().some((type) => skill.weapons.includes(type))) hero.giveWeapon(skill.starter);
+    this.sound.heart();
+    this.cast();
   }
 
   cast() {
@@ -259,8 +281,9 @@ export class SkillScreen extends PixelScreen {
     const look = { line: this.character.color, side: '#4a3a30', a: '#1a1310', b: '#15100d', text: INK.text };
     this.panel(back, look, 3);
     this.center('<', back, '#ffffff');
-    const full = `HABILIDADES  ${this.character.name}`;
-    this.text(textWidth(full) <= title.w ? full : 'HABILIDADES', title.x, title.y + 5, '#ffffff');
+    const { points } = this;
+    const call = this.supports.skill ? `${points} PONTO${points > 1 ? 'S' : ''} PARA USAR` : 'ESCOLHA A SUA PRIMEIRA';
+    this.text(points ? call : this.character.name, title.x, title.y + 5, points && Math.floor(t * 2) % 3 ? '#ffe14a' : '#ffffff');
     this.drawSkills(look);
     this.drawSockets(look);
     this.drawSheet(look);
@@ -282,9 +305,12 @@ export class SkillScreen extends PixelScreen {
   drawSkills(look) {
     this.layout.skills.forEach((box, i) => {
       const id = this.character.skills[i];
-      const on = id === this.supports.skill;
+      const on = id === this.viewing;
+      const level = this.supports.getLevel(id);
       this.panel(box, on ? { ...ON, line: '#ffe14a', a: '#5a3a14', b: '#4c300f' } : look, 4);
-      this.bitmap(SKILL_ICONS[id], box, on ? '#ffffff' : this.character.color);
+      this.bitmap(SKILL_ICONS[id], { ...box, w: box.w - 12 }, level ? (on ? '#ffffff' : this.character.color) : '#7c7468');
+      if (level) this.text(String(level), box.x + box.w - 10 - (level > 9 ? 6 : 0), box.y + Math.round(box.h / 2) - 3, id === this.supports.skill ? INK.number : '#a89a88');
+      else this.bitmap(LOCK, { x: box.x + box.w - 15, y: box.y, w: 10, h: box.h }, '#7c7468');
     });
   }
 
@@ -302,7 +328,7 @@ export class SkillScreen extends PixelScreen {
         else { this.rect(x - half, y + row, 1, 1, tone); this.rect(x + half, y + row, 1, 1, tone); }
       }
       const room = Math.floor((box.w - 24) / 6);
-      this.text((gem ? upper(gem.name) : 'ENCAIXE VAZIO').slice(0, room), box.x + 18, box.y + 6, tone);
+      this.text((gem ? upper(gem.name) : this.level ? 'ENCAIXE VAZIO' : 'TRANCADO').slice(0, room), box.x + 18, box.y + 6, tone);
     });
   }
 
@@ -333,7 +359,7 @@ export class SkillScreen extends PixelScreen {
     if (row.line) return this.rect(x, y - 2, right - x, 1, '#4a3a30');
     if (row.button) {
       const box = { x, y: y - 1, w: right - x, h: 16 };
-      this.panel(box, row.act === 'put' ? { ...ON, line: '#ffe14a', a: '#5a3a14', b: '#4c300f' } : OFF, 3);
+      this.panel(box, ['put', 'learn'].includes(row.act) ? { ...ON, line: '#ffe14a', a: '#5a3a14', b: '#4c300f' } : OFF, 3);
       return this.center(row.button, box, '#ffffff');
     }
     if (row.entry) {

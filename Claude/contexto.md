@@ -338,3 +338,4 @@ Testado em navegador com toque simulado (dano, morte, três reinícios, joystick
 - 0.27 [DECIDIDO, Carlos]: suportes só caem a partir da fase 5.
 - 0.28 [DECIDIDO, Carlos]: Lâmina em Brasa, Pena Gelada e Palavra Elétrica (15% de dano extra) viraram globais. Ele pensa nos mods como globais. Combatente em criação: 2 das 4 habilidades fechadas em `decisoes/02`, nada no jogo ainda.
 - 0.29: tela de habilidades na base (estandarte), com o cenário de guerra do Combatente; seleção de personagem com a classe e as 3 habilidades novas. As habilidades são ficha e demonstração: **na luta ainda vale o ataque básico**, usando os encaixes da habilidade selecionada. Próximo: pôr as 3 para funcionar na luta (Strike, conversão, alvos diferentes, Mana).
+- 0.30: escolha da habilidade inicial no nível 1, pontos de habilidade e níveis (`SupportSystem.learn/forget`). Estandarte brilha quando há ponto.
