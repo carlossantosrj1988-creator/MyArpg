@@ -139,7 +139,7 @@ Números de nível 1.
 | 7 | Concentrated Effect | Área | 25% mais dano em área, com área 30% menor. | **Passiva**, sem mudar número, na **mesma ramificação** da Increased Area of Effect (Carlos). Descrição: *25% mais dano em área. Área 30% menor* |
 | 8 | Congregation | Excepcional, Invocação | Você pode ter 30% mais criaturas. | **Descartada** |
 | 9 | Controlled Destruction | Magia, Crítico | 25% mais dano, com 80% menos chance de crítico. | **Passiva**, sem mudar número. Descrição: *Magias dão 25% mais dano. 80% menos chance de crítico* |
-| 10 | Coursing Current | Excepcional, Gelo, Raio | Resfriar também eletrifica, e eletrificar também resfria. Os dois 20% mais fortes. | |
+| 10 | Coursing Current | Excepcional, Gelo, Raio | Resfriar também eletrifica, e eletrificar também resfria. Os dois 20% mais fortes. | **Descartada** |
 | 11 | Cursed Ground | Área, Duração, Maldição | Ver a decisão ao lado. | **Descartada**: marcas e maldições fora por enquanto (Carlos) |
 | 12 | Efficacy | Duração | 15% mais dano com o tempo e 15% mais duração. | |
 | 13 | Eldritch Blasphemy | Excepcional, Maldição, Aura | Ver a decisão ao lado. | **Descartada**: marcas e maldições fora por enquanto (Carlos) |
