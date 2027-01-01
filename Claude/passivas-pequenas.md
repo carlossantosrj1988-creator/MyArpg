@@ -74,3 +74,4 @@ FOR + DES fechado.
 - **VULCÃO** [DECIDIDO]: 10% de dano de fogo aumentado em cada uma das 4.
 - **COROA** [DECIDIDO]: 10% de dano de ataque aumentado em cada uma das 2.
 - **MARTELO** [DECIDIDO]: vira **um caminho só**, com 10% de dano corpo a corpo aumentado em cada. [TESTE] fica o caminho curto: 3 pequenas (saem g159, g160 e g161).
+- **JAVALI** [DECIDIDO]: 4% de Vida máxima aumentada em cada uma das 4.
