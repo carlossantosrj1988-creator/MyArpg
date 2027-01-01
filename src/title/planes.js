@@ -1,6 +1,6 @@
 // Os planos da abertura, montados peça por peça em 3D. Nenhum modelo pronto.
 // Cada um devolve { scene, camera, palette, update(t) }. Unidades: 1 ≈ 1 metro.
-import { buildFace, FACE_COLORS } from './heroFace.js';
+import { buildFace, buildHood, FACE_COLORS } from './heroFace.js';
 import { getHold, buildProp } from './heroGrip.js';
 
 let T; // módulo three, carregado só na abertura
@@ -482,13 +482,11 @@ function wanderer() {
   }
   const hood = new T.Group();
   hood.position.set(0, 1.62, 0);
-  put(hood, ball(0.31, 1), 0xb01830, 0, 0.12, 0).scale.set(1, 1.1, 1);
-  put(hood, cone(0.22, 0.4, 6), 0xb01830, 0, 0.38, 0.1, 0.5);
-  // De frente só aparecem o escuro do capuz e os olhos
-  put(hood, box(0.34, 0.34, 0.12), glow(0x140a1c), 0, 0.09, -0.22); // a sombra do capuz, atrás do rosto
+  hood.add(...buildHood(T));
   const face = buildFace(T);
-  face.position.y = 0.29;
+  face.position.set(0, 0.29, -0.2);
   hood.add(face);
+  put(body, box(0.56, 0.14, 0.5), 0xb01830, 0, 1.42, -0.03); // o pano enrolado no pescoço
   body.add(hood);
   const cape = new T.PlaneGeometry(1.02, 1.3, 5, 6);
   const rest = cape.attributes.position.array.slice();
@@ -511,7 +509,7 @@ function wanderer() {
       position.needsUpdate = true;
       cape.computeVertexNormals();
       body.position.y = air ? 0 : Math.sin(t * 2) * 0.015;
-      hood.rotation.y = air ? 0 : Math.sin(t * 0.45) * 0.5;
+      hood.rotation.y = air ? 0 : Math.sin(t * 0.45) * 0.16;
       legs[0].rotation.x = air ? 0.7 : 0;
       legs[1].rotation.x = air ? -0.4 : 0;
       arms.forEach((arm, i) => { arm.rotation.z = (i ? 1 : -1) * (air ? 1.1 : 0.12 + Math.sin(t * 2) * 0.02); });

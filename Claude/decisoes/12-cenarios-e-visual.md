@@ -96,3 +96,4 @@ O Carlos está explicando por partes (2027-01-01). **Nada no jogo até ele dizer
   - **[TESTE]** Com dois espaços possíveis (anel, faca), compara com o espaço tocado.
 - **[DECIDIDO]** A arma de fogo é segurada apontada para a frente, pronta para atirar: essa pose é a base da animação de ataque. A pose da espada ficou aprovada. O personagem gira na tela de equipar arrastando o dedo (0.48).
 - **[DECIDIDO]** O personagem tem rosto dentro do capuz, condizente com a imagem da ascendência dele; não fica mais o preto com olhos acesos (0.49).
+- **[DECIDIDO]** Rosto do Combatente: fica no fundo do capuz e quase não aparece, tem uma cicatriz, e passa imponência. É um cara comum, mas que você olha e respeita (0.50).
