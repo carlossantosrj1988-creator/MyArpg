@@ -268,7 +268,7 @@ Números de nível 1.
 | 10 | Charged Mines | Crítico, Mina | Ver a decisão ao lado. | **Descartada**: armadilhas e minas só num futuro muito distante (Carlos) |
 | 11 | Charged Traps | Crítico, Armadilha | Ver a decisão ao lado. | **Descartada**: armadilhas e minas só num futuro muito distante (Carlos) |
 | 12 | Cluster Traps | Armadilha | Ver a decisão ao lado. | **Descartada**: armadilhas e minas só num futuro muito distante (Carlos) |
-| 13 | Companionship | Excepcional, Invocação | Com uma criatura só, ela leva 24% menos dano e recebe 15% do seu dano no seu lugar. | |
+| 13 | Companionship | Excepcional, Invocação | Com uma criatura só, ela leva 24% menos dano e recebe 15% do seu dano no seu lugar. | **Descartada** |
 | 14 | Cooldown Recovery | Excepcional | 30% de velocidade de recarga. | |
 | 15 | Deadly Ailments | nenhuma | 30% mais dano de sangramento, veneno e queimadura, com 80% menos dano no golpe. | **Futuro** (Carlos): rever com os efeitos dos elementos e o dano com o tempo |
 | 16 | Decay | Caos | O golpe deixa dano de caos por 10 s. | **Futuro** (Carlos): rever com os efeitos dos elementos e o dano com o tempo |
