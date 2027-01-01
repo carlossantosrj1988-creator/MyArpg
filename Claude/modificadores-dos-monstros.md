@@ -10,10 +10,10 @@ Pedido do Carlos (2027-01-01): passar pelos do **PoE 2**, que são menos, e depo
 
 | | # | Modificador | No PoE 2 |
 |---|---:|---|---|
-| [ ] | 1 | **Dano extra** de um tipo | 40% do dano como fogo, gelo, raio ou caos |
-| [ ] | 2 | **Veloz** | +30% de movimento, ataque e conjuração |
-| [ ] | 3 | **Certeiro** (crítico) | +300% de chance de crítico |
-| [ ] | 4 | **Resistente** (Vida) | +50% de Vida |
+| [x] | 1 | **Dano extra** de um tipo | 40% do dano como fogo, gelo, raio ou caos |
+| [x] | 2 | **Veloz** | +30% de movimento, ataque e conjuração |
+| [x] | 3 | **Certeiro** (crítico) | +300% de chance de crítico |
+| [x] | 4 | **Resistente** (Vida) | +50% de Vida |
 | [ ] | 5 | **Resistência** a um tipo | +50% a fogo, gelo, raio ou caos, e +10% no máximo nos elementais |
 | [ ] | 6 | **Blindado** | +100% de armadura |
 | [ ] | 7 | **Evasivo** | +100% de evasão |
@@ -74,4 +74,7 @@ Deixei de fora da lista: precisão, atordoar e contra maldição (o jogo não te
 ## Decisões
 
 - **Base do crítico** (antes dos modificadores): Comum 0,5%, Mágico 1%, Raro 2%, Único 3%. O tipo do monstro aumenta essa base em %, e os aumentos dos modificadores vêm depois. Ver `decisoes/04-monstros.md`.
-- **1 a 4:** esperando a resposta do Carlos (entram? números?).
+1. **Dano extra**: entra, **20%** do dano como outro tipo. Um modificador para cada tipo: fogo, gelo, raio, caos e físico.
+2. **Veloz**: entra, **+25%** de movimento, ataque e conjuração.
+3. **Certeiro**: entra, **+300%** de chance de crítico, sem bônus de crítico. (O Carlos mudou os outros três e não mexeu neste.)
+4. **Resistente**: entra, **+30%** de Vida.
