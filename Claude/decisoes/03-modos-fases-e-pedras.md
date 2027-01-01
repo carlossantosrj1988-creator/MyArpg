@@ -80,6 +80,7 @@
 - **[DECIDIDO]** Na oficina só aparecem as pedras que **estão com o personagem**; as do baú não.
 - **[TESTE]** Com 20 pedras, a que cair fica no chão. Cada pedra é uma peça e não empilha, porque cada uma vai ter os mods dela.
 - **[TESTE]** Combinar usa 3 pedras do mesmo tipo e do mesmo tier. T20 não sobe.
+- **[DECIDIDO]** Na oficina também dá para **craftar a pedra com as moedas**, como um item, além de combinar. Ainda não montado: o Carlos pediu para esperar.
 - **[PENDENTE]** Parte 2: mods das pedras e quais moedas servem nelas. Por enquanto toda pedra é Normal.
 
 ### Pedra de Fase
