@@ -21,6 +21,7 @@ export const getSpellDamage = (level) => [2 + level * 0.28, 4 + level * 0.52].ma
 export const MORE_PER_SKILL_LEVEL = 10;
 
 export const BASE_CRITICAL_MULTIPLIER = 2;
+export const LOW_LIFE = 0.5; // "pouca Vida", do personagem e dos monstros
 export const BLOCK_CAP = 50; // %
 
 // Arma com que todo personagem começa.

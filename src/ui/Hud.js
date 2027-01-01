@@ -287,8 +287,8 @@ export class Hud extends PixelPen {
 
   drawPotions() {
     for (const [type, tones, line] of [['life', TONES.life, '#ff3b55'], ['mana', TONES.mana, '#3f86ff']]) this.onButton(type, (box) => {
-      const { charges, cooldown, remaining, active } = this.game.potions.getState(type);
-      const refill = POTIONS.rechargeTime - POTIONS.duration;
+      const { charges, cooldown, total, remaining, active } = this.game.potions.getState(type);
+      const refill = total - POTIONS.duration;
       const fill = active ? remaining / POTIONS.duration : charges > 0 ? 1 : Math.max(0, 1 - cooldown / refill);
       const ready = charges > 0 && !active;
       this.panel(box, this.pressed === type ? DOWN : ready || active ? { line, side: line, a: '#12153a', b: '#0e102e' } : DIM, 4);
@@ -325,7 +325,7 @@ export class Hud extends PixelPen {
   }
 
   drawMove(t, box) {
-    const { unlocked, selected, option, cooldownRemaining, sprinting, stunned } = this.game.mobility.getState();
+    const { unlocked, selected, option, cooldown, cooldownRemaining, sprinting, stunned } = this.game.mobility.getState();
     const waiting = cooldownRemaining > 0;
     const ready = unlocked && !waiting && !stunned;
     const blink = unlocked && !selected && Math.floor(t * 3) % 2;
@@ -333,7 +333,7 @@ export class Hud extends PixelPen {
       : ready ? { line: blink ? '#ffffff' : '#ff3fd0', side: '#8a2474', a: '#24103a', b: '#1e0c32' } : DIM;
     this.panel(box, look, 5);
     if (waiting) { // enche de baixo para cima
-      const tall = Math.round((box.h - 2) * (1 - cooldownRemaining / option.cooldown));
+      const tall = Math.round((box.h - 2) * (1 - cooldownRemaining / cooldown));
       this.context.globalAlpha = 0.5;
       for (let row = 0; row < tall; row++) this.rect(box.x + 1 + Math.round(5 * (row + 1) / box.h), box.y + box.h - 2 - row, box.w - 7, 1, '#8a2474');
       this.context.globalAlpha = 1;

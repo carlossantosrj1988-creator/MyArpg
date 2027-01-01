@@ -71,3 +71,4 @@ Regra: uma etapa por vez. O Claude faz, o Carlos testa no celular, e só com o o
 - `../suportes-poe1.md`: suportes do PoE 1 por atributo, que o Carlos está vendo uma por uma para definir as **passivas** da árvore. A coluna "Virou" mostra onde parou.
 - `../passivas-e-suportes-escolhidas.md`: só o que ficou, com a descrição de cada uma. É a lista para a próxima etapa.
 - `../passivas-genericas-poe1.md`: passivas comuns da árvore do PoE 1, para os lugares que sobram.
+- `../mapa-passivas-medias.md`: qual passiva está em qual constelação.

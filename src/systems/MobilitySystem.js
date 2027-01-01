@@ -35,12 +35,13 @@ export class MobilitySystem {
   }
 
   getState() {
-    return { unlocked: this.isUnlocked(), selected: this.selected, option: this.option,
+    return { unlocked: this.isUnlocked(), selected: this.selected, option: this.option, cooldown: this.option && this.cooldown,
       cooldownRemaining: this.cooldownRemaining, sprinting: this.sprinting, stunned: this.isStunned };
   }
 
   canUse() { return !!this.option && this.cooldownRemaining <= 0 && !this.isStunned && !this.isRolling; }
-  startCooldown() { this.cooldownRemaining = this.option.cooldown; }
+  get cooldown() { return this.option.cooldown / (1 + (this.player.stats.sum?.('mobilityRecharge') ?? 0) / 100); }
+  startCooldown() { this.cooldownRemaining = this.cooldown; }
 
   // direction: { x, y } do joystick; parado, usa o lado para onde o jogador olha
   use(direction) {

@@ -38,6 +38,11 @@ export class PlayerStats {
     return this.modifiers.reduce((total, m) => m.stat === stat && m.kind === kind ? total + m.value : total, 0);
   }
 
+  // Multiplicadores de "% mais" e "% menos": cada um multiplica por conta própria, e não somam entre si.
+  product(...stats) {
+    return this.modifiers.reduce((total, m) => stats.includes(m.stat) ? total * Math.max(0, 1 + m.value / 100) : total, 1);
+  }
+
   // FOR, DES e INT se uma fonte tivesse outros modificadores, sem mexer em nada.
   previewAttributes(source, modifiers) {
     const all = [...this.modifiers.filter((m) => m.source !== source), ...modifiers];

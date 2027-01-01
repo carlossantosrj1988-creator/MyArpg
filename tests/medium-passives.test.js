@@ -1,0 +1,68 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+
+globalThis.Phaser = { Events: { EventEmitter: class { emit() {} on() {} } }, Math: { Clamp: (v, a, b) => Math.min(Math.max(v, a), b) } };
+const { MEDIUMS } = await import('../src/config/mediumPassives.js');
+const { buildConstellations } = await import('../src/config/constellations.js');
+const { TREE_LAYOUT } = await import('../src/config/passiveTreeLayout.js');
+const { PlayerStats } = await import('../src/entities/PlayerStats.js');
+const { AttackSystem } = await import('../src/systems/AttackSystem.js');
+const { PassiveTree } = await import('../src/systems/PassiveTree.js');
+
+const byName = (name) => [...MEDIUMS.values()].find((medium) => medium.name === name);
+const mods = (name) => byName(name).lines.flatMap(([, modifiers]) => modifiers ?? []);
+const setup = (...names) => {
+  const stats = new PlayerStats();
+  stats.setModifiers('passive-tree', names.flatMap(mods));
+  return { stats, attack: () => new AttackSystem({ stats, equipment: { slots: {}, isActive: () => false } }).getAttacks()[0] };
+};
+
+test('toda estrela média tem uma passiva, sem nome repetido', () => {
+  const ids = TREE_LAYOUT.nos.filter(({ tipo }) => tipo === 'maior').map(({ id }) => id);
+  assert.equal(ids.length, 74);
+  assert.deepEqual(ids.filter((id) => !MEDIUMS.get(id)?.lines.length), []);
+  assert.equal(MEDIUMS.size, 74);
+  assert.equal(new Set([...MEDIUMS.values()].map(({ name }) => name)).size, 74);
+});
+
+test('três ramos de Vida em toda região', () => {
+  const count = {};
+  for (const { color, ids, zones } of buildConstellations()) {
+    if (zones) continue;
+    count[color] ??= 0;
+    for (const id of ids) if (MEDIUMS.get(id)?.lines.some(([, m]) => m?.some(({ stat }) => stat === 'life'))) count[color]++;
+  }
+  assert.deepEqual(Object.values(count), [3, 3, 3, 3, 3, 3]);
+});
+
+test('a árvore entrega os modificadores da média acesa', () => {
+  const tree = new PassiveTree();
+  const id = [...MEDIUMS].find(([, { name }]) => name === 'MURALHA')[0];
+  tree.activatePath(id, 0, 200);
+  assert.ok(tree.getModifiers().some(({ stat, kind, value }) => stat === 'defense' && kind === 'increased' && value === 30));
+});
+
+test('% mais multiplica, extra conta sobre o dano original e Bruto corta o elemental', () => {
+  const round = (range) => range.map((value) => Math.round(value * 1e4) / 1e4);
+  assert.deepEqual(round(setup().attack().damage.physical), [1, 2]);
+  const heavy = setup('MÃO PESADA', 'BRUTO');
+  assert.deepEqual(round(heavy.attack().damage.physical), [1.56, 3.12]);
+  assert.equal(Math.round(heavy.attack().rate * 1000), 1080);
+  assert.deepEqual(round(setup('LÂMINA EM BRASA').attack().damage.fire), [0.15, 0.3]);
+  assert.equal(setup('LÂMINA EM BRASA', 'BRUTO').attack().damage.fire, undefined);
+  assert.deepEqual(round(setup('EFEITO BORBOLETA').attack().damage.physical), [0.5, 2.6]);
+  assert.equal(setup('GOLPE CERTEIRO').attack().criticalMultiplier, 3);
+  assert.equal(setup('OLHO VIVO').attack().criticalChance, 2);
+  assert.ok(Math.abs(setup('OLHO VIVO', 'MAGIA CALCULADA').attack().criticalChance - 0.4) < 1e-9);
+});
+
+test('Vida cheia, pouca Vida, resistências e evasão secundária', () => {
+  const king = setup('REI INTOCADO', 'FÚRIA FERIDA');
+  assert.ok(Math.abs(king.attack().damage.physical[1] - 2.4) < 1e-9);
+  king.stats.life.set(king.stats.life.maxHp / 2);
+  assert.ok(Math.abs(king.attack().damage.physical[1] - 2 - king.stats.life.maxHp * 0.02) < 1e-9);
+  const wolf = setup('ALCATEIA', 'PELE DE DIAMANTE', 'MURALHA');
+  assert.equal(wolf.stats.values.totalEvasionMelee, 10);
+  assert.equal(wolf.stats.values.totalEvasionArea, 0);
+  assert.deepEqual([wolf.stats.values.effectiveResistFire, wolf.stats.values.maxResistFire], [15, 61]);
+});

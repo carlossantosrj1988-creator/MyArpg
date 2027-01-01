@@ -1,5 +1,6 @@
 import { Projectile } from '../entities/Projectile.js';
 import { AnimationHitboxSystem } from './AnimationHitboxSystem.js';
+import { LOW_LIFE } from '../config/attack.js';
 import { rollHit } from './AttackSystem.js';
 export class CombatSystem {
   // onHit: chamado uma vez por monstro acertado
@@ -22,11 +23,16 @@ export class CombatSystem {
   }
   damage(enemy, attack) {
     if (enemy.invulnerable > 0) { this.effects?.immune(enemy); return; }
-    const { amount, critical } = rollHit(attack);
+    const { amount: rolled, critical } = rollHit(attack);
+    const amount = attack.moreAgainstLowLife && enemy.hp <= enemy.type.hp * LOW_LIFE ? Math.round(rolled * (1 + attack.moreAgainstLowLife / 100)) : rolled;
     this.enemySystem.focusOn(enemy);
     if (critical) this.effects?.critical(enemy, amount);
     this.onHit?.(enemy);
-    if (enemy.takeDamage(amount)) this.enemySystem.kill(enemy);
+    const dead = enemy.takeDamage(amount);
+    // Passiva Ceifar. No Uber, conta sobre a última camada de Vida
+    const last = enemy.type.hp / (enemy.type.boss?.layers ?? 1);
+    const culled = !dead && attack.cull && enemy.hp < last * attack.cull / 100 && enemy.takeDamage(enemy.hp + enemy.shield);
+    if (dead || culled) this.enemySystem.kill(enemy);
   }
   hit(projectile, enemy) {
     if (!projectile.active || !enemy.active) return;

@@ -18,7 +18,7 @@ export class PotionSystem {
     const potion = this.potions[type];
     if (!potion || potion.charges <= 0 || potion.remaining > 0) return false;
     potion.charges--;
-    potion.cooldown = POTIONS.rechargeTime;
+    potion.cooldown = potion.total = POTIONS.rechargeTime / (1 + this.stats.sum('potionRecharge') / 100);
     potion.remaining = POTIONS.duration;
     potion.recoveryPerSecond = (POTIONS.baseRecoveryPerSecond +
       Math.floor(this.stats.level / 10) * POTIONS.recoveryPerTenLevels) * (1 + this.stats.sum('potionEffect') / 100);
@@ -42,6 +42,6 @@ export class PotionSystem {
 
   getState(type) {
     const potion = this.potions[type];
-    return { charges: potion.charges, cooldown: potion.cooldown, remaining: potion.remaining, active: potion.remaining > 0 };
+    return { charges: potion.charges, cooldown: potion.cooldown, total: potion.total ?? POTIONS.rechargeTime, remaining: potion.remaining, active: potion.remaining > 0 };
   }
 }

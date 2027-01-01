@@ -1,5 +1,5 @@
 import {
-  WEAPON_DELIVERY, UNARMED, DELIVERY, TEST_SPELL, getSpellDamage, MORE_PER_SKILL_LEVEL, BASE_CRITICAL_MULTIPLIER
+  WEAPON_DELIVERY, UNARMED, DELIVERY, TEST_SPELL, getSpellDamage, MORE_PER_SKILL_LEVEL, BASE_CRITICAL_MULTIPLIER, LOW_LIFE
 } from '../config/attack.js';
 import { getItemBase } from '../items/generateItem.js';
 import { getLocalStats } from '../items/itemStats.js';
@@ -48,6 +48,9 @@ export class AttackSystem {
     const shared = sum('globalDamage') + (spell ? sum('spellDamage') : 0) +
       (mode === 'melee' ? sum('meleeDamage') : sum('projectileDamage'));
     const levels = spell ? sum('spellSkillLevel') : sum(mode === 'melee' ? 'meleeSkillLevel' : 'projectileSkillLevel');
+    const { hp, maxHp } = this.stats.life;
+    const blood = !spell && hp <= maxHp * LOW_LIFE ? maxHp * sum('lowLifePhysical') / 100 : 0; // passiva Fúria Ferida
+    const fullLife = !spell && hp >= maxHp ? this.stats.product('moreOnFullLife') : 1;
     const damage = {};
     const steps = { base: 0, flat: 0 }; // média, para o painel mostrar a conta
     for (const type of TYPES) {
@@ -55,9 +58,11 @@ export class AttackSystem {
         (!spell && ELEMENTS.includes(type) ? sum('attackElementalDamage') : 0);
       // O nível de um tipo de magia vale para a magia daquele tipo; a de teste é de fogo.
       const level = levels + (spell ? sum('fireSpellLevel') : 0);
+      const more = this.getMore(type, mode, spell) * fullLife;
       const range = ['Min', 'Max'].map((end, i) =>
-        ((own[type]?.[i] ?? 0) + sum(`${spell ? 'spell' : 'attack'}${cap(type)}Damage${end}`)) *
-        percent(increased) * percent(level * MORE_PER_SKILL_LEVEL));
+        ((own[type]?.[i] ?? 0) + sum(`${spell ? 'spell' : 'attack'}${cap(type)}Damage${end}`) + (type === 'physical' ? blood : 0)) *
+        percent(increased) * percent(level * MORE_PER_SKILL_LEVEL) * more * (spell ? 1 : this.stats.product(i ? 'moreAttackMaximum' : 'moreAttackMinimum')));
+      if (range[0] > range[1]) range[0] = range[1];
       if (range[1] > 0) damage[type] = range;
       for (const [i, end] of ['Min', 'Max'].entries()) {
         steps.base += (own[type]?.[i] ?? 0) / 2;
@@ -65,18 +70,22 @@ export class AttackSystem {
       }
     }
 
+    this.addExtras(damage, mode, spell);
+
     const criticalIncrease = sum('criticalChance') + (spell ? sum('spellCriticalChance') : 0);
     const criticalBase = spell ? TEST_SPELL.criticalChance : local?.criticalChance ?? UNARMED.criticalChance;
     const rate = spell ? TEST_SPELL.castsPerSecond * percent(sum('castSpeed'))
-      : (local?.attacksPerSecond ?? UNARMED.attacksPerSecond) * percent(sum('attackSpeed'));
+      : (local?.attacksPerSecond ?? UNARMED.attacksPerSecond) * percent(sum('attackSpeed')) * this.stats.product('moreAttackSpeed');
     const attack = {
       item, spell, mode, damage, rate, interval: 1000 / rate,
-      criticalChance: Math.min(100, criticalBase * percent(criticalIncrease)),
-      criticalMultiplier: spell ? BASE_CRITICAL_MULTIPLIER + sum('spellCriticalBonus')
-        : local?.criticalMultiplier ?? BASE_CRITICAL_MULTIPLIER,
+      criticalChance: Math.min(100, criticalBase * percent(criticalIncrease) * this.stats.product('moreCriticalChance')),
+      criticalMultiplier: sum('criticalBonus') + (spell ? BASE_CRITICAL_MULTIPLIER + sum('spellCriticalBonus')
+        : local?.criticalMultiplier ?? BASE_CRITICAL_MULTIPLIER),
       doubleChance: spell ? sum('spellDoubleDamageChance') : 0,
       projectiles: mode === 'melee' ? 1 : 1 + sum('additionalProjectiles'),
       pierce: sum('pierce'),
+      cull: sum('cull'),
+      moreAgainstLowLife: mode === 'melee' ? sum('moreAgainstLowLife') : 0,
       ...DELIVERY[mode]
     };
     if (attack.speed) attack.speed *= percent(sum('projectileSpeed'));
@@ -88,6 +97,28 @@ export class AttackSystem {
     attack.steps = steps;
     attack.average = hit * steps.critical * steps.double;
     return attack;
+  }
+
+  // "% mais" das passivas médias, por tipo de dano e por jeito de bater. Magia de teste voa: também é projétil
+  getMore(type, mode, spell) {
+    const physical = type === 'physical';
+    return this.stats.product(...[
+      physical && 'morePhysical', physical && !spell && 'moreAttackPhysical',
+      physical && mode === 'melee' && 'moreMeleePhysical', physical && mode === 'projectile' && 'moreProjectilePhysical',
+      ELEMENTS.includes(type) && 'moreElemental', type === 'chaos' && 'moreChaos', spell && 'moreSpell', mode !== 'melee' && 'moreProjectile'
+    ].filter(Boolean));
+  }
+
+  // "Ganha X% do dano como extra" conta sobre o dano original: o extra de uma passiva não alimenta a outra.
+  // Por último, o que o personagem não pode causar some, inclusive o extra
+  addExtras(damage, mode, spell) {
+    const total = [0, 1].map((i) => Object.values(damage).reduce((all, range) => all + range[i], 0));
+    for (const [stat, type, on] of [['meleeExtraFire', 'fire', mode === 'melee'], ['projectileExtraCold', 'cold', mode !== 'melee'], ['spellExtraLightning', 'lightning', spell]]) {
+      const part = on ? this.stats.sum(stat) / 100 : 0;
+      if (part) damage[type] = (damage[type] ?? [0, 0]).map((value, i) => value + total[i] * part);
+    }
+    if (this.stats.sum('noElemental')) for (const type of ELEMENTS) delete damage[type];
+    if (this.stats.sum('noChaos')) delete damage.chaos;
   }
 
   // Dano por segundo num alvo só, alternando as mãos.
