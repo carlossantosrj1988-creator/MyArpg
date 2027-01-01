@@ -40,7 +40,15 @@ export function rollStone(stone, rarity, random = Math.random) {
 const fill = (text, values) => text.replace('{a}', String(values[0]).replace('.', ',')).replace('{b}', String(values[1]).replace('.', ','));
 export const describeStoneMod = ({ id, values }) => fill(MOD_BY_ID.get(id).text, values);
 export const shortStoneMod = ({ id, values }) => fill(MOD_BY_ID.get(id).short, values);
-export const isStoneMod = ({ id }) => MOD_BY_ID.has(id);
+
+// Pedras guardadas antes da 0.55: o +1 nos normais virou o dos mágicos, e o dos raros ganhou valor
+export function updateStoneMods(stone) {
+  stone.affixes = stone.affixes.map((mod) => {
+    if (mod.id === 'modifierCommon') return { ...mod, id: 'modifierMagic' };
+    return mod.id === 'modifierRare' && !mod.values.length ? { ...mod, values: [2] } : mod;
+  }).filter(({ id }) => MOD_BY_ID.has(id));
+  return stone;
+}
 
 // Raridade e quantidade que a pedra paga, com o que o Vírus mexeu
 export function getStonePay(stone) {

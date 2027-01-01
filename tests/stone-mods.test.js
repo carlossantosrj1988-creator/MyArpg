@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { STONE_MODS, STONE_VIRUS_WEIGHTS } from '../src/config/stoneMods.js';
-import { rollStone, describeStoneMod, shortStoneMod, getStonePay } from '../src/items/stoneMods.js';
+import { rollStone, describeStoneMod, shortStoneMod, getStonePay, updateStoneMods } from '../src/items/stoneMods.js';
 import { canCraft, craft } from '../src/items/crafting.js';
 import { makeStone } from '../src/systems/PhaseStoneSystem.js';
 import { textWidth } from '../src/title/pixelFont.js';
@@ -68,4 +68,10 @@ test('Vírus: trava a pedra, chega à T21, passa do limite e mexe no que ela pag
   const low = make(1);
   for (let i = 0; i < 50; i++) { const one = make(1); craft(one, 'virus'); assert.ok(one.tier >= 1); }
   assert.equal(low.tier, 1);
+});
+
+test('pedra guardada com o +1 dos normais vira a dos mágicos', () => {
+  const old = { kind: 'stone', id: 'phase', tier: 20, rarity: 'rare', affixes: [{ id: 'modifierCommon', kind: 'suffix', tier: 2, values: [] }, { id: 'modifierRare', kind: 'suffix', tier: 1, values: [] }] };
+  updateStoneMods(old);
+  assert.deepEqual(old.affixes.map(describeStoneMod), ['Monstros mágicos têm +1 de modificador', 'Monstros raros têm +2 de modificador']);
 });

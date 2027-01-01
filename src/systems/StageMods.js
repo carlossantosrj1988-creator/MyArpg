@@ -8,7 +8,6 @@ const EXTRAS = { physical: 'extraPhysical', fire: 'extraFire', cold: 'extraCold'
 const more = (value) => 1 + value / 100;
 const BREAK_TIME = 4000;  // sem golpe físico, a Defesa volta inteira
 const MAIM = { time: 3000, slow: 20 };
-const COMMON_CHANCE = 2;  // teste: o normal com modificador solta com o dobro da chance
 
 export class StageMods {
   constructor(stone = null) {
@@ -30,7 +29,7 @@ export class StageMods {
     const extras = Object.fromEntries(Object.entries(EXTRAS).filter(([, id]) => this.has(id)).map(([kind, id]) => [kind, damage * this.get(id) / 100]));
     const elemental = this.get('resistElemental');
     const other = this.get('resistPhysicalChaos');
-    const modifiers = type.modifiers + (type.category === 'common' && this.has('modifierCommon') ? 1 : 0) + (type.category === 'rare' && this.has('modifierRare') ? 1 : 0);
+    const modifiers = type.modifiers + (type.category === 'magic' && this.has('modifierMagic') ? 1 : 0) + (type.category === 'rare' ? this.get('modifierRare') : 0);
     return {
       ...type, hp, damage: Math.round(damage), modifiers,
       hit: { ...extras, physical: damage + (extras.physical ?? 0) },
@@ -59,8 +58,8 @@ export class StageMods {
   }
 
   // Somado ao que o personagem já tem
-  getDropBonus(type) {
-    return { rarityPercent: this.pay.rarity, quantityPercent: this.pay.quantity, chance: type.category === 'common' && type.modifiers ? COMMON_CHANCE : 1 };
+  getDropBonus() {
+    return { rarityPercent: this.pay.rarity, quantityPercent: this.pay.quantity };
   }
 }
 

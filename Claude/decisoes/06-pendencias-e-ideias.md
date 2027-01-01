@@ -19,7 +19,6 @@ Não inventar resposta para nada desta lista. Perguntar ao Carlos, uma coisa por
 | Usa as 4 habilidades juntas ou escolhe? | 6 |
 | Como o personagem adquire as características | 6 |
 | Ordem dos processos dos suportes | 6 |
-| Mod da pedra de +1 modificador: monstro normal ou mágico? | 7 |
 | Divisão dos tiers de baixo nas fases de T2 e T3 | 7 |
 | Nível em que as moedas novas começam a cair | 7 |
 | Abrir fase num modo abre nos outros? | 9 |

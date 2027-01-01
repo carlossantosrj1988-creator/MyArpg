@@ -4,7 +4,7 @@ O Carlos pediu (2027-01-01): pegar **todos os mods de Waystone do PoE 2** e deci
 
 - Situação: `[ ]` falta decidir, `[x]` entra, `[-]` não entra. A decisão vai escrita no fim da linha.
 - No PoE 2 todo mod também dá de 10% a 25% a mais de Waystones, além da recompensa da tabela.
-- **Já decidido antes, e diferente do PoE:** não existe "tamanho de grupo" em porcentagem. O nosso põe um **número fixo** de monstros num grupo que já existe. E há o mod de **+1 modificador** nos monstros, um para os normais e outro para os raros.
+- **Já decidido antes, e diferente do PoE:** não existe "tamanho de grupo" em porcentagem. O nosso põe um **número fixo** de monstros num grupo que já existe. E há o mod de **+1 modificador** nos monstros, um para os mágicos e outro para os raros.
 - **[DECIDIDO]** No nosso jogo a recompensa dos mods é **quantidade e raridade** (regras em `decisoes/05-drops-itens-e-moedas.md`), e não as do PoE 2. Aparecem no implícito da pedra e somam as de todos os mods.
 - **[DECIDIDO]** **Prefixo paga raridade, sufixo paga quantidade.** O valor é **2% por tier do mod**, igual para as duas (substitui os 10% e 20% falados antes). São **5 tiers**, como nos itens: T5 = 2%, T4 = 4%, T3 = 6%, T2 = 8%, T1 = 10%.
 - **[TESTE]** O tier do mod segue a regra de nível dos itens (1, 11, 31, 51, 71), com o nível de queda da pedra: T5 em qualquer pedra, T4 da T3 em diante, T3 da T8, T2 da T13 e T1 da T18.
@@ -92,7 +92,7 @@ Onze são da mecânica Abismo, que não temos. Dos outros, ideias que servem sem
 - **Ligados (22).** Prefixos: Vida, Dano, Fogo, Gelo, Raio, Caos e Físico extra, Penetração, Projéteis, Quebra de armadura, Evasivos. Sufixos: Crítico, Velocidade, Área, Resistência elemental, Blindados, Escudo de Vida, Proteção contra crítico, Resistência máxima, Poções, Recuperação, Recarga.
 - **Guardados (11):** Veneno, Sangramento, Firmeza, Efeitos elementais, Contra maldição, três maldições, três chãos.
 - **Fora (2):** Precisão, Atordoar.
-- **Faltam, já decididos antes:** mais monstros num grupo (número fixo) e +1 modificador (um para os normais, outro para os raros): tipo e valores **[PENDENTE]**.
+- **Faltam, já decididos antes:** mais monstros num grupo (número fixo) e +1 modificador (um para os mágicos, outro para os raros): tipo e valores **[PENDENTE]**.
 
 ## Ideias do PoE 1
 
@@ -144,7 +144,7 @@ Fontes: exiledbench.com/map-regex e poewiki. Números de lá; os nossos tiers se
 - **[DECIDIDO]** Não há mod de "bando maior": o tamanho dos grupos já muda com a própria pedra.
 - **[DECIDIDO]** Três sufixos novos, **um para cada tipo de Evasão** (corpo a corpo, projétil e área). Nos monstros: T5 10 a 13%, T4 14 a 17%, T3 18 a 21%, T2 22 a 25%, T1 26 a 30%. Aceito pelo Carlos.
 - **[DECIDIDO]** **Evasivos** (mod 20) é o combinado das três evasões. Só existe do T3 em diante: T3 12 a 14%, T2 15 a 17%, T1 18 a 20%.
-- **[DECIDIDO]** O **+1 modificador** continua como mod (sufixo): nos normais T2, nos raros T1. **[TESTE]** No normal ele aumenta a chance de cair item, sem garantir.
+- **[DECIDIDO]** (2027-01-01, substitui o de antes) Mods de modificador a mais (sufixo): **mágicos +1** (T2) e **raros +1 a 2** (+1 no T2, +2 no T1). O "+1 nos monstros normais" saiu: comum não tem modificador, e o Carlos não tinha visto esse mod. Trocado na 0.55.
 
 ## Vírus na pedra
 
@@ -163,5 +163,5 @@ Fontes: exiledbench.com/map-regex e poewiki. Números de lá; os nossos tiers se
 - Valendo: 32 dos 36. O chefe em dobro e o furioso valem pelos botões de teste da arena, porque a fase ainda não tem chefe próprio.
 - Sem efeito por falta de monstro que use: Projéteis, Ricochete, Área maior e Imparáveis.
 - **[TESTE]** Todo monstro tem 1% de crítico x2, até o Carlos dar a base de cada um. Sem isso o mod de Crítico não faria nada.
-- **[TESTE]** +1 modificador no normal: dobra a chance de soltar item e conta mais XP. No raro: +1 item no mínimo e no máximo.
+- Modificador a mais no mágico e no raro: +1 item no mínimo e no máximo, e mais XP, por modificador.
 

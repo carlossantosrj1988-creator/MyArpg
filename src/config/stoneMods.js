@@ -55,8 +55,8 @@ export const STONE_MODS = Object.freeze([
   suf('dodgeMelee', 'EVASÃO PERTO {a}%', 'Monstros escapam de {a}% dos golpes corpo a corpo', DODGE),
   suf('dodgeProjectile', 'EVASÃO TIRO {a}%', 'Monstros escapam de {a}% dos projéteis', DODGE),
   suf('dodgeArea', 'EVASÃO ÁREA {a}%', 'Monstros escapam de {a}% dos golpes em área', DODGE),
-  suf('modifierCommon', '+1 MOD. NOS NORMAIS', 'Monstros normais têm 1 modificador a mais', only(2)),
-  suf('modifierRare', '+1 MOD. NOS RAROS', 'Monstros raros têm 1 modificador a mais', only(1))
+  suf('modifierMagic', '+1 MOD. NOS MÁGICOS', 'Monstros mágicos têm +1 de modificador', only(2)),
+  suf('modifierRare', '+{a} MOD. NOS RAROS', 'Monstros raros têm +{a} de modificador', [_, _, _, ...same(1, 2)])
 ]);
 
 // Vírus na pedra, do mais comum ao mais raro. Pesos de teste, aceitos pelo Carlos

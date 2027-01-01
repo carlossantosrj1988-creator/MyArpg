@@ -1,5 +1,5 @@
 import { PHASE_STONE_MAX_TIER, STONE_TOP_TIER, STONE_TYPES, getPhaseStoneCombinedTier } from '../config/phaseStones.js';
-import { isStoneMod } from '../items/stoneMods.js';
+import { updateStoneMods } from '../items/stoneMods.js';
 
 export const STONES_CARRIED = 20;    // no personagem
 export const STONES_PER_TIER = 20;   // no baú, em cada tier, os 4 tipos juntos
@@ -64,7 +64,7 @@ export class PhaseStoneSystem {
 
   // currency: as pedras de antes da 0.51, que empilhavam na bolsa. Ninguém perde nada, mesmo passando de 20
   load(stones, currency = null) {
-    this.items = (stones ?? []).filter(known).map((stone) => Object.assign(stone, { affixes: stone.affixes.filter(isStoneMod) }));
+    this.items = (stones ?? []).filter(known).map(updateStoneMods);
     for (const [key, amount] of [...currency ?? []]) {
       const [kind, id, tier] = key.split(':');
       if (kind !== 'stone') continue;
@@ -78,7 +78,7 @@ export class PhaseStoneSystem {
 
 // O baú de pedras: um compartimento por tier. items é a própria lista guardada no save
 export class StoneStash {
-  constructor({ items, bag }) { this.items = items; this.bag = bag; }
+  constructor({ items, bag }) { this.items = items; this.bag = bag; items.forEach(updateStoneMods); }
 
   has(stone) { return this.items.includes(stone); }
   getTier(tier) { return this.items.filter((stone) => stone.tier === tier).sort(byTier); }

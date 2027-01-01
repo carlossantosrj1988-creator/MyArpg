@@ -226,10 +226,10 @@ export class GameScene extends Phaser.Scene {
 
   onEnemyKilled(enemy) {
     const { x, y, type } = enemy;
-    const bonus = this.stageMods.getDropBonus(type);
+    const bonus = this.stageMods.getDropBonus();
     this.ground.spawn(x, y, this.dropGenerator.generate({
       level: type.level, category: type.category, modifiers: type.modifiers, quantityPercent: bonus.quantityPercent,
-      rarityPercent: this.player.stats.sum('itemRarity') + bonus.rarityPercent, chanceMultiplier: this.dropMultiplier * bonus.chance
+      rarityPercent: this.player.stats.sum('itemRarity') + bonus.rarityPercent, chanceMultiplier: this.dropMultiplier
     }));
     if (this.slot) this.slot.kills++;
     this.gainExperience(enemy);

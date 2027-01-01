@@ -99,7 +99,6 @@
 - **[DECIDIDO]** Chance: 70% do tier atual e 30% dos de baixo. Dentro dos 30%, da mais fraca para a mais forte: 50%, 30% e 20%. No T4: T1 15%, T2 9%, T3 6%, T4 70%.
 - **[DECIDIDO]** A promoção por raridade nunca passa do tier da fase.
 - **[DECIDIDO]** Mod que põe mais monstros em **um grupo que já existe**, em número fixo. Não existe "pack size" no jogo.
-- **[DECIDIDO]** Mod que dá +1 modificador aos monstros normais, e outro aos raros. Risco e recompensa.
-- **[PENDENTE]** Confirmar se é "normal" mesmo: todo comum passaria a soltar pelo menos 1 item, uns 150 no mapa.
+- **[DECIDIDO]** (2027-01-01) Mod que dá **+1 modificador aos mágicos**, e outro que dá **+1 a 2 aos raros**. Risco e recompensa. O dos monstros normais saiu: comum não tem modificador.
 - **[TESTE]** Divisão dos 30% com menos de 3 tiers abaixo: T2 = 30% T1 e 70% T2; T3 = 19% T1, 11% T2 e 70% T3.
 - **[PENDENTE]** Lista de afixos das pedras, com pesos e valores.

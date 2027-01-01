@@ -79,10 +79,10 @@ test('proteção contra crítico tira do multiplicador, e nunca passa de x1', ()
 });
 
 test('chefe furioso só mexe no chefe; +1 modificador em quem diz', () => {
-  const stage = mods(['furiousBoss', 20, 30], ['modifierCommon'], ['modifierRare']);
+  const stage = mods(['furiousBoss', 20, 30], ['modifierMagic'], ['modifierRare', 2]);
   assert.equal(stage.applyToMonster(monster('unique')).damage, 60);
   assert.equal(stage.applyToMonster(monster('rare')).damage, 50);
-  assert.deepEqual(['common', 'magic', 'rare', 'unique'].map((rank) => stage.applyToMonster(monster(rank)).modifiers), [1, 1, 3, 0]);
+  assert.deepEqual(['common', 'magic', 'rare', 'unique'].map((rank) => stage.applyToMonster(monster(rank)).modifiers), [0, 2, 4, 0]);
 });
 
 test('mods no personagem: teto de resistência, bloqueio, área, poção, movimento e cura', () => {
@@ -140,8 +140,8 @@ test('evasão por tipo de golpe: perto, tiro e área', () => {
 });
 
 test('quantidade e raridade da pedra chegam ao que cai', () => {
-  const stage = mods(['life', 30], ['speed', 15], ['area', 50], ['modifierCommon']);
-  assert.deepEqual(stage.getDropBonus({ category: 'common', modifiers: 1 }), { rarityPercent: 10, quantityPercent: 30, chance: 2 });
+  const stage = mods(['life', 30], ['speed', 15], ['area', 50], ['modifierMagic']);
+  assert.deepEqual(stage.getDropBonus(), { rarityPercent: 10, quantityPercent: 30 });
   const generator = new DropGenerator({});
   const mean = (options) => { let total = 0; for (let i = 0; i < 20000; i++) total += generator.generate({ level: 80, category: 'rare', ...options }).length; return total / 20000; };
   const [base, paid, harder] = [mean({}), mean({ quantityPercent: 50 }), mean({ modifiers: 3 })];
