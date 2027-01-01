@@ -128,7 +128,7 @@ Deixei de fora o que já temos com outro nome, as maldições, atordoar, os esta
 - **29. Intangível**: entra. Só leva dano de quem está a 3 m.
 - **30. Suga Mana**: entra. Um anel drena a Mana e trava a volta dela; colado nele é seguro.
 - **31. Suga poções**: entra. Perto dele, a poção **não recarrega**.
-- **32. Ceifador**: entra. Perto dele, o jogador não se cura acima de **50%**. **[TESTE]** (Claude) Nunca junto com o Intangível no mesmo raro.
+- **32. Ceifador**: entra. Perto dele, o jogador não se cura acima de **50%**.
 - **33. Bolha do tempo**: entra. **20%** mais lento e recargas **40%** mais lentas dentro dela.
 - **34. Aura de lentidão**: entra, **20%** menos movimento.
 - **35. Sombra**: **fora**.
@@ -173,7 +173,7 @@ Deixei de fora o que já temos com outro nome, as maldições, atordoar, os esta
 
 ## Combinações perigosas
 
-**[TESTE]** Sugestão do Claude: nunca sortear estes pares no mesmo raro. Esperando o Carlos.
+**[DECIDIDO]** (2027-01-01) **Nenhum par é proibido.** O Carlos: é assim mesmo no PoE, às vezes o raro é pior que o chefe. Os pares abaixo ficam só como aviso para os testes:
 
 - **Vampiro + Regenera**: no nível 100, cura uns 126 por segundo acertando 1 golpe por segundo.
 - **Necromante + Covarde**: metade do dano vai para um bando que sempre volta.
