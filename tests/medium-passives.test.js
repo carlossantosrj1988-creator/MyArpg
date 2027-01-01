@@ -66,3 +66,12 @@ test('Vida cheia, pouca Vida, resistências e evasão secundária', () => {
   assert.equal(wolf.stats.values.totalEvasionArea, 0);
   assert.deepEqual([wolf.stats.values.effectiveResistFire, wolf.stats.values.maxResistFire], [15, 61]);
 });
+
+test('dano em média é sempre % mais, e vale também para o extra do elemento', () => {
+  for (const { lines } of MEDIUMS.values()) for (const [, modifiers] of lines) for (const { stat } of modifiers ?? []) assert.doesNotMatch(stat, /Damage$|DamagePercent$/);
+  const fire = (...names) => setup(...names).attack().damage.fire[1];
+  const near = (a, b) => assert.ok(Math.abs(a - b) < 1e-9, `${a} ${b}`);
+  near(fire('LÂMINA EM BRASA'), 0.3);
+  near(fire('LÂMINA EM BRASA', 'CORAÇÃO DE FOGO'), 0.39);
+  near(fire('LÂMINA EM BRASA', 'CORAÇÃO DE FOGO', 'CORAÇÃO DO TITÃ'), 0.468);
+});

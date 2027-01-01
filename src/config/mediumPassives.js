@@ -3,6 +3,7 @@ import { TREE_LAYOUT } from './passiveTreeLayout.js';
 
 // Passivas médias: uma por estrela média, pela figura da constelação. Distribuição 1 do Claude, no molde da árvore do PoE 1:
 // Vida em toda região (3 ramos), cada lado com a sua defesa, e o dano perto do atributo dele. Nomes provisórios.
+// Dano em média é sempre "% MAIS": multiplica, porque as suportes não têm dano (regra do Carlos). O dano somado fica para as pequenas.
 // Cada linha: [texto, modificadores]. Sem modificadores = a regra ainda não existe no jogo, e o cartão mostra apagado.
 const flat = (stat, value) => ({ stat, kind: 'flat', value });
 const more = (stat, value) => ({ stat, kind: 'increased', value }); // % somado
@@ -50,7 +51,7 @@ export const MEDIUM_PASSIVES = {
   CERVO: [{ name: 'SOBREVIVENTE', lines: [['20% DE EVASÃO', [more('evasion', 20)]], LIFE(8), RESIST(8), DODGE('PROJÉTEIS', 'Projectile', 10)] }],
   BOTA: [{ name: 'PÉ LIGEIRO', lines: [['30% DE EVASÃO', [more('evasion', 30)]], LIFE(5), ['SUA MOVIMENTAÇÃO RECARREGA 30% MAIS RÁPIDO', [flat('mobilityRecharge', 30)]]] }],
   ADAGA: [{ name: 'MÃO VELOZ', lines: [['25% DE VELOCIDADE DE ATAQUE', [flat('attackSpeed', 25)]]] }],
-  FLECHA: [{ name: 'TIRO VELOZ', lines: [['PROJÉTEIS VOAM 50% MAIS RÁPIDO', [flat('projectileSpeed', 50)]], ['20% DE DANO DE PROJÉTIL', [flat('projectileDamage', 20)]]] }],
+  FLECHA: [{ name: 'TIRO VELOZ', lines: [['PROJÉTEIS VOAM 50% MAIS RÁPIDO', [flat('projectileSpeed', 50)]], ['PROJÉTEIS DÃO 20% MAIS DANO', [flat('moreProjectile', 20)]]] }],
   CORVO: [{ name: 'VOO PESADO', lines: [['PROJÉTEIS VOAM 20% MAIS DEVAGAR', [flat('projectileSpeed', -20)]], ['PROJÉTEIS DÃO 10% MAIS DANO', [flat('moreProjectile', 10)]]] }],
   ESCORPIÃO: [{ name: 'FERRÃO', lines: [['ATAQUES DE PROJÉTIL DÃO 25% MAIS DANO FÍSICO', [flat('moreProjectilePhysical', 25)]], ['VOCÊ ATACA 10% MAIS DEVAGAR', [flat('moreAttackSpeed', -10)]], ['O VENENO E O SANGRAMENTO DELES SÃO 25% MAIS FORTES']] }],
   ARCO: [
@@ -108,16 +109,16 @@ export const MEDIUM_PASSIVES = {
   MÃO: [{ name: 'MAIS TOTENS', lines: [['VOCÊ PODE TER MAIS 2 TOTENS'], ['TOTENS DÃO 40% MENOS DANO']] }]
 };
 
-const heart = (word, type) => [[`30% DE DANO DE ${word}`, [flat(`${type}DamagePercent`, 30)]], [`IGNORA 6% DA RESISTÊNCIA A ${word}`]];
+const heart = (word, type) => [[`30% MAIS DANO DE ${word}`, [flat(`more${type}`, 30)]], [`IGNORA 6% DA RESISTÊNCIA A ${word}`]];
 const TITAN_PASSIVES = {
   'tita-elemental-4': { name: 'CORAÇÃO DO TITÃ', lines: [['20% MAIS DANO ELEMENTAL', [flat('moreElemental', 20)]], ['SEUS GOLPES NÃO QUEIMAM, NÃO CONGELAM E NÃO ELETRIFICAM']] },
-  'tita-fogo-3': { name: 'CORAÇÃO DE FOGO', lines: heart('FOGO', 'fire') },
+  'tita-fogo-3': { name: 'CORAÇÃO DE FOGO', lines: heart('FOGO', 'Fire') },
   'tita-fogo-6': { name: 'DERRETER', lines: [['IGNORA 15% DA RESISTÊNCIA A FOGO']] },
-  'tita-fogo-9': { name: 'ANDAR NA BRASA', lines: [['25% DE DANO DE FOGO', [flat('fireDamagePercent', 25)]], ['+15% DE RESISTÊNCIA A FOGO', [flat('resistFire', 15)]]] },
-  'tita-gelo-3': { name: 'CORAÇÃO DE GELO', lines: heart('GELO', 'cold') },
+  'tita-fogo-9': { name: 'ANDAR NA BRASA', lines: [['25% MAIS DANO DE FOGO', [flat('moreFire', 25)]], ['+15% DE RESISTÊNCIA A FOGO', [flat('resistFire', 15)]]] },
+  'tita-gelo-3': { name: 'CORAÇÃO DE GELO', lines: heart('GELO', 'Cold') },
   'tita-gelo-6': { name: 'RACHAR', lines: [['IGNORA 15% DA RESISTÊNCIA A GELO']] },
   'tita-gelo-9': { name: 'HIPOTERMIA', lines: [['20% MAIS DANO EM INIMIGOS RESFRIADOS'], ['20% DE CHANCE DE CONGELAR INIMIGOS RESFRIADOS']] },
-  'tita-raio-3': { name: 'CORAÇÃO DE RAIO', lines: heart('RAIO', 'lightning') },
+  'tita-raio-3': { name: 'CORAÇÃO DE RAIO', lines: heart('RAIO', 'Lightning') },
   'tita-raio-6': { name: 'CONDUZIR', lines: [['IGNORA 15% DA RESISTÊNCIA A RAIO']] },
   'tita-raio-9': { name: 'PALAVRA ELÉTRICA', lines: [['MAGIAS GANHAM 15% DO DANO COMO RAIO EXTRA', [flat('spellExtraLightning', 15)]]] }
 };

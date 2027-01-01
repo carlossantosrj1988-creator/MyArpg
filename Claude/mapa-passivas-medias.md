@@ -48,7 +48,7 @@ O Carlos pediu para não esquecer nenhum atributo que já existe no jogo. Estes 
 |---|---|---|
 | LOBO | ALCATEIA | 8% de vida máxima. +10% de evasão contra corpo a corpo. 5% de velocidade de movimento |
 | ADAGA | MÃO VELOZ | 25% de velocidade de ataque |
-| FLECHA | TIRO VELOZ | Projéteis voam 50% mais rápido. 20% de dano de projétil |
+| FLECHA | TIRO VELOZ | Projéteis voam 50% mais rápido. Projéteis dão 20% mais dano |
 | CORVO | VOO PESADO | Projéteis voam 20% mais devagar. Projéteis dão 10% mais dano |
 | BOTA | PÉ LIGEIRO | 30% de evasão. 5% de vida máxima. Sua movimentação recarrega 30% mais rápido |
 | CERVO | SOBREVIVENTE | 20% de evasão. 8% de vida máxima. +8% nas três resistências elementais. +10% de evasão contra projéteis |
@@ -110,11 +110,11 @@ O Carlos pediu para não esquecer nenhum atributo que já existe no jogo. Estes 
 | Constelação | Passiva | O que faz |
 |---|---|---|
 | TITÃ | CORAÇÃO DO TITÃ | 20% mais dano elemental. Seus golpes não queimam, não congelam e não eletrificam *(falta ligar)* |
-| TITÃ | CORAÇÃO DE FOGO | 30% de dano de fogo. Ignora 6% da resistência a fogo *(falta ligar)* |
-| TITÃ | CORAÇÃO DE GELO | 30% de dano de gelo. Ignora 6% da resistência a gelo *(falta ligar)* |
-| TITÃ | CORAÇÃO DE RAIO | 30% de dano de raio. Ignora 6% da resistência a raio *(falta ligar)* |
+| TITÃ | CORAÇÃO DE FOGO | 30% mais dano de fogo. Ignora 6% da resistência a fogo *(falta ligar)* |
+| TITÃ | CORAÇÃO DE GELO | 30% mais dano de gelo. Ignora 6% da resistência a gelo *(falta ligar)* |
+| TITÃ | CORAÇÃO DE RAIO | 30% mais dano de raio. Ignora 6% da resistência a raio *(falta ligar)* |
 | TITÃ | DERRETER | Ignora 15% da resistência a fogo *(falta ligar)* |
-| TITÃ | ANDAR NA BRASA | 25% de dano de fogo. +15% de resistência a fogo |
+| TITÃ | ANDAR NA BRASA | 25% mais dano de fogo. +15% de resistência a fogo |
 | TITÃ | RACHAR | Ignora 15% da resistência a gelo *(falta ligar)* |
 | TITÃ | HIPOTERMIA | 20% mais dano em inimigos resfriados *(falta ligar)*. 20% de chance de congelar inimigos resfriados *(falta ligar)* |
 | TITÃ | CONDUZIR | Ignora 15% da resistência a raio *(falta ligar)* |

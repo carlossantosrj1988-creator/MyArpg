@@ -103,19 +103,21 @@ export class AttackSystem {
   getMore(type, mode, spell) {
     const physical = type === 'physical';
     return this.stats.product(...[
-      physical && 'morePhysical', physical && !spell && 'moreAttackPhysical',
+      `more${cap(type)}`, physical && !spell && 'moreAttackPhysical',
       physical && mode === 'melee' && 'moreMeleePhysical', physical && mode === 'projectile' && 'moreProjectilePhysical',
-      ELEMENTS.includes(type) && 'moreElemental', type === 'chaos' && 'moreChaos', spell && 'moreSpell', mode !== 'melee' && 'moreProjectile'
+      ELEMENTS.includes(type) && 'moreElemental', spell && 'moreSpell', mode !== 'melee' && 'moreProjectile'
     ].filter(Boolean));
   }
 
   // "Ganha X% do dano como extra" conta sobre o dano original: o extra de uma passiva não alimenta a outra.
+  // O "% mais" do elemento também vale para o extra, sem contar duas vezes o que o dano original já recebeu
   // Por último, o que o personagem não pode causar some, inclusive o extra
   addExtras(damage, mode, spell) {
-    const total = [0, 1].map((i) => Object.values(damage).reduce((all, range) => all + range[i], 0));
+    const original = Object.entries(damage);
     for (const [stat, type, on] of [['meleeExtraFire', 'fire', mode === 'melee'], ['projectileExtraCold', 'cold', mode !== 'melee'], ['spellExtraLightning', 'lightning', spell]]) {
       const part = on ? this.stats.sum(stat) / 100 : 0;
-      if (part) damage[type] = (damage[type] ?? [0, 0]).map((value, i) => value + total[i] * part);
+      if (part) damage[type] = [0, 1].map((i) => (damage[type]?.[i] ?? 0) + original.reduce((all, [from, range]) =>
+        all + range[i] * part * (from === type ? 1 : this.stats.product(`more${cap(type)}`, !ELEMENTS.includes(from) && 'moreElemental')), 0));
     }
     if (this.stats.sum('noElemental')) for (const type of ELEMENTS) delete damage[type];
     if (this.stats.sum('noChaos')) delete damage.chaos;
