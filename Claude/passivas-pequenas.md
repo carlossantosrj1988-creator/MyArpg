@@ -11,7 +11,7 @@ Valor **por pequena**. Sem número dito por ele: o do PoE 1, como [TESTE].
 
 **Médias a mudar junto (ao aplicar):** velocidade que veio de gema é **MAIS** (multiplica) [DECIDIDO]. Mão Veloz (Adaga, Faster Attacks): 25% **mais** velocidade de ataque. Tempo Curto (Ampulheta, Faster Casting): 25% **mais** velocidade de conjuração, pela mesma regra. Hoje as duas somam (`attackSpeed`/`castSpeed`); passam para `moreAttackSpeed`/`moreCastSpeed`. Oito Patas (Aranha) não é de gema e continua somando.
 
-**Depois das pequenas [DECIDIDO]:** o Carlos vai rever as **médias** uma por uma. Ele já avisou que **+8% nas três resistências** é forte demais e vai mudar.
+**Médias [DECIDIDO]:** já foram revistas junto com as pequenas; o que tinha que mudar, o Carlos mudou ali. Não refazer uma por uma. Ele vai olhar no jogo. (Cervo e Libélula ainda têm +8% nas três resistências, que ele achou forte.)
 
 **Conta (0.40):** pequena soma (aumentado), média multiplica. O elemento ganho como extra recebe o aumentado do elemento e o do dano original, somados, como no PoE. Dano em área e área de efeito só mexem na parte em área do golpe. Esperam regra no jogo: duração, veneno, sangramento, penetração e lacaios.
 
