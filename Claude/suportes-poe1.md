@@ -15,8 +15,8 @@ Pedido do Carlos (0.20): ver as suportes do PoE 1 **uma por uma**, começando pe
 | Grupo | Suportes | Awakened | Situação |
 |---|---|---|---|
 | For | 46 | 7 | **pronto**: 16 passivas, 8 suportes, 2 Keystones, 20 fora |
-| Dex | 39 | 9 | **em andamento** |
-| Int | 58 | 13 | depois |
+| Dex | 39 | 9 | **pronto**: 12 passivas, 7 suportes, 3 para o futuro, 17 fora |
+| Int | 58 | 13 | **em andamento** |
 | For e Dex | 11 | 1 | **pronto**: 2 passivas, 1 suporte, 8 fora |
 | For e Int | 30 | 3 | depois |
 | Dex e Int | 40 | 5 | depois |
@@ -120,7 +120,7 @@ Números de nível 1.
 | 36 | Voidstorm | Excepcional, Ataque, Área, Duração, Arco | Tiros que caem do céu também criam uma tempestade do vazio. | **Descartada** |
 | 37 | Volley | Projétil | Mais 2 projéteis saindo lado a lado, com 12% menos dano. | **Descartada**: fica só a Multiple Projectiles (Carlos) |
 | 38 | Windburst | Ataque, Projétil, Gatilho, Área, Duração, Arco | Depois de andar 10 metros, o próximo acerto solta uma rajada de vento. | **Suporte**, sem mudar número. Descrição: *A cada 10 metros andados, seu próximo ataque que acertar solta redemoinhos que vagam, atravessam inimigos e explodem* |
-| 39 | Withering Touch | Caos, Físico, Ataque, Duração | Ganha 10% do dano físico como caos, e 25% de chance de fazer definhar (o alvo recebe mais dano de caos). | |
+| 39 | Withering Touch | Caos, Físico, Ataque, Duração | Ganha 10% do dano físico como caos, e 25% de chance de fazer definhar (o alvo recebe mais dano de caos). | **Futuro** (Carlos): rever quando o veneno e o definhar existirem. Palpite do Claude era passiva |
 
 Awakened: Added Cold Damage, Arrow Nova, Chain, Cold Penetration, Enhance, Fork, Greater Multiple Projectiles, Swift Affliction, Vicious Projectiles.
 
