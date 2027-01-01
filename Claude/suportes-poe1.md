@@ -238,7 +238,7 @@ Números de nível 1.
 | 19 | Ignite Proliferation | Fogo, Área | A queimadura se espalha para os inimigos perto e dá 15% mais dano. | **Futuro** (Carlos): rever com os efeitos dos elementos, quando queimar existir |
 | 20 | Immolate | Fogo | Soma dano de fogo contra quem está queimando. | **Futuro** (Carlos): rever com os efeitos dos elementos, quando queimar existir |
 | 21 | Infernal Legion | Fogo, Área, Invocação | As criaturas pegam fogo: queimam quem está perto e perdem Vida aos poucos. | **Suporte** (aceito pelo Carlos). Descrição: *As criaturas pegam fogo: causam dano de fogo em volta e perdem Vida aos poucos*. **[PENDENTE]** números |
-| 22 | Inspiration | Crítico | A habilidade custa 25% menos Mana. Gastar Mana acumula dano elemental e crítico. | |
+| 22 | Inspiration | Crítico | A habilidade custa 25% menos Mana. Gastar Mana acumula dano elemental e crítico. | **Suporte**, só a parte do custo (Carlos), sem cargas. Descrição: *A habilidade custa 25% menos Mana*. Começa a valer quando as habilidades gastarem Mana |
 | 23 | Multiple Totems | Totem | Você pode ter mais 2 totens, e eles dão 40% menos dano. | **Passiva**, sem mudar número (aceito pelo Carlos). Descrição: *Você pode ter mais 2 totens. Totens dão 40% menos dano*. Vale para os três tipos |
 | 24 | Physical to Lightning | Raio, Físico | Metade do dano físico vira raio, e ainda ganha 10% do físico como raio extra. | |
 | 25 | Scornful Herald | Excepcional, Crítico, Arauto | O arauto perde o bônus, mas ganha 8% de chance base de crítico. | |
