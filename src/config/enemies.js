@@ -18,6 +18,7 @@ export const ENEMY_TYPES = {
   grunt: {
     name: 'BRUTO CINZENTO',
     category: 'common', // define o XP (config/monsterExperience.js)
+    attack: 'melee', // define o raio de visão (config/vision.js)
     radius: 16, speed: 110, color: 0xd9534f,
     meleeStrikeRange: 38,
     baseAttackSpeed: 1.0,
@@ -29,5 +30,6 @@ export const ENEMY_TYPES = {
     attackHitbox: { activeProgress: [0.5, 0.75], offsetStart: 18, offsetEnd: 38, halfWidth: 8 }
   }
 };
+// callDistance: os chamados pelo botão de teste nascem perto, já na visão deles
 // count: quantos ficam vivos ao mesmo tempo (valor de teste)
-export const ENEMY_SPAWN = { types: ['grunt'], count: 8, distance: 420, respawnDelay: 2000 };
+export const ENEMY_SPAWN = { types: ['grunt'], count: 8, distance: 420, callDistance: 280, respawnDelay: 2000 };

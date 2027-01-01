@@ -344,3 +344,4 @@ Testado em navegador com toque simulado (dano, morte, três reinícios, joystick
 - 0.33: ascendência do Combatente na luta (`armamentFit` em EquipmentSystem/AttackSystem, `hitRecharge` em MobilitySystem.recharge, `terrainCollision` em CombatSystem.land); moedas Reboot, Backup e Continue com `src/title/DeathScreen.js` (GameOverScene saiu).
 - 0.34: Irmãos de Combate (`comrade`): `src/systems/TwinSystem.js` (dados, sem desenho: atributos pela metade, itens, habilidade, salvar, reviver) e `src/systems/TwinFighter.js` (corpo na luta, com ataque, vida e efeitos próprios; `chooseMove` é a cabeça). `EnemySystem.allies`/`getTarget` diz quem o monstro ataca.
 - 0.35: desenhos novos dos medalhões em `medallions.js` (arms, dash, shell, twins), feitos de traços grossos (`shape`/`body`). O cinza é calculado uma vez por tamanho.
+- 0.36: raio de visão (`config/vision.js`, `systems/Vision.js`): monstros dormem, acordam, entram em alerta com hit e desistem no teto.

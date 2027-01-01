@@ -101,9 +101,12 @@ O sorteio é como um baralho: a quantidade de cada tipo é certa, e só o lugar 
 - **[DECIDIDO]** Criatura nossa que **bate no teto larga a briga e volta a seguir** o jogador. Nunca fica parada lá batendo.
 - **[DECIDIDO]** Consequência desejada: um hit vindo de além do teto acerta o grupo e ele **não sabe o que está acontecendo**. Levar dano não acorda sempre; só aumenta a área.
 - **[TESTE]** O tamanho da tela seria um número fixo, igual em todos os celulares, para a dificuldade não mudar com o aparelho.
-- **[PENDENTE]** Depois de ver você, o monstro persegue até morrer ou desiste? Sugestão do Claude: até morrer.
-- **[PENDENTE]** Sugestões do Claude, sem resposta: quem acorda chama os colados nele; no modo de ondas todos continuam vindo direto; o Irmão de Combate também acorda monstros; a visão das criaturas conta a partir do jogador. Falta o número de cada um.
-- No código: ainda não existe. Hoje todo monstro nasce perseguindo (`Enemy.updateAI`).
+- **[DECIDIDO]** Quem bate no teto volta **até a metade do teto** antes de brigar de novo, para não ficar sendo puxado toda hora.
+- **[TESTE]** O monstro usa a mesma regra: você passou do teto, ele desiste e volta para o lugar dele. No caminho, só te percebe de novo dentro de metade do teto.
+- **Feito (0.36)** nos monstros e no Irmão de Combate. Aparece **!** quando ele te vê e **?** quando leva hit sem saber de quem.
+- **[TESTE]** Números em `src/config/vision.js`: tela 400 px; corpo a corpo 200, à distância 300, chefe 300; alerta dura 5 s, dobra, e **triplica nos raros**.
+- **[PENDENTE]** Quem acorda chama os colados nele? No modo de ondas todos vêm direto? (sugestões do Claude)
+- No código: `src/systems/Vision.js`, lido em `Enemy.updateAI`. As criaturas usam `VISION_CAP.creature` quando existirem.
 
 ## Ideias de monstros e modificadores
 

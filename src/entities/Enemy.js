@@ -2,6 +2,7 @@ import { AnimationHitboxSystem } from '../systems/AnimationHitboxSystem.js';
 import { AttackSpeedSystem } from '../systems/AttackSpeedSystem.js';
 import { ENERGY_SHIELD } from '../config/energyShield.js';
 import { getShieldRecovery } from '../systems/EnergyShieldSystem.js';
+import { Vision } from '../systems/Vision.js';
 import { BOSS_INTRO } from '../config/bosses.js';
 const BAR = { width: 44, height: 6 };
 export class Enemy extends Phaser.GameObjects.Container {
@@ -11,6 +12,9 @@ export class Enemy extends Phaser.GameObjects.Container {
     this.shield = this.maxShield = type.shield ?? 0;
     this.sinceDamage = 0; // ms
     this.invulnerable = type.boss?.main ? BOSS_INTRO : 0; // enquanto a barra dele se forma
+    this.vision = new Vision(type);
+    this.home = { x, y }; // para onde volta quando desiste
+    this.facing = Math.PI / 2;
     this.state = 'chase'; this.attackElapsed = 0; this.attackDirection = 0;
     this.attackHitbox = null; this.attackHitRegistered = false;
     this.attackSpeed = AttackSpeedSystem.calculate(type.baseAttackSpeed || 1, type.increasedAttackSpeed || 0, type.moreAttackSpeed || []);
@@ -36,6 +40,14 @@ export class Enemy extends Phaser.GameObjects.Container {
     this.setSize(type.radius * 2, type.radius * 2); this.setDepth(9);
   }
   setupBody() { this.body.setCircle(this.type.radius); this.body.setCollideWorldBounds(true); }
+  // Desistiu: volta para o lugar dele. false quando já está lá
+  goHome() {
+    if (!this.vision.returning) return false;
+    if (Math.hypot(this.home.x - this.x, this.home.y - this.y) > this.type.radius * 1.5) return true;
+    this.vision.arrived();
+    return false;
+  }
+  say(mark, color) { this.scene.combatEffects?.text(this.x, this.y - 95 * (this.type.scale ?? 1), mark, color, 2); }
   beginStrike(angle) {
     this.state = 'strike'; this.attackDirection = angle; this.attackElapsed = 0;
     this.attackHitRegistered = false; this.attackHitbox = null;
@@ -54,13 +66,21 @@ export class Enemy extends Phaser.GameObjects.Container {
     const dx = target.x - this.x, dy = target.y - this.y;
     const distance = Math.hypot(dx, dy) || 1, angle = Math.atan2(dy, dx);
     if (this.state === 'chase') {
-      if (distance <= this.type.meleeStrikeRange + targetRadius) {
+      const change = this.vision.look(distance, delta);
+      if (change === 'noticed') this.say('!', '#ffd23f');
+      if (!this.vision.awake && !this.goHome()) {
+        this.body.setVelocity(0, 0); this.animationSystem?.idle(this.sprite, 'ashen-brute', this.facing);
+        return;
+      }
+      if (this.vision.awake && distance <= this.type.meleeStrikeRange + targetRadius) {
         this.body.setVelocity(0, 0); this.beginStrike(angle); return;
       }
-      const direction = movementSystem ? movementSystem.getVelocity(this, target, allEnemies) : { x: dx / distance, y: dy / distance };
+      const goal = this.vision.awake ? target : this.home;
+      const far = Math.hypot(goal.x - this.x, goal.y - this.y) || 1;
+      const direction = movementSystem ? movementSystem.getVelocity(this, goal, allEnemies) : { x: (goal.x - this.x) / far, y: (goal.y - this.y) / far };
       this.body.setVelocity(direction.x * this.type.speed, direction.y * this.type.speed);
       if (Math.hypot(direction.x, direction.y) > 0.05) {
-        const moveAngle = Math.atan2(direction.y, direction.x);
+        const moveAngle = this.facing = Math.atan2(direction.y, direction.x);
         const animated = this.animationSystem?.play(this.sprite, 'ashen-brute', 'walk', moveAngle, this.type.speed / 110);
         if (!animated) this.animateWalk(delta);
       } else {
@@ -115,6 +135,7 @@ export class Enemy extends Phaser.GameObjects.Container {
   takeDamage(amount) {
     if (this.invulnerable > 0) return false;
     this.sinceDamage = 0;
+    if (this.vision.hit()) this.say('?', '#ffffff');
     const absorbed = Math.min(this.shield, amount); // o Escudo vem antes da Vida
     this.shield -= absorbed;
     this.hp = Math.max(this.hp - (amount - absorbed), 0);

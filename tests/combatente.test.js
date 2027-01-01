@@ -179,7 +179,10 @@ test('Irmãos de Combate: de perto vai para cima, de longe recua, e os dois volt
   const ranged = chooseMove({ twin: { x: 40, y: 0 }, player, enemies, ranged: true, range: 340 });
   assert.ok(ranged.move.x < 0);
   for (const far of [false, true]) {
-    const back = chooseMove({ twin: { x: 400, y: 0 }, player, enemies: [{ x: 420, y: 0 }], ranged: far, range: 62 });
+    const back = chooseMove({ twin: { x: 410, y: 0 }, player, enemies: [{ x: 420, y: 0 }], ranged: far, range: 62 });
     assert.ok(back.returning && back.move.x < 0);
+    // Volta até a metade do teto, e só aí briga de novo
+    const at = (x) => chooseMove({ twin: { x, y: 0 }, player, enemies, ranged: far, range: 62, returning: true }).returning;
+    assert.deepEqual([at(250), at(190)], [true, undefined]);
   }
 });

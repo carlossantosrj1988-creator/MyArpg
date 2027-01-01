@@ -1,3 +1,4 @@
+import { RETURN_SHARE, VISION_CAP } from '../config/vision.js';
 import { Player } from '../entities/Player.js';
 import { CombatSystem } from './CombatSystem.js';
 import { SkillSystem } from './SkillSystem.js';
@@ -10,7 +11,8 @@ import { SupportArt } from '../ui/SupportArt.js';
 
 export const TWIN_COLOR = 0x6fa8e8;
 // Distâncias em px. Testes do Claude
-const AI = { leash: 300, back: 120, lost: 620, rush: 260, side: 64, scared: 130, hurry: 1.35 };
+// leash: o teto, igual ao das nossas criaturas. Bateu nele, larga a briga e volta até a metade
+const AI = { leash: VISION_CAP.creature, back: VISION_CAP.creature * RETURN_SHARE, lost: 720, rush: VISION_CAP.creature, side: 64, scared: 130, hurry: 1.35 };
 const distance = (a, b) => Math.hypot(a.x - b.x, a.y - b.y);
 const toward = (from, to, strength = 1) => { const far = distance(from, to) || 1; return { x: (to.x - from.x) / far * strength, y: (to.y - from.y) / far * strength }; };
 

@@ -28,7 +28,7 @@ export class EnemySystem {
       ...base, category: rank, level: this.level, modifiers: MONSTER_RANKS[rank].modifiers, boss, name: boss?.name ?? base.name,
       hp: life, damage: Math.round(damage * force.damage), shield: Math.round(life * (boss?.shield ?? 0)), scale: force.scale, tint: force.tint
     };
-    const { x, y } = this.findSpawnPoint(type.radius);
+    const { x, y } = this.findSpawnPoint(type.radius, once ? ENEMY_SPAWN.callDistance : ENEMY_SPAWN.distance);
     const enemy = new Enemy(this.scene, x, y, type, this.animationSystem);
     enemy.typeName = typeName; enemy.once = once; this.group.add(enemy); enemy.setupBody();
     return enemy;
@@ -53,11 +53,11 @@ export class EnemySystem {
     this.level = level;
     for (const enemy of [...this.group.getChildren()]) { const { typeName, once } = enemy; this.group.remove(enemy); enemy.destroy(); if (!once) this.spawn(typeName); }
   }
-  findSpawnPoint(radius) {
+  findSpawnPoint(radius, distance) {
     for (let attempt = 0; attempt < 30; attempt++) {
       const angle = Math.random() * Math.PI * 2;
-      const x = this.player.x + Math.cos(angle) * ENEMY_SPAWN.distance;
-      const y = this.player.y + Math.sin(angle) * ENEMY_SPAWN.distance;
+      const x = this.player.x + Math.cos(angle) * distance;
+      const y = this.player.y + Math.sin(angle) * distance;
       const inside = x > radius && x < MAP.width - radius && y > radius && y < MAP.height - radius;
       const inWall = this.walls.getChildren().some(wall => {
         const b = wall.getBounds();
