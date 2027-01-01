@@ -225,15 +225,15 @@ Números de nível 1.
 | 6 | Cold to Fire | Gelo, Fogo | Metade do dano de gelo vira fogo, e ainda ganha 10% do gelo como fogo extra. | **Futuro** (Carlos) |
 | 7 | Combustion | Fogo | 25% de chance de queimar, 10% mais dano de fogo, e quem queima perde 10% de resistência a fogo. | **Futuro** (Carlos): rever com os efeitos dos elementos, quando queimar existir |
 | 8 | Cruelty | Duração | 15% mais dano no golpe, e o golpe deixa o seu dano com o tempo mais forte por 4 s. | **Futuro** (Carlos): rever quando o dano com o tempo existir |
-| 9 | Divine Blessing | Aura, Duração, Bênção | A aura não reserva nada e fica ligada só por um tempo, gastando Mana. | |
+| 9 | Divine Blessing | Aura, Duração, Bênção | A aura não reserva nada e fica ligada só por um tempo, gastando Mana. | **Descartada**: aura não tem encaixe de suporte (Carlos) |
 | 10 | Divine Sentinel | Excepcional, Área, Invocação | As sentinelas invocadas vêm com uma aura sorteada. | |
 | 11 | Elemental Army | Invocação | Criaturas têm 19% de resistência elemental, dão 10% mais dano elemental e enfraquecem a resistência de quem acertam. | |
 | 12 | Elemental Damage with Attacks | Ataque | Ataques dão 20% mais dano elemental. | |
 | 13 | Excommunicate | Raio, Fogo, Físico, Corpo a corpo, Ataque, Duração | Ataques corpo a corpo ganham 8% do físico como raio e 7% como fogo. | |
 | 14 | Exemplar | Crítico, Invocação | Cada crítico seu deixa as criaturas com mais crítico. | |
 | 15 | Flamewood | Totem, Magia, Área, Fogo, Projétil, Gatilho | Totem que apanha revida com um raio de fogo. | |
-| 16 | Generosity | Aura | A aura fica 20% mais forte nos aliados, mas não vale para você. | |
-| 17 | Guardian's Blessing | Aura, Bênção, Invocação | A aura não reserva nada enquanto uma criatura sua estiver viva, mas machuca ela e fica 30% mais fraca. | |
+| 16 | Generosity | Aura | A aura fica 20% mais forte nos aliados, mas não vale para você. | **Descartada**: aura não tem encaixe de suporte (Carlos) |
+| 17 | Guardian's Blessing | Aura, Bênção, Invocação | A aura não reserva nada enquanto uma criatura sua estiver viva, mas machuca ela e fica 30% mais fraca. | **Descartada**: aura não tem encaixe de suporte (Carlos) |
 | 18 | Hallow | Físico, Fogo, Corpo a corpo, Ataque | Golpe corpo a corpo marca o inimigo com chama sagrada por 6 s, e os próximos golpes dão mais dano. | |
 | 19 | Ignite Proliferation | Fogo, Área | A queimadura se espalha para os inimigos perto e dá 15% mais dano. | **Futuro** (Carlos): rever com os efeitos dos elementos, quando queimar existir |
 | 20 | Immolate | Fogo | Soma dano de fogo contra quem está queimando. | **Futuro** (Carlos): rever com os efeitos dos elementos, quando queimar existir |
