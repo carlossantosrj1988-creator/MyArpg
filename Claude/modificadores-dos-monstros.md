@@ -25,18 +25,18 @@ Pedido do Carlos (2027-01-01): passar pelos do **PoE 2**, que são menos, e depo
 | [x] | 13 | **Gigante** (área) | dobro da área |
 | [x] | 14 | **Tiro longo** | até 60% mais dano quanto mais longe |
 | [x] | 15 | **Quebra de Defesa** | quebra quase tudo em poucos golpes |
-| [ ] | 16 | **Veneno ou sangramento** | todo golpe aplica |
-| [ ] | 17 | **Queima, esfria ou eletriza** | todo golpe aplica |
-| [ ] | 18 | **Livre** (contra lentidão) | lentidão vale metade |
+| [g] | 16 | **Veneno ou sangramento** | todo golpe aplica |
+| [g] | 17 | **Queima, esfria ou eletriza** | todo golpe aplica |
+| [x] | 18 | **Livre** (contra lentidão) | lentidão vale metade |
 
 ## Do bando: só raro
 
 | | # | Modificador | No PoE 2 |
 |---|---:|---|---|
-| [ ] | 19 | **Aura de velocidade** | +25% para todos a 5 m |
-| [ ] | 20 | **Aura de dano** | +40% de dano físico |
-| [ ] | 21 | **Aura de escudo** | 30% da Vida como escudo |
-| [ ] | 22 | **Aura de resistência** | +35% a fogo, gelo e raio |
+| [x] | 19 | **Aura de velocidade** | +25% para todos a 5 m |
+| [x] | 20 | **Aura de dano** | +40% de dano físico |
+| [x] | 21 | **Aura de escudo** | 30% da Vida como escudo |
+| [x] | 22 | **Aura de resistência** | +35% a fogo, gelo e raio |
 | [ ] | 23 | **Protetor** | a cada 12 s, o bando fica imune por 5 s |
 | [ ] | 24 | **Curandeiro** | a cada 8 s cura o bando e corta 60% da sua cura |
 | [ ] | 25 | **Necromante** | revive o bando morto |
@@ -90,3 +90,8 @@ Deixei de fora da lista: precisão, atordoar e contra maldição (o jogo não te
 - **14. Tiro longo**: entra, até **+30%** de dano conforme a distância.
 - **15. Quebra de Defesa**: entra, **30%** do dano físico do golpe, tirado da Defesa do jogador. Soma com o da pedra.
 - Do 11 ao 14 só saem em monstro que atira ou bate em área (sugestão do Claude, igual ao PoE 2).
+- **16 e 17. Veneno, sangramento, queima, esfria e eletriza**: **guardados**, até essas regras existirem no jogo (igual na pedra).
+- **18. Livre**: entra, lentidão vale **metade** nele.
+- **Auras do raro (19 a 22)**: entram. Velocidade **+15%**, Dano **+20%** de todo dano, Escudo **15%** da Vida, Resistência **+20%** a fogo, gelo e raio.
+  - **[DECIDIDO]** Diferente da herança (que é parte): quem está na aura recebe o valor **inteiro**; ela pega **qualquer monstro perto**, até de outro grupo; e **some na hora** em que o raro morre.
+  - **[PENDENTE]** O tamanho da aura (no PoE 2, 5 metros) e como ela aparece na tela.
