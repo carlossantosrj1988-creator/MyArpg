@@ -213,40 +213,40 @@ Awakened: Multistrike.
 
 ## 5. For e Int
 
-O que cada uma faz entra quando chegar a vez do grupo.
+Números de nível 1.
 
-| Nº | Suporte | Tags | Virou |
-|---|---|---|---|
-| 1 | Annihilation | Excepcional, Área | |
-| 2 | Blessed Call | Grito, Duração | |
-| 3 | Burning Damage | Fogo | |
-| 4 | Cast on Melee Kill | Corpo a corpo, Ataque, Magia, Gatilho | |
-| 5 | Cast when Damage Taken | Magia, Gatilho | |
-| 6 | Cold to Fire | Gelo, Fogo | |
-| 7 | Combustion | Fogo | |
-| 8 | Cruelty | Duração | |
-| 9 | Divine Blessing | Aura, Duração, Bênção | |
-| 10 | Divine Sentinel | Excepcional, Área, Invocação | |
-| 11 | Elemental Army | Invocação | |
-| 12 | Elemental Damage with Attacks | Ataque | |
-| 13 | Excommunicate | Raio, Fogo, Físico, Corpo a corpo, Ataque, Duração | |
-| 14 | Exemplar | Crítico, Invocação | |
-| 15 | Flamewood | Totem, Magia, Área, Fogo, Projétil, Gatilho | |
-| 16 | Generosity | Aura | |
-| 17 | Guardian's Blessing | Aura, Bênção, Invocação | |
-| 18 | Hallow | Físico, Fogo, Corpo a corpo, Ataque | |
-| 19 | Ignite Proliferation | Fogo, Área | |
-| 20 | Immolate | Fogo | |
-| 21 | Infernal Legion | Fogo, Área, Invocação | |
-| 22 | Inspiration | Crítico | |
-| 23 | Multiple Totems | Totem | |
-| 24 | Physical to Lightning | Raio, Físico | |
-| 25 | Scornful Herald | Excepcional, Crítico, Arauto | |
-| 26 | Spell Totem | Magia, Totem | |
-| 27 | Spellblade | Magia | |
-| 28 | Transfusion | Excepcional, Magia, Invocação | |
-| 29 | Vaal Sacrifice | Excepcional, Magia, Vaal | |
-| 30 | Vaal Temptation | Excepcional, Vaal | |
+| Nº | Suporte | Tags | O que faz | Virou |
+|---|---|---|---|---|
+| 1 | Annihilation | Excepcional, Área | Quem você mata tem 25% de chance de explodir, com dano igual a 10% da Vida dele, num elemento sorteado. | |
+| 2 | Blessed Call | Grito, Duração | O grito de guerra cria chão consagrado. | **Descartada**: depende de grito de guerra |
+| 3 | Burning Damage | Fogo | 20% mais dano de queimadura. | |
+| 4 | Cast on Melee Kill | Corpo a corpo, Ataque, Magia, Gatilho | Matar com golpe corpo a corpo solta uma magia sozinha. | |
+| 5 | Cast when Damage Taken | Magia, Gatilho | Depois de receber certo dano, solta uma magia sozinha, com 65% menos dano. | |
+| 6 | Cold to Fire | Gelo, Fogo | Metade do dano de gelo vira fogo, e ainda ganha 10% do gelo como fogo extra. | |
+| 7 | Combustion | Fogo | 25% de chance de queimar, 10% mais dano de fogo, e quem queima perde 10% de resistência a fogo. | |
+| 8 | Cruelty | Duração | 15% mais dano no golpe, e o golpe deixa o seu dano com o tempo mais forte por 4 s. | |
+| 9 | Divine Blessing | Aura, Duração, Bênção | A aura não reserva nada e fica ligada só por um tempo, gastando Mana. | |
+| 10 | Divine Sentinel | Excepcional, Área, Invocação | As sentinelas invocadas vêm com uma aura sorteada. | |
+| 11 | Elemental Army | Invocação | Criaturas têm 19% de resistência elemental, dão 10% mais dano elemental e enfraquecem a resistência de quem acertam. | |
+| 12 | Elemental Damage with Attacks | Ataque | Ataques dão 20% mais dano elemental. | |
+| 13 | Excommunicate | Raio, Fogo, Físico, Corpo a corpo, Ataque, Duração | Ataques corpo a corpo ganham 8% do físico como raio e 7% como fogo. | |
+| 14 | Exemplar | Crítico, Invocação | Cada crítico seu deixa as criaturas com mais crítico. | |
+| 15 | Flamewood | Totem, Magia, Área, Fogo, Projétil, Gatilho | Totem que apanha revida com um raio de fogo. | |
+| 16 | Generosity | Aura | A aura fica 20% mais forte nos aliados, mas não vale para você. | |
+| 17 | Guardian's Blessing | Aura, Bênção, Invocação | A aura não reserva nada enquanto uma criatura sua estiver viva, mas machuca ela e fica 30% mais fraca. | |
+| 18 | Hallow | Físico, Fogo, Corpo a corpo, Ataque | Golpe corpo a corpo marca o inimigo com chama sagrada por 6 s, e os próximos golpes dão mais dano. | |
+| 19 | Ignite Proliferation | Fogo, Área | A queimadura se espalha para os inimigos perto e dá 15% mais dano. | |
+| 20 | Immolate | Fogo | Soma dano de fogo contra quem está queimando. | |
+| 21 | Infernal Legion | Fogo, Área, Invocação | As criaturas pegam fogo: queimam quem está perto e perdem Vida aos poucos. | |
+| 22 | Inspiration | Crítico | A habilidade custa 25% menos Mana. Gastar Mana acumula dano elemental e crítico. | |
+| 23 | Multiple Totems | Totem | Você pode ter mais 2 totens, e eles dão 40% menos dano. | |
+| 24 | Physical to Lightning | Raio, Físico | Metade do dano físico vira raio, e ainda ganha 10% do físico como raio extra. | |
+| 25 | Scornful Herald | Excepcional, Crítico, Arauto | O arauto perde o bônus, mas ganha 8% de chance base de crítico. | |
+| 26 | Spell Totem | Magia, Totem | Um totem conjura a magia por você, com 55% menos dano e 40% mais devagar. | |
+| 27 | Spellblade | Magia | Magias ganham 40% do dano da sua arma corpo a corpo de uma mão. | |
+| 28 | Transfusion | Excepcional, Magia, Invocação | A magia custa Vida, e a Vida gasta dá cargas às criaturas. | |
+| 29 | Vaal Sacrifice | Excepcional, Magia, Vaal | Repete uma magia Vaal gastando toda a Vida e todo o Escudo. | |
+| 30 | Vaal Temptation | Excepcional, Vaal | Habilidade Vaal cobra Vida no lugar da espera. | |
 
 Awakened: Burning Damage, Elemental Damage with Attacks, Generosity.
 
