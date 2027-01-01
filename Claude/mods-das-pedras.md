@@ -29,8 +29,8 @@ O Carlos pediu (2027-01-01): pegar **todos os mods de Waystone do PoE 2** e deci
 | [-] | 12 | **Precisão** | Mais acerto | 10 a 50% | tamanho de grupo (7%) | prefixo |
 | [x] | 13 | **Veneno** | Chance de envenenar ao acertar | 13 a 40% | tamanho de grupo (7%) | prefixo |
 | [x] | 14 | **Sangramento** | Chance de sangrar ao acertar | 5 a 25% | monstros mais eficazes (13%) | prefixo |
-| [ ] | 15 | **Quebra de armadura** | O dano físico quebra a sua armadura | 15 a 45% | mais mágicos e raros (19%) | prefixo |
-| [ ] | 16 | **Atordoar** | Atordoam mais fácil | 50 a 110% | monstros mais eficazes (13%) | prefixo |
+| [x] | 15 | **Quebra de armadura** | O dano físico quebra a sua armadura | 15 a 45% | mais mágicos e raros (19%) | prefixo |
+| [-] | 16 | **Atordoar** | Atordoam mais fácil | 50 a 110% | monstros mais eficazes (13%) | prefixo |
 | [ ] | 17 | **Área** | Habilidades em área maiores | 50% | só mais pedras | sufixo * |
 | [ ] | 18 | **Resistência elemental** | Mais resistência a fogo, gelo e raio | +20 a 40% | raridade (14%) | sufixo |
 | [ ] | 19 | **Blindados** | Monstros com armadura | sim ou não | mais mágicos e raros (18%) | sufixo |
@@ -69,3 +69,5 @@ Onze são da mecânica Abismo, que não temos. Dos outros, ideias que servem sem
 12. **Precisão**: fora.
 13. **Veneno** (prefixo, raridade): entra, **desligado** até a regra de veneno existir. T5 13 a 17%, T4 18 a 23%, T3 24 a 29%, T2 30 a 35%, T1 36 a 40%.
 14. **Sangramento** (prefixo, raridade): entra, **desligado** até a regra existir. T5 5 a 8%, T4 9 a 12%, T3 13 a 16%, T2 17 a 20%, T1 21 a 25%.
+15. **Quebra de armadura** (prefixo, raridade): entra. **[DECIDIDO]** é um **debuff** no jogador. T5 15 a 20%, T4 21 a 26%, T3 27 a 32%, T2 33 a 38%, T1 39 a 45% do dano físico, tirados do valor de Defesa. **[TESTE]** volta inteira após 4 s sem golpe físico.
+16. **Atordoar**: fora, porque o jogo não tem atordoar (`decisoes/06`).
