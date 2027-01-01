@@ -110,15 +110,30 @@ Fontes: exiledbench.com/map-regex e poewiki. Números de lá; os nossos tiers se
 | [x] | 43 | **Sem regeneração** | Você não regenera Vida, Mana nem Escudo | sim ou não | sufixo |
 | [x] | 44 | **Sangue seco** | Vida e Mana ao acertar não funcionam neles | não podem ser drenados | sufixo |
 | [x] | 45 | **Chão sagrado** | Manchas que curam os monstros | sim ou não | sufixo |
-| [ ] | 46 | **Chefe gigante** | Chefe com mais Vida e área maior | +25 a 35% e +45 a 70% | prefixo |
-| [ ] | 47 | **Chefe possuído** | O chefe ganha um modificador a mais | possuído por um espírito | prefixo |
-| [ ] | 48 | **Mais raros** | Mais monstros raros na fase | +20 a 30% | prefixo |
-| [ ] | 49 | **Atiradores** | A fase é habitada por monstros de longe | tipo de habitante | prefixo |
-| [ ] | 50 | **Imparáveis** | Nada deixa os monstros mais lentos | velocidade nunca abaixo da base | prefixo |
-| [ ] | 51 | **Mais mágicos** | Mais monstros mágicos na fase | +20 a 30% | sufixo |
-| [ ] | 52 | **Golpe curto** | A sua área fica menor | 15 a 25% | sufixo |
-| [ ] | 53 | **Guarda baixa** | Você bloqueia menos | menos chance de bloqueio | sufixo |
-| [ ] | 54 | **Aura fraca** | As suas auras rendem menos | menos efeito de aura | sufixo |
-| [ ] | 55 | **Mancar** | O golpe deles deixa você lento por um tempo | chance ao acertar | sufixo |
+| [-] | 46 | **Chefe gigante** | Chefe com mais Vida e área maior | +25 a 35% e +45 a 70% | prefixo |
+| [-] | 47 | **Chefe possuído** | O chefe ganha um modificador a mais | possuído por um espírito | prefixo |
+| [-] | 48 | **Mais raros** | Mais monstros raros na fase | +20 a 30% | prefixo |
+| [-] | 49 | **Atiradores** | A fase é habitada por monstros de longe | tipo de habitante | prefixo |
+| [x] | 50 | **Imparáveis** | Nada deixa os monstros mais lentos | velocidade nunca abaixo da base | prefixo |
+| [-] | 51 | **Mais mágicos** | Mais monstros mágicos na fase | +20 a 30% | sufixo |
+| [x] | 52 | **Golpe curto** | A sua área fica menor | 15 a 25% | sufixo |
+| [x] | 53 | **Guarda baixa** | Você bloqueia menos | menos chance de bloqueio | sufixo |
+| [x] | 54 | **Aura fraca** | As suas auras rendem menos | menos efeito de aura | sufixo |
+| [x] | 55 | **Mancar** | O golpe deles deixa você lento por um tempo | chance ao acertar | sufixo |
 
 36 a 45 (2027-01-01): **entram** Dois chefes, Chefe furioso, Ricochete, Sem regeneração e Sangue seco. **Guardado:** Chão sagrado. Invasão, Espinhos, Totens e Bomba-relógio o Carlos não citou: ficam fora. Os tiers dos que entraram são **[PENDENTE]**.
+
+46 a 55 (2027-01-01): **entram** Imparáveis, Golpe curto, Guarda baixa e Mancar. **Desligado até as auras existirem:** Aura fraca. Chefe gigante, Chefe possuído, Mais raros, Atiradores e Mais mágicos o Carlos não citou: ficam fora.
+
+### Tiers dos que vieram do PoE 1 (proposta do Claude, [TESTE], esperando o Carlos)
+
+| Mod | T5 | T4 | T3 | T2 | T1 |
+|---|---|---|---|---|---|
+| Chefe furioso: dano / velocidade | 15–16 / 20–21 | 17–18 / 22–23 | 19–20 / 24–25 | 21–22 / 26–27 | 23–25 / 28–30 |
+| Ricochete: pulos | — | — | 1 | 2 | 3 |
+| Golpe curto: área menor | 15–16% | 17–18% | 19–20% | 21–22% | 23–25% |
+| Guarda baixa: bloqueio menor | 10–15% | 16–20% | 21–25% | 26–30% | 31–40% |
+| Mancar: chance de ficar 20% mais lento por 3 s | 10–13% | 14–17% | 18–21% | 22–25% | 26–30% |
+| Imparáveis | — | — | único | — | — |
+| Dois chefes, Sem regeneração, Sangue seco | — | — | — | — | único |
+
