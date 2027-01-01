@@ -1,3 +1,6 @@
+import { AURA } from '../config/monsterMods.js';
+import { pixelText } from './pixelText.js';
+
 // Os desenhos dos modificadores em cima e embaixo dos monstros, em blocos de pixel. Só desenho: não mexe em nada da luta.
 const P = 4; // lado do bloco
 const TAU = Math.PI * 2;
@@ -25,6 +28,17 @@ const orbit = (color) => (art, enemy, t, seed) => {
     for (let k = 1; k < 4; k++) art.low(enemy.x + Math.cos(angle - k * 0.22) * 28, enemy.y + 14 - height(enemy) * 0.5 + Math.sin(angle - k * 0.22) * 12, color, 0.6 - k * 0.15);
   }
 };
+// Anel no chão do tamanho da aura, com luzes correndo como num letreiro
+const aura = (color, order) => (art, enemy, t) => {
+  const count = 56, radius = AURA - order * 9;
+  const lit = Math.floor(t * 18) % 8;
+  for (let i = 0; i < count; i++) {
+    const angle = i / count * TAU;
+    const on = (i + (order % 2 ? lit : 8 - lit)) % 8 === 0;
+    art.low(enemy.x + Math.cos(angle) * radius, enemy.y + Math.sin(angle) * radius, on ? 0xffffff : color(i), on ? 1 : 0.85, on || i % 2 ? 2 : 1);
+  }
+};
+const AURA_COLORS = { auraSpeed: 0x4dffea, auraDamage: 0xff4a3c, auraShield: 0x3a8cff, auraResist: 0xffee6a };
 const LOOKS = {
   extraFire: sparks(ELEMENT.fire), extraCold: sparks(ELEMENT.cold), extraLightning: sparks(ELEMENT.lightning), extraChaos: sparks(ELEMENT.chaos), extraPhysical: sparks(ELEMENT.physical),
   resistFire: orbit(ELEMENT.fire), resistCold: orbit(ELEMENT.cold), resistLightning: orbit(ELEMENT.lightning), resistChaos: orbit(ELEMENT.chaos), resistPhysical: orbit(ELEMENT.physical),
@@ -102,6 +116,46 @@ const LOOKS = {
       const half = row < 3 ? 2 : 5 - row;
       for (let i = -half; i <= half; i++) art.top(x + i * P, y + row * P - 8, Math.abs(i) === half || row === 0 ? 0xdfe6ff : 0x5a78c8, 1);
     }
+  },
+  auraSpeed: aura(() => 0x4dffea, 0), auraDamage: aura(() => 0xff4a3c, 1), auraShield: aura(() => 0x3a8cff, 2),
+  auraResist: aura((i) => [ELEMENT.fire, ELEMENT.cold, ELEMENT.lightning][i % 3], 3),
+  protector(art, enemy, t) { // o escudo dourado gira em cima da cabeça
+    const y = enemy.y - height(enemy) * 1.02, wide = Math.abs(Math.cos(t * 2));
+    for (let row = 0; row < 5; row++) { const half = row < 3 ? 2 : 4 - row; for (let i = -half; i <= half; i++) art.top(enemy.x - 2 + i * P * wide, y + row * P - 8, i === 0 || row === 1 ? 0xffffff : 0xffc62a); }
+  },
+  healer(art, enemy, t) {
+    const beat = 0.6 + 0.4 * Math.sin(t * 5);
+    for (let i = -2; i <= 2; i++) { art.top(enemy.x - 2 + i * P, enemy.y - height(enemy), i ? 0x3de05a : 0xffffff, beat); art.top(enemy.x - 2, enemy.y - height(enemy) + i * P, i ? 0x3de05a : 0xffffff, beat); }
+    art.ring(enemy, 30, 12, 0x6dff7a, t, 0.5);
+  },
+  necromancer(art, enemy, t, seed) {
+    art.ring(enemy, 34, 14, 0xa050ff, -t, 0.8);
+    for (let i = 0; i < 7; i++) {
+      const life = (t * 0.8 + i / 7 + seed) % 1;
+      art.top(enemy.x + Math.sin(i * 2 + t * 2) * 26, enemy.y + 12 - life * height(enemy) * 1.2, i % 3 ? 0xa050ff : 0x9dff6a, 1 - life, life < 0.4 ? 2 : 1);
+    }
+  },
+  soulEater(art, enemy, t) {
+    const count = Math.min(10, 2 + Math.ceil((enemy.souls ?? 0) / 2));
+    for (let i = 0; i < count; i++) {
+      const angle = t * 2 + i / count * TAU;
+      const [x, y] = [enemy.x + Math.cos(angle) * 30, enemy.y - height(enemy) * 0.3 + Math.sin(angle) * 16];
+      const draw = Math.sin(angle) < 0 ? 'low' : 'top';
+      art[draw](x, y, 0xbfe8ff, 0.9, 2); art[draw](x - Math.cos(angle + 1.5) * 8, y - Math.sin(angle + 1.5) * 5, 0x6fb8ff, 0.5);
+    }
+  },
+  coward(art, enemy, t) { // pontinhos ligam ele ao bando
+    for (const other of enemy.pack?.members ?? []) {
+      if (other === enemy || !other.active) continue;
+      for (let i = 0; i < 5; i++) { const at = (i / 5 + t * 0.6) % 1; art.low(enemy.x + (other.x - enemy.x) * at, enemy.y + 10 + (other.y - enemy.y) * at, 0xffe27a, 0.55); }
+    }
+  },
+  champion(art, enemy, t) { // a coroa
+    const y = enemy.y + 2 - height(enemy) * 1.05 + Math.round(Math.sin(t * 3)) * 2;
+    for (let i = -3; i <= 3; i++) { art.top(enemy.x - 2 + i * P, y, 0xffc62a); art.top(enemy.x - 2 + i * P, y - P, 0xffe27a); if (i % 3 === 0) art.top(enemy.x - 2 + i * P, y - P * 2, Math.floor(t * 6 + i) % 3 ? 0xffe27a : 0xffffff); }
+  },
+  union(art, enemy, t) {
+    for (let i = 0; i < 2 + (enemy.union ?? 0); i++) { const angle = -t * 3 + i * 1.3; art.low(enemy.x + Math.cos(angle) * 24, enemy.y + 12 + Math.sin(angle) * 8, 0xff8ad8, 0.9, 2); }
   }
 };
 
@@ -124,8 +178,12 @@ export class MonsterArt {
     this.under.clear(); this.over.clear();
     const view = this.scene.cameras.main.worldView;
     for (const enemy of enemies) {
-      if (!enemy.mods.size || enemy.x < view.x - 60 || enemy.x > view.right + 60 || enemy.y < view.y - 60 || enemy.y > view.bottom + 130) continue;
+      const wide = enemy.share === 1 && enemy.mods.size ? 200 : 60; // a aura aparece antes do dono
+      if (enemy.x < view.x - wide || enemy.x > view.right + wide || enemy.y < view.y - wide || enemy.y > view.bottom + wide + 60) continue;
       enemy.seed ??= Math.random();
+      if (enemy.ward > 0) this.dome(enemy);
+      for (const id of enemy.blessed ?? []) this.low(enemy.x - 14 + [...enemy.blessed].indexOf(id) * 8, enemy.y + 18, AURA_COLORS[id], 0.9, 1);
+      if (!enemy.mods.size) continue;
       if (enemy.share < 1) this.small(enemy); else for (const id of enemy.mods) LOOKS[id]?.(this, enemy, this.time, enemy.seed);
     }
   }
@@ -137,6 +195,49 @@ export class MonsterArt {
   }
 
   fade(view, duration, extra = {}) { this.scene.tweens.add({ targets: view, alpha: 0, duration, ...extra, onComplete: () => view.destroy() }); }
+
+  // Um anel no pé
+  ring(enemy, wide, tall, color, t, alpha) {
+    for (let i = 0; i < 14; i++) { const angle = i / 14 * TAU + t; this.low(enemy.x + Math.cos(angle) * wide, enemy.y + 10 + Math.sin(angle) * tall, color, alpha * (i % 2 ? 0.5 : 1)); }
+  }
+
+  // Protegido: a redoma dourada
+  dome(enemy) {
+    for (let i = 0; i < 18; i++) {
+      const angle = i / 18 * TAU;
+      const shine = (i + Math.floor(this.time * 14)) % 6 === 0;
+      this.top(enemy.x - 2 + Math.cos(angle) * 27, enemy.y + 14 - height(enemy) * 0.5 + Math.sin(angle) * height(enemy) * 0.6, shine ? 0xffffff : 0xffc62a, 0.9, shine ? 2 : 1);
+    }
+  }
+
+  // A onda que sai do raro até a borda
+  wave(from, radius, color) {
+    const count = 40;
+    for (let i = 0; i < count; i++) {
+      const angle = i / count * TAU;
+      const bit = this.scene.add.rectangle(from.x, from.y, P * 2, P * 2, i % 4 ? color : 0xffffff).setDepth(8.2);
+      this.fade(bit, 520, { x: from.x + Math.cos(angle) * radius, y: from.y + Math.sin(angle) * radius, ease: 'Cubic.easeOut' });
+    }
+  }
+
+  say(at, text, color) {
+    const view = pixelText(this.scene, at.x, at.y - 44, text, color, 1).setDepth(31);
+    this.fade(view, 1000, { y: at.y - 80 });
+  }
+
+  fly(from, to, color, { count = 1, size = 2, duration = 380 } = {}) {
+    for (let i = 0; i < count; i++) {
+      const bit = this.scene.add.rectangle(from.x, from.y - 10, P * size, P * size, i % 3 ? color : 0xffffff).setDepth(12);
+      this.scene.tweens.add({ targets: bit, x: to.x, y: to.y - 20, duration, delay: i * 35, ease: 'Quad.easeIn', onComplete: () => bit.destroy() });
+    }
+  }
+  soul(from, to, color = 0x9fdcff) { this.fly(from, to, color, { count: 4 }); }
+  link(from, to) { this.fly(from, to, 0xffe27a, { count: 2, size: 1, duration: 160 }); }
+  // O Necromante levanta um corpo
+  raise(from, to) {
+    this.fly(from, to, 0xa050ff, { count: 6, duration: 260 });
+    this.burst(to.x, to.y, [0xa050ff, 0x9dff6a, 0xe0c0ff], { count: 10, angle: -Math.PI / 2, wide: 1.4, reach: 50, duration: 480 });
+  }
 
   // Os vultos do Veloz
   trail(enemy) {

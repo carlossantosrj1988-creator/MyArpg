@@ -45,17 +45,19 @@ export class EnemySystem {
   buildType(base, mods, share, extra = []) {
     const size = mods.reduce((total, id) => total * (1 + ((MONSTER_MOD_BY_ID.get(id).size ?? 1) - 1) * share), 1);
     const counted = share === 1 ? mods.length : 0; // o bando herda, mas continua comum no XP e no que solta
-    return this.mods.applyToMonster({ ...base, scale: base.scale * size, modifiers: counted, rolled: true }, [...toModifiers(mods, share), ...extra]);
+    const growth = extra.reduce((total, { stat, value }) => stat === 'growth' ? total + value : total, 1);
+    return this.mods.applyToMonster({ ...base, scale: base.scale * size * growth, modifiers: counted, rolled: true }, [...toModifiers(mods, share), ...extra]);
   }
+  // free: não dá XP nem item (revivido, clone).
   // category: raridade. bossId: chefe de config/bosses.js. once: não nasce de novo. at: onde nasce. mods, share e pack: ver Enemy
-  spawn(typeName, { category, bossId, once = false, at, mods = [], share = 1, pack = null } = {}) {
+  spawn(typeName, { category, bossId, once = false, at, mods = [], share = 1, pack = null, free = false } = {}) {
     const boss = BOSSES[bossId];
     const rank = boss ? 'unique' : category ?? ENEMY_TYPES[typeName].category;
     const base = this.getBase(typeName, rank, boss);
     const type = this.buildType(base, mods, share);
     const { x, y } = at ?? this.findSpawnPoint(type.radius, once ? ENEMY_SPAWN.callDistance : ENEMY_SPAWN.distance);
     const enemy = new Enemy(this.scene, x, y, type, this.animationSystem, { mods, share, pack });
-    enemy.base = base; enemy.typeName = typeName; enemy.once = once; this.group.add(enemy); enemy.setupBody();
+    enemy.base = base; enemy.typeName = typeName; enemy.once = once; enemy.free = free; this.group.add(enemy); enemy.setupBody();
     return enemy;
   }
   // Mágicos com os mesmos modificadores, ou um raro com comuns que herdam metade. first: modificadores certos (teste)
@@ -115,6 +117,7 @@ export class EnemySystem {
   }
   rebuild(level) {
     this.level = level;
+    this.monsterMods?.clear();
     for (const enemy of [...this.group.getChildren()]) { this.group.remove(enemy); enemy.destroy(); }
     this.populate();
   }
@@ -154,11 +157,12 @@ export class EnemySystem {
     return null;
   }
   kill(enemy) {
-    const { x, y, type, typeName, once, pack } = enemy;
+    const { x, y, type, typeName, once, pack, free } = enemy;
+    this.monsterMods?.onDeath(enemy);
     this.group.remove(enemy); enemy.destroy();
     const burst = this.scene.add.circle(x, y, type.radius, type.color, 0.6).setDepth(8);
     this.scene.tweens.add({ targets: burst, scale: 2.5, alpha: 0, duration: 250, onComplete: () => burst.destroy() });
-    this.onKill?.({ x, y, type });
+    if (!free) this.onKill?.({ x, y, type });
     const { turn } = this;
     const again = (delay, run) => this.scene.time.delayedCall(delay, () => { if (turn === this.turn) run(); });
     if (!once) again(ENEMY_SPAWN.respawnDelay, () => this.spawn(typeName));
