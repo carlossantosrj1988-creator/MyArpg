@@ -177,7 +177,7 @@ Números de nível 1.
 | 45 | Minion Damage | Invocação | Criaturas dão 25% mais dano e têm 25% menos Vida. | **Passiva**, sem mudar número, na **ramificação de criatura** (aceito pelo Carlos). Descrição: *Criaturas dão 25% mais dano e têm 25% menos Vida* |
 | 46 | Minion Life | Invocação | Criaturas têm 30% mais Vida. | **Passiva**, sem mudar número, na **ramificação de criatura** (aceito pelo Carlos). Descrição: *Criaturas têm 30% mais Vida* |
 | 47 | Minion Speed | Movimento, Invocação | Criaturas andam, atacam e conjuram 25% mais rápido. | **Passiva**, sem mudar número, na **ramificação de criatura** (aceito pelo Carlos). Descrição: *Criaturas andam, atacam e conjuram 25% mais rápido* |
-| 48 | Overcharge | Raio | 50% de chance de eletrificar, e o efeito é muito mais forte. 25% menos dano. | |
+| 48 | Overcharge | Raio | 50% de chance de eletrificar, e o efeito é muito mais forte. 25% menos dano. | **Futuro** (Carlos): rever quando eletrificar existir. Palpite do Claude era suporte |
 | 49 | Overloaded Intensity | Excepcional, Magia, Crítico | Perder a Intensidade cheia dá crítico forte por 10 s. | **Descartada**: só funciona com a Intensify, que ficou fora |
 | 50 | Power Charge On Critical | Crítico | Crítico tem 35% de chance de dar carga de poder, e cada carga dá 4% mais dano. | |
 | 51 | Predator | Invocação, Magia, Duração | Você escolhe um alvo, e todas as criaturas atacam ele com mais dano. | |
