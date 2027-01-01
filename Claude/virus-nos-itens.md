@@ -44,3 +44,4 @@ Regra: 3 ou 4 opções por item, de preferência o que nenhum afixo dá. Valores
 
 1. **Corpo [DECIDIDO]:** +15 a 25% da Defesa, Evasão ou Escudo da peça; +5 a 8% de Vida máxima; +1% no máximo das resistências elementais. O "5% menos dano recebido" o Carlos tirou: forte demais aqui. Guardado: parte do dano levado volta como Vida (precisa de regra nova).
 2. **Cabeça [DECIDIDO]:** +10 a 15 de Aura; +4 a 7% de Mana máxima; +10 a 15% de chance de crítico (aumentada). Desligado até existir lacaio: +1 nível dos lacaios.
+3. **Luvas [DECIDIDO]:** 3 a 5% de penetração elemental (fogo, gelo e raio juntos, um mod só); +1 nível das habilidades corpo a corpo; +1 nível das habilidades de projétil (mods **separados**, vem um ou outro); +3 a 5% de velocidade de ataque e conjuração. **[TESTE]** Os de +1 nível são os mais raros.
