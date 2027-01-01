@@ -219,11 +219,11 @@ Números de nível 1.
 |---|---|---|---|---|
 | 1 | Annihilation | Excepcional, Área | Quem você mata tem 25% de chance de explodir, com dano igual a 10% da Vida dele, num elemento sorteado. | **Descartada** |
 | 2 | Blessed Call | Grito, Duração | O grito de guerra cria chão consagrado. | **Descartada**: depende de grito de guerra |
-| 3 | Burning Damage | Fogo | 20% mais dano de queimadura. | |
+| 3 | Burning Damage | Fogo | 20% mais dano de queimadura. | **Futuro** (Carlos): rever com os efeitos dos elementos, quando queimar existir |
 | 4 | Cast on Melee Kill | Corpo a corpo, Ataque, Magia, Gatilho | Matar com golpe corpo a corpo solta uma magia sozinha. | |
 | 5 | Cast when Damage Taken | Magia, Gatilho | Depois de receber certo dano, solta uma magia sozinha, com 65% menos dano. | |
 | 6 | Cold to Fire | Gelo, Fogo | Metade do dano de gelo vira fogo, e ainda ganha 10% do gelo como fogo extra. | |
-| 7 | Combustion | Fogo | 25% de chance de queimar, 10% mais dano de fogo, e quem queima perde 10% de resistência a fogo. | |
+| 7 | Combustion | Fogo | 25% de chance de queimar, 10% mais dano de fogo, e quem queima perde 10% de resistência a fogo. | **Futuro** (Carlos): rever com os efeitos dos elementos, quando queimar existir |
 | 8 | Cruelty | Duração | 15% mais dano no golpe, e o golpe deixa o seu dano com o tempo mais forte por 4 s. | |
 | 9 | Divine Blessing | Aura, Duração, Bênção | A aura não reserva nada e fica ligada só por um tempo, gastando Mana. | |
 | 10 | Divine Sentinel | Excepcional, Área, Invocação | As sentinelas invocadas vêm com uma aura sorteada. | |
@@ -235,8 +235,8 @@ Números de nível 1.
 | 16 | Generosity | Aura | A aura fica 20% mais forte nos aliados, mas não vale para você. | |
 | 17 | Guardian's Blessing | Aura, Bênção, Invocação | A aura não reserva nada enquanto uma criatura sua estiver viva, mas machuca ela e fica 30% mais fraca. | |
 | 18 | Hallow | Físico, Fogo, Corpo a corpo, Ataque | Golpe corpo a corpo marca o inimigo com chama sagrada por 6 s, e os próximos golpes dão mais dano. | |
-| 19 | Ignite Proliferation | Fogo, Área | A queimadura se espalha para os inimigos perto e dá 15% mais dano. | |
-| 20 | Immolate | Fogo | Soma dano de fogo contra quem está queimando. | |
+| 19 | Ignite Proliferation | Fogo, Área | A queimadura se espalha para os inimigos perto e dá 15% mais dano. | **Futuro** (Carlos): rever com os efeitos dos elementos, quando queimar existir |
+| 20 | Immolate | Fogo | Soma dano de fogo contra quem está queimando. | **Futuro** (Carlos): rever com os efeitos dos elementos, quando queimar existir |
 | 21 | Infernal Legion | Fogo, Área, Invocação | As criaturas pegam fogo: queimam quem está perto e perdem Vida aos poucos. | |
 | 22 | Inspiration | Crítico | A habilidade custa 25% menos Mana. Gastar Mana acumula dano elemental e crítico. | |
 | 23 | Multiple Totems | Totem | Você pode ter mais 2 totens, e eles dão 40% menos dano. | |
