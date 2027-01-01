@@ -112,7 +112,7 @@ Nomes **[DECIDIDO]** pelo Carlos: **Ataque Duplo**, **Ataque Elemental** e **Tir
      - **[TESTE]** os monstros atacam quem estiver mais perto, você ou ela. Só dá para reviver na base. Sem a passiva, o que ela vestia vai para o baú.
      - **[PENDENTE]** auras dela (as auras ainda não existem).
 - **[DECIDIDO]** **Velocidade de projétil muda o alcance**, como no PoE 1: mais rápido vai mais longe, mais devagar cai antes. **Feito (0.33)** para todos os projéteis: 340 px na velocidade normal.
-- As 4 do Combatente estão definidas; falta o Carlos dizer que terminou para aplicar e refazer as imagens.
+- **Feito (0.33 a 0.35):** as 4 do Combatente funcionam, e as imagens foram refeitas com cara de combate: espada e pistola cruzadas; soldado que investe deixando vultos; bala cravando no chão; dois soldados de costas, um deles feito de luz. **[TESTE]** arte do Claude.
 - **[PENDENTE]** Como se ganham os 2 pontos. Hoje já vêm livres. Remover custa 1 Desfazer.
 - **[DECIDIDO]** Passivas médias **menores** (0.9), a pedido do Carlos, para dar contraste com os planetas. A disposição da árvore fica como está.
 - **[DECIDIDO]** A árvore precisa ter **espaço livre** em volta das médias para essa iluminação caber.

@@ -6,57 +6,169 @@ const DITHER = [0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5];
 const WHITE = [255, 255, 255];
 const ASH = ['#0b0b0e', '#1a1a1f', '#2c2c33', '#44444d', '#62626c', '#85858f', '#a8a8b0'].map(toRgb);
 const SHADES = {
-  whirl: ['#1a0406', '#4a0a0c', '#8e1a10', '#d8401a', '#ff8a3c', '#ffd080', '#ffffff'],
-  flame: ['#020818', '#06183c', '#0c3a80', '#1c70d0', '#4cb0ff', '#a8e4ff', '#ffffff'],
-  eye: ['#140a02', '#3c2006', '#7a460c', '#c07c18', '#f4b430', '#ffe28a', '#ffffff'],
-  quake: ['#0a0420', '#200c4a', '#42208a', '#6e40cc', '#a078ff', '#d8c0ff', '#ffffff']
+  arms: ['#140304', '#4a0a0c', '#8e1a10', '#d8401a', '#ff8a3c', '#ffd898', '#ffffff'],
+  dash: ['#020614', '#06183c', '#0c3a80', '#1c70d0', '#4cb0ff', '#a8e4ff', '#ffffff'],
+  shell: ['#100802', '#3c2006', '#7a460c', '#c07c18', '#f4b430', '#ffe69a', '#ffffff'],
+  twins: ['#06020f', '#200c4a', '#42208a', '#6e40cc', '#a078ff', '#d8c0ff', '#ffffff']
 };
 for (const name of Object.keys(SHADES)) SHADES[name] = SHADES[name].map(toRgb);
 const fract = (value) => value - Math.floor(value);
 
+// Distância até um traço grosso: negativa por dentro
+const shape = (bars) => bars.map(([ax, ay, bx, by, thick, end = thick]) => {
+  const [dx, dy] = [bx - ax, by - ay];
+  return { ax, ay, dx, dy, thick, slim: end - thick, per: 1 / (dx * dx + dy * dy || 1) };
+});
+function body(x, y, bars) {
+  let best = 9;
+  for (let i = 0; i < bars.length; i++) {
+    const one = bars[i];
+    const [px, py] = [x - one.ax, y - one.ay];
+    let along = (px * one.dx + py * one.dy) * one.per;
+    along = along < 0 ? 0 : along > 1 ? 1 : along;
+    const [qx, qy] = [px - one.dx * along, py - one.dy * along];
+    const far = Math.sqrt(qx * qx + qy * qy) - one.thick - one.slim * along;
+    if (far < best) best = far;
+  }
+  return best;
+}
+const EDGE = 0.05; // contorno escuro em volta das figuras
+
+// Soldado que investe, curvado para a frente, de espada na mão
+const RUNNER = shape([
+  [0.27, -0.43, 0.27, -0.43, 0.13], [0.16, -0.22, -0.1, 0.14, 0.19, 0.14], // cabeça e tronco
+  [-0.08, 0.16, 0.24, 0.3, 0.12, 0.1], [0.24, 0.3, 0.16, 0.62, 0.1, 0.07], [0.16, 0.64, 0.3, 0.64, 0.06], // perna da frente
+  [-0.12, 0.16, -0.36, 0.4, 0.12, 0.09], [-0.36, 0.4, -0.62, 0.4, 0.085, 0.06], // perna de trás
+  [0.14, -0.46, 0.42, -0.42, 0.04], [0.18, -0.2, 0.42, -0.02, 0.08], [0.1, -0.2, -0.2, -0.16, 0.06] // braços
+]);
+const RUNNER_BLADE = shape([[0.42, -0.02, 0.84, -0.3, 0.045, 0.015]]);
+// Soldado de lado, de costas para o meio. O irmão é o mesmo, espelhado
+const GUARD = shape([
+  [0.2, -0.43, 0.2, -0.43, 0.13], [0.08, -0.5, 0.36, -0.48, 0.035], // cabeça e capacete
+  [0.17, -0.2, 0.15, 0.14, 0.15, 0.12], // tronco
+  [0.2, 0.16, 0.36, 0.42, 0.09, 0.07], [0.36, 0.42, 0.38, 0.8, 0.065], [0.12, 0.16, 0.1, 0.8, 0.09, 0.065], // pernas
+  [0.2, -0.2, 0.48, -0.12, 0.065] // braço
+]);
+const GUN = shape([[0.48, -0.15, 0.68, -0.17, 0.055], [0.5, -0.12, 0.49, 0, 0.04]]);
+const SABER = shape([[0.46, -0.1, 0.56, -0.58, 0.05, 0.02], [0.39, -0.18, 0.56, -0.15, 0.03]]);
+
+// Pistola: cano, caixa, coronha e cão. Espada: guarda, punho e pomo
+const PISTOL = shape([[-0.2, 0, 0.66, 0, 0.1], [-0.36, 0.02, 0.14, 0.07, 0.15, 0.09], [-0.36, 0.08, -0.54, 0.44, 0.13, 0.15], [-0.34, -0.12, -0.46, -0.27, 0.05], [0.66, 0, 0.7, 0, 0.13], [0.58, -0.12, 0.58, -0.15, 0.03]]);
+const HILT = shape([[-0.38, -0.27, -0.38, 0.27, 0.055], [-0.42, 0, -0.68, 0, 0.05], [-0.74, 0, -0.74, 0, 0.08]]);
+
 // Cada um devolve a claridade, de 0 a 6. x e y vão de -1 a 1
 const ARTS = {
-  // Redemoinho de lâminas: três cortes que giram atrás um do outro
-  whirl(x, y, t) {
-    const far = Math.hypot(x, y);
-    const turn = fract((Math.atan2(y, x) + far * 2.6 - t * 3.4) / (Math.PI * 2) * 3);
-    const blade = turn < 0.5 ? (turn / 0.5) ** 2.2 : Math.max(0, 1 - (turn - 0.5) / 0.05);
-    const core = Math.max(0, 1 - far / 0.26);
-    return 0.9 + blade * 5 * Math.min(1, far * 2.2) * (1.15 - far * 0.45) + core * 6;
+  // Ajuste de Armamento: espada e pistola cruzadas, com o clarão do tiro
+  arms(x, y, t) {
+    const beat = fract(t * 0.55);
+    const flash = Math.max(0, 1 - beat / 0.22);
+    // A pistola, deitada na outra diagonal, apontada para cima, à esquerda. u anda pelo cano, v é o lado do punho
+    const u = (-x - y) * 0.7071 - flash * -0.05;
+    const v = (x - y) * -0.7071;
+    const gun = body(u, v, PISTOL);
+    const guard = Math.abs(Math.hypot(u + 0.12, v - 0.26) - 0.12) - 0.03;
+    // A espada, por cima
+    const p = (x - y) * 0.7071;
+    const q = (x + y) * 0.7071;
+    const blade = p > -0.36 && p < 0.84 ? Math.abs(q) - 0.1 * Math.min(1, (0.84 - p) / 0.22) : 9;
+    const hilt = body(p, q, HILT);
+    if (hilt < 0) return 3.4 + (q < 0 ? 1 : 0);
+    if (blade < 0) {
+      const shine = Math.abs(p - fract(t * 0.4) * 2.4 + 0.8) < 0.09 ? 1.5 : 0;
+      return Math.abs(q) < 0.018 ? 3 : (q < 0 ? 5.6 : 4.2) + shine;
+    }
+    if (Math.min(hilt, blade) < EDGE) return 0;
+    if (gun < 0 && u > 0.7 && Math.abs(v) < 0.06) return 0; // boca do cano
+    if (gun < 0 || guard < 0) return u < -0.3 && v > 0.1 ? 2.6 : v < -0.02 ? 5.2 : 3.7;
+    if (Math.min(gun, guard) < EDGE) return 0;
+    const far = Math.hypot(u - 0.84, v);
+    const star = Math.max(0, 1 - far / (0.24 + 0.16 * Math.abs(Math.cos(Math.atan2(v, u - 0.84) * 3))));
+    const smoke = Math.max(0, 0.22 - Math.hypot(x + 0.52 + Math.sin(y * 9 + t * 2) * 0.05, y + 0.66 + beat * 0.2)) * 7 * (1 - beat);
+    return 1.5 + (1 - Math.hypot(x, y)) * 1.1 + star * 7 * flash + smoke;
   },
-  // Chama azul que respira, com o miolo branco
-  flame(x, y, t) {
-    const up = (0.74 - y) / 1.5; // 0 embaixo, 1 na ponta
-    if (up < 0 || up > 1) return 0.5 + Math.max(0, 0.5 - Math.abs(x)) * 0.8;
-    const lean = Math.sin(up * 5 - t * 4.2) * 0.16 * up + Math.sin(up * 11 - t * 7) * 0.05 * up;
-    const wide = 0.56 * Math.sin(Math.min(1, up * 1.5 + 0.16) * Math.PI * 0.5) * (1 - up) ** 0.62 * (1 + Math.sin(t * 2.2) * 0.06);
-    const deep = 1 - Math.abs(x - lean) / Math.max(0.01, wide);
-    if (deep < 0) return 0.6 + Math.max(0, 0.45 + deep * 0.35) * 2;
-    return 2.6 + Math.min(1, deep * 1.25) * 3.6 * (1 - up * 0.35);
+  // Combate Técnico: o soldado investe, deixa vultos para trás, e os tiros passam por ele
+  dash(x, y, t) {
+    x = x / 1.16 + 0.02; y = y / 1.16 + 0.04;
+    const bob = Math.sin(t * 7) * 0.02;
+    const blade = body(x, y - bob, RUNNER_BLADE);
+    const man = body(x, y - bob, RUNNER);
+    if (blade < 0) return 6;
+    if (man < 0) return man > -0.045 && x + y * 0.3 > -0.05 ? 5.4 : 0.2;
+    const ghosts = [0.26, 0.5].map((back) => body(x + back + Math.sin(t * 5 + back * 9) * 0.03, y - bob, RUNNER));
+    const row = Math.floor((y + 1) * 9);
+    const wind = fract(x * 0.55 + t * (1.1 + row % 3 * 0.35) + row * 0.37);
+    const streak = row % 2 === 0 && wind > 0.72 ? (wind - 0.72) * 6 : 0;
+    const ground = y > 0.7 ? -1.2 : 0;
+    const base = 3.1 - Math.abs(y) * 1.1 + streak + ground;
+    if (ghosts[0] < 0) return 1.5;
+    if (ghosts[1] < 0) return 2.2;
+    return man < EDGE ? base + 1 : base;
   },
-  // Olho que procura o alvo, com a pupila em fenda; pisca de vez em quando
-  eye(x, y, t) {
-    const blink = fract(t * 0.19) < 0.035 ? 0.12 : 1;
-    const lid = 0.6 * (1 - (x / 0.94) ** 2) * blink;
-    if (Math.abs(x) > 0.94 || Math.abs(y) > lid) return 1.1 + Math.max(0, 0.35 - Math.abs(Math.abs(y) - lid)) * 3.4;
-    const look = Math.sin(t * 0.7) * 0.16;
-    const far = Math.hypot(x - look, y * 1.02);
-    if (far > 0.5) return 4.5 - Math.abs(x) * 2.2 + (lid - Math.abs(y)) * 1.6;
-    if (Math.abs(x - look) < 0.1 * (1 - Math.abs(y) / 0.56)) return 0;
-    if (Math.hypot(x - look + 0.16, y + 0.18) < 0.085) return 6;
-    return (far > 0.44 ? 0.8 : 2.6) + Math.sin(Math.atan2(y, x - look) * 15) * 0.8 + (1 - far / 0.5) * 2.4;
+  // Projéteis Colisores: a bala crava no chão, racha tudo e joga pedra para cima
+  shell(x, y, t) {
+    const beat = fract(t * 0.7);
+    const hit = Math.max(0, 1 - beat / 0.45);
+    const [hx, hy] = [0.14, 0.36]; // onde bate
+    // A bala vem de cima, à esquerda. u: da ponta para trás
+    const [dx, dy] = [0.6, 0.8];
+    const u = (hx - x) * dx + (hy - y) * dy - 0.03 - hit * 0.02;
+    const v = (x - hx) * dy - (y - hy) * dx;
+    const wide = u < 0 || u > 0.84 ? -1 : 0.2 * Math.min(1, Math.sqrt(u / 0.34));
+    const side = Math.abs(v) - wide;
+    const soil = 0.42 + Math.sin(x * 11) * 0.025 + Math.max(0, 0.3 - Math.abs(x - hx)) * 0.35;
+    if (wide > 0 && side < 0 && y < soil) {
+      if (Math.abs(u - 0.4) < 0.025 || Math.abs(u - 0.74) < 0.025) return 1;
+      return (u > 0.4 ? 3.3 : 4.3) + (v > 0.02 && v < 0.11 ? 1.9 : 0) - (v < -0.1 ? 1.5 : 0);
+    }
+    if (wide > 0 && side < EDGE && y < soil) return 0;
+    const far = Math.hypot(x - hx, y - hy);
+    const angle = Math.atan2(y - hy, x - hx);
+    if (y > soil) { // chão, com rachaduras acesas
+      const crack = Math.abs(Math.sin(angle * 4 + Math.sin(far * 15) * 0.5)) < 0.13;
+      return crack ? 3.2 + hit * 2.6 - far * 1.6 : 0.5 + (y - soil < 0.05 ? 2.4 : 0);
+    }
+    for (let i = 0; i < 7; i++) { // pedras
+      const toss = -0.35 - i * 0.37;
+      const fly = 0.16 + Math.sqrt(beat) * (0.5 + i % 3 * 0.14);
+      if (Math.abs(x - hx - Math.cos(toss) * fly) + Math.abs(y - hy - Math.sin(toss) * fly - beat * beat * 0.5) < 0.085 - beat * 0.03) return 0;
+    }
+    const rays = Math.abs(Math.sin(angle * 5 + 0.5)) ** 3;
+    const burst = Math.max(0, 1 - far / (0.4 + rays * 0.34));
+    const trail = u > 0.84 && Math.abs(v) < 0.17 ? 1.4 + Math.sin(v * 60 + t * 20) * 0.7 : 0;
+    return 1.5 + burst * (2.6 + hit * 3.4) + trail + (1 - far) * 0.5;
   },
-  // Chão rachado, com a onda que sai do meio e acende as rachaduras
-  quake(x, y, t) {
-    const far = Math.hypot(x, y);
-    const angle = Math.atan2(y, x);
-    const wave = fract(far * 0.9 - t * 0.62);
-    const ring = wave > 0.78 ? (wave - 0.78) / 0.22 : 0;
-    const crack = Math.abs(Math.sin(angle * 3.5 + Math.sin(far * 13) * 0.5)) < 0.07 + 0.03 / (far + 0.12);
-    const core = Math.max(0, 1 - far / 0.24);
-    return 1.1 + (1 - far) * 0.7 + ring * 3.8 * (1.1 - far * 0.5) + (crack ? 1.9 + ring * 2 : 0) + core * 5.5;
+  // Irmãos de Combate: de costas um para o outro. O da esquerda é o duplo, feito de luz
+  twins(x, y, t) {
+    x /= 1.28; y = y / 1.28 + 0.02; // de perto: no tamanho da árvore as figuras precisam ser grandes
+    const breath = Math.sin(t * 2.2) * 0.012;
+    const mine = body(x, y - breath, GUARD);
+    const [tx, ty] = [-x, y + breath];
+    const twin = body(tx, ty, GUARD);
+    const gun = body(x, y - breath, GUN);
+    const saber = body(tx, ty, SABER);
+    if (mine < 0 || gun < 0) return Math.min(mine, gun) > -0.04 && x > 0.14 ? 4.6 : 0;
+    if (saber < 0) return 6;
+    if (twin < 0) return twin > -0.045 ? 6 : 3.7 + Math.sin(y * 26 - t * 6) * 0.6;
+    if (Math.min(twin, saber) < EDGE) return 0.4;
+    const shot = Math.max(0, 1 - fract(t * 0.6 + 0.3) / 0.2) * Math.max(0, 1 - Math.hypot(x - 0.74, y + 0.17) / 0.2) * 7;
+    if (y > 0.82) return 0.4;
+    const ray = Math.sin(Math.atan2(y - 0.1, x) * 12 + t * 0.5) > 0 ? 0.6 : 0;
+    const moon = Math.hypot(x, y + 0.18);
+    return shot + (moon < 0.62 ? 3.1 - moon : 1.5 + ray);
   }
 };
+
+// O cinza não se mexe: a claridade de cada ponto é calculada uma vez por tamanho
+const still = new Map();
+function getStill(art, inner) {
+  const key = `${art}:${inner}`;
+  if (!still.has(key)) {
+    if (still.size > 24) still.clear();
+    const wide = inner * 2 + 1;
+    still.set(key, Float32Array.from({ length: wide * wide }, (_, at) => ARTS[art]((at % wide - inner) / (inner + 0.5), (Math.floor(at / wide) - inner) / (inner + 0.5), 1.3) * 0.95));
+  }
+  return still.get(key);
+}
 
 // part: 0 a 1 da conquista (1 = já conquistado). open: dá para pegar agora
 export function drawMedallion(raster, [cx, cy], radius, { art, color }, { live, open, part = 1, t }) {
@@ -64,6 +176,7 @@ export function drawMedallion(raster, [cx, cy], radius, { art, color }, { live, 
   const inner = radius - frame;
   const size = inner + 0.5;
   const draw = ARTS[art];
+  const gray = live && part >= 1 ? null : getStill(art, inner);
   const filled = live ? part * 1.25 : 0; // até onde a cor já chegou
   const breath = open && !live ? 0.35 + 0.35 * Math.sin(t * 3) : 0;
   raster.disc(cx, cy, radius + 2, [6, 4, 10]);
@@ -75,7 +188,7 @@ export function drawMedallion(raster, [cx, cy], radius, { art, color }, { live, 
       const lit = far < filled;
       const noise = DITHER[((cy + y) & 3) * 4 + ((cx + x) & 3)] / 16 - 0.5;
       const dome = far > 0.8 ? (far - 0.8) * 6 : 0; // a beirada afunda, como vidro
-      let level = draw(nx, ny, lit ? t : 1.3) * (lit ? 1 : 0.72) + breath - dome + noise * 0.9;
+      let level = (lit ? draw(nx, ny, t) : gray[(y + inner) * (inner * 2 + 1) + x + inner]) + breath - dome + noise * 0.9;
       if (lit && part < 1 && filled - far < 0.16) level = 6; // a frente da cor é uma linha de luz
       const glass = nx + ny < -0.95 && far < 0.9 && far > 0.78 ? 1.4 : 0;
       raster.set(cx + x, cy + y, (lit ? SHADES[art] : ASH)[Math.max(0, Math.min(6, Math.round(level + glass)))]);
