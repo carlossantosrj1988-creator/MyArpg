@@ -85,11 +85,11 @@ Fontes: a lista oficial da GGG (fórum do PoE, "What's Next for Archnemesis Modi
 | [x] | 49 | **Camaleão** | troca de elemento a cada 4 s; só o elemento da vez machuca de verdade |
 | [x] | 50 | **Repetidor** | repete a habilidade 2 vezes e depois fica parado 1,5 s |
 | [x] | 51 | **Clones** | cria cópias que duram 5 s e não dão item |
-| [ ] | 52 | **Último suspiro** | ao morrer, um fantasma imortal dele luta por 5 s |
-| [ ] | 53 | **Condutor de almas** | ao morrer, revive até 30 monstros em volta |
-| [ ] | 54 | **União** (só mágico) | cada morte no bando deixa os outros maiores e com +40% de Vida |
-| [ ] | 55 | **Detonador** | usa os corpos no chão como bomba |
-| [ ] | 56 | **Opulento** | solta muito mais item, e tem uma armadilha junto |
+| [x] | 52 | **Último suspiro** | ao morrer, um fantasma imortal dele luta por 5 s |
+| [-] | 53 | **Condutor de almas** | ao morrer, revive até 30 monstros em volta |
+| [x] | 54 | **União** (só mágico) | cada morte no bando deixa os outros maiores e com +40% de Vida |
+| [x] | 55 | **Detonador** | usa os corpos no chão como bomba |
+| [-] | 56 | **Opulento** | solta muito mais item, e tem uma armadilha junto |
 
 Deixei de fora o que já temos com outro nome, as maldições, atordoar, os estados elementais e os deuses.
 
@@ -163,3 +163,25 @@ Deixei de fora o que já temos com outro nome, as maldições, atordoar, os esta
 - **50. Repetidor**: entra. Repete a habilidade mais 2 vezes bem rápido e depois trava por 1,5 s.
 - **51. Clones**: entra. **2 cópias** de 5 s, com metade do dano, sem XP nem item.
 - (O Carlos só comentou o Camaleão; nos outros ficaram os números sugeridos.)
+- **52. Último suspiro**: entra. Ao morrer, um fantasma imortal dele luta por 5 s.
+- **53. Condutor de almas**: **fora**.
+- **54. União** (só mágico): entra. Cada morte no bando deixa os outros maiores e com **+20%** de Vida.
+- **55. Detonador**: entra. Estoura os corpos que já estão no chão, com aviso de 1,5 s.
+- **56. Opulento**: **fora**.
+
+**As duas listas acabaram.** De 56: 49 entram, 4 guardados (16, 17, 37 e 40) e 3 fora (35, 53 e 56).
+
+## Combinações perigosas
+
+**[TESTE]** Sugestão do Claude: nunca sortear estes pares no mesmo raro. Esperando o Carlos.
+
+- **Vampiro + Regenera**: no nível 100, cura uns 126 por segundo acertando 1 golpe por segundo.
+- **Necromante + Covarde**: metade do dano vai para um bando que sempre volta.
+- **Intangível + Ceifador**: obriga a ficar perto, e perto não cura.
+
+## Falta decidir
+
+- Quanto é a "parte" que os comuns do raro herdam.
+- A chance (peso) de cada modificador e a partir de que nível aparece.
+- Tamanho das auras e dos efeitos de perto, e como aparecem na tela.
+- De quanto em quanto tempo o Necromante revive.
