@@ -9,3 +9,4 @@ Valor **por pequena**. Sem número dito por ele: o do PoE 1, como [TESTE].
 - **AMPULHETA** [DECIDIDO]: 6% de velocidade de conjuração em cada uma das 3.
 - **CAJADO** [DECIDIDO]: tronco (1) com 10% de dano em área aumentado; lado CONCENTRAR (2) com 12% de dano em área aumentado em cada; lado EXPANDIR (2) com 5% de área de efeito aumentada em cada. O tronco fica.
 - **MAGO** [DECIDIDO]: vira **um caminho só**, com 6% de velocidade de conjuração em cada pequena. [TESTE] fica o caminho curto: 4 pequenas (saem g237, g238 e g239), 24% ao todo.
+- **CRISTAL** [DECIDIDO]: 4% de Escudo de Vida aumentado em cada uma das 4.
