@@ -79,3 +79,4 @@ FOR + DES fechado.
 - **JAVALI** [DECIDIDO]: 4% de Vida máxima aumentada em cada uma das 4.
 - **ESCUDO** [DECIDIDO]: +1% de bloqueio em cada uma das 4.
 - **BIGORNA** [DECIDIDO]: 5% de área de efeito aumentada em cada uma das 3.
+- **MACHADO** [DECIDIDO]: 10% de dano de ataque aumentado em cada uma das 5. A **média Carrasco perde o roubo de modificador**: forte demais, guardado para um item único ou para o futuro. Fica só os 25% mais dano contra metade da vida ou menos.
