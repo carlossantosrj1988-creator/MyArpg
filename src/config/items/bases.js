@@ -113,7 +113,7 @@ const armours = Object.entries(ARMOUR_ROWS).flatMap(([family, { stats, rows }]) 
     const ranges = stats.length === 1 ? [cell] : cell;
     const name = `${PIECE_NAMES[family][piece]} ${AGREEMENT[line]?.[piece] ?? line}`;
     return gear(PIECES[piece], index, name, {
-      category: 'armour', family, requirements: familyRequires(family, index),
+      category: 'armour', family, theme: line.replace(/^de /, ''), requirements: familyRequires(family, index),
       defences: Object.fromEntries(stats.map((stat, i) => [stat, ranges[i]]))
     });
   })));

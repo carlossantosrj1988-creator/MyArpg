@@ -6,8 +6,8 @@ import { getItemName, getLocalStats, describeMod, formatNumber, RARITY_NAMES } f
 import { CHARACTER_SKILLS } from '../config/skills.js';
 import { SUPPORT_GEMS, SUPPORT_RARITIES, SUPPORT_TAGS, getSupport } from '../config/supports.js';
 import { describeDrop } from '../systems/CurrencySystem.js';
-import { currencyIcon } from './icons/index.js';
-import { itemIcon, slotIcon, heroArt } from './itemArt.js';
+import { currencyIcon, itemPicture } from './icons/index.js';
+import { slotIcon, heroArt } from './itemArt.js';
 
 // Tela Itens: mochila de um lado, personagem no meio e equipamento do outro.
 // Tocar num item troca o personagem pela descrição dele.
@@ -175,7 +175,7 @@ export class ItemsPanel {
     const base = getItemBase(item);
     const usable = this.equipment.getSlotOf(item) ? this.equipment.isActive(item) : !this.equipment.getMissing(item).length;
     return `<button type="button" class="it-tile ${item.rarity} ${item === this.selected ? 'on' : ''} ${usable ? '' : 'locked'}" ${attributes}>` +
-      `<i>${itemIcon(base.item)}${item.identified ? '' : '<em>?</em>'}</i>${label}</button>`;
+      `<i>${itemPicture(base)}${item.identified ? '' : '<em>?</em>'}</i>${label}</button>`;
   }
 
   buildBag() {
@@ -311,7 +311,7 @@ export class ItemsPanel {
     this.flash = false;
     return `<article class="it-card ${item.rarity} ${item.corrupted ? 'corrupted' : ''} ${flash}">
         <button type="button" class="it-back" data-do="back" aria-label="Voltar ao personagem">‹</button>
-        <h4>${getItemName(item)}</h4>
+        <div class="it-face">${itemPicture(base)}<h4>${getItemName(item)}</h4></div>
         <p class="type">${ITEM_TYPE_NAMES[base.item]}${hands} · ${RARITY_NAMES[item.rarity]} · nível do item ${item.itemLevel}</p>
         <ul class="stats">${statLines(item)}</ul>
         ${item.implicits.length ? `<ul class="implicits">${item.implicits.map((mod) => `<li class="${mod.virus ? 'virus' : ''}">${describeMod(mod)}</li>`).join('')}</ul>` : ''}

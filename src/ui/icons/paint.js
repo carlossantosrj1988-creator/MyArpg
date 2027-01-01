@@ -67,3 +67,21 @@ export class Icon {
 
 export const star = (cx, cy, r, inner, n, turn = 0) => poly(...Array.from({ length: n * 2 }, (_, i) => { const a = turn + i * Math.PI / n - Math.PI / 2, f = i % 2 ? inner : r; return [cx + Math.cos(a) * f, cy + Math.sin(a) * f]; }));
 export const bolt = (x, y, s = 1) => poly([x + 3 * s, y - 9 * s], [x - 5 * s, y + 1.5 * s], [x - 0.5 * s, y + 1.5 * s], [x - 3 * s, y + 9 * s], [x + 5.5 * s, y - 2.5 * s], [x + 0.8 * s, y - 2.5 * s]);
+
+// Cor qualquer em seis passos: matiz, saturação e quanto clareia (-0.2 a 0.2)
+export const tint = (h, s, shift = 0) => [0.07, 0.18, 0.33, 0.5, 0.7, 0.92].map((l) => {
+  const light = Math.max(0.03, Math.min(0.96, l + shift * (1 - Math.abs(l - 0.5))));
+  const f = (n) => { const k = (n + h / 30) % 12; return Math.round(255 * (light - s * Math.min(light, 1 - light) * Math.max(-1, Math.min(k - 3, 9 - k, 1)))); };
+  return [f(0), f(8), f(4)];
+});
+Object.assign(MAT, {
+  wood: tint(26, 0.5), rust: tint(18, 0.55, -0.06), bronze: tint(30, 0.62), olive: tint(78, 0.3, -0.05), khaki: tint(44, 0.32, 0.04), sand: tint(36, 0.4, 0.08),
+  orange: tint(26, 0.92), yellow: tint(48, 0.92, 0.04), teal: tint(172, 0.6, -0.04), navy: tint(222, 0.5, -0.12), ghost: tint(150, 0.7, 0.12), moss: tint(105, 0.35, -0.08),
+  brown: tint(24, 0.38, -0.1), plum: tint(285, 0.45, -0.1), bone: tint(44, 0.3, 0.14), black: tint(235, 0.16, -0.24), silver: tint(215, 0.1, 0.1), lime: tint(110, 0.95)
+});
+
+// Desenha deitado e gira: u anda ao longo da arma (o cabo fica no negativo), v atravessa
+export const turn = (angle, cx = 16, cy = 16) => {
+  const [c, s] = [Math.cos(angle), Math.sin(angle)];
+  return (shape) => (x, y) => shape((x - cx) * c + (y - cy) * s, -(x - cx) * s + (y - cy) * c);
+};

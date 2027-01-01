@@ -19,7 +19,7 @@ const ICONS = {
   belt: '<path class="f" d="M3 17h42v14H3z"/><path d="M17 13h14v22H17zM24 24h9"/><path d="M8 24h2M38 24h2"/>'
 };
 
-export const itemIcon = (item) => svg(ICONS[item] ?? '');
+const itemIcon = (item) => svg(ICONS[item] ?? '');
 export const slotIcon = (slot) => itemIcon({ hand1: 'knife', hand2: 'shield', ring1: 'ring', ring2: 'ring' }[slot] ?? slot);
 
 // Cada parte acende na cor do item vestido (data-part = espaço).

@@ -350,3 +350,4 @@ Testado em navegador com toque simulado (dano, morte, três reinícios, joystick
 - 0.42: busca na árvore (`src/ui/tree/search.js`, `PassiveTreePanel.openSearch/runSearch/drawFound`). Passiva nova entra na busca sozinha, pela descrição.
 - **Árvore 1.0 pronta** (decretada pelo Carlos, jogo na 0.44).
 - 0.45: ícones em pixel de 32 × 32 feitos por código em `src/ui/icons` (`paint.js` o pincel, `coins.js`, `books.js`, `stones.js`, `index.js`). `tools/arte-icones/folha.mjs` monta a folha para conferir.
+- 0.46: desenho dos 216 itens: `weapons.js`, `shields.js`, `jewels.js` (por nome) e `armour.js` (por tema; `theme` na base). Item novo precisa de desenho, e o teste `tests/icons.test.js` cobra.

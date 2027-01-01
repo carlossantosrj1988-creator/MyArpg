@@ -2,6 +2,10 @@ import { N } from './paint.js';
 import { COINS } from './coins.js';
 import { BOOKS } from './books.js';
 import { stone } from './stones.js';
+import { WEAPONS } from './weapons.js';
+import { SHIELDS } from './shields.js';
+import { JEWELS } from './jewels.js';
+import { armour } from './armour.js';
 
 // Desenhos em pixel dos itens, feitos por código. Cada um é pintado uma vez, na primeira vez que aparece.
 const urls = new Map();
@@ -18,6 +22,10 @@ function toUrl(key, make) {
   return urls.get(key);
 }
 const img = (key, make) => `<img class="px" src="${toUrl(key, make)}" alt="" draggable="false">`;
+
+// O desenho de uma base de item (config/items/bases.js)
+export const getPainter = ({ name, category, theme, family, item }) => (category === 'armour' ? () => armour(theme, family, item) : WEAPONS[name] ?? SHIELDS[name] ?? JEWELS[name]);
+export const itemPicture = (base) => img(`item:${base.id}`, getPainter(base));
 
 // entry: { kind, id, tier } da bolsa
 export function currencyIcon({ kind, id, tier }) {
