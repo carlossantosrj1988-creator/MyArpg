@@ -224,7 +224,7 @@ Números de nível 1.
 | 5 | Cast when Damage Taken | Magia, Gatilho | Depois de receber certo dano, solta uma magia sozinha, com 65% menos dano. | **Futuro** (Carlos): a família "solta sozinha" volta junta |
 | 6 | Cold to Fire | Gelo, Fogo | Metade do dano de gelo vira fogo, e ainda ganha 10% do gelo como fogo extra. | **Futuro** (Carlos) |
 | 7 | Combustion | Fogo | 25% de chance de queimar, 10% mais dano de fogo, e quem queima perde 10% de resistência a fogo. | **Futuro** (Carlos): rever com os efeitos dos elementos, quando queimar existir |
-| 8 | Cruelty | Duração | 15% mais dano no golpe, e o golpe deixa o seu dano com o tempo mais forte por 4 s. | |
+| 8 | Cruelty | Duração | 15% mais dano no golpe, e o golpe deixa o seu dano com o tempo mais forte por 4 s. | **Futuro** (Carlos): rever quando o dano com o tempo existir |
 | 9 | Divine Blessing | Aura, Duração, Bênção | A aura não reserva nada e fica ligada só por um tempo, gastando Mana. | |
 | 10 | Divine Sentinel | Excepcional, Área, Invocação | As sentinelas invocadas vêm com uma aura sorteada. | |
 | 11 | Elemental Army | Invocação | Criaturas têm 19% de resistência elemental, dão 10% mais dano elemental e enfraquecem a resistência de quem acertam. | |
