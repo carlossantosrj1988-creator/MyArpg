@@ -9,6 +9,8 @@
 - **[DECIDIDO]** Os personagens quem cria é o **Carlos**: nome, jeito, arma e as 5 habilidades. O Claude só pergunta, organiza e monta.
 - **[DECIDIDO]** Ao escolher o personagem, o **jogador dá um nome** a ele. **Não fazer ainda:** o Carlos avisa quando.
 - **[DECIDIDO]** O primeiro personagem é o **Errante** (visual e pintura continuam), mas a classe dele passa a ser **Combatente**. As 5 habilidades serão refeitas pelo Carlos; as de baixo eram só para preencher.
+- **[DECIDIDO]** O **limitador principal da build são as habilidades** do personagem. A árvore é livre, mas as habilidades puxam para um trajeto de gameplay. O jogo não deve ser 100% livre como o PoE 1. Fugir do trajeto só com uma loucura, usando coisas que o Carlos pode dar no futuro (item, Keystone, suporte).
+- **Ideia do Carlos:** pela pintura, o Combatente pode ter habilidades de arma a distância ou corpo a corpo. Falta decidir a divisão.
 - **[PENDENTE]** Arma, habilidades e ascendência do Combatente. Em criação com o Carlos desde 01/01/2027: nada vai para o jogo até ele dizer que terminou.
 - **[TESTE]** Só para preencher a tela até lá, o **Errante**, o encapuzado da tela inicial: espada e pistola de laser, perto e longe. O Carlos pediu para ver na tela antes de decidir; nomes e habilidades são sugestão do Claude:
   1. **Corte Largo** (ataque, corpo a corpo, área): um arco que pega todo mundo em volta.
