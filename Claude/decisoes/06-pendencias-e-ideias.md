@@ -53,3 +53,4 @@ Não inventar resposta para nada desta lista. Perguntar ao Carlos, uma coisa por
 - **[DECIDIDO]** Vai ter **congelar** (e resfriar, que deixa lento), mas **não agora**. Atordoar (stun) continua fora: só o gelo para o inimigo. **[PENDENTE]** Números, e se fogo queima e raio faz receber mais dano.
 - **[DECIDIDO]** **Marcas e maldições** fora por enquanto.
 - **Ideia do Carlos:** o **invocador** pode ser até o **segundo personagem** do jogo. As suportes de criatura da lista são vistas agora, na ordem.
+- **[DECIDIDO]** Sem **vínculos** (link) e sem **selos** (brand) do PoE.

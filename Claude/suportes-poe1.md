@@ -151,7 +151,7 @@ Números de nível 1.
 | 19 | Faster Casting | Magia | 20% de velocidade de conjuração. | **Passiva**, com **25%** (aceito pelo Carlos, igual à Faster Attacks). Descrição: *25% de velocidade de conjuração* |
 | 20 | Feeding Frenzy | Invocação, Duração | As criaturas ficam agressivas, e quando acertam dão um bônus de dano e velocidade a todas. | **Suporte**, sem mudar número. Descrição: *As criaturas caçam inimigos sozinhas. Ao acertar, 25% de chance de todas entrarem em frenesi por 4 segundos, batendo mais forte e mais rápido*. **[PENDENTE]** quanto o frenesi dá |
 | 21 | Fresh Meat | Crítico, Invocação | Criatura recém-invocada tem muito mais crítico por uns segundos. | **Futuro** (Carlos): decidir com o kit do invocador. Só serve para criatura temporária |
-| 22 | Frigid Bond | Gelo, Vínculo, Duração | O vínculo com um aliado congela quem estiver na linha entre vocês. | |
+| 22 | Frigid Bond | Gelo, Vínculo, Duração | O vínculo com um aliado congela quem estiver na linha entre vocês. | **Descartada**: sem vínculos (link) e sem selos (brand) no jogo (Carlos) |
 | 23 | Frostmage | Excepcional, Gelo, Arcano, Magia | A magia ganha gelo igual a 22% da sua Mana reservada, e custa mais. | |
 | 24 | Greater Kinetic Instability | Excepcional, Crítico, Área, Gatilho, Ataque, Duração | Ver a decisão ao lado. | **Descartada**: sem versões Greater (Carlos) |
 | 25 | Greater Spell Cascade | Área, Magia, Excepcional | Ver a decisão ao lado. | **Descartada**: sem versões Greater (Carlos) |
@@ -186,7 +186,7 @@ Números de nível 1.
 | 54 | Spell Cascade | Área, Magia | A magia de área cai em mais dois lugares, um de cada lado, com 40% menos dano e área 25% menor. | |
 | 55 | Spell Echo | Magia | A magia se repete mais uma vez, 40% mais rápido. | |
 | 56 | Summon Phantasm | Invocação | Matar tem 50% de chance de invocar um fantasma que atira, até 5. | |
-| 57 | Swiftbrand | Selo | Selos ativam 30% mais rápido e duram bem menos. | |
+| 57 | Swiftbrand | Selo | Selos ativam 30% mais rápido e duram bem menos. | **Descartada**: sem vínculos (link) e sem selos (brand) no jogo (Carlos) |
 | 58 | Unleash | Magia | Enquanto não conjura, guarda cargas. A próxima magia sai repetida até 3 vezes, com 45% menos dano nas cópias. | |
 
 Awakened: Added Chaos Damage, Added Lightning Damage, Blasphemy, Controlled Destruction, Elemental Focus, Enlighten, Hextouch, Increased Area of Effect, Lightning Penetration, Minion Damage, Spell Cascade, Spell Echo, Unleash.
@@ -274,7 +274,7 @@ O que cada uma faz entra quando chegar a vez do grupo.
 | 16 | Decay | Caos | |
 | 17 | Devour | nenhuma | |
 | 18 | Focused Channelling | Canalização, Magia | |
-| 19 | Foulgrasp | Excepcional, Selo, Área, Magia, Raio, Gatilho | |
+| 19 | Foulgrasp | Excepcional, Selo, Área, Magia, Raio, Gatilho | **Descartada**: sem vínculos (link) e sem selos (brand) no jogo (Carlos) |
 | 20 | Gluttony | Excepcional, Projétil, Magia, Duração | |
 | 21 | Greater Devour | Excepcional | **Descartada**: sem versões Greater (Carlos) |
 | 22 | High-Impact Mine | Mina, Área, Aura | **Descartada**: armadilhas e minas só num futuro muito distante (Carlos) |
