@@ -169,7 +169,7 @@ Números de nível 1.
 | 37 | Innervate | Raio, Duração | 20% de chance de eletrificar. Matar um eletrificado soma raio aos golpes por 8 s. | **Futuro** (Carlos): rever quando eletrificar existir |
 | 38 | Intensify | Área, Magia | Conjurar parado acumula: cada pilha dá 12% mais dano e reduz a área. Andar perde as pilhas. | **Descartada** |
 | 39 | Invert the Rules | Excepcional | 35% de chance de a resistência elemental do inimigo contar ao contrário. | **Keystone**, guardada para o futuro (Carlos) |
-| 40 | Item Rarity | nenhuma | 40% de raridade nos itens de quem ela mata. | |
+| 40 | Item Rarity | nenhuma | 40% de raridade nos itens de quem ela mata. | **Descartada**: raridade só nos itens |
 | 41 | Kinetic Instability | Área, Gatilho, Ataque, Duração | Matar com varinha deixa uma carga que explode depois. | |
 | 42 | Lightning Penetration | Raio | O golpe ignora 20% da resistência a raio. | **Passiva**, com **15%** (nerf do Carlos, igual às de fogo e gelo). Descrição: *Seus golpes ignoram 15% da resistência a raio dos inimigos* |
 | 43 | Living Lightning | Raio, Magia, Invocação, Duração, Gatilho | Acertar com raio invoca um raio vivo que ataca por conta própria. | |
