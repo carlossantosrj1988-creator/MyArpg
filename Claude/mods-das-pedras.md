@@ -142,5 +142,18 @@ Fontes: exiledbench.com/map-regex e poewiki. Números de lá; os nossos tiers se
 ## Fechamento (2027-01-01)
 
 - **[DECIDIDO]** Não há mod de "bando maior": o tamanho dos grupos já muda com a própria pedra.
-- **[DECIDIDO]** Três sufixos novos, **um para cada tipo de Evasão** (corpo a corpo, projétil e área). **[TESTE]** nos monstros; valores a confirmar.
-- **[PENDENTE]** O mod de +1 modificador (normais e raros): se ainda existe como mod ou se também já vem da pedra.
+- **[DECIDIDO]** Três sufixos novos, **um para cada tipo de Evasão** (corpo a corpo, projétil e área). Nos monstros: T5 10 a 13%, T4 14 a 17%, T3 18 a 21%, T2 22 a 25%, T1 26 a 30%. Aceito pelo Carlos.
+- **[DECIDIDO]** **Evasivos** (mod 20) é o combinado das três evasões. Só existe do T3 em diante: T3 12 a 14%, T2 15 a 17%, T1 18 a 20%.
+- **[DECIDIDO]** O **+1 modificador** continua como mod (sufixo): nos normais T2, nos raros T1. **[TESTE]** No normal ele aumenta a chance de cair item, sem garantir.
+
+## Vírus na pedra
+
+**[DECIDIDO]** Um destes resultados, do mais comum para o mais raro, e a pedra trava (não aceita mais moeda):
+
+1. Diminui 1 tier.
+2. Aumenta 1 tier. A T20 vira **T21**, e o nível dos monstros chega a **101**.
+3. Troca todos os mods.
+4. Adiciona um mod **mesmo no máximo**: a pedra Rara pode ficar com **5**.
+5. Multiplica ou divide por 2 a raridade **ou** a quantidade atual.
+
+**[PENDENTE]** Pesos. Proposta: 30, 25, 20, 15 e 10.
