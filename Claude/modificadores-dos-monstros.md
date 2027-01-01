@@ -61,13 +61,13 @@ Pedido do Carlos (2027-01-01): passar pelos do **PoE 2**, que são menos, e depo
 
 | | # | Modificador | No PoE 2 |
 |---|---:|---|---|
-| [ ] | 37 | **Rastro** de fogo, gelo ou raio | fica 3 a 4 s no chão |
-| [ ] | 38 | **Explosões** de um elemento | círculos no chão que estouram depois |
-| [ ] | 39 | **Explode ao morrer** | o corpo estoura |
-| [ ] | 40 | **Conjurador** | paredes de fogo, prisões de gelo ou tempestade de raio |
-| [ ] | 41 | **Orbes** | bolas que te perseguem e explodem |
-| [ ] | 42 | **Bombardeiro** | tiros de morteiro caem em volta de você |
-| [ ] | 43 | **Barreira** | um escudo segura 90% do dano e depois explode |
+| [g] | 37 | **Rastro** de fogo, gelo ou raio | fica 3 a 4 s no chão |
+| [x] | 38 | **Explosões** de um elemento | círculos no chão que estouram depois |
+| [x] | 39 | **Explode ao morrer** | o corpo estoura |
+| [g] | 40 | **Conjurador** | paredes de fogo, prisões de gelo ou tempestade de raio |
+| [x] | 41 | **Orbes** | bolas que te perseguem e explodem |
+| [x] | 42 | **Bombardeiro** | tiros de morteiro caem em volta de você |
+| [x] | 43 | **Barreira** | um escudo segura 90% do dano e depois explode |
 
 Deixei de fora da lista: precisão, atordoar e contra maldição (o jogo não tem), e os que são de mecânicas próprias do PoE 2 (Abismo, sangue, chefes).
 
@@ -112,3 +112,12 @@ Deixei de fora da lista: precisão, atordoar e contra maldição (o jogo não te
 - **35. Sombra**: **fora**.
 - **36. Furioso**: entra. **+20%** de dano e **+25%** de velocidade por 4 s, a cada 12 s.
 - (O Carlos tirou a Sombra e não mexeu nos outros números sugeridos.)
+- **37. Rastro** e **40. Conjurador**: **guardados**.
+- **38. Explosões**: entra. Marca no chão por 1,5 s e estoura com **100%** do golpe. Uma versão por elemento, só o dano.
+- **39. Explode ao morrer**: entra. Avisa por 1 s e estoura com **100%** do golpe. O mágico pode ter e o bando do raro herda.
+- **41. Orbes**: entra **sem enfraquecer**, como no PoE 2 (**[DECIDIDO]**): sem o limite de 3 e sem poder destruir no tiro.
+- **42. Bombardeiro**: entra. **3 tiros** em volta do jogador, com a marca no chão antes.
+- **43. Barreira**: entra. Segura **90%** do dano e explode com **o dano que ela segurou** (**[DECIDIDO]** pelo Carlos), e não com uma % do golpe do monstro. **[PENDENTE]** Quanto ela aguenta antes de estourar.
+- 38, 41, 42 e 43 são exclusivos do raro. (Nos 38, 39 e 42 ficaram os números sugeridos.)
+
+**A lista do PoE 2 acabou.** Falta passar pela do PoE 1.
