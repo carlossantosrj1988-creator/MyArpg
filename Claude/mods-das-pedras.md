@@ -49,7 +49,7 @@ O Carlos pediu (2027-01-01): pegar **todos os mods de Waystone do PoE 2** e deci
 | [x] | 31 | **Maldição: Fraqueza Elemental** | Você é amaldiçoado de tempos em tempos e perde resistência | sim ou não | raridade (13%) | sufixo |
 | [x] | 32 | **Resistência máxima** | Seu teto de resistência cai | 3 a 10 pontos | tamanho de grupo (10%) | sufixo |
 | [x] | 33 | **Poções** | Suas poções carregam menos | 20 a 35% | tamanho de grupo (7%) | sufixo |
-| [ ] | 34 | **Recuperação** | Você recupera menos Vida e Escudo | 20 a 40% | raridade (15%) | sufixo |
+| [x] | 34 | **Recuperação** | Você recupera menos Vida e Escudo | 20 a 40% | raridade (15%) | sufixo |
 | [ ] | 35 | **Recarga** | Suas habilidades com recarga demoram mais | 15 a 30% | raridade (12%) | sufixo |
 
 ## Profanados do PoE 2 (19, só por crafting especial)
@@ -84,3 +84,4 @@ Onze são da mecânica Abismo, que não temos. Dos outros, ideias que servem sem
 26, 27 e 28. **Chão em chamas, gelado e eletrizado** (sufixos, quantidade): **guardados, desligados**. **[DECIDIDO]** Têm as tags de **queimar (ignite), esfriar (chill) e choque (shock)**, que ainda não existem; entram junto com essas regras. Números por tier propostos pelo Claude, a rever: Vida por segundo 2/3/4/5/6%; lentidão 10/15/20/25/30%; dano recebido +5/10/15/20/25%.
 32. **Resistência máxima** (sufixo, quantidade): entra, ligado. O teto das cinco resistências do jogador (60%) cai T5 3, T4 5, T3 6, T2 8, T1 10 pontos.
 33. **Poções mais lentas** (sufixo, quantidade): entra, ligado. A poção recarrega mais devagar: T5 20 a 22%, T4 23 a 25%, T3 26 a 28%, T2 29 a 31%, T1 32 a 35% (tempo = 20 s ÷ (1 − valor)).
+34. **Menos recuperação** (sufixo, quantidade): entra, ligado. Vida por segundo, ao acertar e ao matar, poção de Vida e recarga do Escudo rendem menos; Mana não. T5 20 a 23%, T4 24 a 27%, T3 28 a 31%, T2 32 a 35%, T1 36 a 40%.
