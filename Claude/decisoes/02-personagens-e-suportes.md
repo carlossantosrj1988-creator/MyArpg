@@ -84,14 +84,14 @@ Nomes **[DECIDIDO]** pelo Carlos: **Ataque Duplo**, **Ataque Elemental** e **Tir
 - **[DECIDIDO]** Próxima etapa da árvore: definir as passivas. Junto com elas, **pegar a passiva média acende a constelação inteira** e ilumina aquele espaço do céu, como as médias do PoE 2, com a descrição da passiva. A figura passa a combinar com o que a passiva faz. O tema é sempre o universo: planetas e constelações.
 - **[DECIDIDO]** O centro é um **círculo com a ascendência do personagem**, como no PoE 2: passivas únicas dele por cima de um retrato. O retrato é imagem parada, ao fundo, com ele num cenário de guerra medieval. As passivas têm animação própria.
 - **[DECIDIDO]** O retrato será uma **pintura bem feita, com rosto**, de propósito diferente do resto em pixel: a graça é o contraste. **Feito:** o Carlos mandou a pintura do Errante (`assets/ascendencia/errante.jpg`). Cada personagem novo ganha a dele, no mesmo estilo.
-- **[DECIDIDO]** Regras da ascendência, do Carlos:
-  - só passivas **médias**, no **mínimo 6** por personagem; alguns podem ter 8 ou 10, em sequências ramificadas;
-  - uma pode **exigir** a anterior, como no PoE;
-  - **todo personagem tem 4 pontos no total**. Com 6, duas ficam de fora: escolha simples e direta ao foco;
-  - são pontos próprios, separados dos pontos da árvore.
-  - o **ponto de partida** pode ficar em qualquer lado do círculo. Quem escolhe é o Claude, ao criar cada personagem, conforme a pintura dele (`start` em `src/config/ascendancies.js`).
-- **[TESTE]** Errante com 6: um caminho de três em fila (1 → 2 → 3) e um que se divide (4 → 5 ou 6). Os 4 pontos já vêm livres, e remover custa 1 Desfazer.
-- **[PENDENTE]** O efeito de cada uma das 6 do Errante e como se ganham os 4 pontos.
+- **[DECIDIDO]** Regras da ascendência, do Carlos (mudaram em 01/01/2027; antes eram 4 pontos e 6 passivas em sequência):
+  - **2 pontos** por personagem, separados dos pontos da árvore;
+  - no **mínimo 4 passivas** para escolher, **sem ligação** entre elas: nenhuma exige outra;
+  - são **nodos únicos**: um pouco maiores, com destaque e imagem caprichada;
+  - **apagadas ficam em cinza**. Ao escolher, tem um **efeito de conquista**, e o nodo fica bonito e animado.
+- **Feito (0.32):** 4 medalhões no Combatente (`src/ui/tree/medallions.js`), com moldura de ferro que vira ouro.
+- **[PENDENTE]** O efeito das 4 do Combatente. Propostas do Claude, **sem efeito no jogo**: Embalo (velocidade por acerto), Fôlego de Guerra (1 de Mana por acerto), Foco (mais dano seguido no mesmo alvo) e Ressonância (explosão a cada 10 acertos).
+- **[PENDENTE]** Como se ganham os 2 pontos. Hoje já vêm livres. Remover custa 1 Desfazer.
 - **[DECIDIDO]** Passivas médias **menores** (0.9), a pedido do Carlos, para dar contraste com os planetas. A disposição da árvore fica como está.
 - **[DECIDIDO]** A árvore precisa ter **espaço livre** em volta das médias para essa iluminação caber.
 - **[PENDENTE]** Bônus das passivas pequenas e médias. São 64 médias em 54 galhos: 8 galhos têm duas e o Arco tem três, então precisam de uma segunda figura de constelação.

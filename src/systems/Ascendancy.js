@@ -1,6 +1,6 @@
 import { ASCENDANCIES, ASCENDANCY_POINTS } from '../config/ascendancies.js';
 
-// Regras da ascendência, sem desenho: 4 pontos, e cada passiva pode exigir a anterior.
+// Regras da ascendência, sem desenho: 2 pontos para qualquer uma das passivas. requires continua valendo se algum personagem um dia precisar.
 export class Ascendancy {
   constructor(data = ASCENDANCIES.errante, points = ASCENDANCY_POINTS) {
     this.data = data;
@@ -28,7 +28,7 @@ export class Ascendancy {
   canRemove(id) { return this.active.has(id) && !this.data.nodes.some((node) => node.requires === id && this.active.has(node.id)); }
   remove(id) { return this.canRemove(id) && this.active.delete(id); }
 
-  // Do save: o que não existe mais, ficou solto ou passou dos 4 devolve o ponto
+  // Do save: o que não existe mais, ficou solto ou passou dos pontos devolve o ponto
   load(ids = []) {
     this.reset();
     const waiting = new Set(ids);

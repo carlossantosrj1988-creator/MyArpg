@@ -10,6 +10,7 @@ import { getPixelSize, inside, wrap, OFF } from '../title/PixelScreen.js';
 import { textWidth } from '../title/pixelFont.js';
 import { Raster, toRgb } from './tree/Raster.js';
 import { drawElement } from './tree/elements.js';
+import { drawMedallion, drawAura, drawConquest } from './tree/medallions.js';
 import { drawPlanet } from './tree/planets.js';
 import { Sky } from './tree/sky.js';
 
@@ -22,7 +23,7 @@ const MIXED = { 'des,int': '#28d6bf', 'for,des': '#d8c533', 'for,int': '#d05bd0'
 const TYPES = {
   centro: { radius: CENTER_RADIUS, color: '#21e6ff' },
   keystone: { color: '#ff8a4a' }, // tamanho e cor de cada uma em keystones.js
-  ascendencia: { radius: 25, color: '#ffe0a0' },
+  ascendencia: { radius: 54, color: '#ffe0a0' },
   atributo: { radius: 12 },
   pequena: { radius: 12, name: 'PASSIVA PEQUENA' },
   maior: { radius: 16, color: '#ffd23f', name: 'PASSIVA MÉDIA' }
@@ -36,6 +37,7 @@ const REST = 1000 / 24; // sem dedo na tela, 24 quadros por segundo bastam
 const HEADER = 19; // altura do cabeçalho, em pontos
 const KEYSTONE = new Map(KEYSTONES.map((keystone) => [keystone.id, keystone]));
 const BIRTH = 0.7; // s da explosão de cada estrela acesa
+const CONQUEST = 1.9; // s da conquista de uma ascendência
 const WINDOW = { line: '#4a5cae', side: '#2c3878', a: '#0c1030', b: '#0a0d28' };
 const WHITE = [255, 255, 255];
 const DARK = [9, 11, 30];
@@ -340,12 +342,12 @@ export class PassiveTreePanel extends PixelPen {
       const active = ascendancy.isActive(node.id);
       const locked = !active && !ascendancy.isReachable(node.id);
       const undo = this.currency.get(UNDO);
-      const notes = [[node.text ?? 'EFEITO AINDA NÃO DEFINIDO', node.text ? '#ffffff' : '#8e9ac8']];
+      const notes = [[node.text, node.ready ? '#8dffa0' : '#8e9ac8'], ...(node.ready ? [] : [['AINDA SEM EFEITO.', '#8e9ac8']])];
       if (active) notes.push([`REMOVER CUSTA 1 DESFAZER. VOCÊ TEM ${undo}`, '#cbd3f4']);
       else if (locked) notes.push([`EXIGE A ASCENDÊNCIA ${this.ascended.find(({ id }) => id === node.requires).number}`, '#ff7a8b']);
       else notes.push(ascendancy.free ? ['CUSTA 1 PONTO', '#cbd3f4'] : [`VOCÊ JÁ USOU OS ${ascendancy.points} PONTOS`, '#ff7a8b']);
       return {
-        title: node.name ?? `ASCENDÊNCIA ${node.number}`, notes, options: null, active, color: node.color,
+        title: node.name, notes, options: null, active, color: node.color, wide: true,
         subtitle: { name: ascendancy.data.name, count: `${ascendancy.free} DE ${ascendancy.points}`, full: false },
         blocked: active ? !undo : locked || !ascendancy.free, removable: ascendancy.canRemove(node.id)
       };
@@ -539,93 +541,39 @@ export class PassiveTreePanel extends PixelPen {
     }
   }
 
-  // Apagada: só o contorno. Dá para pegar: respira. Acesa: a cor e a animação dela.
+  // Os medalhões: em cinza até serem conquistados. Depois, cada um com a cor e a animação dele
   drawAscendancy(place, scale, t) {
     if (scale < 0.1) return; // de longe, só o retrato
     const { raster, ascendancy } = this;
     const middle = this.tree.data.lado / 2;
-    const { start } = ascendancy.data;
     const gold = getRgb('#ffd890');
-    const root = { x: middle + start.x * CENTER_RADIUS, y: middle + start.y * CENTER_RADIUS };
-    for (const node of this.ascended) {
-      const from = this.ascended.find(({ id }) => id === node.requires) ?? root;
-      const [a, b] = [place(from.x, from.y), place(node.x, node.y)];
-      const live = ascendancy.isActive(node.id);
-      for (const [dx, dy] of [[-1, 0], [1, 0], [0, -1], [0, 1]]) raster.line(a[0] + dx, a[1] + dy, b[0] + dx, b[1] + dy, live ? getRgb(node.color) : [0, 0, 0], live ? 0.5 : 0.45);
-      raster.line(...a, ...b, live ? WHITE : gold, live ? (at) => 0.7 + (((at - t * 16) % 12 + 12) % 12 < 3 ? 0.8 : 0) : (at) => at % 4 < 2 ? 0.75 : 0.25);
-    }
     // Os pontos: uma pedra por ponto, acesa enquanto não foi gasta
-    const gap = Math.max(5, Math.round(26 * scale));
-    const [rx, ry] = place(root.x, root.y);
+    const { points } = ascendancy.data;
+    const gap = Math.max(5, Math.round(34 * scale));
+    const [rx, ry] = place(middle + points.x * CENTER_RADIUS, middle + points.y * CENTER_RADIUS);
     for (let i = 0; i < ascendancy.points; i++) {
       const x = rx + Math.round((i - (ascendancy.points - 1) / 2) * gap);
-      const size = Math.max(2, Math.round(8 * scale));
+      const size = Math.max(2, Math.round(12 * scale));
       const full = i < ascendancy.free;
-      if (full) raster.glow(x, ry, size + 3, gold, 0.5 + 0.2 * Math.sin(t * 3 + i));
+      if (full) raster.glow(x, ry, size + 4, gold, 0.6 + 0.25 * Math.sin(t * 3 + i));
       for (let dy = -size; dy <= size; dy++) for (let dx = -size; dx <= size; dx++) {
         const far = Math.abs(dx) + Math.abs(dy);
         if (far <= size) raster.set(x + dx, ry + dy, far === size ? [40, 26, 12] : full ? (dx + dy < 0 ? [255, 244, 200] : [255, 200, 90]) : [58, 46, 48]);
       }
     }
-    this.ascended.forEach((node, index) => {
+    for (const node of this.ascended) {
       const spot = place(node.x, node.y);
-      const radius = Math.max(3, Math.round(TYPES.ascendencia.radius * scale));
-      const color = getRgb(node.color);
-      const active = ascendancy.isActive(node.id);
+      const radius = Math.max(4, Math.round(TYPES.ascendencia.radius * scale));
+      if (spot[0] < -radius * 3 || spot[1] < -radius * 3 || spot[0] > raster.width + radius * 3 || spot[1] > raster.height + radius * 3) continue;
+      const live = ascendancy.isActive(node.id);
       const open = ascendancy.free > 0 && ascendancy.isReachable(node.id);
-      if (active) this.drawEffect(node, spot, radius, t);
-      else if (open) raster.glow(...spot, radius * 2, color, 0.35 + 0.25 * Math.sin(t * 3 + index));
-      raster.disc(...spot, radius + 1, [10, 7, 18]);
-      raster.ring(...spot, radius, active || open ? gold : [150, 128, 104], 1);
-      if (radius > 4) raster.ring(...spot, radius - 2, color, active ? 0.9 : open ? 0.6 : 0.25);
-      if (active) raster.glow(...spot, radius - 1, color, 0.9 + 0.2 * Math.sin(t * 3 + index));
-      raster.star(...spot, Math.max(1, radius - 2), active ? WHITE : color, active ? 0.65 + 0.3 * Math.sin(t * 2.2 + index * 2) : open ? 0.7 : 0.3);
-      if (open) raster.ring(...spot, radius + 2 + Math.round(t * 3 % 3), WHITE, 0.95 - Math.round(t * 3 % 3) * 0.27);
-    });
-  }
-
-  // Cada ascendência acesa se mexe do seu jeito
-  drawEffect(node, [x, y], radius, t) {
-    const { raster } = this;
-    const color = getRgb(node.color);
-    const beat = 0.5 + 0.5 * Math.sin(t * 2.6);
-    raster.glow(x, y, radius * 2 + 2, color, 0.55 + beat * 0.2);
-    if (node.effect === 'fire') for (let i = 0; i < 34; i++) {
-      const life = (t * (0.7 + i % 5 * 0.12) + i * 0.37) % 1;
-      const px = x + Math.round(((i * 7) % 11 / 10 - 0.5) * radius * 2 * (1 - life * 0.6) + Math.sin(t * 5 + i) * 1.2);
-      const py = y - Math.round(radius * 0.7 + life * radius * 1.9);
-      raster.set(px, py, life < 0.35 ? [255, 236, 170] : life < 0.7 ? color : [190, 50, 30]);
-      if (life < 0.6) { raster.set(px, py + 1, color); raster.set(px + 1, py, color); }
-    }
-    if (node.effect === 'orbit') for (let i = 0; i < 3; i++) for (let tail = 0; tail < 8; tail++) {
-      const angle = t * 2.4 + i * Math.PI * 2 / 3 - tail * 0.13;
-      raster.add(Math.round(x + Math.cos(angle) * (radius + 4)), Math.round(y + Math.sin(angle) * (radius + 4) * 0.9), tail ? color : WHITE, 1 - tail / 8);
-    }
-    if (node.effect === 'frost') for (let i = 0; i < 16; i++) { // flocos caindo em volta
-      const life = (t * (0.28 + i % 4 * 0.06) + i * 0.29) % 1;
-      const px = x + Math.round(((i * 5) % 16 / 15 - 0.5) * radius * 3.4 + Math.sin(t * 2 + i) * 2);
-      const py = y + Math.round((life - 0.45) * radius * 3.6);
-      raster.add(px, py, WHITE, Math.sin(life * Math.PI));
-      if (i % 3 === 0) for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) raster.add(px + dx, py + dy, color, 0.6 * Math.sin(life * Math.PI));
-    }
-    if (node.effect === 'rune') for (const [way, far, sides] of [[1, radius + 6, 4], [-1, radius + 6, 4]]) { // dois quadrados girando ao contrário
-      const corners = Array.from({ length: sides + 1 }, (_, i) => { const angle = t * 0.7 * way + i * Math.PI * 2 / sides; return [x + Math.cos(angle) * far, y + Math.sin(angle) * far]; });
-      for (let i = 0; i < sides; i++) { raster.line(...corners[i], ...corners[i + 1], color, 0.75); raster.add(Math.round(corners[i][0]), Math.round(corners[i][1]), WHITE, 1); }
-    }
-    if (node.effect === 'pulse') for (const delay of [0, 0.5]) {
-      const wave = (t * 0.7 + delay) % 1;
-      raster.ring(x, y, radius + 1 + Math.round(wave * (radius + 4)), color, 1.1 * (1 - wave));
-    }
-    if (node.effect === 'spark') for (let i = 0; i < 4; i++) { // raios que trocam de lugar
-      const beatNow = Math.floor(t * 9) + i * 31;
-      const angle = beatNow * 2.4 + i * 1.6;
-      let [px, py] = [x + Math.cos(angle) * radius, y + Math.sin(angle) * radius];
-      for (let step = 1; step < 4; step++) {
-        const turn = angle + Math.sin(beatNow * 13.7 + step * 5) * 0.9;
-        const next = [px + Math.cos(turn) * radius * 0.45, py + Math.sin(turn) * radius * 0.45];
-        raster.line(px, py, ...next, step === 1 ? WHITE : color, 1.1);
-        [px, py] = next;
-      }
+      const born = this.births.find((birth) => birth.node === node);
+      const p = born ? (t - born.at) / CONQUEST : 1;
+      const part = Math.max(0, Math.min(1, (p - 0.22) / 0.4));
+      if (live && part === 1) drawAura(raster, spot, radius, node, t);
+      drawMedallion(raster, spot, radius, node, { live, open, part, t });
+      if (open) raster.ring(...spot, radius + 3 + Math.round(t * 3 % 3), WHITE, 0.8 - Math.round(t * 3 % 3) * 0.25);
+      if (born) drawConquest(raster, spot, radius, node.color, Math.min(1, p));
     }
   }
 
@@ -688,8 +636,9 @@ export class PassiveTreePanel extends PixelPen {
       const far = Math.round(sizeOf(this.focus) * scale) + 5 + Math.round(Math.sin(t * 5));
       for (const [sx, sy] of [[-1, -1], [1, -1], [-1, 1], [1, 1]]) for (let i = 0; i < 4; i++) { raster.set(x + sx * (far - i), y + sy * far, WHITE); raster.set(x + sx * far, y + sy * (far - i), WHITE); }
     }
-    this.births = this.births.filter(({ at }) => t < at + BIRTH);
+    this.births = this.births.filter(({ node, at }) => t < at + (this.isAscended(node) ? CONQUEST : BIRTH));
     for (const { node, at } of this.births) {
+      if (this.isAscended(node)) continue; // tem a própria festa
       if (t < at) { raster.darken(...place(node.x, node.y), Math.max(2, Math.round(26 * scale)), 0.25); continue; } // ainda não chegou a vez dela
       const part = (t - at) / BIRTH;
       const spot = place(node.x, node.y);
@@ -706,6 +655,11 @@ export class PassiveTreePanel extends PixelPen {
 
   drawNames(near, place, scale) {
     const middle = this.tree.data.lado / 2;
+    const won = this.births.find(({ node }) => this.isAscended(node))?.node;
+    if (won) {
+      const [x, y] = place(won.x, won.y);
+      this.text(won.name, x - (textWidth(won.name) >> 1), y + Math.round(TYPES.ascendencia.radius * scale) + 6, '#ffffff');
+    }
     // Os letreiros das regiões são só para o mapa de longe. De perto, o céu fica limpo
     if (scale < 0.12) REGIONS.forEach(([label, color], index) => {
       const angle = (-90 + 60 * index) * Math.PI / 180;
