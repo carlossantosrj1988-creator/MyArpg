@@ -94,8 +94,13 @@ O sorteio é como um baralho: a quantidade de cada tipo é certa, e só o lugar 
 
 - **[DECIDIDO]** Existe o atributo **raio de visão**: a área em que a IA percebe um inimigo. Vale para os **monstros** e também para as **nossas criaturas**.
 - **[DECIDIDO]** Os suportes de comportamento das criaturas mexem nele: **Guarda-costas** (Meat Shield) diminui, e elas ficam perto de você; **Frenesi da Matilha** (Feeding Frenzy) aumenta, e elas rodam tudo caçando.
+- **[DECIDIDO]** **Corpo a corpo e à distância** têm raio de visão diferente.
+- **[DECIDIDO]** **Alerta:** se o monstro leva um hit e não está vendo quem bateu, o raio dele **dobra**; em alguns monstros, **triplica**.
+- **[DECIDIDO]** **Teto do raio**, já com o alerta: **chefes**, a tela de visão do jogo; **outros monstros**, a tela **mais metade** (1,5 tela).
+- **[DECIDIDO]** Consequência desejada: um hit vindo de além do teto acerta o grupo e ele **não sabe o que está acontecendo**. Levar dano não acorda sempre; só aumenta a área.
+- **[TESTE]** O tamanho da tela seria um número fixo, igual em todos os celulares, para a dificuldade não mudar com o aparelho.
 - **[PENDENTE]** Depois de ver você, o monstro persegue até morrer ou desiste? Sugestão do Claude: até morrer.
-- **[PENDENTE]** Sugestões do Claude, sem resposta: levou dano, acorda na hora; quem acorda chama os colados nele; no modo de ondas todos continuam vindo direto; o Irmão de Combate também acorda monstros; a visão das criaturas conta a partir do jogador. Falta o número de cada um.
+- **[PENDENTE]** Sugestões do Claude, sem resposta: quem acorda chama os colados nele; no modo de ondas todos continuam vindo direto; o Irmão de Combate também acorda monstros; a visão das criaturas conta a partir do jogador. Falta o número de cada um.
 - No código: ainda não existe. Hoje todo monstro nasce perseguindo (`Enemy.updateAI`).
 
 ## Ideias de monstros e modificadores
