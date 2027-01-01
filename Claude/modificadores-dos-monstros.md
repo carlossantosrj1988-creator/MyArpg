@@ -179,9 +179,14 @@ Deixei de fora o que já temos com outro nome, as maldições, atordoar, os esta
 - **Necromante + Covarde**: metade do dano vai para um bando que sempre volta.
 - **Intangível + Ceifador**: obriga a ficar perto, e perto não cura.
 
+## Herança do bando do raro
+
+- **[DECIDIDO]** (2027-01-01) Os comuns do raro herdam **metade** do valor.
+- **Herdam:** os simples (1 a 18), Explode ao morrer (39), Berserker, Executor, Vampiro e Sentinela (44 a 47).
+- **Só o raro tem:** auras e bando (19 a 28), contra você (29 a 36), Explosões, Orbes, Bombardeiro e Barreira (38, 41 a 43), Opressor, Camaleão, Repetidor, Clones, Último suspiro e Detonador (48 a 52 e 55).
+
 ## Falta decidir
 
-- Quanto é a "parte" que os comuns do raro herdam.
 - A chance (peso) de cada modificador e a partir de que nível aparece.
 - Tamanho das auras e dos efeitos de perto, e como aparecem na tela.
 - De quanto em quanto tempo o Necromante revive.
