@@ -92,3 +92,4 @@ FOR fechado.
 - **MÃO** [DECIDIDO]: 10% de dano de totem aumentado em cada uma das 3.
 - **CHAMA** [DECIDIDO]: tronco (2) e caminho de 3 com 10% de Vida de lacaio aumentada em cada; caminho de 2 com 10% de dano de lacaio aumentado em cada.
 - **CAVEIRA** [DECIDIDO]: 10% de dano de magia aumentado em cada uma das 5.
+- **SOL** [DECIDIDO]: a **média Pele de Diamante cai de +15% para +5%** nas três resistências elementais. Pequenas em Defesa aumentada (5% [TESTE]), e **entra uma bifurcação igual** com 4% de Escudo de Vida aumentado em cada, chegando na mesma média. [TESTE] 4 de cada lado (8 no total), dividindo logo na entrada.
