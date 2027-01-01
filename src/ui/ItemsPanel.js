@@ -20,7 +20,7 @@ import { previewEquip, getSheet, diffSheets } from '../systems/equipPreview.js';
 // Teste: chama um inimigo de cada tipo, um por toque
 const CALLS = [
   ['Incomum', { category: 'magic' }], ['Raro', { category: 'rare' }], ['Boss extra', { bossId: 'foreman' }],
-  ['Boss da fase', { bossId: 'gravedigger' }], ['Uber', { bossId: 'sunset' }]
+  ['Boss da fase', { bossId: 'gravedigger', stageBoss: true }], ['Uber', { bossId: 'sunset' }]
 ];
 const TITLES = { equip: 'EQUIPAR', craft: 'OFICINA', chest: 'BAÚ', stage: 'ITENS' };
 const DOLL = [['head', 'chest', 'gloves', 'legs', 'belt'], ['hand1', 'hand2', 'amulet', 'ring1', 'ring2']]; // os espaços, um lado e o outro do personagem
@@ -141,7 +141,7 @@ export class ItemsPanel {
     if (action === 'drops') this.game.dropMultiplier = TEST_DROPS[(TEST_DROPS.indexOf(this.game.dropMultiplier) + 1) % TEST_DROPS.length];
     if (action === 'call') {
       const [name, options] = CALLS[index];
-      this.game.enemySystem.spawn('grunt', { ...options, once: true });
+      this.game.enemySystem.call(options);
       this.message = `${name} chegou.`;
     }
     if (action === 'give') this.give(Number(index));
@@ -353,6 +353,13 @@ export class ItemsPanel {
       this.tile(item, `data-do="stash" data-index="${index}"`, `<span><small>${ITEM_TYPE_NAMES[getItemBase(item).item]}</small>${getItemName(item)}</span>`)).join('');
   }
 
+  // Os mods da pedra usada nesta fase
+  buildStageMods() {
+    const { stone, pay } = this.main.stageMods ?? {};
+    if (!stone?.affixes.length) return '';
+    return `<h4 class="it-label">PEDRA T${stone.tier} DESTA FASE</h4><ul class="it-sheet stage"><li><span>Raridade e quantidade</span><b>+${formatNumber(pay.rarity)}% · +${formatNumber(pay.quantity)}%</b></li>${stone.affixes.map((mod) => `<li><span>${describeStoneMod(mod)}</span></li>`).join('')}</ul>`;
+  }
+
   // O que os testes da arena fazem
   buildTests() {
     if (this.stash || this.game !== this.main) return '';
@@ -536,7 +543,7 @@ export class ItemsPanel {
     if (doll) {
       this.sideTitle.textContent = !selected ? 'STATUS' : selected.kind ? 'DETALHES' : preview || this.target ? 'COMPARAR' : 'ITEM';
       this.stage.innerHTML = this.buildDoll(preview);
-      this.gear.innerHTML = card ?? (selected ? this.buildChoice(selected, preview) : `<div class="it-stats">${this.buildSheet()}${this.buildTests()}</div>`);
+      this.gear.innerHTML = card ?? (selected ? this.buildChoice(selected, preview) : `<div class="it-stats">${this.buildStageMods()}${this.buildSheet()}${this.buildTests()}</div>`);
     } else if (this.tab === 'stones' && this.mode === 'chest') {
       const kept = this.stoneStash.getTier(this.tier);
       this.sideTitle.textContent = `T${this.tier}  ${kept.length}/${STONES_PER_TIER}`;

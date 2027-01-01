@@ -1,6 +1,7 @@
 import { MAP, PLAYER } from '../config/constants.js';
 import { BOSSES } from '../config/bosses.js';
 import { ENEMY_TYPES, ENEMY_SPAWN, MONSTER_RANKS, RANK_ORDER, getMonsterStrength } from '../config/enemies.js';
+import { StageMods } from './StageMods.js';
 import { Enemy } from '../entities/Enemy.js';
 import { AnimationHitboxSystem } from './AnimationHitboxSystem.js';
 const FOCUS_TIME = 3000; // ms na mira depois do último golpe
@@ -9,6 +10,7 @@ const RANK_HOLD = 1200; // um raro não perde a mira para o comum do lado logo e
 export class EnemySystem {
   constructor(scene, player, walls, animationSystem, movementSystem, onKill) {
     this.level = 1;
+    this.mods = new StageMods();
     this.allies = new Set(); // quem mais eles atacam, além do personagem
     this.onKill = onKill; this.scene = scene; this.player = player; this.walls = walls;
     this.animationSystem = animationSystem; this.movementSystem = movementSystem;
@@ -24,10 +26,10 @@ export class EnemySystem {
     const { hp, damage } = getMonsterStrength(this.level);
     const force = boss ?? MONSTER_RANKS[rank];
     const life = Math.round(hp * force.hp);
-    const type = {
+    const type = this.mods.applyToMonster({
       ...base, category: rank, level: this.level, modifiers: MONSTER_RANKS[rank].modifiers, boss, name: boss?.name ?? base.name,
       hp: life, damage: Math.round(damage * force.damage), shield: Math.round(life * (boss?.shield ?? 0)), scale: force.scale, tint: force.tint
-    };
+    });
     const { x, y } = this.findSpawnPoint(type.radius, once ? ENEMY_SPAWN.callDistance : ENEMY_SPAWN.distance);
     const enemy = new Enemy(this.scene, x, y, type, this.animationSystem);
     enemy.typeName = typeName; enemy.once = once; this.group.add(enemy); enemy.setupBody();
@@ -49,7 +51,13 @@ export class EnemySystem {
   getMainBoss() { return this.group.getChildren().find((enemy) => enemy.type.boss?.main) ?? null; }
   // Troca o nível de toda a arena (botão de teste da tela Itens)
   setLevel(level) {
-    if (level === this.level) return;
+    if (level !== this.level) this.rebuild(level);
+  }
+  // A fase começa: nível e mods da pedra
+  setStage(level, mods) { this.mods = mods; this.rebuild(level); }
+  // Botão de teste. Com o mod Dois chefes, o chefe da fase vem em dobro
+  call(options) { for (let i = options.stageBoss && this.mods.has('twoBosses') ? 2 : 1; i > 0; i--) this.spawn('grunt', { ...options, once: true }); }
+  rebuild(level) {
     this.level = level;
     for (const enemy of [...this.group.getChildren()]) { const { typeName, once } = enemy; this.group.remove(enemy); enemy.destroy(); if (!once) this.spawn(typeName); }
   }

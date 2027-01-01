@@ -1,8 +1,9 @@
 // O que cada moeda faz com um equipamento. Fonte: Claude/decisoes/05-drops-itens-e-moedas.md.
-import { ITEM_AFFIXES, getAvailableAffixes } from '../config/items/affixes.js';
+import { VIRUS_IMPLICITS, ITEM_VIRUS_WEIGHTS } from '../config/items/virusImplicits.js';
+import { ITEM_AFFIXES } from '../config/items/affixes.js';
 import { canCraftStone, craftStone } from './stoneMods.js';
 import { AFFIX_LIMITS } from '../config/items/dropWeights.js';
-import { addAffix, fillAffixes, getItemBase, getRequiredLevel, pickWeighted, rollAffix, rollRange } from './generateItem.js';
+import { addAffix, fillAffixes, getItemBase, getRequiredLevel, pickWeighted, rollRange } from './generateItem.js';
 
 const AFFIX_BY_ID = new Map(ITEM_AFFIXES.map((affix) => [affix.id, affix]));
 const maximum = (item) => Object.values(AFFIX_LIMITS[item.rarity]).reduce((total, value) => total + value, 0);
@@ -33,24 +34,49 @@ function recalibrate(item, random) {
   }
 }
 
-// Vírus: um de quatro resultados, com a mesma chance, e o item trava para sempre.
+// Vírus: um resultado só, e o item trava para sempre. Regras em Claude/virus-nos-itens.md.
+const pick = (list, random) => list[Math.floor(random() * list.length)];
+const neighbor = (affix, way) => AFFIX_BY_ID.get(affix.id)?.tiers.find(({ tier }) => tier === affix.tier + way); // T1 é o melhor
+
+function moveTier(item, way, random) {
+  const affix = pick(item.affixes.filter((one) => neighbor(one, way)), random);
+  const { hit, step } = AFFIX_BY_ID.get(affix.id);
+  const { tier, ilv, values } = neighbor(affix, way);
+  Object.assign(affix, { tier, ilv, values: (hit ? values : [values]).map((range) => rollRange(range, step, random)) });
+}
+
+// 20% para cima ou para baixo num afixo só. Número pequeno anda um passo, e nunca chega a zero
+function shiftAffix(item, random) {
+  const affix = pick(item.affixes, random);
+  const { step } = AFFIX_BY_ID.get(affix.id);
+  const move = (value, way) => Math.round(Math.max(step, value + way * Math.max(step, Math.round(value * 0.2 / step) * step)) * 1000) / 1000;
+  const falls = affix.values.some((value) => move(value, -1) !== value); // no mínimo, só dá para subir
+  const way = falls && random() < 0.5 ? -1 : 1;
+  affix.values = affix.values.map((value) => move(value, way));
+  return way > 0 ? 'Um afixo ficou 20% mais forte.' : 'Um afixo ficou 20% mais fraco.';
+}
+
 const VIRUS_RESULTS = {
-  nothing: () => 'Nada mudou. Mas agora está travado.',
-  rewrite: (item, random) => { reroll(item, 'rare', random); return 'O vírus reescreveu o item inteiro.'; },
-  implicit: (item, random) => {
-    const pool = getAvailableAffixes(getItemBase(item), item.itemLevel);
-    const affix = rollAffix(pickWeighted(pool.map((entry) => [entry, entry.weight]), random), item.itemLevel, random);
-    item.implicits.push({ stat: affix.stat, values: affix.values, virus: true });
-    return 'O item ganhou um bônus que não devia existir.';
-  },
-  overflow: (item, random) => {
-    for (const affix of item.affixes) {
-      const { step } = AFFIX_BY_ID.get(affix.id);
-      const factor = 0.8 + random() * 0.4;
-      affix.values = affix.values.map((value) => Math.max(step, Math.round(value * factor / step) * step))
-        .map((value) => Math.round(value * 1000) / 1000);
+  lower: { can: (item) => item.affixes.some((one) => neighbor(one, 1)), use: (item, random) => { moveTier(item, 1, random); return 'Um afixo desceu 1 tier.'; } },
+  raise: { can: (item) => item.affixes.some((one) => neighbor(one, -1)), use: (item, random) => { moveTier(item, -1, random); return 'Um afixo subiu 1 tier!'; } },
+  rewrite: { can: (item) => item.affixes.length > 0, use: (item, random) => { reroll(item, item.rarity, random); return 'O vírus trocou todos os afixos.'; } },
+  shift: { can: (item) => item.affixes.length > 0, use: shiftAffix },
+  implicit: {
+    can: () => true,
+    use: (item, random) => {
+      const { stat, from, min, max } = pickWeighted(VIRUS_IMPLICITS[getItemBase(item).item].map((entry) => [entry, entry.weight]), random);
+      item.implicits.push({ stat: stat ?? pick(from, random), values: [rollRange([min, max], 1, random)], virus: true });
+      return 'O item ganhou um bônus que não devia existir.';
     }
-    return 'Os números saíram do limite, para mais ou para menos.';
+  },
+  extra: {
+    can: () => true,
+    use: (item, random) => {
+      if (item.rarity === 'normal') item.rarity = 'magic';
+      const affix = addAffix(item, getItemBase(item), random, undefined, true);
+      if (affix) item.affixes.push(affix);
+      return affix ? 'Ganhou um afixo além do limite!' : 'Nada mudou. Mas agora está travado.';
+    }
   }
 };
 
@@ -68,8 +94,8 @@ const CRAFTS = {
   virus: {
     can: () => true,
     use: (item, random) => {
-      const results = Object.values(VIRUS_RESULTS).filter((result) => result !== VIRUS_RESULTS.overflow || item.affixes.length);
-      const message = results[Math.floor(random() * results.length)](item, random);
+      const options = Object.entries(ITEM_VIRUS_WEIGHTS).filter(([id]) => VIRUS_RESULTS[id].can(item));
+      const message = VIRUS_RESULTS[pickWeighted(options, random)].use(item, random);
       item.corrupted = true;
       return message;
     }

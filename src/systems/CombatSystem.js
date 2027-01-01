@@ -37,7 +37,8 @@ export class CombatSystem {
   }
   damage(enemy, attack, closeness = 0) {
     if (enemy.invulnerable > 0) { this.effects?.immune(enemy); return; }
-    const { amount: rolled, critical } = rollHit(attack);
+    if (this.dodged(enemy, attack)) { this.enemySystem.focusOn(enemy); this.effects?.missed(enemy); return; }
+    const { amount: rolled, critical } = rollHit(attack, Math.random, enemy.type);
     const low = enemy.hp <= enemy.type.hp * LOW_LIFE ? attack.moreAgainstLowLife ?? 0 : 0;
     const amount = Math.round(rolled * (1 + low / 100) * (1 + (attack.moreClose ?? 0) * closeness / 100));
     this.enemySystem.focusOn(enemy);
@@ -49,6 +50,10 @@ export class CombatSystem {
     const culled = !dead && attack.cull && enemy.hp < last * attack.cull / 100 && enemy.takeDamage(enemy.hp + enemy.shield);
     this.supportEffects?.onHit(enemy, attack, Boolean(dead || culled));
     if (dead || culled) this.enemySystem.kill(enemy);
+  }
+  // Mods de Evasão da Pedra de Fase
+  dodged({ type }, { delivery, mode }) {
+    return Math.random() * 100 < (type.dodge?.[delivery ?? (mode === 'melee' ? 'melee' : 'projectile')] ?? 0);
   }
   hit(projectile, enemy) {
     if (!projectile.active || !enemy.active) return;

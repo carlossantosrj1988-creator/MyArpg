@@ -42,5 +42,14 @@ export const STAT_LABELS = Object.freeze({
   shieldRecharge: '+{v}% de recarga do Escudo', shieldRecovery: '+{v}% de recuperação do Escudo',
   meleeEvasion: '+{v}% de evasão corpo a corpo', projectileEvasion: '+{v}% de evasão de projétil', areaEvasion: '+{v}% de evasão de área',
   lifeOnHit: '+{v} de Vida ao acertar', manaOnHit: '+{v} de Mana ao acertar', lifeOnKill: '+{v} de Vida ao matar', manaOnKill: '+{v} de Mana ao matar',
-  potionEffect: '+{v}% de efeito das poções'
+  potionEffect: '+{v}% de efeito das poções',
+  // Só pelo Vírus
+  lifePercent: '+{v}% de Vida máxima', manaPercent: '+{v}% de Mana máxima', attackCastSpeed: '+{v}% de velocidade de ataque e conjuração',
+  maxElementalResistance: '+{v}% no máximo das resistências elementais', maxPhysicalChaosResistance: '+{v}% no máximo das resistências física e a caos',
+  elementalPenetration: '{v}% de penetração elemental', spellPenetration: '{v}% de penetração elemental em magias',
+  mobilityRecharge: 'Movimento recarrega {v}% mais rápido', potionRecharge: 'Poções recarregam {v}% mais rápido',
+  allSkillLevel: '+{v} no nível de todas as habilidades', maxBlock: '+{v}% no máximo de bloqueio',
+  lifeOnBlock: 'Recupera {v}% da Vida ao bloquear', shieldOnBlock: 'Recupera {v}% do Escudo ao bloquear',
+  ...Object.fromEntries(['fire', 'cold', 'lightning'].map((type) => [`localPhysicalAs${cap(type)}`, `{v}% do dano físico desta arma também ${TYPES[type]}`])),
+  localStrikeRange: '+{v}% de alcance do golpe', allyDamage: 'Aliados por perto causam {v}% mais dano', allySpeed: 'Aliados por perto são {v}% mais rápidos'
 });

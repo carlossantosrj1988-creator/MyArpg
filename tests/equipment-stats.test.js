@@ -54,7 +54,7 @@ test('todo mod não local de todo item chega ao personagem', () => {
     const before = getItemModifiers(item).length;
     item.affixes = [{ stat: affix.stat, values: affix.hit ? [1, 2] : [10] }];
     const after = getItemModifiers(item);
-    if (!affix.stat.startsWith('local')) assert.ok(after.length > before, affix.id);
+    if (!affix.stat.startsWith('local') && affix.stat !== 'additionalProjectiles') assert.ok(after.length > before, affix.id);
     after.forEach((modifier) => { assert.ok(Number.isFinite(modifier.value), affix.id); known.add(modifier.stat); });
   }
   assert.ok(known.size > 60);
@@ -111,11 +111,11 @@ test('magia usa o próprio dano e o crítico do cajado', () => {
   assert.equal(attack.damage.physical, undefined);
 });
 
-test('projéteis das duas pistolas somam', () => {
+test('o projétil a mais vale só nos tiros da arma que o tem', () => {
   const { attacks, wear } = setup();
   wear('Pistola Dupla', [['additionalProjectiles', 1]], 'hand1');
-  wear('Pistola Dupla', [['additionalProjectiles', 1]], 'hand2');
-  assert.equal(attacks.current().projectiles, 5);
+  wear('Pistola Dupla', [], 'hand2');
+  assert.deepEqual(attacks.getAttacks().map(({ projectiles }) => projectiles), [3, 2]); // a Pistola Dupla já tem +1
 });
 
 test('crítico e dano dobrado multiplicam por último', () => {

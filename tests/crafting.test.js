@@ -70,18 +70,38 @@ test('moeda errada, item não identificado e item infectado são recusados', () 
   assert.equal(canCraft(hidden, 'short-circuit'), false);
 });
 
-test('Vírus dá os quatro resultados e trava o item', () => {
+test('Vírus no item: os seis resultados, na proporção, e o item trava', () => {
   const messages = {};
-  for (let i = 0; i < 800; i++) {
-    const item = make('rare', ['ring', 'sword', 'chest', 'staff'][i % 4]);
-    const implicits = item.implicits.length;
+  const total = 6000;
+  for (let i = 0; i < total; i++) {
+    const item = make('rare', ['ring', 'sword', 'chest', 'staff', 'pistol', 'belt'][i % 6]);
+    const before = JSON.parse(JSON.stringify(item));
     const message = craft(item, 'virus');
-    messages[message] = (messages[message] ?? 0) + 1;
-    assert.equal(item.corrupted, true);
-    assert.equal(canCraft(item, 'short-circuit') || canCraft(item, 'virus'), false);
-    if (item.implicits.length > implicits) assert.ok(!describeMod(item.implicits.at(-1)).includes('undefined'));
+    messages[message.replace(/(forte|fraco)/, '')] = (messages[message.replace(/(forte|fraco)/, '')] ?? 0) + 1;
+    assert.ok(item.corrupted && !canCraft(item, 'short-circuit') && !canCraft(item, 'virus'));
+    assert.ok(!/undefined|[{}]/.test([...item.implicits, ...item.affixes].map(describeMod).join()));
     for (const affix of item.affixes) assert.ok(affix.values.every((value) => value > 0));
+    const changed = item.affixes.filter((affix, k) => JSON.stringify(affix) !== JSON.stringify(before.affixes[k])).length;
+    if (/tier|20%/.test(message)) assert.equal(changed, 1, message); // mexe num afixo só
+    if (/limite/.test(message)) assert.equal(item.affixes.length, before.affixes.length + 1);
+    if (/não devia/.test(message)) assert.ok(item.implicits.at(-1).virus && item.implicits.length === before.implicits.length + 1);
   }
-  assert.equal(Object.keys(messages).length, 4);
-  for (const amount of Object.values(messages)) assert.ok(amount > 140 && amount < 260, String(amount));
+  const share = Object.entries(messages).map(([text, amount]) => [text, amount / total]);
+  assert.equal(share.length, 6, JSON.stringify(messages));
+  for (const [text, want] of [['desceu', 0.25], ['subiu', 0.2], ['todos', 0.2], ['20%', 0.15], ['devia', 0.12], ['limite', 0.08]]) {
+    const [, got] = share.find(([message]) => message.includes(text));
+    assert.ok(Math.abs(got - want) < 0.06, `${text} ${got}`);
+  }
+});
+
+test('Vírus: 30 de Força vira 36 ou 24, e um número pequeno anda 1', () => {
+  const seen = new Set();
+  for (let i = 0; i < 3000; i++) {
+    const item = make('normal');
+    item.rarity = 'magic';
+    const { id, kind, group, stat } = ITEM_AFFIXES.find((entry) => entry.item === 'ring' && entry.stat === 'strength');
+    item.affixes = [{ id, kind, group, stat, tier: 1, ilv: 71, values: [30] }];
+    if (/20%/.test(craft(item, 'virus'))) seen.add(item.affixes[0].values[0]);
+  }
+  assert.deepEqual([...seen].sort(), [24, 36]);
 });

@@ -68,10 +68,10 @@ export function rollAffix(affix, itemLevel, random) {
 }
 
 // Sorteia mais um afixo que caiba no item, ou null se não houver vaga.
-export function addAffix(item, base, random, kinds = ['prefix', 'suffix']) {
+export function addAffix(item, base, random, kinds = ['prefix', 'suffix'], beyond = false) { // beyond: o Vírus passa do limite
   const limits = AFFIX_LIMITS[item.rarity];
   const used = new Set(item.affixes.map((affix) => affix.group));
-  const open = kinds.filter((kind) => item.affixes.filter((affix) => affix.kind === kind).length < limits[kind]);
+  const open = kinds.filter((kind) => item.affixes.filter((affix) => affix.kind === kind).length < limits[kind] || beyond);
   const pool = getAvailableAffixes(base, item.itemLevel).filter((affix) => open.includes(affix.kind) && !used.has(affix.group));
   const affix = pickWeighted(pool.map((entry) => [entry, entry.weight]), random);
   return affix && rollAffix(affix, item.itemLevel, random);

@@ -18,10 +18,10 @@ export class PotionSystem {
     const potion = this.potions[type];
     if (!potion || potion.charges <= 0 || potion.remaining > 0) return false;
     potion.charges--;
-    potion.cooldown = potion.total = POTIONS.rechargeTime / (1 + this.stats.sum('potionRecharge') / 100);
+    potion.cooldown = potion.total = POTIONS.rechargeTime / ((1 + this.stats.sum('potionRecharge') / 100) * this.stats.product('morePotionRecharge'));
     potion.remaining = POTIONS.duration;
     potion.recoveryPerSecond = (POTIONS.baseRecoveryPerSecond +
-      Math.floor(this.stats.level / 10) * POTIONS.recoveryPerTenLevels) * (1 + this.stats.sum('potionEffect') / 100);
+      Math.floor(this.stats.level / 10) * POTIONS.recoveryPerTenLevels) * (1 + this.stats.sum('potionEffect') / 100) * (type === 'life' ? this.stats.product('moreRecovery') : 1);
     return true;
   }
 

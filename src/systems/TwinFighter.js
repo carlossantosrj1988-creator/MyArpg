@@ -7,6 +7,7 @@ import { SupportEffects } from './SupportEffects.js';
 import { PlayerLifeSystem } from './PlayerLifeSystem.js';
 import { EnergyShieldSystem } from './EnergyShieldSystem.js';
 import { RegenerationSystem } from './RegenerationSystem.js';
+import { StageDebuffs } from './StageMods.js';
 import { MobilitySystem } from './MobilitySystem.js';
 import { SupportArt } from '../ui/SupportArt.js';
 
@@ -59,7 +60,8 @@ export class TwinFighter {
     this.shield = new EnergyShieldSystem(twin.stats);
     this.regeneration = new RegenerationSystem(twin.stats);
     this.mobility = new MobilitySystem(this.body, { wallBounds: () => walls.getChildren().map((wall) => wall.getBounds()), protect: (ms) => this.life.protect(ms) });
-    this.life = new PlayerLifeSystem(this.body, enemySystem, () => this.die(), () => { this.shield.interrupt(); this.hurtAt = scene.time.now; });
+    this.life = new PlayerLifeSystem(this.body, enemySystem, () => this.die(), (outcome, hit) => { this.debuffs.onHit(outcome, hit); this.shield.interrupt(); this.hurtAt = scene.time.now; });
+    this.debuffs = new StageDebuffs(twin.stats);
     enemySystem.allies.add(this.body);
   }
 
@@ -67,8 +69,9 @@ export class TwinFighter {
 
   recover(moment) {
     const { stats } = this.twin;
+    if (moment === 'OnHit' && stats.sum('noHitRecovery')) return;
     for (const name of ['life', 'mana']) {
-      const amount = stats.sum(`${name}${moment}`);
+      const amount = stats.sum(`${name}${moment}`) * (name === 'life' ? stats.product('moreRecovery') : 1);
       if (amount && !stats.life.isDead) stats[name].set(stats[name].hp + amount);
     }
   }
@@ -82,6 +85,7 @@ export class TwinFighter {
     this.think(delta);
     this.life.update(delta);
     if (!this.active) return;
+    this.debuffs.update(delta);
     this.shield.update(delta);
     this.regeneration.update(delta);
     this.skills.enabled = fighting;

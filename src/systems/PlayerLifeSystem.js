@@ -1,6 +1,7 @@
 import { PLAYER } from '../config/constants.js';
 import { PLAYER_LIFE } from '../config/health.js';
 import { receiveHit } from './DefenseSystem.js';
+import { rollMonsterHit } from './StageMods.js';
 
 // Vida do jogador: quem o acertou, o que passou pelas defesas e a morte.
 // Não há mais proteção depois de levar dano: cada ataque de cada inimigo conta. É o que deixa as pilhas do Escudo da Fé somarem.
@@ -19,20 +20,27 @@ export class PlayerLifeSystem {
     else this.player.showDamage(this.invulnerable, Infinity);
     if (this.invulnerable > 0 || this.health.isDead) return;
     // Cada ataque só acerta uma vez, então isto termina
-    for (let enemy = this.touching(); enemy && !this.health.isDead && !this.invulnerable; enemy = this.touching()) this.takeDamage(enemy.type.damage);
+    for (let enemy = this.touching(); enemy && !this.health.isDead && !this.invulnerable; enemy = this.touching()) this.takeHit(enemy.type);
   }
 
   touching() { return this.enemySystem.findTouching(this.player.x, this.player.y, PLAYER.radius + 2); }
 
+  takeHit(type) {
+    const hit = rollMonsterHit(type);
+    if (this.takeDamage(type.damage, hit) && hit.critical) this.onCritical?.();
+  }
+
+  // Devolve se o golpe entrou.
   // hit: { delivery, type }. Vale também para o golpe que o personagem der em si mesmo.
   takeDamage(amount, hit = {}) {
     const outcome = receiveHit(this.player.stats, { amount, ...hit });
-    if (outcome.result !== 'hit') { this.onDefend?.(outcome.result); return; }
-    this.onDamage?.(outcome);
+    if (outcome.result !== 'hit') { this.onDefend?.(outcome.result); return false; }
+    this.onDamage?.(outcome, hit);
     this.hurt = PLAYER_LIFE.hurtFlash;
-    if (!this.health.isDead) return;
+    if (!this.health.isDead) return true;
     this.player.showDamage(0, PLAYER_LIFE.hurtFlash);
     this.onDeath();
+    return true;
   }
 
   // Tempo sem receber dano dado por outros sistemas (ex.: rolamento)

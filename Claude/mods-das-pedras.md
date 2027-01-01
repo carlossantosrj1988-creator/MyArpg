@@ -157,3 +157,11 @@ Fontes: exiledbench.com/map-regex e poewiki. Números de lá; os nossos tiers se
 5. Multiplica ou divide por 2 a raridade **ou** a quantidade atual.
 
 **[PENDENTE]** Pesos. Proposta: 30, 25, 20, 15 e 10.
+
+## Estado no jogo (0.54)
+
+- Valendo: 32 dos 36. O chefe em dobro e o furioso valem pelos botões de teste da arena, porque a fase ainda não tem chefe próprio.
+- Sem efeito por falta de monstro que use: Projéteis, Ricochete, Área maior e Imparáveis.
+- **[TESTE]** Todo monstro tem 1% de crítico x2, até o Carlos dar a base de cada um. Sem isso o mod de Crítico não faria nada.
+- **[TESTE]** +1 modificador no normal: dobra a chance de soltar item e conta mais XP. No raro: +1 item no mínimo e no máximo.
+

@@ -13,6 +13,8 @@ export class CombatEffects {
 
   critical(enemy, amount) { this.text(enemy.x, enemy.y - 60, `${amount.toLocaleString('pt-BR')}!`, '#ffd23f', 1.5); }
 
+  missed(enemy) { this.text(enemy.x, enemy.y - 60, 'ERROU', '#aeb8e2'); }
+
   immune(enemy) {
     if (this.scene.time.now < (this.nextImmune ?? 0)) return;
     this.nextImmune = this.scene.time.now + 350;

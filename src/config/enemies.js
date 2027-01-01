@@ -4,6 +4,9 @@ export function getMonsterStrength(level) {
   return { hp: Math.round(4 * 75 ** progress), damage: Math.round(6 * 10 ** progress) };
 }
 
+// Crítico de todo monstro, até o Carlos dar a base de cada um: chance mínima, começando em x2. Teste
+export const MONSTER_CRITICAL = { chance: 1, multiplier: 2 };
+
 // Vezes a vida e o dano do comum, por raridade. modifiers: quantos modificadores já conta para o XP.
 export const MONSTER_RANKS = {
   common: { hp: 1, damage: 1, modifiers: 0, scale: 1 },

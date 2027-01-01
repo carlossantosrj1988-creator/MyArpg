@@ -17,6 +17,7 @@ import { EnergyShieldSystem } from '../systems/EnergyShieldSystem.js';
 import { RegenerationSystem } from '../systems/RegenerationSystem.js';
 import { PotionSystem } from '../systems/PotionSystem.js';
 import { SpiritSystem } from '../systems/SpiritSystem.js';
+import { StageMods, StageDebuffs } from '../systems/StageMods.js';
 import { MobilitySystem } from '../systems/MobilitySystem.js';
 import { InventorySystem } from '../systems/InventorySystem.js';
 import { EquipmentSystem } from '../systems/EquipmentSystem.js';
@@ -85,6 +86,9 @@ export class GameScene extends Phaser.Scene {
     this.stones = new PhaseStoneSystem(this);
     this.supports = new SupportSystem({ currency: this.currency });
     this.twin = new TwinSystem(this);
+    this.stageMods = new StageMods(this.registry.get('stage')?.stone);
+    for (const stats of [this.player.stats, this.twin.stats]) stats.setModifiers('stage', this.stageMods.getPlayerModifiers());
+    this.debuffs = new StageDebuffs(this.player.stats);
     this.fighter = null;
     this.walls = walls;
     this.dropGenerator = new DropGenerator(this);
@@ -112,7 +116,7 @@ export class GameScene extends Phaser.Scene {
     // As fases ainda usam todas a arena; o que muda é o nível dos monstros
     const stage = this.registry.get('stage');
     if (stage) {
-      this.enemySystem.setLevel(stage.level);
+      this.enemySystem.setStage(stage.level, this.stageMods);
       this.save?.update(this.registry.get('slot'), { place: getPlace(stage.phase, stage.hard).name });
     }
 
@@ -139,14 +143,20 @@ export class GameScene extends Phaser.Scene {
     this.potions = new PotionSystem(this.player.stats);
     this.spirit = new SpiritSystem(this.player.stats);
     this.playerLife = new PlayerLifeSystem(
-      this.player, this.enemySystem, () => this.gameOver(), ({ held, self }) => {
+      this.player, this.enemySystem, () => this.gameOver(), (outcome, hit) => {
+        const { held, self } = outcome;
+        this.debuffs.onHit(outcome, hit);
         this.energyShield.interrupt();
         this.faith.add(held);
         if (self) return; // o golpe em si mesmo (Trauma) não derruba nem gasta mortalha
         this.shrouds.onHit();
         this.mobility.onDamage();
-      }, (result) => this.combatEffects.defended(this.player, result)
+      }, (result) => {
+        this.combatEffects.defended(this.player, result);
+        if (result === 'blocked') this.recoverOnBlock();
+      }
     );
+    this.playerLife.onCritical = () => this.combatEffects.text(this.player.x, this.player.y - 48, 'CRÍTICO!', '#ff5a6a', 1.3);
     this.scene.launch('UI');
     this.watchSave();
   }
@@ -198,6 +208,7 @@ export class GameScene extends Phaser.Scene {
     this.enemySystem.update(delta);
     this.playerLife.update(delta);
     if (this.playerLife.health.isDead) return;
+    this.debuffs.update(delta);
     this.energyShield.update(delta);
     this.faith.update(delta);
     this.shrouds.update(delta);
@@ -215,9 +226,10 @@ export class GameScene extends Phaser.Scene {
 
   onEnemyKilled(enemy) {
     const { x, y, type } = enemy;
+    const bonus = this.stageMods.getDropBonus(type);
     this.ground.spawn(x, y, this.dropGenerator.generate({
-      level: type.level, category: type.category,
-      rarityPercent: this.player.stats.sum('itemRarity'), chanceMultiplier: this.dropMultiplier
+      level: type.level, category: type.category, modifiers: type.modifiers, quantityPercent: bonus.quantityPercent,
+      rarityPercent: this.player.stats.sum('itemRarity') + bonus.rarityPercent, chanceMultiplier: this.dropMultiplier * bonus.chance
     }));
     if (this.slot) this.slot.kills++;
     this.gainExperience(enemy);
@@ -242,10 +254,19 @@ export class GameScene extends Phaser.Scene {
   // Vida e Mana ao acertar ou ao matar, por monstro
   recover(moment) {
     const { stats } = this.player;
-    if (stats.life.isDead) return;
+    if (stats.life.isDead || (moment === 'OnHit' && stats.sum('noHitRecovery'))) return;
     for (const name of ['life', 'mana']) {
-      const amount = stats.sum(`${name}${moment}`);
+      const amount = stats.sum(`${name}${moment}`) * (name === 'life' ? stats.product('moreRecovery') : 1);
       if (amount) stats[name].set(stats[name].hp + amount);
+    }
+  }
+
+  // Implícitos de Vírus do escudo
+  recoverOnBlock() {
+    const { stats } = this.player;
+    for (const [resource, stat] of [['life', 'lifeOnBlock'], ['energyShield', 'shieldOnBlock']]) {
+      const part = stats.sum(stat) * stats.product('moreRecovery') / 100;
+      if (part) stats[resource].set(stats[resource].hp + stats[resource].maxHp * part);
     }
   }
 

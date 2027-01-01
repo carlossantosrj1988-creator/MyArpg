@@ -46,6 +46,6 @@ export class FaithShieldSystem {
     this.stacks = this.stacks.filter(({ left }) => left > 0);
     const { energyShield } = this.stats;
     const limit = getShieldLimit(this.stats);
-    if (energyShield.hp < limit) energyShield.set(Math.min(limit, energyShield.hp + amount));
+    if (energyShield.hp < limit) energyShield.set(Math.min(limit, energyShield.hp + amount * this.stats.product('moreRecovery')));
   }
 }

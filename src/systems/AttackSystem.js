@@ -172,6 +172,7 @@ export class AttackSystem {
     }
     if (skill?.converts) delete damage.chaos;
 
+    if (!spell) this.addWeaponExtras(damage, item);
     this.addExtras(damage, shared, spell);
 
     const criticalIncrease = sum('criticalChance') + (spell ? sum('spellCriticalChance') : 0);
@@ -184,7 +185,8 @@ export class AttackSystem {
       criticalMultiplier: sum('criticalBonus') + (spell ? BASE_CRITICAL_MULTIPLIER + sum('spellCriticalBonus')
         : local?.criticalMultiplier ?? BASE_CRITICAL_MULTIPLIER),
       doubleChance: spell ? sum('spellDoubleDamageChance') : 0,
-      projectiles: mode === 'melee' ? 1 : 1 + Math.floor(sum('additionalProjectiles')), // meio projétil, da arma de apoio, só vale com outra metade
+      projectiles: mode === 'melee' ? 1 : 1 + Math.floor(sum('additionalProjectiles') + this.getWeaponStat(item, 'additionalProjectiles')), // o da arma só vale nos tiros dela; meio projétil, da de apoio, só com outra metade
+      penetration: sum('elementalPenetration') + (spell ? sum('spellPenetration') : 0),
       pierce: Math.floor(sum('pierce')),
       repeats: basic ? 0 : Math.floor(mode === 'melee' ? sum('meleeRepeat') : spell ? sum('spellRepeat') : 0),
       moreClose: base?.item === 'sword' ? sum('swordClose') : 0,
@@ -194,7 +196,7 @@ export class AttackSystem {
     };
     attack.areaScale = Math.sqrt(percent(sum('areaSize')) * this.stats.product('moreAreaSize', mode === 'melee' && 'moreMeleeAreaSize'));
     attack.areaMore = this.stats.product('moreArea', mode === 'melee' && 'moreMeleeArea') * (whole ? withArea / whole : 1); // só para a parte em área
-    if (mode === 'melee') attack.range += sum('strikeRange');
+    if (mode === 'melee') attack.range = (attack.range + sum('strikeRange')) * percent(this.getWeaponStat(item, 'localStrikeRange'));
     if (skill) this.applySkill(attack, element);
     if (attack.speed) attack.speed *= percent(sum('projectileSpeed')) * this.stats.product('moreProjectileSpeed');
     if (attack.speed) attack.range *= attack.speed / DELIVERY[mode].speed; // mais rápido vai mais longe, como no PoE 1
@@ -279,6 +281,24 @@ export class AttackSystem {
     return sum(`${type}DamagePercent`) + (ELEMENTS.includes(type) ? sum('elementalDamage') + (spell ? 0 : sum('attackElementalDamage')) : 0);
   }
 
+  // Mod que vale só para a arma deste golpe. A de apoio empresta metade do dela
+  getWeaponStat(item, stat) {
+    if (!item) return 0;
+    const sidearm = item === this.equipment.slots.hand1 ? this.equipment.getSidearm?.() : null;
+    const own = (one) => [...one.implicits, ...one.affixes].reduce((total, mod) => mod.stat === stat ? total + mod.values[0] : total, 0);
+    return (own(item) + (sidearm ? own(sidearm) * SIDEARM_SHARE : 0)) * this.share;
+  }
+
+  // Implícito de Vírus: parte do dano físico desta arma também sai como um elemento
+  addWeaponExtras(damage, item) {
+    if (!damage.physical) return;
+    const physical = [...damage.physical];
+    for (const type of ELEMENTS) {
+      const part = this.getWeaponStat(item, `localPhysicalAs${cap(type)}`) / 100;
+      if (part) damage[type] = physical.map((value, i) => (damage[type]?.[i] ?? 0) + value * part);
+    }
+  }
+
   // "Ganha X% do dano como extra" conta sobre o dano original: o extra de uma passiva não alimenta a outra.
   // O "% mais" do elemento também vale para o extra, sem contar duas vezes o que o dano original já recebeu
   // Por último, o que o personagem não pode causar some, inclusive o extra
@@ -307,11 +327,16 @@ export class AttackSystem {
 }
 
 // Um golpe: cada tipo sorteia o próprio valor.
-export function rollHit(attack, random = Math.random) {
-  let amount = Object.values(attack.damage).reduce((total, [min, max]) => total + min + random() * (max - min), 0);
+// foe: o tipo do monstro, com resistência e proteção contra crítico
+export function rollHit(attack, random = Math.random, foe = null) {
+  const pass = (type) => {
+    const own = foe?.resist?.[type] ?? 0;
+    return 1 - (ELEMENTS.includes(type) ? Math.max(Math.min(own, 0), own - (attack.penetration ?? 0)) : own) / 100;
+  };
+  let amount = Object.entries(attack.damage).reduce((total, [type, [min, max]]) => total + (min + random() * (max - min)) * pass(type), 0);
   const critical = random() * 100 < attack.criticalChance;
   amount *= attack.boost ?? 1;
-  if (critical) amount *= attack.criticalMultiplier;
+  if (critical) amount *= Math.max(1, attack.criticalMultiplier - (foe?.criticalGuard ?? 0));
   if (random() * 100 < attack.doubleChance) amount *= 2;
   return { amount: Math.max(1, Math.round(amount)), critical };
 }

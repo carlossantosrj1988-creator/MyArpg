@@ -1,5 +1,5 @@
 import { PlayerStats } from '../entities/PlayerStats.js';
-import { BLOCK_CAP } from '../config/attack.js';
+import { getBlock } from './DefenseSystem.js';
 import { EquipmentSystem } from './EquipmentSystem.js';
 import { AttackSystem } from './AttackSystem.js';
 
@@ -53,7 +53,7 @@ export function getSheet({ player: { stats }, attacks }) {
       row('life', 'Vida', stats.life.maxHp), row('mana', 'Mana', stats.mana.maxHp), row('shield', 'Escudo de Vida', stats.energyShield.maxHp),
       row('defense', 'Defesa', v.effectiveDefense, percent), row('evasion', 'Evasão', v.effectiveEvasion, percent),
       row('evasionMelee', 'Evasão, corpo a corpo', v.totalEvasionMelee, percent), row('evasionProjectile', 'Evasão, projéteis', v.totalEvasionProjectile, percent), row('evasionArea', 'Evasão, área', v.totalEvasionArea, percent),
-      row('block', 'Bloqueio', Math.min(stats.sum('block'), BLOCK_CAP), percent)
+      row('block', 'Bloqueio', getBlock(stats), percent)
     ]],
     ['ATRIBUTOS', [row('strength', 'FOR', v.strength), row('dexterity', 'DES', v.dexterity), row('intelligence', 'INT', v.intelligence)]],
     ['RESISTÊNCIA', RESISTANCES.map(([key, label]) => row(`resist${key}`, label[0].toUpperCase() + label.slice(1), v[`effectiveResist${key}`], percent))],

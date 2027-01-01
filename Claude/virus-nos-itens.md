@@ -2,7 +2,7 @@
 
 Pedido do Carlos (2027-01-01): o Vírus dos itens **segue a mesma lógica do da pedra** (ver `mods-das-pedras.md`). A diferença é que o item pode ganhar **mods nos implícitos**, de uma lista por tipo de item.
 
-Isto substitui os 4 resultados de 25% de `decisoes/05`, quando o Carlos fechar. No código ainda valem os antigos.
+Isto substituiu os 4 resultados de 25% de `decisoes/05`.
 
 ## Resultados (chances [TESTE])
 
@@ -58,10 +58,10 @@ Regra: 3 ou 4 opções por item, de preferência o que nenhum afixo dá. Valores
 - **De fora (global):** dano fixo de anel, luva ou passiva soma depois, e não recebe o % físico da arma. "% de dano elemental em ataques" também é de fora, mesmo quando vem na arma.
 - **Ordem:** (base da arma com os locais + fixo de fora) × (1 + todos os aumentados) × cada "mais". Velocidade: base da arma com o local × (1 + aumentados) × cada "mais".
 - Conferido em 2027-01-01: `getLocalStats` (itemStats.js) e `AttackSystem.build` já fazem assim. Os implícitos do Vírus em arma devem usar os mesmos stats `local...`.
-- **[DECIDIDO]** +1 projétil que vem numa arma (afixo ou Vírus) vale **só nos tiros daquela arma**. No código de hoje ele é global e soma nas duas mãos: mudar ao montar o Vírus.
+- **[DECIDIDO]** +1 projétil que vem numa arma (afixo ou Vírus) vale **só nos tiros daquela arma**. Feito na 0.54.
 
 10. **Varinha [DECIDIDO]:** 12 a 18% de dano de magia; 4 a 6% de velocidade de conjuração; +1 nível das magias de um tipo (o mais raro); 3 a 5% de penetração elemental, só em magias. Tudo global: magia não tem base de arma.
 11. **Cajado [DECIDIDO]:** 24 a 36% de dano de magia; 4 a 6% de velocidade de conjuração; +1 nível das magias de um tipo (o mais raro); 6 a 10% de penetração elemental, só em magias.
 12. **Cetro [DECIDIDO]:** 12 a 18% a mais na Aura do próprio cetro (local); 10 a 15% de dano dos aliados por perto; 3 a 5% de velocidade de ataque e conjuração deles; área de presença 10 a 15% maior. Desligado até existir lacaio: +1 nível das habilidades de invocação.
 
-**Fechado em 2027-01-01.** Falta montar no jogo, junto com os mods e as moedas das pedras.
+**Fechado em 2027-01-01 e feito na 0.54.** Área de presença e os guardados ainda não fazem nada. Os bônus de aliados já valem para o Irmão.

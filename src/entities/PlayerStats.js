@@ -97,6 +97,7 @@ export class PlayerStats {
         (this.base.evasion + evasion.flat) * (1 + (evasion.increased + defense.increased) / 100));
       values.evasion = 0;
     }
+    values.defense = Math.max(0, round(values.defense - sumOf('brokenDefense', []).flat)); // quebrada por golpe de monstro
     // EV: flat e % aumentado separados; o máximo é values.energyShield
     const shield = sumOf('energyShield', fromAttributes);
     values.energyShieldFlat = converted ? 0 : round(this.base.energyShield + shield.flat);
@@ -109,7 +110,8 @@ export class PlayerStats {
       .reduce((delay, m) => delay / (1 + m.value / 100), ENERGY_SHIELD.rechargeDelay);
     // Recuperação do EV: os aumentos somam sobre os 10% base
     const recovery = sumOf('energyShieldRecovery', []).increased;
-    values.energyShieldRecovery = round(ENERGY_SHIELD.recovery * (1 + recovery / 100));
+    const healing = this.product('moreRecovery') * (sumOf('noRegeneration', []).flat > 0 ? 0 : 1); // mods da Pedra de Fase
+    values.energyShieldRecovery = round(ENERGY_SHIELD.recovery * (1 + recovery / 100) * healing);
 
     // Regeneração: quantidade por pulso (sem arredondar, mana regenera frações)
     values.lifeRegeneration = REGENERATION.lifeFlat + sumOf('lifeRegeneration', []).flat +
@@ -117,6 +119,8 @@ export class PlayerStats {
     values.manaRegeneration = values.mana *
       (REGENERATION.manaPercent + sumOf('manaRegenerationPercent', []).flat) / 100 *
       (1 + sumOf('manaRegeneration', []).increased / 100);
+    values.lifeRegeneration *= healing;
+    if (!healing) values.manaRegeneration = 0;
     // Velocidade: só encurta o intervalo, dividindo por cada bônus. Vida e Mana são separadas
     for (const name of ['life', 'mana']) {
       values[`${name}RegenerationInterval`] = this.modifiers

@@ -1,4 +1,4 @@
-import { BLOCK_CAP } from '../config/attack.js';
+import { getBlock } from '../systems/DefenseSystem.js';
 import { getShieldLimit } from '../systems/EnergyShieldSystem.js';
 import { getItemName } from '../items/itemStats.js';
 
@@ -98,7 +98,7 @@ export class StatusPanel {
         (next > 0 ? bar('Experiência', xp.experience, next, 'xp') : row('Experiência', 'Nível máximo')) +
         row('Defesa', `${number(v.effectiveDefense)}%`) +
         row('Evasão', `${number(v.effectiveEvasion)}%`) +
-        row('Bloqueio', `${number(Math.min(this.game.player.stats.sum('block'), BLOCK_CAP))}%`) +
+        row('Bloqueio', `${number(getBlock(this.game.player.stats))}%`) +
         row('Velocidade de movimento', `+${number(this.game.player.stats.sum('movementSpeed'))}%`) +
         row('Raridade de itens', `+${number(this.game.player.stats.sum('itemRarity'))}%`));
   }

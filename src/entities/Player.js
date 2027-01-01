@@ -36,7 +36,7 @@ export class Player extends Phaser.GameObjects.Container {
       return;
     }
     const angle = Math.round(Math.atan2(y, x) / STEP) * STEP;
-    const speed = PLAYER.speed * strength * multiplier * (1 + this.stats.sum('movementSpeed') / 100);
+    const speed = PLAYER.speed * strength * multiplier * (1 + this.stats.sum('movementSpeed') / 100) * this.stats.product('moreMovement');
     this.facing = angle;
     this.body.setVelocity(Math.cos(angle) * speed, Math.sin(angle) * speed);
     this.pointer.setPosition(Math.cos(angle) * PLAYER.radius, Math.sin(angle) * PLAYER.radius);

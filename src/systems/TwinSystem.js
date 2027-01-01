@@ -53,6 +53,9 @@ export class TwinSystem {
     stats.setModifiers('twin', HALVED.map((stat) => ({ stat, kind: 'flat', value: -(stats.base[stat] + (STATS_PER_LEVEL[stat] ?? 0) * (main.level - 1)) * (1 - TWIN_SHARE) })));
     stats.setModifiers('passive-tree', main.modifiers.filter(({ source, ascendancy }) => source === 'passive-tree' && !ascendancy)
       .map(({ stat, kind, value }) => ({ stat, kind, value: value * TWIN_SHARE })));
+    // Cetro com Vírus: o que o personagem dá aos aliados. Inteiro, sem a metade
+    const [damage, speed] = ['allyDamage', 'allySpeed'].map((stat) => this.hero.player.stats.sum(stat));
+    stats.setModifiers('ally', [['globalDamage', damage], ['attackSpeed', speed], ['castSpeed', speed]].filter(([, value]) => value).map(([stat, value]) => ({ stat, kind: 'flat', value })));
     this.equipment.refresh();
     if (!this.supports.getLevel(this.supports.skill)) this.supports.skill = this.hero.supports.skill;
   }

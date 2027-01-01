@@ -43,7 +43,7 @@ export class MobilitySystem {
   }
 
   canUse() { return !!this.option && this.cooldownRemaining <= 0 && !this.isStunned && !this.isRolling && !this.isCasting; }
-  get cooldown() { return this.option.cooldown / (1 + (this.player.stats.sum?.('mobilityRecharge') ?? 0) / 100); }
+  get cooldown() { return this.option.cooldown / ((1 + (this.player.stats.sum?.('mobilityRecharge') ?? 0) / 100) * (this.player.stats.product?.('moreMobilityRecharge') ?? 1)); }
   recharge(ms) { if (ms) this.cooldownRemaining = Math.max(0, this.cooldownRemaining - ms); }
   startCooldown() { this.cooldownRemaining = this.cooldown; }
 

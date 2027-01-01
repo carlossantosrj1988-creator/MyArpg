@@ -38,7 +38,7 @@ export class GhostShroudSystem {
     const { energyShield, values } = this.stats;
     const limit = getShieldLimit(this.stats);
     const before = energyShield.hp;
-    if (before < limit) energyShield.set(Math.min(limit, before + values.evasion * this.percent / 100));
+    if (before < limit) energyShield.set(Math.min(limit, before + values.evasion * this.percent / 100 * this.stats.product('moreRecovery')));
     return energyShield.hp - before;
   }
 }
