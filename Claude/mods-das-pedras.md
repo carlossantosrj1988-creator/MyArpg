@@ -93,3 +93,21 @@ Onze são da mecânica Abismo, que não temos. Dos outros, ideias que servem sem
 - **Guardados (11):** Veneno, Sangramento, Firmeza, Efeitos elementais, Contra maldição, três maldições, três chãos.
 - **Fora (2):** Precisão, Atordoar.
 - **Faltam, já decididos antes:** mais monstros num grupo (número fixo) e +1 modificador (um para os normais, outro para os raros): tipo e valores **[PENDENTE]**.
+
+## Ideias do PoE 1 (10, esperando o Carlos escolher)
+
+Fontes: exiledbench.com/map-regex e poewiki. Números de lá; os nossos tiers se decidem depois.
+
+| | # | Mod | O que faz | No PoE 1 | Tipo |
+|---|---:|---|---|---|---|
+| [ ] | 36 | **Invasão** | Monstros de outro plano aparecem na fase | "área habitada por" mortos, demônios, animais etc. | prefixo |
+| [ ] | 37 | **Dois chefes** | O chefe vem em dobro | 2 | prefixo |
+| [ ] | 38 | **Chefe furioso** | Chefe com mais dano e mais rápido | +15 a 25% e +20 a 30% | prefixo |
+| [ ] | 39 | **Espinhos** | Bater num raro machuca você | dano fixo por golpe | prefixo |
+| [ ] | 40 | **Ricochete** | Os projéteis deles pulam | 2 vezes a mais | prefixo |
+| [ ] | 41 | **Totens** | Fase cheia de totens inimigos | muitos | prefixo |
+| [ ] | 42 | **Bomba-relógio** | Alguns soltam um núcleo que explode ao morrer | 25% (mapa especial) | prefixo (sugestão) |
+| [ ] | 43 | **Sem regeneração** | Você não regenera Vida, Mana nem Escudo | sim ou não | sufixo |
+| [ ] | 44 | **Sangue seco** | Vida e Mana ao acertar não funcionam neles | não podem ser drenados | sufixo |
+| [ ] | 45 | **Chão sagrado** | Manchas que curam os monstros | sim ou não | sufixo |
+
