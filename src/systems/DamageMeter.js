@@ -28,15 +28,17 @@ export class DamageMeter {
     this.wait -= delta;
     while (this.wait <= 0 && landed.length < MOST_PER_STEP) {
       const attack = this.attacks.current();
-      const hit = rollHit(attack, this.random);
       this.attacks.advance();
-      this.total += hit.amount;
-      this.hits++;
-      if (hit.critical) this.criticals++;
-      this.best = Math.max(this.best, hit.amount);
+      for (let i = 0; i < (attack.hits ?? 1); i++) {
+        const hit = rollHit(attack, this.random);
+        this.total += hit.amount;
+        this.hits++;
+        if (hit.critical) this.criticals++;
+        this.best = Math.max(this.best, hit.amount);
+        landed.push({ ...hit, attack });
+      }
       this.elapsed += attack.wait;
       this.wait += attack.wait;
-      landed.push({ ...hit, attack });
     }
     if (this.wait < 0) this.wait = 0;
     return landed;

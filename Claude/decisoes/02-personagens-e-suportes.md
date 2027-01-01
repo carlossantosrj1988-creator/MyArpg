@@ -15,7 +15,7 @@
 - **[DECIDIDO]** As habilidades de **projétil** do Combatente são tiros **retos**, como o tiro básico que já está no jogo: **pouco dano por tiro, mas muito rápidos**. O jeito Strike fica para as de corpo a corpo.
 - **[PENDENTE]** Arma, habilidades e ascendência do Combatente.
 
-### Habilidades do Combatente (em criação, nada no jogo ainda)
+### Habilidades do Combatente (na luta desde a 0.31)
 
 Nomes **[DECIDIDO]** pelo Carlos: **Ataque Duplo**, **Ataque Elemental** e **Tiros Múltiplos**.
 
@@ -42,7 +42,9 @@ Nomes **[DECIDIDO]** pelo Carlos: **Ataque Duplo**, **Ataque Elemental** e **Tir
 - **[DECIDIDO]** Tipo novo: **Strike** (golpe direto). Diz que a habilidade corpo a corpo acerta **um alvo só**. Um Strike **com área** ainda bate num alvo único, e é desse golpe que o efeito **ressoa** na área em volta: sem acertar alguém, não há área. Exemplo do Carlos, **só para explicar o tipo** (não é habilidade do jogo): a Molten Strike do PoE 1. O golpe acerta o alvo, e só então saem dele os projéteis que dão dano em área.
 - **[DECIDIDO]** Strike é só uma **característica** (acerta direto, um alvo). **Não quer dizer golpe pesado.** Golpe pesado é outro tipo: **Slam** (pancada no chão), como a Earthshaker do PoE.
 - **[DECIDIDO]** Haverá o atributo **alcance do golpe (strike range)**, dado por **passivas pequenas**. Ele afeta onde os ancestrais batem e, por isso, o **overlap**. Hoje o jogo não tem esse atributo: o golpe alcança 62 px e os ancestrais, 220 px fixos. **[DECIDIDO]** como age nos ancestrais (explicação do Carlos): o ancestral só aparece para inimigo a uma **distância mínima** de você. Com mais alcance do golpe você bate de longe, os inimigos ficam além da mínima e os ancestrais **aparecem**: é isso que traz o overlap. **[TESTE]** mínima fixa de 62 px (o alcance do golpe sem bônus) e máxima de 220 px. **[DECIDIDO]** o Respingo segue a mesma regra de overlap. Entra no jogo junto com o golpe Strike do Combatente.
-- **[PENDENTE]** No PoE, Ancestral Call, Melee Splash e Trauma pedem Strike. Passar a pedir aqui também quando o tipo entrar no jogo.
+- **Feito (0.31):** Ancestral Call, Melee Splash e Trauma pedem Strike, como no PoE. Todo golpe corpo a corpo, inclusive o básico, agora é Strike: acerta um alvo só.
+- **[TESTE]** Sem Mana, ou com a arma errada, ele usa o **ataque básico**, de graça. A repetição (Golpes em Série) não gasta Mana de novo. Nível de habilidade dos itens soma no nível da habilidade.
+- **[PENDENTE]** A Mana acaba rápido: no nível 1 são 20 de Mana e 0,1 por segundo de regeneração (0,5%), e o Ataque Duplo gasta 4 por uso. Dura uns 5 segundos.
 - O tipo vale para suportes, árvore e itens: cada bônus precisa dizer para qual tipo serve.
 
 ## Suportes

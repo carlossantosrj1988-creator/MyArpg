@@ -24,5 +24,8 @@ export const BASE_CRITICAL_MULTIPLIER = 2;
 export const LOW_LIFE = 0.5; // "pouca Vida", do personagem e dos monstros
 export const BLOCK_CAP = 50; // %
 
+// Cores do golpe e do tiro conforme o elemento
+export const ELEMENT_COLORS = Object.freeze({ fire: 0xff8a3c, cold: 0x6fd8e8, lightning: 0xfff0b0 });
+
 // Arma com que todo personagem começa.
 export const STARTER_WEAPON = 'pistol-garrucha';

@@ -113,23 +113,25 @@ export class StatusPanel {
         row('Dano crítico', `x${attack.criticalMultiplier}`) +
         (attack.doubleChance ? row('Chance de dano dobrado', `${attack.doubleChance}%`) : '') +
         (attack.mode === 'melee' ? '' : row('Projéteis', attack.projectiles)) +
+        (attack.cost ? row(attack.gems.has('lifetap') ? 'Custo de Vida' : 'Custo de Mana', number(attack.cost)) : '') +
         (attack.spell ? '<p>Magia de teste: usa o próprio dano, e não o da arma.</p>' : '')) + this.buildSteps(attack)).join('');
   }
 
   // A mesma conta do jogo, passo a passo
   buildSteps(attack) {
-    const { base, flat, increased, level, critical, double, sequence, support } = attack.steps;
+    const { base, flat, increased, level, critical, double, sequence, support, hits } = attack.steps;
     const times = (value) => `× ${number(value, 2)}`;
     return card('COMO A CONTA É FEITA',
       row(attack.spell ? 'Dano da magia (média)' : 'Dano da arma (média)', number(base)) +
       row('Dano fixo dos itens', `+ ${number(flat)}`) +
       row('Aumentos em %', times(increased)) +
-      row('Nível da habilidade', times(level)) +
+      row(attack.skill ? `${attack.skill.name}, nível ${attack.skillLevel}` : 'Nível da habilidade', times(level)) +
+      (hits > 1 ? row('Golpes por uso', times(hits)) : '') +
       row('Crítico', times(critical)) +
       row('Dano dobrado', times(double)) +
       (Math.abs(support - 1) > 1e-9 ? row('Suportes', times(support)) : '') +
       (sequence !== 1 ? row('Sequência de golpes', times(sequence)) : '') +
-      row('Dano por golpe', `= ${number(attack.average)}`, 'big') +
+      row(hits > 1 ? 'Dano por uso' : 'Dano por golpe', `= ${number(attack.average)}`, 'big') +
       row(attack.spell ? 'Magias por segundo' : 'Golpes por segundo', times(attack.rate)) +
       row('Dano por segundo', `= ${number(attack.average * attack.rate)}`, 'big'));
   }

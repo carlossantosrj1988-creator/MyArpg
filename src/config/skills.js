@@ -6,7 +6,8 @@ export const SKILLS = {
 export const EQUIPPED_SKILLS = ['basic'];
 
 // Habilidades dos personagens, criadas pelo Carlos. Decisões em Claude/decisoes/02-personagens-e-suportes.md.
-// Ainda são só a ficha e a demonstração: na luta, por enquanto, vale o ataque básico.
+// O efeito de cada uma na luta: AttackSystem.applySkill (a conta) e SupportEffects (área e alvos). Sem Mana, ele usa o ataque básico.
+// hits: golpes por uso. converts: vira o elemento da vez. ring: raio da área em volta do alvo, em metros. split: um alvo por tiro.
 // damage: [% da arma no nível 1, quanto soma por nível]. mana: do nível 1 ao 10. speed: % da velocidade da arma.
 // fits: tipos que ela pode ter, conforme a arma; decide quais suportes encaixam.
 // lines: [texto, funciona?]. false = apagado, espera um sistema que o jogo não tem.
@@ -14,7 +15,7 @@ const skill = (entry) => Object.freeze(entry);
 export const CHARACTER_SKILLS = Object.freeze({
   double: skill({
     id: 'double', name: 'ATAQUE DUPLO', short: 'DOIS GOLPES RÁPIDOS NO MESMO ALVO.',
-    tags: ['ATAQUE', 'CORPO A CORPO', 'STRIKE'], fits: ['attack', 'melee', 'strike', 'sword'],
+    tags: ['ATAQUE', 'CORPO A CORPO', 'STRIKE'], fits: ['attack', 'melee', 'strike', 'sword', 'cost'], hits: 2,
     weapons: ['sword', 'knife'], starter: 'sword', needs: 'ESPADA OU FACA',
     damage: [100, 9.3], speed: 80, mana: [4, 4, 5, 5, 5, 6, 6, 6, 7, 7], unit: 'POR GOLPE',
     lines: [['DÁ DOIS GOLPES RÁPIDOS NO MESMO ALVO.', true], ['25% DE CHANCE DE SANGRAR.', false]]
@@ -22,7 +23,7 @@ export const CHARACTER_SKILLS = Object.freeze({
   elemental: skill({
     id: 'elemental', name: 'ATAQUE ELEMENTAL', short: 'FOGO, GELO OU RAIO, E A ÁREA EM VOLTA.',
     tags: ['ATAQUE', 'CORPO A CORPO', 'STRIKE', 'PROJÉTIL', 'ÁREA', 'FOGO', 'GELO', 'RAIO'],
-    fits: ['attack', 'melee', 'strike', 'sword', 'projectile', 'gun'],
+    fits: ['attack', 'melee', 'strike', 'sword', 'projectile', 'gun', 'cost'], converts: true, ring: 1.4,
     weapons: ['sword', 'knife', 'pistol', 'rifle'], starter: 'sword', needs: 'ESPADA, FACA, PISTOLA OU RIFLE',
     damage: [92, 8.6], speed: 120, mana: [5, 5, 6, 6, 6, 7, 7, 7, 8, 8], unit: '',
     lines: [
@@ -34,7 +35,7 @@ export const CHARACTER_SKILLS = Object.freeze({
   }),
   multi: skill({
     id: 'multi', name: 'TIROS MÚLTIPLOS', short: 'VÁRIOS TIROS, CADA UM NUM ALVO.',
-    tags: ['ATAQUE', 'PROJÉTIL'], fits: ['attack', 'projectile', 'gun'],
+    tags: ['ATAQUE', 'PROJÉTIL'], fits: ['attack', 'projectile', 'gun', 'cost'], split: true, flight: 50,
     weapons: ['pistol', 'rifle'], starter: 'pistol', needs: 'PISTOLA OU RIFLE',
     damage: [117, 8.1], speed: 110, mana: [5, 5, 6, 6, 6, 7, 7, 7, 8, 8], unit: 'POR TIRO',
     shots: [5, 5, 5, 6, 6, 6, 7, 7, 7, 8],

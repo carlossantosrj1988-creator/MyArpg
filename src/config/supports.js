@@ -12,19 +12,19 @@ export const SUPPORT_RARITIES = Object.freeze({
 export const SUPPORT_FIRST_PHASE = 5; // antes dela, nenhum suporte cai (Carlos)
 
 export const SUPPORT_TAGS = Object.freeze({
-  attack: 'Ataque', melee: 'Corpo a corpo', projectile: 'Projétil', spell: 'Magia', sword: 'Espada', gun: 'Pistola ou rifle',
+  attack: 'Ataque', melee: 'Corpo a corpo', strike: 'Strike', projectile: 'Projétil', spell: 'Magia', sword: 'Espada', gun: 'Pistola ou rifle',
   slam: 'Pancada no chão', minion: 'Criatura', wandAttack: 'Ataque com varinha', areaSpell: 'Magia em área', cost: 'Gasta Mana ou Vida'
 });
 // Nenhuma habilidade tem estes ainda: o suporte cai e pode ser guardado, mas espera.
-export const FUTURE_TAGS = Object.freeze(['slam', 'minion', 'wandAttack', 'areaSpell', 'cost']);
+export const FUTURE_TAGS = Object.freeze(['slam', 'minion', 'wandAttack', 'areaSpell']);
 
 const gem = (id, poe, name, rarity, tags, text) =>
   Object.freeze({ id, poe, name, rarity, weight: SUPPORT_RARITIES[rarity].weight, tags: Object.freeze(tags), text, ready: !tags.some((tag) => FUTURE_TAGS.includes(tag)) });
 
 export const SUPPORT_GEMS = Object.freeze([
-  gem('splash', 'Melee Splash', 'Respingo', 'common', ['attack', 'melee'], 'O golpe se espalha em volta do alvo. Os vizinhos levam 25% menos dano'),
-  gem('ancestral', 'Ancestral Call', 'Chamado dos Ancestrais', 'common', ['attack', 'melee'], 'O golpe acerta 2 alvos a mais ao mesmo tempo, com 19% menos dano neles'),
-  gem('trauma', 'Trauma', 'Trauma', 'uncommon', ['attack', 'melee', 'sword'], 'Cada golpe dá uma pilha de Trauma por 5 segundos. Cada pilha soma 2 a 3 de dano físico e faz você se machucar ao golpear'),
+  gem('splash', 'Melee Splash', 'Respingo', 'common', ['attack', 'melee', 'strike'], 'O golpe se espalha em volta do alvo. Os vizinhos levam 25% menos dano'),
+  gem('ancestral', 'Ancestral Call', 'Chamado dos Ancestrais', 'common', ['attack', 'melee', 'strike'], 'O golpe acerta 2 alvos a mais ao mesmo tempo, com 19% menos dano neles'),
+  gem('trauma', 'Trauma', 'Trauma', 'uncommon', ['attack', 'melee', 'strike', 'sword'], 'Cada golpe dá uma pilha de Trauma por 5 segundos. Cada pilha soma 2 a 3 de dano físico e faz você se machucar ao golpear'),
   gem('shockwave', 'Shockwave', 'Onda de Choque', 'epic', ['attack', 'melee', 'sword'], 'Ao acertar com espada, solta uma onda de choque que dá dano em volta. Uma por segundo'),
   gem('fork', 'Fork', 'Bifurcação', 'common', ['projectile'], 'O projétil se divide em dois ao acertar o primeiro inimigo, com 10% menos dano'),
   gem('chain', 'Chain', 'Ricochete', 'uncommon', ['projectile'], 'O projétil pula para mais 2 inimigos, com 30% menos dano'),
@@ -63,7 +63,7 @@ export const METER = 40; // px
 export const SUPPORT_RULES = Object.freeze({
   lessDamage: Object.freeze({ fork: 10, chain: 30, nova: 30, barrage: 30, mirage: 40, ballista: 36, 'spell-totem': 55 }),
   splash: { radius: 90, less: 25 },
-  ancestral: { targets: 2, less: 19, range: 220 },
+  ancestral: { targets: 2, less: 19, minimum: 62, range: 220 }, // só aparece para quem está além da mínima (Carlos)
   trauma: { duration: 5000, damage: [2, 3], self: 1 },
   shockwave: { damage: 231, cooldown: 1000, radius: 2.4 * METER },
   chain: { jumps: 2, range: 280 },
@@ -77,6 +77,7 @@ export const SUPPORT_RULES = Object.freeze({
   totemPlacing: 600,
   windburst: { distance: 10 * METER, count: 3, damage: 118, explosion: 140, duration: 4000, radius: 1.5 * METER, speed: 150 },
   elemental: 20,
+  inspiration: 25,
   prismatic: { cooldown: 800, radius: 2 * METER },
   spark: { limit: 3, hits: 3, pace: 500, chains: 2, range: 220, speed: 210 },
   phantasm: { kill: 50, strong: 20, limit: 5, duration: 15000, pace: 1000, range: 330 },

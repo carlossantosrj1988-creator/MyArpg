@@ -22,19 +22,13 @@ export class CombatSystem {
     this.projectiles.add(projectile);
     return projectile;
   }
-  // Golpe corpo a corpo: pega todos os que estão no arco à frente
-  swing(player, angle, attack) {
-    this.effects?.swing(player, angle, attack);
-    const hit = [];
-    for (const enemy of [...this.enemySystem.group.getChildren()]) {
-      const dx = enemy.x - player.x, dy = enemy.y - player.y;
-      const gap = Math.abs(Phaser.Math.Angle.Wrap(Math.atan2(dy, dx) - angle));
-      if (gap <= attack.arc / 2 && Math.hypot(dx, dy) <= attack.range + enemy.type.radius) {
-        hit.push(enemy);
-        this.damage(enemy, attack, this.closeness(Math.hypot(dx, dy), enemy, attack));
-      }
-    }
-    if (attack.gems?.size) this.supportEffects?.swing(player, attack, hit);
+  // Golpe corpo a corpo: Strike, num alvo só. O que se espalha em volta dele está em SupportEffects.swing
+  swing(player, angle, attack, target, back = false) {
+    this.effects?.swing(player, angle, attack, back);
+    if (!target?.active) return;
+    const distance = Math.hypot(target.x - player.x, target.y - player.y);
+    this.damage(target, attack, this.closeness(distance, target, attack));
+    if (attack.gems?.size || attack.ring) this.supportEffects?.swing(player, attack, target);
   }
   // 1 = encostado, 0 = na ponta do alcance
   closeness(distance, enemy, attack) {
@@ -60,8 +54,10 @@ export class CombatSystem {
     if (!projectile.active || !enemy.active) return;
     projectile.hits.add(enemy);
     const { attack } = projectile;
+    const { x, y } = enemy;
     this.afterHit(projectile, enemy);
     this.damage(enemy, attack);
+    if (attack.ring) this.supportEffects?.openRing(x, y, attack, enemy); // Ataque Elemental no tiro
   }
   // Ordem do PoE: atravessa, divide, pula e, por último, volta
   afterHit(projectile, enemy) {

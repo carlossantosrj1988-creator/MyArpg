@@ -24,10 +24,13 @@ export class CombatEffects {
     if (result === 'blocked') this.text(player.x, player.y - 34, 'BLOQUEOU', '#ffffff');
   }
 
-  swing(player, angle, { range, arc, color }) {
+  // back: o segundo golpe volta pelo outro lado
+  swing(player, angle, { range, color }, back = false) {
+    const arc = 1.1;
+    const from = angle + (back ? 0.35 : -0.35);
     const slash = this.scene.add.graphics().setDepth(12).setPosition(player.x, player.y);
     slash.fillStyle(color, 0.55);
-    slash.slice(0, 0, range + 14, angle - arc / 2, angle + arc / 2, false).fillPath();
+    slash.slice(0, 0, range + 14, from - arc / 2, from + arc / 2, false).fillPath();
     this.scene.tweens.add({ targets: slash, alpha: 0, duration: 150, onUpdate: () => slash.setPosition(player.x, player.y), onComplete: () => slash.destroy() });
   }
 }

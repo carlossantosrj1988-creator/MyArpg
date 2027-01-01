@@ -99,11 +99,14 @@ test('sequências: a Série repete 2 vezes, o Terceiro Rugido soma nela e o ritm
   assert.ok(Math.abs(meter.dps / big.getDps() - 1) < 0.03, `${meter.dps} ${big.getDps()}`);
 });
 
-test('área: aperta ou espalha, e o Esmagador vale para o golpe em arco', () => {
-  const range = (...names) => setup(...names).attack().range;
-  assert.ok(Math.abs(range('EXPANDIR') / range() - Math.sqrt(1.3)) < 1e-9);
-  assert.ok(Math.abs(range('CONCENTRAR') / range() - Math.sqrt(0.7)) < 1e-9);
-  assert.ok(Math.abs(setup('CONCENTRAR', 'ESMAGADOR').attack().damage.physical[1] - 2 * 1.25 * 1.35) < 1e-9);
+test('área: aperta ou espalha, e não mexe no golpe, que é num alvo só', () => {
+  const plain = setup().attack();
+  const near = (a, b) => assert.ok(Math.abs(a - b) < 1e-9, `${a} ${b}`);
+  const tight = setup('CONCENTRAR').attack();
+  near(tight.areaScale, Math.sqrt(0.7)); near(tight.areaMore, 1.25);
+  assert.deepEqual([tight.damage, tight.range], [plain.damage, plain.range]);
+  const smash = setup('ESMAGADOR', 'EXPANDIR').attack();
+  near(smash.areaScale, Math.sqrt(1.25 * 1.3)); near(smash.areaMore, 1.35);
 });
 
 test('Cara a Cara e Ceifar no golpe', async () => {

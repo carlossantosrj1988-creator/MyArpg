@@ -1,7 +1,8 @@
 import {
-  WEAPON_DELIVERY, UNARMED, DELIVERY, TEST_SPELL, getSpellDamage, MORE_PER_SKILL_LEVEL, BASE_CRITICAL_MULTIPLIER, LOW_LIFE
+  WEAPON_DELIVERY, UNARMED, DELIVERY, TEST_SPELL, getSpellDamage, MORE_PER_SKILL_LEVEL, BASE_CRITICAL_MULTIPLIER, LOW_LIFE, ELEMENT_COLORS
 } from '../config/attack.js';
-import { SUPPORT_RULES } from '../config/supports.js';
+import { SUPPORT_RULES, METER } from '../config/supports.js';
+import { CHARACTER_SKILLS, getSkillWeaponDamage } from '../config/skills.js';
 import { getItemBase } from '../items/generateItem.js';
 import { getLocalStats } from '../items/itemStats.js';
 
@@ -21,6 +22,7 @@ export class AttackSystem {
     this.stats = stats;
     this.equipment = equipment;
     this.turn = 0;
+    this.element = 'fire'; // o da vez, para quem converte
     this.count = 0; // golpes dados, para o Terceiro Rugido
     this.beat = 0; // em que ponto da repetição está
     this.debt = 0; // ms que as repetições adiantaram
@@ -41,11 +43,30 @@ export class AttackSystem {
   current() {
     const attacks = this.getAttacks();
     const attack = attacks[this.turn % attacks.length];
-    return { ...attack, ...this.getBeat(attack, this) };
+    const beat = this.getBeat(attack, this);
+    if (beat.repeat || this.canPay(attack)) return { ...attack, ...beat }; // a repetição não gasta de novo
+    const basic = { ...this.build(attack.item, { skill: null }), hand: attack.hand };
+    return { ...basic, ...this.getBeat(basic, this) };
+  }
+
+  // A habilidade em uso, se a arma servir nela
+  getSkill(type) {
+    const skill = CHARACTER_SKILLS[this.supports?.skill];
+    return skill?.weapons.includes(type) ? skill : null;
+  }
+
+  canPay({ cost, gems }) { return !cost || (gems.has('lifetap') ? this.stats.life.hp > cost : this.stats.mana.hp >= cost); }
+
+  pay({ cost, gems, repeat }) {
+    if (!cost || repeat) return;
+    const pool = gems.has('lifetap') ? this.stats.life : this.stats.mana;
+    pool.set(Math.max(0, Math.round((pool.hp - cost) * 1e6) / 1e6));
   }
 
   advance() {
-    const { beat, debt, mode, chained } = this.current();
+    const { beat, debt, mode, chained, element } = this.current();
+    // Sorteia o próximo elemento, sem repetir. O golpe e as repetições dele são do mesmo
+    if (element && !chained) this.element = ELEMENTS[(ELEMENTS.indexOf(element) + 1 + Math.floor(Math.random() * 2)) % 3];
     if (!(mode === 'spell' && chained)) this.turn = (this.turn + 1) % 2; // a repetição da magia sai pela mesma arma
     this.count = (this.count + 1) % 3;
     this.beat = beat;
@@ -77,7 +98,8 @@ export class AttackSystem {
     return Array.from({ length: beats }, (_, count) => this.getBeat(attack, { beat: count, count }).boost).reduce((a, b) => a + b) / beats;
   }
 
-  build(item) {
+  // skill: null força o ataque básico. element: o da vez, ou um fixo para a média do painel
+  build(item, { skill: forced, element = this.element } = {}) {
     const sum = (stat) => this.stats.sum(stat);
     const base = item && getItemBase(item);
     const mode = base ? WEAPON_DELIVERY[base.item] : 'melee';
@@ -86,7 +108,9 @@ export class AttackSystem {
     const own = spell ? { physical: [0, 0], fire: getSpellDamage(this.stats.level) }
       : local?.damage ?? { physical: UNARMED.damage };
 
-    const tags = spell ? ['spell', 'projectile'] : ['attack', mode, ...(base?.item === 'sword' ? ['sword'] : mode === 'projectile' ? ['gun'] : [])];
+    const skill = forced === undefined ? this.getSkill(base?.item) : forced;
+    const tags = spell ? ['spell', 'projectile'] : ['attack', mode, ...(mode === 'melee' ? ['strike'] : ['gun']), ...(base?.item === 'sword' ? ['sword'] : [])];
+    if (skill) tags.push('cost');
     const gems = this.supports?.getActive(tags) ?? new Set();
     const trauma = gems.has('trauma') ? this.getTrauma() : 0;
     const added = (type, i) => sum(`${spell ? 'spell' : 'attack'}${cap(type)}Damage${i ? 'Max' : 'Min'}`) +
@@ -94,28 +118,34 @@ export class AttackSystem {
 
     const shared = sum('globalDamage') + (spell ? sum('spellDamage') : 0) +
       (mode === 'melee' ? sum('meleeDamage') : sum('projectileDamage'));
-    const levels = spell ? sum('spellSkillLevel') : sum(mode === 'melee' ? 'meleeSkillLevel' : 'projectileSkillLevel');
+    const itemLevels = spell ? sum('spellSkillLevel') : sum(mode === 'melee' ? 'meleeSkillLevel' : 'projectileSkillLevel');
+    const levels = skill ? 0 : itemLevels; // na habilidade, o nível dos itens soma no nível dela
+    const skillLevel = skill ? this.supports.getLevel(skill.id) + itemLevels : 0;
+    const scale = skill ? getSkillWeaponDamage(skill, skillLevel) / 100 : 1;
     const { hp, maxHp } = this.stats.life;
     const blood = !spell && hp <= maxHp * LOW_LIFE ? maxHp * sum('lowLifePhysical') / 100 : 0; // passiva Fúria Ferida
     const fullLife = !spell && hp >= maxHp ? this.stats.product('moreOnFullLife') : 1;
     const damage = {};
     const steps = { base: 0, flat: 0 }; // média, para o painel mostrar a conta
     for (const type of TYPES) {
-      const increased = shared + sum(`${type}DamagePercent`) +
-        (!spell && ELEMENTS.includes(type) ? sum('attackElementalDamage') : 0);
+      const target = skill?.converts && type === 'physical' ? element : type;
+      // O convertido recebe os bônus do que era e do que virou, como no PoE
+      const increased = shared + sum(`${type}DamagePercent`) + (target === type ? 0 : sum(`${target}DamagePercent`)) +
+        (!spell && ELEMENTS.includes(target) ? sum('attackElementalDamage') : 0);
       // O nível de um tipo de magia vale para a magia daquele tipo; a de teste é de fogo.
       const level = levels + (spell ? sum('fireSpellLevel') : 0);
-      const more = this.getMore(type, mode, spell) * fullLife;
+      const more = this.stats.product(...this.getMoreStats(type, mode, spell), ...this.getMoreStats(target, mode, spell)) * fullLife;
       const range = [0, 1].map((i) =>
-        ((own[type]?.[i] ?? 0) + added(type, i) + (type === 'physical' ? blood : 0)) *
+        ((own[type]?.[i] ?? 0) + added(type, i) + (type === 'physical' ? blood : 0)) * scale *
         percent(increased) * percent(level * MORE_PER_SKILL_LEVEL) * more * (spell ? 1 : this.stats.product(i ? 'moreAttackMaximum' : 'moreAttackMinimum')));
       if (range[0] > range[1]) range[0] = range[1];
-      if (range[1] > 0) damage[type] = range;
+      if (range[1] > 0) damage[target] = range.map((value, i) => value + (damage[target]?.[i] ?? 0));
       for (const i of [0, 1]) {
         steps.base += (own[type]?.[i] ?? 0) / 2;
         steps.flat += added(type, i) / 2;
       }
     }
+    if (skill?.converts) delete damage.chaos;
 
     this.addExtras(damage);
 
@@ -124,7 +154,7 @@ export class AttackSystem {
     const rate = spell ? TEST_SPELL.castsPerSecond * percent(sum('castSpeed')) * this.stats.product('moreCastSpeed')
       : (local?.attacksPerSecond ?? UNARMED.attacksPerSecond) * percent(sum('attackSpeed')) * this.stats.product('moreAttackSpeed', mode === 'melee' && 'moreMeleeSpeed');
     const attack = {
-      item, spell, mode, tags, gems, damage, rate, interval: 1000 / rate,
+      skill, skillLevel, item, spell, mode, tags, gems, damage, rate, interval: 1000 / rate,
       criticalChance: Math.min(100, criticalBase * percent(criticalIncrease) * this.stats.product('moreCriticalChance')),
       criticalMultiplier: sum('criticalBonus') + (spell ? BASE_CRITICAL_MULTIPLIER + sum('spellCriticalBonus')
         : local?.criticalMultiplier ?? BASE_CRITICAL_MULTIPLIER),
@@ -138,21 +168,38 @@ export class AttackSystem {
       ...DELIVERY[mode]
     };
     attack.areaScale = Math.sqrt(this.stats.product('moreAreaSize', mode === 'melee' && 'moreMeleeAreaSize'));
-    // Hoje só o golpe corpo a corpo é em área: um arco, e a área cresce com o quadrado do alcance
-    if (mode === 'melee') attack.range *= attack.areaScale;
+    attack.areaMore = this.stats.product('moreArea', mode === 'melee' && 'moreMeleeArea'); // só para a parte em área
+    if (mode === 'melee') attack.range += sum('strikeRange');
+    if (skill) this.applySkill(attack, element);
     if (attack.speed) attack.speed *= percent(sum('projectileSpeed'));
     const getHit = () => Object.values(damage).reduce((total, [min, max]) => total + (min + max) / 2, 0);
     const hit = getHit();
     this.applySupports(attack);
     steps.support = hit ? getHit() / hit : 1;
-    steps.level = percent((levels + (spell ? sum('fireSpellLevel') : 0)) * MORE_PER_SKILL_LEVEL);
+    steps.level = scale * percent((levels + (spell ? sum('fireSpellLevel') : 0)) * MORE_PER_SKILL_LEVEL);
+    steps.hits = attack.hits ?? 1;
     steps.increased = steps.base + steps.flat > 0 ? hit / (steps.base + steps.flat) / steps.level : 1;
     steps.critical = 1 + attack.criticalChance / 100 * (attack.criticalMultiplier - 1);
     steps.double = percent(attack.doubleChance);
     steps.sequence = this.getSequence(attack);
     attack.steps = steps;
-    attack.average = hit * steps.support * steps.critical * steps.double * steps.sequence;
+    attack.average = hit * steps.hits * steps.support * steps.critical * steps.double * steps.sequence;
     return attack;
+  }
+
+  // A parte parada da habilidade: velocidade, tiros, custo e o que ela faz ao acertar
+  applySkill(attack, element) {
+    const { skill, skillLevel, gems } = attack;
+    const at = (list) => list[Math.min(list.length, skillLevel) - 1];
+    attack.rate *= skill.speed / 100;
+    attack.interval = 1000 / attack.rate;
+    attack.hits = skill.hits ?? 1;
+    attack.cost = at(skill.mana) * percent(gems.has('inspiration') ? -SUPPORT_RULES.inspiration : 0);
+    if (skill.shots) attack.projectiles += at(skill.shots) - 1;
+    if (skill.flight) attack.speed *= percent(skill.flight);
+    if (skill.ring) attack.ring = skill.ring * METER;
+    attack.split = Boolean(skill.split);
+    if (skill.converts) { attack.element = element; attack.color = ELEMENT_COLORS[element]; }
   }
 
   // A parte parada dos suportes: dano, quantidade e ritmo. O que acontece na luta está em SupportEffects
@@ -188,15 +235,15 @@ export class AttackSystem {
     };
   }
 
-  // "% mais" das passivas médias, por tipo de dano e por jeito de bater. Magia de teste voa: também é projétil
-  getMore(type, mode, spell) {
+  // "% mais" das passivas médias, por tipo de dano e por jeito de bater. Magia de teste voa: também é projétil.
+  // O de área não entra: o golpe é num alvo só, e a parte em área recebe areaMore
+  getMoreStats(type, mode, spell) {
     const physical = type === 'physical';
-    return this.stats.product(...[
+    return [
       `more${cap(type)}`, physical && !spell && 'moreAttackPhysical',
       physical && mode === 'melee' && 'moreMeleePhysical', physical && mode === 'projectile' && 'moreProjectilePhysical',
-      ELEMENTS.includes(type) && 'moreElemental', spell && 'moreSpell', mode !== 'melee' && 'moreProjectile',
-      ...(mode === 'melee' ? ['moreMelee', 'moreArea', 'moreMeleeArea'] : [])
-    ].filter(Boolean));
+      ELEMENTS.includes(type) && 'moreElemental', spell && 'moreSpell', mode === 'melee' ? 'moreMelee' : 'moreProjectile'
+    ].filter(Boolean);
   }
 
   // "Ganha X% do dano como extra" conta sobre o dano original: o extra de uma passiva não alimenta a outra.
@@ -216,7 +263,10 @@ export class AttackSystem {
   // Dano por segundo num alvo só, alternando as mãos.
   getDps() {
     const attacks = this.getAttacks();
-    return attacks.reduce((total, attack) => total + attack.average, 0) /
+    // Quem troca de elemento: a média dos três
+    const getAverage = (attack) => attack.element
+      ? ELEMENTS.reduce((total, element) => total + this.build(attack.item, { element }).average, 0) / 3 : attack.average;
+    return attacks.reduce((total, attack) => total + getAverage(attack), 0) /
       attacks.reduce((total, attack) => total + 1 / attack.rate, 0);
   }
 }

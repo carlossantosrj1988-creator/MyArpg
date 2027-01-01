@@ -64,6 +64,7 @@ export class SupportEffects {
     if (this.combatSystem.projectiles.size > MOST_PROJECTILES) return;
     const gap = attack.gems.has('barrage') ? RULES.barrage.gap : 0;
     if (attack.gems.has('nova')) return this.nova(from, angle, target, attack, gap);
+    if (attack.split) return this.split(from, angle, target, attack, gap);
     for (let i = 0; i < attack.projectiles; i++) {
       if (!gap) { this.combatSystem.fireProjectile(from, angle + (i - (attack.projectiles - 1) / 2) * attack.spread, attack); continue; }
       // Rajada: cada tiro mira de novo
@@ -74,6 +75,26 @@ export class SupportEffects {
     }
   }
 
+  // Tiros Múltiplos: cada tiro tem o seu alvo e atravessa os alvos dos outros. Os que sobram abrem em leque.
+  // Com a Rajada, saem um atrás do outro e dão a volta nos alvos: um chefe sozinho leva todos
+  split(from, angle, target, attack, gap) {
+    const targets = this.enemies().filter((enemy) => distance(enemy, from) <= attack.range + enemy.type.radius)
+      .sort((a, b) => (b === target) - (a === target) || distance(a, from) - distance(b, from)).slice(0, attack.projectiles);
+    for (let i = 0; i < attack.projectiles; i++) {
+      if (gap) {
+        this.after(i * gap, () => {
+          const now = targets[i % (targets.length || 1)];
+          const next = now?.active ? now : this.nearest(from, attack.range);
+          this.combatSystem.fireProjectile(from, next ? aim(from, next) : angle, attack);
+        });
+      } else if (targets[i]) this.combatSystem.fireProjectile(from, aim(from, targets[i]), attack, { hits: targets.filter((enemy) => enemy !== targets[i]) });
+      else {
+        const side = i - targets.length + 1;
+        this.combatSystem.fireProjectile(from, angle + (side % 2 ? 1 : -1) * Math.ceil(side / 2) * 0.28, attack, { hits: targets });
+      }
+    }
+  }
+
   // O tiro cai no alvo, e os outros saem em círculo sem acertar o mesmo alvo de novo
   nova(from, angle, target, attack, gap) {
     const fall = target ?? { x: from.x + Math.cos(angle) * 160, y: from.y + Math.sin(angle) * 160 };
@@ -81,7 +102,11 @@ export class SupportEffects {
     this.art.lob(from, point, attack.color, RULES.nova.rise);
     this.after(RULES.nova.rise, () => {
       const center = this.nearest(point, 26);
-      if (center) this.combatSystem.damage(center, attack);
+      if (center) {
+        const { x, y } = center;
+        this.combatSystem.damage(center, attack);
+        if (attack.ring) this.openRing(x, y, attack, center);
+      }
       this.ring(point, attack, attack.projectiles, from, center, gap);
     });
   }
@@ -104,32 +129,26 @@ export class SupportEffects {
 
   // ---- Corpo a corpo ----
 
-  // hit: quem o arco já pegou
-  swing(from, attack, hit) {
-    const struck = new Set(hit);
-    const centers = [...hit];
+  // target: quem levou o golpe. Cada alvo abre a sua área, e elas se sobrepõem: quem está em várias leva de todas (Carlos)
+  swing(from, attack, target) {
+    const struck = new Set([target]);
+    const centers = [{ x: target.x, y: target.y, enemy: target, attack }];
     if (attack.gems.has('ancestral')) {
       const rule = RULES.ancestral;
+      const near = new Set(this.enemies().filter((enemy) => distance(enemy, from) < rule.minimum)); // perto demais: esse é seu
       for (let i = 0; i < rule.targets; i++) {
-        const enemy = this.nearest(from, rule.range, struck);
+        const enemy = this.nearest(from, rule.range, new Set([...struck, ...near]));
         if (!enemy) break;
-        struck.add(enemy); centers.push(enemy);
+        struck.add(enemy);
+        const extra = { ...attack, boost: (attack.boost ?? 1) * less(rule.less) };
+        centers.push({ x: enemy.x, y: enemy.y, enemy, attack: extra });
         this.art.ancestor(enemy, aim(from, enemy));
-        this.combatSystem.damage(enemy, { ...attack, boost: (attack.boost ?? 1) * less(rule.less) });
+        this.combatSystem.damage(enemy, extra);
       }
     }
-    if (attack.gems.has('splash')) {
-      const radius = RULES.splash.radius * attack.areaScale;
-      const around = { ...attack, boost: (attack.boost ?? 1) * less(RULES.splash.less) };
-      // A posição é lida antes: o alvo pode ter morrido no golpe
-      for (const center of centers.map(({ x, y }) => ({ x, y }))) {
-        this.art.ring(center.x, center.y, radius, attack.color, 0.35);
-        for (const enemy of this.enemies()) {
-          if (struck.has(enemy) || distance(enemy, center) > radius + enemy.type.radius) continue;
-          struck.add(enemy);
-          this.combatSystem.damage(enemy, around);
-        }
-      }
+    for (const { x, y, enemy, attack: own } of centers) {
+      if (own.ring) this.openRing(x, y, own, enemy);
+      if (own.gems.has('splash')) this.spread(x, y, RULES.splash.radius * own.areaScale, { ...own, boost: (own.boost ?? 1) * less(RULES.splash.less) }, enemy, 0.35);
     }
     if (attack.gems.has('trauma')) {
       const own = this.traumas.length * RULES.trauma.self;
@@ -140,6 +159,15 @@ export class SupportEffects {
 
   // ---- Ao acertar ----
 
+  // A área do Ataque Elemental: um círculo em volta de quem levou o golpe
+  openRing(x, y, attack, except) { this.spread(x, y, attack.ring * attack.areaScale, attack, except, 0.6); }
+
+  spread(x, y, radius, attack, except, alpha) {
+    this.art.ring(x, y, radius, attack.color, alpha);
+    const area = { ...attack, boost: (attack.boost ?? 1) * (attack.areaMore ?? 1) };
+    for (const enemy of this.enemies()) if (enemy !== except && enemy.active && distance(enemy, { x, y }) <= radius + enemy.type.radius) this.combatSystem.damage(enemy, area);
+  }
+
   // Os efeitos esperam o próximo quadro: nenhum monstro some no meio da conta de outro golpe
   onHit(enemy, attack, dead) {
     const { gems } = attack;
@@ -148,7 +176,7 @@ export class SupportEffects {
     const strong = ['rare', 'unique'].includes(enemy.type.category);
     const own = { ...attack, triggered: true, boost: 1 };
     if (gems.has('shockwave') && this.cool('shockwave', RULES.shockwave.cooldown)) {
-      this.after(0, () => this.blast(x, y, RULES.shockwave.radius * attack.areaScale, { ...own, boost: RULES.shockwave.damage / 100 }, ENERGY_COLORS.shockwave));
+      this.after(0, () => this.blast(x, y, RULES.shockwave.radius * attack.areaScale, { ...own, boost: RULES.shockwave.damage / 100 * (attack.areaMore ?? 1) }, ENERGY_COLORS.shockwave));
     }
     if (gems.has('prismatic') && this.cool('prismatic', RULES.prismatic.cooldown)) this.after(0, () => this.prismatic(x, y));
     if (gems.has('windburst') && this.walked >= RULES.windburst.distance) {
@@ -209,7 +237,8 @@ export class SupportEffects {
   placeTotem(attack, target) {
     const rule = attack.totem;
     const near = this.totems.filter((totem) => distance(totem, target) <= rule.reach);
-    if (near.length >= rule.limit) return 200;
+    this.placed = near.length < rule.limit;
+    if (!this.placed) return 200;
     if (this.totems.length >= rule.limit) this.removeTotem(this.totems.find((totem) => !near.includes(totem)));
     const angle = aim(this.player, target) + (this.totems.length % 3 - 1) * 0.8;
     const x = this.player.x + Math.cos(angle) * 46, y = this.player.y + Math.sin(angle) * 46;
@@ -336,7 +365,7 @@ export class SupportEffects {
       if (wind.life > 0) continue;
       wind.view.destroy();
       this.winds = this.winds.filter((other) => other !== wind);
-      this.blast(wind.x, wind.y, rule.radius * wind.attack.areaScale, { ...wind.attack, boost: rule.damage / 100 * rule.explosion / 100 }, ENERGY_COLORS.wind);
+      this.blast(wind.x, wind.y, rule.radius * wind.attack.areaScale, { ...wind.attack, boost: rule.damage / 100 * rule.explosion / 100 * (wind.attack.areaMore ?? 1) }, ENERGY_COLORS.wind);
     }
   }
 }

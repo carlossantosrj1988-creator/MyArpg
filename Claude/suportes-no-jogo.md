@@ -4,7 +4,7 @@ Lista em `src/config/supports.js`. Nomes em português são provisórios, do Cla
 
 - São 2 espaços (**[DECIDIDO]**), hoje no Ataque básico, e a troca é só na base (**[TESTE]**). Os soltos empilham na bolsa e não ocupam a mochila.
 - O suporte só vale se a arma der todos os tipos pedidos. **[DECIDIDO]** Começam a cair na **fase 5** (monstro de nível 9); antes, a parte deles vai para as outras categorias.
-- **Esperam** uma parte que o jogo não tem: pancada no chão, criaturas, ataque com varinha, magia em área e custo de Mana.
+- **Esperam** uma parte que o jogo não tem: pancada no chão, criaturas, ataque com varinha e magia em área.
 
 | Nome | No PoE | Raridade | Peso | Chance | Funciona | Precisa de |
 |---|---|---|---:|---:|---|---|
@@ -12,8 +12,8 @@ Lista em `src/config/supports.js`. Nomes em português são provisórios, do Cla
 | Chamado dos Ancestrais | Ancestral Call | Comum | 100 | 6,9% | sim | Ataque, Corpo a corpo |
 | Bifurcação | Fork | Comum | 100 | 6,9% | sim | Projétil |
 | Arma Elemental | Elemental Damage with Attacks | Comum | 100 | 6,9% | sim | Ataque |
-| Pacto de Sangue | Lifetap | Comum | 100 | 6,9% | espera | Gasta Mana ou Vida |
-| Inspiração | Inspiration | Comum | 100 | 6,9% | espera | Gasta Mana ou Vida |
+| Pacto de Sangue | Lifetap | Comum | 100 | 6,9% | sim | Gasta Mana ou Vida |
+| Inspiração | Inspiration | Comum | 100 | 6,9% | sim | Gasta Mana ou Vida |
 | Trauma | Trauma | Incomum | 60 | 4,1% | sim | Ataque, Corpo a corpo, Espada |
 | Ricochete | Chain | Incomum | 60 | 4,1% | sim | Projétil |
 | Balista | Ballista Totem | Incomum | 60 | 4,1% | sim | Ataque, Projétil, Pistola ou rifle |

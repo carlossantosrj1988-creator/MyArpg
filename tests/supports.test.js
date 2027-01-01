@@ -21,16 +21,17 @@ const { WEAPON_BASES } = await import('../src/config/items/bases.js').then((base
 const art = new Proxy({}, { get: () => () => ({ setPosition() {}, destroy() {}, rotation: 0 }) });
 
 // Uma luta de mentira: kind é a arma, ids são os suportes, spots são os monstros
-function fight(kind, ids, spots, { hp = 1e9, mods = [], random = () => 0.5 } = {}) {
+function fight(kind, ids, spots, { hp = 1e9, mods = [], random = () => 0.5, skill = null, level = 1 } = {}) {
   const stats = new PlayerStats();
   stats.setModifiers('t', mods);
   const currency = new CurrencySystem({});
   const supports = new SupportSystem({ currency });
-  supports.load({ levels: { elemental: 1 } });
+  supports.load({ levels: { [skill ?? 'elemental']: level } });
   ids.forEach((id, slot) => { currency.add({ kind: 'support', id }); assert.ok(supports.equip(id, slot).ok); });
   const base = WEAPON_BASES.find((entry) => entry.item === kind);
   const item = generateItem({ monsterLevel: 100, force: { baseId: base.id, rarity: 'normal' } });
   const attacks = new AttackSystem({ stats, supports, equipment: { slots: { hand1: item }, isActive: () => true } });
+  if (!skill) attacks.getSkill = () => null; // ataque básico
   const enemies = spots.map(([x, y, category = 'common']) => ({
     x, y, active: true, hp, shield: 0, taken: [], type: { hp, radius: 16, category },
     takeDamage(amount) { this.taken.push(amount); this.hp -= amount; return this.hp <= 0; }
@@ -209,4 +210,83 @@ test('habilidades: a primeira no nível 1, mais 1 ponto a cada 5 níveis, e enca
   const at = (id, level) => getSkillWeaponDamage(CHARACTER_SKILLS[id], level);
   assert.deepEqual(['double', 'elemental', 'multi'].map((id) => [at(id, 1), at(id, 10)]), [[100, 183.7], [92, 169.4], [117, 189.9]]);
   for (const { skills = [] } of CHARACTERS) for (const id of skills) assert.ok(CHARACTER_SKILLS[id] && SKILL_ICONS[id] && CHARACTER_SKILLS[id].mana.length === 10, id);
+});
+
+const flat = (type, value) => ['Min', 'Max'].map((end) => ({ stat: `attack${type}Damage${end}`, kind: 'flat', value }));
+const near = (a, b, label = '') => assert.ok(Math.abs(a - b) < 1e-6, `${label} ${a} ${b}`);
+
+test('Ataque Duplo: dois golpes num alvo só, com os números do Carlos', () => {
+  const plain = fight('sword', [], [[50, 0]]).attacks.current();
+  const game = fight('sword', [], [[50, 0], [55, 10]], { skill: 'double', level: 10 });
+  const attack = game.attacks.current();
+  near(attack.damage.physical[1] / plain.damage.physical[1], 1.837);
+  near(attack.rate / plain.rate, 0.8);
+  near(attack.average * attack.rate / (plain.average * plain.rate), 2 * 1.837 * 0.8);
+  assert.equal(attack.cost, 7);
+  const before = game.stats.mana.hp;
+  game.cast(); game.run(1500);
+  assert.deepEqual(game.hits(), [2, 0]);
+  assert.equal(game.stats.mana.hp, before - 7);
+});
+
+test('sem Mana ou com a arma errada, vale o ataque básico', () => {
+  const dry = fight('sword', [], [[50, 0]], { skill: 'double' });
+  dry.stats.mana.set(3);
+  assert.equal(dry.attacks.current().skill, null);
+  dry.cast(); dry.run(1500);
+  assert.deepEqual([dry.hits(), dry.stats.mana.hp], [[1], 3]);
+  assert.equal(fight('pistol', [], [[50, 0]], { skill: 'double' }).attacks.current().skill, null);
+  const save = fight('sword', ['inspiration'], [[50, 0]], { skill: 'double' });
+  assert.equal(save.attacks.current().cost, 3);
+  const blood = fight('sword', ['lifetap'], [[50, 0]], { skill: 'double' });
+  const { hp } = blood.stats.life;
+  blood.stats.mana.set(0); blood.cast();
+  assert.equal(blood.stats.life.hp, hp - 4);
+});
+
+test('Ataque Elemental: converte o físico, soma os outros elementos, corta o caos e nunca repete', () => {
+  const mods = [...flat('Cold', 10), ...flat('Chaos', 10)];
+  const plain = fight('sword', [], [[50, 0]], { mods }).attacks.current();
+  const game = fight('sword', [], [[50, 0]], { mods, skill: 'elemental' });
+  game.attacks.element = 'fire';
+  const fire = game.attacks.current();
+  near(fire.damage.fire[1], plain.damage.physical[1] * 0.92);
+  near(fire.damage.cold[1], 9.2);
+  assert.deepEqual([fire.damage.physical, fire.damage.chaos], [undefined, undefined]);
+  game.attacks.element = 'cold';
+  near(game.attacks.current().damage.cold[1], (plain.damage.physical[1] + 10) * 0.92);
+  game.stats.mana.set(0);
+  // Leva os bônus de físico e os do elemento
+  const both = fight('sword', [], [[50, 0]], { skill: 'elemental', mods: [{ stat: 'morePhysical', kind: 'flat', value: 20 }, { stat: 'moreFire', kind: 'flat', value: 30 }, { stat: 'moreElemental', kind: 'flat', value: 10 }] });
+  near(both.attacks.current().damage.fire[1], plain.damage.physical[1] * 0.92 * 1.2 * 1.3 * 1.1);
+  both.attacks.canPay = () => true;
+  let last = both.attacks.element;
+  for (let i = 0; i < 40; i++) { both.attacks.advance(); assert.notEqual(both.attacks.element, last); last = both.attacks.element; }
+});
+
+test('Ataque Elemental: círculo em volta do alvo, com espada e com tiro, e overlap com os ancestrais', () => {
+  const ring = fight('sword', [], [[60, 0], [110, 0], [60, 60], [160, 0]], { skill: 'elemental' });
+  ring.cast(); ring.run(50);
+  assert.deepEqual(ring.hits(), [1, 1, 1, 0]);
+  const shot = fight('pistol', [], [[150, 0], [200, 0], [300, 0]], { skill: 'elemental' });
+  shot.cast(); shot.run(1500);
+  assert.deepEqual(shot.hits(), [1, 1, 0]);
+  // Três colados, além da distância mínima: cada um leva o seu golpe e o círculo dos outros dois
+  const overlap = fight('sword', ['ancestral'], [[64, 0], [70, 25], [70, -25]], { skill: 'elemental' });
+  overlap.cast(); overlap.run(50);
+  assert.deepEqual(overlap.hits(), [3, 3, 3]);
+});
+
+test('Tiros Múltiplos: um alvo por tiro; com a Rajada, um chefe sozinho leva todos', () => {
+  const spots = [[100, 0], [180, 0], [150, 90], [60, -120], [-100, 30], [-200, -60]];
+  const crowd = fight('pistol', [], spots, { skill: 'multi' });
+  crowd.cast(); crowd.run(1500);
+  assert.deepEqual(crowd.hits().sort(), [0, 1, 1, 1, 1, 1]);
+  const alone = fight('pistol', [], [[100, 0]], { skill: 'multi' });
+  alone.cast(); alone.run(1500);
+  assert.deepEqual(alone.hits(), [1]);
+  const barrage = fight('pistol', ['barrage'], [[100, 0]], { skill: 'multi' });
+  barrage.cast(); barrage.run(2000);
+  assert.deepEqual(barrage.hits(), [9]);
+  assert.equal(fight('pistol', [], [[100, 0]], { skill: 'multi', level: 10 }).attacks.current().projectiles, 8);
 });
