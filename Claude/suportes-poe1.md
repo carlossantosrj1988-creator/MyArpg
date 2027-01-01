@@ -257,14 +257,14 @@ Números de nível 1.
 | Nº | Suporte | Tags | O que faz | Virou |
 |---|---|---|---|---|
 | 1 | Blastchain Mine | Mina | Ver a decisão ao lado. | **Descartada**: armadilhas e minas só num futuro muito distante (Carlos) |
-| 2 | Block Chance Reduction | Duração | O inimigo bloqueia 10% menos. | |
+| 2 | Block Chance Reduction | Duração | O inimigo bloqueia 10% menos. | **Descartada** |
 | 3 | Bonechill | Gelo | Resfriar fica 25% mais forte, e o resfriado também recebe mais dano de gelo. | |
 | 4 | Cast On Critical Strike | Crítico, Magia, Gatilho | Ver a decisão ao lado. | **Futuro** (Carlos): a família "solta sozinha" volta junta |
 | 5 | Cast on Death | Magia, Gatilho | Ver a decisão ao lado. | **Futuro** (Carlos): a família "solta sozinha" volta junta |
 | 6 | Cast on Ward Break | Excepcional, Magia, Gatilho | Quando a proteção Ward quebra, solta uma magia. | **Descartada**: não temos Ward |
 | 7 | Cast when Stunned | Magia, Gatilho | Ao ser atordoado, solta uma magia. | **Descartada**: sem atordoamento no jogo |
 | 8 | Cast while Channelling | Canalização, Magia, Gatilho | Ver a decisão ao lado. | **Futuro** (Carlos): a família "solta sozinha" volta junta |
-| 9 | Chance to Flee | nenhuma | 25% de chance de o inimigo fugir. | |
+| 9 | Chance to Flee | nenhuma | 25% de chance de o inimigo fugir. | **Descartada** |
 | 10 | Charged Mines | Crítico, Mina | Ver a decisão ao lado. | **Descartada**: armadilhas e minas só num futuro muito distante (Carlos) |
 | 11 | Charged Traps | Crítico, Armadilha | Ver a decisão ao lado. | **Descartada**: armadilhas e minas só num futuro muito distante (Carlos) |
 | 12 | Cluster Traps | Armadilha | Ver a decisão ao lado. | **Descartada**: armadilhas e minas só num futuro muito distante (Carlos) |

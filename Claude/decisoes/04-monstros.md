@@ -80,6 +80,10 @@ O sorteio é como um baralho: a quantidade de cada tipo é certa, e só o lugar 
 - **[TESTE]** Chefes de exemplo em `src/config/bosses.js`: Capataz Cinzento (adicional), O Coveiro (fase; lanternas e fogo-fátuo) e Senhor do Ocaso (Uber de 6 camadas; labaredas e chifres). Todos ainda usam o corpo do Bruto Cinzento.
 - No código: `src/ui/bossFrames.js` (bordas e escudos), `src/ui/lifeLayers.js` (camadas), `src/ui/Hud.js`. Para testar: Itens, CHAMAR INIMIGO.
 
+## Bloqueio dos monstros
+
+- **[DECIDIDO]** Monstros podem ter **bloqueio**. Ele vem dos **afixos das pedras** e dos **modificadores de monstros**. **[PENDENTE]** Números e como mostrar na tela.
+
 ## Ataques de acerto garantido
 
 - **[DECIDIDO]** Chefes terão alguns ataques de **acerto garantido**: ignoram toda a Evasão, inclusive os 100% da Keystone Intocável. Os outros ataques deles podem ser evadidos normalmente.
