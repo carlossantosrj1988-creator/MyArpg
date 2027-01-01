@@ -229,7 +229,7 @@ Números de nível 1.
 | 10 | Divine Sentinel | Excepcional, Área, Invocação | As sentinelas invocadas vêm com uma aura sorteada. | **Descartada** |
 | 11 | Elemental Army | Invocação | Criaturas têm 19% de resistência elemental, dão 10% mais dano elemental e enfraquecem a resistência de quem acertam. | **Passiva**, sem mudar número, na **ramificação de criatura** (aceito pelo Carlos). Descrição: *Criaturas têm 19% de resistência elemental, dão 10% mais dano elemental e reduzem a resistência elemental de quem acertam*. **[PENDENTE]** quanto reduzem |
 | 12 | Elemental Damage with Attacks | Ataque | Ataques dão 20% mais dano elemental. | **Suporte**, sem mudar número (Carlos). Descrição: *Ataques dão 20% mais dano elemental*. É uma exceção à regra de suporte não ser número simples |
-| 13 | Excommunicate | Raio, Fogo, Físico, Corpo a corpo, Ataque, Duração | Ataques corpo a corpo ganham 8% do físico como raio e 7% como fogo. | |
+| 13 | Excommunicate | Raio, Fogo, Físico, Corpo a corpo, Ataque, Duração | Ataques corpo a corpo ganham 8% do físico como raio e 7% como fogo. | **Descartada** |
 | 14 | Exemplar | Crítico, Invocação | Cada crítico seu deixa as criaturas com mais crítico. | **Descartada** |
 | 15 | Flamewood | Totem, Magia, Área, Fogo, Projétil, Gatilho | Totem que apanha revida com um raio de fogo. | |
 | 16 | Generosity | Aura | A aura fica 20% mais forte nos aliados, mas não vale para você. | **Descartada**: aura não tem encaixe de suporte (Carlos) |
