@@ -6,6 +6,8 @@ O Carlos pediu (2027-01-01): pegar **todos os mods de Waystone do PoE 2** e deci
 - No PoE 2 todo mod também dá de 10% a 25% a mais de Waystones, além da recompensa da tabela.
 - **Já decidido antes, e diferente do PoE:** não existe "tamanho de grupo" em porcentagem. O nosso põe um **número fixo** de monstros num grupo que já existe. E há o mod de **+1 modificador** nos monstros, um para os normais e outro para os raros.
 - **[DECIDIDO]** No nosso jogo a recompensa dos mods é **quantidade e raridade** (regras em `decisoes/05-drops-itens-e-moedas.md`), e não as do PoE 2. Aparecem no implícito da pedra e somam as de todos os mods.
+- **[DECIDIDO]** **Prefixo paga raridade, sufixo paga quantidade.** O valor vem do **tier do mod**: raridade T3 = 10%, T2 = 20%. **[PENDENTE]** confirmar T1 = 30% e se a quantidade usa a mesma escala.
+- **[DECIDIDO]** A regra da quantidade continua a mesma: arredonda para baixo, sem virar chance (o Carlos recusou a mudança).
 - `*`: aparece na lista completa, mas não nas listas separadas por tier que consultei; pode ter saído do jogo ou ser raro.
 - Fonte: vhpg.com/poe-2-waystone-mods, dados de 20/12/2026, conferida com rankedboost.com. O poe2db e a wiki não abriram.
 
