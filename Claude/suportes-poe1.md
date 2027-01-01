@@ -111,7 +111,7 @@ Números de nível 1.
 | 27 | Multiple Projectiles | Projétil | Mais 2 projéteis, com 15% menos dano. | **Passiva**, sem mudar número. Descrição: *Mais 2 projéteis, com 15% menos dano de projétil* |
 | 28 | Pacifism | Excepcional | Os golpes não matam, e podem fazer o inimigo fugir. | **Descartada** |
 | 29 | Pierce | Projétil | O projétil atravessa 2 inimigos. | **Passiva**, sem mudar número. Descrição: *Projéteis atravessam 2 inimigos*. **[TESTE]** Ordem do PoE: atravessa, depois divide (Fork), depois pula (Chain) |
-| 30 | Point Blank | Projétil, Ataque | O projétil bate mais forte de perto e mais fraco de longe. | |
+| 30 | Point Blank | Projétil, Ataque | O projétil bate mais forte de perto e mais fraco de longe. | **Descartada** |
 | 31 | Returning Projectiles | Projétil | O projétil volta para você e acerta de novo na volta, com 70% menos dano. | |
 | 32 | Slower Projectiles | Projétil | Projéteis 20% mais lentos e com 10% mais dano. | |
 | 33 | Swift Affliction | Duração | 25% mais dano com o tempo, durando 25% menos. | |
