@@ -39,3 +39,4 @@ DES + INT fechado.
 
 ## DES
 
+- **ADAGA** [DECIDIDO]: 6% de velocidade de ataque em cada uma das 2.
