@@ -3,7 +3,7 @@
 export const PAD_BUTTONS = Object.freeze([
   ['cross', 'X'], ['circle', 'BOLINHA'], ['square', 'QUADRADO'], ['triangle', 'TRIÂNGULO'],
   ['up', 'SETA PARA CIMA'], ['down', 'SETA PARA BAIXO'], ['left', 'SETA ESQUERDA'], ['right', 'SETA DIREITA'],
-  ['l1', 'L1'], ['r1', 'R1'], ['l2', 'L2'], ['r2', 'R2'], ['share', 'SHARE'], ['options', 'OPTIONS'], ['touch', 'TOUCHPAD'],
+  ['l1', 'L1'], ['r1', 'R1'], ['l2', 'L2'], ['r2', 'R2'], ['share', 'SHARE'], ['options', 'OPTIONS'], // o touchpad fica de fora: no Android ele vira mouse, e não botão
   ['leftX', 'ANALÓGICO ESQUERDO PARA A DIREITA'], ['leftY', 'ANALÓGICO ESQUERDO PARA BAIXO'],
   ['rightX', 'ANALÓGICO DIREITO PARA A DIREITA'], ['rightY', 'ANALÓGICO DIREITO PARA BAIXO']
 ].map(([id, name]) => Object.freeze({ id, name })));
@@ -13,7 +13,7 @@ const button = (b) => Object.freeze({ b });
 const axis = (a) => Object.freeze({ a, from: 0, to: 1 });
 export const STANDARD_PAD = Object.freeze({
   cross: button(0), circle: button(1), square: button(2), triangle: button(3), l1: button(4), r1: button(5), l2: button(6), r2: button(7),
-  share: button(8), options: button(9), up: button(12), down: button(13), left: button(14), right: button(15), touch: button(17),
+  share: button(8), options: button(9), up: button(12), down: button(13), left: button(14), right: button(15),
   leftX: axis(0), leftY: axis(1), rightX: axis(2), rightY: axis(3)
 });
 

@@ -36,9 +36,11 @@ export class GamepadScreen extends PixelScreen {
     // O Android pode mandar o controle como teclado: ajuda a descobrir por que ele não aparece
     this.log = [];
     this.onRaw = (event) => { this.rawKey = `${event.key || '?'} ${event.keyCode}`; if (!event.repeat) this.note(`tecla ${this.rawKey}`); };
+    this.onMouse = ({ pointerType, type }) => { if (pointerType !== 'mouse' || (type === 'pointermove' && this.mouse)) return; this.mouse = true; this.note(`touchpad como mouse: ${type}`); };
     this.onHide = () => { this.note(document.hidden ? 'O APP SAIU DA TELA' : 'o app voltou'); if (document.hidden && this.step < PAD_BUTTONS.length && this.pad) this.left.push(PAD_BUTTONS[this.step].id); };
     window.addEventListener('keydown', this.onRaw, true);
     document.addEventListener('visibilitychange', this.onHide);
+    for (const type of ['pointermove', 'pointerdown']) window.addEventListener(type, this.onMouse, true);
     this.poll = setInterval(() => this.read(), 16);
     this.open();
   }
@@ -112,7 +114,13 @@ export class GamepadScreen extends PixelScreen {
       if (performance.now() - this.seenAt > 500) this.rest = getRest(pad);
       return;
     }
-    if (this.done) return;
+    if (this.done) {
+      const ask = isDown(pad, this.links.cross);
+      if (ask && !this.asked && !this.held && !this.root.querySelector('.pad-text')) this.showText();
+      this.asked = ask;
+      if (!findInput(pad, this.rest)) this.held = false;
+      return;
+    }
     const input = findInput(pad, this.rest);
     if (!input) { this.calmSince ??= performance.now(); this.held = false; return; }
     if (this.held || performance.now() - (this.calmSince ?? performance.now()) < CALM) { this.held = true; this.calmSince = null; return; }
@@ -171,6 +179,7 @@ export class GamepadScreen extends PixelScreen {
     clearInterval(this.poll);
     window.removeEventListener('keydown', this.onRaw, true);
     document.removeEventListener('visibilitychange', this.onHide);
+    for (const type of ['pointermove', 'pointerdown']) window.removeEventListener(type, this.onMouse, true);
     super.close();
   }
 
@@ -228,6 +237,7 @@ export class GamepadScreen extends PixelScreen {
       const down = isDown(this.pad, this.links[id]);
       const known = Boolean(this.links[id]);
       const color = COLORS[id] ?? '#c8d0ff';
+      if (id === 'touch') { at(left, top, w, h, '#0c0e24'); at(left, top, w, 1, '#5a62a8'); continue; }
       const lit = down || (wanted === id && blink);
       at(left, top, w, h, lit ? color : known ? '#3a4288' : '#0c0e24');
       at(left, top, w, 1, lit ? '#ffffff' : '#5a62a8');
@@ -247,5 +257,5 @@ export class GamepadScreen extends PixelScreen {
 }
 const SHORT = {
   cross: 'X', circle: 'BOL', square: 'QUA', triangle: 'TRI', up: 'CIM', down: 'BAI', left: 'ESQ', right: 'DIR', l1: 'L1', r1: 'R1', l2: 'L2', r2: 'R2',
-  share: 'SHA', options: 'OPT', touch: 'TOU', leftX: 'AE', leftY: 'AB', rightX: 'DE', rightY: 'DB'
+  share: 'SHA', options: 'OPT', leftX: 'AE', leftY: 'AB', rightX: 'DE', rightY: 'DB'
 };
