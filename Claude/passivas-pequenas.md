@@ -58,3 +58,4 @@ DES fechado.
 
 - **LEÃO** [DECIDIDO]: 10% de dano de ataque aumentado em cada uma das 5.
 - **FALCÃO** [DECIDIDO]: tronco (2) e um caminho (2) com 10% de dano de ataque aumentado em cada; o outro caminho (2) com 6% de velocidade de ataque em cada.
+- **ELMO** [DECIDIDO]: tronco (1) com 4% de Vida máxima aumentada; um caminho (2) com Defesa aumentada, o outro (2) com 5% de Evasão aumentada em cada. [TESTE] Defesa em 5%, igual à Evasão.
