@@ -167,7 +167,7 @@ Números de nível 1.
 | 35 | Increased Critical Damage | Crítico | O crítico dá 100% a mais de bônus. | **Passiva**. Uma das duas pontas da **ramificação de crítico** (Carlos). Descrição: *+1 de bônus de crítico* (x2 vira x3) |
 | 36 | Increased Critical Strikes | Crítico | 2% de chance base de crítico e 60% de chance de crítico. | **Passiva**. A outra ponta da **ramificação de crítico** (Carlos). Descrição: *100% de chance de crítico* somada, que dobra a base da arma: 2,5% vira 5%. Não é crítico garantido. Sem os 2% na base |
 | 37 | Innervate | Raio, Duração | 20% de chance de eletrificar. Matar um eletrificado soma raio aos golpes por 8 s. | **Futuro** (Carlos): rever quando eletrificar existir |
-| 38 | Intensify | Área, Magia | Conjurar parado acumula: cada pilha dá 12% mais dano e reduz a área. Andar perde as pilhas. | |
+| 38 | Intensify | Área, Magia | Conjurar parado acumula: cada pilha dá 12% mais dano e reduz a área. Andar perde as pilhas. | **Descartada** |
 | 39 | Invert the Rules | Excepcional | 35% de chance de a resistência elemental do inimigo contar ao contrário. | |
 | 40 | Item Rarity | nenhuma | 40% de raridade nos itens de quem ela mata. | |
 | 41 | Kinetic Instability | Área, Gatilho, Ataque, Duração | Matar com varinha deixa uma carga que explode depois. | |
@@ -178,7 +178,7 @@ Números de nível 1.
 | 46 | Minion Life | Invocação | Criaturas têm 30% mais Vida. | |
 | 47 | Minion Speed | Movimento, Invocação | Criaturas andam, atacam e conjuram 25% mais rápido. | |
 | 48 | Overcharge | Raio | 50% de chance de eletrificar, e o efeito é muito mais forte. 25% menos dano. | |
-| 49 | Overloaded Intensity | Excepcional, Magia, Crítico | Perder a Intensidade cheia dá crítico forte por 10 s. | |
+| 49 | Overloaded Intensity | Excepcional, Magia, Crítico | Perder a Intensidade cheia dá crítico forte por 10 s. | **Descartada**: só funciona com a Intensify, que ficou fora |
 | 50 | Power Charge On Critical | Crítico | Crítico tem 35% de chance de dar carga de poder, e cada carga dá 4% mais dano. | |
 | 51 | Predator | Invocação, Magia, Duração | Você escolhe um alvo, e todas as criaturas atacam ele com mais dano. | |
 | 52 | Sacred Wisps | Ataque, Gatilho, Duração, Magia | Acertar com varinha invoca fogos-fátuos que usam a mesma habilidade, com 60% menos dano. | |
