@@ -235,6 +235,7 @@ O Carlos separou para fazer depois. Falta o lugar e o número de cada uma.
 - **Invert the Rules** (PoE 1): golpes elementais têm 35% de chance de contar a resistência do inimigo ao contrário (50% vira -50%).
 - **Sacrifice** (PoE 1): cada magia gasta 20% da Vida atual e ganha dano de caos igual a 35% do que gastou.
 - **Spellblade** (PoE 1): magias ganham **50%** do dano da arma corpo a corpo de uma mão (Carlos; no PoE são 40%). Com a Duas Espadas, a espada também vale.
+- **Second Wind** (PoE 1): habilidades com recarga guardam mais 1 uso, mas recarregam 24% mais devagar. Vale também para a Corrida e o Rolar **[TESTE]**.
 - **[PENDENTE]** No PoE a Força já dá dano corpo a corpo, e elas estendem isso. No nosso jogo ela não dá dano. Sugestão do Claude: 1% a cada 10 de Força.
 
 ## Keystones de espada

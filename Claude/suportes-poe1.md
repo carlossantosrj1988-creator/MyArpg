@@ -269,7 +269,7 @@ Números de nível 1.
 | 11 | Charged Traps | Crítico, Armadilha | Ver a decisão ao lado. | **Descartada**: armadilhas e minas só num futuro muito distante (Carlos) |
 | 12 | Cluster Traps | Armadilha | Ver a decisão ao lado. | **Descartada**: armadilhas e minas só num futuro muito distante (Carlos) |
 | 13 | Companionship | Excepcional, Invocação | Com uma criatura só, ela leva 24% menos dano e recebe 15% do seu dano no seu lugar. | **Descartada** |
-| 14 | Cooldown Recovery | Excepcional | 30% de velocidade de recarga. | |
+| 14 | Cooldown Recovery | Excepcional | 30% de velocidade de recarga. | **Descartada** |
 | 15 | Deadly Ailments | nenhuma | 30% mais dano de sangramento, veneno e queimadura, com 80% menos dano no golpe. | **Futuro** (Carlos): rever com os efeitos dos elementos e o dano com o tempo |
 | 16 | Decay | Caos | O golpe deixa dano de caos por 10 s. | **Futuro** (Carlos): rever com os efeitos dos elementos e o dano com o tempo |
 | 17 | Devour | nenhuma | Matar come o corpo e recupera 24 de Vida e 10 de Mana. | |
@@ -288,7 +288,7 @@ Números de nível 1.
 | 30 | Nightblade | Ataque, Crítico | Crítico com faca deixa você esquivo, o que aumenta a chance e o dano de crítico. | |
 | 31 | Pinpoint | Projétil, Magia | Mais 3 projéteis de magia. Conjurar parado troca projétil por dano. | **Descartada**: usa a Intensidade, que ficou fora com a Intensify |
 | 32 | Prismatic Burst | Magia, Área, Fogo, Gelo, Raio, Prismático, Gatilho | O ataque solta uma explosão de um elemento sorteado. | |
-| 33 | Second Wind | nenhuma | A habilidade com recarga ganha mais 1 uso guardado, mas recarrega 24% mais devagar. | |
+| 33 | Second Wind | nenhuma | A habilidade com recarga ganha mais 1 uso guardado, mas recarrega 24% mais devagar. | **Keystone**, guardada (Carlos) |
 | 34 | Swift Assembly | Armadilha, Mina | Ver a decisão ao lado. | **Descartada**: armadilhas e minas só num futuro muito distante (Carlos) |
 | 35 | Trap | Armadilha | Ver a decisão ao lado. | **Descartada**: armadilhas e minas só num futuro muito distante (Carlos) |
 | 36 | Trap and Mine Damage | Armadilha, Mina | Ver a decisão ao lado. | **Descartada**: armadilhas e minas só num futuro muito distante (Carlos) |
