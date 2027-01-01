@@ -63,3 +63,4 @@ DES fechado.
 - **GARRA** [DECIDIDO]: 10% de dano de ataque aumentado em cada uma das 3.
 - **FOICE** [DECIDIDO]: 10% de dano de ataque aumentado em cada uma das 4. A **média Ceifar cai de 10% para 5%** da vida: nerf do Carlos, forte demais.
 - **LANÇA** [DECIDIDO]: 4% de Vida máxima aumentada em cada uma das 3.
+- **ESPADA** [DECIDIDO]: tronco (2) e lado CARA A CARA (3) com 10% de dano de ataque aumentado em cada; lado GOLPES EM SÉRIE (3) com 6% de velocidade de ataque em cada.
