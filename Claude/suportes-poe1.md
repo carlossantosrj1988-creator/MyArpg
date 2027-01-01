@@ -161,7 +161,7 @@ Números de nível 1.
 | 29 | Hexpass | Excepcional, Maldição | Ver a decisão ao lado. | **Descartada**: marcas e maldições fora por enquanto (Carlos) |
 | 30 | Hextoad | Excepcional, Área, Duração, Maldição, Magia, Caos | Ver a decisão ao lado. | **Descartada**: marcas e maldições fora por enquanto (Carlos) |
 | 31 | Hextouch | Maldição, Gatilho | Ver a decisão ao lado. | **Descartada**: marcas e maldições fora por enquanto (Carlos) |
-| 32 | Hiveborn | Excepcional, Invocação, Gelo, Magia, Gatilho | Usar uma oferenda solta uma avalanche. | |
+| 32 | Hiveborn | Excepcional, Invocação, Gelo, Magia, Gatilho | Usar uma oferenda solta uma avalanche. | **Descartada**: sem oferendas no jogo |
 | 33 | Impending Doom | Maldição, Magia, Área, Caos, Gatilho | Ver a decisão ao lado. | **Descartada**: marcas e maldições fora por enquanto (Carlos) |
 | 34 | Increased Area of Effect | Área | Área 30% maior. | **Passiva**, sem mudar número, na **mesma ramificação** da Concentrated Effect (Carlos). Descrição: *Área 30% maior* |
 | 35 | Increased Critical Damage | Crítico | O crítico dá 100% a mais de bônus. | |
