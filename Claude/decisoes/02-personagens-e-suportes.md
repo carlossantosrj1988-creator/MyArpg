@@ -147,6 +147,22 @@ Regra antiga que continua: no nível 10 o personagem escolhe uma para sempre (ro
 - Figura do Titã sugerida pelo Claude e aceita. Cada elemento acende por conta própria, com contagem própria no cartão.
 - No código: `src/config/titan.js`. A árvore tem `bounds`: o céu cresce sozinho para onde ela crescer.
 
+## Defesas na árvore
+
+- **[DECIDIDO]** A árvore precisa de **mais defesa geral**. **Toda região tem 3 ramos de Vida.**
+- **[DECIDIDO]** A defesa se divide pela região. O Carlos deu duas, e as outras seguem a mesma lógica (**[TESTE]**, sugestão do Claude):
+
+| Região | Principal | Um pouco de |
+|---|---|---|
+| FOR **[DECIDIDO]** | Defesa pura e Vida | bloqueio |
+| FOR + INT **[DECIDIDO]** | Escudo de Vida com Defesa | Vida e Mana |
+| INT | Escudo de Vida puro | Vida e Mana |
+| DES + INT | Evasão com Escudo de Vida | Vida e Mana |
+| DES | Evasão pura e Vida | movimento |
+| FOR + DES | Defesa com Evasão e Vida | bloqueio |
+
+- **[TESTE]** Os 3 ramos de Vida de cada região já levam a defesa dela junto. São 18 estrelas médias.
+
 ## Ramificações pedidas pelo Carlos, ainda sem lugar
 
 - **Crítico [DECIDIDO]:** uma ramificação que **se divide em duas pontas**. Uma dá **+1 de bônus de crítico** (x2 vira x3), a outra dá **100% de chance de crítico** (dobra a base da arma). **[PENDENTE]** Lugar e as pequenas do caminho. **[TESTE]** Dá para pegar as duas pontas.
