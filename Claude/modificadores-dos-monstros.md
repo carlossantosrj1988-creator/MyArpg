@@ -71,6 +71,28 @@ Pedido do Carlos (2027-01-01): passar pelos do **PoE 2**, que são menos, e depo
 
 Deixei de fora da lista: precisão, atordoar e contra maldição (o jogo não tem), e os que são de mecânicas próprias do PoE 2 (Abismo, sangue, chefes).
 
+## Do PoE 1: só os que o PoE 2 não tinha
+
+Fontes: a lista oficial da GGG (fórum do PoE, "What's Next for Archnemesis Modifiers", 2022) e poedb.tw/Archnemesis, lidas em 2027-01-01. Números daquela época; o PoE 1 já pode ter mudado alguns.
+
+| | # | Modificador | No PoE 1 |
+|---|---:|---|---|
+| [ ] | 44 | **Berserker** | quanto menos Vida, mais forte: até +40% de dano e movimento, +75% de ataque e -30% de dano sofrido |
+| [ ] | 45 | **Executor** | +15% de dano a cada 10% de Vida que falta em você |
+| [ ] | 46 | **Vampiro** | o dano que causa volta como Vida |
+| [ ] | 47 | **Sentinela** | 50% de bloqueio |
+| [ ] | 48 | **Opressor** | perto dele, você causa 30% menos, sofre 30% mais e anda 20% mais devagar |
+| [ ] | 49 | **Camaleão** | troca de elemento a cada 4 s; só o elemento da vez machuca de verdade |
+| [ ] | 50 | **Repetidor** | repete a habilidade 2 vezes e depois fica parado 1,5 s |
+| [ ] | 51 | **Clones** | cria cópias que duram 5 s e não dão item |
+| [ ] | 52 | **Último suspiro** | ao morrer, um fantasma imortal dele luta por 5 s |
+| [ ] | 53 | **Condutor de almas** | ao morrer, revive até 30 monstros em volta |
+| [ ] | 54 | **União** (só mágico) | cada morte no bando deixa os outros maiores e com +40% de Vida |
+| [ ] | 55 | **Detonador** | usa os corpos no chão como bomba |
+| [ ] | 56 | **Opulento** | solta muito mais item, e tem uma armadilha junto |
+
+Deixei de fora o que já temos com outro nome, as maldições, atordoar, os estados elementais e os deuses.
+
 ## Decisões
 
 - **Base do crítico** (antes dos modificadores): Comum 0,5%, Mágico 1%, Raro 2%, Único 3%. O tipo do monstro aumenta essa base em %, e os aumentos dos modificadores vêm depois. Ver `decisoes/04-monstros.md`.
@@ -123,7 +145,7 @@ Deixei de fora da lista: precisão, atordoar e contra maldição (o jogo não te
   - O primeiro dano começa uma contagem de **5 segundos**.
   - Estoura quando os 5 segundos acabam **ou** quando os 10% enchem, o que vier antes. A explosão causa **o dano que ela acumulou**.
   - Exemplo: raro com 1.800 de Vida, ela aguenta 180. Encheu, explode com 180. Acabou o tempo com 90 acumulados, explode com 90.
-  - **[PENDENTE]** Se ela volta depois de estourar.
+  - **[PENDENTE]** Se ela volta depois de estourar (no PoE 1, volta após 10 s).
 - 38, 41, 42 e 43 são exclusivos do raro. (Nos 38, 39 e 42 ficaram os números sugeridos.)
 
 **A lista do PoE 2 acabou.** Falta passar pela do PoE 1.
