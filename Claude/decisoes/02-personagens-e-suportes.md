@@ -240,6 +240,7 @@ O Carlos separou para fazer depois. Falta o lugar e o número de cada uma.
 - **Sacrifice** (PoE 1): cada magia gasta 20% da Vida atual e ganha dano de caos igual a 35% do que gastou.
 - **Spellblade** (PoE 1): magias ganham **50%** do dano da arma corpo a corpo de uma mão (Carlos; no PoE são 40%). Com a Duas Espadas, a espada também vale.
 - **Second Wind** (PoE 1): habilidades com recarga guardam mais 1 uso, mas recarregam 24% mais devagar. Vale também para a Corrida e o Rolar **[TESTE]**.
+- **Trinity** (PoE 1): para a build que bate com **os 3 elementos** (Carlos). Cada golpe enche a barra do elemento mais forte dele; com as três cheias, até 30% mais dano elemental e ignora 7% das resistências elementais. Sugestão do Claude: no peito do Titã **[TESTE]**.
 - **[PENDENTE]** No PoE a Força já dá dano corpo a corpo, e elas estendem isso. No nosso jogo ela não dá dano. Sugestão do Claude: 1% a cada 10 de Força.
 
 ## Keystones de espada

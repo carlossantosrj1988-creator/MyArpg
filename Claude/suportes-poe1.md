@@ -292,9 +292,9 @@ Números de nível 1.
 | 34 | Swift Assembly | Armadilha, Mina | Ver a decisão ao lado. | **Descartada**: armadilhas e minas só num futuro muito distante (Carlos) |
 | 35 | Trap | Armadilha | Ver a decisão ao lado. | **Descartada**: armadilhas e minas só num futuro muito distante (Carlos) |
 | 36 | Trap and Mine Damage | Armadilha, Mina | Ver a decisão ao lado. | **Descartada**: armadilhas e minas só num futuro muito distante (Carlos) |
-| 37 | Trinity | nenhuma | Alternar fogo, gelo e raio acumula ressonância: até 30% mais dano elemental e penetração. | |
+| 37 | Trinity | nenhuma | Alternar fogo, gelo e raio acumula ressonância: até 30% mais dano elemental e penetração. | **Keystone**, guardada (Carlos): para a build que bate com os 3 elementos |
 | 38 | Unbound Ailments | nenhuma | Efeitos duram 35% mais, e são mais fortes. | **Futuro** (Carlos): rever com os efeitos dos elementos e o dano com o tempo |
-| 39 | Unholy Trinity | Excepcional, Físico, Caos, Raio | Como a Trinity, com raio, físico e caos. | |
+| 39 | Unholy Trinity | Excepcional, Físico, Caos, Raio | Como a Trinity, com raio, físico e caos. | **Descartada** |
 | 40 | Void Manipulation | Caos | 20% mais dano de caos, mas não causa dano elemental. | |
 
 Awakened: Cast On Critical Strike, Cast While Channelling, Deadly Ailments, Unbound Ailments, Void Manipulation.
