@@ -91,4 +91,6 @@ O Carlos está explicando por partes (2027-01-01). **Nada no jogo até ele dizer
   2. A tela de equipar tem os **status completos** do personagem. Com o item selecionado, os atributos que mudariam ficam **piscando** com o valor novo.
   3. Se o espaço já tem item, aparece **o que cada um dá**, lado a lado.
   4. Cor do atributo: **verde** se ganha, **vermelho** se perde, **sem mudar de cor** se fica igual.
-  - **[TESTE]** leitura do Claude: a conta é do personagem inteiro, com árvore e requisitos, e não só do item; com dois espaços possíveis (anel, faca), compara com o espaço tocado.
+  - **[DECIDIDO]** Mostra **tudo** que vai mudar: a conta é do personagem inteiro, e não só do item.
+  - **[DECIDIDO]** Como no PoE, **deixa equipar** mesmo que a troca tire o atributo que outro item pede. O outro item continua vestido, para de valer e fica **em vermelho**. (A regra de parar de valer já existe em `EquipmentSystem.isActive`; falta o vermelho.)
+  - **[TESTE]** Com dois espaços possíveis (anel, faca), compara com o espaço tocado.
