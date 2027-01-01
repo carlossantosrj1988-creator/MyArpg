@@ -25,7 +25,7 @@
 - **[DECIDIDO]** Uma habilidade pode ter vários tipos. Bola de fogo = magia, projétil e área.
 - **[DECIDIDO]** Corpo a corpo é diferente de ataque. Bônus de ataque não vale para magia corpo a corpo.
 - Tipos citados até agora: ataque, magia, projétil, corpo a corpo e área.
-- **[DECIDIDO]** Tipo novo: **Strike** (golpe direto). Diz que a habilidade corpo a corpo acerta **um alvo só**. Um Strike **com área** ainda bate num alvo único, e é desse golpe que o efeito **ressoa** na área em volta: sem acertar alguém, não há área.
+- **[DECIDIDO]** Tipo novo: **Strike** (golpe direto). Diz que a habilidade corpo a corpo acerta **um alvo só**. Um Strike **com área** ainda bate num alvo único, e é desse golpe que o efeito **ressoa** na área em volta: sem acertar alguém, não há área. Exemplo do Carlos, **só para explicar o tipo** (não é habilidade do jogo): a Molten Strike do PoE 1. O golpe acerta o alvo, e só então saem dele os projéteis que dão dano em área.
 - **[PENDENTE]** No PoE, Ancestral Call, Melee Splash e Trauma pedem Strike. Passar a pedir aqui também quando o tipo entrar no jogo.
 - O tipo vale para suportes, árvore e itens: cada bônus precisa dizer para qual tipo serve.
 
