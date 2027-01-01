@@ -107,7 +107,7 @@ Números de nível 1.
 | 23 | Lethal Dose | Excepcional, Caos | Aplica 3 venenos de uma vez em quem não está envenenado, cada um 40% mais fraco. | **Descartada** |
 | 24 | Mana Leech | nenhuma | Rouba 2% do dano como Mana. | **Descartada** |
 | 25 | Mark On Hit | Marca, Gatilho | Acertar um raro ou único aplica a sua marca sozinha, 30% mais fraca. | **Descartada**: marcas e maldições fora por enquanto (Carlos) |
-| 26 | Mirage Archer | Arco, Ataque, Duração | Ao acertar, aparece por 4 s uma miragem que atira por você, com 40% menos dano e bem mais devagar. Só arco. | |
+| 26 | Mirage Archer | Arco, Ataque, Duração | Ao acertar, aparece por 4 s uma miragem que atira por você, com 40% menos dano e bem mais devagar. Só arco. | **Suporte**, sem mudar número, para **pistola e rifle** **[TESTE]**. Descrição: *Ao acertar, surge por 4 segundos uma miragem que anda com você e usa a mesma habilidade, 60% mais devagar. A habilidade dá 40% menos dano* |
 | 27 | Multiple Projectiles | Projétil | Mais 2 projéteis, com 15% menos dano. | **Passiva**, sem mudar número. Descrição: *Mais 2 projéteis, com 15% menos dano de projétil* |
 | 28 | Pacifism | Excepcional | Os golpes não matam, e podem fazer o inimigo fugir. | |
 | 29 | Pierce | Projétil | O projétil atravessa 2 inimigos. | |
