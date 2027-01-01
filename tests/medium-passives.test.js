@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 
-globalThis.Phaser = { Events: { EventEmitter: class { emit() {} on() {} } }, Math: { Clamp: (v, a, b) => Math.min(Math.max(v, a), b) } };
+globalThis.Phaser = { GameObjects: { Arc: class {} }, Events: { EventEmitter: class { emit() {} on() {} } }, Math: { Clamp: (v, a, b) => Math.min(Math.max(v, a), b) } };
 const { MEDIUMS } = await import('../src/config/mediumPassives.js');
 const { buildConstellations } = await import('../src/config/constellations.js');
 const { TREE_LAYOUT } = await import('../src/config/passiveTreeLayout.js');
@@ -74,4 +74,47 @@ test('dano em média é sempre % mais, e vale também para o extra do elemento',
   near(fire('LÂMINA EM BRASA'), 0.3);
   near(fire('LÂMINA EM BRASA', 'CORAÇÃO DE FOGO'), 0.39);
   near(fire('LÂMINA EM BRASA', 'CORAÇÃO DE FOGO', 'CORAÇÃO DO TITÃ'), 0.468);
+});
+
+test('sequências: a Série repete 2 vezes, o Terceiro Rugido soma nela e o ritmo médio não muda', async () => {
+  const { DamageMeter } = await import('../src/systems/DamageMeter.js');
+  const system = (...names) => {
+    const { stats } = setup(...names);
+    return new AttackSystem({ stats, equipment: { slots: {}, isActive: () => false } });
+  };
+  const beats = (attacks) => Array.from({ length: 3 }, () => { const { boost, repeat, wait, interval } = attacks.current(); attacks.advance(); return { boost, repeat, wait: wait / interval }; });
+  const serie = beats(system('GOLPES EM SÉRIE', 'TERCEIRO RUGIDO'));
+  assert.deepEqual(serie.map(({ repeat }) => repeat), [false, true, true]);
+  assert.deepEqual(serie.map(({ boost }) => Math.round(boost * 1000)), [1000, 1220, 2448]);
+  assert.ok(Math.abs(serie.reduce((sum, { wait }) => sum + wait, 0) - 3) < 1e-9);
+  const plain = system();
+  const strong = system('GOLPES EM SÉRIE');
+  assert.ok(Math.abs(strong.getDps() / plain.getDps() - 0.7 * 1.35 * (1 + 1.22 + 1.44) / 3) < 1e-9);
+  // O medidor da tela de treino bate com a conta (dano grande, para o arredondamento não atrapalhar)
+  const big = system('GOLPES EM SÉRIE', 'TERCEIRO RUGIDO');
+  big.stats.addModifier({ stat: 'attackPhysicalDamageMin', kind: 'flat', value: 1000 });
+  big.stats.addModifier({ stat: 'attackPhysicalDamageMax', kind: 'flat', value: 1000 });
+  const meter = new DamageMeter(big, () => 0.5);
+  for (let i = 0; i < 1200; i++) meter.update(100);
+  assert.ok(Math.abs(meter.dps / big.getDps() - 1) < 0.03, `${meter.dps} ${big.getDps()}`);
+});
+
+test('área: aperta ou espalha, e o Esmagador vale para o golpe em arco', () => {
+  const range = (...names) => setup(...names).attack().range;
+  assert.ok(Math.abs(range('EXPANDIR') / range() - Math.sqrt(1.3)) < 1e-9);
+  assert.ok(Math.abs(range('CONCENTRAR') / range() - Math.sqrt(0.7)) < 1e-9);
+  assert.ok(Math.abs(setup('CONCENTRAR', 'ESMAGADOR').attack().damage.physical[1] - 2 * 1.25 * 1.35) < 1e-9);
+});
+
+test('Cara a Cara e Ceifar no golpe', async () => {
+  const { CombatSystem } = await import('../src/systems/CombatSystem.js');
+  const killed = [];
+  const combat = new CombatSystem({}, { focusOn() {}, kill: (enemy) => killed.push(enemy) }, null);
+  const foe = (hp) => ({ hp, shield: 0, type: { hp: 100, radius: 15 }, takeDamage(amount) { this.last ??= amount; this.hp = Math.max(0, this.hp - amount); return this.hp === 0; } });
+  const attack = { damage: { physical: [20, 20] }, criticalChance: 0, doubleChance: 0, range: 62, moreClose: 25 };
+  const near = foe(100); combat.damage(near, attack, combat.closeness(20, near, attack));
+  const far = foe(100); combat.damage(far, attack, combat.closeness(77, far, attack));
+  assert.deepEqual([near.last, far.last], [25, 20]);
+  combat.damage(foe(35), { ...attack, cull: 10 }); assert.equal(killed.length, 0);
+  combat.damage(foe(29), { ...attack, cull: 10 }); assert.equal(killed.length, 1);
 });

@@ -34,8 +34,8 @@ export class DamageMeter {
       this.hits++;
       if (hit.critical) this.criticals++;
       this.best = Math.max(this.best, hit.amount);
-      this.elapsed += attack.interval;
-      this.wait += attack.interval;
+      this.elapsed += attack.wait;
+      this.wait += attack.wait;
       landed.push({ ...hit, attack });
     }
     if (this.wait < 0) this.wait = 0;

@@ -4,6 +4,8 @@ import {
 import { getItemBase } from '../items/generateItem.js';
 import { getLocalStats } from '../items/itemStats.js';
 
+const BEATS = 12; // múltiplo de todas as sequências (2, 3 e 4 golpes)
+const REPEAT_PACE = 0.55; // as repetições saem em pouco mais da metade do tempo
 const TYPES = ['physical', 'fire', 'cold', 'lightning', 'chaos'];
 const ELEMENTS = ['fire', 'cold', 'lightning'];
 const cap = (text) => text[0].toUpperCase() + text.slice(1);
@@ -16,6 +18,7 @@ export class AttackSystem {
     this.stats = stats;
     this.equipment = equipment;
     this.turn = 0;
+    this.count = 0; // golpes dados, para as sequências
   }
 
   getWeapons() {
@@ -31,10 +34,25 @@ export class AttackSystem {
 
   current() {
     const attacks = this.getAttacks();
-    return attacks[this.turn % attacks.length];
+    const attack = attacks[this.turn % attacks.length];
+    return { ...attack, ...this.getBeat(attack, this.count) };
   }
 
-  advance() { this.turn = (this.turn + 1) % 2; }
+  advance() {
+    this.turn = (this.turn + 1) % 2;
+    this.count = (this.count + 1) % BEATS;
+  }
+
+  // Sequência: cada uso bate 1 + repeats vezes, mais juntas, e depois espera o que economizou. O ritmo médio não muda.
+  // boost: quanto este golpe bate a mais. repeat: se é repetição. wait: até o próximo.
+  getBeat({ mode, spell, interval, repeats }, count) {
+    const size = repeats + 1;
+    const beat = count % size;
+    const melee = mode === 'melee';
+    const boost = (melee ? percent(this.stats.sum('meleeRepeatMore') * beat) : 1) *
+      (melee && count % 3 === 2 ? percent(this.stats.sum('thirdStrike')) : 1);
+    return { boost, repeat: beat > 0, wait: interval * (beat < repeats ? REPEAT_PACE : size - REPEAT_PACE * repeats) };
+  }
 
   build(item) {
     const sum = (stat) => this.stats.sum(stat);
@@ -74,8 +92,8 @@ export class AttackSystem {
 
     const criticalIncrease = sum('criticalChance') + (spell ? sum('spellCriticalChance') : 0);
     const criticalBase = spell ? TEST_SPELL.criticalChance : local?.criticalChance ?? UNARMED.criticalChance;
-    const rate = spell ? TEST_SPELL.castsPerSecond * percent(sum('castSpeed'))
-      : (local?.attacksPerSecond ?? UNARMED.attacksPerSecond) * percent(sum('attackSpeed')) * this.stats.product('moreAttackSpeed');
+    const rate = spell ? TEST_SPELL.castsPerSecond * percent(sum('castSpeed')) * this.stats.product('moreCastSpeed')
+      : (local?.attacksPerSecond ?? UNARMED.attacksPerSecond) * percent(sum('attackSpeed')) * this.stats.product('moreAttackSpeed', mode === 'melee' && 'moreMeleeSpeed');
     const attack = {
       item, spell, mode, damage, rate, interval: 1000 / rate,
       criticalChance: Math.min(100, criticalBase * percent(criticalIncrease) * this.stats.product('moreCriticalChance')),
@@ -84,18 +102,23 @@ export class AttackSystem {
       doubleChance: spell ? sum('spellDoubleDamageChance') : 0,
       projectiles: mode === 'melee' ? 1 : 1 + sum('additionalProjectiles'),
       pierce: sum('pierce'),
+      repeats: mode === 'melee' ? sum('meleeRepeat') : spell ? sum('spellRepeat') : 0,
+      moreClose: base?.item === 'sword' ? sum('swordClose') : 0,
       cull: sum('cull'),
       moreAgainstLowLife: mode === 'melee' ? sum('moreAgainstLowLife') : 0,
       ...DELIVERY[mode]
     };
+    // Hoje só o golpe corpo a corpo é em área: um arco, e a área cresce com o quadrado do alcance
+    if (mode === 'melee') attack.range *= Math.sqrt(this.stats.product('moreAreaSize', 'moreMeleeAreaSize'));
     if (attack.speed) attack.speed *= percent(sum('projectileSpeed'));
     const hit = Object.values(damage).reduce((total, [min, max]) => total + (min + max) / 2, 0);
     steps.level = percent((levels + (spell ? sum('fireSpellLevel') : 0)) * MORE_PER_SKILL_LEVEL);
     steps.increased = steps.base + steps.flat > 0 ? hit / (steps.base + steps.flat) / steps.level : 1;
     steps.critical = 1 + attack.criticalChance / 100 * (attack.criticalMultiplier - 1);
     steps.double = percent(attack.doubleChance);
+    steps.sequence = Array.from({ length: BEATS }, (_, count) => this.getBeat(attack, count).boost).reduce((a, b) => a + b) / BEATS;
     attack.steps = steps;
-    attack.average = hit * steps.critical * steps.double;
+    attack.average = hit * steps.critical * steps.double * steps.sequence;
     return attack;
   }
 
@@ -105,7 +128,8 @@ export class AttackSystem {
     return this.stats.product(...[
       `more${cap(type)}`, physical && !spell && 'moreAttackPhysical',
       physical && mode === 'melee' && 'moreMeleePhysical', physical && mode === 'projectile' && 'moreProjectilePhysical',
-      ELEMENTS.includes(type) && 'moreElemental', spell && 'moreSpell', mode !== 'melee' && 'moreProjectile'
+      ELEMENTS.includes(type) && 'moreElemental', spell && 'moreSpell', mode !== 'melee' && 'moreProjectile',
+      ...(mode === 'melee' ? ['moreMelee', 'moreArea', 'moreMeleeArea'] : [])
     ].filter(Boolean));
   }
 
@@ -135,6 +159,7 @@ export class AttackSystem {
 export function rollHit(attack, random = Math.random) {
   let amount = Object.values(attack.damage).reduce((total, [min, max]) => total + min + random() * (max - min), 0);
   const critical = random() * 100 < attack.criticalChance;
+  amount *= attack.boost ?? 1;
   if (critical) amount *= attack.criticalMultiplier;
   if (random() * 100 < attack.doubleChance) amount *= 2;
   return { amount: Math.max(1, Math.round(amount)), critical };

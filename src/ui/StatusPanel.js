@@ -118,7 +118,7 @@ export class StatusPanel {
 
   // A mesma conta do jogo, passo a passo
   buildSteps(attack) {
-    const { base, flat, increased, level, critical, double } = attack.steps;
+    const { base, flat, increased, level, critical, double, sequence } = attack.steps;
     const times = (value) => `× ${number(value, 2)}`;
     return card('COMO A CONTA É FEITA',
       row(attack.spell ? 'Dano da magia (média)' : 'Dano da arma (média)', number(base)) +
@@ -127,6 +127,7 @@ export class StatusPanel {
       row('Nível da habilidade', times(level)) +
       row('Crítico', times(critical)) +
       row('Dano dobrado', times(double)) +
+      (sequence !== 1 ? row('Sequência de golpes', times(sequence)) : '') +
       row('Dano por golpe', `= ${number(attack.average)}`, 'big') +
       row(attack.spell ? 'Magias por segundo' : 'Golpes por segundo', times(attack.rate)) +
       row('Dano por segundo', `= ${number(attack.average * attack.rate)}`, 'big'));

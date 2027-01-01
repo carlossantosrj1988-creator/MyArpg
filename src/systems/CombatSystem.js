@@ -1,5 +1,6 @@
 import { Projectile } from '../entities/Projectile.js';
 import { AnimationHitboxSystem } from './AnimationHitboxSystem.js';
+import { PLAYER } from '../config/constants.js';
 import { LOW_LIFE } from '../config/attack.js';
 import { rollHit } from './AttackSystem.js';
 export class CombatSystem {
@@ -18,13 +19,19 @@ export class CombatSystem {
     for (const enemy of [...this.enemySystem.group.getChildren()]) {
       const dx = enemy.x - player.x, dy = enemy.y - player.y;
       const gap = Math.abs(Phaser.Math.Angle.Wrap(Math.atan2(dy, dx) - angle));
-      if (gap <= attack.arc / 2 && Math.hypot(dx, dy) <= attack.range + enemy.type.radius) this.damage(enemy, attack);
+      if (gap <= attack.arc / 2 && Math.hypot(dx, dy) <= attack.range + enemy.type.radius) this.damage(enemy, attack, this.closeness(Math.hypot(dx, dy), enemy, attack));
     }
   }
-  damage(enemy, attack) {
+  // 1 = encostado, 0 = na ponta do alcance
+  closeness(distance, enemy, attack) {
+    const touch = PLAYER.radius + enemy.type.radius;
+    return Math.min(1, Math.max(0, 1 - (distance - touch) / (attack.range + enemy.type.radius - touch)));
+  }
+  damage(enemy, attack, closeness = 0) {
     if (enemy.invulnerable > 0) { this.effects?.immune(enemy); return; }
     const { amount: rolled, critical } = rollHit(attack);
-    const amount = attack.moreAgainstLowLife && enemy.hp <= enemy.type.hp * LOW_LIFE ? Math.round(rolled * (1 + attack.moreAgainstLowLife / 100)) : rolled;
+    const low = enemy.hp <= enemy.type.hp * LOW_LIFE ? attack.moreAgainstLowLife ?? 0 : 0;
+    const amount = Math.round(rolled * (1 + low / 100) * (1 + (attack.moreClose ?? 0) * closeness / 100));
     this.enemySystem.focusOn(enemy);
     if (critical) this.effects?.critical(enemy, amount);
     this.onHit?.(enemy);

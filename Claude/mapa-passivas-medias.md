@@ -2,7 +2,7 @@
 
 Distribuição 1, feita pelo Claude a pedido do Carlos (0.21), estudando a árvore do PoE 1. Tudo **[TESTE]**: ele vai olhar e trocar. Fonte no código: `src/config/mediumPassives.js`. Este arquivo foi gerado dele.
 
-- 42 funcionam por inteiro, 8 em parte e 24 ainda não funcionam, porque a regra não existe no jogo.
+- 49 funcionam por inteiro, 8 em parte e 17 ainda não funcionam, porque a regra não existe no jogo.
 - Toda região tem 3 ramos com Vida, e cada uma tem a defesa dela. Resistência vem junto com Vida só em alguns (Carlos).
 - Evasão secundária: corpo a corpo, projéteis e área.
 - Pouca Vida = metade ou menos. "% mais" multiplica; "% de" soma.
@@ -18,7 +18,7 @@ O Carlos pediu para não esquecer nenhum atributo que já existe no jogo. Estes 
 | MACHADO | CARRASCO | Ataques corpo a corpo dão 25% mais dano em inimigos com metade da vida ou menos. Ao matar um raro, rouba um modificador dele por 20 s *(falta ligar)* |
 | TOURO | SANGUE DE TOURO | 10% de vida máxima. Regenera 1% da vida por segundo |
 | COROA | REI INTOCADO | Ataques dão 20% mais dano com a vida cheia |
-| BIGORNA | ESMAGADOR | Ataques corpo a corpo em área dão 35% mais dano, com área 25% maior *(falta ligar)*. Você ataca 15% mais devagar *(falta ligar)* |
+| BIGORNA | ESMAGADOR | Ataques corpo a corpo em área dão 35% mais dano, com área 25% maior. Você ataca 15% mais devagar |
 | MARTELO | MÃO PESADA | Ataques corpo a corpo dão 30% mais dano físico. Você ataca 10% mais devagar |
 | TORRE | MURALHA | 30% de defesa. 5% de vida máxima. +1% no máximo das resistências elementais |
 | ESCUDO | GUARDA ALTA | 8% de vida máxima. +6% de bloqueio. +5% de resistência física |
@@ -30,9 +30,9 @@ O Carlos pediu para não esquecer nenhum atributo que já existe no jogo. Estes 
 
 | Constelação | Passiva | O que faz |
 |---|---|---|
-| ESPADA | CARA A CARA | Ataques com espada dão até 25% mais dano quanto mais perto o inimigo estiver *(falta ligar)* |
-| ESPADA | GOLPES EM SÉRIE | Ataques corpo a corpo se repetem mais 2 vezes *(falta ligar)*. Ataca 35% mais rápido, com 30% menos dano *(falta ligar)*. As repetições dão 22% e 44% mais dano *(falta ligar)* |
-| LEÃO | TERCEIRO RUGIDO | A cada três ataques corpo a corpo, o terceiro dá 70% mais dano *(falta ligar)* |
+| ESPADA | CARA A CARA | Ataques com espada dão até 25% mais dano quanto mais perto o inimigo estiver |
+| ESPADA | GOLPES EM SÉRIE | Ataques corpo a corpo se repetem mais 2 vezes. Eles são 35% mais rápidos e dão 30% menos dano. As repetições dão 22% e 44% mais dano |
+| LEÃO | TERCEIRO RUGIDO | A cada três ataques corpo a corpo, o terceiro dá 70% mais dano |
 | TUBARÃO | SANGUE NA ÁGUA | Ataques têm 25% de chance de causar sangramento *(falta ligar)*. Seu sangramento dá 10% mais dano *(falta ligar)* |
 | GARRA | MUTILAR | Ataques dão 10% mais dano físico. Ataques têm 30% de chance de mutilar *(falta ligar)* |
 | ELMO | SENTINELA | 20% de defesa e evasão. 5% de vida máxima. +5% de evasão contra corpo a corpo |
@@ -81,11 +81,11 @@ O Carlos pediu para não esquecer nenhum atributo que já existe no jogo. Estes 
 | LIVRO | MAGIA CALCULADA | Magias dão 25% mais dano. 80% menos chance de crítico |
 | LUA | MARÉ DA LUA | 8% de vida máxima. 12% de escudo de vida. 20% de recarga do escudo de vida |
 | CORUJA | NOITE EM CLARO | 20% de mana máxima. 20% de regeneração de mana. 5% de vida máxima |
-| CAJADO | CONCENTRAR | 25% mais dano em área *(falta ligar)*. Área 30% menor *(falta ligar)* |
-| CAJADO | EXPANDIR | Área 30% maior *(falta ligar)* |
+| CAJADO | CONCENTRAR | 25% mais dano em área. Área 30% menor |
+| CAJADO | EXPANDIR | Área 30% maior |
 | AMPULHETA | TEMPO CURTO | 25% de velocidade de conjuração |
 | CRISTAL | BARREIRA DE CRISTAL | 20% de escudo de vida. 5% de vida máxima. 10% de recuperação do escudo |
-| MAGO | ECO | Suas magias se repetem mais 1 vez *(falta ligar)*. Você conjura 40% mais rápido *(falta ligar)* |
+| MAGO | ECO | Suas magias se repetem mais 1 vez. Você conjura 40% mais rápido |
 | CHAVE | ABREVIAR | Habilidades duram 40% menos e dão 10% mais dano *(falta ligar)* |
 | CHAVE | PROLONGAR | Habilidades duram 30% mais *(falta ligar)* |
 

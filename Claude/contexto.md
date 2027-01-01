@@ -331,3 +331,4 @@ Testado em navegador com toque simulado (dano, morte, três reinícios, joystick
 - Terminada a triagem das 224 suportes do PoE 1. O que ficou está em `Claude/passivas-e-suportes-escolhidas.md`. Próximo: lugar e números de cada passiva na árvore.
 - 0.21: as 74 passivas médias distribuídas (`src/config/mediumPassives.js`, mapa em `Claude/mapa-passivas-medias.md`). `PlayerStats.product` faz os "% mais". Verde no cartão funciona, cinza ainda não.
 - 0.22: dano em passiva média é sempre "% mais" (more).
+- 0.23: ligadas 7 médias que só faltavam código: Golpes em Série, Terceiro Rugido, Cara a Cara, Eco, Esmagador, Concentrar e Expandir. Sequência de golpes em `AttackSystem.getBeat`. Hoje só o golpe corpo a corpo conta como área.

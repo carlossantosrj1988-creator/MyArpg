@@ -26,7 +26,7 @@ export const MEDIUM_PASSIVES = {
   MARTELO: [{ name: 'MÃO PESADA', lines: [['ATAQUES CORPO A CORPO DÃO 30% MAIS DANO FÍSICO', [flat('moreMeleePhysical', 30)]], ['VOCÊ ATACA 10% MAIS DEVAGAR', [flat('moreAttackSpeed', -10)]]] }],
   MACHADO: [{ name: 'CARRASCO', lines: [['ATAQUES CORPO A CORPO DÃO 25% MAIS DANO EM INIMIGOS COM METADE DA VIDA OU MENOS', [flat('moreAgainstLowLife', 25)]], ['AO MATAR UM RARO, ROUBA UM MODIFICADOR DELE POR 20 S']] }],
   VULCÃO: [{ name: 'LÂMINA EM BRASA', lines: [['ATAQUES CORPO A CORPO GANHAM 15% DO DANO COMO FOGO EXTRA', [flat('meleeExtraFire', 15)]]] }],
-  BIGORNA: [{ name: 'ESMAGADOR', lines: [['ATAQUES CORPO A CORPO EM ÁREA DÃO 35% MAIS DANO, COM ÁREA 25% MAIOR'], ['VOCÊ ATACA 15% MAIS DEVAGAR']] }],
+  BIGORNA: [{ name: 'ESMAGADOR', lines: [['ATAQUES CORPO A CORPO EM ÁREA DÃO 35% MAIS DANO, COM ÁREA 25% MAIOR', [flat('moreMeleeArea', 35), flat('moreMeleeAreaSize', 25)]], ['VOCÊ ATACA 15% MAIS DEVAGAR', [flat('moreAttackSpeed', -15)]]] }],
   URSO: [{ name: 'BRUTO', lines: [['20% MAIS DANO FÍSICO', [flat('morePhysical', 20)]], ['VOCÊ NÃO CAUSA DANO ELEMENTAL NEM DE CAOS', [flat('noElemental', 1), flat('noChaos', 1)]]] }],
   JAVALI: [{ name: 'FÚRIA FERIDA', lines: [['COM METADE DA VIDA OU MENOS, ATAQUES GANHAM DANO FÍSICO IGUAL A 2% DA VIDA MÁXIMA', [flat('lowLifePhysical', 2)]]] }],
   COROA: [{ name: 'REI INTOCADO', lines: [['ATAQUES DÃO 20% MAIS DANO COM A VIDA CHEIA', [flat('moreOnFullLife', 20)]]] }],
@@ -37,10 +37,10 @@ export const MEDIUM_PASSIVES = {
     { name: 'CAVALARIA', lines: [LIFE(8), BLOCK(4), REGEN(0.5)] }
   ],
   ESPADA: [
-    { name: 'CARA A CARA', lines: [['ATAQUES COM ESPADA DÃO ATÉ 25% MAIS DANO QUANTO MAIS PERTO O INIMIGO ESTIVER']] },
-    { name: 'GOLPES EM SÉRIE', lines: [['ATAQUES CORPO A CORPO SE REPETEM MAIS 2 VEZES'], ['ATACA 35% MAIS RÁPIDO, COM 30% MENOS DANO'], ['AS REPETIÇÕES DÃO 22% E 44% MAIS DANO']] }
+    { name: 'CARA A CARA', lines: [['ATAQUES COM ESPADA DÃO ATÉ 25% MAIS DANO QUANTO MAIS PERTO O INIMIGO ESTIVER', [flat('swordClose', 25)]]] },
+    { name: 'GOLPES EM SÉRIE', lines: [['ATAQUES CORPO A CORPO SE REPETEM MAIS 2 VEZES', [flat('meleeRepeat', 2)]], ['ELES SÃO 35% MAIS RÁPIDOS E DÃO 30% MENOS DANO', [flat('moreMeleeSpeed', 35), flat('moreMelee', -30)]], ['AS REPETIÇÕES DÃO 22% E 44% MAIS DANO', [flat('meleeRepeatMore', 22)]]] }
   ],
-  LEÃO: [{ name: 'TERCEIRO RUGIDO', lines: [['A CADA TRÊS ATAQUES CORPO A CORPO, O TERCEIRO DÁ 70% MAIS DANO']] }],
+  LEÃO: [{ name: 'TERCEIRO RUGIDO', lines: [['A CADA TRÊS ATAQUES CORPO A CORPO, O TERCEIRO DÁ 70% MAIS DANO', [flat('thirdStrike', 70)]]] }],
   TUBARÃO: [{ name: 'SANGUE NA ÁGUA', lines: [['ATAQUES TÊM 25% DE CHANCE DE CAUSAR SANGRAMENTO'], ['SEU SANGRAMENTO DÁ 10% MAIS DANO']] }],
   GARRA: [{ name: 'MUTILAR', lines: [['ATAQUES DÃO 10% MAIS DANO FÍSICO', [flat('moreAttackPhysical', 10)]], ['ATAQUES TÊM 30% DE CHANCE DE MUTILAR']] }],
   LANÇA: [{ name: 'SEDE DE BATALHA', lines: [['ATAQUES RECUPERAM 3 DE VIDA POR INIMIGO ACERTADO', [flat('lifeOnHit', 3)]]] }],
@@ -80,12 +80,12 @@ export const MEDIUM_PASSIVES = {
   LUA: [{ name: 'MARÉ DA LUA', lines: [LIFE(8), SHIELD(12), ['20% DE RECARGA DO ESCUDO DE VIDA', [more('energyShieldRecharge', 20)]]] }],
   CORUJA: [{ name: 'NOITE EM CLARO', lines: [MANA(20), MANA_REGEN(20), LIFE(5)] }],
   OLHO: [{ name: 'SURTO ARCANO', lines: [['AO GASTAR MANA COM MAGIAS, POR 4 S: 14% MAIS DANO DE MAGIA, 20% DE CONJURAÇÃO E 30% DE REGENERAÇÃO DE MANA']] }],
-  MAGO: [{ name: 'ECO', lines: [['SUAS MAGIAS SE REPETEM MAIS 1 VEZ'], ['VOCÊ CONJURA 40% MAIS RÁPIDO']] }],
+  MAGO: [{ name: 'ECO', lines: [['SUAS MAGIAS SE REPETEM MAIS 1 VEZ', [flat('spellRepeat', 1)]], ['VOCÊ CONJURA 40% MAIS RÁPIDO', [flat('moreCastSpeed', 40)]]] }],
   LIVRO: [{ name: 'MAGIA CALCULADA', lines: [['MAGIAS DÃO 25% MAIS DANO', [flat('moreSpell', 25)]], ['80% MENOS CHANCE DE CRÍTICO', [flat('moreCriticalChance', -80)]]] }],
   AMPULHETA: [{ name: 'TEMPO CURTO', lines: [['25% DE VELOCIDADE DE CONJURAÇÃO', [flat('castSpeed', 25)]]] }],
   CAJADO: [
-    { name: 'CONCENTRAR', lines: [['25% MAIS DANO EM ÁREA'], ['ÁREA 30% MENOR']] },
-    { name: 'EXPANDIR', lines: [['ÁREA 30% MAIOR']] }
+    { name: 'CONCENTRAR', lines: [['25% MAIS DANO EM ÁREA', [flat('moreArea', 25)]], ['ÁREA 30% MENOR', [flat('moreAreaSize', -30)]]] },
+    { name: 'EXPANDIR', lines: [['ÁREA 30% MAIOR', [flat('moreAreaSize', 30)]]] }
   ],
   CHAVE: [
     { name: 'ABREVIAR', lines: [['HABILIDADES DURAM 40% MENOS E DÃO 10% MAIS DANO']] },
