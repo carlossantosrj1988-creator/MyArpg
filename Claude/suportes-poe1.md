@@ -130,8 +130,8 @@ Números de nível 1.
 
 | Nº | Suporte | Tags | O que faz | Virou |
 |---|---|---|---|---|
-| 1 | Added Chaos Damage | Caos | Soma um valor fixo de dano de caos ao golpe. | |
-| 2 | Added Lightning Damage | Raio | Soma um valor fixo de dano de raio ao golpe, com mínimo bem baixo e máximo alto. | |
+| 1 | Added Chaos Damage | Caos | Soma um valor fixo de dano de caos ao golpe. | **Futuro**, junto com a Withering Touch (aceito pelo Carlos) |
+| 2 | Added Lightning Damage | Raio | Soma um valor fixo de dano de raio ao golpe, com mínimo bem baixo e máximo alto. | **Passiva**, com **15% do dano** (aceito pelo Carlos). Descrição: *Magias ganham 15% do dano como dano de raio extra* |
 | 3 | Arcane Surge | Arcano, Magia, Duração | Depois de gastar um pouco de Mana, por 4 s: 14% mais dano de magia, 20% de velocidade de conjuração e 30% de regeneração de Mana. | |
 | 4 | Archmage | Raio, Arcano, Magia | A magia ganha raio igual a 8% da sua Mana, e custa 5% dela a mais. | |
 | 5 | Blasphemy | Maldição, Aura | Ver a decisão ao lado. | **Descartada**: marcas e maldições fora por enquanto (Carlos) |
