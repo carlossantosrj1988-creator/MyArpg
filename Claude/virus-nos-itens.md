@@ -8,11 +8,14 @@ Isto substitui os 4 resultados de 25% de `decisoes/05`, quando o Carlos fechar. 
 
 | Chance | Resultado |
 |---:|---|
-| 30% | um afixo desce 1 tier |
-| 25% | um afixo sobe 1 tier |
+| 25% | um afixo desce 1 tier |
+| 20% | um afixo sobe 1 tier |
 | 20% | troca todos os afixos |
-| 15% | ganha um implícito de vírus |
-| 10% | ganha um afixo além do máximo (Raro com 5) |
+| 15% | **[DECIDIDO]** o bônus do afixo aumenta ou diminui 20%, podendo passar do T1 (30 de Força vira 36 ou 24) |
+| 12% | ganha um implícito de vírus |
+| 8% | ganha um afixo além do máximo (Raro com 5) |
+
+**[PENDENTE]** se os 20% valem para um afixo sorteado ou para todos.
 
 Dobrar ou dividir por 2, da pedra, ficou de fora nos itens: um afixo de dano em dobro quebraria o jogo. No PoE 1 são 4 resultados de 25% (implícito, cor dos encaixes, item novo aleatório, nada).
 
