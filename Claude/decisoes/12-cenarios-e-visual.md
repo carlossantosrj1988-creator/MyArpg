@@ -83,7 +83,7 @@ O Carlos está explicando por partes (2027-01-01). **Nada no jogo até ele dizer
 - **[PENDENTE]** Arma de duas mãos com a de apoio (Ajuste de Armamento). Sugestão do Claude: a de apoio fica na cintura ou nas costas, porque só a primária ataca.
 - **[PENDENTE]** Como a imagem se comporta em relação ao cenário: ele vai explicar.
 - **[DECIDIDO]** Estilo **aprovado** pelo Carlos. Amostra mostrada ao Carlos (2027-01-01), fora do jogo: 15 moedas, 20 tiers de pedra e 6 livros, em pixel de 32 × 32 feito por código (`tools/arte-icones`). Ordem: moedas, pedras e livros no jogo; depois os 216 itens.
-- **Feito (0.45 e 0.46):** 15 moedas, 80 pedras (20 tiers × 4 tipos, com plaquinha do tipo), 30 livros e os **216 itens**, todos com desenho próprio, na mochila, no baú, no equipado e no cartão. Roupas: 30 temas × 4 peças (`src/ui/icons/armour.js`). **[PENDENTE]** a arma na mão do personagem.
+- **Feito (0.45 e 0.46):** 15 moedas, 80 pedras (20 tiers × 4 tipos, com plaquinha do tipo), 30 livros e os **216 itens**, todos com desenho próprio, na mochila, no baú, no equipado e no cartão. Roupas: 30 temas × 4 peças (`src/ui/icons/armour.js`). A arma na mão do personagem entrou na 0.47, só nas telas de itens; na luta é **[PENDENTE]**.
 - **[DECIDIDO]** No **chão** o drop continua como está (losango e nome), sem o desenho do item.
 - **[DECIDIDO]** **Tela de equipar:** sai o boneco genérico do meio e entra a **imagem do personagem**. Ali só muda **o que ele tem na mão**, para mostrar como ele fica usando aquele item. Ainda não fazer: o Carlos tem mais coisas para essa tela.
 - **[DECIDIDO]** **Como se equipa** (ainda não fazer):
@@ -92,5 +92,5 @@ O Carlos está explicando por partes (2027-01-01). **Nada no jogo até ele dizer
   3. Se o espaço já tem item, aparece **o que cada um dá**, lado a lado.
   4. Cor do atributo: **verde** se ganha, **vermelho** se perde, **sem mudar de cor** se fica igual.
   - **[DECIDIDO]** Mostra **tudo** que vai mudar: a conta é do personagem inteiro, e não só do item.
-  - **[DECIDIDO]** Como no PoE, **deixa equipar** mesmo que a troca tire o atributo que outro item pede. O outro item continua vestido, para de valer e fica **em vermelho**. (A regra de parar de valer já existe em `EquipmentSystem.isActive`; falta o vermelho.)
+  - **[DECIDIDO]** Como no PoE, **deixa equipar** mesmo que a troca tire o atributo que outro item pede. O outro item continua vestido, para de valer e fica **em vermelho**. (A regra de parar de valer já existe em `EquipmentSystem.isActive`; o vermelho entrou na 0.47.)
   - **[TESTE]** Com dois espaços possíveis (anel, faca), compara com o espaço tocado.

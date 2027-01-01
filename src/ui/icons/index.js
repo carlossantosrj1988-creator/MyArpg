@@ -23,6 +23,13 @@ function toUrl(key, make) {
 }
 const img = (key, make) => `<img class="px" src="${toUrl(key, make)}" alt="" draggable="false">`;
 
+const pixels = new Map();
+// Os pontos do corpo do desenho, sem contorno nem brilho: para a arma na mão
+export function getPixels(base) {
+  if (!pixels.has(base.id)) pixels.set(base.id, getPainter(base)().px);
+  return pixels.get(base.id);
+}
+
 // O desenho de uma base de item (config/items/bases.js)
 export const getPainter = ({ name, category, theme, family, item }) => (category === 'armour' ? () => armour(theme, family, item) : WEAPONS[name] ?? SHIELDS[name] ?? JEWELS[name]);
 export const itemPicture = (base) => img(`item:${base.id}`, getPainter(base));

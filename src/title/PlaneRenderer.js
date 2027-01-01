@@ -1,6 +1,6 @@
 import { buildPlanes, buildHero, buildScenery, buildStages, buildCamp, buildTraining, buildBackdrop, bake } from './planes.js';
 
-const MAX_COLORS = 16;
+const MAX_COLORS = 48; // o boneco e as armas que ele segura
 const HERO_CELL = { width: 48, height: 60 };
 
 // Passo final do pixel: contorno pela profundidade, poucas cores por plano, trama e recorte inclinado.
@@ -77,6 +77,30 @@ export class PlaneRenderer {
     }
     painter.dispose();
     return { sheet, poses, start, ...cell };
+  }
+
+  // O personagem sozinho e vivo, para a tela de equipar. hold() troca o que ele tem na mão
+  static async figure({ turn = Math.PI - 0.28, cell = { width: 84, height: 92 } } = {}) {
+    const three = await import('../vendor/three.js');
+    const hero = buildHero(three);
+    hero.body.rotation.y = turn;
+    hero.camera.position.set(0, 1.25, 6);
+    hero.camera.lookAt(0, 1.12, 0);
+    const painter = new PlaneRenderer(three, { planes: [], hero, heroCell: cell });
+    painter.resize(1, 1, 0);
+    painter.hold(null, null, false);
+    return painter;
+  }
+
+  // twin: as cores do irmão
+  hold(main, off, two, twin = false) {
+    const view = this.views.at(-1);
+    view.hold(main, off, two);
+    view.tint(twin);
+    const colors = new Map();
+    for (const { pixels } of [main, off].filter(Boolean)) for (const rgb of pixels.values()) colors.set(rgb.join(), rgb);
+    this.palettes[this.views.length - 1] = [...view.palette.map((color) => view.tintHex(color, twin)).map((hex) => [hex >> 16 & 255, hex >> 8 & 255, hex & 255]), ...colors.values()]
+      .slice(0, MAX_COLORS).map((rgb) => new this.three.Vector3(...rgb.map((value) => value / 255)));
   }
 
   static async scenery() {

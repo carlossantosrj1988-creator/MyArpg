@@ -1,4 +1,4 @@
-// Desenhos originais em SVG: um ícone por tipo de item e o personagem da tela Itens. As moedas, pedras e suportes estão em src/ui/icons.
+// Desenhos originais em SVG: um ícone por tipo de item, para o espaço vazio. As moedas, pedras e suportes estão em src/ui/icons.
 const svg = (body) => `<svg viewBox="0 0 48 48" aria-hidden="true">${body}</svg>`;
 
 const ICONS = {
@@ -21,37 +21,3 @@ const ICONS = {
 
 const itemIcon = (item) => svg(ICONS[item] ?? '');
 export const slotIcon = (slot) => itemIcon({ hand1: 'knife', hand2: 'shield', ring1: 'ring', ring2: 'ring' }[slot] ?? slot);
-
-// Cada parte acende na cor do item vestido (data-part = espaço).
-const WEAPON_SHAPES = {
-  sword: '<path d="M37 132l6-4L22 22l-7-9-1 11z"/><path d="M28 134l20-5"/>',
-  knife: '<path d="M37 130l6-2-7-40-7 8z"/>',
-  pistol: '<path d="M44 140l-6-14H14v-9h32l3 20z"/>',
-  rifle: '<path d="M50 140l-9-8L6 92l5-5 12 10 6-3 26 32z"/>',
-  wand: '<path d="M38 132l4-2-14-46-4 1z"/><circle cx="25" cy="79" r="6"/>',
-  staff: '<path d="M40 214l4 0-10-178-4 0z"/><circle cx="31" cy="27" r="10"/>',
-  sceptre: '<path d="M37 134l5-2-9-44-5 1z"/><path d="M20 86l4-15 6 6 7-9 3 17z"/>',
-  shield: '<path d="M22 104l24-8 0 34c-2 14-10 22-22 28-8-10-10-34-2-54z"/>'
-};
-const mirror = (shape) => `<g transform="translate(200 0) scale(-1 1)">${shape}</g>`;
-
-export function heroArt(hand1, hand2) {
-  return `<svg class="hero" viewBox="0 0 200 250" aria-hidden="true">
-    <ellipse class="disc" cx="100" cy="228" rx="92" ry="18"/><ellipse class="disc in" cx="100" cy="228" rx="66" ry="12"/>
-    <g class="body">
-      <path class="cape" d="M72 62c-22 40-28 96-24 146l22-14 10 16 20-14 20 14 10-16 22 14c4-50-2-106-24-146z"/>
-      <path data-part="legs" d="M76 134h48l8 84h-22l-10-62-10 62H68z"/>
-      <path data-part="chest" d="M66 62l22-10h24l22 10-6 40 2 30H70l2-30z"/>
-      <path class="line" d="M100 56v72M76 84c14 8 34 8 48 0"/>
-      <path data-part="belt" d="M70 128h60v11H70z"/>
-      <path class="arm" d="M66 62c-14 4-20 18-22 36l-4 22 12 3 8-26 10-16zM134 62c14 4 20 18 22 36l4 22-12 3-8-26-10-16z"/>
-      <path data-part="gloves" d="M42 114l13 3-3 22-13-2zM158 114l-13 3 3 22 13-2z"/>
-      <path data-part="amulet" d="M100 58l6 7-6 9-6-9z"/>
-      <path data-part="head" d="M78 48c-4-26 6-42 22-44 16 2 26 18 22 44l-10 8H88z"/>
-      <path class="face" d="M86 30c8-5 20-5 28 0v10c-4 8-24 8-28 0z"/><path class="eyes" d="M90 34l7 2M110 34l-7 2"/>
-      <circle data-part="ring1" cx="45" cy="132" r="3.500"/><circle data-part="ring2" cx="155" cy="132" r="3.500"/>
-      <g data-part="hand1">${WEAPON_SHAPES[hand1] ?? ''}</g>
-      <g data-part="hand2">${WEAPON_SHAPES[hand2] ? mirror(WEAPON_SHAPES[hand2]) : ''}</g>
-    </g>
-  </svg>`;
-}

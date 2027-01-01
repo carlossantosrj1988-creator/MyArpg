@@ -1,5 +1,7 @@
 // Os planos da abertura, montados peça por peça em 3D. Nenhum modelo pronto.
 // Cada um devolve { scene, camera, palette, update(t) }. Unidades: 1 ≈ 1 metro.
+import { getHold, buildProp } from './heroGrip.js';
+
 let T; // módulo three, carregado só na abertura
 
 const seeded = (seed) => () => {
@@ -437,8 +439,39 @@ function wanderer() {
     put(arms[0], box(0.08, 1.15, 0.12), glow(0xe8f0ff), -0.06, -1.35, -0.05, 0.12),
     put(arms[0], box(0.12, 0.09, 0.46), 0xd79a2b, -0.06, -0.8, 0)
   ];
-  put(arms[1], box(0.12, 0.34, 0.14), 0x20243a, 0.06, -0.92, 0);
-  put(arms[1], box(0.1, 0.1, 0.12), glow(0x21e6ff), 0.06, -1.1, 0);
+  const gun = [
+    put(arms[1], box(0.12, 0.34, 0.14), 0x20243a, 0.06, -0.92, 0),
+    put(arms[1], box(0.1, 0.1, 0.12), glow(0x21e6ff), 0.06, -1.1, 0)
+  ];
+  // O irmão é o mesmo corpo em outra cor; a arma dele não muda
+  const toBlue = (color) => {
+    const { h, s, l } = color.getHSL({});
+    return (h > 0.9 || h < 0.03) && s > 0.35 ? color.setHSL(h > 0.5 ? h - 0.37 : h + 0.63, s, l * 1.15) : color;
+  };
+  let own = null;
+  function tint(twin) {
+    if (!own) { own = new Map(); body.traverse(({ material }) => { if (material?.color && !material.vertexColors) own.set(material, material.color.clone()); }); }
+    for (const [material, color] of own) { material.color.copy(color); if (twin) toBlue(material.color); }
+  }
+  const tintHex = (hex, twin) => twin ? toBlue(new T.Color(hex)).getHex() : hex;
+  // Armas de verdade, no lugar das de sempre. held: o que está em cada mão e como
+  let held = null;
+  const axis = new T.Vector3(0, -1, 0);
+  const reach = (i, [x, y, z]) => arms[i].quaternion.setFromUnitVectors(axis, new T.Vector3(x, y, z).sub(arms[i].position).normalize());
+  function hold(main, off, two) {
+    for (const one of held ?? []) if (one) { body.remove(one.prop); one.prop.geometry.dispose(); one.prop.material.dispose(); }
+    for (const part of [...sword, ...gun]) part.parent?.remove(part);
+    held = getHold(main?.base, off?.base, two).map((one, i) => {
+      if (!one) return null;
+      const prop = buildProp(T, [main, off][i].pixels, one.shape);
+      const to = new T.Vector3(...one.to).normalize();
+      const up = new T.Vector3(...(one.up ?? [-to.y, to.x, 0]));
+      up.sub(to.clone().multiplyScalar(up.dot(to))).normalize();
+      prop.quaternion.setFromRotationMatrix(new body.matrix.constructor().makeBasis(to, up, to.clone().cross(up)));
+      body.add(prop);
+      return { ...one, to, prop };
+    });
+  }
   const hood = new T.Group();
   hood.position.set(0, 1.62, 0);
   put(hood, ball(0.31, 1), 0xb01830, 0, 0.12, 0).scale.set(1, 1.1, 1);
@@ -452,7 +485,7 @@ function wanderer() {
   put(body, cape, new T.MeshLambertMaterial({ color: 0xd42a40, side: T.DoubleSide, flatShading: true }), 0, 0.92, 0.27);
   scene.add(body);
   return {
-    scene, camera, hero: true, body, legs,
+    scene, camera, hero: true, body, legs, hold, tint, tintHex,
     palette: [0x140a1c, 0x20243a, 0x2a2a4a, 0x3a3f66, 0x6a7498, 0x9aa8c8, 0xe8f0ff, 0x5a3a2a, 0x9a6a3a, 0xd79a2b, 0x6a1024, 0xa01830, 0xd42a40, 0xff6a60, 0x21e6ff],
     // pose: 'stand' | 'air' | 'walk' | 'strike' | 'throw' | 'cast' (nas três últimas, t vai de 0 a 1)
     update(t, pose = 'stand') {
@@ -493,6 +526,16 @@ function wanderer() {
         arms.forEach((arm, i) => { arm.rotation.x = i ? 0.75 : 0.35; });
         body.position.y = -0.42 + Math.sin(t * 1.6) * 0.012;
         hood.rotation.set(-0.12, 0, 0);
+      }
+      if (held && pose === 'stand') { // as mãos vão até a arma
+        const bob = Math.sin(t * 2) * 0.012;
+        held.forEach((one, i) => {
+          if (!one) return;
+          one.prop.position.set(one.at[0], one.at[1] + bob, one.at[2]);
+          if (!one.free) reach(i, (one.reach ?? one.at).map((value, n) => value + (n === 1 ? bob : 0)));
+          if (one.other) reach(1 - i, one.at.map((value, n) => value + one.to.getComponent(n) * one.other + (n === 1 ? bob : 0)));
+        });
+        return;
       }
       if (pose !== 'walk') return;
       const step = Math.sin(t * WALK_SPEED);
