@@ -147,7 +147,7 @@ Números de nível 1.
 | 15 | Elemental Penetration | nenhuma | Ignora 14% da resistência aos três elementos. | **Passiva**, com **10%** (nerf do Carlos; era 14%). Descrição: *Seus golpes ignoram 10% das resistências a fogo, gelo e raio dos inimigos* |
 | 16 | Elemental Proliferation | Gelo, Fogo, Raio, Área | 20% de chance de queimar, congelar e eletrificar, e o efeito se espalha para os inimigos perto. | **Futuro** (Carlos): rever quando queimar, congelar e eletrificar existirem. Palpite do Claude era suporte |
 | 17 | Energy Leech | nenhuma | Rouba 1,5% do dano como Escudo. 15% mais dano com o Escudo cheio. | **Descartada** |
-| 18 | Enlighten | Excepcional | Diminui o custo de Mana da habilidade. No nível 1 ainda não faz nada. | |
+| 18 | Enlighten | Excepcional | Diminui o custo de Mana da habilidade. No nível 1 ainda não faz nada. | **Descartada** |
 | 19 | Faster Casting | Magia | 20% de velocidade de conjuração. | |
 | 20 | Feeding Frenzy | Invocação, Duração | As criaturas ficam agressivas, e quando acertam dão um bônus de dano e velocidade a todas. | |
 | 21 | Fresh Meat | Crítico, Invocação | Criatura recém-invocada tem muito mais crítico por uns segundos. | |
