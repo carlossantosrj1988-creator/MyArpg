@@ -166,7 +166,7 @@ Números de nível 1.
 | 34 | Increased Area of Effect | Área | Área 30% maior. | **Passiva**, sem mudar número, na **mesma ramificação** da Concentrated Effect (Carlos). Descrição: *Área 30% maior* |
 | 35 | Increased Critical Damage | Crítico | O crítico dá 100% a mais de bônus. | **Passiva**. Uma das duas pontas da **ramificação de crítico** (Carlos). Descrição: *+1 de bônus de crítico* (x2 vira x3) |
 | 36 | Increased Critical Strikes | Crítico | 2% de chance base de crítico e 60% de chance de crítico. | **Passiva**. A outra ponta da **ramificação de crítico** (Carlos). Descrição: *100% de chance de crítico* somada, que dobra a base da arma: 2,5% vira 5%. Não é crítico garantido. Sem os 2% na base |
-| 37 | Innervate | Raio, Duração | 20% de chance de eletrificar. Matar um eletrificado soma raio aos golpes por 8 s. | |
+| 37 | Innervate | Raio, Duração | 20% de chance de eletrificar. Matar um eletrificado soma raio aos golpes por 8 s. | **Futuro** (Carlos): rever quando eletrificar existir |
 | 38 | Intensify | Área, Magia | Conjurar parado acumula: cada pilha dá 12% mais dano e reduz a área. Andar perde as pilhas. | |
 | 39 | Invert the Rules | Excepcional | 35% de chance de a resistência elemental do inimigo contar ao contrário. | |
 | 40 | Item Rarity | nenhuma | 40% de raridade nos itens de quem ela mata. | |
