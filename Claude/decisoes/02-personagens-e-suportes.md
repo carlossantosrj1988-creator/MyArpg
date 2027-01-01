@@ -225,6 +225,10 @@ Conversada em 31/12/2026. Base: Divine Shield do **PoE 1**. Nome provisório do 
 - **[PENDENTE]** No PoE 2 ela também **dobra o custo de Mana** das habilidades. As nossas ainda não gastam Mana: perguntar ao Carlos quando gastarem.
 - Nome escolhido pelo Claude **[TESTE]**.
 
+## O que é uma Keystone
+
+- **[DECIDIDO]** A ideia da Keystone é **mudar a gameplay em si**, e não incentivar a juntar várias. Não criar bônus por quantidade de Keystones.
+
 ## Keystones guardadas
 
 O Carlos separou para fazer depois. Falta o lugar e o número de cada uma.
