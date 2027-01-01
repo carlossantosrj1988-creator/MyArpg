@@ -75,7 +75,7 @@ O Carlos está explicando por partes (2027-01-01). **Nada no jogo até ele dizer
 - **[DECIDIDO]** **O acerto sai da animação, e quem manda na colisão é a habilidade.** Exemplo dele: no Ataque Duplo, a **arma tem que encostar no colisor do monstro** para contar o acerto; só aí saem o dano e o efeito. Por isso existem as regras de Strike. Projétil: a bala encosta; área: a área encosta.
   - **[DECIDIDO]** Se o monstro sair antes do contato, **o golpe erra**, como na maioria dos jogos e no PoE 2.
   - Hoje o golpe corpo a corpo acerta na hora em que começa, pela distância (62 px). Os monstros já batem pelo contato (`attackHitbox`).
-  - **[TESTE]** leitura do Claude: Strike continua num alvo só, mesmo que a arma passe por dois; a animação acelera com a velocidade de ataque; alcance do golpe estica o colisor da arma.
+  - **[DECIDIDO]** Strike acerta **só o alvo**, mesmo que a arma passe por dois: é para isso que existem Respingo, Ancestrais e o que mais acerta monstros próximos. A **velocidade de ataque** acelera a animação inteira, e o contato chega antes. O **alcance do golpe** faz a arma alcançar mais longe. Quem saiu do alcance do Strike antes do contato não leva.
 - **[DECIDIDO]** O **escudo** aparece na mão.
 - **[PENDENTE]** Arma de duas mãos com a de apoio (Ajuste de Armamento). Sugestão do Claude: a de apoio fica na cintura ou nas costas, porque só a primária ataca.
 - **[PENDENTE]** Como a imagem se comporta em relação ao cenário: ele vai explicar.
