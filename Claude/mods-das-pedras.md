@@ -10,7 +10,7 @@ O Carlos pediu (2027-01-01): pegar **todos os mods de Waystone do PoE 2** e deci
 - **[TESTE]** O tier do mod segue a regra de nível dos itens (1, 11, 31, 51, 71), com o nível de queda da pedra: T5 em qualquer pedra, T4 da T3 em diante, T3 da T8, T2 da T13 e T1 da T18.
 - **[DECIDIDO]** A raridade também vem dos itens vestidos; a **quantidade só vem da pedra**.
 - **[DECIDIDO]** A regra da quantidade continua a mesma: arredonda para baixo, sem virar chance (o Carlos recusou a mudança).
-- **[DECIDIDO]** A separação entre prefixo e sufixo é **igual à do PoE**; não precisa rediscutir em cada mod. Cada um é visto só para saber se entra, fica fora ou entra desligado. Exceção: Crítico e Velocidade são sufixo, como o Carlos falou (no PoE 2 são prefixo); rever se ele pedir.
+- **[DECIDIDO]** A separação entre prefixo e sufixo é **igual à do PoE**; não precisa rediscutir em cada mod. Cada um é visto só para saber se entra, fica fora ou entra desligado. Exceções ditas pelo Carlos: Crítico e Velocidade são sufixo, e Evasivos é prefixo (no PoE 2 é o contrário); rever se ele pedir.
 - `*`: aparece na lista completa, mas não nas listas separadas por tier que consultei; pode ter saído do jogo ou ser raro.
 - Fonte: vhpg.com/poe-2-waystone-mods, dados de 20/12/2026, conferida com rankedboost.com. O poe2db e a wiki não abriram.
 
@@ -35,7 +35,7 @@ O Carlos pediu (2027-01-01): pegar **todos os mods de Waystone do PoE 2** e deci
 | [x] | 17 | **Área** | Habilidades em área maiores | 50% | só mais pedras | sufixo * |
 | [x] | 18 | **Resistência elemental** | Mais resistência a fogo, gelo e raio | +20 a 40% | raridade (14%) | sufixo |
 | [x] | 19 | **Blindados** | Monstros com armadura | sim ou não | mais mágicos e raros (18%) | sufixo |
-| [ ] | 20 | **Evasivos** | Monstros com evasão | sim ou não | tamanho de grupo (6%) | sufixo |
+| [x] | 20 | **Evasivos** | Monstros com evasão | sim ou não | tamanho de grupo (6%) | sufixo |
 | [ ] | 21 | **Escudo de Energia** | Ganham escudo igual a parte da Vida | 12 a 25% | raridade (13%) | sufixo |
 | [ ] | 22 | **Firmeza** | Mais difíceis de atordoar e de pegar efeitos | 30 a 79% | monstros mais eficazes (13%) | sufixo |
 | [ ] | 23 | **Efeitos elementais** | Aplicam mais queimar, gelar e eletrizar | 60 a 130% | raridade (11%) | sufixo |
@@ -75,3 +75,4 @@ Onze são da mecânica Abismo, que não temos. Dos outros, ideias que servem sem
 17. **Área maior** (sufixo, quantidade): entra. T5 10 a 17%, T4 18 a 25%, T3 26 a 33%, T2 34 a 41%, T1 42 a 50%.
 18. **Resistência elemental dos monstros** (sufixo, quantidade): entra como no PoE, um mod só para fogo, gelo e raio. T5 +20 a 23%, T4 +24 a 27%, T3 +28 a 31%, T2 +32 a 35%, T1 +36 a 40%.
 19. **Blindados** (sufixo, quantidade): entra modificado. Em vez de armadura, os monstros ganham **resistência física**: T5 +20 a 23%, T4 +24 a 27%, T3 +28 a 31%, T2 +32 a 35%, T1 +36 a 40%.
+20. **Evasivos** (**prefixo**, raridade, como o Carlos falou; no PoE 2 é sufixo): entra. Chance de o golpe do jogador errar: T5 4 a 7%, T4 8 a 10%, T3 11 a 13%, T2 14 a 16%, T1 17 a 20%.
