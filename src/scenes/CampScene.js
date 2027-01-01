@@ -5,6 +5,7 @@ import { InventorySystem } from '../systems/InventorySystem.js';
 import { EquipmentSystem } from '../systems/EquipmentSystem.js';
 import { CurrencySystem } from '../systems/CurrencySystem.js';
 import { MobilitySystem } from '../systems/MobilitySystem.js';
+import { SupportSystem } from '../systems/SupportSystem.js';
 import { AttackSystem } from '../systems/AttackSystem.js';
 import { StashSystem } from '../systems/StashSystem.js';
 import { captureHero, restoreHero, restoreResources, giveStarter } from '../systems/heroState.js';
@@ -28,10 +29,12 @@ export class CampScene extends Phaser.Scene {
     const player = { stats: new PlayerStats() };
     const inventory = new InventorySystem(this);
     const equipment = new EquipmentSystem({ inventory, stats: player.stats });
+    const currency = new CurrencySystem(this);
+    const supports = new SupportSystem({ currency });
     this.hero = {
       player, inventory, equipment,
-      experience: new ExperienceSystem({ level: 1 }), currency: new CurrencySystem(this),
-      mobility: new MobilitySystem(player), attacks: new AttackSystem({ stats: player.stats, equipment })
+      experience: new ExperienceSystem({ level: 1 }), currency, supports,
+      mobility: new MobilitySystem(player), attacks: new AttackSystem({ stats: player.stats, equipment, supports })
     };
     this.hero.experience.setEnabled(EXPERIENCE_CONFIG.enabled);
 

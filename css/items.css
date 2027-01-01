@@ -115,7 +115,7 @@
 .it-actions.test small { color: #ffd23f; font-weight: 700; }
 
 .it-tabs { display: flex; gap: 4px; }
-.items-panel .it-tabs button { flex: 1; min-height: 40px; padding: 0 4px; font-size: 13px; color: #aeb8e2; background: #10163a; border: 0; border-bottom: 2px solid #21e6ff; clip-path: polygon(0 0, calc(100% - 10px) 0, 100% 100%, 0 100%); }
+.items-panel .it-tabs button { flex: 1 1 auto; min-width: 0; min-height: 40px; padding: 0 9px 0 4px; font-size: 11px; letter-spacing: 0; white-space: nowrap; color: #aeb8e2; background: #10163a; border: 0; border-bottom: 2px solid #21e6ff; clip-path: polygon(0 0, calc(100% - 10px) 0, 100% 100%, 0 100%); }
 .items-panel .it-tabs button.on { color: #070818; background: #21e6ff; }
 .it-bag .it-scroll.coins { display: flex; flex-direction: column; }
 .it-none { padding: 12px 6px; color: #aeb8e2; }
@@ -130,6 +130,20 @@
 .it-card.coin { --tone: #ffb14a; text-align: center; }
 .it-card.coin.stone { --tone: #3fe0c0; }
 .it-big svg { width: 84px; margin: 0 auto 6px; color: var(--tone); }
+.it-coin.support, .it-card.coin.support { --tone: #c9d2f2; }
+.it-coin.uncommon, .it-card.coin.uncommon { --tone: #5c9bff; }
+.it-coin.rare, .it-card.coin.rare { --tone: #ffd23f; }
+.it-coin.epic, .it-card.coin.epic { --tone: #d06bff; }
+.it-coin.legendary, .it-card.coin.legendary { --tone: #ff8a3c; }
+.it-coin.support.none { --tone: #5b6799; border-style: dashed; padding-left: 12px; }
+.it-coin small { display: block; font-size: 11px; color: #aeb8e2; }
+.it-coin.support.none { min-height: 36px; }
+.it-coin.support.none small { display: inline; margin-left: 8px; }
+.it-card.coin.support .it-big svg { width: 38px; margin-bottom: 0; }
+.it-card.coin.support .what { padding: 4px 0; font-size: 15px; line-height: 1.25; }
+.it-card.coin.support .unknown { padding: 4px 0; font-size: 13px; border: 0; }
+.it-tabs b { display: block; }
+.it-label { margin: 6px 2px 0; font-size: 12px; color: #21e6ff; }
 .it-card .what { padding: 6px 0 10px; font-size: 17px; }
 
 /* Bancada das moedas */

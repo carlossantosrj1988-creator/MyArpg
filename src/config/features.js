@@ -7,7 +7,7 @@ export const SYSTEM_FEATURES = Object.freeze({
   CurrencySystem: true,
   CraftingSystem: false,
   PhaseStoneSystem: false,
-  SupportSystem: false,
+  SupportSystem: true,
   InventorySystem: true,
   StashSystem: true,
   ExperienceSystem: true,

@@ -3,14 +3,14 @@ import { pixelText } from '../ui/pixelText.js';
 import { describeDrop } from './CurrencySystem.js';
 
 const LIMIT = 60;       // itens no chão ao mesmo tempo
-const PULL = 110;       // px: moeda e pedra vêm sozinhas
+const PULL = 110;       // px: moeda, suporte e pedra vêm sozinhas
 const PULL_SPEED = 520; // px por segundo
 const REACH = 90;       // px: distância para pegar equipamento
-const COLORS = { normal: 0xc9d2f2, magic: 0x5c9bff, rare: 0xffd23f, currency: 0xffb14a, stone: 0x3fe0c0 };
-const RANK = { normal: 0, currency: 1, magic: 1, stone: 2, rare: 3 };
+const COLORS = { normal: 0xc9d2f2, magic: 0x5c9bff, rare: 0xffd23f, currency: 0xffb14a, stone: 0x3fe0c0, support: 0xff7ad9 };
+const RANK = { normal: 0, currency: 1, magic: 1, stone: 2, support: 2, rare: 3 };
 const css = (color) => `#${color.toString(16).padStart(6, '0')}`;
 
-// O que está no chão. Equipamento espera o jogador pegar; moeda e pedra são puxadas.
+// O que está no chão. Equipamento espera o jogador pegar; moeda, suporte e pedra são puxados.
 export class GroundItemSystem {
   // onCollect(drop): devolve false se não couber
   constructor(scene, player, walls, onCollect) {

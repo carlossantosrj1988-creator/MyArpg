@@ -3,6 +3,7 @@ import { generateItem, getItemBase } from '../items/generateItem.js';
 import { canCraft, craft, isCraftingCurrency } from '../items/crafting.js';
 import { CURRENCY_TYPES } from '../config/currency.js';
 import { getItemName, getLocalStats, describeMod, formatNumber, RARITY_NAMES } from '../items/itemStats.js';
+import { SUPPORT_GEMS, SUPPORT_RARITIES, SUPPORT_TAGS, getSupport } from '../config/supports.js';
 import { describeDrop } from '../systems/CurrencySystem.js';
 import { itemIcon, slotIcon, heroArt, currencyIcon } from './itemArt.js';
 
@@ -60,7 +61,7 @@ export class ItemsPanel {
     this.root.hidden = true;
     this.root.innerHTML = `
       <header><h2>ITENS</h2><p></p><button type="button" class="st-close" data-do="close" aria-label="Fechar">✕</button></header>
-      <section class="it-side it-bag"><div class="it-tabs"><button type="button" data-do="tab" data-slot="items">MOCHILA <b></b></button><button type="button" data-do="tab" data-slot="currency">MOEDAS</button></div><div class="it-scroll"></div></section>
+      <section class="it-side it-bag"><div class="it-tabs"><button type="button" data-do="tab" data-slot="items">MOCHILA <b></b></button><button type="button" data-do="tab" data-slot="currency">MOEDAS</button><button type="button" data-do="tab" data-slot="supports">SUPORTES</button></div><div class="it-scroll"></div></section>
       <section class="it-stage"></section>
       <section class="it-side it-gear"><h3></h3><div class="it-scroll"></div></section>`;
     const find = (selector) => this.root.querySelector(selector);
@@ -100,6 +101,9 @@ export class ItemsPanel {
     if (action === 'back') this.select(null);
     if (action === 'tab') { this.tab = slot; this.select(null); this.bag.scrollTop = 0; }
     if (action === 'currency') this.select(this.shown[index]);
+    if (action === 'socket') this.select({ kind: 'support', id: this.game.supports.slots[index], slot: Number(index) });
+    if (action === 'put') { const done = this.game.supports.equip(item.id, Number(index)); this.report(done); if (done.ok) { this.select({ kind: 'support', id: item.id, slot: Number(index) }); this.bag.scrollTop = 0; } }
+    if (action === 'pull') { this.game.supports.unequip(item.slot); this.select(null); }
     if (action === 'identify') item.identified = true;
     if (action === 'equip') this.report(this.equipment.equip(item, slot));
     if (action === 'unequip') this.report(this.equipment.unequip(this.equipment.getSlotOf(item)));
@@ -145,6 +149,7 @@ export class ItemsPanel {
 
   give(amount) {
     for (const { id } of CURRENCY_TYPES) this.game.currency.add({ kind: 'currency', id }, amount);
+    for (const { id } of SUPPORT_GEMS) if (!this.game.currency.get({ kind: 'support', id })) this.game.currency.add({ kind: 'support', id });
     for (let i = 0; i < amount; i++) {
       const item = generateItem({ monsterLevel: this.getTestLevel(), monsterCategory: 'rare' });
       if (!this.inventory.add(item)) { this.message = 'Mochila cheia.'; break; }
@@ -177,7 +182,46 @@ export class ItemsPanel {
     }).join('');
   }
 
+  // Em cima, os 2 espaços da habilidade; embaixo, os soltos
+  buildSupports() {
+    const { supports, currency, attacks } = this.game;
+    this.shown = currency.listSupports();
+    const now = attacks.getAttacks();
+    const { selected } = this;
+    const on = (entry) => selected?.kind === 'support' && selected.id === entry.id && selected.slot === entry.slot ? 'on' : '';
+    const row = (entry, action, index, note, amount = '') => {
+      const gem = getSupport(entry.id);
+      return `<button type="button" class="it-coin support ${gem.rarity} ${on(entry)}" data-do="${action}" data-index="${index}">` +
+        `${currencyIcon(entry)}<span>${gem.name}${note ? `<small>${note}</small>` : ''}</span>${amount ? `<b>${amount}</b>` : ''}</button>`;
+    };
+    const sockets = supports.slots.map((id, slot) => id
+      ? row({ kind: 'support', id, slot }, 'socket', slot, supports.getMissing(id, now) ? 'NÃO ESTÁ VALENDO' : 'VALENDO')
+      : `<div class="it-coin support none"><span>Espaço ${slot + 1}<small>VAZIO</small></span></div>`).join('');
+    const loose = this.shown.map((entry, index) => row(entry, 'currency', index, getSupport(entry.id).ready ? '' : 'AINDA SEM EFEITO', entry.amount)).join('');
+    return `<h4 class="it-label">ATAQUE BÁSICO</h4>${sockets}<h4 class="it-label">GUARDADOS</h4>${loose || '<p class="it-none">Nenhum ainda. Eles caem dos monstros.</p>'}`;
+  }
+
+  buildSupportCard(entry) {
+    const gem = getSupport(entry.id);
+    const { supports, currency, attacks } = this.game;
+    const missing = supports.getMissing(gem.id, attacks.getAttacks());
+    const inside = entry.slot !== undefined;
+    const actions = !this.stash ? '<small>Só dá para trocar na base</small>'
+      : inside ? '<button type="button" data-do="pull">TIRAR</button>'
+        : supports.slots.map((id, slot) => `<button type="button" class="main" data-do="put" data-index="${slot}">${id ? 'TROCAR' : 'ESPAÇO'} ${slot + 1}</button>`).join('');
+    return `<article class="it-card coin support ${gem.rarity}">
+        <button type="button" class="it-back" data-do="back" aria-label="Voltar ao personagem">‹</button>
+        <div class="it-big">${currencyIcon(entry)}</div><h4>${gem.name}</h4>
+        <p class="type">Suporte · ${SUPPORT_RARITIES[gem.rarity].name} · ${inside ? `espaço ${entry.slot + 1}` : `você tem ${currency.get(entry)}`}</p>
+        <p class="what">${gem.text}.</p>
+        ${missing ? `<p class="unknown">${missing}</p>` : ''}
+        <p class="type">${gem.tags.length ? gem.tags.map((tag) => SUPPORT_TAGS[tag]).join(' · ') : 'Qualquer habilidade'}</p>
+        <p class="type">No PoE: ${gem.poe}</p></article>
+      <div class="it-actions">${actions}</div>`;
+  }
+
   buildCoinCard(entry) {
+    if (entry.kind === 'support') return this.buildSupportCard(entry);
     const { name, description } = describeDrop(entry);
     return `<article class="it-card coin ${entry.kind}">
       <button type="button" class="it-back" data-do="back" aria-label="Voltar ao personagem">‹</button>
@@ -284,8 +328,8 @@ export class ItemsPanel {
     this.count.textContent = `${items.length}/${capacity}`;
     this.note.textContent = this.message;
     for (const tab of this.tabs) tab.classList.toggle('on', tab.dataset.slot === this.tab);
-    this.bag.classList.toggle('coins', this.tab === 'currency');
-    this.bag.innerHTML = this.tab === 'currency' ? this.buildCurrency() : this.buildBag();
+    this.bag.classList.toggle('coins', this.tab !== 'items');
+    this.bag.innerHTML = this.tab === 'currency' ? this.buildCurrency() : this.tab === 'supports' ? this.buildSupports() : this.buildBag();
     this.title.textContent = TITLES[this.mode];
     this.sideTitle.textContent = this.mode === 'chest' ? `BAÚ  ${this.stash.items.length}` : 'EQUIPADO';
     this.gear.innerHTML = this.mode === 'chest' ? this.buildStash() : this.buildGear();

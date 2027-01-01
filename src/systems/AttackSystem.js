@@ -1,6 +1,7 @@
 import {
   WEAPON_DELIVERY, UNARMED, DELIVERY, TEST_SPELL, getSpellDamage, MORE_PER_SKILL_LEVEL, BASE_CRITICAL_MULTIPLIER, LOW_LIFE
 } from '../config/attack.js';
+import { SUPPORT_RULES } from '../config/supports.js';
 import { getItemBase } from '../items/generateItem.js';
 import { getLocalStats } from '../items/itemStats.js';
 
@@ -13,7 +14,10 @@ const percent = (value) => 1 + value / 100;
 // Conta do ataque: (base + flat) × increased × more, depois crítico, depois dano dobrado.
 // Com duas armas, os golpes alternam entre as mãos.
 export class AttackSystem {
-  constructor({ stats, equipment }) {
+  // supports: SupportSystem. Sem ele, o ataque sai puro
+  constructor({ stats, equipment, supports = null }) {
+    this.supports = supports;
+    this.getTrauma = () => 0; // pilhas de Trauma, contadas em SupportEffects
     this.stats = stats;
     this.equipment = equipment;
     this.turn = 0;
@@ -31,7 +35,7 @@ export class AttackSystem {
   // Um ataque por arma; sem arma, os punhos.
   getAttacks() {
     const weapons = this.getWeapons();
-    return weapons.length ? weapons.map((item) => this.build(item)) : [this.build(null)];
+    return weapons.length ? weapons.map((item, hand) => ({ ...this.build(item), hand })) : [{ ...this.build(null), hand: 0 }];
   }
 
   current() {
@@ -82,6 +86,12 @@ export class AttackSystem {
     const own = spell ? { physical: [0, 0], fire: getSpellDamage(this.stats.level) }
       : local?.damage ?? { physical: UNARMED.damage };
 
+    const tags = spell ? ['spell', 'projectile'] : ['attack', mode, ...(base?.item === 'sword' ? ['sword'] : mode === 'projectile' ? ['gun'] : [])];
+    const gems = this.supports?.getActive(tags) ?? new Set();
+    const trauma = gems.has('trauma') ? this.getTrauma() : 0;
+    const added = (type, i) => sum(`${spell ? 'spell' : 'attack'}${cap(type)}Damage${i ? 'Max' : 'Min'}`) +
+      (type === 'physical' ? trauma * SUPPORT_RULES.trauma.damage[i] : 0);
+
     const shared = sum('globalDamage') + (spell ? sum('spellDamage') : 0) +
       (mode === 'melee' ? sum('meleeDamage') : sum('projectileDamage'));
     const levels = spell ? sum('spellSkillLevel') : sum(mode === 'melee' ? 'meleeSkillLevel' : 'projectileSkillLevel');
@@ -96,14 +106,14 @@ export class AttackSystem {
       // O nível de um tipo de magia vale para a magia daquele tipo; a de teste é de fogo.
       const level = levels + (spell ? sum('fireSpellLevel') : 0);
       const more = this.getMore(type, mode, spell) * fullLife;
-      const range = ['Min', 'Max'].map((end, i) =>
-        ((own[type]?.[i] ?? 0) + sum(`${spell ? 'spell' : 'attack'}${cap(type)}Damage${end}`) + (type === 'physical' ? blood : 0)) *
+      const range = [0, 1].map((i) =>
+        ((own[type]?.[i] ?? 0) + added(type, i) + (type === 'physical' ? blood : 0)) *
         percent(increased) * percent(level * MORE_PER_SKILL_LEVEL) * more * (spell ? 1 : this.stats.product(i ? 'moreAttackMaximum' : 'moreAttackMinimum')));
       if (range[0] > range[1]) range[0] = range[1];
       if (range[1] > 0) damage[type] = range;
-      for (const [i, end] of ['Min', 'Max'].entries()) {
+      for (const i of [0, 1]) {
         steps.base += (own[type]?.[i] ?? 0) / 2;
-        steps.flat += sum(`${spell ? 'spell' : 'attack'}${cap(type)}Damage${end}`) / 2;
+        steps.flat += added(type, i) / 2;
       }
     }
 
@@ -114,7 +124,7 @@ export class AttackSystem {
     const rate = spell ? TEST_SPELL.castsPerSecond * percent(sum('castSpeed')) * this.stats.product('moreCastSpeed')
       : (local?.attacksPerSecond ?? UNARMED.attacksPerSecond) * percent(sum('attackSpeed')) * this.stats.product('moreAttackSpeed', mode === 'melee' && 'moreMeleeSpeed');
     const attack = {
-      item, spell, mode, damage, rate, interval: 1000 / rate,
+      item, spell, mode, tags, gems, damage, rate, interval: 1000 / rate,
       criticalChance: Math.min(100, criticalBase * percent(criticalIncrease) * this.stats.product('moreCriticalChance')),
       criticalMultiplier: sum('criticalBonus') + (spell ? BASE_CRITICAL_MULTIPLIER + sum('spellCriticalBonus')
         : local?.criticalMultiplier ?? BASE_CRITICAL_MULTIPLIER),
@@ -127,18 +137,55 @@ export class AttackSystem {
       moreAgainstLowLife: mode === 'melee' ? sum('moreAgainstLowLife') : 0,
       ...DELIVERY[mode]
     };
+    attack.areaScale = Math.sqrt(this.stats.product('moreAreaSize', mode === 'melee' && 'moreMeleeAreaSize'));
     // Hoje só o golpe corpo a corpo é em área: um arco, e a área cresce com o quadrado do alcance
-    if (mode === 'melee') attack.range *= Math.sqrt(this.stats.product('moreAreaSize', 'moreMeleeAreaSize'));
+    if (mode === 'melee') attack.range *= attack.areaScale;
     if (attack.speed) attack.speed *= percent(sum('projectileSpeed'));
-    const hit = Object.values(damage).reduce((total, [min, max]) => total + (min + max) / 2, 0);
+    const getHit = () => Object.values(damage).reduce((total, [min, max]) => total + (min + max) / 2, 0);
+    const hit = getHit();
+    this.applySupports(attack);
+    steps.support = hit ? getHit() / hit : 1;
     steps.level = percent((levels + (spell ? sum('fireSpellLevel') : 0)) * MORE_PER_SKILL_LEVEL);
     steps.increased = steps.base + steps.flat > 0 ? hit / (steps.base + steps.flat) / steps.level : 1;
     steps.critical = 1 + attack.criticalChance / 100 * (attack.criticalMultiplier - 1);
     steps.double = percent(attack.doubleChance);
     steps.sequence = this.getSequence(attack);
     attack.steps = steps;
-    attack.average = hit * steps.critical * steps.double * steps.sequence;
+    attack.average = hit * steps.support * steps.critical * steps.double * steps.sequence;
     return attack;
+  }
+
+  // A parte parada dos suportes: dano, quantidade e ritmo. O que acontece na luta está em SupportEffects
+  applySupports(attack) {
+    const { gems, damage } = attack;
+    const scale = [...gems].reduce((total, id) => total * percent(-(SUPPORT_RULES.lessDamage[id] ?? 0)), 1);
+    for (const [type, range] of Object.entries(damage)) {
+      const more = scale * (gems.has('elemental') && ELEMENTS.includes(type) ? percent(SUPPORT_RULES.elemental) : 1);
+      damage[type] = range.map((value) => value * more);
+    }
+    for (const id of ['nova', 'barrage']) if (gems.has(id)) attack.projectiles += SUPPORT_RULES[id].projectiles;
+    if (gems.has('barrage')) attack.rate /= percent(SUPPORT_RULES.barrage.slower * attack.projectiles);
+    const totem = gems.has('ballista') ? SUPPORT_RULES.ballista : gems.has('spell-totem') ? SUPPORT_RULES.spellTotem : null;
+    if (totem) {
+      attack.totem = { ...totem, repeats: attack.repeats }; // quem repete a magia é o totem
+      attack.repeats = 0;
+      attack.rate *= totem.speed / 100;
+    }
+    attack.interval = 1000 / attack.rate;
+  }
+
+  // Magia que um suporte solta sozinha, com os bônus de magia e de área do personagem. null se ele não pode causar esse dano
+  getTriggeredSpell(type) {
+    const sum = (stat) => this.stats.sum(stat);
+    if (sum('noElemental')) return null;
+    const more = percent(sum('globalDamage') + sum('spellDamage') + sum(`${type}DamagePercent`)) *
+      this.stats.product(`more${cap(type)}`, 'moreElemental', 'moreSpell', 'moreArea');
+    return {
+      ...DELIVERY.spell, spell: true, triggered: true, gems: new Set(), damage: { [type]: getSpellDamage(this.stats.level).map((value) => value * more) },
+      criticalChance: Math.min(100, TEST_SPELL.criticalChance * percent(sum('criticalChance') + sum('spellCriticalChance')) * this.stats.product('moreCriticalChance')),
+      criticalMultiplier: BASE_CRITICAL_MULTIPLIER + sum('criticalBonus') + sum('spellCriticalBonus'),
+      doubleChance: sum('spellDoubleDamageChance'), cull: sum('cull'), areaScale: Math.sqrt(this.stats.product('moreAreaSize'))
+    };
   }
 
   // "% mais" das passivas médias, por tipo de dano e por jeito de bater. Magia de teste voa: também é projétil

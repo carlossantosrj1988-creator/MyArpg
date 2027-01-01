@@ -32,6 +32,7 @@
 - **[DECIDIDO]** Qualquer combinação é válida. O jogo resolve numa ordem de processos.
 - **[DECIDIDO]** Suporte pode dar um tipo novo à habilidade, sem tirar os que ela já tinha.
 - **[DECIDIDO]** São encontrados como drop.
+- **Feito (0.26):** as 30 suportes caem com peso, e 19 já funcionam no ataque básico. Lista, pesos e números em `Claude/suportes-no-jogo.md`.
 
 ### Exemplos do Carlos
 

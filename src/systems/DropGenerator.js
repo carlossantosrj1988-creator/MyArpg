@@ -2,6 +2,7 @@ import { DROP_CATEGORY_WEIGHTS } from '../config/items/dropWeights.js';
 import { CURRENCY_TYPES } from '../config/currency.js';
 import { STONE_TYPES, getPhaseStoneTierWeights } from '../config/phaseStones.js';
 import { getPhaseBaseDropRange, getPhaseOfLevel, COMMON_DROP, BOSS_DROP_RANGE, MONSTER_MODIFIERS, STEP_DOWN, calculateDropRange, getGuaranteedLevelPromotions } from '../config/dropRules.js';
+import { SUPPORT_GEMS } from '../config/supports.js';
 import { generateItem, pickWeighted } from '../items/generateItem.js';
 
 const byWeight = (list) => list.map((entry) => [entry, entry.weight]);
@@ -35,16 +36,18 @@ export class DropGenerator {
   }
 
   rollDrop({ level, category, rarityPercent, random }) {
-    // Suporte ainda não tem lista. Categoria sem nada para esse nível passa a vez às outras.
+    // Categoria sem nada para esse nível passa a vez às outras.
     const currencies = CURRENCY_TYPES.filter((entry) => level >= entry.level);
     const stones = STONE_TYPES.filter((entry) => level >= entry.level);
     const kind = pickWeighted([
       ['equipment', DROP_CATEGORY_WEIGHTS.equipment],
       ['currency', currencies.length && DROP_CATEGORY_WEIGHTS.currency],
+      ['support', DROP_CATEGORY_WEIGHTS.support],
       ['stone', stones.length && DROP_CATEGORY_WEIGHTS.stone]
     ], random);
     if (kind === 'equipment') return { kind, item: generateItem({ monsterLevel: level, monsterCategory: category, rarityPercent, random }) };
     if (kind === 'currency') return { kind, id: pickWeighted(byWeight(currencies), random).id };
+    if (kind === 'support') return { kind, id: pickWeighted(byWeight(SUPPORT_GEMS), random).id };
     const stone = pickWeighted(byWeight(stones), random);
     return { kind, id: stone.id, tier: this.rollStoneTier(level, rarityPercent, random) };
   }

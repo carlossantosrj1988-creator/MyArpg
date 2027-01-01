@@ -23,6 +23,9 @@ import { EquipmentSystem } from '../systems/EquipmentSystem.js';
 import { CurrencySystem } from '../systems/CurrencySystem.js';
 import { DropGenerator } from '../systems/DropGenerator.js';
 import { GroundItemSystem } from '../systems/GroundItemSystem.js';
+import { SupportSystem } from '../systems/SupportSystem.js';
+import { SupportEffects } from '../systems/SupportEffects.js';
+import { SupportArt } from '../ui/SupportArt.js';
 import { AttackSystem } from '../systems/AttackSystem.js';
 import { CombatEffects } from '../ui/CombatEffects.js';
 import { ExperienceSystem } from '../systems/ExperienceSystem.js';
@@ -75,6 +78,7 @@ export class GameScene extends Phaser.Scene {
     this.inventory = new InventorySystem(this);
     this.equipment = new EquipmentSystem({ inventory: this.inventory, stats: this.player.stats });
     this.currency = new CurrencySystem(this);
+    this.supports = new SupportSystem({ currency: this.currency });
     this.dropGenerator = new DropGenerator(this);
     this.dropMultiplier = 50; // teste: na regra real o comum quase não solta
     this.ground = new GroundItemSystem(this, this.player, walls, (drop) => this.collect(drop));
@@ -84,7 +88,7 @@ export class GameScene extends Phaser.Scene {
     this.sinceSave = 0;
     if (this.slot?.hero) restoreHero(this, this.slot.hero);
     else giveStarter(this);
-    this.attacks = new AttackSystem({ stats: this.player.stats, equipment: this.equipment });
+    this.attacks = new AttackSystem({ stats: this.player.stats, equipment: this.equipment, supports: this.supports });
     this.combatEffects = new CombatEffects(this);
 
     setupCamera(this, this.player);
@@ -107,9 +111,14 @@ export class GameScene extends Phaser.Scene {
     this.combatSystem = new CombatSystem(this, this.enemySystem, walls, {
       effects: this.combatEffects, onHit: () => this.recover('OnHit')
     });
+    this.supportEffects = new SupportEffects({
+      player: this.player, enemySystem: this.enemySystem, combatSystem: this.combatSystem, attacks: this.attacks,
+      art: new SupportArt(this), hurtPlayer: (amount) => this.playerLife.takeDamage(amount, { self: true })
+    });
+    this.combatSystem.supportEffects = this.supportEffects;
     this.skillSystem = new SkillSystem({
       player: this.player, enemySystem: this.enemySystem, combatSystem: this.combatSystem, attacks: this.attacks,
-      lock: (duration) => this.mobility.lock(duration)
+      effects: this.supportEffects, lock: (duration) => this.mobility.lock(duration)
     });
     this.energyShield = new EnergyShieldSystem(this.player.stats);
     this.faith = new FaithShieldSystem(this.player.stats);
@@ -119,9 +128,10 @@ export class GameScene extends Phaser.Scene {
     this.potions = new PotionSystem(this.player.stats);
     this.spirit = new SpiritSystem(this.player.stats);
     this.playerLife = new PlayerLifeSystem(
-      this.player, this.enemySystem, () => this.gameOver(), ({ held }) => {
+      this.player, this.enemySystem, () => this.gameOver(), ({ held, self }) => {
         this.energyShield.interrupt();
         this.faith.add(held);
+        if (self) return; // o golpe em si mesmo (Trauma) não derruba nem gasta mortalha
         this.shrouds.onHit();
         this.mobility.onDamage();
       }, (result) => this.combatEffects.defended(this.player, result)
@@ -180,6 +190,7 @@ export class GameScene extends Phaser.Scene {
     this.regeneration.update(delta);
     this.potions.update(delta);
     if (!this.mobility.isStunned) this.skillSystem.update(delta); // caído não ataca
+    this.supportEffects.update(delta);
     this.combatSystem.update(delta);
     this.ground.update(delta);
     if (this.slot) this.slot.playedMs += delta;

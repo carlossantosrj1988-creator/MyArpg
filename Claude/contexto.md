@@ -224,7 +224,7 @@ Testado em navegador com toque simulado (dano, morte, três reinícios, joystick
 ## 31/12/2026: monstro solta item
 
 - `DropGenerator.js` (quantos, categoria, o quê), `GroundItemSystem.js` (chão), `CurrencySystem.js` (bolsa de moedas e pedras), botão PEGAR no HUD e aba MOEDAS na tela Itens. Saiu o `DropGenerationPipeline.js`, que era só estrutura.
-- Suporte ainda não tem lista: a parte dele é dividida entre as outras categorias.
+- Suporte cai com peso desde a 0.26 (`src/config/supports.js`).
 - Botões TESTE na tela Itens: nível da arena, Drop x1/x10/x50 (começa em x10; o x1 é a regra real) e +5 itens.
 - Moedas ainda não podem ser usadas: é a próxima etapa.
 - `tests/drops.test.js`. Testado no Chrome, nas duas posições, sem erros.
@@ -334,3 +334,4 @@ Testado em navegador com toque simulado (dano, morte, três reinícios, joystick
 - 0.23: ligadas 7 médias que só faltavam código: Golpes em Série, Terceiro Rugido, Cara a Cara, Eco, Esmagador, Concentrar e Expandir. Sequência de golpes em `AttackSystem.getBeat`. Hoje só o golpe corpo a corpo conta como área.
 - 0.24 [DECIDIDO, Carlos]: Multistrike e Echo têm lógicas diferentes. Golpes em Série: andando só ataca mais rápido; as repetições só saem PARADO, e os 30% a menos valem só nelas. Eco: trava o personagem até a repetição da magia sair.
 - 0.25 [DECIDIDO, Carlos]: os 30% a menos de Golpes em Série valem em todos os golpes, andando ou parado, como no PoE (substitui a regra da 0.24). Parado dá uns 15% a mais de dano por segundo; andando, 5% a menos.
+- 0.26: as 30 suportes no jogo, com peso, 2 espaços e aba SUPORTES. 19 funcionam. `SupportSystem` (espaços), `AttackSystem.applySupports` (parte parada), `SupportEffects` (o que acontece na luta), `SupportArt` (desenho provisório). Detalhes em `Claude/suportes-no-jogo.md`.

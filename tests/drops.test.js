@@ -35,11 +35,12 @@ test('mágico e raro soltam dentro da faixa, puxando para o mínimo', () => {
 
 test('categorias, níveis mínimos e tier das pedras são respeitados', () => {
   const random = seeded(5);
-  const count = { equipment: 0, currency: 0, stone: 0 };
+  const count = { equipment: 0, currency: 0, support: 0, stone: 0 };
   for (let i = 0; i < 40000; i++) count[generator.rollDrop({ level: 100, category: 'common', rarityPercent: 0, random }).kind]++;
-  near(count.equipment / 400, 50, 1, 'equipamento'); // 40 de 80, sem os suportes
-  near(count.currency / 400, 31.25, 1, 'moeda');
-  near(count.stone / 400, 18.75, 1, 'pedra');
+  near(count.equipment / 400, 40, 1, 'equipamento');
+  near(count.support / 400, 20, 1, 'suporte');
+  near(count.currency / 400, 25, 1, 'moeda');
+  near(count.stone / 400, 15, 1, 'pedra');
   for (let i = 0; i < 5000; i++) {
     const level = 1 + i % 100;
     const drop = generator.rollDrop({ level, category: 'common', rarityPercent: 250, random });
