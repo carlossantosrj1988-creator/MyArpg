@@ -111,3 +111,10 @@ O Carlos está explicando por partes (2027-01-01). **Nada no jogo até ele dizer
 - **[DECIDIDO]** O corte pode ter **mais brilho e sair colorido**.
 - Exemplos para as outras habilidades (**[TESTE]**, sugestão do Claude): pancada solta lascas e poeira; tiro espirra sangue pelas costas; fogo solta labareda; gelo estilhaça; raio salta pelo corpo do monstro. Quem não sangra solta outra coisa (caveira, osso; robô, parafuso).
 - **No jogo desde a 0.59** (`src/ui/CriticalArt.js`), com a opção **CRÍTICO ANIMADO** em Opções. O golpe comum ganhou um respingo pequeno.
+
+## Controle de videogame (ideia do Carlos, 2027-01-01)
+
+- **[DECIDIDO]** O jogo vai aceitar controle Bluetooth, pareado com o celular, para jogar com a imagem na TV. O dele é no formato do PS4 (DualShock 4).
+- **[DECIDIDO]** Em **Opções** dá para **trocar os botões** do controle.
+- Os botões são pela **posição**, e não pela letra, porque cada controle dá um nome.
+- **[PENDENTE]** Que botão faz o quê. Ainda não está no jogo: só mexer quando ele mandar.
