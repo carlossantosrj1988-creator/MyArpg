@@ -91,3 +91,4 @@ FOR fechado.
 - **CÁLICE** [DECIDIDO]: 3% de efeito das poções em cada uma das 2.
 - **MÃO** [DECIDIDO]: 10% de dano de totem aumentado em cada uma das 3.
 - **CHAMA** [DECIDIDO]: tronco (2) e caminho de 3 com 10% de Vida de lacaio aumentada em cada; caminho de 2 com 10% de dano de lacaio aumentado em cada.
+- **CAVEIRA** [DECIDIDO]: 10% de dano de magia aumentado em cada uma das 5.
