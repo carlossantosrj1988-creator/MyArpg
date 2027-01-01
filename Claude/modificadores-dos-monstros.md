@@ -185,6 +185,12 @@ Deixei de fora o que já temos com outro nome, as maldições, atordoar, os esta
 - **Herdam:** os simples (1 a 18), Explode ao morrer (39), Berserker, Executor, Vampiro e Sentinela (44 a 47).
 - **Só o raro tem:** auras e bando (19 a 28), contra você (29 a 36), Explosões, Orbes, Bombardeiro e Barreira (38, 41 a 43), Opressor, Camaleão, Repetidor, Clones, Último suspiro e Detonador (48 a 52 e 55).
 
+## Quantos modificadores
+
+- **[DECIDIDO]** (2027-01-01) Comum **0**, Mágico **1**, Raro **de 2 a 4** (antes era sempre 2).
+- **[DECIDIDO]** A quantidade do raro é sorteada **por peso**, em cada raro do mapa. Nos níveis baixos só existem raros de 2; depois aparecem os de 3, e por último os de 4. **[PENDENTE]** Os níveis e os pesos.
+- **[DECIDIDO]** Mods de pedra que somam: **mágicos +1** modificador, e **raros +1 a 2**. Com eles o raro passa de 4, até 6. **[PENDENTE]** Se o dos mágicos substitui o "+1 nos normais", que está na pedra hoje.
+
 ## Falta decidir
 
 - A chance (peso) de cada modificador e a partir de que nível aparece.
