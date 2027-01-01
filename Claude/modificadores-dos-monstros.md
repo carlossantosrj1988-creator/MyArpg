@@ -116,10 +116,10 @@ Deixei de fora o que já temos com outro nome, as maldições, atordoar, os esta
 - **18. Livre**: entra, lentidão vale **metade** nele.
 - **Auras do raro (19 a 22)**: entram. Velocidade **+15%**, Dano **+20%** de todo dano, Escudo **15%** da Vida, Resistência **+20%** a fogo, gelo e raio.
   - **[DECIDIDO]** Diferente da herança (que é parte): quem está na aura recebe o valor **inteiro**; ela pega **qualquer monstro perto**, até de outro grupo; e **some na hora** em que o raro morre.
-  - **[PENDENTE]** O tamanho da aura (no PoE 2, 5 metros) e como ela aparece na tela.
+  - **[DECIDIDO]** O tamanho das auras é de **4 metros**.
 - **23. Protetor**: entra. A cada 12 s, o bando perto fica imune por **3 s**. O próprio raro **não** fica imune.
 - **24. Curandeiro**: entra. A cada 8 s cura o bando em **15%** da Vida e corta **30%** da cura do jogador. **[PENDENTE]** Quanto tempo dura o corte.
-- **25. Necromante**: entra, **normal, sem limite de vezes** (**[DECIDIDO]** pelo Carlos). Monstro revivido **não dá XP nem item**. **[PENDENTE]** De quanto em quanto tempo revive.
+- **25. Necromante**: entra, **normal, sem limite de vezes** (**[DECIDIDO]** pelo Carlos). Monstro revivido **não dá XP nem item**. **[DECIDIDO]** Revive a cada **5 segundos**.
 - **26. Devora-almas**: entra. Cada morte perto dá +1% de velocidade e 1% menos dano sofrido, até **20**.
 - **27. Covarde**: entra. **Metade** do dano que leva vai para o bando, enquanto tiver bando vivo.
 - **28. Campeão**: entra, **+40%** de Vida e **+20%** de dano.
@@ -211,5 +211,5 @@ Deixei de fora o que já temos com outro nome, as maldições, atordoar, os esta
 - Grupos de chance sugeridos pelo Claude (comuns desde o começo, médios no nível 20+, terror no 45+): esperando resposta.
 
 - A chance (peso) de cada modificador e a partir de que nível aparece.
-- Tamanho das auras e dos efeitos de perto, e como aparecem na tela.
-- De quanto em quanto tempo o Necromante revive.
+- Quantos pontos da tela valem 1 metro (auras de 4 m, Intangível de 3 m).
+- Quanto tempo dura o corte de cura do Curandeiro (sugestão: 4 s).
