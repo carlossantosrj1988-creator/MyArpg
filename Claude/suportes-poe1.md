@@ -180,7 +180,7 @@ Números de nível 1.
 | 48 | Overcharge | Raio | 50% de chance de eletrificar, e o efeito é muito mais forte. 25% menos dano. | **Futuro** (Carlos): rever quando eletrificar existir. Palpite do Claude era suporte |
 | 49 | Overloaded Intensity | Excepcional, Magia, Crítico | Perder a Intensidade cheia dá crítico forte por 10 s. | **Descartada**: só funciona com a Intensify, que ficou fora |
 | 50 | Power Charge On Critical | Crítico | Crítico tem 35% de chance de dar carga de poder, e cada carga dá 4% mais dano. | **Descartada**: sem cargas no jogo |
-| 51 | Predator | Invocação, Magia, Duração | Você escolhe um alvo, e todas as criaturas atacam ele com mais dano. | |
+| 51 | Predator | Invocação, Magia, Duração | Você escolhe um alvo, e todas as criaturas atacam ele com mais dano. | **Descartada** |
 | 52 | Sacred Wisps | Ataque, Gatilho, Duração, Magia | Acertar com varinha invoca fogos-fátuos que usam a mesma habilidade, com 60% menos dano. | |
 | 53 | Sacrifice | Caos, Magia | A magia gasta 20% da Vida atual e ganha caos igual a 35% do que gastou. | |
 | 54 | Spell Cascade | Área, Magia | A magia de área cai em mais dois lugares, um de cada lado, com 40% menos dano e área 25% menor. | |
