@@ -16,11 +16,13 @@ const getShape = ({ item, name }) => name in UPRIGHT ? { ...SHAPES[item], axis: 
 
 const side = (hand) => (hand ? 1 : -1);
 const ONE = (hand) => ({ at: [side(hand) * 0.56, 0.98, -0.42], to: [side(hand) * 0.16, 0.95, -0.22] });
+const AIM = 0.95; // quem mira aparece meio de lado, senão o cano some
 const POSES = {
   sword: () => ({ at: [0.02, 0.8, -0.54], to: [-0.62, 0.84, -0.12], other: -0.16 }),
   staff: () => ({ at: [-0.14, 0.84, -0.48], to: [0.26, 0.96, -0.08], other: 0.42 }),
-  rifle: () => ({ at: [-0.36, 0.94, -0.42], to: [0.66, 0.42, -0.55], up: [0, 1, 0], other: 0.46 }),
-  pistol: (hand) => ({ at: [side(hand) * 0.5, 1.0, -0.5], to: [side(hand) * 0.3, 0.95, -0.1], up: [side(hand), 0, 0] }),
+  // Arma de fogo aponta para a frente: coronha no ombro, a outra mão no cano. A pistola vai com o braço à frente
+  rifle: () => ({ at: [-0.3, 1.14, -0.42], to: [0.16, -0.02, -1], up: [0, 1, 0], other: 0.4, drop: 0.07, view: AIM }),
+  pistol: (hand) => ({ at: [side(hand) * 0.42, 1.1, -0.62], to: [-side(hand) * 0.06, 0, -1], up: [0, 1, 0], view: -side(hand) * AIM }),
   shield: () => ({ at: [0.42, 1.0, -0.62], to: [-1, 0, 0], up: [0, 1, 0], reach: [0.42, 1.0, -0.5] })
 };
 const HOLSTER = { at: [0.47, 0.86, -0.12], to: [0.05, -0.95, -0.3], up: [0, 0.3, 1], free: true }; // a de apoio, na cintura

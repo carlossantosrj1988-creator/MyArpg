@@ -80,10 +80,9 @@ export class PlaneRenderer {
   }
 
   // O personagem sozinho e vivo, para a tela de equipar. hold() troca o que ele tem na mão
-  static async figure({ turn = Math.PI - 0.28, cell = { width: 84, height: 92 } } = {}) {
+  static async figure({ cell = { width: 116, height: 92 } } = {}) {
     const three = await import('../vendor/three.js');
     const hero = buildHero(three);
-    hero.body.rotation.y = turn;
     hero.camera.position.set(0, 1.25, 6);
     hero.camera.lookAt(0, 1.12, 0);
     const painter = new PlaneRenderer(three, { planes: [], hero, heroCell: cell });
@@ -92,10 +91,17 @@ export class PlaneRenderer {
     return painter;
   }
 
+  // Quanto o personagem virou, a partir de estar de frente
+  face(angle) {
+    const { body, camera } = this.views.at(-1);
+    body.rotation.y = Math.PI - angle;
+    camera.position.x = Math.abs(this.pose) > 0.5 ? -Math.sin(angle) * 0.28 : 0; // com a arma apontada, o meio do quadro fica entre ele e o cano
+  }
+
   // twin: as cores do irmão
   hold(main, off, two, twin = false) {
     const view = this.views.at(-1);
-    view.hold(main, off, two);
+    this.pose = view.hold(main, off, two);
     view.tint(twin);
     const colors = new Map();
     for (const { pixels } of [main, off].filter(Boolean)) for (const rgb of pixels.values()) colors.set(rgb.join(), rgb);

@@ -193,9 +193,10 @@
 
 /* Equipar: o personagem no meio, os espaços em volta e a ficha dele do lado */
 .it-figure { display: block; image-rendering: pixelated; }
-.it-body { position: absolute; inset: 0; display: grid; place-items: end center; pointer-events: none; }
+.it-body { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
 .it-body::before { content: ""; position: absolute; left: 50%; bottom: 2%; width: 62%; height: 12%; transform: translateX(-50%); border: 2px solid #21e6ff; border-radius: 50%; background: rgba(33, 230, 255, .1); box-shadow: 0 0 18px rgba(33, 230, 255, .35); }
-.it-body .it-figure { position: relative; height: 230px; max-height: 92%; margin-bottom: 1%; }
+.it-body .it-figure { pointer-events: auto; touch-action: none; cursor: grab; position: absolute; left: 50%; bottom: 1%; transform: translateX(-50%); height: 230px; max-height: 92%; }
+.it-body::after { content: "‹ GIRAR ›"; position: absolute; left: 0; right: 0; bottom: 3px; text-align: center; font-size: 10px; letter-spacing: 1px; color: #9ff4ff; text-shadow: 0 0 3px #000, 0 0 3px #000; }
 .items-panel.with-doll { grid-template-columns: 158px 224px minmax(0, 1fr); }
 .items-panel.with-doll .it-bag .it-tabs { gap: 1px; }
 .items-panel.with-doll .it-bag .it-tabs button { padding: 0 2px; font-size: 9.5px; clip-path: none; }

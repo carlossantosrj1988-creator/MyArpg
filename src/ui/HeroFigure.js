@@ -2,6 +2,8 @@ import { PlaneRenderer } from '../title/PlaneRenderer.js';
 import { getPixels } from './icons/index.js';
 
 const FRAME = 1000 / 12;
+const SMOOTH = 1000 / 40; // enquanto gira
+const SPIN = 0.014; // radianos por ponto arrastado
 
 // O personagem de verdade, vivo, com o que ele tem na mão. Uma tela só, que o painel põe onde quiser.
 export class HeroFigure {
@@ -9,6 +11,16 @@ export class HeroFigure {
     this.canvas = document.createElement('canvas');
     this.canvas.className = 'it-figure';
     this.loop = this.loop.bind(this);
+    this.angle = 0;
+    this.goal = 0;
+    // Arrastar gira o personagem
+    this.canvas.addEventListener('pointerdown', (event) => { this.grab = event.clientX; this.canvas.setPointerCapture(event.pointerId); });
+    this.canvas.addEventListener('pointermove', (event) => {
+      if (this.grab === null || this.grab === undefined) return;
+      this.goal = this.angle -= (event.clientX - this.grab) * SPIN;
+      this.grab = event.clientX;
+    });
+    for (const type of ['pointerup', 'pointercancel']) this.canvas.addEventListener(type, () => { this.grab = null; });
   }
 
   // main e off: bases de item ou null. two: a principal usa as duas mãos
@@ -18,6 +30,8 @@ export class HeroFigure {
     if (key === this.key || !this.painter) return;
     this.key = key;
     this.painter.hold(main && { base: main, pixels: getPixels(main) }, off && { base: off, pixels: getPixels(off) }, two, twin);
+    const turn = Math.PI * 2;
+    this.goal = this.painter.pose + Math.round((this.angle - this.painter.pose) / turn) * turn; // arma nova: volta ao melhor lado, pelo caminho curto
   }
 
   async start() {
@@ -33,6 +47,7 @@ export class HeroFigure {
       Object.assign(this.canvas, { width, height });
       this.key = null;
       if (this.held) this.hold(...this.held);
+      this.angle = this.goal;
     }
     this.request = requestAnimationFrame(this.loop);
   }
@@ -40,7 +55,11 @@ export class HeroFigure {
   loop(now) {
     if (!this.running) return;
     this.request = requestAnimationFrame(this.loop);
-    if (now - (this.last ?? 0) < FRAME) return;
+    const moving = this.angle !== this.drawn || this.angle !== this.goal;
+    if (now - (this.last ?? 0) < (moving ? SMOOTH : FRAME)) return;
+    this.angle = Math.abs(this.goal - this.angle) < 0.02 ? this.goal : this.angle + (this.goal - this.angle) * 0.3;
+    this.drawn = this.angle;
+    this.painter.face(this.angle);
     this.last = now;
     const context = this.canvas.getContext('2d');
     this.painter.render(now / 1000, 'stand');

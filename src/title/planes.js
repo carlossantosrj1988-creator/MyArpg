@@ -457,10 +457,16 @@ function wanderer() {
   // Armas de verdade, no lugar das de sempre. held: o que está em cada mão e como
   let held = null;
   const axis = new T.Vector3(0, -1, 0);
-  const reach = (i, [x, y, z]) => arms[i].quaternion.setFromUnitVectors(axis, new T.Vector3(x, y, z).sub(arms[i].position).normalize());
+  const ARM = 0.72; // do ombro à mão; estica um pouco para alcançar o cano
+  const reach = (i, [x, y, z]) => {
+    const way = new T.Vector3(x, y, z).sub(arms[i].position);
+    arms[i].scale.y = Math.min(1.35, Math.max(1, way.length() / ARM));
+    arms[i].quaternion.setFromUnitVectors(axis, way.normalize());
+  };
   function hold(main, off, two) {
     for (const one of held ?? []) if (one) { body.remove(one.prop); one.prop.geometry.dispose(); one.prop.material.dispose(); }
     for (const part of [...sword, ...gun]) part.parent?.remove(part);
+    for (const arm of arms) { arm.scale.y = 1; arm.rotation.set(0, 0, 0); }
     held = getHold(main?.base, off?.base, two).map((one, i) => {
       if (!one) return null;
       const prop = buildProp(T, [main, off][i].pixels, one.shape);
@@ -471,6 +477,7 @@ function wanderer() {
       body.add(prop);
       return { ...one, to, prop };
     });
+    return held.find((one) => one?.view)?.view ?? 0.28; // quanto o corpo vira para mostrar a arma
   }
   const hood = new T.Group();
   hood.position.set(0, 1.62, 0);
@@ -533,7 +540,7 @@ function wanderer() {
           if (!one) return;
           one.prop.position.set(one.at[0], one.at[1] + bob, one.at[2]);
           if (!one.free) reach(i, (one.reach ?? one.at).map((value, n) => value + (n === 1 ? bob : 0)));
-          if (one.other) reach(1 - i, one.at.map((value, n) => value + one.to.getComponent(n) * one.other + (n === 1 ? bob : 0)));
+          if (one.other) reach(1 - i, one.at.map((value, n) => value + one.to.getComponent(n) * one.other + (n === 1 ? bob - (one.drop ?? 0) : 0)));
         });
         return;
       }
