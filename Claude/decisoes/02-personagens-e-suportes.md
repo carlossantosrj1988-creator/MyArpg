@@ -7,7 +7,8 @@
 - **[DECIDIDO]** Diferente dos PoEs, as habilidades vêm do personagem: uma arvorezinha própria com **5 habilidades**.
 - **[PENDENTE]** Se usa as 5 ao mesmo tempo ou escolhe algumas.
 - **[DECIDIDO]** Os personagens quem cria é o **Carlos**: nome, jeito, arma e as 5 habilidades. O Claude só pergunta, organiza e monta.
-- **[PENDENTE]** Quem é o primeiro personagem de verdade.
+- **[DECIDIDO]** Ao escolher o personagem, o **jogador dá um nome** a ele. **Não fazer ainda:** o Carlos avisa quando.
+- **[PENDENTE]** Quem é o primeiro personagem de verdade. Em criação com o Carlos desde 01/01/2027: nada vai para o jogo até ele dizer que terminou.
 - **[TESTE]** Só para preencher a tela até lá, o **Errante**, o encapuzado da tela inicial: espada e pistola de laser, perto e longe. O Carlos pediu para ver na tela antes de decidir; nomes e habilidades são sugestão do Claude:
   1. **Corte Largo** (ataque, corpo a corpo, área): um arco que pega todo mundo em volta.
   2. **Tiro Perdido** (ataque, projétil): quica de um monstro para o outro.
