@@ -231,7 +231,7 @@ Números de nível 1.
 | 12 | Elemental Damage with Attacks | Ataque | Ataques dão 20% mais dano elemental. | **Suporte**, sem mudar número (Carlos). Descrição: *Ataques dão 20% mais dano elemental*. É uma exceção à regra de suporte não ser número simples |
 | 13 | Excommunicate | Raio, Fogo, Físico, Corpo a corpo, Ataque, Duração | Ataques corpo a corpo ganham 8% do físico como raio e 7% como fogo. | **Descartada** |
 | 14 | Exemplar | Crítico, Invocação | Cada crítico seu deixa as criaturas com mais crítico. | **Descartada** |
-| 15 | Flamewood | Totem, Magia, Área, Fogo, Projétil, Gatilho | Totem que apanha revida com um raio de fogo. | |
+| 15 | Flamewood | Totem, Magia, Área, Fogo, Projétil, Gatilho | Totem que apanha revida com um raio de fogo. | **Descartada** |
 | 16 | Generosity | Aura | A aura fica 20% mais forte nos aliados, mas não vale para você. | **Descartada**: aura não tem encaixe de suporte (Carlos) |
 | 17 | Guardian's Blessing | Aura, Bênção, Invocação | A aura não reserva nada enquanto uma criatura sua estiver viva, mas machuca ela e fica 30% mais fraca. | **Descartada**: aura não tem encaixe de suporte (Carlos) |
 | 18 | Hallow | Físico, Fogo, Corpo a corpo, Ataque | Golpe corpo a corpo marca o inimigo com chama sagrada por 6 s, e os próximos golpes dão mais dano. | |
@@ -239,10 +239,10 @@ Números de nível 1.
 | 20 | Immolate | Fogo | Soma dano de fogo contra quem está queimando. | **Futuro** (Carlos): rever com os efeitos dos elementos, quando queimar existir |
 | 21 | Infernal Legion | Fogo, Área, Invocação | As criaturas pegam fogo: queimam quem está perto e perdem Vida aos poucos. | **Suporte** (aceito pelo Carlos). Descrição: *As criaturas pegam fogo: causam dano de fogo em volta e perdem Vida aos poucos*. **[PENDENTE]** números |
 | 22 | Inspiration | Crítico | A habilidade custa 25% menos Mana. Gastar Mana acumula dano elemental e crítico. | |
-| 23 | Multiple Totems | Totem | Você pode ter mais 2 totens, e eles dão 40% menos dano. | |
+| 23 | Multiple Totems | Totem | Você pode ter mais 2 totens, e eles dão 40% menos dano. | **Passiva**, sem mudar número (aceito pelo Carlos). Descrição: *Você pode ter mais 2 totens. Totens dão 40% menos dano*. Vale para os três tipos |
 | 24 | Physical to Lightning | Raio, Físico | Metade do dano físico vira raio, e ainda ganha 10% do físico como raio extra. | |
 | 25 | Scornful Herald | Excepcional, Crítico, Arauto | O arauto perde o bônus, mas ganha 8% de chance base de crítico. | |
-| 26 | Spell Totem | Magia, Totem | Um totem conjura a magia por você, com 55% menos dano e 40% mais devagar. | |
+| 26 | Spell Totem | Magia, Totem | Um totem conjura a magia por você, com 55% menos dano e 40% mais devagar. | **Suporte**, sem mudar número (aceito pelo Carlos). Descrição: *Um totem conjura a magia por você durante 8 segundos, com 55% menos dano e 40% mais devagar*. Usa o mesmo totem da Earthbreaker e da Ballista |
 | 27 | Spellblade | Magia | Magias ganham 40% do dano da sua arma corpo a corpo de uma mão. | |
 | 28 | Transfusion | Excepcional, Magia, Invocação | A magia custa Vida, e a Vida gasta dá cargas às criaturas. | |
 | 29 | Vaal Sacrifice | Excepcional, Magia, Vaal | Repete uma magia Vaal gastando toda a Vida e todo o Escudo. | |
