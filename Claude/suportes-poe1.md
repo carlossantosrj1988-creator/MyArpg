@@ -143,7 +143,7 @@ Números de nível 1.
 | 11 | Cursed Ground | Área, Duração, Maldição | Ver a decisão ao lado. | **Descartada**: marcas e maldições fora por enquanto (Carlos) |
 | 12 | Efficacy | Duração | 15% mais dano com o tempo e 15% mais duração. | **Futuro** (Carlos): decidir junto com a Swift Affliction, quando o dano com o tempo existir |
 | 13 | Eldritch Blasphemy | Excepcional, Maldição, Aura | Ver a decisão ao lado. | **Descartada**: marcas e maldições fora por enquanto (Carlos) |
-| 14 | Elemental Focus | nenhuma | 20% mais dano elemental, mas não queima, não congela e não eletrifica. | |
+| 14 | Elemental Focus | nenhuma | 20% mais dano elemental, mas não queima, não congela e não eletrifica. | **Passiva**, sem mudar número. Descrição: *20% mais dano elemental. Seus golpes não queimam, não congelam e não eletrificam*. Sugestão do Claude: média do peito do Titã **[TESTE]** |
 | 15 | Elemental Penetration | nenhuma | Ignora parte da resistência aos três elementos. | |
 | 16 | Elemental Proliferation | Gelo, Fogo, Raio, Área | 20% de chance de queimar, congelar e eletrificar, e o efeito se espalha para os inimigos perto. | |
 | 17 | Energy Leech | nenhuma | Rouba 1,5% do dano como Escudo. 15% mais dano com o Escudo cheio. | |
