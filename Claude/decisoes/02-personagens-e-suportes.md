@@ -82,8 +82,8 @@ Nomes **[DECIDIDO]** pelo Carlos: **Ataque Duplo**, **Ataque Elemental** e **Tir
   - **[DECIDIDO]** **Não dá dano de magia nem nenhum buff** (Carlos): no PoE muita gente ligava a Righteous Fire só pelo buff. Aqui ela serve para queimar quem está em volta.
   - **[TESTE]** Apaga sozinha com 20% da Vida, por causa da morte permanente (no PoE é com 1 de Vida). Sugestão do Claude, sem objeção.
 - **Números do PoE 1 (referência, nada decidido):** Scorching Ray: 13,7 de fogo por segundo no nível 1, até 8 estágios, cada um a mais soma 80%, no máximo tira 25% da resistência a fogo, Mana 2 a 5, queima por 1,5 s depois de sair. Righteous Fire: por segundo ela perde 90% da Vida máxima e 70% do Escudo, e causa 70% da Vida e 70% do Escudo em volta; raio de 1,8 a 2,3 m; 20% a 39% mais dano de magia; acaba quando ela chega a 1 de Vida.
-- **Visual:** o Carlos citou a Chandra, de Magic, pelo **espírito** (piromante esquentada, cheia de atitude). Ela é personagem de outra empresa, então a nossa é **original**, sem copiar o desenho. **[TESTE]** proposta do Claude: trança preta comprida; casaco de carvão rachado, com brasa acesa nas rachaduras, que acendem mais quando ela ataca; fios de neon na barra do casaco; varinha que parece um fósforo gigante aceso; um lampião na cintura; pegadas de brasa que apagam no chão.
-- **[PENDENTE]** O Carlos aprovar o visual, e a ascendência.
+- **Visual:** o Carlos citou a Chandra, de Magic, pelo **espírito** (piromante esquentada, cheia de atitude). Ela é personagem de outra empresa, então a nossa é **original**, sem copiar o desenho. **[DECIDIDO]** aprovado pelo Carlos (proposta do Claude): trança preta comprida; casaco de carvão rachado, com brasa acesa nas rachaduras, que acendem mais quando ela ataca; fios de neon na barra do casaco; varinha que parece um fósforo gigante aceso; um lampião na cintura; pegadas de brasa que apagam no chão.
+- **[PENDENTE]** A ascendência. Falta também o Carlos liberar a montagem no jogo.
 
 ## Tipos (tags)
 
