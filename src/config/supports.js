@@ -88,6 +88,6 @@ export const SUPPORT_RULES = Object.freeze({
   unleash: { seal: 900, limit: 3, less: 45, gap: 90 },
   beamSpread: { beams: 2, angle: Math.PI / 9 }, // 20 graus entre um e outro
   prism: { beams: 2, range: 170 },
-  lighthouse: { lap: 2400, shorter: 20, targets: 0.5 }, // ms por volta; % a menos no alcance; parte dos alvos, arredondada para cima (Carlos)
+  lighthouse: { lap: 4000, strikes: 3, shorter: 20, targets: 0.5 }, // ms por volta; impactos que aparecem enquanto o feixe varre alguém (só desenho); % a menos no alcance; parte dos alvos, arredondada para cima (Carlos)
   gluttony: { casts: 10, duration: 4000, projectiles: 5 }
 });

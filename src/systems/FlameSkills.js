@@ -91,7 +91,7 @@ export class FlameSkills {
       enemy.vision.hit();
     }
     if (hits.length) this.enemySystem.focusOn(hits.includes(target) ? target : hits[0]);
-    this.beam = { rays, hits, charges: this.charges, angle: this.angle, length: rays[0].length };
+    this.beam = { rays, hits, spin, charges: this.charges, angle: this.angle, length: rays[0].length };
     this.idle = hits.length ? 0 : this.idle + delta;
     // Girando, ele passa e volta: conta como queimando enquanto o fogo que deixou ainda arde
     if (hits.length || (spin && this.idle < BEAM.linger)) this.grow(flame, delta);

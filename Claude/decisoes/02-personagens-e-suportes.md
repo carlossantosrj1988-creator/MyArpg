@@ -143,7 +143,7 @@ Levantado no tlidb (Torchlight Infinite) e na nossa lista do PoE:
 - **Feito (0.94), os três com o tipo Feixe. Tudo abaixo é [TESTE]:**
   - **Espalhado:** 3 feixes, 20 graus entre eles. Cada um tem o limite de alvos das cargas. Os feixes extras dão o dano normal, mas **quem está em dois feixes queima uma vez só**.
   - **Prisma:** de cada feixe que pegou alguém nascem 2, do último alvo dele, até 170 px, um inimigo por feixe, só em quem nenhum outro pegou. Não passa parede. Mesmo dano. Sem o bônus de dano e sem o encurtamento do TLI.
-  - **Farol:** uma volta a cada 2,4 s, sempre aceso (gasta Mana e deixa ela lenta mesmo sem inimigo). Alvos pela metade, arredondando para cima: 1, 1, 2, 2 e 3 com 0, 2, 4, 6 e 8 cargas. O alcance vai de 160 a 272 px (sem ele, de 200 a 340). As cargas sobem enquanto o fogo que ele deixou arde, e só começam a cair depois de uma volta inteira sem ninguém.
+  - **Farol:** **[DECIDIDO]** (0.98) gira **devagar, mas não lento**, o bastante para parecer que o inimigo tomou uns **3 golpes** enquanto o feixe passa. **[TESTE]** uma volta a cada 4 s (era 2,4), e os 3 impactos são desenho: o dano continua escorrendo. Fica sempre aceso (gasta Mana e deixa ela lenta mesmo sem inimigo). Alvos pela metade, arredondando para cima: 1, 1, 2, 2 e 3 com 0, 2, 4, 6 e 8 cargas. O alcance vai de 160 a 272 px (sem ele, de 200 a 340). As cargas sobem enquanto o fogo que ele deixou arde, e só começam a cair depois de uma volta inteira sem ninguém.
   - Juntos: Farol + Espalhado = 3 feixes divididos na volta; Espalhado + Prisma = até 9 feixes.
   - Raridades: Prisma incomum (60), Espalhado rara (30), Farol muito rara (12). Com isso são 33 suportes.
 - **[PENDENTE]** Os de canalizar.

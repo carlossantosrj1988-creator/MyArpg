@@ -1,4 +1,5 @@
 import { BEAM } from '../config/afflictions.js';
+import { SUPPORT_RULES } from '../config/supports.js';
 import { drawRunes } from './fireRunes.js';
 
 const P = 2; // um ponto do desenho, como nos personagens
@@ -42,11 +43,29 @@ export class FlameArt {
 
   // Feixe Solar. Sem carga: um raio reto e fino, com foguinho correndo pela borda.
   // Com carga: mais largo na medida, a borda ondula e as chamas crescem. Limpo de propósito: o Carlos achou a 0.89 poluída
-  beam({ rays, hits, charges }) {
+  beam({ rays, hits, charges, spin }) {
     this.power = (this.power ?? 0) + (charges / BEAM.charges - (this.power ?? 0)) * 0.08; // cresce sem pular
     for (const ray of [...rays].reverse()) this.ray(ray); // os do Prisma por baixo
     this.sun();
+    if (spin) this.sweep(rays);
     for (const enemy of hits) if (Math.random() < 0.1 + this.power * 0.08) this.spark(enemy.x, enemy.y - 12, 70);
+  }
+
+  // Farol: o feixe varre o inimigo, e a passagem aparece como 3 golpes, um ao entrar, um no meio e um ao sair (Carlos).
+  // Vale para quem está perto e para quem está longe. Só desenho: o dano continua escorrendo
+  sweep(rays) {
+    const now = new Map();
+    for (const [index, { x, y, angle, hits, child }] of rays.entries()) if (!child) for (const enemy of hits) {
+      const side = (enemy.y - y) * Math.cos(angle) - (enemy.x - x) * Math.sin(angle);
+      const part = Math.min(2.999, Math.max(0, (1 - side / (BEAM.width + enemy.type.radius)) / 2 * SUPPORT_RULES.lighthouse.strikes));
+      now.set(enemy, `${index}-${Math.floor(part)}`);
+    }
+    for (const [enemy, key] of now) if (this.swept?.get(enemy) !== key) {
+      const scale = Math.min(1.5, enemy.type.scale ?? 1);
+      this.fx.play('hit', 'gold', enemy.x + (Math.random() - 0.5) * 14, enemy.y - 12 * scale + (Math.random() - 0.5) * 12, { time: 260, scale: 0.72 * scale, angle: Math.floor(Math.random() * 4) * Math.PI / 2 });
+      for (let i = 0; i < 2; i++) this.spark(enemy.x, enemy.y - 12, 90);
+    }
+    this.swept = now;
   }
 
   // Um feixe. child: nasceu do Prisma, mais fino e sem runas
