@@ -40,6 +40,7 @@ Nomes **[DECIDIDO]** pelo Carlos: **Ataque Duplo**, **Ataque Elemental** e **Tir
 - **O que já existe e serve para ela:** varinha e cajado (com nível de magias de fogo), velocidade de conjuração, dano de fogo nos afixos, VULCÃO na árvore e o ramo FOGO do Titã, a suporte Eco.
 - **O que pode ligar junto (estava esperando):** a magia de verdade (hoje varinha e cajado soltam uma magia de teste); **queimar**; as passivas futuras Combustion, Burning Damage, Immolate, Ignite Proliferation, Elemental Proliferation e Deadly Ailments (`suportes-poe1.md`); as suportes que pedem **magia em área**; o chão em chamas e os mods 22 e 23 das pedras.
 - **[DECIDIDO]** O jeito dela (Carlos): **não é Strike de fogo nem explosão de fogo**. Piromante não é quem explode, é quem **taca fogo**. O dano dela é chama e queimadura.
+- **Nomes [TESTE]**, criados pelo Claude a pedido do Carlos: **PIRA** (a habilidade criada por ele), **LÍNGUA DE FOGO** (a Scorching Ray) e **MANTO ARDENTE** (a Righteous Fire). São as 3 habilidades dela.
 - **[DECIDIDO]** Habilidades até agora: **Scorching Ray** (raio que queima mais quanto mais tempo fica em cima; canalizada) e **Righteous Fire** (ela pega fogo, queima quem está perto e se queima também), do PoE, e **uma criação do Carlos** (ele ainda vai contar). Ficaram **fora**: Flame Wall (parede de fogo) e Incinerate (praticamente a mesma coisa que a Scorching Ray).
 - **Habilidade criada pelo Carlos** (sem nome ainda): **[DECIDIDO]** de longe, **alvo único**, **ataque de varinha** (usa o dano da varinha). Faz aparecer **chamas embaixo do alvo**. **Não causa dano de golpe**: 100% do que seria o golpe vira **queimadura (ignite)**. Precisa acertar e **causar a queimadura**; sem queimadura, não há dano. Poucas tags, mas bem específica.
   - **[DECIDIDO]** A queimadura (ignite) usa a **base do PoE 2**, e não a do 1 (o Carlos comparou os dois e trocou): por segundo, **20% do dano final do golpe**. Os bônus de dano já estão dentro do golpe e não contam de novo na queimadura.
@@ -54,7 +55,6 @@ Nomes **[DECIDIDO]** pelo Carlos: **Ataque Duplo**, **Ataque Elemental** e **Tir
   - **[DECIDIDO]** **100% dos modificadores de dano de magia também valem para os ataques** dela, **+5,6** por nível (150,4% no 10, somando). Assim a varinha de magia serve para ela. **[DECIDIDO]** **Só os de dano.** Crítico de magia e velocidade de conjuração não entram: o crítico vem da base da varinha, da árvore e dos outros itens.
   - **[DECIDIDO]** **Ideia da build** (Carlos): o máximo de **dano de ataque** com **crítico alto**, vindo da base da varinha, para sempre criticar e jogar um número grande na queimadura. Golpe de 1000 = **1200 por segundo** de DoT por 5 segundos, e não 200.
   - **[TESTE]** Sugestão do Claude: Mana de 2 / 4 / 6 / 8 nos níveis 1-2, 3-5, 6-8 e 9-10.
-  - **[PENDENTE]** Nome.
 - **[DECIDIDO]** Terá **nódulos na parte de cima da árvore** com **chance de ignição**, **magnitude de ignição** e afins. Também precisam ser **ligados** os mods e os suportes que dão **dano com o tempo (degen)**. **[DECIDIDO]** A **magnitude mexe só nos 20%** do ignite: +10% de magnitude = 22%. É um nódulo bom, mas o forte da build é aumentar o **dano do golpe e o crítico**.
 - **[DECIDIDO]** **Velocidade do dano com o tempo** (lógica de DoT): mais rápido = o **mesmo total em menos tempo**. O que daria em 5 segundos sai em 4; o dano por segundo sobe e o total não muda. Ex.: golpe de 1000 = 1200 por segundo, 6000 no total; saindo em 4 segundos = 1500 por segundo. É outra coisa, diferente da velocidade de ataque e da duração.
 - **[DECIDIDO]** Nomes: **aflição** é o termo **global** (vale para todas); **ignição, sangramento e veneno** são **específicos**. O atributo acima se chama **velocidade de aflição**. O resto desse assunto fica para depois: primeiro terminar a Piromante.
@@ -82,7 +82,7 @@ Nomes **[DECIDIDO]** pelo Carlos: **Ataque Duplo**, **Ataque Elemental** e **Tir
   - **[DECIDIDO]** **Não dá dano de magia nem nenhum buff** (Carlos): no PoE muita gente ligava a Righteous Fire só pelo buff. Aqui ela serve para queimar quem está em volta.
   - **[TESTE]** Apaga sozinha com 20% da Vida, por causa da morte permanente (no PoE é com 1 de Vida). Sugestão do Claude, sem objeção.
 - **Números do PoE 1 (referência, nada decidido):** Scorching Ray: 13,7 de fogo por segundo no nível 1, até 8 estágios, cada um a mais soma 80%, no máximo tira 25% da resistência a fogo, Mana 2 a 5, queima por 1,5 s depois de sair. Righteous Fire: por segundo ela perde 90% da Vida máxima e 70% do Escudo, e causa 70% da Vida e 70% do Escudo em volta; raio de 1,8 a 2,3 m; 20% a 39% mais dano de magia; acaba quando ela chega a 1 de Vida.
-- **[PENDENTE]** Se são 3 ou 4 no total (o Carlos chamou a dele de quarta), os nomes e números, o que a queimadura faz, e a ascendência.
+- **[PENDENTE]** O visual dela, o que a queimadura faz, e a ascendência.
 
 ## Tipos (tags)
 
