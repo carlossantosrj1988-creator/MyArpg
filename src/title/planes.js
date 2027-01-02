@@ -942,8 +942,10 @@ function camp(wide) {
   scene.add(touched);
   shine.visible = false;
   // Uma cópia de cada objeto, para achar o contorno dele: bake() junta os de verdade num só
-  const shapes = Object.fromEntries(Object.entries(groups).filter(([name]) => name !== 'fire').map(([name, group]) => [name, group.clone(true)]));
-  const height = { portal: 4.1, tree: 4.2, forge: 3.3, rack: 2.7, chest: 1.4, post: 2.6, banner: 3.1 };
+  hero.update(0, 'sit'); // o contorno dele sai já sentado
+  places.hero = [seat.position.x, seat.position.z];
+  const shapes = Object.fromEntries(Object.entries({ ...groups, hero: seat }).filter(([name]) => name !== 'fire').map(([name, group]) => [name, group.clone(true)]));
+  const height = { portal: 4.1, tree: 4.2, forge: 3.3, rack: 2.7, chest: 1.4, post: 2.6, banner: 3.1, hero: 2.1 };
   return {
     scene, camera, palette: NIGHT, shapes,
     spots: Object.fromEntries(Object.entries(height).map(([name, tall]) => [name, { x: places[name][0], z: places[name][1], tall }])),

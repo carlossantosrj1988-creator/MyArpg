@@ -59,7 +59,7 @@ export class CampScene extends Phaser.Scene {
 
     this.stash = new StashSystem({ items: this.save.data.chest, inventory });
     this.refreshTwin();
-    this.status = new StatusPanel(this, this.hero, () => { this.training.busy = false; });
+    this.status = new StatusPanel(this, this.hero, () => { this.statusFrom.busy = false; });
     this.items = new ItemsPanel(this, this.hero, closed, { stash: this.stash, stoneStash: new StoneStash({ items: this.save.data.stones, bag: stones }) });
 
     this.camp = new CampScreen({
@@ -89,6 +89,7 @@ export class CampScene extends Phaser.Scene {
     if (spot === 'tree') this.tree.show();
     if (spot === 'post') this.openTraining();
     if (spot === 'banner') this.openSkills();
+    if (spot === 'hero') { this.statusFrom = this.camp; this.status.show('summary'); } // quem abriu é quem volta
     const mode = { forge: 'craft', rack: 'equip', chest: 'chest' }[spot];
     if (mode) this.items.show(mode);
   }
@@ -121,7 +122,7 @@ export class CampScene extends Phaser.Scene {
   openTraining() {
     this.training = new TrainingScreen({
       attacks: this.hero.attacks,
-      onDetails: () => this.status.show('offense'),
+      onDetails: () => { this.statusFrom = this.training; this.status.show('offense'); },
       onBack: () => { this.camp.busy = false; }
     });
   }
