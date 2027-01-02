@@ -19,10 +19,10 @@ const setup = (...names) => {
 
 test('toda estrela média tem uma passiva, sem nome repetido', () => {
   const ids = TREE_LAYOUT.nos.filter(({ tipo }) => tipo === 'maior').map(({ id }) => id);
-  assert.equal(ids.length, 75);
+  assert.equal(ids.length, 76);
   assert.deepEqual(ids.filter((id) => !MEDIUMS.get(id)?.lines.length), []);
-  assert.equal(MEDIUMS.size, 75);
-  assert.equal(new Set([...MEDIUMS.values()].map(({ name }) => name)).size, 75);
+  assert.equal(MEDIUMS.size, 76);
+  assert.equal(new Set([...MEDIUMS.values()].map(({ name }) => name)).size, 76);
 });
 
 test('três médias com Vida em toda região; no DES são duas, porque o Carlos tirou a do Lobo', () => {
@@ -73,7 +73,7 @@ test('dano em média é sempre % mais, e vale também para o extra do elemento',
   const near = (a, b) => assert.ok(Math.abs(a - b) < 1e-9, `${a} ${b}`);
   near(fire('LÂMINA EM BRASA'), 0.3);
   near(fire('LÂMINA EM BRASA', 'CORAÇÃO DE FOGO'), 0.39);
-  near(fire('LÂMINA EM BRASA', 'CORAÇÃO DE FOGO', 'CORAÇÃO DO TITÃ'), 0.468);
+  near(fire('LÂMINA EM BRASA', 'CORAÇÃO DE FOGO', 'FOCO ELEMENTAL'), 0.468);
 });
 
 test('sequências: a Série repete 2 vezes, o Terceiro Rugido soma nela e o ritmo médio não muda', async () => {

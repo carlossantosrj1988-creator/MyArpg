@@ -61,6 +61,7 @@ export const SMALL_PASSIVES = {
   OLHO: { rest: 'mana' },
   LUA: { rest: 'shield' },
   LIVRO: { rest: 'spell' },
+  LENTE: { rest: 'elemental' },
   TITÃ: {
     elemental: 'tita-elemental-1 tita-elemental-2 tita-elemental-3',
     igniteMagnitude: 'tita-fogo-4 tita-fogo-5', // o caminho da Combustão (Carlos)

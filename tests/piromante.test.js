@@ -5,7 +5,7 @@ globalThis.Phaser = { GameObjects: { Arc: class {} }, Events: { EventEmitter: cl
 const { PlayerStats } = await import('../src/entities/PlayerStats.js');
 const { AttackSystem } = await import('../src/systems/AttackSystem.js');
 const { SupportSystem } = await import('../src/systems/SupportSystem.js');
-const { Afflictions, getBurnTaken } = await import('../src/systems/Afflictions.js');
+const { Afflictions, getBurnTaken, getMelted, getWeakened } = await import('../src/systems/Afflictions.js');
 const { FlameSkills } = await import('../src/systems/FlameSkills.js');
 const { DamageMeter } = await import('../src/systems/DamageMeter.js');
 const { CombatSystem } = await import('../src/systems/CombatSystem.js');
@@ -328,4 +328,31 @@ test('árvore: Tocha com dois caminhos até uma média, que aumenta toda queimad
   assert.deepEqual([total('igniteMagnitude'), total('igniteChance'), total('igniteMelt')], [20, 10, 19]);
   near(hero({ pira: 1 }, [['moreBurning', 25]]).attacks.getPyreFactor(), 1.5);
   near(hero({ manto: 1 }, [['moreBurning', 25]]).attacks.getFlame('manto').dps, 3.5 * 1.25);
+});
+
+test('Equilíbrio: acertou com um elemento, os outros dois perdem 10% por 5 segundos, e pode ficar negativo', () => {
+  const enemy = foe({}, { resist: { cold: 5, lightning: 40 }, hp: 1e6 });
+  enemy.takeDamage = () => false;
+  const system = field(enemy);
+  const combat = new CombatSystem({}, system, { solid: [] });
+  const blow = (type) => combat.damage(enemy, { damage: { [type]: [100, 100] }, equilibrium: 10, criticalChance: 0, criticalMultiplier: 2, doubleChance: 0, mode: 'melee' });
+  blow('fire');
+  assert.deepEqual(['fire', 'cold', 'lightning'].map((type) => getMelted(enemy, type)), [0, 10, 10]);
+  assert.deepEqual([getWeakened(enemy).resist.cold, getWeakened(enemy).resist.lightning], [-5, 30]);
+  blow('cold');
+  near(getBurnTaken(enemy), 1.1); // vale para o dano com o tempo
+  run(system, 5020);
+  assert.equal(getWeakened(enemy), enemy.type);
+  blow('physical');
+  assert.equal(enemy.unbalanced ?? null, null);
+});
+
+test('o Foco Elemental saiu do Titã: fica na Lente, com 4 pequenas de dano elemental, e tira a ignição', () => {
+  const tree = new PassiveTree();
+  assert.deepEqual([MEDIUMS.get('tita-elemental-4').name, MEDIUMS.get('lente-5').name], ['EQUILÍBRIO', 'FOCO ELEMENTAL']);
+  assert.ok(tree.neighbors.get('e-AN').includes('lente-1'));
+  tree.activatePath('lente-5', 0, 200);
+  const total = (stat) => tree.getModifiers().filter((one) => one.stat === stat).reduce((sum, { value }) => sum + value, 0);
+  assert.deepEqual([total('elementalDamage'), total('moreElemental'), total('noAilments')], [40, 20, 1]);
+  assert.equal(hero({ pira: 1 }, [['noAilments', 1]]).attacks.current().igniteChance, 0);
 });

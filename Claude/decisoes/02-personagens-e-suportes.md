@@ -132,8 +132,11 @@ Hoje a única canalizada é o **Feixe Solar**. No código: `FlameSkills.interrup
 - **[DECIDIDO]** **Burning Damage** vira média numa ramificação nova na Força, à esquerda do Martelo, descendo perto do Javali. Entrada com 10% de magnitude; um caminho de 2 com **5% de chance de ignição** cada, outro de 2 com **10% de magnitude** cada; os dois chegam na mesma média. **[TESTE]** desenho TOCHA, média FOGO VIVO, 25% mais dano em todas as queimaduras dela (ignição, Feixe Solar e Manto Ardente).
 - **[DECIDIDO]** O **Javali** subiu, para o desenho não encostar no nó de atributo.
 - **[DECIDIDO]** **Ignite Proliferation** é suporte, não passiva: a ideia é uma **corrente de ignição**. **[TESTE]** nome Queimada, raro (30), tipo novo **Ignição** (só a PIRA tem); passa para quem está a 90 px, um pulo a cada 0,25 s; quem recebe passa adiante, sempre com o tempo que faltava na primeira.
-- **[PENDENTE]** Immolate, Elemental Proliferation e Deadly Ailments: ele ainda não falou delas.
-- **[PENDENTE]** O Coração do Titã, que é caminho obrigatório até a Combustão, diz que os golpes não queimam. A regra ainda não está ligada. Se ligar, a Combustão não serve para nada.
+- **[PENDENTE]** Immolate e Elemental Proliferation: ainda sem lugar.
+- **[DECIDIDO]** (0.102) O **Coração do Titã** barrava a ignição (era a Elemental Focus). Virou **EQUILÍBRIO**, a parte boa da Elemental Equilibrium: quem você acerta com um elemento perde **10% de resistência aos outros dois**. É a resistência do inimigo que cai, **não é penetração**: vale para dano com o tempo e pode ficar negativa. **[TESTE]** dura 5 segundos (como no PoE); vale a partir do golpe seguinte.
+- **[DECIDIDO]** (0.102) A **Elemental Focus** foi para uma ramificação própria, três casas à esquerda do Titã, subindo em curva para o lado dele, com **4 pequenas de 10% de dano elemental**. **[TESTE]** desenho LENTE, nome FOCO ELEMENTAL; mantém 20% mais dano elemental. A parte que proíbe ficou ligada: com ela, a PIRA não causa ignição. Feixe Solar e Manto Ardente continuam, porque não são ignição.
+- **[DECIDIDO]** Médias do caminho do Titã não têm lado negativo.
+- **[PENDENTE]** **Deadly Ailments** vai virar uma ramificação própria de Aflição, entre INT e DES. Falta ele dizer onde e como.
 
 ## Suportes de Feixe e Canalizar (candidatos, o Carlos vai escolher)
 

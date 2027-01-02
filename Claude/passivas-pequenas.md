@@ -29,6 +29,7 @@ Valor **por pequena**. Sem número dito por ele: o do PoE 1, como [TESTE].
 
 INT fechado. O Carlos quis fazer o Titã logo em seguida, antes de DES + INT (parado na Libélula).
 
+- **LENTE** [DECIDIDO] (0.102): 10% de dano elemental em cada uma das 4.
 - **TITÃ** [DECIDIDO]: tronco (3) com 10% de dano elemental aumentado em cada. Lado do fogo (6) com 12% de dano de fogo aumentado em cada, lado do gelo (6) com 12% de gelo, lado do raio (6) com 12% de raio, braços e chifres inclusos. Na 0.101, as 2 do caminho da Combustão viraram 10% de magnitude da ignição.
 
 ## DES + INT

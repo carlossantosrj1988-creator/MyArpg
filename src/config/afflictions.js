@@ -1,5 +1,6 @@
 // Aflições: o que continua doendo depois do golpe. Aflição é o nome de todas; ignição é a primeira que existe.
 // Regra do Carlos, com a base do PoE 2: parte do dano final do golpe, por segundo. Passa pela resistência, e nunca pela Defesa.
+export const EQUILIBRIUM_TIME = 5000; // passiva Equilíbrio
 export const IGNITE = Object.freeze({ share: 20, duration: 5000 }); // % do golpe por segundo. Magnitude mexe só nestes 20
 
 // Feixe Solar e Manto Ardente: números da Piromante

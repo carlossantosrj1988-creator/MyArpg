@@ -227,7 +227,7 @@ export class AttackSystem {
       pierce: Math.floor(sum('pierce')),
       repeats: basic ? 0 : Math.floor(mode === 'melee' ? sum('meleeRepeat') : spell ? sum('spellRepeat') : 0),
       moreClose: base?.item === 'sword' ? sum('swordClose') : 0,
-      cull: sum('cull'),
+      cull: sum('cull'), equilibrium: sum('equilibrium'),
       moreAgainstLowLife: mode === 'melee' ? sum('moreAgainstLowLife') : 0,
       ...DELIVERY[mode]
     };
@@ -238,7 +238,7 @@ export class AttackSystem {
     if (attack.speed) attack.speed *= percent(sum('projectileSpeed')) * this.stats.product('moreProjectileSpeed');
     if (attack.speed) attack.range *= attack.speed / DELIVERY[mode].speed; // mais rápido vai mais longe, como no PoE 1
     // melt: quanto de resistência a fogo perde quem ela põe em ignição (passiva Combustão)
-    if (wand) Object.assign(attack, { pyre: this.getPyreFactor(), igniteChance: Math.min(100, skill.chance + sum('igniteChance')), melt: sum('igniteMelt') });
+    if (wand) Object.assign(attack, { pyre: this.getPyreFactor(), igniteChance: sum('noAilments') ? 0 : Math.min(100, skill.chance + sum('igniteChance')), melt: sum('igniteMelt') });
     attack.collides = mode !== 'melee' && !wand && sum('terrainCollision') > 0;
     const getHit = () => Object.values(damage).reduce((total, [min, max]) => total + (min + max) / 2, 0);
     const hit = getHit();
@@ -299,7 +299,7 @@ export class AttackSystem {
       ...DELIVERY.spell, spell: true, triggered: true, gems: new Set(), damage: { [type]: getSpellDamage(this.stats.level).map((value) => value * more) },
       criticalChance: Math.min(100, TEST_SPELL.criticalChance * percent(sum('criticalChance') + sum('spellCriticalChance')) * this.stats.product('moreCriticalChance')),
       criticalMultiplier: BASE_CRITICAL_MULTIPLIER + sum('criticalBonus') + sum('spellCriticalBonus'),
-      doubleChance: sum('spellDoubleDamageChance'), cull: sum('cull'), areaScale: Math.sqrt(percent(sum('areaSize')) * this.stats.product('moreAreaSize'))
+      doubleChance: sum('spellDoubleDamageChance'), cull: sum('cull'), equilibrium: sum('equilibrium'), areaScale: Math.sqrt(percent(sum('areaSize')) * this.stats.product('moreAreaSize'))
     };
   }
 

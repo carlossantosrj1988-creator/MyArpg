@@ -2,7 +2,7 @@
 
 Gerado por `tools/mapa-passivas.mjs`. Não editar à mão. As decisões estão em `passivas-pequenas.md`.
 
-- 284 pequenas: 249 funcionam e 35 esperam uma regra que o jogo ainda não tem.
+- 288 pequenas: 253 funcionam e 35 esperam uma regra que o jogo ainda não tem.
 - Pequenas somam (aumentado). O "mais" das médias multiplica.
 
 ## INT
@@ -18,6 +18,7 @@ Gerado por `tools/mapa-passivas.mjs`. Não editar à mão. As decisões estão e
 | CRISTAL | 4× 4% de escudo de vida | **BARREIRA DE CRISTAL**: 20% de escudo de vida. 5% de vida máxima. 10% de recuperação do escudo |
 | MAGO | 4× 6% de velocidade de conjuração | **ECO**: Suas magias se repetem mais 1 vez. você fica preso no lugar até a repetição sair. Você conjura 40% mais rápido |
 | CHAVE | 2× 10% de duração de habilidade reduzida *(falta ligar)*<br>2× 10% de duração de habilidade aumentada *(falta ligar)* | **ABREVIAR**: Habilidades duram 40% menos e dão 10% mais dano *(falta ligar)*<br>**PROLONGAR**: Habilidades duram 30% mais *(falta ligar)* |
+| LENTE | 4× 10% de dano elemental | **FOCO ELEMENTAL**: 20% mais dano elemental. Seus golpes não causam ignição, não congelam e não eletrificam |
 
 ## DES + INT
 
@@ -94,4 +95,4 @@ Gerado por `tools/mapa-passivas.mjs`. Não editar à mão. As decisões estão e
 
 | Constelação | Pequenas | Médias |
 |---|---|---|
-| TITÃ | 3× 10% de dano elemental<br>4× 12% de dano de fogo<br>6× 12% de dano de gelo<br>6× 12% de dano de raio<br>2× 10% de magnitude da ignição | **CORAÇÃO DO TITÃ**: 20% mais dano elemental. Seus golpes não queimam, não congelam e não eletrificam *(falta ligar)*<br>**CORAÇÃO DE FOGO**: 30% mais dano de fogo. Ignora 6% da resistência a fogo *(falta ligar)*<br>**CORAÇÃO DE GELO**: 30% mais dano de gelo. Ignora 6% da resistência a gelo *(falta ligar)*<br>**CORAÇÃO DE RAIO**: 30% mais dano de raio. Ignora 6% da resistência a raio *(falta ligar)*<br>**COMBUSTÃO**: +10% de chance de ignição. Quem está em ignição perde 19% de resistência a fogo<br>**ANDAR NA BRASA**: 25% mais dano de fogo. +15% de resistência a fogo<br>**RACHAR**: Ignora 15% da resistência a gelo *(falta ligar)*<br>**HIPOTERMIA**: 20% mais dano em inimigos resfriados *(falta ligar)*. 20% de chance de congelar inimigos resfriados *(falta ligar)*<br>**CONDUZIR**: Ignora 15% da resistência a raio *(falta ligar)*<br>**PALAVRA ELÉTRICA**: Você ganha 15% do dano como raio extra |
+| TITÃ | 3× 10% de dano elemental<br>4× 12% de dano de fogo<br>6× 12% de dano de gelo<br>6× 12% de dano de raio<br>2× 10% de magnitude da ignição | **EQUILÍBRIO**: Quem você acerta com um elemento perde 10% de resistência aos outros dois por 5 segundos<br>**CORAÇÃO DE FOGO**: 30% mais dano de fogo. Ignora 6% da resistência a fogo *(falta ligar)*<br>**CORAÇÃO DE GELO**: 30% mais dano de gelo. Ignora 6% da resistência a gelo *(falta ligar)*<br>**CORAÇÃO DE RAIO**: 30% mais dano de raio. Ignora 6% da resistência a raio *(falta ligar)*<br>**COMBUSTÃO**: +10% de chance de ignição. Quem está em ignição perde 19% de resistência a fogo<br>**ANDAR NA BRASA**: 25% mais dano de fogo. +15% de resistência a fogo<br>**RACHAR**: Ignora 15% da resistência a gelo *(falta ligar)*<br>**HIPOTERMIA**: 20% mais dano em inimigos resfriados *(falta ligar)*. 20% de chance de congelar inimigos resfriados *(falta ligar)*<br>**CONDUZIR**: Ignora 15% da resistência a raio *(falta ligar)*<br>**PALAVRA ELÉTRICA**: Você ganha 15% do dano como raio extra |

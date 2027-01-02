@@ -5,7 +5,7 @@ import { PLAYER } from '../config/constants.js';
 import { LOW_LIFE } from '../config/attack.js';
 import { SUPPORT_RULES } from '../config/supports.js';
 import { rollHit } from './AttackSystem.js';
-import { getMelted } from './Afflictions.js';
+import { getWeakened } from './Afflictions.js';
 export class CombatSystem {
   // onHit: chamado uma vez por monstro acertado
   // owner: de quem são estes golpes (o personagem ou a duplicata)
@@ -58,6 +58,7 @@ export class CombatSystem {
     const { amount, critical } = rollHit(attack, Math.random, { criticalGuard: enemy.type.criticalGuard });
     this.enemySystem.focusOn(enemy);
     enemy.vision.hit();
+    if (attack.equilibrium) this.enemySystem.afflictions.unbalance(enemy, attack);
     const lit = Math.random() * 100 < attack.igniteChance;
     this.effects?.pyre?.(enemy, lit, critical);
     this.onHit?.(enemy);
@@ -67,8 +68,8 @@ export class CombatSystem {
   damage(enemy, attack, closeness = 0) {
     if (!this.lands(enemy, attack)) return;
     const rules = this.enemySystem.monsterMods;
-    const melted = getMelted(enemy);
-    const { amount: rolled, critical } = rollHit(attack, Math.random, melted ? { ...enemy.type, resist: { ...enemy.type.resist, fire: (enemy.type.resist?.fire ?? 0) - melted } } : enemy.type);
+    const { amount: rolled, critical } = rollHit(attack, Math.random, getWeakened(enemy));
+    if (attack.equilibrium) this.enemySystem.afflictions.unbalance(enemy, attack);
     const low = enemy.hp <= enemy.type.hp * LOW_LIFE ? attack.moreAgainstLowLife ?? 0 : 0;
     const full = Math.round(rolled * (1 + low / 100) * (1 + (attack.moreClose ?? 0) * closeness / 100) * (rules?.getDealt(this.owner) ?? 1));
     this.enemySystem.focusOn(enemy);

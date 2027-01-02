@@ -25,10 +25,14 @@ export const TREE_EDITS = {
     { id: 'sol-3', tipo: 'pequena', x: 866, y: 995 }, { id: 'sol-4', tipo: 'pequena', x: 869, y: 949 }, // o lado do Escudo
     // Tocha (0.101): entre o Martelo e o Javali. Uma entrada, dois caminhos de duas e uma média só. Fica por último: a ordem dá o nome
     { id: 'tocha-1', tipo: 'pequena', x: 912, y: 2244 }, { id: 'tocha-2', tipo: 'pequena', x: 867, y: 2290 }, { id: 'tocha-3', tipo: 'pequena', x: 867, y: 2352 },
-    { id: 'tocha-4', tipo: 'pequena', x: 957, y: 2290 }, { id: 'tocha-5', tipo: 'pequena', x: 957, y: 2352 }, { id: 'tocha-6', tipo: 'maior', x: 912, y: 2404 }
+    { id: 'tocha-4', tipo: 'pequena', x: 957, y: 2290 }, { id: 'tocha-5', tipo: 'pequena', x: 957, y: 2352 }, { id: 'tocha-6', tipo: 'maior', x: 912, y: 2404 },
+    // Lente (0.102): três casas à esquerda do Titã, subindo em curva para o lado dele
+    { id: 'lente-1', tipo: 'pequena', x: 1150, y: 446 }, { id: 'lente-2', tipo: 'pequena', x: 1180, y: 390 }, { id: 'lente-3', tipo: 'pequena', x: 1240, y: 366 },
+    { id: 'lente-4', tipo: 'pequena', x: 1272, y: 312 }, { id: 'lente-5', tipo: 'maior', x: 1262, y: 248 }
   ],
   link: [['e-AM', 'g310'], ['e-AM', 'g313'], ['g19', 'g22'], ['g242', 'polvo-1'], ['polvo-1', 'polvo-2'], ['polvo-2', 'g247'],
     ['g54', 'borboleta-1'], ['borboleta-1', 'g55'], ['c5-6', 'sol-1'], ['sol-1', 'sol-2'], ['sol-2', 'sol-3'], ['sol-3', 'sol-4'], ['sol-4', 'g278'],
     ['c2-9', 'g284'], ['g285', 'arco-1'], ['arco-1', 'arco-2'], ['arco-2', 'arco-3'], ['g285', 'arco-4'], ['arco-4', 'arco-5'], ['arco-5', 'arco-6'],
-    ['m-T', 'tocha-1'], ['tocha-1', 'tocha-2'], ['tocha-2', 'tocha-3'], ['tocha-3', 'tocha-6'], ['tocha-1', 'tocha-4'], ['tocha-4', 'tocha-5'], ['tocha-5', 'tocha-6']]
+    ['m-T', 'tocha-1'], ['tocha-1', 'tocha-2'], ['tocha-2', 'tocha-3'], ['tocha-3', 'tocha-6'], ['tocha-1', 'tocha-4'], ['tocha-4', 'tocha-5'], ['tocha-5', 'tocha-6'],
+    ['e-AN', 'lente-1'], ['lente-1', 'lente-2'], ['lente-2', 'lente-3'], ['lente-3', 'lente-4'], ['lente-4', 'lente-5']]
 };

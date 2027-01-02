@@ -83,6 +83,8 @@ export const MEDIUM_PASSIVES = {
   OLHO: [{ name: 'SURTO ARCANO', lines: [['AO GASTAR MANA COM MAGIAS, POR 4 S: 14% MAIS DANO DE MAGIA, 20% DE CONJURAÇÃO E 30% DE REGENERAÇÃO DE MANA']] }],
   MAGO: [{ name: 'ECO', lines: [['SUAS MAGIAS SE REPETEM MAIS 1 VEZ. VOCÊ FICA PRESO NO LUGAR ATÉ A REPETIÇÃO SAIR', [flat('spellRepeat', 1)]], ['VOCÊ CONJURA 40% MAIS RÁPIDO', [flat('moreCastSpeed', 40)]]] }],
   LIVRO: [{ name: 'MAGIA CALCULADA', lines: [['MAGIAS DÃO 25% MAIS DANO', [flat('moreSpell', 25)]], ['80% MENOS CHANCE DE CRÍTICO', [flat('moreCriticalChance', -80)]]] }],
+  // Elemental Focus: era o Coração do Titã, mas barrava o caminho da ignição (Carlos)
+  LENTE: [{ name: 'FOCO ELEMENTAL', lines: [['20% MAIS DANO ELEMENTAL', [flat('moreElemental', 20)]], ['SEUS GOLPES NÃO CAUSAM IGNIÇÃO, NÃO CONGELAM E NÃO ELETRIFICAM', [flat('noAilments', 1)]]] }],
   AMPULHETA: [{ name: 'TEMPO CURTO', lines: [['25% MAIS VELOCIDADE DE CONJURAÇÃO', [flat('moreCastSpeed', 25)]]] }],
   CAJADO: [
     { name: 'CONCENTRAR', lines: [['25% MAIS DANO EM ÁREA', [flat('moreArea', 25)]], ['ÁREA 30% MENOR', [flat('moreAreaSize', -30)]]] },
@@ -112,7 +114,7 @@ export const MEDIUM_PASSIVES = {
 
 const heart = (word, type) => [[`30% MAIS DANO DE ${word}`, [flat(`more${type}`, 30)]], [`IGNORA 6% DA RESISTÊNCIA A ${word}`]];
 const TITAN_PASSIVES = {
-  'tita-elemental-4': { name: 'CORAÇÃO DO TITÃ', lines: [['20% MAIS DANO ELEMENTAL', [flat('moreElemental', 20)]], ['SEUS GOLPES NÃO QUEIMAM, NÃO CONGELAM E NÃO ELETRIFICAM']] },
+  'tita-elemental-4': { name: 'EQUILÍBRIO', lines: [['QUEM VOCÊ ACERTA COM UM ELEMENTO PERDE 10% DE RESISTÊNCIA AOS OUTROS DOIS POR 5 SEGUNDOS', [flat('equilibrium', 10)]]] },
   'tita-fogo-3': { name: 'CORAÇÃO DE FOGO', lines: heart('FOGO', 'Fire') },
   'tita-fogo-6': { name: 'COMBUSTÃO', lines: [['+10% DE CHANCE DE IGNIÇÃO', [flat('igniteChance', 10)]], ['QUEM ESTÁ EM IGNIÇÃO PERDE 19% DE RESISTÊNCIA A FOGO', [flat('igniteMelt', 19)]]] },
   'tita-fogo-9': { name: 'ANDAR NA BRASA', lines: [['25% MAIS DANO DE FOGO', [flat('moreFire', 25)]], ['+15% DE RESISTÊNCIA A FOGO', [flat('resistFire', 15)]]] },
