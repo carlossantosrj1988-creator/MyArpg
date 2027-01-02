@@ -60,3 +60,9 @@
 - **[DECIDIDO]** Todo atributo defensivo da base é **0**: defesa, evasão, resistências (físico, fogo, gelo, raio e caos), bloqueio e Escudo.
 - **[PENDENTE]** Blindado e Evasivo dão +100% sobre a base. Com base 0 não fazem nada: dar valor fixo, ou só sair em quem tem defesa ou evasão na ficha.
 - Para comparar, DPS no nível 1 com Ataque Duplo: espada do começo 7,5, mágica boa 13,6, rara perfeita 18,4.
+
+### Crescimento por nível
+
+- **[DECIDIDO]** A cada nível o monstro precisa ganhar atributos, com o PoE 1 de referência.
+- Conferido no PoE 1: uma tabela por nível faz crescer **vida, dano, armadura, evasão e precisão**. Resistência **não** está na tabela: vem do tipo do monstro. Do nível 1 ao 100, a vida vai de 22 a 41.817 e o dano de 5 a 1.758. Mágico tem +50% de vida no nível 1 (+75% no 68) e raro +33% (+100% no 69), fora bônus escondidos.
+- **[PENDENTE]** Proposta do Claude, sobre o nível 1: vida +4% por nível (970 no 100), dano +2,5% (média 46 no 100), defesa +1 e evasão +1 por nível (uns 9% no 100). Resistências continuam em 0, só pela ficha do tipo. Com isso Blindado e Evasivo voltam a funcionar do nível 2 em diante.
