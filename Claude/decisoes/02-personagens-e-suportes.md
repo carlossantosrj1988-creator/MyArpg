@@ -118,6 +118,24 @@ Nomes **[DECIDIDO]** pelo Carlos: **Ataque Duplo**, **Ataque Elemental** e **Tir
 
 Hoje a única canalizada é o **Feixe Solar**. No código: `FlameSkills.interrupt` e `held`. Ao criar outra, usar a mesma regra, e escrever na ficha dela se for exceção.
 
+## Suportes de Feixe e Canalizar (candidatos, o Carlos vai escolher)
+
+**[PENDENTE]** Nada disto está no jogo. Levantado no tlidb (Torchlight Infinite) e na nossa lista do PoE:
+
+| Origem | Nome lá | O que faz lá |
+|---|---|---|
+| TLI, Feixe | Scattershot Beam | +2 feixes, abertos em leque; +3,9% de dano |
+| TLI, Feixe | Focused Beam | feixe 15% mais comprido; +25% de dano |
+| TLI, Feixe | Refracted Prism | +2 refrações: da ponta do feixe sai outro para um inimigo que ele não pegou; +22% de dano; 10% mais curto |
+| TLI, Canalizar | Channeled Depths | +2 no máximo de cargas; +5% de dano |
+| TLI, Canalizar | Channel Preparation | +2 no mínimo de cargas (começa com mais); +11,6% de dano |
+| TLI, Canalizar | Guard | barreira a cada 5 usos, a cada 6 s no mínimo; +25% de dano |
+| PoE 1 | Focused Channelling | dano cresce 9% por segundo, até 60%, e fica mais cara |
+| PoE 1 | Infused Channelling | 20% mais dano e 12% menos dano recebido canalizando |
+| PoE 1 | Cast while Channelling | canalizando, solta outra magia de tempos em tempos |
+
+Os números mudam com o nível do suporte lá; são só referência. Empowered Channeling (TLI) existe, mas a página não mostrou o efeito. Os suportes de repetir (Multistrike e parecidos) não servem em canalizada no TLI.
+
 ## Tipos (tags)
 
 - **[DECIDIDO]** Uma habilidade pode ter vários tipos. Bola de fogo = magia, projétil e área.
@@ -131,6 +149,7 @@ Hoje a única canalizada é o **Feixe Solar**. No código: `FlameSkills.interrup
 - **[TESTE]** A repetição (Golpes em Série) não gasta Mana de novo. Nível de habilidade dos itens soma no nível da habilidade.
 - **[DECIDIDO]** Custos de Mana novos, na 0.69, por nível da habilidade (1-2, 3-5, 6-8, 9-10): Ataque Duplo 1 / 2 / 4 / 6; Ataque Elemental 1,3 / 2,6 / 5,2 / 7,4; Tiros Múltiplos 1,5 / 3 / 6 / 8. Com 20 de Mana no nível 1, dura uns 20, 10 e 8 segundos. Desde a 0.74 a Mana inicial é 30: uns 42, 18 e 14 segundos, já com a regeneração de 1%.
 - O tipo vale para suportes, árvore e itens: cada bônus precisa dizer para qual tipo serve.
+- **[DECIDIDO]** (02/01/2027) Tipos novos: **Canalizar** e **Feixe** (beam). O Feixe Solar tem os dois. Motivo: quase nenhum suporte servia nele; no Torchlight Infinite existe o tipo Beam, com suportes próprios.
 
 ## Suportes
 
