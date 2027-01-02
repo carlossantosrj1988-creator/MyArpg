@@ -34,6 +34,13 @@ Nomes **[DECIDIDO]** pelo Carlos: **Ataque Duplo**, **Ataque Elemental** e **Tir
   5. **Rasgo** (magia, área): um buraco suga os monstros e estoura.
 - **[TESTE]** Começar com uma arma simples, porque o começo do jogo quase não dropa.
 
+### Piromante, o segundo personagem (em criação, só nas anotações)
+
+- **[DECIDIDO]** (02/01/2027) É **uma piromante**, mulher, e com ela entram coisas que estavam esperando. O Carlos cria; nada vai para o jogo até ele dizer.
+- **O que já existe e serve para ela:** varinha e cajado (com nível de magias de fogo), velocidade de conjuração, dano de fogo nos afixos, VULCÃO na árvore e o ramo FOGO do Titã, a suporte Eco.
+- **O que pode ligar junto (estava esperando):** a magia de verdade (hoje varinha e cajado soltam uma magia de teste); **queimar**; as passivas futuras Combustion, Burning Damage, Immolate, Ignite Proliferation, Elemental Proliferation e Deadly Ailments (`suportes-poe1.md`); as suportes que pedem **magia em área**; o chão em chamas e os mods 22 e 23 das pedras.
+- **[PENDENTE]** O jeito dela, as habilidades, o que a queimadura faz, e a ascendência.
+
 ## Tipos (tags)
 
 - **[DECIDIDO]** Uma habilidade pode ter vários tipos. Bola de fogo = magia, projétil e área.
