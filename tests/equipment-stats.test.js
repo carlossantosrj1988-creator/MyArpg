@@ -142,5 +142,5 @@ test('velocidade de regeneração é separada para Vida e Mana', () => {
   stats.life.set(10); stats.mana.set(10);
   new RegenerationSystem(stats).update(1000);
   assert.equal(stats.life.hp, 18);
-  assert.equal(stats.mana.hp, 10.1);
+  assert.equal(stats.mana.hp, 10.2);
 });

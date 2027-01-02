@@ -44,6 +44,7 @@
    - **[TESTE]** No treino ele usa a arma equipada, com os mesmos golpes e crítico da partida; mostra o DPS medido ao lado do DPS da conta. CONTAS abre o passo a passo.
    - **[TESTE]** O **estandarte com a espada** abre as habilidades (0.29). Na base a vida e a mana enchem.
    - **[DECIDIDO]** Tocar no **próprio personagem**, sentado na fogueira, abre a tela de **Status** (0.71). É a mesma tela da partida e do treino, com Resumo, Ofensiva e Defensiva.
+   - **[DECIDIDO]** O Status mostra **o que FOR, DES e INT dão** (0.73): a cada quantos pontos, o quê, e quanto já está rendendo.
    - A regra "identificar, equipar e craftar só na base" está valendo. Para testar, a partida tem um botão BASE que sai na hora.
    - O baú guarda equipamentos. **[DECIDIDO]** Pedras também vão para o baú, numa aba por tier (ver `03-modos-fases-e-pedras.md`). **[PENDENTE]** Se as moedas também vão, porque quem morre perde o que carregava.
    - No código: `src/scenes/CampScene.js`, `src/title/CampScreen.js`, `src/title/TrainingScreen.js`, `src/systems/DamageMeter.js`, `src/systems/StashSystem.js`.

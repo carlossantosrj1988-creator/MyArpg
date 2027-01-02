@@ -94,6 +94,14 @@ html, body {
 .st-row b { color: #fff; text-align: right; font-variant-numeric: tabular-nums; }
 .st-row small { display: block; font-size: 13px; font-weight: 400; color: #a9b3dd; }
 .st-row.big b { font-size: 26px; line-height: 1.1; color: #ffd23f; }
+/* O que FOR, DES e INT dão: três colunas, ou uma embaixo da outra em tela estreita */
+.st-card.wide { grid-column: 1 / -1; }
+.st-gains { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 190px), 1fr)); gap: 4px 20px; }
+.st-gains h4 { margin: 0; font-size: 15px; }
+.st-gains .for h4 { color: #ff5a70; }
+.st-gains .des h4 { color: #4dff65; }
+.st-gains .int h4 { color: #76a5ff; }
+.st-gains .st-row { padding: 5px 0; font-size: 14px; }
 .st-row.fire span { color: #ff7a5c; }
 .st-row.cold span { color: #7cc8ff; }
 .st-row.light span { color: #ffe066; }

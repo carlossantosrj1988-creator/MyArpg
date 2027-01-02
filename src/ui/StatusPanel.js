@@ -1,3 +1,4 @@
+import { CONVERSIONS } from '../config/attributes.js';
 import { padControl } from '../systems/PadControl.js';
 import { DomPad } from './padHandlers.js';
 import { getBlock } from '../systems/DefenseSystem.js';
@@ -11,6 +12,12 @@ const ATTRIBUTES = [
   { key: 'dexterity', label: 'DES', css: 'des' },
   { key: 'intelligence', label: 'INT', css: 'int' }
 ];
+// O que cada atributo rende: [nome, é em %?]
+const GAINS = {
+  life: ['de Vida'], defense: ['de Defesa'], maxDefense: ['no limite da Defesa', true],
+  evasion: ['de Evasão'], maxEvasion: ['no limite da Evasão', true],
+  mana: ['de Mana'], energyShield: ['de Escudo de Vida', true], aura: ['de Aura', true]
+};
 const TABS = [
   { key: 'summary', label: 'RESUMO' },
   { key: 'offense', label: 'OFENSIVA' },
@@ -86,12 +93,24 @@ export class StatusPanel {
     return this.game.spirit?.getSnapshot() ?? { maximum, spent: 0, available: maximum };
   }
 
+  // Lido da mesma tabela que o jogo usa na conta: mudou lá, muda aqui
+  buildAttributes() {
+    const { values, attributeGains } = this.game.player.stats;
+    return card('O QUE CADA ATRIBUTO DÁ', `<div class="st-gains">${ATTRIBUTES.map(({ key, label, css }) =>
+      `<div class="${css}"><h4>${label} ${number(values[key], 0)}</h4>${CONVERSIONS.map((gain, index) => {
+        if (gain.from !== key) return '';
+        const [name, percent] = GAINS[gain.stat];
+        const amount = (value) => `+${number(value)}${percent ? '%' : ''}`;
+        return row(`A cada ${gain.every}: ${amount(gain.value)} ${name}`, amount(attributeGains[index]));
+      }).join('')}</div>`).join('')}</div><p>À direita, quanto você já ganha agora.</p>`, 'wide');
+  }
+
   buildSummary() {
     const { life, mana, energyShield, values: v, level } = this.game.player.stats;
     const aura = this.aura();
     const xp = this.game.experience.snapshot();
     const next = xp.experience + xp.experienceToNextLevel;
-    return card('RECURSOS',
+    return this.buildAttributes() + card('RECURSOS',
       bar('Vida', life.hp, life.maxHp, 'life') +
       bar('Mana', mana.hp, mana.maxHp, 'mana') +
       bar('Escudo de Vida', energyShield.hp, energyShield.maxHp, 'shield') +

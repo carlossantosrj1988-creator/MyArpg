@@ -76,6 +76,7 @@ export class PlayerStats {
       kind: c.kind,
       value: Math.floor(Math.floor(values[c.from] / c.every) * c.value * (c.from === 'strength' && c.stat === 'life' ? 1 - lessLife / 100 : 1))
     }));
+    this.attributeGains = fromAttributes.map(({ value }) => value); // na ordem de CONVERSIONS, para a tela de Status
     // Keystone Bateria Arcana: só o valor fixo do Escudo vira Mana, antes de qualquer %
     const converted = sumOf('shieldToMana', []).flat > 0;
     if (converted) fromAttributes.push({ stat: 'mana', kind: 'flat', value: Math.max(0, this.base.energyShield + sumOf('energyShield', []).flat) });
