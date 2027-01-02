@@ -155,3 +155,64 @@ test('FEIXE SOLAR: rolar, correr e teletransportar cortam; volta sozinho e sem c
   go(200); assert.deepEqual([flames.beam, flames.charges], [null, 0]);
   go(80); assert.ok(flames.beam);
 });
+
+// Feixe com suportes: charges já carregadas
+function beamWith(ids, foes, charges = 0) {
+  const { stats, supports, attacks } = hero({ lingua: 5 });
+  supports.of('lingua').splice(0, 9, ...ids);
+  const system = field(...foes);
+  const flames = new FlameSkills({ player: { x: 0, y: 0 }, enemySystem: system, attacks, walls: { solid: [] } });
+  flames.toggle('lingua');
+  flames.charges = charges;
+  return { stats, flames, system, attacks, go: (ms) => run(system, ms, (delta) => flames.update(delta)) };
+}
+
+test('suportes de feixe: servem no Feixe Solar e em mais ninguém', () => {
+  const { supports } = hero({ lingua: 5 });
+  supports.of('lingua').splice(0, 9, 'prism');
+  assert.deepEqual([...supports.getActive(['cost', 'beam', 'channel'], 'lingua')], ['prism']);
+  assert.ok(!supports.getActive(['attack', 'cost'], 'lingua').has('prism'));
+});
+
+test('Feixe Espalhado: mais 2 em leque, sem dano a mais, e quem está em dois queima uma vez só', () => {
+  const side = (degrees, far) => foe({ x: Math.cos(degrees * Math.PI / 180) * far, y: Math.sin(degrees * Math.PI / 180) * far });
+  const foes = [side(0, 100), side(20, 110), side(-20, 120), side(50, 100)];
+  const { flames, system, go } = beamWith(['beam-spread'], foes);
+  go(40);
+  assert.deepEqual([flames.beam.rays.length, flames.beam.hits.length], [3, 3]);
+  for (const one of foes.slice(0, 3)) near(system.afflictions.getDps(one), 3.5);
+  const close = beamWith(['beam-spread'], [foe({ x: 24 })]); // colada nela: os três passam nela
+  close.go(1000);
+  assert.ok(close.flames.beam.rays.every(({ hits }) => hits.length));
+  near(close.system.group.getChildren()[0].lost, 3.5, 0.1);
+});
+
+test('Prisma: da ponta nascem 2, em quem nenhum feixe pegou, e não passa de longe nem de parede', () => {
+  const foes = [foe({ x: 100 }), foe({ x: 160 }), foe({ x: 120, y: 90 }), foe({ x: 130, y: -140 }), foe({ x: 100, y: 400 })];
+  const { flames, system, go } = beamWith(['prism'], foes);
+  go(40);
+  const [main, ...children] = flames.beam.rays;
+  assert.deepEqual([main.hits, children.map(({ hits }) => hits[0]), children.every(({ x, child }) => x === 100 && child)], [[foes[0]], [foes[1], foes[2]], true]);
+  near(system.afflictions.getDps(foes[2]), 3.5);
+  assert.equal(foes[3].lost + foes[4].lost, 0);
+  const all = beamWith(['prism', 'beam-spread'], foes); // os três feixes nunca repetem alvo
+  all.go(40);
+  const list = all.flames.beam.rays.flatMap(({ hits }) => hits);
+  assert.equal(new Set(list).size, list.length);
+});
+
+test('Farol: gira sempre aceso, com metade dos alvos, e as cargas não caem entre uma volta e outra', () => {
+  const line = [60, 100, 140, 180, 220].map((x) => foe({ x }));
+  const { flames, go } = beamWith(['lighthouse'], line, 8);
+  let most = 0;
+  for (let i = 0; i < 130; i++) { go(20); most = Math.max(most, flames.beam.hits.length); }
+  assert.equal(most, 3); // 5 alvos viram 3
+  assert.ok(line.slice(0, 3).every(({ lost }) => lost > 0) && line[3].lost === 0);
+  const slow = beamWith(['lighthouse'], [foe({ x: 60 })]);
+  slow.go(6100);
+  assert.ok(slow.flames.charges >= 1);
+  const empty = beamWith(['lighthouse'], []);
+  const mana = empty.stats.mana.hp;
+  empty.go(1000);
+  assert.ok(empty.flames.beam && empty.stats.mana.hp < mana); // aceso sem ninguém, e gastando
+});

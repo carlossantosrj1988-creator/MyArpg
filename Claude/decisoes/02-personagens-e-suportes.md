@@ -120,7 +120,7 @@ Hoje a única canalizada é o **Feixe Solar**. No código: `FlameSkills.interrup
 
 ## Suportes de Feixe e Canalizar (candidatos, o Carlos vai escolher)
 
-**[PENDENTE]** Nada disto está no jogo. Levantado no tlidb (Torchlight Infinite) e na nossa lista do PoE:
+Levantado no tlidb (Torchlight Infinite) e na nossa lista do PoE:
 
 | Origem | Nome lá | O que faz lá |
 |---|---|---|
@@ -136,9 +136,16 @@ Hoje a única canalizada é o **Feixe Solar**. No código: `FlameSkills.interrup
 
 **Respostas do Carlos:**
 
-- **[DECIDIDO]** **Feixe Espalhado** (Scattershot Beam): entra, e **não aumenta dano**. Só os 2 feixes a mais. **[PENDENTE]** quanto de dano cada feixe extra faz.
+- **[DECIDIDO]** **Feixe Espalhado** (Scattershot Beam): entra, e **não aumenta dano**. Só os 2 feixes a mais.
 - **[DECIDIDO]** **Feixe Focado** (Focused Beam): **fora**, específico demais.
-- **[PENDENTE]** **Prisma** (Refracted Prism): ele perguntou se é como o Chain. É parecido: no TLI as refrações saem todas da ponta do feixe, uma para cada inimigo não atingido; no Chain, o mesmo projétil pula de um para o outro. Falta ele escolher o jeito.
+- **[DECIDIDO]** **Prisma** (Refracted Prism): entra, **abrindo da ponta** do feixe, e não pulando como o Chain.
+- **[DECIDIDO]** **Farol** (nome do Claude, **[TESTE]**; a ideia é do Carlos): os feixes ficam **ativos** e **giram em volta do jogador**, pegando **menos alvos**.
+- **Feito (0.94), os três com o tipo Feixe. Tudo abaixo é [TESTE]:**
+  - **Espalhado:** 3 feixes, 20 graus entre eles. Cada um tem o limite de alvos das cargas. Os feixes extras dão o dano normal, mas **quem está em dois feixes queima uma vez só**.
+  - **Prisma:** de cada feixe que pegou alguém nascem 2, do último alvo dele, até 170 px, um inimigo por feixe, só em quem nenhum outro pegou. Não passa parede. Mesmo dano. Sem o bônus de dano e sem o encurtamento do TLI.
+  - **Farol:** uma volta a cada 2,4 s, sempre aceso (gasta Mana e deixa ela lenta mesmo sem inimigo). Cada feixe pega **metade dos alvos**, arredondando para cima (8 cargas: 5 viram 3). As cargas sobem enquanto o fogo que ele deixou arde, e só começam a cair depois de uma volta inteira sem ninguém.
+  - Juntos: Farol + Espalhado = 3 feixes divididos na volta; Espalhado + Prisma = até 9 feixes.
+  - Raridades: Prisma incomum (60), Espalhado rara (30), Farol muito rara (12). Com isso são 33 suportes.
 - **[PENDENTE]** Os de canalizar.
 
 Os números mudam com o nível do suporte lá; são só referência. Empowered Channeling (TLI) existe, mas a página não mostrou o efeito. Os suportes de repetir (Multistrike e parecidos) não servem em canalizada no TLI.

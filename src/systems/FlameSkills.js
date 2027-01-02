@@ -1,5 +1,6 @@
 import { BEAM, MANTLE, getBeamFactor, getBeamTargets, getBeamRange } from '../config/afflictions.js';
 import { CHARACTER_SKILLS } from '../config/skills.js';
+import { SUPPORT_RULES } from '../config/supports.js';
 import { stopsShot } from './walls.js';
 
 const shortest = (angle) => Math.atan2(Math.sin(angle), Math.cos(angle));
@@ -12,7 +13,8 @@ export class FlameSkills {
   constructor({ player, enemySystem, attacks, walls, onSelfBurn, onOff }) {
     Object.assign(this, { player, enemySystem, attacks, walls, onSelfBurn, onOff });
     this.on = new Set();
-    this.beam = null; // { angle, length, hits, charges } enquanto sai fogo
+    this.beam = null; // { rays, hits, charges, angle, length } enquanto sai fogo. rays: cada feixe, { x, y, angle, length, hits, child }
+    this.idle = 0; // ms desde que o feixe queimou alguém
     this.charges = 0; // do feixe: ele cresce enquanto queima alguém
     this.wait = 0;
     this.pause = 0; // ms até o feixe poder voltar
@@ -63,39 +65,91 @@ export class FlameSkills {
 
   enemies() { return this.enemySystem.group.getChildren().filter((enemy) => enemy.active && !enemy.ghost && !enemy.asleep && !enemy.waiting); }
 
-  // Só sai fogo, e só gasta, com alguém no alcance
+  // Só sai fogo, e só gasta, com alguém no alcance. Com o Farol, fica sempre aceso
   breathe(id, flame, delta) {
     const { player } = this;
+    const { gems } = flame;
+    const spin = gems.has('lighthouse');
     const range = getBeamRange(this.charges);
     const target = this.enemySystem.findNearest(player.x, player.y, range);
-    if (!target) return this.fade(flame, delta);
+    if (!target && !spin) return this.fade(flame, delta);
     const { life, mana } = this.attacks.stats;
-    const pool = flame.gems.has('lifetap') ? life : mana;
+    const pool = gems.has('lifetap') ? life : mana;
     const cost = flame.cost * delta / 1000;
     if (pool.hp <= cost + (pool === life ? 1 : 0)) { this.quench(id); return; }
     pool.set(pool.hp - cost);
-    // Vira depressa, mas não de estalo
-    const gap = shortest(Math.atan2(target.y - player.y, target.x - player.x) - this.angle);
-    const turn = BEAM.turn * delta / 1000;
-    this.angle = this.cold || Math.abs(gap) <= turn ? this.angle + gap : this.angle + Math.sign(gap) * turn;
-    const wall = this.reach(this.angle, range);
-    const line = this.findInLine(wall);
-    // Para no último que consegue pegar: só atravessa quem as cargas deixam
-    const most = getBeamTargets(this.charges);
-    const hits = line.slice(0, most);
-    const length = hits.length === most ? Math.min(wall, hits.at(-1).along) : wall;
-    for (const { enemy } of hits) {
+    if (spin) this.angle = shortest(this.angle + Math.PI * 2 * delta / SUPPORT_RULES.lighthouse.lap);
+    else this.aimAt(target, delta);
+
+    const rays = this.castRays(gems, range);
+    const hits = [...new Set(rays.flatMap((ray) => ray.hits))];
+    // Cada um queima uma vez só, por mais feixes que passem nele
+    for (const enemy of hits) {
       this.enemySystem.afflictions.burn(enemy, SOURCE.beam, flame.dps * getBeamFactor(this.charges), BEAM.linger);
       if (this.charges >= BEAM.charges) this.enemySystem.afflictions.expose(enemy, BEAM.exposure, BEAM.exposed);
       enemy.vision.hit();
     }
-    if (hits.length) {
-      this.enemySystem.focusOn(hits.find(({ enemy }) => enemy === target)?.enemy ?? hits[0].enemy);
-      this.wait = Math.max(0, this.wait) + delta;
-      while (this.wait >= flame.step) { this.wait -= flame.step; this.charges = Math.min(BEAM.charges, this.charges + 1); }
-    }
-    this.beam = { angle: this.angle, length, hits: hits.map(({ enemy }) => enemy), charges: this.charges };
+    if (hits.length) this.enemySystem.focusOn(hits.includes(target) ? target : hits[0]);
+    this.beam = { rays, hits, charges: this.charges, angle: this.angle, length: rays[0].length };
+    this.idle = hits.length ? 0 : this.idle + delta;
+    // Girando, ele passa e volta: conta como queimando enquanto o fogo que deixou ainda arde
+    if (hits.length || (spin && this.idle < BEAM.linger)) this.grow(flame, delta);
+    else if (spin && this.idle > SUPPORT_RULES.lighthouse.lap) this.fade(flame, delta); // uma volta inteira sem ninguém
   }
+
+  // Vira depressa, mas não de estalo
+  aimAt(target, delta) {
+    const gap = shortest(Math.atan2(target.y - this.player.y, target.x - this.player.x) - this.angle);
+    const turn = BEAM.turn * delta / 1000;
+    this.angle = this.cold || Math.abs(gap) <= turn ? this.angle + gap : this.angle + Math.sign(gap) * turn;
+  }
+
+  grow(flame, delta) {
+    this.wait = Math.max(0, this.wait) + delta;
+    while (this.wait >= flame.step) { this.wait -= flame.step; this.charges = Math.min(BEAM.charges, this.charges + 1); }
+  }
+
+  // Todos os feixes de agora: o dela, os do Espalhado e os do Prisma
+  castRays(gems, range) {
+    const { beamSpread, prism, lighthouse } = SUPPORT_RULES;
+    const count = 1 + (gems.has('beam-spread') ? beamSpread.beams : 0);
+    const spin = gems.has('lighthouse');
+    const most = spin ? Math.ceil(getBeamTargets(this.charges) * lighthouse.targets) : getBeamTargets(this.charges);
+    const rays = Array.from({ length: count }, (_, i) => {
+      // Parado: o do meio mira, os outros abrem para os lados. Girando: divididos na volta inteira
+      const turn = spin ? i * Math.PI * 2 / count : Math.ceil(i / 2) * (i % 2 ? 1 : -1) * beamSpread.angle;
+      return this.castRay(this.angle + turn, range, most);
+    });
+    if (!gems.has('prism')) return rays;
+    const taken = new Set(rays.flatMap(({ hits }) => hits));
+    const children = [];
+    for (const { hits } of rays) {
+      const from = hits.at(-1);
+      if (!from) continue;
+      const far = (enemy) => Math.hypot(enemy.x - from.x, enemy.y - from.y);
+      const close = this.enemies().filter((enemy) => !taken.has(enemy) && this.canBurn(enemy) && far(enemy) <= prism.range + enemy.type.radius).sort((a, b) => far(a) - far(b));
+      let left = prism.beams;
+      for (const enemy of close) {
+        if (!left) break;
+        const angle = Math.atan2(enemy.y - from.y, enemy.x - from.x), length = far(enemy);
+        if (this.reach(angle, length, from) < length) continue; // parede no meio
+        taken.add(enemy);
+        left--;
+        children.push({ x: from.x, y: from.y, angle, length, hits: [enemy], child: true });
+      }
+    }
+    return [...rays, ...children];
+  }
+
+  // Um feixe que sai dela. Para no último que consegue pegar: só atravessa quem as cargas deixam
+  castRay(angle, range, most) {
+    const { x, y } = this.player;
+    const wall = this.reach(angle, range);
+    const line = this.findInLine(angle, wall).slice(0, most);
+    return { x, y, angle, length: line.length === most ? Math.min(wall, line.at(-1).along) : wall, hits: line.map(({ enemy }) => enemy) };
+  }
+
+  canBurn(enemy) { return !enemy.immune && !this.enemySystem.monsterMods?.isOutOfReach(enemy, this.player); }
 
   // Ligado, mas sem ninguém para queimar: perde uma carga no mesmo tempo que leva para ganhar
   fade(flame, delta) {
@@ -104,19 +158,17 @@ export class FlameSkills {
   }
 
   // Quem está na linha, do mais perto para o mais longe
-  findInLine(length) {
+  findInLine(angle, length) {
     const { x, y } = this.player;
-    const [cos, sin] = [Math.cos(this.angle), Math.sin(this.angle)];
+    const [cos, sin] = [Math.cos(angle), Math.sin(angle)];
     return this.enemies().map((enemy) => {
       const [dx, dy] = [enemy.x - x, enemy.y - y];
       return { enemy, along: dx * cos + dy * sin, side: Math.abs(dy * cos - dx * sin) };
-    }).filter(({ enemy, along, side }) => along >= 0 && along <= length + enemy.type.radius && side <= BEAM.width + enemy.type.radius && !enemy.immune &&
-      !this.enemySystem.monsterMods?.isOutOfReach(enemy, this.player)).sort((a, b) => a.along - b.along);
+    }).filter(({ enemy, along, side }) => along >= 0 && along <= length + enemy.type.radius && side <= BEAM.width + enemy.type.radius && this.canBurn(enemy)).sort((a, b) => a.along - b.along);
   }
 
   // Até a primeira parede
-  reach(angle, range) {
-    const { x, y } = this.player;
+  reach(angle, range, { x, y } = this.player) {
     for (let far = 24; far < range; far += 12) if (stopsShot(this.walls, { x: x + Math.cos(angle) * far, y: y + Math.sin(angle) * far, radius: 3 })) return far;
     return range;
   }

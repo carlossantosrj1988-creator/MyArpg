@@ -63,7 +63,7 @@ export const CHARACTER_SKILLS = Object.freeze({
   }),
   lingua: skill({
     id: 'lingua', name: 'FEIXE SOLAR', short: 'UM RAIO DE FOGO QUE CRESCE ENQUANTO QUEIMA.', // o id ficou do nome antigo, por causa dos registros
-    tags: ['MAGIA', 'FOGO', 'CANALIZAR', 'FEIXE'], fits: ['cost'], toggle: 'beam', weapons: null, needs: 'QUALQUER ARMA',
+    tags: ['MAGIA', 'FOGO', 'CANALIZAR', 'FEIXE'], fits: ['cost', 'beam', 'channel'], toggle: 'beam', weapons: null, needs: 'QUALQUER ARMA',
     mana: [0.8, 0.8, 1.6, 1.6, 1.6, 3.2, 3.2, 3.2, 4.5, 4.5],
     lines: [
       [`UM TOQUE LIGA, OUTRO APAGA. VOCÊ ANDA A ${BEAM.walk}% ENQUANTO ELE QUEIMA.`, true],

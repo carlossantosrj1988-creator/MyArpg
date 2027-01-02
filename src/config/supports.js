@@ -1,4 +1,4 @@
-// Suportes: as 30 que o Carlos escolheu entre as 224 do PoE 1 (Claude/suportes-poe1.md).
+// Suportes: as 30 que o Carlos escolheu entre as 224 do PoE 1 (Claude/suportes-poe1.md), e as 3 de feixe: 2 do Torchlight Infinite e 1 dele.
 // O suporte muda como a habilidade funciona. tags: a habilidade precisa ter TODAS. Os nomes são provisórios; poe é o nome original.
 // Pesos de teste: quanto mais forte, mais raro.
 export const SUPPORT_RARITIES = Object.freeze({
@@ -13,7 +13,8 @@ export const SUPPORT_FIRST_PHASE = 5; // antes dela, nenhum suporte cai (Carlos)
 
 export const SUPPORT_TAGS = Object.freeze({
   attack: 'Ataque', melee: 'Corpo a corpo', strike: 'Strike', projectile: 'Projétil', spell: 'Magia', sword: 'Espada', gun: 'Pistola ou rifle',
-  slam: 'Pancada no chão', minion: 'Criatura', wandAttack: 'Ataque com varinha', areaSpell: 'Magia em área', cost: 'Gasta Mana ou Vida'
+  slam: 'Pancada no chão', minion: 'Criatura', wandAttack: 'Ataque com varinha', areaSpell: 'Magia em área', cost: 'Gasta Mana ou Vida',
+  beam: 'Feixe', channel: 'Canalizar'
 });
 // Nenhuma habilidade tem estes ainda: o suporte cai e pode ser guardado, mas espera.
 export const FUTURE_TAGS = Object.freeze(['slam', 'minion', 'wandAttack', 'areaSpell']);
@@ -22,6 +23,9 @@ const gem = (id, poe, name, rarity, tags, text) =>
   Object.freeze({ id, poe, name, rarity, weight: SUPPORT_RARITIES[rarity].weight, tags: Object.freeze(tags), text, ready: !tags.some((tag) => FUTURE_TAGS.includes(tag)) });
 
 export const SUPPORT_GEMS = Object.freeze([
+  gem('beam-spread', 'Scattershot Beam', 'Feixe Espalhado', 'rare', ['beam'], 'Saem mais 2 feixes, abertos em leque. Quem está em dois feixes queima uma vez só'),
+  gem('prism', 'Refracted Prism', 'Prisma', 'uncommon', ['beam'], 'Da ponta do feixe nascem mais 2, cada um em um inimigo perto que nenhum feixe pegou'),
+  gem('lighthouse', 'do Carlos', 'Farol', 'epic', ['beam'], 'Seus feixes ficam sempre acesos e giram em volta de você, mas cada um pega metade dos alvos'),
   gem('splash', 'Melee Splash', 'Respingo', 'common', ['attack', 'melee', 'strike'], 'O golpe se espalha em volta do alvo. Os vizinhos levam 25% menos dano'),
   gem('ancestral', 'Ancestral Call', 'Chamado dos Ancestrais', 'common', ['attack', 'melee', 'strike'], 'O golpe acerta 2 alvos a mais ao mesmo tempo, com 19% menos dano neles'),
   gem('trauma', 'Trauma', 'Trauma', 'uncommon', ['attack', 'melee', 'strike', 'sword'], 'Cada golpe dá uma pilha de Trauma por 5 segundos. Cada pilha soma 2 a 3 de dano físico e faz você se machucar ao golpear'),
@@ -82,5 +86,8 @@ export const SUPPORT_RULES = Object.freeze({
   spark: { limit: 3, hits: 3, pace: 500, chains: 2, range: 220, speed: 210 },
   phantasm: { kill: 50, strong: 20, limit: 5, duration: 15000, pace: 1000, range: 330 },
   unleash: { seal: 900, limit: 3, less: 45, gap: 90 },
+  beamSpread: { beams: 2, angle: Math.PI / 9 }, // 20 graus entre um e outro
+  prism: { beams: 2, range: 170 },
+  lighthouse: { lap: 2400, targets: 0.5 }, // ms por volta; parte dos alvos, arredondada para cima
   gluttony: { casts: 10, duration: 4000, projectiles: 5 }
 });

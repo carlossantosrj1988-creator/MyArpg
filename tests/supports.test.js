@@ -50,9 +50,9 @@ function fight(kind, ids, spots, { hp = 1e9, mods = [], random = () => 0.5, skil
   return { stats, supports, currency, attacks, enemies, player, combatSystem, effects, cast, run, hurt, hits: () => enemies.map(({ taken }) => taken.length) };
 }
 
-test('são 30 suportes, com peso, e o mais forte cai menos', () => {
-  assert.equal(SUPPORT_GEMS.length, 30);
-  assert.equal(new Set(SUPPORT_GEMS.map(({ id }) => id)).size, 30);
+test('são 33 suportes, com peso, e o mais forte cai menos', () => {
+  assert.equal(SUPPORT_GEMS.length, 33);
+  assert.equal(new Set(SUPPORT_GEMS.map(({ id }) => id)).size, 33);
   const generator = new DropGenerator({});
   const count = {};
   for (let i = 0; i < 60000; i++) { const drop = generator.rollDrop({ level: 9, category: 'common', rarityPercent: 0, random: Math.random }); if (drop.kind === 'support') count[getSupport(drop.id).rarity] = (count[getSupport(drop.id).rarity] ?? 0) + 1; }
