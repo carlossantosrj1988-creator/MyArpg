@@ -52,10 +52,12 @@ Nomes **[DECIDIDO]** pelo Carlos: **Ataque Duplo**, **Ataque Elemental** e **Tir
   - **[TESTE]** Duas queimaduras no mesmo alvo não somam: só a mais forte causa dano (como no PoE).
   - **[TESTE]** 100% do dano da varinha no nível 1, +9 por nível (181% no 10); sugestão do Claude, sem objeção.
   - **[DECIDIDO]** **Ideia da build** (Carlos): o máximo de **dano de ataque** com **crítico alto**, vindo da base da varinha, para sempre criticar e jogar um número grande na queimadura. Golpe de 1000 = **1200 por segundo** de DoT por 5 segundos, e não 200.
-  - **[PENDENTE]** Mana, velocidade e nome.
+  - **[TESTE]** Sugestão do Claude: 100% da velocidade da varinha; Mana de 2 / 4 / 6 / 8 nos níveis 1-2, 3-5, 6-8 e 9-10.
+  - **[PENDENTE]** Nome.
 - **[DECIDIDO]** Terá **nódulos na parte de cima da árvore** com **chance de ignição**, **magnitude de ignição** e afins. Também precisam ser **ligados** os mods e os suportes que dão **dano com o tempo (degen)**. **[DECIDIDO]** A **magnitude mexe só nos 20%** do ignite: +10% de magnitude = 22%. É um nódulo bom, mas o forte da build é aumentar o **dano do golpe e o crítico**.
 - **[DECIDIDO]** **Velocidade do dano com o tempo** (lógica de DoT): mais rápido = o **mesmo total em menos tempo**. O que daria em 5 segundos sai em 4; o dano por segundo sobe e o total não muda. Ex.: golpe de 1000 = 1200 por segundo, 6000 no total; saindo em 4 segundos = 1500 por segundo. É outra coisa, diferente da velocidade de ataque e da duração.
-- **[PENDENTE]** A varinha hoje só tem mods de **magia**, que não servem para ataque. Opções: (A, sugestão do Claude) ganhar também mods de ataque, como no PoE 1; (B) os de magia valerem para a habilidade dela.
+- **[DECIDIDO]** Nomes: **aflição** é o termo **global** (vale para todas); **ignição, sangramento e veneno** são **específicos**. O atributo acima se chama **velocidade de aflição**. O resto desse assunto fica para depois: primeiro terminar a Piromante.
+- **[TESTE]** A varinha hoje só tem mods de **magia**, que não servem para ataque: ganha também mods de **ataque** (dano, velocidade e crítico da arma), misturados, como no PoE 1. Sugestão do Claude, sem objeção do Carlos.
 - **O que ligar com o dano com o tempo (levantamento do Claude):**
   - Fogo: Combustion, Burning Damage, Immolate, Ignite Proliferation, Elemental Proliferation.
   - Todo dano com o tempo: Swift Affliction, Efficacy, Cruelty, Deadly Ailments, Unbound Ailments.
