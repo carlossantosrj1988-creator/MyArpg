@@ -6,7 +6,7 @@ const TONES = { white: 0xffffff, pale: 0xfff0a0, gold: 0xffb02a, fire: 0xff5a1a,
 const BURN = 380; // ms de cada labareda no corpo de quem queima
 const MOST = 40; // corpos com labareda ao mesmo tempo
 
-// O fogo da Piromante: a Língua, o Manto, as labaredas de quem está queimando e as pegadas de brasa. Só desenho.
+// O fogo da Piromante: o Feixe Solar, o Manto, as labaredas de quem está queimando e as pegadas de brasa. Só desenho.
 export class FlameArt {
   constructor(scene, fx) {
     Object.assign(this, { scene, fx, time: 0, steps: [], sparks: [], walked: 0 });
@@ -21,7 +21,7 @@ export class FlameArt {
     this.low.clear(); this.high.clear();
     this.footprints(delta);
     if (flames.mantle) this.mantle(flames.mantle);
-    if (flames.beam) this.beam(flames.beam);
+    if (flames.beam) this.beam(flames.beam); else this.power = 0;
     this.burning(afflictions, delta);
     this.sparks = this.sparks.filter((one) => {
       one.age += delta;
@@ -35,27 +35,53 @@ export class FlameArt {
 
   spark(x, y, power = 60) { if (this.sparks.length < 90) { const way = Math.random() * Math.PI * 2; this.sparks.push({ x, y, dx: Math.cos(way) * power, dy: Math.sin(way) * power - 50, age: 0, life: 260 + Math.random() * 320 }); } }
 
-  // Um jato que nasce fino na mão, engrossa e se contorce. Quatro camadas, da mais escura para a mais quente
-  beam({ angle, length, hits }) {
-    const { x, y } = this.scene.player;
+  // Feixe Solar. Sem carga: um raio reto e fino, com foguinho correndo pela borda.
+  // Com carga: mais largo, a borda ondula, as chamas crescem, e no fim ele serpenteia com labaredas soltas em volta
+  beam({ angle, length, hits, charges }) {
+    const { x, y: ground } = this.scene.player;
+    const y = ground - 8, t = this.time / 1000, low = this.low, high = this.high;
     const [cos, sin] = [Math.cos(angle), Math.sin(angle)];
-    const t = this.time / 1000;
-    const hot = Math.max(0, ...hits.map(({ tongue }) => (tongue.stage - 1) / (BEAM.stages - 1))); // quanto mais estágio, mais branco
-    for (let d = 26; d < length; d += 14) this.dot(this.low, x + cos * d + Math.sin(d + t * 9) * 4, y + 14 + sin * d, TONES.gold, 9, 0.1);
-    for (const [color, wide, until] of [[TONES.dark, 1.25, 1], [TONES.fire, 1, 0.985], [TONES.gold, 0.64, 0.95], [hot > 0.5 ? TONES.white : TONES.pale, 0.3 + hot * 0.12, 0.88]]) {
-      for (let d = 22; d < length * until; d += 4) {
-        const part = d / BEAM.range;
-        const thick = (5 + Math.min(1, part * 2.2) * 9 + Math.sin(d * 0.11 - t * 26) * 2.4) * wide * (1 + hot * 0.25);
-        const sway = Math.sin(d * 0.045 - t * 15) * 7 * part + Math.sin(d * 0.13 - t * 31) * 2.5 * part;
-        this.dot(this.high, x + cos * d - sin * sway, y - 8 + sin * d + cos * sway, color, Math.max(1, Math.round(thick * 2 / P / 1.6)));
+    this.power = (this.power ?? 0) + (charges / BEAM.charges - (this.power ?? 0)) * 0.08; // cresce sem pular
+    const c = this.power, wild = c * c;
+    const half = 3 + c * 10;
+    const bend = (d) => (Math.sin(d * 0.05 - t * 13) * 6 + Math.sin(d * 0.12 - t * 23) * 3) * wild * Math.min(1, d / 90);
+    const at = (d, side) => [x + cos * d - sin * side, y + sin * d + cos * side];
+    const put = (g, d, side, color, size, alpha) => this.dot(g, ...at(d, side), color, size, alpha);
+    const from = 24, step = 4;
+    for (let d = from; d < length; d += 16) this.dot(low, x + cos * d, ground + 14 + sin * d, TONES.gold, 8 + c * 9, 0.09 + c * 0.05); // luz no chão
+    // A borda: chamas inclinadas para a frente, que correm pelo raio
+    for (let d = from; d < length; d += step) {
+      const open = Math.min(1, (d - from) / 30 + 0.35), mid = bend(d);
+      for (const side of [-1, 1]) {
+        const run = Math.sin(d * 0.21 - t * 15 + side) * 0.6 + Math.sin(d * 0.083 - t * 9 - side * 2) * 0.4;
+        const rage = Math.sin(d * 0.37 - t * 27 + side * 3) * 0.5 * c;
+        const tall = Math.max(0, run + rage + 0.15 + c * 0.35) * (4 + c * 15) * open;
+        for (let h = 0; h < tall; h += 3) {
+          const k = h / tall;
+          put(high, d + h * 0.8, mid + side * (half * open + h), k < 0.3 ? TONES.gold : k < 0.7 ? TONES.fire : TONES.dark, k < 0.5 ? 2 : 1);
+        }
       }
     }
-    for (let i = 0; i < 9; i++) { // línguas que escapam para cima
-      const d = ((i * 47 + t * 420) % length), rise = (i * 13 + t * 90) % 22;
-      if (d > 26) this.dot(this.high, x + cos * d, y - 14 - rise + sin * d, rise < 10 ? TONES.gold : TONES.fire, rise < 12 ? 2 : 1);
+    // O raio: faixas de cor de fogo correndo por dentro, e o miolo claro
+    const bands = [TONES.fire, 0xff7a1e, TONES.gold, 0xffd24a, TONES.gold, 0xff7a1e];
+    for (const [layer, wide] of [[0, 1], [1, 0.72], [2, 0.34 + c * 0.08]]) for (let d = from; d < length; d += step) {
+      const open = Math.min(1, (d - from) / 30 + 0.35), flow = Math.floor(d / 11 - t * 22);
+      const color = layer === 0 ? TONES.fire : layer === 1 ? bands[((flow % 6) + 6) % 6] : c > 0.45 ? TONES.white : TONES.pale;
+      put(high, d, bend(d), color, Math.max(1, Math.round((half * (1 + Math.sin(d * 0.16 - t * 18) * 0.12 * c)) * open * wide * 2 / P)));
     }
-    for (const enemy of hits) if (Math.random() < 0.35) this.spark(enemy.x, enemy.y - 14, 90);
-    if (Math.random() < 0.5) this.spark(x + cos * length, y - 8 + sin * length, 70);
+    // Labaredas que se soltam e giram em volta, só com bastante carga
+    if (c > 0.3) for (let i = 0; i < Math.round(c * 22); i++) {
+      const d = from + ((i * 71 + t * 330) % Math.max(1, length - from)), spin = Math.sin(d * 0.06 - t * 10 + (i % 2) * Math.PI);
+      put(high, d, bend(d) + spin * (half + 9 + c * 9), i % 3 ? TONES.gold : TONES.pale, spin > 0 ? 2 : 1);
+    }
+    // O sol na mão dela
+    const sun = 5 + c * 7 + Math.sin(t * 20) * (0.6 + c);
+    for (let i = 0; i < 8; i++) { const way = i / 8 * Math.PI * 2 + t * 3; for (let r = sun; r < sun + 4 + c * 7; r += 3) this.dot(high, x + cos * 20 + Math.cos(way) * r, y + sin * 20 + Math.sin(way) * r, TONES.gold, 1); }
+    for (const [grow, color] of [[1, TONES.fire], [0.72, TONES.gold], [0.42, TONES.white]]) high.fillStyle(color, 1).fillCircle(snap(x + cos * 20), snap(y + sin * 20), sun * grow);
+    // Onde ele bate, e onde atravessa
+    const end = at(length, bend(length));
+    for (const [grow, color] of [[1, TONES.fire], [0.66, TONES.gold], [0.34, TONES.white]]) high.fillStyle(color, 1).fillCircle(snap(end[0]), snap(end[1]), (half + 4 + Math.sin(t * 31) * 2) * grow);
+    for (const enemy of hits) if (Math.random() < 0.15 + c * 0.4) this.spark(enemy.x, enemy.y - 12, 70 + c * 70);
   }
 
   // O chão em brasa até onde ele alcança, e chamas altas na beirada e em volta dela

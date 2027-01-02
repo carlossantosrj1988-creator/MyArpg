@@ -12,6 +12,7 @@ import { EnemySystem } from '../systems/EnemySystem.js';
 import { EnemyMovementSystem } from '../systems/EnemyMovementSystem.js';
 import { CharacterAnimationSystem } from '../systems/CharacterAnimationSystem.js';
 import { CombatSystem } from '../systems/CombatSystem.js';
+import { BEAM } from '../config/afflictions.js';
 import { FlameSkills } from '../systems/FlameSkills.js';
 import { FlameArt } from '../ui/FlameArt.js';
 import { PlaneRenderer } from '../title/PlaneRenderer.js';
@@ -238,7 +239,8 @@ export class GameScene extends Phaser.Scene {
     if (!this.mobility.isStunned) { // caído não ataca
       if (!this.attacks.resting) this.skillSystem.update(delta);
       this.flames.update(delta);
-    }
+    } else this.flames.beam = this.flames.mantle = null;
+    this.player.burden = this.flames.beam ? BEAM.walk / 100 : 1; // soltando o feixe, anda devagar
     this.fighter?.update(delta, this.skillSystem.enabled);
     this.supportEffects.update(delta);
     this.combatSystem.update(delta);
@@ -251,7 +253,7 @@ export class GameScene extends Phaser.Scene {
 
   // Os botões de habilidade: o ataque primeiro, e as de ligar depois. Quem só tem uma de ligar usa o botão grande nela
   getSkillButtons() {
-    const flames = this.supports.toggles.map((id) => ({ id, flame: true, on: this.flames.isOn(id) }));
+    const flames = this.supports.toggles.map((id) => ({ id, flame: true, on: this.flames.isOn(id), charges: id === 'lingua' ? this.flames.charges : 0 }));
     return this.attacks.resting ? flames : [{ id: this.supports.using, on: this.skillSystem.enabled }, ...flames];
   }
   useSkill(index = 0) {

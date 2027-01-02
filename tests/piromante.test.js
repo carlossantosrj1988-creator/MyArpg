@@ -10,6 +10,7 @@ const { FlameSkills } = await import('../src/systems/FlameSkills.js');
 const { DamageMeter } = await import('../src/systems/DamageMeter.js');
 const { CombatSystem } = await import('../src/systems/CombatSystem.js');
 const { ASCENDANCIES, MIN_ASCENDANCY_NODES } = await import('../src/config/ascendancies.js');
+const { getBeamTargets } = await import('../src/config/afflictions.js');
 const { CHARACTERS } = await import('../src/config/characters.js');
 const { PassiveTree } = await import('../src/systems/PassiveTree.js');
 const { generateItem } = await import('../src/items/generateItem.js');
@@ -70,25 +71,41 @@ test('ignição não soma: só a mais forte dói. A resistência a fogo vale uma
   assert.equal(getBurnTaken(enemy), 0.75);
 });
 
-test('LÍNGUA DE FOGO: pega todos na linha, sobe 8 estágios e tira 25% de resistência; gasta 0,8 de Mana por segundo', () => {
+test('FEIXE SOLAR: 1 alvo, mais um a cada 2 cargas, uma carga a cada 3 s; fica mais comprido e para no último que pega', () => {
   const { stats, supports, attacks } = hero({ lingua: 1 });
-  const line = [foe(), foe({ x: 220 }), foe({ x: 100, y: 90 })];
-  const system = field(...line);
+  const line = [foe({ x: 220 }), foe(), foe({ x: 100, y: 90 }), foe({ x: 300 })]; // fora de ordem: vale a distância
+  const system = field(line[1], line[0], line[2], line[3]);
   const flames = new FlameSkills({ player: { x: 0, y: 0 }, enemySystem: system, attacks, walls: { solid: [] } });
   assert.deepEqual([attacks.resting, supports.toggles], [true, ['lingua']]);
-  assert.equal(flames.toggle('lingua'), true);
+  flames.toggle('lingua');
   const before = stats.mana.hp;
   run(system, 2000, (delta) => flames.update(delta));
   near(before - stats.mana.hp, 1.6, 0.02);
-  assert.deepEqual(line.map(({ tongue }) => tongue?.stage), [8, 8, undefined]);
-  assert.equal(line[0].exposure, 25);
-  near(system.afflictions.getDps(line[0]), 6.6);
+  assert.deepEqual([flames.charges, flames.beam.hits.length, flames.beam.length], [0, 1, 100]);
+  near(line[1].lost, 2, 0.05); assert.equal(line[0].lost, 0);
+  run(system, 4040, (delta) => flames.update(delta));
+  assert.deepEqual([flames.charges, flames.beam.hits, flames.beam.length], [2, [line[1], line[0]], 220]);
+  near(system.afflictions.getDps(line[0]), 2.6);
+  run(system, 18100, (delta) => flames.update(delta));
+  assert.deepEqual([flames.charges, flames.beam.hits.length, flames.beam.length, line[1].exposure, line[2].lost], [8, 3, 340, 25, 0]);
+  near(system.afflictions.getDps(line[1]), 7.4);
+  assert.deepEqual([0, 1, 2, 4, 8].map(getBeamTargets), [1, 1, 2, 3, 5]);
+  // Sem ninguém, a carga cai no mesmo ritmo; apagou, zera
+  system.findNearest = () => null;
+  run(system, 3040, (delta) => flames.update(delta));
+  assert.deepEqual([flames.charges, flames.beam], [7, null]);
   flames.toggle('lingua');
-  const lost = line[0].lost;
-  run(system, 3000, (delta) => flames.update(delta));
-  near(line[0].lost - lost, 6.6 * 1.25 * 1.5, 1.6); // mais 1,5 s depois de sair
+  assert.equal(flames.charges, 0);
   stats.mana.set(0.05);
   assert.equal(flames.toggle('lingua'), false);
+});
+
+test('dano com o tempo escorre em frações, sem esperar juntar 1', () => {
+  const enemy = foe();
+  const system = field(enemy);
+  system.afflictions.burn(enemy, 'beam', 1, 1500);
+  system.afflictions.update(20);
+  near(enemy.lost, 0.02);
 });
 
 test('MANTO ARDENTE: 8% da Vida em volta, 10% em mim, e apaga com 20%', () => {
@@ -108,7 +125,7 @@ test('MANTO ARDENTE: 8% da Vida em volta, 10% em mim, e apaga com 20%', () => {
 test('as de ligar não tomam o lugar do ataque, e o Status soma tudo', () => {
   const { supports, attacks } = hero({ lingua: 1, pira: 1, manto: 1 });
   assert.deepEqual([supports.skill, supports.using, attacks.current().skill.id, attacks.resting], ['lingua', 'pira', 'pira', false]);
-  near(attacks.getFlamesDps(), 6.6 + 4);
+  near(attacks.getFlamesDps(), 7.4 + 4);
   assert.ok(attacks.getDps() > 10.6 + 13.5 * 1.2);
   const meter = new DamageMeter(attacks);
   meter.update(0); for (let i = 0; i < 9000; i++) meter.update(100);

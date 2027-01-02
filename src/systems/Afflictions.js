@@ -1,4 +1,4 @@
-import { IGNITE, AFFLICTION_PULSE } from '../config/afflictions.js';
+import { IGNITE } from '../config/afflictions.js';
 
 // Quanto do dano com o tempo passa: só a resistência, com o que foi tirado dela. Defesa não conta
 export function getBurnTaken(enemy) {
@@ -13,7 +13,7 @@ export class Afflictions {
 
   of(enemy) {
     this.sick.add(enemy);
-    return enemy.burns ??= { ignites: [], sources: new Map(), wait: 0 };
+    return enemy.burns ??= { ignites: [], sources: new Map() };
   }
 
   ignite(enemy, dps, duration = IGNITE.duration) { if (dps > 0) this.of(enemy).ignites.push({ dps, left: duration }); }
@@ -34,10 +34,7 @@ export class Afflictions {
       const { burns } = enemy;
       if (!enemy.active || !burns) { this.sick.delete(enemy); continue; }
       if (enemy.exposed > 0) enemy.exposed -= delta;
-      burns.wait += delta;
-      if (burns.wait < AFFLICTION_PULSE) continue;
-      const time = burns.wait;
-      burns.wait = 0;
+      const time = delta;
       // Cada uma vale só pelo tempo que ainda tinha
       const strongest = burns.ignites.reduce((best, one) => one.dps > (best?.dps ?? 0) ? one : best, null);
       let amount = strongest ? strongest.dps * Math.min(time, strongest.left) / 1000 : 0;
@@ -49,15 +46,12 @@ export class Afflictions {
     }
   }
 
-  // Fração guardada: fogo fraco também mata. Os modificadores do monstro que seguram dano seguram este também
+  // Igual à regeneração, ao contrário: o dano daquele segundo escorre quadro a quadro, sem bater de uma vez (Carlos).
+  // Os modificadores do monstro que seguram dano seguram este também
   hurt(enemy, amount) {
-    enemy.ash = (enemy.ash ?? 0) + amount;
-    if (enemy.ash < 1) return;
-    const whole = Math.floor(enemy.ash);
-    enemy.ash -= whole;
-    if (enemy.immune) return;
+    if (!(amount > 0) || enemy.immune) return;
     const rules = this.enemySystem.monsterMods;
-    const passed = rules ? rules.soften(enemy, whole) : whole;
+    const passed = rules ? rules.soften(enemy, amount, true) : amount;
     if (!enemy.active) return;
     if (enemy.wither(passed)) this.enemySystem.kill(enemy);
   }

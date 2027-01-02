@@ -79,7 +79,7 @@ export class AttackSystem {
     }
     const dps = getBeamDamage(level) * factor;
     return {
-      skill, level, dps, gems, most: dps * getBeamFactor(BEAM.stages), step: BEAM.step / (percent(sum('castSpeed')) * this.stats.product('moreCastSpeed')),
+      skill, level, dps, gems, most: dps * getBeamFactor(BEAM.charges), step: BEAM.step / (percent(sum('castSpeed')) * this.stats.product('moreCastSpeed')),
       cost: skill.mana[Math.min(10, level) - 1] * percent(gems.has('inspiration') ? -SUPPORT_RULES.inspiration : 0)
     };
   }

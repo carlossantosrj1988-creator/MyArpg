@@ -1,5 +1,5 @@
 // O palco das habilidades: o personagem usa cada uma no vento, com os efeitos de quem acertou alguém. Só desenho.
-const LENGTH = { double: 0.8, elemental: 0.85, multi: 0.8, pira: 1.25, lingua: 1.9, manto: 1.9 };
+const LENGTH = { double: 0.8, elemental: 0.85, multi: 0.8, pira: 1.25, lingua: 2.6, manto: 1.9 };
 const FIRE = ['#fff4c0', '#ffe14a', '#ff8a2a', '#e8401a', '#8a1e10'];
 const ELEMENTS = [
   { name: 'FOGO', colors: ['#fff2b0', '#ffe14a', '#ff8a3c', '#ff2e1a'] },
@@ -69,7 +69,7 @@ export class SkillDemo {
   get beats() {
     if (this.skill === 'double') return [0.2, 0.56];
     if (this.skill === 'pira') return [0.22];
-    if (this.skill === 'lingua') return [0.12, 0.6, 1.1];
+    if (this.skill === 'lingua') return [0.12, 0.9, 1.7];
     if (this.skill === 'manto') return [0.1];
     if (this.skill === 'elemental') return this.gun ? [0.2, 0.36] : [0.3];
     return [0.2, 0.3, 0.32, 0.34, 0.37, 0.4];
@@ -145,14 +145,21 @@ export class SkillDemo {
     if (grow <= 0) return;
     for (let i = 0; i < 13; i++) { const way = i / 13 * Math.PI * 2; this.flame(dot, this.aim.x + Math.cos(way) * 13 * grow, this.ground + 1 + Math.sin(way) * 3, (17 + Math.sin(t * 15 + i * 2) * 8) * grow * (1.5 - Math.abs(Math.cos(way)) * 0.6), t, i, 5); }
   }
-  // LÍNGUA DE FOGO: o jato engrossa com o tempo
+  // FEIXE SOLAR: começa fino, com foguinho na borda, e vai ficando largo e maluco
   tongue(dot, t) {
-    const from = this.home + 19, y = this.ground - 27, reach = (this.box.x + this.box.w - from - 8) * clamp((t - 0.1) / 0.16), power = 0.55 + clamp(t / 1.4) * 0.6;
-    if (reach <= 0 || t > 1.8) return;
-    for (const [color, wide] of [[4, 1.3], [3, 1.05], [2, 0.75], [1, 0.45], [0, 0.2 * power]]) for (let d = 0; d < reach; d += 1.5) {
-      const k = d / reach, thick = (2 + k * 7 + Math.sin(d * 0.3 - t * 30) * 1.3) * wide * power;
-      dot(from + d, y + Math.sin(d * 0.11 - t * 17) * 4 * k, Math.max(1, Math.round(thick)), FIRE[color]);
+    const from = this.home + 19, y = this.ground - 27, reach = (this.box.x + this.box.w - from - 8) * clamp((t - 0.1) / 0.14), c = clamp((t - 0.35) / 1.9);
+    if (reach <= 0 || t > 2.5) return;
+    const half = 1.5 + c * 4.5, bend = (d) => (Math.sin(d * 0.1 - t * 13) * 3 + Math.sin(d * 0.24 - t * 23) * 1.5) * c * c * clamp(d / 40);
+    for (let d = 0; d < reach; d += 1.5) for (const side of [-1, 1]) {
+      const tall = Math.max(0, Math.sin(d * 0.42 - t * 15 + side) * 0.6 + Math.sin(d * 0.17 - t * 9 - side * 2) * 0.4 + Math.sin(d * 0.74 - t * 27) * 0.5 * c + 0.15 + c * 0.35) * (2.5 + c * 7.5);
+      for (let h = 0; h < tall; h += 1.2) dot(from + d + h * 0.8, y + bend(d) + side * (half + h), 1, FIRE[h < tall * 0.3 ? 2 : h < tall * 0.7 ? 3 : 4]);
     }
+    for (const [layer, wide] of [[0, 1], [1, 0.7], [2, 0.35]]) for (let d = 0; d < reach; d += 1.5) {
+      const flow = ((Math.floor(d / 5 - t * 22) % 4) + 4) % 4;
+      dot(from + d, y + bend(d), Math.max(1, Math.round(half * 2 * wide)), layer === 0 ? FIRE[3] : layer === 1 ? FIRE[[2, 1, 2, 3][flow]] : FIRE[0]);
+    }
+    const sun = 3 + c * 3;
+    for (const [grow, color] of [[1.3, 3], [1, 1], [0.5, 0]]) for (let i = 0; i < 12; i++) dot(from - 1 + Math.cos(i / 12 * Math.PI * 2) * sun * grow * 0.5, y + Math.sin(i / 12 * Math.PI * 2) * sun * grow * 0.5, Math.max(1, Math.round(sun * grow * 1.1)), FIRE[color]); // redondo
   }
   // MANTO ARDENTE: o fogo em volta dela
   mantle(dot, t) {

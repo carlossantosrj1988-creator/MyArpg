@@ -40,7 +40,7 @@ Nomes **[DECIDIDO]** pelo Carlos: **Ataque Duplo**, **Ataque Elemental** e **Tir
 - **O que já existe e serve para ela:** varinha e cajado (com nível de magias de fogo), velocidade de conjuração, dano de fogo nos afixos, VULCÃO na árvore e o ramo FOGO do Titã, a suporte Eco.
 - **O que pode ligar junto (estava esperando):** a magia de verdade (hoje varinha e cajado soltam uma magia de teste); **queimar**; as passivas futuras Combustion, Burning Damage, Immolate, Ignite Proliferation, Elemental Proliferation e Deadly Ailments (`suportes-poe1.md`); as suportes que pedem **magia em área**; o chão em chamas e os mods 22 e 23 das pedras.
 - **[DECIDIDO]** O jeito dela (Carlos): **não é Strike de fogo nem explosão de fogo**. Piromante não é quem explode, é quem **taca fogo**. O dano dela é chama e queimadura.
-- **Nomes [TESTE]**, criados pelo Claude a pedido do Carlos: **PIRA** (a habilidade criada por ele), **LÍNGUA DE FOGO** (a Scorching Ray) e **MANTO ARDENTE** (a Righteous Fire). São as 3 habilidades dela.
+- **Nomes [TESTE]**, criados pelo Claude a pedido do Carlos: **PIRA** (a habilidade criada por ele), **FEIXE SOLAR** (a Scorching Ray; nome do Carlos, antes LÍNGUA DE FOGO) e **MANTO ARDENTE** (a Righteous Fire). São as 3 habilidades dela.
 - **[DECIDIDO]** Habilidades até agora: **Scorching Ray** (raio que queima mais quanto mais tempo fica em cima; canalizada) e **Righteous Fire** (ela pega fogo, queima quem está perto e se queima também), do PoE, e **uma criação do Carlos** (ele ainda vai contar). Ficaram **fora**: Flame Wall (parede de fogo) e Incinerate (praticamente a mesma coisa que a Scorching Ray).
 - **Habilidade criada pelo Carlos** (sem nome ainda): **[DECIDIDO]** de longe, **alvo único**, **ataque de varinha** (usa o dano da varinha). Faz aparecer **chamas embaixo do alvo**. **Não causa dano de golpe**: 100% do que seria o golpe vira **queimadura (ignite)**. Precisa acertar e **causar a queimadura**; sem queimadura, não há dano. Poucas tags, mas bem específica.
   - **[DECIDIDO]** A queimadura (ignite) usa a **base do PoE 2**, e não a do 1 (o Carlos comparou os dois e trocou): por segundo, **20% do dano final do golpe**. Os bônus de dano já estão dentro do golpe e não contam de novo na queimadura.
@@ -68,6 +68,13 @@ Nomes **[DECIDIDO]** pelo Carlos: **Ataque Duplo**, **Ataque Elemental** e **Tir
   - Pedras e monstros: veneno (13), sangramento (14), firmeza (22), efeitos elementais (23), chão em chamas (26); nos monstros, 16 e 17.
   - Caos: Chance to Poison, Vile Toxins, Withering Touch, Decay.
   - O jogo **não tem precisão** (descartada antes). Com ataque de varinha existindo, ligam as suportes Bolha Instável e Fogo-fátuo.
+- **FEIXE SOLAR, refeito pelo Carlos depois de jogar (0.88). Vale isto; a ficha da Scorching Ray logo abaixo é a antiga (dela ficaram o dano por nível, a Mana, os 80%, os 1,5 s e os 25% de resistência):**
+  - **[DECIDIDO]** Começa pegando **1 inimigo**, sem atravessar. Ganha **1 carga a cada 3 segundos**. **A cada 2 cargas pega mais 1**: fica mais comprido e atravessa para pegar quem está atrás, até o novo limite. Motivo: pegando todos ficava muito forte.
+  - **[DECIDIDO]** O dano é **degen, igual à regeneração ao contrário**: o dano daquele segundo escorre fracionado dentro dele, sem bater de uma vez. Vale para todo dano com o tempo.
+  - **[DECIDIDO]** Visual: raio sempre em **cores de fogo**, com foguinho correndo pela borda. Quanto mais carga, **maior e mais largo**, a borda ondula e a animação fica mais maluca.
+  - **[DECIDIDO]** Ela **anda devagar** enquanto solta o feixe (antes era 100%). **[TESTE]** 50% da velocidade, só enquanto sai fogo.
+  - **[TESTE]** Vai até 8 cargas (24 s): 5 alvos, e 7,4 vezes o dano (80% por carga; 7,4 por segundo no nível 1 e 111 no 10). Alcance de 200 px com 1 alvo, mais 35 px por alvo, até 340. A carga é do feixe e continua quando o alvo morre. Sem ninguém para queimar, cai 1 a cada 3 s; apagou, zera. Velocidade de conjuração faz ganhar mais rápido. Com 8 cargas, tira os 25% de resistência a fogo.
+  - **Medido no nível 1** (parada, 3 bandos de 6 a 10): o primeiro morre em 3 a 7 s, o bando em 15 a 21 s, e ela toma de 150 a 200 de dano com 50 de Vida. **[PENDENTE]** ver com o Carlos se o começo ficou difícil demais.
 - **Scorching Ray, ficha montada pelo Claude e vista pelo Carlos, que só mudou a Mana (o resto é [TESTE]):**
   - Magia, fogo, canalizada, dano com o tempo. Liga e sai um raio reto de 340 px (o alcance dos tiros). Pega **todo mundo na linha**, como no PoE. Não é golpe: sem crítico, e a defesa não conta.
   - Não usa o dano da arma. Dano de fogo por segundo no 1º estágio, do nível 1 ao 10: 1 / 1,4 / 1,9 / 2,6 / 3,5 / 4,7 / 6,3 / 8,5 / 11,5 / 15.
@@ -85,9 +92,9 @@ Nomes **[DECIDIDO]** pelo Carlos: **Ataque Duplo**, **Ataque Elemental** e **Tir
 - **Números do PoE 1 (referência, nada decidido):** Scorching Ray: 13,7 de fogo por segundo no nível 1, até 8 estágios, cada um a mais soma 80%, no máximo tira 25% da resistência a fogo, Mana 2 a 5, queima por 1,5 s depois de sair. Righteous Fire: por segundo ela perde 90% da Vida máxima e 70% do Escudo, e causa 70% da Vida e 70% do Escudo em volta; raio de 1,8 a 2,3 m; 20% a 39% mais dano de magia; acaba quando ela chega a 1 de Vida.
 - **Visual:** o Carlos citou a Chandra, de Magic, pelo **espírito** (piromante esquentada, cheia de atitude). Ela é personagem de outra empresa, então a nossa é **original**, sem copiar o desenho. **[DECIDIDO]** aprovado pelo Carlos (proposta do Claude): trança preta comprida; casaco de carvão rachado, com brasa acesa nas rachaduras, que acendem mais quando ela ataca; fios de neon na barra do casaco; varinha que parece um fósforo gigante aceso; um lampião na cintura; pegadas de brasa que apagam no chão.
 - **Feito (0.87):**
-  - PIRA no botão grande. LÍNGUA DE FOGO e MANTO ARDENTE têm botão próprio, em cima das seringas, que aparece quando a habilidade é liberada; quem só tem uma de ligar usa o botão grande nela. No controle: setinha para cima e para a direita (dá para trocar).
-  - **[TESTE]** A Língua só sai, e só gasta Mana, com inimigo no alcance. Atravessa todos e para na primeira parede.
-  - **[TESTE]** Ignição, Língua e Manto somam entre si no mesmo alvo; ignição com ignição, não. No Status, o dano por segundo soma as três acesas.
+  - PIRA no botão grande. FEIXE SOLAR e MANTO ARDENTE têm botão próprio, em cima das seringas, que aparece quando a habilidade é liberada; quem só tem uma de ligar usa o botão grande nela. No controle: setinha para cima e para a direita (dá para trocar).
+  - **[TESTE]** O Feixe só sai, e só gasta Mana, com inimigo no alcance. Para na primeira parede.
+  - **[TESTE]** Ignição, Feixe e Manto somam entre si no mesmo alvo; ignição com ignição, não. No Status, o dano por segundo soma as três acesas.
   - **[TESTE]** O dano de magia fixo dos itens (+X a Y) também vale para a Pira, junto com o aumentado e o "mais".
   - **[TESTE]** O fogo do Manto come o Escudo antes da Vida, impede a recarga dele e nunca mata.
   - Começa com o **Graveto**. Corpo, rosto, retrato, fogueira, seleção, registros e a cena do CONTINUE são os dela.

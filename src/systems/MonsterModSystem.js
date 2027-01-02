@@ -285,10 +285,12 @@ export class MonsterModSystem {
   getTaken(body) { return body?.oppressed ? 1 + MOD_RULES.oppressor.taken / 100 : 1; }
 
   // Quanto do golpe passa
-  soften(enemy, amount) {
+  // flow: dano com o tempo, que vem em frações e não arredonda
+  soften(enemy, amount, flow = false) {
     amount = this.holdBack(enemy, amount);
-    let left = Math.max(1, Math.round(amount * (1 - Math.min(90, enemy.type.guard ?? 0) / 100)));
-    if (enemy.has('coward')) left = this.passOn(enemy, left);
+    let left = amount * (1 - Math.min(90, enemy.type.guard ?? 0) / 100);
+    if (!flow) left = Math.max(1, Math.round(left));
+    if (enemy.has('coward')) left = this.passOn(enemy, left, flow);
     return left;
   }
 
@@ -306,9 +308,17 @@ export class MonsterModSystem {
   }
 
   // Covarde: metade vai para o bando vivo, dividida
-  passOn(enemy, amount) {
+  passOn(enemy, amount, flow) {
     const shield = [...enemy.pack?.members ?? []].filter((other) => other !== enemy && other.active && !other.immune);
     if (!shield.length) return amount;
+    if (flow) {
+      const share = amount * MOD_RULES.coward.share / 100;
+      for (const other of shield) {
+        if (Math.random() < 0.03) this.art.link(enemy, other);
+        if (other.wither(share / shield.length)) this.enemySystem.kill(other);
+      }
+      return amount - share;
+    }
     const part = Math.max(1, Math.round(amount * MOD_RULES.coward.share / 100));
     for (const other of shield) {
       this.art.link(enemy, other);

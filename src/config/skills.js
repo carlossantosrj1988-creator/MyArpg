@@ -1,5 +1,5 @@
 // "behavior" escolhe o código em src/skills. Os números vêm da arma (config/attack.js).
-import { IGNITE, BEAM, MANTLE, getBeamDamage, getBeamFactor, getMantleShare, getMantleRadius } from './afflictions.js';
+import { IGNITE, BEAM, MANTLE, getBeamDamage, getBeamFactor, getBeamTargets, getMantleShare, getMantleRadius } from './afflictions.js';
 
 export const SKILLS = {
   basic: { behavior: 'basicAttack', name: 'Ataque básico' }
@@ -62,18 +62,19 @@ export const CHARACTER_SKILLS = Object.freeze({
     rows: (level) => [['MAGIA NO ATAQUE', `${show(100 + 5.6 * (level - 1))}%`, '(150,4% NO 10)'], ['CHANCE DE IGNIÇÃO', '50%', '']]
   }),
   lingua: skill({
-    id: 'lingua', name: 'LÍNGUA DE FOGO', short: 'UM RAIO DE CHAMA QUE QUEIMA CADA VEZ MAIS.',
+    id: 'lingua', name: 'FEIXE SOLAR', short: 'UM RAIO DE FOGO QUE CRESCE ENQUANTO QUEIMA.', // o id ficou do nome antigo, por causa dos registros
     tags: ['MAGIA', 'FOGO', 'CANALIZADA'], fits: ['cost'], toggle: 'beam', weapons: null, needs: 'QUALQUER ARMA',
     mana: [0.8, 0.8, 1.6, 1.6, 1.6, 3.2, 3.2, 3.2, 4.5, 4.5],
     lines: [
-      ['UM TOQUE LIGA, OUTRO APAGA. VOCÊ ANDA NORMAL ENQUANTO ELA QUEIMA.', true],
-      ['PEGA TODOS NA LINHA, ATÉ A PRIMEIRA PAREDE.', true],
-      [`QUEM FICA NO RAIO SOBE UM ESTÁGIO A CADA 0,22 S, ATÉ ${BEAM.stages}. CADA UM DÁ ${BEAM.perStage}% A MAIS.`, true],
-      [`NO ÚLTIMO, O ALVO PERDE ${BEAM.exposure}% DE RESISTÊNCIA A FOGO POR ${BEAM.exposed / 1000} S.`, true],
-      ['SAIU DO RAIO, QUEIMA POR MAIS 1,5 S.', true]
+      [`UM TOQUE LIGA, OUTRO APAGA. VOCÊ ANDA A ${BEAM.walk}% ENQUANTO ELE QUEIMA.`, true],
+      [`QUEIMANDO ALGUÉM, GANHA UMA CARGA A CADA ${BEAM.step / 1000} S, ATÉ ${BEAM.charges}. CADA UMA DÁ ${BEAM.perCharge}% A MAIS.`, true],
+      [`PEGA 1 INIMIGO. A CADA ${BEAM.targetEvery} CARGAS, FICA MAIS COMPRIDO E ATRAVESSA PARA PEGAR MAIS UM.`, true],
+      [`COM ${BEAM.charges} CARGAS, O ALVO PERDE ${BEAM.exposure}% DE RESISTÊNCIA A FOGO POR ${BEAM.exposed / 1000} S.`, true],
+      ['SAIU DO FEIXE, QUEIMA POR MAIS 1,5 S.', true], ['SEM NINGUÉM PARA QUEIMAR, AS CARGAS CAEM. APAGOU, ZERA.', true]
     ],
     rows: (level) => [
-      ['DANO POR S', show(getBeamDamage(level)), `(${show(getBeamDamage(10))} NO 10)`], ['NO ESTÁGIO 8', show(getBeamDamage(level) * getBeamFactor(BEAM.stages)), `(${show(getBeamDamage(10) * getBeamFactor(BEAM.stages))} NO 10)`]
+      ['DANO POR S', show(getBeamDamage(level)), `(${show(getBeamDamage(10))} NO 10)`], ['COM 8 CARGAS', show(getBeamDamage(level) * getBeamFactor(BEAM.charges)), `(${show(getBeamDamage(10) * getBeamFactor(BEAM.charges))} NO 10)`],
+      ['ALVOS', `1 A ${getBeamTargets(BEAM.charges)}`, '']
     ], costUnit: 'MANA POR S'
   }),
   manto: skill({
