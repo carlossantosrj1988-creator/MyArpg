@@ -157,8 +157,8 @@ test('FEIXE SOLAR: rolar, correr e teletransportar cortam; volta sozinho e sem c
 });
 
 // Feixe com suportes: charges já carregadas
-function beamWith(ids, foes, charges = 0) {
-  const { stats, supports, attacks } = hero({ lingua: 5 });
+function beamWith(ids, foes, charges = 0, modifiers = []) {
+  const { stats, supports, attacks } = hero({ lingua: 5 }, modifiers);
   supports.of('lingua').splice(0, 9, ...ids);
   const system = field(...foes);
   const flames = new FlameSkills({ player: { x: 0, y: 0 }, enemySystem: system, attacks, walls: { solid: [] } });
@@ -218,4 +218,12 @@ test('Farol: gira sempre aceso, 20% mais curto e com metade dos alvos, e as carg
   const mana = empty.stats.mana.hp;
   empty.go(1000);
   assert.ok(empty.flames.beam && empty.stats.mana.hp < mana); // aceso sem ninguém, e gastando
+});
+
+test('Feixe Solar tem o tipo Área: o tamanho vira comprimento, e o dano de área vale', () => {
+  const plain = beamWith([], [foe({ x: 250 })]), wide = beamWith([], [foe({ x: 250 })], 0, [['areaSize', 30]]);
+  plain.go(40); wide.go(40);
+  const lost = ({ system }) => system.group.getChildren()[0].lost;
+  assert.ok(lost(plain) === 0 && lost(wide) > 0); // 200 vira 260
+  near(beamWith([], [], 0, [['areaDamage', 50]]).attacks.getFlame('lingua').dps, 3.5 * 1.5);
 });

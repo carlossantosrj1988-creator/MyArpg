@@ -63,14 +63,14 @@ export const CHARACTER_SKILLS = Object.freeze({
   }),
   lingua: skill({
     id: 'lingua', name: 'FEIXE SOLAR', short: 'UM RAIO DE FOGO QUE CRESCE ENQUANTO QUEIMA.', // o id ficou do nome antigo, por causa dos registros
-    tags: ['MAGIA', 'FOGO', 'CANALIZAR', 'FEIXE'], fits: ['cost', 'beam', 'channel'], toggle: 'beam', weapons: null, needs: 'QUALQUER ARMA',
+    tags: ['MAGIA', 'FOGO', 'ÁREA', 'CANALIZAR', 'FEIXE'], fits: ['cost', 'beam', 'channel'], toggle: 'beam', weapons: null, needs: 'QUALQUER ARMA',
     mana: [0.8, 0.8, 1.6, 1.6, 1.6, 3.2, 3.2, 3.2, 4.5, 4.5],
     lines: [
       [`UM TOQUE LIGA, OUTRO APAGA. VOCÊ ANDA A ${BEAM.walk}% ENQUANTO ELE QUEIMA.`, true],
       [`QUEIMANDO ALGUÉM, GANHA UMA CARGA A CADA ${BEAM.step / 1000} S, ATÉ ${BEAM.charges}. CADA UMA DÁ ${BEAM.perCharge}% A MAIS.`, true],
       [`PEGA 1 INIMIGO. A CADA ${BEAM.targetEvery} CARGAS, FICA MAIS COMPRIDO E ATRAVESSA PARA PEGAR MAIS UM.`, true],
       [`COM ${BEAM.charges} CARGAS, O ALVO PERDE ${BEAM.exposure}% DE RESISTÊNCIA A FOGO POR ${BEAM.exposed / 1000} S.`, true],
-      ['ROLAR, TELEPORTAR OU CORRER CORTA O FEIXE. ELE VOLTA SOZINHO NO FIM, SEM CARGA.', true], ['SAIU DO FEIXE, QUEIMA POR MAIS 1,5 S.', true], ['SEM NINGUÉM PARA QUEIMAR, AS CARGAS CAEM. APAGOU, ZERA.', true]
+      ['ROLAR, TELEPORTAR OU CORRER CORTA O FEIXE. ELE VOLTA SOZINHO NO FIM, SEM CARGA.', true], ['SEU TAMANHO DE ÁREA DEIXA O FEIXE MAIS COMPRIDO.', true], ['SAIU DO FEIXE, QUEIMA POR MAIS 1,5 S.', true], ['SEM NINGUÉM PARA QUEIMAR, AS CARGAS CAEM. APAGOU, ZERA.', true]
     ],
     rows: (level) => [
       ['DANO POR S', show(getBeamDamage(level)), `(${show(getBeamDamage(10))} NO 10)`], ['COM 8 CARGAS', show(getBeamDamage(level) * getBeamFactor(BEAM.charges)), `(${show(getBeamDamage(10) * getBeamFactor(BEAM.charges))} NO 10)`],

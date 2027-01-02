@@ -70,7 +70,8 @@ export class FlameSkills {
     const { player } = this;
     const { gems } = flame;
     const spin = gems.has('lighthouse');
-    const range = getBeamRange(this.charges) * (spin ? 1 - SUPPORT_RULES.lighthouse.shorter / 100 : 1);
+    const range = getBeamRange(this.charges) * flame.reach * // tamanho de área vira comprimento (Carlos)
+      (spin ? 1 - SUPPORT_RULES.lighthouse.shorter / 100 : 1);
     const target = this.enemySystem.findNearest(player.x, player.y, range);
     if (!target && !spin) return this.fade(flame, delta);
     const { life, mana } = this.attacks.stats;
@@ -81,7 +82,7 @@ export class FlameSkills {
     if (spin) this.angle = shortest(this.angle + Math.PI * 2 * delta / SUPPORT_RULES.lighthouse.lap);
     else this.aimAt(target, delta);
 
-    const rays = this.castRays(gems, range);
+    const rays = this.castRays(gems, range, flame.reach);
     const hits = [...new Set(rays.flatMap((ray) => ray.hits))];
     // Cada um queima uma vez só, por mais feixes que passem nele
     for (const enemy of hits) {
@@ -110,7 +111,7 @@ export class FlameSkills {
   }
 
   // Todos os feixes de agora: o dela, os do Espalhado e os do Prisma
-  castRays(gems, range) {
+  castRays(gems, range, reach) {
     const { beamSpread, prism, lighthouse } = SUPPORT_RULES;
     const count = 1 + (gems.has('beam-spread') ? beamSpread.beams : 0);
     const spin = gems.has('lighthouse');
@@ -127,7 +128,7 @@ export class FlameSkills {
       const from = hits.at(-1);
       if (!from) continue;
       const far = (enemy) => Math.hypot(enemy.x - from.x, enemy.y - from.y);
-      const close = this.enemies().filter((enemy) => !taken.has(enemy) && this.canBurn(enemy) && far(enemy) <= prism.range + enemy.type.radius).sort((a, b) => far(a) - far(b));
+      const close = this.enemies().filter((enemy) => !taken.has(enemy) && this.canBurn(enemy) && far(enemy) <= prism.range * reach + enemy.type.radius).sort((a, b) => far(a) - far(b));
       let left = prism.beams;
       for (const enemy of close) {
         if (!left) break;

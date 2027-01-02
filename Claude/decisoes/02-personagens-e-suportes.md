@@ -164,6 +164,7 @@ Os números mudam com o nível do suporte lá; são só referência. Empowered C
 - **[DECIDIDO]** Custos de Mana novos, na 0.69, por nível da habilidade (1-2, 3-5, 6-8, 9-10): Ataque Duplo 1 / 2 / 4 / 6; Ataque Elemental 1,3 / 2,6 / 5,2 / 7,4; Tiros Múltiplos 1,5 / 3 / 6 / 8. Com 20 de Mana no nível 1, dura uns 20, 10 e 8 segundos. Desde a 0.74 a Mana inicial é 30: uns 42, 18 e 14 segundos, já com a regeneração de 1%.
 - O tipo vale para suportes, árvore e itens: cada bônus precisa dizer para qual tipo serve.
 - **[DECIDIDO]** (02/01/2027) Tipos novos: **Canalizar** e **Feixe** (beam). O Feixe Solar tem os dois. Motivo: quase nenhum suporte servia nele; no Torchlight Infinite existe o tipo Beam, com suportes próprios.
+- **[DECIDIDO]** (0.97) O Feixe Solar também tem o tipo **Área**. Nele, o **tamanho de área aumenta o comprimento** do feixe, como a velocidade de projétil aumenta a distância do tiro. **[TESTE]** na mesma porcentagem: +20% de área = 20% mais comprido; vale também para os feixes do Prisma. Pelo tipo, o **dano de área** também passa a valer.
 
 ## Suportes
 

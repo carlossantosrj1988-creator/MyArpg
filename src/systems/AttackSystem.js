@@ -69,17 +69,18 @@ export class AttackSystem {
     const sum = (stat) => this.stats.sum(stat);
     const level = this.supports.getLevel(id) + sum('spellSkillLevel') + sum('fireSpellLevel');
     const wide = skill.toggle === 'mantle';
-    const factor = sum('noElemental') ? 0 : percent(sum('globalDamage') + sum('spellDamage') + this.getIncreased('fire', true) + (wide ? sum('areaDamage') : 0)) *
-      this.stats.product('moreFire', 'moreElemental', 'moreSpell', wide && 'moreArea');
+    const factor = sum('noElemental') ? 0 : percent(sum('globalDamage') + sum('spellDamage') + this.getIncreased('fire', true) + sum('areaDamage')) * // as duas têm o tipo Área
+      this.stats.product('moreFire', 'moreElemental', 'moreSpell', 'moreArea');
+    const size = percent(sum('areaSize')) * this.stats.product('moreAreaSize');
     const gems = this.supports.getActive(skill.fits, id);
     if (wide) {
       const pool = this.stats.life.maxHp + this.stats.energyShield.maxHp;
       const dps = pool * getMantleShare(level) / 100 * factor;
-      return { skill, level, dps, most: dps, radius: getMantleRadius(level) * METER * Math.sqrt(percent(sum('areaSize')) * this.stats.product('moreAreaSize')), self: pool * MANTLE.self / 100 };
+      return { skill, level, dps, most: dps, radius: getMantleRadius(level) * METER * Math.sqrt(size), self: pool * MANTLE.self / 100 };
     }
     const dps = getBeamDamage(level) * factor;
     return {
-      skill, level, dps, gems, most: dps * getBeamFactor(BEAM.charges), step: BEAM.step / (percent(sum('castSpeed')) * this.stats.product('moreCastSpeed')),
+      skill, level, dps, gems, reach: size, most: dps * getBeamFactor(BEAM.charges), step: BEAM.step / (percent(sum('castSpeed')) * this.stats.product('moreCastSpeed')),
       cost: skill.mana[Math.min(10, level) - 1] * percent(gems.has('inspiration') ? -SUPPORT_RULES.inspiration : 0)
     };
   }
