@@ -3,6 +3,7 @@ import { settings } from './Settings.js';
 
 const DEAD = 0.28;
 const REPEAT = { first: 340, next: 110 }; // ms com a setinha segurada
+const TOGETHER = 45; // ms de espera pelo segundo dedo da diagonal
 const GONE = 350; // ms sem o controle até valer como desligado
 const SIDES = { up: [0, -1], down: [0, 1], left: [-1, 0], right: [1, 0] };
 const NAMES = PAD_BUTTONS.map(({ id }) => id).filter((id) => !/[XY]$/.test(id));
@@ -103,9 +104,11 @@ class PadControl {
   }
 
   steer(top, { pressed, left, right, delta, now }) {
-    let side = Object.keys(SIDES).find((id) => this.down[id]) ?? null;
+    if (top.diagonal) this.steerFree(top, { left, delta, now });
+    let side = top.diagonal ? null : Object.keys(SIDES).find((id) => this.down[id]) ?? null;
     if (!side && !top.noStick && (left.x || left.y)) side = Math.abs(left.x) > Math.abs(left.y) ? (left.x > 0 ? 'right' : 'left') : left.y > 0 ? 'down' : 'up';
-    if (side !== this.side) { this.side = side; this.again = now + REPEAT.first; if (side) top.move?.(...SIDES[side]); }
+    if (top.diagonal) this.side = null; // quem cuida é steerFree
+    else if (side !== this.side) { this.side = side; this.again = now + REPEAT.first; if (side) top.move?.(...SIDES[side]); }
     else if (side && now >= this.again) { this.again = now + REPEAT.next; top.move?.(...SIDES[side]); }
     if (right.x || right.y) top.scroll?.(right.x, right.y, delta);
     if (this.down.l2 !== this.down.r2) top.zoom?.(this.down.r2 ? 1 : -1, delta);
@@ -114,6 +117,26 @@ class PadControl {
     if (pressed.includes('triangle')) top.alt?.();
     if (pressed.includes('cross')) top.press?.();
     else if (pressed.includes('circle')) top.cancel?.();
+  }
+
+  // Setinha em 8 sentidos, e o analógico esquerdo solto. Os dois dedos da diagonal nunca chegam juntos: espera um instante
+  steerFree(top, { left, delta, now }) {
+    const [dx, dy] = [Number(this.down.right ?? 0) - Number(this.down.left ?? 0), Number(this.down.down ?? 0) - Number(this.down.up ?? 0)];
+    const way = `${dx},${dy}`;
+    if (way !== this.way) {
+      if (this.waiting && !dx && !dy) top.move?.(...this.waiting); // toque bem rápido: vale também
+      const loosened = this.moved && (!dx || !dy) && (this.moved[0] === dx || this.moved[1] === dy) && this.moved[0] && this.moved[1]; // soltou um dedo da diagonal antes do outro
+      this.way = way;
+      this.waiting = (dx || dy) && !loosened ? [dx, dy] : null;
+      this.again = now + (loosened ? REPEAT.first : TOGETHER);
+      if (!dx && !dy) this.moved = null;
+    } else if ((dx || dy) && now >= this.again) {
+      this.again = now + (this.waiting ? REPEAT.first : REPEAT.next);
+      this.waiting = null;
+      this.moved = [dx, dy];
+      top.move?.(dx, dy);
+    }
+    top.glide?.(left.x, left.y, delta);
   }
 
   // Desligou ou acabou a bateria no meio da luta: pausa

@@ -60,3 +60,16 @@ test('a setinha vai para o mais perto naquele sentido', () => {
   assert.equal(pickNext(grid[2], grid, 1, 0), null);
   assert.equal(pickNext(grid[2], grid, 0, 1), grid[4]); // não há nada embaixo: vale o da diagonal
 });
+
+test('na árvore, a setinha respeita a direção antes da distância, e tem diagonal', async () => {
+  const { pickNode } = await import('../src/ui/padHandlers.js');
+  const at = (id, x, y) => ({ id, x, y });
+  const from = at('meio', 0, 0), ahead = at('frente', 200, 10), beside = at('lado', 60, 55), corner = at('canto', 100, -100), low = at('baixo', 0, 90);
+  const all = [from, ahead, beside, corner, low];
+  assert.equal(pickNode(from, all, 1, 0), ahead); // o do lado está mais perto, mas não é para lá
+  assert.equal(pickNode(from, all, 1, 0, new Set(['lado'])), ahead); // nem ligado ele passa na frente
+  assert.equal(pickNode(from, all, 1, -1), corner);
+  assert.equal(pickNode(from, all, 0, 1), low);
+  assert.equal(pickNode(from, [from, beside], 1, 0), beside); // sem ninguém na frente, abre o leque
+  assert.equal(pickNode(from, all, -1, 0), null);
+});

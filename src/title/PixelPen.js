@@ -33,6 +33,12 @@ export class PixelPen {
     this.text(value, x + Math.round((w - textWidth(value) * size) / 2), y + Math.round((h - 7 * size) / 2), color, size);
   }
 
+  // Sem a sombra
+  plain(value, x, y, color, size = 1) {
+    this.context.fillStyle = color;
+    eachPixel(value, (column, row) => this.context.fillRect(x + column * size, y + row * size, size, size));
+  }
+
   text(value, x, y, color, size = 1) {
     const c = this.context;
     for (const [offset, paint] of [[1, SHADE], [0, color]]) {

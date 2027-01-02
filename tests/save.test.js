@@ -165,3 +165,13 @@ test('o nome do personagem fica no registro, e só com letras que a tela desenha
   save.create('errante', 'JOÃO');
   assert.equal(save.slots[0].name, 'JOÃO');
 });
+
+test('game over tira o personagem, deixa o baú e guarda uma cópia do que caiu', () => {
+  const save = new SaveSystem(null);
+  const index = save.create('errante', 'Ana');
+  save.data.chest.push({ id: 'x' });
+  save.bury(index);
+  assert.equal(save.slots[index], null);
+  assert.equal(save.data.fallen.name, 'Ana');
+  assert.equal(save.data.chest.length, 1);
+});

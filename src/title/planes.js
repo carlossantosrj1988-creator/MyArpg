@@ -537,7 +537,7 @@ function wanderer() {
   put(body, cape, new T.MeshLambertMaterial({ color: 0xd42a40, side: T.DoubleSide, flatShading: true }), 0, 0.92, 0.27);
   scene.add(body);
   return {
-    scene, camera, hero: true, body, legs, hold, tint, tintHex,
+    scene, camera, hero: true, body, legs, arms, hood, hold, tint, tintHex,
     palette: [0x140a1c, 0x20243a, 0x2a2a4a, 0x3a3f66, 0x6a7498, 0x9aa8c8, 0xe8f0ff, 0x5a3a2a, 0x9a6a3a, 0xd79a2b, 0x6a1024, 0xa01830, 0xd42a40, 0xff6a60, 0x21e6ff, 0x380812, 0x500c1a, ...FACE_COLORS],
     // pose: 'stand' | 'air' | 'walk' | 'strike' | 'throw' | 'cast' (nas três últimas, t vai de 0 a 1)
     update(t, pose = 'stand') {
@@ -1166,4 +1166,4 @@ export function bake(plane) {
 }
 
 // Peças para montar outros lugares (places.js). T vale depois de useThree().
-export { T, seeded, glow, put, box, cone, tube, ball, stage, beach, camp };
+export { T, seeded, glow, put, box, cone, tube, ball, stage, beach, camp, wanderer };

@@ -77,6 +77,13 @@ export class SaveSystem {
     return this.write();
   }
 
+  // GAME OVER. Guarda uma cópia do último que caiu, só para o caso de um engano: o jogo não mostra
+  bury(index) {
+    if (!this.slots[index]) return false;
+    this.data.fallen = this.slots[index];
+    return this.erase(index);
+  }
+
   // Só o personagem sai. O baú fica.
   erase(index) {
     if (!this.slots[index]) return false;

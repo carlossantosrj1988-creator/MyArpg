@@ -9,6 +9,13 @@
 - **[DECIDIDO]** Nada no jogo entrega. Literalmente nada.
 - **[DECIDIDO]** Quem zera a fase 40 sem ter dado Game Over **não descobre** o segredo. É justo. O jogo continua nos outros modos, com outras dificuldades, até o Infinito.
 
+## As cenas do Game Over
+
+- **[DECIDIDO]** (0.85) Primeiro a cena, e só depois o letreiro GAME OVER. Vão existir **várias** cenas; por enquanto só uma.
+- **1. O quarto** (do Carlos): de manhã, a criança acorda, senta na cama e se espreguiça. Aí cai o GAME OVER.
+- **[TESTE]** O que o Claude pôs no quarto, para quem jogou reconhecer: boneco do Combatente e do Inchado na prateleira, desenhos da fogueira e da luta na parede, espada de pau, pistola d'água, a caixa de brinquedos igual ao baú e a coberta vermelha como a capa.
+- Onde está: `src/title/endings.js` (criar a cena e pôr em `ENDINGS`) e `src/title/GameOverScreen.js`. Nenhum texto do jogo antes disso pode dar pista.
+
 ## O que ela está sonhando
 
 - **[DECIDIDO]** Os personagens viajam entre planos (ideia dos planeswalkers de Magic). Por isso são vários.

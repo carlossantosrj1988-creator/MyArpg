@@ -1,5 +1,6 @@
 import { buildPlanes, buildHero, buildScenery, buildStages, buildCamp, buildTraining, buildBackdrop, buildTwoWorlds, bake } from './planes.js';
 import { buildPlace } from './places.js';
+import { buildFallen, buildEnding } from './endings.js';
 
 const MAX_COLORS = 48; // o boneco e as armas que ele segura
 const HERO_CELL = { width: 48, height: 60 };
@@ -162,6 +163,9 @@ export class PlaneRenderer {
 
   // O lugar que fica atrás de uma tela: camp, beach, forge, vault ou gears
   static place(name) { return PlaneRenderer.single(buildPlace, name); }
+
+  static fallen() { return PlaneRenderer.single(buildFallen); }
+  static ending(name) { return PlaneRenderer.single(buildEnding, name); }
 
   // Uma foto de um lugar
   static async still(name, width, height) {

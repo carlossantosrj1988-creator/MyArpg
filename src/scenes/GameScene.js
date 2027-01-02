@@ -43,7 +43,8 @@ import { getMonsterExperience } from '../config/monsterExperience.js';
 import { HeroBody } from '../systems/HeroBody.js';
 import { MobilityEffects } from '../ui/MobilityEffects.js';
 import { captureHero, restoreHero, restoreResources, giveStarter } from '../systems/heroState.js';
-import { DeathScreen } from '../title/DeathScreen.js';
+import { ContinueScreen } from '../title/ContinueScreen.js';
+import { GameOverScreen } from '../title/GameOverScreen.js';
 import { showExperienceGain, showLevelUp } from '../ui/ExperienceEffects.js';
 
 const AUTOSAVE = 5000;
@@ -327,16 +328,27 @@ export class GameScene extends Phaser.Scene {
     this.scene.pause('UI');
     this.scene.pause();
     const amount = (id) => this.currency.get({ kind: 'currency', id });
-    this.death = new DeathScreen({
+    this.player.fall(true);
+    const loses = Boolean(this.slot && this.registry.get('stage')); // na arena de teste, morrer não apaga o personagem
+    this.death = new ContinueScreen({
+      loses,
       amounts: { backup: amount('backup'), reboot: amount('reboot'), continue: amount('continue') },
       onUse: (id) => this.useLife(id),
-      onGiveUp: () => this.backToCamp() // na arena de teste, morrer não apaga o personagem
+      onEnd: () => { if (loses) this.endGame(); else this.backToCamp(); }
     });
+  }
+
+  // Acabou: o personagem e o que ele carregava se vão na hora, antes da cena. O baú fica
+  endGame() {
+    this.loaded = false; // nada mais grava por cima
+    this.save.bury(this.registry.get('slot'));
+    this.death = new GameOverScreen({ onDone: () => { this.scene.stop('UI'); this.scene.start('Menu', { skipTitle: true }); } });
   }
 
   useLife(id) {
     this.currency.spend({ kind: 'currency', id });
     if (id === 'backup') {
+      this.player.fall(false);
       this.playerLife.revive();
       this.scene.resume('UI');
       this.scene.resume();

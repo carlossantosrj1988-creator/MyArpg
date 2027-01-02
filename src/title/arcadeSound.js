@@ -61,6 +61,13 @@ export class ArcadeSound {
   tap() { this.tone(660, 0, 0.06, { volume: 0.05 }); this.tone(990, 0.05, 0.09, { volume: 0.05 }); }
   // Tum-tum
   heart() { for (const [at, volume] of [[0, 0.6], [0.2, 0.42]]) this.tone(95, at, 0.32, { type: 'sine', to: 42, volume }); }
+  // CONTINUE?: o coração e um bipe que desce a cada número
+  countdown(left) { this.heart(); this.tone(180 + left * 34, 0, 0.16, { volume: 0.06 }); }
+  // De manhã: passarinho e uma caixinha de música
+  morning() {
+    for (const at of [0.5, 0.72, 1.9, 2.1, 2.3, 4.6, 4.8, 7]) this.tone(2300 + (at * 977) % 700, at, 0.11, { type: 'sine', to: 3100, volume: 0.05 });
+    [[784, 2.4], [988, 2.8], [1175, 3.2], [1568, 3.6], [1319, 4.4], [1175, 4.8], [988, 5.2], [1175, 6], [880, 6.4], [784, 7.2], [1175, 7.2], [1568, 7.2]].forEach(([note, at]) => { this.tone(note, at, 1.3, { type: 'sine', volume: 0.11 }); this.tone(note * 2, at, 0.5, { type: 'triangle', volume: 0.025 }); });
+  }
   coin() { [[784, 0], [1175, 0.07], [1568, 0.14]].forEach(([note, at]) => this.tone(note, at, 0.28)); }
   crack() { this.noise(0, 0.25, 0.2); this.tone(180, 0, 0.3, { type: 'sawtooth', to: 50 }); }
   warp() { this.tone(140, 0, 0.7, { type: 'sawtooth', to: 1400, volume: 0.05 }); this.noise(0.45, 0.4); }
