@@ -50,6 +50,7 @@
 ### Status da base, um por um (nível 1, comum)
 
 - Sem FOR, INT, DES nem mana. O que não for preciso, o Carlos avisa.
+- **[DECIDIDO]** Esta base é a do **comum**. Mágico tem **50% a mais** e raro **100% a mais** (antes: mágico 2,5x de vida e 1,2x de dano; raro 6x e 1,5x). **[PENDENTE]** Confirmar se vale só para vida e dano (leitura do Claude) ou para tudo. O crítico por raridade continua o de antes.
 - **[DECIDIDO]** Crítico: 0,5% (de antes).
 - **[DECIDIDO]** Vida: **20** (era 4, teste do Claude). **[PENDENTE]** Quanto cresce por nível: hoje chega a 300 no nível 100.
 - **[DECIDIDO]** Dano: **3 a 5**, sorteado a cada golpe como nas armas (era 6 fixo, teste do Claude). **[PENDENTE]** Quanto cresce por nível.
