@@ -46,3 +46,11 @@
 - No código já existe a base por nível (`src/config/enemies.js`) e a porcentagem por tipo (`traits`). Falta cada fase dizer quais monstros usa.
 - **[DECIDIDO]** Segunda parte da ficha: o **ataque**. Não é criar uma habilidade: o Carlos descreve como o bicho ataca, e disso saem as **tags**. Quanto mais complexo o ataque, mais tags. Exemplo dele: canibal com **clava** = ataque, corpo a corpo, dano físico.
 - **[TESTE]** Uma ficha pode ter mais de um ataque, cada um com suas tags. Andarilho: golpe (ataque, corpo a corpo, gelo) e bola de água (projétil, área, gelo). As tags decidem quais modificadores servem no bicho.
+
+### Status da base, um por um (nível 1, comum)
+
+- Sem FOR, INT, DES nem mana. O que não for preciso, o Carlos avisa.
+- **[DECIDIDO]** Crítico: 0,5% (de antes).
+- **[DECIDIDO]** Vida: **20** (era 4, teste do Claude). **[PENDENTE]** Quanto cresce por nível: hoje chega a 300 no nível 100.
+- **[PENDENTE]** Dano, velocidade de ataque, velocidade de andar, defesa, evasão e resistências.
+- Para comparar, DPS no nível 1 com Ataque Duplo: espada do começo 7,5, mágica boa 13,6, rara perfeita 18,4.
