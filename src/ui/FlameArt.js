@@ -4,12 +4,12 @@ import { drawRunes } from './fireRunes.js';
 const P = 2; // um ponto do desenho, como nos personagens
 const snap = (value) => Math.round(value / P) * P;
 const TONES = { white: 0xffffff, pale: 0xfff0a0, gold: 0xffb02a, fire: 0xff5a1a, dark: 0x9a1e10, smoke: 0x33201e };
-const RUNE = { halo: 0xe8581a, ink: 0xffe890, glow: 0xffffff, tip: 0xffffff, ash: 0xffb02a };
-const DEEP = [0x6e120c, 0x86180c, 0xa4240e, 0x86180c]; // a brasa de dentro, onde as runas são escritas
+const RUNE = { ink: 0xffe890, glow: 0xffffff, tip: 0xffffff, ash: 0xffb02a };
+const DEEP = 0x7a160c; // a brasa de dentro, onde as runas são escritas
 const BURN = 380; // ms de cada labareda no corpo de quem queima
 const MOST = 40; // corpos com labareda ao mesmo tempo
 
-const sunRoom = (c) => 6 + c * 10; // o espaço do sol da mão
+const sunRoom = (c) => 5 + c * 4; // o espaço do sol da mão
 
 // O fogo da Piromante: o Feixe Solar, o Manto, as labaredas de quem está queimando e as pegadas de brasa. Só desenho.
 export class FlameArt {
@@ -41,26 +41,26 @@ export class FlameArt {
   spark(x, y, power = 60) { if (this.sparks.length < 90) { const way = Math.random() * Math.PI * 2; this.sparks.push({ x, y, dx: Math.cos(way) * power, dy: Math.sin(way) * power - 50, age: 0, life: 260 + Math.random() * 320 }); } }
 
   // Feixe Solar. Sem carga: um raio reto e fino, com foguinho correndo pela borda.
-  // Com carga: mais largo, a borda ondula, as chamas crescem, e no fim ele serpenteia com labaredas soltas em volta
+  // Com carga: mais largo na medida, a borda ondula e as chamas crescem. Limpo de propósito: o Carlos achou a 0.89 poluída
   beam({ angle, length, hits, charges }) {
     const { x, y: ground } = this.scene.player;
     const y = ground - 8, t = this.time / 1000, low = this.low, high = this.high;
     const [cos, sin] = [Math.cos(angle), Math.sin(angle)];
     this.power = (this.power ?? 0) + (charges / BEAM.charges - (this.power ?? 0)) * 0.08; // cresce sem pular
     const c = this.power, wild = c * c;
-    const half = 3 + c * 13;
-    const bend = (d) => (Math.sin(d * 0.05 - t * 13) * 6 + Math.sin(d * 0.12 - t * 23) * 3) * wild * Math.min(1, d / 90);
+    const half = 3 + c * 7;
+    const bend = (d) => (Math.sin(d * 0.05 - t * 13) * 5 + Math.sin(d * 0.12 - t * 23) * 2) * wild * Math.min(1, d / 90);
     const at = (d, side) => [x + cos * d - sin * side, y + sin * d + cos * side];
     const put = (g, d, side, color, size, alpha) => this.dot(g, ...at(d, side), color, size, alpha);
     const from = 24, step = 4;
-    for (let d = from; d < length; d += 16) this.dot(low, x + cos * d, ground + 14 + sin * d, TONES.gold, 8 + c * 9, 0.09 + c * 0.05); // luz no chão
+    for (let d = from; d < length; d += 16) this.dot(low, x + cos * d, ground + 14 + sin * d, TONES.gold, 8 + c * 3, 0.09); // luz no chão
     // A borda: chamas inclinadas para a frente, que correm pelo raio
     for (let d = from; d < length; d += step) {
       const open = Math.min(1, (d - from) / 30 + 0.35), mid = bend(d);
       for (const side of [-1, 1]) {
         const run = Math.sin(d * 0.21 - t * 15 + side) * 0.6 + Math.sin(d * 0.083 - t * 9 - side * 2) * 0.4;
         const rage = Math.sin(d * 0.37 - t * 27 + side * 3) * 0.5 * c;
-        const tall = Math.max(0, run + rage + 0.15 + c * 0.35) * (4 + c * 15) * open;
+        const tall = Math.max(0, run + rage + 0.15 + c * 0.35) * (4 + c * 6) * open;
         for (let h = 0; h < tall; h += 3) {
           const k = h / tall;
           put(high, d + h * 0.8, mid + side * (half * open + h), k < 0.3 ? TONES.gold : k < 0.7 ? TONES.fire : TONES.dark, k < 0.5 ? 2 : 1);
@@ -70,26 +70,21 @@ export class FlameArt {
     // O raio: faixas de cor de fogo correndo por dentro, e o miolo claro
     const bands = [TONES.fire, 0xff7a1e, TONES.gold, 0xffd24a, TONES.gold, 0xff7a1e];
     const room = Math.max(0, Math.min(1, (c - 0.12) / 0.2)); // o miolo claro se abre e vira a moldura da brasa
-    for (const [layer, wide] of [[0, 1], [1, 0.84], [2, 0.34 + room * 0.4], ...(room ? [[3, room * 0.62]] : [])]) for (let d = from; d < length; d += step) {
+    for (const [layer, wide] of [[0, 1], [1, 0.84], ...(room < 1 ? [[2, 0.34]] : []), ...(room ? [[3, room * 0.74]] : [])]) for (let d = from; d < length; d += step) {
       const open = Math.min(1, (d - from) / 30 + 0.35), flow = Math.floor(d / 11 - t * 22);
-      const color = layer === 0 ? TONES.fire : layer === 1 ? bands[((flow % 6) + 6) % 6] : layer === 3 ? DEEP[((Math.floor(d / 9 - t * 9) % 4) + 4) % 4] : c > 0.45 ? TONES.white : TONES.pale;
+      const color = layer === 0 ? TONES.fire : layer === 1 ? bands[((flow % 6) + 6) % 6] : layer === 3 ? DEEP : c > 0.45 ? TONES.white : TONES.pale;
       put(high, d, bend(d), color, Math.max(1, Math.round((half * (1 + Math.sin(d * 0.16 - t * 18) * 0.12 * c)) * open * wide * 2 / P)));
     }
     // Por dentro, as runas: uma faísca escreve, a runa acende e se desfaz. Mais carga, mais runas e maiores (Carlos)
-    drawRunes((d, side, tone, size) => put(high, d, bend(d) + side, RUNE[tone], size), { t, from: from + sunRoom(c), to: length - half, power: c, tall: half * 0.52, grain: P });
-    // Labaredas que se soltam e giram em volta, só com bastante carga
-    if (c > 0.3) for (let i = 0; i < Math.round(c * 22); i++) {
-      const d = from + ((i * 71 + t * 330) % Math.max(1, length - from)), spin = Math.sin(d * 0.06 - t * 10 + (i % 2) * Math.PI);
-      put(high, d, bend(d) + spin * (half + 9 + c * 9), i % 3 ? TONES.gold : TONES.pale, spin > 0 ? 2 : 1);
-    }
+    drawRunes((d, side, tone, size) => put(high, d, bend(d) + side, RUNE[tone], size), { t, from: from + sunRoom(c), to: length - half, power: c, tall: half * 0.6, grain: P });
     // O sol na mão dela
-    const sun = 5 + c * 7 + Math.sin(t * 20) * (0.6 + c);
-    for (let i = 0; i < 8; i++) { const way = i / 8 * Math.PI * 2 + t * 3; for (let r = sun; r < sun + 4 + c * 7; r += 3) this.dot(high, x + cos * 20 + Math.cos(way) * r, y + sin * 20 + Math.sin(way) * r, TONES.gold, 1); }
+    const sun = 5 + c * 3 + Math.sin(t * 20) * 0.6;
+    for (let i = 0; i < 8; i++) { const way = i / 8 * Math.PI * 2 + t * 3; for (let r = sun; r < sun + 4; r += 3) this.dot(high, x + cos * 20 + Math.cos(way) * r, y + sin * 20 + Math.sin(way) * r, TONES.gold, 1); }
     for (const [grow, color] of [[1, TONES.fire], [0.72, TONES.gold], [0.42, TONES.white]]) high.fillStyle(color, 1).fillCircle(snap(x + cos * 20), snap(y + sin * 20), sun * grow);
     // Onde ele bate, e onde atravessa
     const end = at(length, bend(length));
-    for (const [grow, color] of [[1, TONES.fire], [0.66, TONES.gold], [0.34, TONES.white]]) high.fillStyle(color, 1).fillCircle(snap(end[0]), snap(end[1]), (half + 4 + Math.sin(t * 31) * 2) * grow);
-    for (const enemy of hits) if (Math.random() < 0.15 + c * 0.4) this.spark(enemy.x, enemy.y - 12, 70 + c * 70);
+    for (const [grow, color] of [[1, TONES.fire], [0.66, TONES.gold], [0.34, TONES.white]]) high.fillStyle(color, 1).fillCircle(snap(end[0]), snap(end[1]), (half * 0.7 + 4 + Math.sin(t * 31)) * grow);
+    for (const enemy of hits) if (Math.random() < 0.1 + c * 0.08) this.spark(enemy.x, enemy.y - 12, 70);
   }
 
   // O chão em brasa até onde ele alcança, e chamas altas na beirada e em volta dela

@@ -31,29 +31,28 @@ function trace(rune, part, step) {
 }
 
 // As runas que estão dentro do feixe agora. power: 0 a 1, o quanto ele cresceu. tall: metade da altura de cada uma.
-// dot(ao longo, de través, tom, tamanho): tom 'halo' (o clarão em volta), 'ink' (o risco), 'glow' (acesa), 'tip' (a faísca), 'ash' (se desfazendo)
+// dot(ao longo, de través, tom, tamanho): tom 'ink' (o risco), 'glow' (acesa), 'tip' (a faísca), 'ash' (se desfazendo)
 export function drawRunes(dot, { t, from, to, power, tall, grain, speed = 26 }) {
-  if (power < 0.2) return;
-  const gap = tall * 2.25, seats = Math.floor((to - from) / gap);
+  if (power < 0.45) return; // fino demais: virava borrão
+  const gap = tall * 4.2, seats = Math.floor((to - from) / gap);
   for (let i = 0; i < seats; i++) {
     const clock = t * (0.55 + power * 0.35) + i * 0.381;
     const turn = Math.floor(clock), age = clock - turn, seed = (i * 7 + turn * 5) % 97;
-    if ((seed * 0.618) % 1 > 0.5 + power * 0.6) continue; // com pouca carga, poucas
+    if ((seed * 0.618) % 1 > 0.6 + power * 0.4) continue; // com pouca carga, poucas
     const rune = RUNES[seed % RUNES.length];
     const middle = from + gap * (i + 0.5) + age * speed - speed / 2;
     const { points, tip } = trace(rune, Math.min(1, age / LIFE.write), grain / tall * 0.9);
     const gone = Math.max(0, (age - LIFE.hold) / (1 - LIFE.hold));
     const lit = age > LIFE.write && age < LIFE.write + 0.1; // pronta: dá um clarão
-    if (!gone) for (const [k, [u, v]] of points.entries()) if (k % 2 === 0) dot(middle + u * tall * 0.72, v * tall, 'halo', lit ? 4 : 3);
     for (const [k, [u, v]] of points.entries()) {
       if (gone && (k * 0.618 + seed) % 1 < gone) continue;
-      const loose = gone * tall * 1.4;
-      dot(middle + u * tall * 0.72 + Math.sin(k * 2.1) * loose, v * tall + Math.cos(k * 1.7) * loose, lit ? 'tip' : gone ? 'ash' : k % 7 === Math.floor(t * 20) % 7 ? 'glow' : 'ink', 1);
+      const loose = gone * tall * 0.5;
+      dot(middle + u * tall * 0.85 + Math.sin(k * 2.1) * loose, v * tall + Math.cos(k * 1.7) * loose, lit ? 'tip' : gone ? 'ash' : k % 7 === Math.floor(t * 20) % 7 ? 'glow' : 'ink', 1);
     }
     if (tip && age < LIFE.write) { // a faísca que escreve, com estilhaços
-      const [u, v] = [middle + tip[0] * tall * 0.72, tip[1] * tall];
-      dot(u, v, 'tip', 3);
-      for (let s = 0; s < 5; s++) { const way = s * 1.257 + t * 31, far = grain * (1.5 + (Math.sin(t * 40 + s * 2.3) + 1) * 1.6); dot(u + Math.cos(way) * far, v + Math.sin(way) * far, s % 2 ? 'glow' : 'tip', 1); }
+      const [u, v] = [middle + tip[0] * tall * 0.85, tip[1] * tall];
+      dot(u, v, 'tip', 2);
+      for (let s = 0; s < 2; s++) { const way = s * 3.14 + t * 31, far = grain * (1.5 + (Math.sin(t * 40 + s * 2.3) + 1) * 1.6); dot(u + Math.cos(way) * far, v + Math.sin(way) * far, s % 2 ? 'glow' : 'tip', 1); }
     }
   }
 }

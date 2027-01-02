@@ -1,7 +1,7 @@
 // O palco das habilidades: o personagem usa cada uma no vento, com os efeitos de quem acertou alguém. Só desenho.
 import { drawRunes } from '../ui/fireRunes.js';
 
-const RUNE = { halo: '#e8581a', ink: '#ffe890', glow: '#ffffff', tip: '#ffffff', ash: '#ffb02a' };
+const RUNE = { ink: '#ffe890', glow: '#ffffff', tip: '#ffffff', ash: '#ffb02a' };
 const LENGTH = { double: 0.8, elemental: 0.85, multi: 0.8, pira: 1.25, lingua: 2.6, manto: 1.9 };
 const FIRE = ['#fff4c0', '#ffe14a', '#ff8a2a', '#e8401a', '#8a1e10'];
 const ELEMENTS = [
@@ -152,18 +152,18 @@ export class SkillDemo {
   tongue(dot, t) {
     const from = this.home + 19, y = this.ground - 27, reach = (this.box.x + this.box.w - from - 8) * clamp((t - 0.1) / 0.14), c = clamp((t - 0.35) / 1.9);
     if (reach <= 0 || t > 2.5) return;
-    const half = 1.5 + c * 5.5, bend = (d) => (Math.sin(d * 0.1 - t * 13) * 3 + Math.sin(d * 0.24 - t * 23) * 1.5) * c * c * clamp(d / 40);
+    const half = 1.5 + c * 3.5, bend = (d) => (Math.sin(d * 0.1 - t * 13) * 3 + Math.sin(d * 0.24 - t * 23) * 1.5) * c * c * clamp(d / 40);
     for (let d = 0; d < reach; d += 1.5) for (const side of [-1, 1]) {
-      const tall = Math.max(0, Math.sin(d * 0.42 - t * 15 + side) * 0.6 + Math.sin(d * 0.17 - t * 9 - side * 2) * 0.4 + Math.sin(d * 0.74 - t * 27) * 0.5 * c + 0.15 + c * 0.35) * (2.5 + c * 7.5);
+      const tall = Math.max(0, Math.sin(d * 0.42 - t * 15 + side) * 0.6 + Math.sin(d * 0.17 - t * 9 - side * 2) * 0.4 + Math.sin(d * 0.74 - t * 27) * 0.5 * c + 0.15 + c * 0.35) * (2.5 + c * 3);
       for (let h = 0; h < tall; h += 1.2) dot(from + d + h * 0.8, y + bend(d) + side * (half + h), 1, FIRE[h < tall * 0.3 ? 2 : h < tall * 0.7 ? 3 : 4]);
     }
     const room = clamp((c - 0.12) / 0.2);
-    for (const [layer, wide] of [[0, 1], [1, 0.84], [2, 0.35 + room * 0.39], ...(room ? [[3, room * 0.6]] : [])]) for (let d = 0; d < reach; d += 1.5) {
+    for (const [layer, wide] of [[0, 1], [1, 0.84], ...(room < 1 ? [[2, 0.35]] : []), ...(room ? [[3, room * 0.74]] : [])]) for (let d = 0; d < reach; d += 1.5) {
       const flow = ((Math.floor(d / 5 - t * 22) % 4) + 4) % 4;
-      dot(from + d, y + bend(d), Math.max(1, Math.round(half * 2 * wide)), layer === 0 ? FIRE[3] : layer === 1 ? FIRE[[2, 1, 2, 3][flow]] : layer === 3 ? flow % 2 ? '#86180c' : '#6e120c' : FIRE[0]);
+      dot(from + d, y + bend(d), Math.max(1, Math.round(half * 2 * wide)), layer === 0 ? FIRE[3] : layer === 1 ? FIRE[[2, 1, 2, 3][flow]] : layer === 3 ? '#7a160c' : FIRE[0]);
     }
-    drawRunes((d, side, tone, size) => dot(from + d, y + bend(d) + side, size, RUNE[tone]), { t, from: 7, to: reach - 5, power: c, tall: half * 0.56, grain: 1, speed: 12 });
-    const sun = 3 + c * 3;
+    drawRunes((d, side, tone, size) => dot(from + d, y + bend(d) + side, size, RUNE[tone]), { t, from: 7, to: reach - 5, power: c, tall: half * 0.7, grain: 1, speed: 12 });
+    const sun = 3 + c;
     for (const [grow, color] of [[1.3, 3], [1, 1], [0.5, 0]]) for (let i = 0; i < 12; i++) dot(from - 1 + Math.cos(i / 12 * Math.PI * 2) * sun * grow * 0.5, y + Math.sin(i / 12 * Math.PI * 2) * sun * grow * 0.5, Math.max(1, Math.round(sun * grow * 1.1)), FIRE[color]); // redondo
   }
   // MANTO ARDENTE: o fogo em volta dela
