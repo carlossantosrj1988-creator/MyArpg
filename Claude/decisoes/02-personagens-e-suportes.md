@@ -51,6 +51,7 @@ Nomes **[DECIDIDO]** pelo Carlos: **Ataque Duplo**, **Ataque Elemental** e **Tir
   - **[DECIDIDO]** **50% de chance de queimar**, igual em todos os níveis da habilidade. **[TESTE]** crítico não garante a queimadura, só a deixa mais forte (como no PoE 2).
   - **[TESTE]** Duas queimaduras no mesmo alvo não somam: só a mais forte causa dano (como no PoE).
   - **[TESTE]** 100% do dano da varinha no nível 1, +9 por nível (181% no 10); sugestão do Claude, sem objeção.
+  - **[DECIDIDO]** **Ideia da build** (Carlos): o máximo de **dano de ataque** com **crítico alto**, vindo da base da varinha, para sempre criticar e jogar um número grande na queimadura. Golpe de 1000 = **1200 por segundo** de DoT por 5 segundos, e não 200.
   - **[PENDENTE]** Mana, velocidade e nome.
 - **[DECIDIDO]** Terá **nódulos na parte de cima da árvore** com **chance de ignição**, **magnitude de ignição** e afins. Também precisam ser **ligados** os mods e os suportes que dão **dano com o tempo (degen)**. **[PENDENTE]** se a magnitude aumenta só os 20% do ignite ou a queimadura inteira (os 120).
 - **O que ligar com o dano com o tempo (levantamento do Claude):**
