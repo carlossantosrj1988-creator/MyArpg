@@ -35,7 +35,7 @@ const BAG_COLUMNS = 4;
 const TWICE = 600; // ms entre os dois toques que identificam ou equipam
 const DETAILS = ['range', 'evasionMelee', 'evasionProjectile', 'evasionArea']; // com o resto dos OUTROS, ficam para a tela de Status
 const TEST_MODS = MONSTER_MODS.filter(({ waits, needs }) => !waits && needs !== 'area').sort((a, b) => a.name.localeCompare(b.name));
-const TEST_DROPS = [1, 10, 50];
+const TEST_DROPS = [1, 3, 10, 50];
 const DAMAGE_NAMES = { physical: 'físico', fire: 'de fogo', cold: 'de gelo', lightning: 'de raio', chaos: 'de caos' };
 const DEFENCE_NAMES = { defense: 'Defesa', evasion: 'Evasão', shield: 'Escudo' };
 const SLOT_NAMES = Object.fromEntries(EQUIPMENT_SLOTS.map(({ id, name }) => [id, name]));

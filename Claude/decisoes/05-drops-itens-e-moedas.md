@@ -8,11 +8,11 @@
 
 | Monstro | Modificadores | Itens |
 |---|---:|---:|
-| Normal | 0 | 0 a 5 |
-| Mágico | 1 | 1 a 6 |
-| Raro | 2 | 2 a 7 |
-| Raro | 3 | 3 a 8 |
-| Raro | 4 | 4 a 9 |
+| Normal | 0 | 0 a 3 |
+| Mágico | 1 | 1 a 4 |
+| Raro | 2 | 2 a 5 |
+| Raro | 3 | 3 a 6 |
+| Raro | 4 | 4 a 7 |
 | Único | — | drops exclusivos, definir depois |
 
 **[DECIDIDO]** A faixa base sobe com a fase: 0–5 na fase 1, 0–6 na 10, 0–7 na 20, 0–8 na 30 e 1–9 na 40.
@@ -118,6 +118,10 @@ Dentro de cada categoria a chance é igual, a não ser quando houver peso defini
 | Escudo | 8% |
 | Cinto | 8% |
 | Amuleto | 7% |
+
+**[DECIDIDO]** (0.82) O começo não dá equipamento raro: o peso do raro é **0 na fase 1**, sobe um pouquinho igual a cada fase e volta ao valor da tabela na **fase 30**. Segura também a promoção de mágico para raro. Vale para todo monstro, inclusive o chefe. Raro no início, só craftando. A pedra de fase não entra nessa regra.
+
+**[DECIDIDO]** (0.82) Faixa da fase 1: de 0 a 5 para **0 a 3**. As outras fases seguem (6, 7, 8 e 9 de máximo). **[TESTE]** o multiplicador de teste da chance do comum caiu de 10 para 3: uns 12 itens por mapa no nível 1, em vez de 38.
 
 | Cor inicial, por monstro | Normal | Mágico | Raro |
 |---|---:|---:|---:|

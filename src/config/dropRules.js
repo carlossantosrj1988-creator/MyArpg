@@ -2,7 +2,7 @@
 export const PHASE_COUNT = 40;
 
 export const PHASE_DROP_QUANTITY = Object.freeze([
-  { phase: 1, minimum: 0, maximum: 5 },
+  { phase: 1, minimum: 0, maximum: 3 },
   { phase: 10, minimum: 0, maximum: 6 },
   { phase: 20, minimum: 0, maximum: 7 },
   { phase: 30, minimum: 0, maximum: 8 },
@@ -26,6 +26,10 @@ export const COMMON_DROP = Object.freeze({
 
 // Cada fase vale 2 níveis: Normal e Difícil.
 export const getPhaseOfLevel = (level) => Math.min(PHASE_COUNT, Math.max(1, Math.ceil(level / 2)));
+
+// Equipamento raro: peso 0 na fase 1, subindo igual a cada fase até valer inteiro na 30
+export const RARE_FULL_PHASE = 30;
+export const getRareShare = (level) => Math.min(1, (getPhaseOfLevel(level) - 1) / (RARE_FULL_PHASE - 1));
 
 export function getPhaseBaseDropRange(phase) {
   if (!Number.isInteger(phase) || phase < 1 || phase > PHASE_COUNT) {

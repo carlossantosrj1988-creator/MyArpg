@@ -34,7 +34,7 @@ test('ExperienceSystem começa desligado e só progride quando ativado', () => {
 });
 
 test('quantidade-base progride nas fases definidas', () => {
-  assert.deepEqual(getPhaseBaseDropRange(1), { minimum: 0, maximum: 5 });
+  assert.deepEqual(getPhaseBaseDropRange(1), { minimum: 0, maximum: 3 });
   assert.deepEqual(getPhaseBaseDropRange(40), { minimum: 1, maximum: 9 });
   assert.throws(() => getPhaseBaseDropRange(41), RangeError);
 });

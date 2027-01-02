@@ -95,7 +95,7 @@ export class GameScene extends Phaser.Scene {
     this.fighter = null;
     this.walls = walls;
     this.dropGenerator = new DropGenerator(this);
-    this.dropMultiplier = stage ? 10 : 50; // teste: na regra real o comum quase não solta
+    this.dropMultiplier = stage ? 3 : 50; // teste: na regra real (1) o comum quase não solta
     this.ground = new GroundItemSystem(this, this.player, walls, (drop) => this.collect(drop));
     this.save = this.registry.get('save');
     this.slot = this.save?.slots[this.registry.get('slot')] ?? null;

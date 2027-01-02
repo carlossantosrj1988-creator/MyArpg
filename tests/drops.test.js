@@ -26,10 +26,10 @@ test('comum começa seco: 1% no nível 1 e 8% no nível 100', () => {
 
 test('mágico e raro soltam dentro da faixa, puxando para o mínimo', () => {
   const random = seeded(4);
-  for (const [category, minimum, maximum] of [['magic', 1, 6], ['rare', 2, 7]]) {
+  for (const [category, minimum, maximum] of [['magic', 1, 4], ['rare', 2, 5]]) {
     const amounts = Array.from({ length: 4000 }, () => generator.generate({ level: 1, category, random }).length);
     assert.deepEqual([Math.min(...amounts), Math.max(...amounts)], [minimum, maximum]);
-    near(amounts.filter((amount) => amount === minimum).length / 40, 50.8, 3, category);
+    near(amounts.filter((amount) => amount === minimum).length / 40, 53.3, 3, category);
   }
 });
 
@@ -66,4 +66,14 @@ test('chefe sempre solta de 1 a 3', () => {
     const { length } = generator.generate({ level, category: 'unique' });
     assert.ok(length >= 1 && length <= 3, String(length));
   }
+});
+
+test('equipamento raro não cai na fase 1, cresce aos poucos e vale inteiro na 30', async () => {
+  const { generateItem } = await import('../src/items/generateItem.js');
+  const random = seeded(12);
+  const rares = (monsterLevel, rarityPercent = 0) => Array.from({ length: 12000 }, () => generateItem({ monsterLevel, monsterCategory: 'rare', rarityPercent, random }).rarity).filter((rarity) => rarity === 'rare').length / 120;
+  assert.equal(rares(1, 300), 0);
+  assert.equal(rares(2, 300), 0);
+  const [middle, full, last] = [rares(30), rares(60), rares(80)];
+  near(middle, 10.8, 1.5); near(full, 20, 1.5); near(last, 20, 1.5);
 });

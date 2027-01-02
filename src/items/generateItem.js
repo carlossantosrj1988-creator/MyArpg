@@ -6,7 +6,7 @@ import {
   EQUIPMENT_TYPE_WEIGHTS, WEAPON_WEIGHTS, ARMOUR_PIECE_WEIGHTS, FAMILY_WEIGHTS,
   RARITY_WEIGHTS, AFFIX_COUNT_WEIGHTS, AFFIX_LIMITS, getItemLevelRange
 } from '../config/items/dropWeights.js';
-import { getEquipmentRarityUpgradeChance, getGuaranteedLevelPromotions } from '../config/dropRules.js';
+import { getEquipmentRarityUpgradeChance, getGuaranteedLevelPromotions, getRareShare } from '../config/dropRules.js';
 
 const NEXT_RARITY = { normal: 'magic', magic: 'rare' }; // Único entra quando existir a lista.
 const AFFIX_LEVEL_FACTOR = 0.8; // Um afixo de ilv 71 pede nível 56, como no PoE.
@@ -42,9 +42,11 @@ function rollItemLevel(monsterLevel, rarityPercent, random) {
   return Math.min(maximum, level + extra);
 }
 
-export function rollRarity(category, rarityPercent, random) {
-  const rarity = pickFrom(RARITY_WEIGHTS[category], random);
-  const promoted = random() * 100 < getEquipmentRarityUpgradeChance(rarityPercent);
+// rareShare: quanto do peso do raro vale, de 0 a 1. Segura também a promoção de mágico para raro
+export function rollRarity(category, rarityPercent, random, rareShare = 1) {
+  const weights = RARITY_WEIGHTS[category];
+  const rarity = pickFrom({ ...weights, rare: weights.rare * rareShare }, random);
+  const promoted = random() * 100 < getEquipmentRarityUpgradeChance(rarityPercent) * (rarity === 'magic' ? rareShare : 1);
   return promoted ? NEXT_RARITY[rarity] ?? rarity : rarity;
 }
 
@@ -122,7 +124,7 @@ export function generateItem({ monsterLevel, monsterCategory = 'common', rarityP
     .map((entry) => [entry, getBaseWeight(entry, itemLevel)]), random);
   if (!base) throw new RangeError('Nenhuma base disponível para este item.');
 
-  const rarity = force.rarity ?? rollRarity(monsterCategory, rarityPercent, random);
+  const rarity = force.rarity ?? rollRarity(monsterCategory, rarityPercent, random, getRareShare(monsterLevel));
   const item = {
     id: newId(random), baseId: base.id, itemLevel, rarity,
     identified: rarity === 'normal',
