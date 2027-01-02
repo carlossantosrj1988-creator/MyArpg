@@ -11,9 +11,9 @@ const GAP = 3;
 
 // Filtro de itens do chão: cada botão liga e desliga. Aceso aparece, apagado fica escondido.
 export class FilterScreen extends PixelScreen {
-  constructor({ onClose }) {
+  constructor({ onClose, backdrop = null }) {
     super('options-screen');
-    this.onClose = onClose;
+    Object.assign(this, { onClose, backdrop });
     this.sound = new ArcadeSound();
     this.root.setAttribute('aria-label', 'Filtro de itens: toque para esconder ou mostrar por tier, raridade e tipo.');
     this.open();
@@ -75,7 +75,8 @@ export class FilterScreen extends PixelScreen {
   draw() {
     const { context: c, layout: { width, height, box, close, show, rows } } = this;
     c.clearRect(0, 0, width, height);
-    c.fillStyle = 'rgba(5, 3, 16, .72)';
+    if (this.backdrop) this.backdrop(c, width, height);
+    c.fillStyle = `rgba(5, 3, 16, ${this.backdrop ? 0.35 : 0.72})`;
     c.fillRect(0, 0, width, height);
     this.panel(box, LOOK, 6);
     this.text('FILTRO', box.x + 14, box.y + 9, '#21e6ff');

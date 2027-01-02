@@ -4,6 +4,7 @@ import { buildFace, buildHood, FACE_COLORS } from './heroFace.js';
 import { getHold, buildProp } from './heroGrip.js';
 
 let T; // módulo three, carregado só na abertura
+export const useThree = (three) => { T = three; };
 
 const seeded = (seed) => () => {
   seed = (seed * 16807) % 2147483647;
@@ -91,7 +92,7 @@ function castle() {
 }
 
 // A praia da primeira fase: tempo ruim, neblina, um casco encalhado e os canibais em volta do fogo
-function beach() {
+function beach({ empty = false } = {}) { // empty: sem os canibais, para o fundo das telas
   const random = seeded(31);
   const { scene, camera, sway } = stage({
     sky: 0x6e7c84, fog: [0x8a979c, 9, 34], sun: [0xe8eef0, 1.7], sunFrom: [-5, 9, 4], ambient: [0xb4c0c8, 0x4a463e, 1.5], position: [0, 3.1, 11.5], target: [0, 2.3, 0]
@@ -124,7 +125,7 @@ function beach() {
   const rags = [-1, 1].map((side) => put(pole, box(0.14, 0.9, 0.05), 0x8a2f2a, side * 0.66, 1.75, 0.06));
   // Os canibais em volta do fogo: só os olhos brilham
   const folk = [[-2.6, -0.6, 0.5], [-0.3, -1.4, -0.5], [-1.9, -2.9, 0.1]].map(([x, z, turn], i) => {
-    const one = new T.Group(); one.position.set(x, 0, z); one.rotation.y = turn; scene.add(one);
+    const one = new T.Group(); one.position.set(x, 0, z); one.rotation.y = turn; one.visible = !empty; scene.add(one);
     const skin = [0x8f8c7c, 0x857c6c, 0x9a9686][i];
     for (const side of [-1, 1]) put(one, box(0.26, 0.85, 0.28), 0x6a6658, side * 0.2, 0.42, 0);
     put(one, box(0.72, 0.3, 0.42), [0x6a5138, 0x7a2c28, 0x3f5a50][i], 0, 0.92, 0); put(one, box(0.8, 0.72, 0.42), skin, 0, 1.38, 0);
@@ -827,9 +828,10 @@ function trainingPost(parent) {
 
 // A base: uma ilha à noite, a fogueira e quem descansa ao lado dela. Séria de propósito:
 // no começo nada pode entregar a história. wide = celular deitado.
-function camp(wide) {
+// near: de perto e sem ele, para o fundo da tela de equipar.
+function camp(wide, near = false) {
   const { scene, camera, random, lamp, waves } = night({
-    position: wide ? [0, 7, 14] : [0, 16, 20.5], target: wide ? [0, 1, -0.4] : [0, 0.8, -0.6], light: wide ? 26 : 34
+    position: near ? [3.7, 3.1, 12] : wide ? [0, 7, 14] : [0, 16, 20.5], target: near ? [3.7, 2.3, 0] : wide ? [0, 1, -0.4] : [0, 0.8, -0.6], light: wide ? 26 : 34
   });
   const places = wide
     ? { tree: [-7.2, -2.2], rack: [-3.9, -3], portal: [0.4, -4.7], forge: [5, -2.6], post: [7.5, 1.6], chest: [-5.4, 2.6], banner: [4.3, 3.6], fire: [0.9, 1.5] }
@@ -936,6 +938,7 @@ function camp(wide) {
   hero.body.scale.setScalar(1.15);
   hero.body.rotation.y = Math.PI + 0.85; // de lado para nós, olhando o fogo
   seat.add(hero.body);
+  hero.body.visible = !near;
   scene.add(seat);
 
   const touched = new T.PointLight(0xffe0b0, 0, 6, 1); // acende o objeto tocado
@@ -1161,3 +1164,6 @@ export function bake(plane) {
   }
   for (const mesh of still) { mesh.removeFromParent(); mesh.geometry.dispose(); }
 }
+
+// Peças para montar outros lugares (places.js). T vale depois de useThree().
+export { T, seeded, glow, put, box, cone, tube, ball, stage, beach, camp };

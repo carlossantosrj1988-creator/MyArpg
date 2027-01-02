@@ -38,6 +38,7 @@ export class CampScene extends Phaser.Scene {
     const stones = new PhaseStoneSystem(this);
     const supports = new SupportSystem({ currency });
     this.hero = {
+      place: 'camp', // o cenário atrás das telas
       player, inventory, equipment,
       experience: new ExperienceSystem({ level: 1 }), currency, stones, supports,
       mobility: new MobilitySystem(player), attacks: new AttackSystem({ stats: player.stats, equipment, supports })

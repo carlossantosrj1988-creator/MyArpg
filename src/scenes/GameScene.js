@@ -61,6 +61,7 @@ export class GameScene extends Phaser.Scene {
     const stage = this.registry.get('stage');
     this.stageMap = stage ? generateBeach({ level: stage.level, seed: stage.seed }) : null;
     this.beach = null;
+    this.place = 'beach'; // o cenário atrás das telas. Por enquanto, todo mapa é a praia
     const walls = createMap(this, this.stageMap);
     const start = this.stageMap?.start ?? { x: 1200, y: 1200 };
     this.player = new Player(this, start.x, start.y);

@@ -14,6 +14,7 @@ import { STONES_PER_TIER, STONES_TO_COMBINE, makeStone } from '../systems/PhaseS
 import { currencyIcon, itemPicture } from './icons/index.js';
 import { slotIcon } from './itemArt.js';
 import { HeroFigure } from './HeroFigure.js';
+import { PlaceArt } from './PlaceArt.js';
 import { MONSTER_MODS } from '../config/monsterMods.js';
 import { compareItems, getItemLines } from './itemCompare.js';
 import { previewEquip, getSheet, diffSheets } from '../systems/equipPreview.js';
@@ -26,7 +27,11 @@ const CALLS = [
   ['Boss da fase', { bossId: 'bloated', stageBoss: true }], ['Uber', { bossId: 'sunset' }]
 ];
 const TITLES = { equip: 'EQUIPAR', craft: 'OFICINA', chest: 'BAÚ', stage: 'ITENS' };
-const DOLL = [['head', 'chest', 'gloves', 'legs', 'belt'], ['hand1', 'hand2', 'amulet', 'ring1', 'ring2']]; // os espaços, um lado e o outro do personagem
+// Os espaços, um lado e o outro do personagem. Como no PoE: uma arma de cada lado, em cima, e um anel de cada lado, embaixo
+const DOLL = [['hand1', 'head', 'chest', 'gloves', 'ring1'], ['hand2', 'amulet', 'belt', 'legs', 'ring2']];
+const PLACES = { craft: 'forge', chest: 'vault' }; // o cenário de cada tela. Nas outras, o lugar em que ele está
+const BAG_COLUMNS = 4;
+const DETAILS = ['range', 'evasionMelee', 'evasionProjectile', 'evasionArea']; // com o resto dos OUTROS, ficam para a tela de Status
 const TEST_MODS = MONSTER_MODS.filter(({ waits, needs }) => !waits && needs !== 'area').sort((a, b) => a.name.localeCompare(b.name));
 const TEST_DROPS = [1, 10, 50];
 const DAMAGE_NAMES = { physical: 'físico', fire: 'de fogo', cold: 'de gelo', lightning: 'de raio', chaos: 'de caos' };
@@ -73,6 +78,7 @@ export class ItemsPanel {
     this.message = '';
     this.target = null; // espaço com que o item escolhido está sendo comparado
     this.figure = new HeroFigure();
+    this.place = new PlaceArt();
     this.crafting = null; // id da moeda escolhida, ou '' com a bancada aberta e nada escolhido
 
     this.root = document.createElement('div');
@@ -83,6 +89,7 @@ export class ItemsPanel {
       <section class="it-side it-bag"><div class="it-tabs"><button type="button" data-do="tab" data-slot="items">MOCHILA <b></b></button><button type="button" data-do="tab" data-slot="stones">PEDRAS <b></b></button><button type="button" data-do="tab" data-slot="currency">MOEDAS</button><button type="button" data-do="tab" data-slot="supports">SUPORTES</button></div><div class="it-scroll"></div></section>
       <section class="it-stage"></section>
       <section class="it-side it-gear"><h3></h3><div class="it-scroll"></div></section>`;
+    this.root.prepend(this.place.canvas);
     const find = (selector) => this.root.querySelector(selector);
     this.title = find('header h2');
     this.sideTitle = find('.it-gear h3');
@@ -105,7 +112,7 @@ export class ItemsPanel {
     });
     document.getElementById('game').appendChild(this.root);
     padControl.add(this.root, new DomPad(this.root, { turn: (side, delta) => this.figure.turnBy(side, delta), cancel: () => { if (this.selected) this.press({ do: 'back' }); else this.hide(); }, side: (step) => this.tabs[(this.tabs.findIndex((tab) => tab.dataset.slot === this.tab) + step + this.tabs.length) % this.tabs.length].click() }));
-    scene.events.once('shutdown', () => { this.figure.stop(); this.root.remove(); });
+    scene.events.once('shutdown', () => { this.figure.stop(); this.place.stop(); this.root.remove(); });
   }
 
   press({ do: action, index, slot }) {
@@ -408,8 +415,9 @@ export class ItemsPanel {
   }
 
   // A ficha inteira. changes: o que mudaria; aparece primeiro, piscando
-  buildSheet(changes = null) {
-    const sheet = getSheet(this.game);
+  // short: só o principal, para caber sem rolar
+  buildSheet(changes = null, short = false) {
+    const sheet = getSheet(this.game).filter(([title]) => !short || title !== 'OUTROS').map(([title, rows]) => [title, short ? rows.filter(({ key }) => !DETAILS.includes(key)) : rows]);
     const show = (one, value) => `${one.prefix ?? ''}${Number(value.toFixed(one.digits)).toLocaleString('pt-BR')}${one.unit}`;
     const row = (one) => {
       const change = changes?.get(one.key);
@@ -541,6 +549,9 @@ export class ItemsPanel {
     this.who.textContent = this.game === this.main ? 'VER IRMÃO' : 'VER VOCÊ';
     const { selected, doll } = this;
     this.root.classList.toggle('with-doll', doll);
+    this.bag.classList.toggle('grid', this.tab === 'items' || this.tab === 'stones');
+    this.bag.style.setProperty('--rows', Math.ceil((this.tab === 'stones' ? this.stones.capacity : capacity) / BAG_COLUMNS));
+    this.root.classList.toggle('resting', doll && !selected && Boolean(this.stash)); // ficha em duas colunas, sem rolar
     this.root.classList.toggle('choosing', Boolean(doll && selected && !selected.kind));
     const keep = (box) => [...box.querySelectorAll('.it-coins, .it-card, .it-cards, .it-stats')].map((one) => [one.className.split(' ')[0], one.scrollLeft, one.scrollTop]);
     const before = selected === this.drawn ? [...keep(this.stage), ...keep(this.gear)] : [];
@@ -550,7 +561,7 @@ export class ItemsPanel {
     if (doll) {
       this.sideTitle.textContent = !selected ? 'STATUS' : selected.kind ? 'DETALHES' : preview || this.target ? 'COMPARAR' : 'ITEM';
       this.stage.innerHTML = this.buildDoll(preview);
-      this.gear.innerHTML = card ?? (selected ? this.buildChoice(selected, preview) : `<div class="it-stats">${this.buildStageMods()}${this.buildSheet()}${this.buildTests()}</div>`);
+      this.gear.innerHTML = card ?? (selected ? this.buildChoice(selected, preview) : `<div class="it-stats">${this.buildStageMods()}${this.buildSheet(null, Boolean(this.stash))}${this.buildTests()}</div>`);
     } else if (this.tab === 'stones' && this.mode === 'chest') {
       const kept = this.stoneStash.getTier(this.tier);
       this.sideTitle.textContent = `T${this.tier}  ${kept.length}/${STONES_PER_TIER}`;
@@ -587,11 +598,13 @@ export class ItemsPanel {
     this.equipment.refresh();
     this.render();
     this.figure.start();
+    this.place.start(PLACES[this.mode] ?? this.main.place ?? 'camp');
   }
 
   hide() {
     if (!this.visible) return;
     this.figure.stop();
+    this.place.stop();
     this.visible = false;
     this.root.hidden = true;
     this.onClose?.();

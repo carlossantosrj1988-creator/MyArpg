@@ -1,3 +1,4 @@
+import { PlaceArt } from '../ui/PlaceArt.js';
 import { PixelScreen, OFF, ON, inside } from './PixelScreen.js';
 import { ButtonsScreen } from './ButtonsScreen.js';
 import { FilterScreen } from './FilterScreen.js';
@@ -8,6 +9,7 @@ import { settings, changeSetting } from '../systems/Settings.js';
 import { isFullscreen, isTouchDevice, toggleFullscreen } from '../ui/landscape.js';
 
 const LOOK = { line: '#21e6ff', side: '#1a6a8a', a: '#12153a', b: '#0e102e' };
+const BOX = { line: '#d9a548', side: '#21a0c0', a: 'rgba(12, 12, 24, .8)', b: 'rgba(8, 9, 20, .8)' }; // de um lado dourado, do outro neon: dá para ver as engrenagens
 
 // Opções, por cima da partida ou da base.
 export class OptionsScreen extends PixelScreen {
@@ -21,11 +23,14 @@ export class OptionsScreen extends PixelScreen {
     this.onClose = onClose;
     this.notice = notice;
     this.sound = new ArcadeSound();
+    this.place = new PlaceArt();
     this.root.setAttribute('aria-label', 'Opções: música, efeitos, avisos de combate, tamanho dos botões, filtro de itens e controle.');
     this.open();
   }
 
   arrange(width, height) {
+    this.place.stop();
+    this.place.start('gears', { width, height });
     const w = Math.min(width - 16, 300);
     const x = Math.round((width - w) / 2);
     const h = Math.min(height - 8, 178);
@@ -72,10 +77,11 @@ export class OptionsScreen extends PixelScreen {
 
   openOther(Screen) {
     this.root.hidden = true;
-    this.other = new Screen({ onClose: () => { this.other = null; this.root.hidden = false; this.resize(); } });
+    this.other = new Screen({ backdrop: (...to) => this.drawPlace(...to), onClose: () => { this.other = null; this.root.hidden = false; this.resize(); } });
   }
 
   close() {
+    this.place.stop();
     this.other?.close();
     super.close();
   }
@@ -85,6 +91,13 @@ export class OptionsScreen extends PixelScreen {
   volume(name, value) {
     changeSetting(name, Math.min(10, Math.max(0, value)));
     this.sound.tap(); // já no volume novo
+  }
+
+  // As engrenagens, atrás desta tela e das que ela abre
+  drawPlace(c, width, height) {
+    if (this.place.ready) { c.drawImage(this.place.canvas, 0, 0, width, height); return; }
+    c.fillStyle = '#0a0c12';
+    c.fillRect(0, 0, width, height);
   }
 
   leave() {
@@ -98,10 +111,9 @@ export class OptionsScreen extends PixelScreen {
     if (this.other) return;
     const { context: c, layout: { width, height, box, close, numbers, criticals, screen, exits } } = this;
     c.clearRect(0, 0, width, height);
-    c.fillStyle = 'rgba(5, 3, 16, .72)';
-    c.fillRect(0, 0, width, height);
-    this.panel(box, LOOK, 6);
-    this.text('OPÇÕES', box.x + 14, box.y + 9, '#21e6ff');
+    this.drawPlace(c, width, height);
+    this.panel(box, BOX, 6);
+    this.text('OPÇÕES', box.x + 14, box.y + 9, '#ffd76a');
     if (this.notice) this.text(this.notice, box.x + 70, box.y + 9, '#ff9a5a');
     this.panel(close, OFF, 3);
     this.center('X', close, '#ffffff');

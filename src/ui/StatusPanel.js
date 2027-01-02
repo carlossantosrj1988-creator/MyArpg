@@ -4,6 +4,7 @@ import { padControl } from '../systems/PadControl.js';
 import { DomPad } from './padHandlers.js';
 import { HeroFigure } from './HeroFigure.js';
 import { StatusArt } from './StatusArt.js';
+import { PlaneRenderer } from '../title/PlaneRenderer.js';
 import { getBlock } from '../systems/DefenseSystem.js';
 import { getShieldLimit } from '../systems/EnergyShieldSystem.js';
 import { getItemName } from '../items/itemStats.js';
@@ -318,6 +319,23 @@ export class StatusPanel {
     this.figure.hold(base(hand1), base(hand2), Boolean(hand1) && equipment.getHands(hand1) === 2);
     this.figure.start();
     this.art.start();
+    this.showPlace();
+  }
+
+  // Atrás do retrato, o lugar em que ele está
+  async showPlace() {
+    const frame = this.root.querySelector('.ss-frame');
+    const size = [frame.clientWidth, frame.clientHeight].map((side) => Math.ceil(side / 2));
+    const key = `${this.game.place}${size}`;
+    if (key === this.placeKey || !size[0]) return;
+    this.placeKey = key;
+    try {
+      const image = await PlaneRenderer.still(this.game.place ?? 'camp', ...size);
+      if (key !== this.placeKey) return;
+      image.className = 'ss-place';
+      frame.querySelector('.ss-place')?.remove();
+      frame.prepend(image);
+    } catch (error) { console.warn('Sem o cenário do retrato:', error); }
   }
 
   hide() {

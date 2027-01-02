@@ -151,3 +151,11 @@ O Carlos está explicando por partes (2027-01-01). **Nada no jogo até ele dizer
   - Sem teclado, o nome do personagem novo sai ERRANTE. Digitar o nome e buscar na árvore ainda pedem o toque.
   - No código: `src/systems/PadControl.js` (leitura e quem recebe), `src/ui/padHandlers.js` (como anda em cada tipo de tela), `src/config/padActions.js`. Tela em pixel nova precisa de `getPadSpots()`.
 - O Carlos pensou os layouts **como se jogasse num SNES**, com controle: manter telas em grade, com botões que se alcançam pela setinha.
+
+## Cenário atrás de cada tela (0.78)
+
+- **[DECIDIDO]** As telas de itens ganharam o mesmo tratamento do Status, com o PoE de referência. O **boneco fica em pé no lugar em que ele está**: na fogueira, o fundo é a fogueira; na praia, é a praia. O retrato do Status também mostra o lugar.
+- **[DECIDIDO]** Cada tela tem o seu cenário, levemente animado nos detalhes. Os que o Carlos deixou para a imaginação do Claude são **[TESTE]**: **oficina** (forja acesa e bigorna de um lado, braço que solda do outro), **baú** (sala de tesouro e cofre redondo) e **opções** (engrenagens antigas que viram engrenagens de luz).
+- Regra dos cenários: antigo à esquerda, máquina à direita, e **sérios**: nada neles entrega a história.
+- Onde está: `src/title/places.js` (os lugares), `src/ui/PlaceArt.js` (liga e desliga atrás da tela), `css/items.css`. Cada cena diz o seu lugar em `place` (`GameScene` e `CampScene`). **Fase nova: criar o lugar dela em `places.js`.**
+- Equipar no feitio do PoE: uma arma de cada lado, em cima e maiores, e um anel de cada lado, embaixo. A mochila inteira cabe sem rolar.

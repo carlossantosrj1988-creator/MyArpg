@@ -1,4 +1,5 @@
 import { buildPlanes, buildHero, buildScenery, buildStages, buildCamp, buildTraining, buildBackdrop, buildTwoWorlds, bake } from './planes.js';
+import { buildPlace } from './places.js';
 
 const MAX_COLORS = 48; // o boneco e as armas que ele segura
 const HERO_CELL = { width: 48, height: 60 };
@@ -158,6 +159,21 @@ export class PlaneRenderer {
   static training(wide) { return PlaneRenderer.single(buildTraining, wide); }
 
   static backdrop(index) { return PlaneRenderer.single(buildBackdrop, index); }
+
+  // O lugar que fica atrás de uma tela: camp, beach, forge, vault ou gears
+  static place(name) { return PlaneRenderer.single(buildPlace, name); }
+
+  // Uma foto de um lugar
+  static async still(name, width, height) {
+    const painter = await PlaneRenderer.place(name);
+    painter.resize(width + 2, height + 2, 0);
+    painter.render(1);
+    const image = document.createElement('canvas');
+    Object.assign(image, { width, height });
+    painter.copy(image.getContext('2d'), 0, -1, -1);
+    painter.dispose();
+    return image;
+  }
 
   // O fundo da tela de Status, desenhado uma vez só: { image, cables: [[x, y], ...] em pixels da imagem }
   static async twoWorlds(width, height) {

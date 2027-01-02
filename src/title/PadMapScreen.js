@@ -10,9 +10,9 @@ const WAIT = 6; // segundos esperando o botão novo
 
 // Trocar os botões do controle: escolhe a ação e aperta o botão novo. Quem já usava ele fica com o antigo.
 export class PadMapScreen extends PixelScreen {
-  constructor({ onClose }) {
+  constructor({ onClose, backdrop = null }) {
     super('options-screen');
-    this.onClose = onClose;
+    Object.assign(this, { onClose, backdrop });
     this.sound = new ArcadeSound();
     this.root.setAttribute('aria-label', 'Botões do controle: escolha a ação e aperte o botão novo.');
     this.open();
@@ -79,7 +79,8 @@ export class PadMapScreen extends PixelScreen {
     if (this.asking && performance.now() / 1000 - this.askedAt > WAIT) this.stopAsking();
     const { context: c, layout: { width, height, box, close, rows, reset, test } } = this;
     c.clearRect(0, 0, width, height);
-    c.fillStyle = 'rgba(5, 3, 16, .8)';
+    if (this.backdrop) this.backdrop(c, width, height);
+    c.fillStyle = `rgba(5, 3, 16, ${this.backdrop ? 0.35 : 0.8})`;
     c.fillRect(0, 0, width, height);
     this.panel(box, LOOK, 6);
     this.text('CONTROLE', box.x + 14, box.y + 9, '#21e6ff');
