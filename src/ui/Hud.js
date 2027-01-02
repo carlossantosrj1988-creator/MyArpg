@@ -8,6 +8,7 @@ import { onSettings, sizeOf } from '../systems/Settings.js';
 import { HUD_BUTTONS, layoutButtons } from './hudLayout.js';
 import { getLifeLayer } from './lifeLayers.js';
 import { GEAR, PERSON, BAG, TREE, SWORDS, LOCK, CHOOSE, ROLL, TELEPORT, SPRINT } from './icons.js';
+import { MiniMap } from './MiniMap.js';
 import { drawFrame, drawShield } from './bossFrames.js';
 import { getModLines } from '../items/monsterMods.js';
 import { PAD_SIGNS } from '../config/padActions.js';
@@ -100,6 +101,7 @@ export class Hud extends PixelPen {
       choosing = false;
     });
 
+    this.map = new MiniMap(this, game);
     document.getElementById('game').appendChild(this.root);
     this.onResize = () => this.resize();
     window.addEventListener('resize', this.onResize);
@@ -144,7 +146,8 @@ export class Hud extends PixelPen {
   // Usando o controle, os botões de menu saem da tela. O das passivas só aparece com ponto sobrando
   followPad() {
     const padMode = padControl.mode === 'pad' && !this.root.classList.contains('editing');
-    if (padMode !== this.padMode) { this.padMode = padMode; this.resize(); }
+    const mapHigh = padMode && !(this.passiveTree.freePoints() > 0); // no canto só quando nenhum ícone está lá
+    if (padMode !== this.padMode || mapHigh !== this.mapHigh) { Object.assign(this, { padMode, mapHigh }); this.resize(); }
     for (const id of ['items', 'status', 'options', 'passives']) this.buttons[id].style.visibility = padMode && !(id === 'passives' && this.passiveTree.freePoints() > 0) ? 'hidden' : '';
   }
 
@@ -200,6 +203,9 @@ export class Hud extends PixelPen {
       boss: { x: middle - Math.round(bossW / 2), y: y + 17, w: bossW, h: 9 }, focusY: y,
       xp: { x: 0, y: low - 3, w: width, h: 3 }
     };
+    // O mapa: embaixo dos ícones, e no canto quando eles saem (com o controle)
+    const mapTop = this.mapHigh ? y : y + Math.ceil(spots.items.h) + 5;
+    this.map.place({ right: edge, top: mapTop, room: spots.pick.y - 6 - mapTop, p });
     for (const [id, button] of Object.entries(this.buttons)) {
       const spot = spots[id];
       Object.assign(button.style, { left: `${spot.x * p}px`, top: `${spot.y * p}px`, width: `${spot.w * p}px`, height: `${spot.h * p}px` });
@@ -219,6 +225,7 @@ export class Hud extends PixelPen {
     this.context = this.main;
     this.context.clearRect(0, 0, this.layout.width, this.layout.height);
     this.drawJoystick();
+    this.map.draw(t);
     this.drawPlayer(t, delta);
     this.drawMenu(t);
     this.drawPotions(t);

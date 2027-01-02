@@ -47,7 +47,7 @@ export class UIScene extends Phaser.Scene {
         attack: () => game.skillSystem.toggle(), pick: () => game.ground.collectNearest(),
         life: () => game.potions.use('life'), mana: () => game.potions.use('mana'),
         move: () => { const { unlocked, selected } = game.mobility.getState(); if (selected) game.mobility.use(game.inputSystem.getDirection()); else if (unlocked) open(this.mobilityPanel); },
-        items: () => open(this.itemsPanel), tree: () => open(this.passiveTreePanel), status: () => open(this.statusPanel), options: () => this.openOptions(game)
+        items: () => open(this.itemsPanel), tree: () => open(this.passiveTreePanel), status: () => open(this.statusPanel), options: () => this.openOptions(game), map: () => this.hud.map.toggle()
       }
     };
     padControl.battle = battle;

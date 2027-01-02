@@ -44,6 +44,10 @@ test('trocar botão: quem usava ele fica com o antigo, e mapa estranho volta ao 
   assert.deepEqual(cleanPadMap(next), next);
   assert.deepEqual(cleanPadMap({ ...map, attack: 'cross' }), map); // repetido
   assert.deepEqual(cleanPadMap({ attack: 'x' }), map);
+  const { map: r2, ...old } = next; // salvo antes de existir o mapa: a troca dele fica, e o mapa entra
+  assert.equal(r2, 'r2');
+  assert.deepEqual(cleanPadMap(old), next);
+  assert.equal(new Set(Object.values(cleanPadMap({ ...old, tree: 'r2' }))).size, Object.keys(map).length);
   for (const { button } of PAD_ACTIONS) assert.ok(PAD_SIGNS[button], button);
 });
 

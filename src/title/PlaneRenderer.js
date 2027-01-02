@@ -2,6 +2,8 @@ import { buildPlanes, buildHero, buildScenery, buildStages, buildCamp, buildTrai
 
 const MAX_COLORS = 48; // o boneco e as armas que ele segura
 const HERO_CELL = { width: 48, height: 60 };
+// Mesmo ângulo e mesma escala dos monstros (tools/monstros): 16 pixels do desenho por metro
+const BATTLE = { cell: 64, tall: 4, height: 0.98, pitch: 0.62, poses: { stand: 1, walk: 8, strike: 6, back: 6, shoot: 4 } };
 
 // Passo final do pixel: contorno pela profundidade, poucas cores por plano, trama e recorte inclinado.
 const FRAGMENT = `
@@ -89,6 +91,39 @@ export class PlaneRenderer {
     painter.resize(1, 1, 0);
     painter.hold(null, null, false);
     return painter;
+  }
+
+  // A folha do personagem na luta, visto de cima e com as armas dele: uma linha por direção (e, se, s, sw, w, nw, n, ne).
+  // Devolve { sheet, cell, columns: { pose: [primeira coluna, quantas] } }
+  static async battleSheet(main, off, two, twin) {
+    const three = await import('../vendor/three.js');
+    const hero = buildHero(three);
+    const { cell, tall, height, pitch, poses } = BATTLE;
+    hero.camera.fov = 2 * Math.atan(tall / 40) * 180 / Math.PI;
+    hero.camera.position.set(0, height + 20 * Math.sin(pitch), 20 * Math.cos(pitch));
+    hero.camera.lookAt(0, height, 0);
+    const painter = new PlaneRenderer(three, { planes: [], hero, heroCell: { width: cell, height: cell } });
+    painter.resize(1, 1, 0);
+    painter.hold(main, off, two, twin);
+    const count = Object.values(poses).reduce((total, frames) => total + frames, 0);
+    const sheet = document.createElement('canvas');
+    Object.assign(sheet, { width: cell * count, height: cell * 8 });
+    const context = sheet.getContext('2d');
+    const columns = {};
+    for (let way = 0; way < 8; way++) {
+      hero.body.rotation.y = Math.PI * 1.5 - way * Math.PI / 4;
+      let column = 0;
+      for (const [pose, frames] of Object.entries(poses)) {
+        columns[pose] = [column, frames];
+        for (let i = 0; i < frames; i++, column++) {
+          painter.render(pose === 'walk' ? i / frames : frames > 1 ? i / (frames - 1) : 0, `fight-${pose}`);
+          painter.copy(context, 0, column * cell, way * cell);
+        }
+      }
+      await new Promise((done) => setTimeout(done)); // não trava a partida enquanto desenha
+    }
+    painter.dispose();
+    return { sheet, cell, columns };
   }
 
   // Quanto o personagem virou, a partir de estar de frente

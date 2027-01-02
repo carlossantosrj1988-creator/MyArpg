@@ -15,6 +15,7 @@ export class CombatSystem {
   }
   // hits: quem este projétil não acerta mais. home: para quem ele volta (suporte Bumerangue)
   fireProjectile(from, angle, attack, { hits = [], home = from, forks, chains } = {}) {
+    if (from === this.owner) from.act?.('shoot', angle, Math.min(260, 800 / (attack.rate || 1)));
     const projectile = new Projectile(this.scene, from.x, from.y, attack, angle);
     hits.forEach((enemy) => projectile.hits.add(enemy));
     projectile.home = home;
@@ -27,6 +28,7 @@ export class CombatSystem {
   // Golpe corpo a corpo: Strike, num alvo só. O que se espalha em volta dele está em SupportEffects.swing
   swing(player, angle, attack, target, back = false) {
     this.effects?.swing(player, angle, attack, back);
+    if (player === this.owner) player.act?.(back || attack.hand === 1 ? 'back' : 'strike', angle, Math.min(360, (attack.interval ?? 600) * ((attack.hits ?? 1) > 1 ? 0.38 : 0.7)));
     if (!target?.active) return;
     const distance = Math.hypot(target.x - player.x, target.y - player.y);
     this.damage(target, attack, this.closeness(distance, target, attack));

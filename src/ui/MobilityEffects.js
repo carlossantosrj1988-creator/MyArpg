@@ -13,6 +13,12 @@ export class MobilityEffects {
   }
 
   ghost(x, y, color, alpha, duration) {
+    const { sprite } = this.player;
+    if (sprite) { // o vulto dele, na cor do movimento
+      const view = this.scene.add.image(x, y + sprite.y, sprite.texture.key, sprite.frame.name).setOrigin(sprite.originX, sprite.originY).setScale(sprite.scaleX, sprite.scaleY).setTint(color).setAlpha(alpha).setDepth(8.9);
+      this.scene.tweens.add({ targets: view, alpha: 0, duration, onComplete: () => view.destroy() });
+      return;
+    }
     const circle = this.scene.add.circle(x, y, PLAYER.radius, color, alpha).setDepth(8);
     this.scene.tweens.add({ targets: circle, alpha: 0, scale: 0.5, duration, onComplete: () => circle.destroy() });
   }
@@ -22,8 +28,7 @@ export class MobilityEffects {
       delay: 45, repeat: 6, startAt: 45,
       callback: () => this.ghost(this.player.x, this.player.y, 0x21e6ff, 0.45, 260)
     });
-    this.player.shape.setScale(0.8);
-    this.scene.tweens.add({ targets: this.player.shape, scale: 1, duration: 300 });
+    this.scene.tweens.addCounter({ from: 0.72, to: 1, duration: 300, onUpdate: (tween) => this.player.squash(1.08, tween.getValue()), onComplete: () => this.player.squash(1) });
   }
 
   teleport({ from, to }) {
@@ -43,9 +48,7 @@ export class MobilityEffects {
   }
 
   fall({ duration }) {
-    const { shape, pointer } = this.player;
-    shape.setScale(1.3, 0.6);
-    pointer.setVisible(false);
+    this.player.fall(true);
     const stars = this.scene.add.container(this.player.x, this.player.y - 26).setDepth(30);
     for (let i = 0; i < 3; i++) {
       stars.add(this.scene.add.star(0, 0, 5, 3, 7, 0xffd23f));
@@ -61,8 +64,7 @@ export class MobilityEffects {
       },
       onComplete: () => {
         stars.destroy();
-        shape.setScale(1);
-        pointer.setVisible(true);
+        this.player.fall(false);
       }
     });
   }

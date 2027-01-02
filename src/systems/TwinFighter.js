@@ -1,6 +1,7 @@
 import { RETURN_LIMIT, RETURN_SHARE, VISION_CAP } from '../config/vision.js';
 import { isSolid, keepInside } from './walls.js';
 import { MAP, PLAYER } from '../config/constants.js';
+import { HeroBody } from './HeroBody.js';
 import { Player } from '../entities/Player.js';
 import { CombatSystem } from './CombatSystem.js';
 import { SkillSystem } from './SkillSystem.js';
@@ -64,6 +65,7 @@ export class TwinFighter {
     this.life = new PlayerLifeSystem(this.body, enemySystem, () => this.die(), (outcome, hit) => { this.debuffs.onHit(outcome, hit); this.shield.interrupt(); this.hurtAt = scene.time.now; });
     this.debuffs = new StageDebuffs(twin.stats);
     enemySystem.allies.add(this.body);
+    this.look = new HeroBody(scene, this.body, twin.equipment, { twin: true });
   }
 
   get active() { return Boolean(this.body?.active); }
@@ -98,6 +100,7 @@ export class TwinFighter {
     const { hp, maxHp } = this.twin.stats.life;
     this.bar[1].scaleX = Math.max(0, hp / maxHp);
     body.setDepth(9.5);
+    body.animate(delta);
   }
 
   // Volta para perto do personagem, num ponto sem parede
@@ -147,6 +150,7 @@ export class TwinFighter {
     for (const projectile of [...this.combat.projectiles]) this.combat.remove(projectile);
     this.effects.clear();
     this.collider.destroy();
+    this.look.destroy();
     this.body.destroy();
   }
 }

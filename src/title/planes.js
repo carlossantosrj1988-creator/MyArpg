@@ -462,6 +462,54 @@ function wanderer() {
     arms[i].scale.y = Math.min(1.35, Math.max(1, way.length() / ARM));
     arms[i].quaternion.setFromUnitVectors(axis, way.normalize());
   };
+  // Aponta a arma: to é para onde ela vai, up o lado de cima do desenho dela
+  function aim(prop, way, above) {
+    const to = new T.Vector3(...way).normalize();
+    const up = new T.Vector3(...(above ?? [-to.y, to.x, 0]));
+    up.sub(to.clone().multiplyScalar(up.dot(to))).normalize();
+    prop.quaternion.setFromRotationMatrix(new body.matrix.constructor().makeBasis(to, up, to.clone().cross(up)));
+    return to;
+  }
+  // Na luta, visto de cima. step: 'stand' | 'walk' | 'strike' | 'back' | 'shoot' | 'fall'. t de 0 a 1, e o andar emenda.
+  function fight(t, step) {
+    const turn = t * Math.PI * 2, walking = step === 'walk';
+    const position = cape.attributes.position;
+    for (let i = 0; i < position.count; i++) {
+      const [x, y] = [rest[i * 3], rest[i * 3 + 1]], down = (0.65 - y) / 1.3;
+      const wind = Math.sin(turn - down * 3 + x * 2.4) * down;
+      position.setXYZ(i, x * (1 + down * 0.3) + wind * 0.05, y + (walking ? down * 0.34 : 0), wind * (walking ? 0.14 : 0.05) + down * (walking ? 0.62 : 0.16));
+    }
+    position.needsUpdate = true;
+    cape.computeVertexNormals();
+    const stride = Math.sin(turn) * (walking ? 0.8 : 0);
+    legs[0].rotation.x = stride + (walking ? 0 : 0.14); legs[1].rotation.x = -stride - (walking ? 0 : 0.14);
+    body.position.y = walking ? Math.abs(Math.cos(turn)) * 0.07 : 0;
+    hood.rotation.set(0, 0, 0);
+    arms.forEach((arm, i) => { arm.scale.y = 1; arm.rotation.set((i ? 1 : -1) * stride * 0.6, 0, (i ? 1 : -1) * 0.14); });
+    const bob = walking ? Math.sin(turn * 2) * 0.03 : 0;
+    const swinging = step === 'strike' || step === 'back' ? (step === 'back' && held?.[1] && !held[1].free ? 1 : 0) : -1;
+    const ease = (v) => v * v * (3 - 2 * v), part = (from, to) => ease(Math.min(1, Math.max(0, (t - from) / (to - from))));
+    if (swinging >= 0 || step === 'shoot') { legs[0].rotation.x = 0.45 * part(0, 0.5); legs[1].rotation.x = -0.45 * part(0, 0.5); }
+    (held ?? []).forEach((one, i) => {
+      if (!one) return;
+      let at = [one.at[0], one.at[1] + bob, one.at[2]], to = one.to.toArray(), up = one.up;
+      if (i === swinging) { // um arco largo na frente do corpo; o segundo golpe volta pelo outro lado
+        const side = step === 'back' ? 1 : -1;
+        const angle = side * (2.1 - part(0.2, 0.62) * 3.7);
+        const dir = [Math.sin(angle), 0.42 - part(0.2, 0.55) * 0.5, -Math.cos(angle)];
+        at = [dir[0] * 0.6, 1.08 + dir[1] * 0.3, dir[2] * 0.6]; to = dir; up = [Math.cos(angle) * side, 0, Math.sin(angle) * side];
+        hood.rotation.y = -angle * 0.15;
+      } else if (step === 'shoot' && !one.free) { // coice
+        const kick = Math.sin(Math.min(1, t * 1.6) * Math.PI);
+        at = [at[0], at[1] + kick * 0.05, at[2] + kick * 0.2]; to = [to[0], to[1] + kick * 0.34, to[2]];
+      }
+      one.prop.position.set(...at);
+      aim(one.prop, to, up);
+      if (!one.free) reach(i, at);
+      if (one.other) { const way = new T.Vector3(...to).normalize(); reach(1 - i, at.map((value, n) => value + way.getComponent(n) * one.other)); }
+    });
+    if (swinging >= 0 && !held?.[swinging]) { arms[swinging].rotation.x = 1.7 * part(0.15, 0.45) * (1 - part(0.6, 1)) - 0.3; } // no soco
+  }
   function hold(main, off, two) {
     for (const one of held ?? []) if (one) { body.remove(one.prop); one.prop.geometry.dispose(); one.prop.material.dispose(); }
     for (const part of [...sword, ...gun]) part.parent?.remove(part);
@@ -469,10 +517,7 @@ function wanderer() {
     held = getHold(main?.base, off?.base, two).map((one, i) => {
       if (!one) return null;
       const prop = buildProp(T, [main, off][i].pixels, one.shape);
-      const to = new T.Vector3(...one.to).normalize();
-      const up = new T.Vector3(...(one.up ?? [-to.y, to.x, 0]));
-      up.sub(to.clone().multiplyScalar(up.dot(to))).normalize();
-      prop.quaternion.setFromRotationMatrix(new body.matrix.constructor().makeBasis(to, up, to.clone().cross(up)));
+      const to = aim(prop, one.to, one.up);
       body.add(prop);
       return { ...one, to, prop };
     });
@@ -495,6 +540,7 @@ function wanderer() {
     palette: [0x140a1c, 0x20243a, 0x2a2a4a, 0x3a3f66, 0x6a7498, 0x9aa8c8, 0xe8f0ff, 0x5a3a2a, 0x9a6a3a, 0xd79a2b, 0x6a1024, 0xa01830, 0xd42a40, 0xff6a60, 0x21e6ff, 0x380812, 0x500c1a, ...FACE_COLORS],
     // pose: 'stand' | 'air' | 'walk' | 'strike' | 'throw' | 'cast' (nas três últimas, t vai de 0 a 1)
     update(t, pose = 'stand') {
+      if (pose.startsWith('fight-')) { fight(t, pose.slice(6)); return; }
       const air = pose === 'air';
       const position = cape.attributes.position;
       for (let i = 0; i < position.count; i++) {

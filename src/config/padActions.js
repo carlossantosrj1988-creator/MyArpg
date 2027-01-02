@@ -2,7 +2,7 @@
 // Nos menus é fixo: setinhas andam, X aciona e bolinha volta.
 export const PAD_ACTIONS = Object.freeze([
   ['attack', 'HABILIDADE', 'square'], ['move', 'MOVIMENTO', 'circle'], ['pick', 'PEGAR ITEM', 'cross'], ['life', 'POÇÃO DE VIDA', 'l1'], ['mana', 'POÇÃO DE MANA', 'r1'],
-  ['items', 'ITENS', 'triangle'], ['tree', 'PASSIVAS', 'l2'], ['status', 'STATUS', 'share'], ['options', 'OPÇÕES', 'options']
+  ['items', 'ITENS', 'triangle'], ['tree', 'PASSIVAS', 'l2'], ['status', 'STATUS', 'share'], ['options', 'OPÇÕES', 'options'], ['map', 'MAPA', 'r2']
 ].map(([id, name, button]) => Object.freeze({ id, name, button })));
 export const BATTLE_BUTTONS = Object.freeze(['cross', 'circle', 'square', 'triangle', 'l1', 'r1', 'l2', 'r2', 'share', 'options', 'up', 'down', 'left', 'right']);
 
@@ -18,6 +18,12 @@ export const PAD_SIGNS = Object.freeze({
 // { ação: botão }, completo e sem botão repetido
 export function cleanPadMap(saved) {
   const map = Object.fromEntries(PAD_ACTIONS.map(({ id, button }) => [id, button]));
+  // Ação que nasceu depois da troca dele: entra no botão dela, ou no primeiro que sobrou
+  if (saved && typeof saved === 'object') for (const { id, button } of PAD_ACTIONS) {
+    if (saved[id] !== undefined) continue;
+    const used = new Set(Object.values(saved));
+    saved = { ...saved, [id]: used.has(button) ? BATTLE_BUTTONS.find((one) => !used.has(one)) : button };
+  }
   const good = saved && typeof saved === 'object' && PAD_ACTIONS.every(({ id }) => BATTLE_BUTTONS.includes(saved[id]));
   if (!good) return map;
   const chosen = PAD_ACTIONS.map(({ id }) => saved[id]);

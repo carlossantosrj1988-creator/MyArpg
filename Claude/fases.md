@@ -125,3 +125,9 @@
 - Tudo **[TESTE]**, do Claude: nomes (Praia dos Náufragos, O Inchado) e textos da fase; visual dos três canibais, do morto-vivo e do chefe; dois armados para cada um de pedra; chefe anda a 100, onda a cada 7 s (1,5x o dano, aviso de 0,9 s), investida a cada 9 s; a tora empurra; primeiros três lugares com um bando só de 5 ou 6; multiplicador de drop 10 na fase; quantos mágicos e raros acima do nível 6.
 - As outras fases ainda não existem. Pelo botão TESTE, todas abrem a praia no nível delas.
 - Medido com um robô parado trocando golpe no nível 1, sem poção: uns 20 canibais por minuto com a espada do começo (o mapa inteiro levaria uns 15 minutos) e morte a cada 8 s mais ou menos. **[PENDENTE]** O Carlos sente e ajusta.
+
+## Combatente e minimapa (0.68)
+
+- **[DECIDIDO]** O personagem de verdade aparece na luta, no lugar do círculo. É o mesmo corpo do menu, com a arma que ele tem na mão (`src/systems/HeroBody.js`, `PlaneRenderer.battleSheet`, poses `fight-*` em `planes.js`). O irmão também, na cor dele. **[TESTE]** Anel dourado no chão, para não se perder no meio do bando.
+- **[DECIDIDO]** Minimapa no canto direito. Abre o grande encostando o dedo nele, ou com **R2** (dá para trocar em Opções, CONTROLE). `src/ui/MiniMap.js`.
+- **[TESTE]** Com o mapa aberto a luta não para. Ele só mostra por onde o personagem já passou, com fogueiras, portão e o chefe quando descoberto. Canibais não aparecem, como no PoE.

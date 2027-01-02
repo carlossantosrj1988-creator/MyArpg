@@ -40,6 +40,7 @@ import { CombatEffects } from '../ui/CombatEffects.js';
 import { ExperienceSystem } from '../systems/ExperienceSystem.js';
 import { EXPERIENCE_CONFIG } from '../config/experience.js';
 import { getMonsterExperience } from '../config/monsterExperience.js';
+import { HeroBody } from '../systems/HeroBody.js';
 import { MobilityEffects } from '../ui/MobilityEffects.js';
 import { captureHero, restoreHero, restoreResources, giveStarter } from '../systems/heroState.js';
 import { DeathScreen } from '../title/DeathScreen.js';
@@ -169,6 +170,7 @@ export class GameScene extends Phaser.Scene {
       treePanel.load(this.slot.hero.tree, this.slot.hero.ascendancy, this.slot.hero.ascendancyPoints);
       restoreResources(this, this.slot.hero);
     }
+    this.heroBody = new HeroBody(this, this.player, this.equipment);
     this.twin.refresh();
     this.twin.rest();
     this.callTwin();
@@ -224,6 +226,7 @@ export class GameScene extends Phaser.Scene {
     this.supportEffects.update(delta);
     this.combatSystem.update(delta);
     this.ground.update(delta);
+    this.player.animate(delta);
     if (this.slot) this.slot.playedMs += delta;
     if ((this.sinceSave += delta) >= AUTOSAVE) this.saveNow();
   }
