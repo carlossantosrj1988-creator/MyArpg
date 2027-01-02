@@ -52,5 +52,6 @@
 - Sem FOR, INT, DES nem mana. O que não for preciso, o Carlos avisa.
 - **[DECIDIDO]** Crítico: 0,5% (de antes).
 - **[DECIDIDO]** Vida: **20** (era 4, teste do Claude). **[PENDENTE]** Quanto cresce por nível: hoje chega a 300 no nível 100.
-- **[PENDENTE]** Dano, velocidade de ataque, velocidade de andar, defesa, evasão e resistências.
+- **[DECIDIDO]** Dano: **3 a 5**, sorteado a cada golpe como nas armas (era 6 fixo, teste do Claude). **[PENDENTE]** Quanto cresce por nível.
+- **[PENDENTE]** Velocidade de ataque, velocidade de andar, defesa, evasão e resistências.
 - Para comparar, DPS no nível 1 com Ataque Duplo: espada do começo 7,5, mágica boa 13,6, rara perfeita 18,4.
