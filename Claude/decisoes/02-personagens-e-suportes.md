@@ -108,6 +108,16 @@ Nomes **[DECIDIDO]** pelo Carlos: **Ataque Duplo**, **Ataque Elemental** e **Tir
 - **Ascendência, encaixe pronto (0.87):** retrato provisório em pixel (`assets/ascendencia/piromante.png`; o Carlos pode mandar a pintura, como fez com o Combatente) e 4 medalhões, **apagados e sem efeito**. **[PENDENTE]** as 4 passivas são do Carlos. As de agora são só **propostas do Claude**: Fogo Pega (quem morre queimando passa a ignição para os vizinhos), Das Cinzas (volta da morte com 50% da Vida, a cada 2 minutos), Lenha na Fogueira (2 ignições doem ao mesmo tempo) e Filha do Fogo (o Manto não queima mais ela).
 - **Falta (segunda parte):** nódulos de chance e magnitude de ignição na árvore, os suportes e mods de dano com o tempo, velocidade de aflição, e os suportes de varinha (Bolha Instável e Fogo-fátuo).
 
+## Regra universal das canalizadas (channel)
+
+**[DECIDIDO]** (02/01/2027, Carlos) Vale para **toda habilidade canalizada, de qualquer personagem**, a não ser que a própria habilidade diga diferente:
+
+- **Rolamento e teletransporte** cortam a canalização. Ela volta sozinha quando a ação termina, **na carga 1** (o começo: sem bônus nenhum de carga).
+- **Corrida** desativa a canalização. Ela só volta quando a corrida é desligada, também na carga 1.
+- **[PENDENTE]** se andar devagar canalizando (50% no Feixe Solar) também é universal.
+
+Hoje a única canalizada é o **Feixe Solar**. No código: `FlameSkills.interrupt` e `held`. Ao criar outra, usar a mesma regra, e escrever na ficha dela se for exceção.
+
 ## Tipos (tags)
 
 - **[DECIDIDO]** Uma habilidade pode ter vários tipos. Bola de fogo = magia, projétil e área.
