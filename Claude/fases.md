@@ -99,3 +99,16 @@
 - **[DECIDIDO]** Todo projétil do jogo parte da **mesma velocidade**, nosso ou de monstro. O que muda é só a porcentagem (increased, less) de cada ataque.
 - **[DECIDIDO]** Se a habilidade ou o ataque muda essa velocidade, a mudança aparece na **descrição** dele (ex.: "20% less velocidade de projétil"). Sem nada escrito, é a base.
 - **[TESTE]** O número é 620 px/s (15,5 m por segundo), o do nosso tiro hoje. A pedra do canibal, com 20% less, fica em 496. A nossa magia hoje usa 460 e passa para a mesma base. Aplicar junto com a fase.
+
+### Chefe da praia
+
+- **[DECIDIDO]** É o chefe do começo do **PoE 2** (The Bloated Miller), com a ficha de lá transposta para a nossa base.
+- Conferido no PoE 2: 457 de vida no nível 1, cerca de 30x um monstro comum de lá (uns 15); dano 1,9x; um ataque a cada 1,995 s; 0% em todas as resistências; só dano físico; não faz crítico na ficha.
+- **[PENDENTE]** Transposto: vida **600** (30x o comum), dano **6 a 10** (1,9x), **0,5** ataque por segundo, resistências 0. Crítico 3%, o nosso de único.
+- Ataques, todos físicos:
+  1. Tapa com a mão esquerda: ataque, corpo a corpo.
+  2. Golpe de tora: ataque, corpo a corpo, empurra.
+  3. Onda no chão: avisa em vermelho, bate a tora e a onda sai em linha reta. Ataque, área. Não dá para bloquear, só sair.
+  4. Investida: corre 69% mais rápido e bate até 50% more conforme a distância. Ataque, corpo a corpo, movimento. Não dá para bloquear.
+  5. Grito: chama afogados (já anotado).
+- **[PENDENTE]** Ficha do afogado, quantos vêm e de quanto em quanto tempo.
