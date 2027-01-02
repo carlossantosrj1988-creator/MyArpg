@@ -29,7 +29,7 @@ Valor **por pequena**. Sem número dito por ele: o do PoE 1, como [TESTE].
 
 INT fechado. O Carlos quis fazer o Titã logo em seguida, antes de DES + INT (parado na Libélula).
 
-- **TITÃ** [DECIDIDO]: tronco (3) com 10% de dano elemental aumentado em cada. Lado do fogo (6) com 12% de dano de fogo aumentado em cada, lado do gelo (6) com 12% de gelo, lado do raio (6) com 12% de raio, braços e chifres inclusos.
+- **TITÃ** [DECIDIDO]: tronco (3) com 10% de dano elemental aumentado em cada. Lado do fogo (6) com 12% de dano de fogo aumentado em cada, lado do gelo (6) com 12% de gelo, lado do raio (6) com 12% de raio, braços e chifres inclusos. Na 0.101, as 2 do caminho da Combustão viraram 10% de magnitude da ignição.
 
 ## DES + INT
 
@@ -79,6 +79,7 @@ FOR + DES fechado.
 - **COROA** [DECIDIDO]: 10% de dano de ataque aumentado em cada uma das 2.
 - **MARTELO** [DECIDIDO]: vira **um caminho só**, com 10% de dano corpo a corpo aumentado em cada. [TESTE] fica o caminho curto: 3 pequenas (saem g159, g160 e g161).
 - **JAVALI** [DECIDIDO]: 4% de Vida máxima aumentada em cada uma das 4.
+- **TOCHA** [DECIDIDO] (0.101): entrada com 10% de magnitude da ignição; um caminho (2) com 5% de chance de ignição em cada, outro (2) com 10% de magnitude em cada.
 - **ESCUDO** [DECIDIDO]: +1% de bloqueio em cada uma das 4.
 - **BIGORNA** [DECIDIDO]: 5% de área de efeito aumentada em cada uma das 3.
 - **MACHADO** [DECIDIDO]: 10% de dano de ataque aumentado em cada uma das 5. A **média Carrasco perde o roubo de modificador**: forte demais, guardado para um item único ou para o futuro. Fica só os 25% mais dano contra metade da vida ou menos.

@@ -45,7 +45,7 @@ export function getSheet({ player: { stats }, attacks }) {
       row('rate', hit.spell ? 'Magias por segundo' : 'Golpes por segundo', mean((one) => one.rate), { digits: 2 }),
       row('critical', 'Chance de crítico', mean((one) => one.criticalChance), percent),
       row('multiplier', 'Dano crítico', mean((one) => one.criticalMultiplier), { prefix: 'x', digits: 2 }),
-      ...(hit.mode === 'melee' || hit.pyre ? [] : [row('projectiles', 'Projéteis', hit.projectiles, { digits: 0 })]),
+      ...(hit.mode === 'melee' ? [] : [row('projectiles', 'Projéteis', hit.projectiles, { digits: 0 })]),
       row('range', 'Alcance', hit.range, { digits: 0 }),
       row('cost', hit.gems.has('lifetap') ? 'Custo de Vida' : 'Custo de Mana', hit.cost ?? 0, { less: true })
     ]],

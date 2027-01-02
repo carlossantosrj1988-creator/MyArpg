@@ -180,7 +180,7 @@ export class StatusPanel {
       row(attacks[0].spell ? 'Magias por segundo' : 'Golpes por segundo', each((attack) => number(attack.rate, 2))) +
       row('Chance de crítico', each((attack) => `${number(attack.criticalChance, 2)}%`)) +
       row('Dano crítico', each((attack) => `x${number(attack.criticalMultiplier, 2)}`)) +
-      row('Projéteis', each((attack) => attack.mode === 'melee' || attack.pyre ? '—' : number(attack.projectiles, 0))) +
+      row('Projéteis', each((attack) => attack.mode === 'melee' ? '—' : number(attack.projectiles, 0))) +
       row(attacks[0].gems.has('lifetap') ? 'Custo de Vida' : 'Custo de Mana', each((attack) => number(attack.cost ?? 0))) +
       '<div class="ss-sub">GERAL</div>' +
       row('Movimento', `+${number(stats.sum('movementSpeed'))}%`) +
@@ -215,7 +215,7 @@ export class StatusPanel {
       row('Chance de crítico', `${number(attack.criticalChance, 2)}%`) +
       row('Dano crítico', `x${number(attack.criticalMultiplier, 2)}`) +
       (attack.doubleChance ? row('Chance de dobrar', `${number(attack.doubleChance)}%`) : '') +
-      (attack.mode === 'melee' || attack.pyre ? '' : row('Projéteis', attack.projectiles)) +
+      (attack.mode === 'melee' ? '' : row('Projéteis', attack.projectiles)) +
       (attack.cost ? row(attack.gems.has('lifetap') ? 'Custo de Vida' : 'Custo de Mana', number(attack.cost)) : '') +
       (attack.spell ? row('Magia de teste', 'dano próprio') : ''), attacks.length > 1 ? hand * 2 : 0) +
       this.buildSteps(attack, attacks.length > 1 ? hand * 2 + 1 : 3)).join('');

@@ -1,3 +1,4 @@
+import { getPyreTargets } from '../skills/basicAttack.js';
 import { SUPPORT_RULES as RULES } from '../config/supports.js';
 import { DELIVERY, getSpellDamage } from '../config/attack.js';
 import { ENERGY_COLORS } from '../ui/SupportArt.js';
@@ -61,7 +62,11 @@ export class SupportEffects {
   }
 
   fire(from, angle, target, attack) {
-    if (attack.pyre) { this.combatSystem.ignite(target, attack, from, angle); return; }
+    if (attack.pyre) { // uma pira por projétil, nunca duas no mesmo; o gesto é um só
+      getPyreTargets(this.enemySystem, from, attack, attack.projectiles, target)
+        .forEach((enemy, i) => this.combatSystem.ignite(enemy, attack, i ? null : from, angle));
+      return;
+    }
     if (this.combatSystem.projectiles.size > MOST_PROJECTILES) return;
     const gap = attack.gems.has('barrage') ? RULES.barrage.gap : 0;
     if (attack.gems.has('nova')) return this.nova(from, angle, target, attack, gap);

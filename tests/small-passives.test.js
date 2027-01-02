@@ -14,7 +14,7 @@ const stars = TREE_LAYOUT.nos.filter(({ tipo }) => tipo === 'pequena').map(({ id
 const near = (a, b) => assert.ok(Math.abs(a - b) < 1e-9, `${a} ${b}`);
 
 test('toda pequena tem bônus, e toda lista aponta para uma pequena que existe', () => {
-  assert.equal(stars.length, 279);
+  assert.equal(stars.length, 284);
   assert.deepEqual(stars.filter((id) => !SMALLS.get(id)?.line), []);
   const listed = Object.entries(SMALL_PASSIVES).flatMap(([name, groups]) => Object.entries(groups).filter(([kind]) => kind !== 'rest').flatMap(([, ids]) => ids.split(' ').map((id) => [name, id])));
   const homes = new Map(buildConstellations().flatMap(({ name, ids }) => ids.map((id) => [id, name])));

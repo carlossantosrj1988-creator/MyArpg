@@ -50,14 +50,16 @@ export const CHARACTER_SKILLS = Object.freeze({
   // pyre: não bate; o golpe inteiro vira ignição. spellShare: quanto do dano de magia vale neste ataque [no nível 1, por nível]
   pira: skill({
     id: 'pira', name: 'PIRA', short: 'CHAMAS NASCEM EMBAIXO DO ALVO.',
-    tags: ['ATAQUE', 'VARINHA', 'FOGO', 'ALVO ÚNICO'], fits: ['attack', 'cost'], pyre: true, chance: 50, spellShare: [100, 5.6],
+    tags: ['ATAQUE', 'PROJÉTIL', 'VARINHA', 'FOGO', 'ALVO ÚNICO'], fits: ['attack', 'cost', 'ignite'], // sem 'projectile': nada voa, então Ricochete, Bifurcação e Bumerangue não encaixam (Carlos)
+    pyre: true, chance: 50, spellShare: [100, 5.6],
     weapons: ['wand'], starter: 'wand', needs: 'VARINHA',
     damage: [90, 7.6], speed: 90, mana: [1, 1, 2, 2, 2, 4, 4, 4, 6, 6], unit: '',
     lines: [
       [`NÃO DÁ DANO DE GOLPE: ELE INTEIRO VIRA IGNIÇÃO, MAIS ${IGNITE.share}%, POR SEGUNDO, DURANTE ${IGNITE.duration / 1000} SEGUNDOS.`, true],
       ['50% DE CHANCE DE CAUSAR IGNIÇÃO. SEM ELA, NÃO HÁ DANO.', true],
       ['SÓ A IGNIÇÃO MAIS FORTE QUEIMA. A RESISTÊNCIA A FOGO DIMINUI, A DEFESA NÃO.', true],
-      ['SEU DANO DE MAGIA TAMBÉM VALE PARA ESTE ATAQUE.', true]
+      ['SEU DANO DE MAGIA TAMBÉM VALE PARA ESTE ATAQUE.', true],
+      ['CADA PROJÉTIL A MAIS VIRA OUTRA PIRA, SEMPRE EM UM INIMIGO DIFERENTE.', true]
     ],
     rows: (level) => [['MAGIA NO ATAQUE', `${show(100 + 5.6 * (level - 1))}%`, '(150,4% NO 10)'], ['CHANCE DE IGNIÇÃO', '50%', '']]
   }),

@@ -125,6 +125,16 @@ Hoje a única canalizada é o **Feixe Solar**. No código: `FlameSkills.interrup
 - **[DECIDIDO]** Suporte novo, do Carlos, para o tipo Anel: o anel **sai dela e fica em volta de um inimigo**, como habilidade de distância sem ser projétil. **Ela continua perdendo Vida** normalmente. **[TESTE]** nome Anel Distante, raro (30); vai no mais perto que ela enxerga, até 340 px e sem parede no meio; fica nele até morrer ou sair do alcance; sem ninguém, volta para ela.
 - **[DECIDIDO]** A **Cascata** continua só com **Área**. Em cada habilidade de área a gente decide se ela funciona. **No Manto, não.** Quando funcionar numa habilidade em volta da personagem, seria um na frente (para onde ela anda) e um atrás.
 
+## PIRA com o tipo Projétil e o fogo na árvore (0.101, conversa por voz)
+
+- **[DECIDIDO]** A **PIRA** ganha o tipo **Projétil**, mesmo nascendo do chão (referência: Power Siphon). Recebe os bônus de projétil da árvore e dos itens, além de fogo e elemental. **Ricochete e Bifurcação não funcionam** (nem Bumerangue: nada voa). **Cada projétil a mais é outra pira, sempre em um inimigo diferente**; nunca duas no mesmo. Com um inimigo só, sai uma só.
+- **[DECIDIDO]** **Titã**: só muda o caminho da média que ignorava 15% da resistência a fogo. Ela vira a **Combustion**, e as 2 pequenas antes dela dão **10% de magnitude da ignição** cada. O resto fica igual. **[TESTE]** nome COMBUSTÃO, +10% de chance de ignição, e quem está em ignição perde 19% de resistência a fogo (o 19 é do PoE). Soma com a exposição do Feixe Solar.
+- **[DECIDIDO]** **Burning Damage** vira média numa ramificação nova na Força, à esquerda do Martelo, descendo perto do Javali. Entrada com 10% de magnitude; um caminho de 2 com **5% de chance de ignição** cada, outro de 2 com **10% de magnitude** cada; os dois chegam na mesma média. **[TESTE]** desenho TOCHA, média FOGO VIVO, 25% mais dano em todas as queimaduras dela (ignição, Feixe Solar e Manto Ardente).
+- **[DECIDIDO]** O **Javali** subiu, para o desenho não encostar no nó de atributo.
+- **[DECIDIDO]** **Ignite Proliferation** é suporte, não passiva: a ideia é uma **corrente de ignição**. **[TESTE]** nome Queimada, raro (30), tipo novo **Ignição** (só a PIRA tem); passa para quem está a 90 px, um pulo a cada 0,25 s; quem recebe passa adiante, sempre com o tempo que faltava na primeira.
+- **[PENDENTE]** Immolate, Elemental Proliferation e Deadly Ailments: ele ainda não falou delas.
+- **[PENDENTE]** O Coração do Titã, que é caminho obrigatório até a Combustão, diz que os golpes não queimam. A regra ainda não está ligada. Se ligar, a Combustão não serve para nada.
+
 ## Suportes de Feixe e Canalizar (candidatos, o Carlos vai escolher)
 
 Levantado no tlidb (Torchlight Infinite) e na nossa lista do PoE:

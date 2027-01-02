@@ -128,6 +128,7 @@ export class GameScene extends Phaser.Scene {
       this, this.player, walls, this.characterAnimations, this.enemyMovement,
       (enemy) => this.onEnemyKilled(enemy)
     );
+    this.enemySystem.afflictions.onSpread = (enemy) => this.combatEffects.pyre(enemy, true, false); // a Queimada pulou
     this.monsterMods = this.enemySystem.monsterMods = new MonsterModSystem(this);
     if (stage) {
       this.enemySystem.setStage(stage.level, this.stageMods, this.stageMap);

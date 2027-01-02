@@ -12,6 +12,9 @@ const { CombatSystem } = await import('../src/systems/CombatSystem.js');
 const { ASCENDANCIES, MIN_ASCENDANCY_NODES } = await import('../src/config/ascendancies.js');
 const { getBeamTargets } = await import('../src/config/afflictions.js');
 const { CHARACTERS } = await import('../src/config/characters.js');
+const { getPyreTargets } = await import('../src/skills/basicAttack.js');
+const { SupportEffects } = await import('../src/systems/SupportEffects.js');
+const { MEDIUMS } = await import('../src/config/mediumPassives.js');
 const { PassiveTree } = await import('../src/systems/PassiveTree.js');
 const { generateItem } = await import('../src/items/generateItem.js');
 
@@ -258,4 +261,71 @@ test('Anel Distante: o anel vai para o inimigo mais perto e fica nele; ela conti
   next.active = false; // ninguém: volta para ela
   go(1000);
   assert.deepEqual([flames.mantle.x, flames.mantle.away], [0, false]);
+});
+
+test('PIRA tem o tipo Projétil: dano, nível e projétil a mais valem; Ricochete e Bifurcação não encaixam', () => {
+  const plain = hero({ pira: 1 }).attacks.current();
+  near(hero({ pira: 1 }, [['projectileDamage', 50]]).attacks.current().damage.fire[1], 18 * 1.5);
+  near(hero({ pira: 1 }, [['moreProjectile', 20]]).attacks.current().damage.fire[1], 18 * 1.2);
+  assert.equal(hero({ pira: 1 }, [['projectileSkillLevel', 2]]).attacks.current().skillLevel, 3);
+  assert.deepEqual([plain.projectiles, hero({ pira: 1 }, [['additionalProjectiles', 2]]).attacks.current().projectiles], [1, 3]);
+  const { supports, attacks } = hero({ pira: 1 });
+  supports.of('pira').splice(0, 9, 'fork', 'chain');
+  assert.equal(attacks.current().gems.size, 0);
+  supports.of('pira').splice(0, 9, 'wildfire');
+  assert.ok(attacks.current().gems.has('wildfire'));
+});
+
+test('cada pira nasce num inimigo diferente, primeiro em quem não queima; com um só, sai uma só', () => {
+  const [a, b, c] = [foe({ x: 50 }), foe({ x: 80 }), foe({ x: 120 })];
+  const system = field(a, b, c);
+  system.afflictions.ignite(a, 10);
+  const player = { x: 0, y: 0 }, attack = { range: 300 };
+  assert.deepEqual(getPyreTargets(system, player, attack, 1), [b]);
+  assert.deepEqual(getPyreTargets(system, player, attack, 3, b), [b, c, a]);
+  assert.deepEqual(getPyreTargets(field(a), player, attack, 3, a), [a]);
+  const hits = [];
+  const effects = Object.assign(Object.create(SupportEffects.prototype), { enemySystem: system, combatSystem: { ignite: (enemy, _, from) => hits.push([enemy, from]) } });
+  effects.fire(player, 0, b, { pyre: 1.2, range: 300, projectiles: 2 });
+  assert.deepEqual(hits, [[b, player], [c, null]]);
+});
+
+test('Combustão: quem está em ignição perde 19% de resistência a fogo, e soma com a exposição do feixe', () => {
+  const enemy = foe({}, { resist: { fire: 50 } });
+  const system = field(enemy);
+  system.afflictions.ignite(enemy, 100, { melt: 19 });
+  near(getBurnTaken(enemy), 0.69);
+  system.afflictions.expose(enemy, 25, 4000);
+  near(getBurnTaken(enemy), 0.94);
+  run(system, 5020);
+  near(getBurnTaken(enemy), 0.5);
+  assert.equal(hero({ pira: 1 }, [['igniteMelt', 19]]).attacks.current().melt, 19);
+});
+
+test('Queimada: o fogo passa de um para o outro com o tempo que faltava, e a corrente acaba', () => {
+  const [a, b, c, away] = [foe({ x: 0 }), foe({ x: 100 }), foe({ x: 200 }), foe({ x: 900 })];
+  const system = field(a, b, c, away);
+  system.afflictions.ignite(a, 100, { spreads: true, melt: 19 });
+  run(system, 1000);
+  assert.ok(b.lost > 0 && c.lost > 0 && c.lost < b.lost && b.lost < a.lost && away.lost === 0);
+  assert.equal(b.burns.ignites[0].melt, 19);
+  run(system, 4100);
+  assert.ok([a, b, c].every((enemy) => !enemy.burns));
+  near(a.lost, 500 * 1.19, 1);
+  const [lone, near1] = [foe({ x: 0 }), foe({ x: 60 })], plain = field(lone, near1); // sem o suporte, não passa
+  plain.afflictions.ignite(lone, 100);
+  run(plain, 1000);
+  assert.equal(near1.lost, 0);
+});
+
+test('árvore: Tocha com dois caminhos até uma média, que aumenta toda queimadura; no Titã, Combustão', () => {
+  const tree = new PassiveTree();
+  assert.deepEqual([...tree.neighbors.get('tocha-1')].sort(), ['m-T', 'tocha-2', 'tocha-4']);
+  assert.deepEqual([...tree.neighbors.get('tocha-6')].sort(), ['tocha-3', 'tocha-5']);
+  assert.deepEqual([MEDIUMS.get('tocha-6').name, MEDIUMS.get('tita-fogo-6').name], ['FOGO VIVO', 'COMBUSTÃO']);
+  tree.activatePath('tita-fogo-6', 0, 200);
+  const total = (stat) => tree.getModifiers().filter((one) => one.stat === stat).reduce((sum, { value }) => sum + value, 0);
+  assert.deepEqual([total('igniteMagnitude'), total('igniteChance'), total('igniteMelt')], [20, 10, 19]);
+  near(hero({ pira: 1 }, [['moreBurning', 25]]).attacks.getPyreFactor(), 1.5);
+  near(hero({ manto: 1 }, [['moreBurning', 25]]).attacks.getFlame('manto').dps, 3.5 * 1.25);
 });

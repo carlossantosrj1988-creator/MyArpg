@@ -19,10 +19,10 @@ const setup = (...names) => {
 
 test('toda estrela média tem uma passiva, sem nome repetido', () => {
   const ids = TREE_LAYOUT.nos.filter(({ tipo }) => tipo === 'maior').map(({ id }) => id);
-  assert.equal(ids.length, 74);
+  assert.equal(ids.length, 75);
   assert.deepEqual(ids.filter((id) => !MEDIUMS.get(id)?.lines.length), []);
-  assert.equal(MEDIUMS.size, 74);
-  assert.equal(new Set([...MEDIUMS.values()].map(({ name }) => name)).size, 74);
+  assert.equal(MEDIUMS.size, 75);
+  assert.equal(new Set([...MEDIUMS.values()].map(({ name }) => name)).size, 75);
 });
 
 test('três médias com Vida em toda região; no DES são duas, porque o Carlos tirou a do Lobo', () => {

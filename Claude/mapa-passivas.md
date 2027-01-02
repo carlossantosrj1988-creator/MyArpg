@@ -2,7 +2,7 @@
 
 Gerado por `tools/mapa-passivas.mjs`. Não editar à mão. As decisões estão em `passivas-pequenas.md`.
 
-- 279 pequenas: 244 funcionam e 35 esperam uma regra que o jogo ainda não tem.
+- 284 pequenas: 249 funcionam e 35 esperam uma regra que o jogo ainda não tem.
 - Pequenas somam (aumentado). O "mais" das médias multiplica.
 
 ## INT
@@ -74,6 +74,7 @@ Gerado por `tools/mapa-passivas.mjs`. Não editar à mão. As decisões estão e
 | JAVALI | 4× 4% de vida máxima | **FÚRIA FERIDA**: Com metade da vida ou menos, ataques ganham dano físico igual a 2% da vida máxima |
 | VULCÃO | 4× 10% de dano de fogo | **LÂMINA EM BRASA**: Você ganha 15% do dano como fogo extra |
 | URSO | 8× 10% de dano físico | **BRUTO**: 20% mais dano físico. Você não causa dano elemental nem de caos |
+| TOCHA | 3× 10% de magnitude da ignição<br>2× +5% de chance de ignição | **FOGO VIVO**: Suas queimaduras dão 25% mais dano |
 
 ## FOR + INT
 
@@ -93,4 +94,4 @@ Gerado por `tools/mapa-passivas.mjs`. Não editar à mão. As decisões estão e
 
 | Constelação | Pequenas | Médias |
 |---|---|---|
-| TITÃ | 3× 10% de dano elemental<br>6× 12% de dano de fogo<br>6× 12% de dano de gelo<br>6× 12% de dano de raio | **CORAÇÃO DO TITÃ**: 20% mais dano elemental. Seus golpes não queimam, não congelam e não eletrificam *(falta ligar)*<br>**CORAÇÃO DE FOGO**: 30% mais dano de fogo. Ignora 6% da resistência a fogo *(falta ligar)*<br>**CORAÇÃO DE GELO**: 30% mais dano de gelo. Ignora 6% da resistência a gelo *(falta ligar)*<br>**CORAÇÃO DE RAIO**: 30% mais dano de raio. Ignora 6% da resistência a raio *(falta ligar)*<br>**DERRETER**: Ignora 15% da resistência a fogo *(falta ligar)*<br>**ANDAR NA BRASA**: 25% mais dano de fogo. +15% de resistência a fogo<br>**RACHAR**: Ignora 15% da resistência a gelo *(falta ligar)*<br>**HIPOTERMIA**: 20% mais dano em inimigos resfriados *(falta ligar)*. 20% de chance de congelar inimigos resfriados *(falta ligar)*<br>**CONDUZIR**: Ignora 15% da resistência a raio *(falta ligar)*<br>**PALAVRA ELÉTRICA**: Você ganha 15% do dano como raio extra |
+| TITÃ | 3× 10% de dano elemental<br>4× 12% de dano de fogo<br>6× 12% de dano de gelo<br>6× 12% de dano de raio<br>2× 10% de magnitude da ignição | **CORAÇÃO DO TITÃ**: 20% mais dano elemental. Seus golpes não queimam, não congelam e não eletrificam *(falta ligar)*<br>**CORAÇÃO DE FOGO**: 30% mais dano de fogo. Ignora 6% da resistência a fogo *(falta ligar)*<br>**CORAÇÃO DE GELO**: 30% mais dano de gelo. Ignora 6% da resistência a gelo *(falta ligar)*<br>**CORAÇÃO DE RAIO**: 30% mais dano de raio. Ignora 6% da resistência a raio *(falta ligar)*<br>**COMBUSTÃO**: +10% de chance de ignição. Quem está em ignição perde 19% de resistência a fogo<br>**ANDAR NA BRASA**: 25% mais dano de fogo. +15% de resistência a fogo<br>**RACHAR**: Ignora 15% da resistência a gelo *(falta ligar)*<br>**HIPOTERMIA**: 20% mais dano em inimigos resfriados *(falta ligar)*. 20% de chance de congelar inimigos resfriados *(falta ligar)*<br>**CONDUZIR**: Ignora 15% da resistência a raio *(falta ligar)*<br>**PALAVRA ELÉTRICA**: Você ganha 15% do dano como raio extra |

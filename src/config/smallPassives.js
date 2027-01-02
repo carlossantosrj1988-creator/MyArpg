@@ -27,6 +27,8 @@ export const SMALL_KINDS = {
   chaos: ['10% DE DANO DE CAOS', sum('chaosDamagePercent', 10)],
   elemental: ['10% DE DANO ELEMENTAL', sum('elementalDamage', 10)],
   fire: ['10% DE DANO DE FOGO', sum('fireDamagePercent', 10)],
+  igniteMagnitude: ['10% DE MAGNITUDE DA IGNIÇÃO', sum('igniteMagnitude', 10)],
+  igniteChance: ['+5% DE CHANCE DE IGNIÇÃO', sum('igniteChance', 5)],
   cold: ['10% DE DANO DE GELO', sum('coldDamagePercent', 10)],
   titanFire: ['12% DE DANO DE FOGO', sum('fireDamagePercent', 12)], // 12% é só no Titã
   titanCold: ['12% DE DANO DE GELO', sum('coldDamagePercent', 12)],
@@ -61,7 +63,8 @@ export const SMALL_PASSIVES = {
   LIVRO: { rest: 'spell' },
   TITÃ: {
     elemental: 'tita-elemental-1 tita-elemental-2 tita-elemental-3',
-    titanFire: 'tita-fogo-1 tita-fogo-2 tita-fogo-4 tita-fogo-5 tita-fogo-7 tita-fogo-8',
+    igniteMagnitude: 'tita-fogo-4 tita-fogo-5', // o caminho da Combustão (Carlos)
+    titanFire: 'tita-fogo-1 tita-fogo-2 tita-fogo-7 tita-fogo-8',
     titanCold: 'tita-gelo-1 tita-gelo-2 tita-gelo-4 tita-gelo-5 tita-gelo-7 tita-gelo-8',
     titanLightning: 'tita-raio-1 tita-raio-2 tita-raio-4 tita-raio-5 tita-raio-7 tita-raio-8'
   },
@@ -105,6 +108,7 @@ export const SMALL_PASSIVES = {
   MACHADO: { rest: 'attack' },
   TORRE: { rest: 'defense' },
   URSO: { rest: 'physical' },
+  TOCHA: { igniteMagnitude: 'tocha-1 tocha-4 tocha-5', igniteChance: 'tocha-2 tocha-3' },
   // FOR + INT
   DRAGÃO: { minionDamage: 'g71 g72 g73 g74 g75', minionSpeed: 'g77 g78 g79' },
   CÁLICE: { rest: 'potion' },

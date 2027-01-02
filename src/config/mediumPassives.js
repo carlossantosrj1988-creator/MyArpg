@@ -29,6 +29,7 @@ export const MEDIUM_PASSIVES = {
   BIGORNA: [{ name: 'ESMAGADOR', lines: [['ATAQUES CORPO A CORPO EM ÁREA DÃO 35% MAIS DANO, COM ÁREA 25% MAIOR', [flat('moreMeleeArea', 35), flat('moreMeleeAreaSize', 25)]], ['VOCÊ ATACA 15% MAIS DEVAGAR', [flat('moreAttackSpeed', -15)]]] }],
   URSO: [{ name: 'BRUTO', lines: [['20% MAIS DANO FÍSICO', [flat('morePhysical', 20)]], ['VOCÊ NÃO CAUSA DANO ELEMENTAL NEM DE CAOS', [flat('noElemental', 1), flat('noChaos', 1)]]] }],
   JAVALI: [{ name: 'FÚRIA FERIDA', lines: [['COM METADE DA VIDA OU MENOS, ATAQUES GANHAM DANO FÍSICO IGUAL A 2% DA VIDA MÁXIMA', [flat('lowLifePhysical', 2)]]] }],
+  TOCHA: [{ name: 'FOGO VIVO', lines: [['SUAS QUEIMADURAS DÃO 25% MAIS DANO', [flat('moreBurning', 25)]]] }], // Burning Damage: ignição, feixe e manto
   COROA: [{ name: 'REI INTOCADO', lines: [['ATAQUES DÃO 20% MAIS DANO COM A VIDA CHEIA', [flat('moreOnFullLife', 20)]]] }],
   // FOR + DES: Defesa com Evasão, Vida e um pouco de bloqueio
   ELMO: [{ name: 'SENTINELA', lines: [['20% DE DEFESA E EVASÃO', [more('defense', 20), more('evasion', 20)]], LIFE(5), DODGE('CORPO A CORPO', 'Melee', 5)] }],
@@ -113,7 +114,7 @@ const heart = (word, type) => [[`30% MAIS DANO DE ${word}`, [flat(`more${type}`,
 const TITAN_PASSIVES = {
   'tita-elemental-4': { name: 'CORAÇÃO DO TITÃ', lines: [['20% MAIS DANO ELEMENTAL', [flat('moreElemental', 20)]], ['SEUS GOLPES NÃO QUEIMAM, NÃO CONGELAM E NÃO ELETRIFICAM']] },
   'tita-fogo-3': { name: 'CORAÇÃO DE FOGO', lines: heart('FOGO', 'Fire') },
-  'tita-fogo-6': { name: 'DERRETER', lines: [['IGNORA 15% DA RESISTÊNCIA A FOGO']] },
+  'tita-fogo-6': { name: 'COMBUSTÃO', lines: [['+10% DE CHANCE DE IGNIÇÃO', [flat('igniteChance', 10)]], ['QUEM ESTÁ EM IGNIÇÃO PERDE 19% DE RESISTÊNCIA A FOGO', [flat('igniteMelt', 19)]]] },
   'tita-fogo-9': { name: 'ANDAR NA BRASA', lines: [['25% MAIS DANO DE FOGO', [flat('moreFire', 25)]], ['+15% DE RESISTÊNCIA A FOGO', [flat('resistFire', 15)]]] },
   'tita-gelo-3': { name: 'CORAÇÃO DE GELO', lines: heart('GELO', 'Cold') },
   'tita-gelo-6': { name: 'RACHAR', lines: [['IGNORA 15% DA RESISTÊNCIA A GELO']] },

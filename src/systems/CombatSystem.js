@@ -5,6 +5,7 @@ import { PLAYER } from '../config/constants.js';
 import { LOW_LIFE } from '../config/attack.js';
 import { SUPPORT_RULES } from '../config/supports.js';
 import { rollHit } from './AttackSystem.js';
+import { getMelted } from './Afflictions.js';
 export class CombatSystem {
   // onHit: chamado uma vez por monstro acertado
   // owner: de quem são estes golpes (o personagem ou a duplicata)
@@ -60,13 +61,14 @@ export class CombatSystem {
     const lit = Math.random() * 100 < attack.igniteChance;
     this.effects?.pyre?.(enemy, lit, critical);
     this.onHit?.(enemy);
-    if (lit) this.enemySystem.afflictions.ignite(enemy, amount * attack.pyre * (this.enemySystem.monsterMods?.getDealt(this.owner) ?? 1));
+    if (lit) this.enemySystem.afflictions.ignite(enemy, amount * attack.pyre * (this.enemySystem.monsterMods?.getDealt(this.owner) ?? 1), { melt: attack.melt, spreads: attack.gems?.has('wildfire'), owner: this.owner });
     this.supportEffects?.onHit(enemy, attack, false);
   }
   damage(enemy, attack, closeness = 0) {
     if (!this.lands(enemy, attack)) return;
     const rules = this.enemySystem.monsterMods;
-    const { amount: rolled, critical } = rollHit(attack, Math.random, enemy.exposed > 0 ? { ...enemy.type, resist: { ...enemy.type.resist, fire: (enemy.type.resist?.fire ?? 0) - enemy.exposure } } : enemy.type);
+    const melted = getMelted(enemy);
+    const { amount: rolled, critical } = rollHit(attack, Math.random, melted ? { ...enemy.type, resist: { ...enemy.type.resist, fire: (enemy.type.resist?.fire ?? 0) - melted } } : enemy.type);
     const low = enemy.hp <= enemy.type.hp * LOW_LIFE ? attack.moreAgainstLowLife ?? 0 : 0;
     const full = Math.round(rolled * (1 + low / 100) * (1 + (attack.moreClose ?? 0) * closeness / 100) * (rules?.getDealt(this.owner) ?? 1));
     this.enemySystem.focusOn(enemy);
