@@ -19,7 +19,8 @@ export class FlameSkills {
     this.wait = 0;
     this.pause = 0; // ms até o feixe poder voltar
     this.held = false; // rolando, correndo ou recém-teletransportada: o feixe espera
-    this.mantle = null; // { radius }
+    this.mantle = null; // { x, y, radius, away }
+    this.ring = this.prey = null; // Anel Distante: onde ele está, e em quem
     this.angle = 0;
   }
 
@@ -43,7 +44,7 @@ export class FlameSkills {
   }
 
   // Apagou: o feixe recomeça sem carga
-  cool(id) { if (CHARACTER_SKILLS[id].toggle === 'beam') this.charges = this.wait = 0; }
+  cool(id) { if (CHARACTER_SKILLS[id].toggle === 'beam') this.charges = this.wait = 0; else this.ring = this.prey = null; }
   quench(id) { if (!this.on.delete(id)) return; this.cool(id); this.onOff?.(id, CHARACTER_SKILLS[id].toggle); }
 
   // Movimento corta o feixe: ele volta sozinho, sem carga nenhuma (Carlos)
@@ -179,12 +180,32 @@ export class FlameSkills {
     const { life } = this.attacks.stats;
     if (life.hp <= life.maxHp * MANTLE.stop / 100) { this.quench(id); return; }
     this.onSelfBurn?.(flame.self * delta / 1000);
-    this.mantle = { radius: flame.radius };
+    const { x, y } = this.placeRing(flame, delta);
+    this.mantle = { x, y, radius: flame.radius, away: flame.gems.has('far-ring') && Math.hypot(x - player.x, y - player.y) > 1 };
     for (const enemy of this.enemies()) {
-      if (enemy.immune || Math.hypot(enemy.x - player.x, enemy.y - player.y) > flame.radius + enemy.type.radius) continue;
-      if (this.enemySystem.monsterMods?.isOutOfReach(enemy, player)) continue;
+      if (!this.canBurn(enemy) || Math.hypot(enemy.x - x, enemy.y - y) > flame.radius + enemy.type.radius) continue;
       this.enemySystem.afflictions.burn(enemy, SOURCE.mantle, flame.dps, TOUCH);
       enemy.vision.hit();
     }
+  }
+
+  // Onde fica o meio do anel: nela, ou no inimigo mais perto que ela enxerga, com o Anel Distante.
+  // Fica no mesmo alvo até ele morrer ou sair do alcance, e então vai para o próximo. Sem ninguém, volta para ela
+  placeRing({ gems }, delta) {
+    const { player } = this;
+    if (!gems.has('far-ring')) { this.ring = this.prey = null; return player; }
+    const { range, speed } = SUPPORT_RULES.farRing;
+    const far = (enemy) => Math.hypot(enemy.x - player.x, enemy.y - player.y);
+    if (!this.prey?.active || this.prey.ghost || this.prey.asleep || !this.canBurn(this.prey) || far(this.prey) > range * 1.1) {
+      this.prey = this.enemies().filter((enemy) => this.canBurn(enemy) && far(enemy) <= range).sort((a, b) => far(a) - far(b))
+        .find((enemy) => this.reach(Math.atan2(enemy.y - player.y, enemy.x - player.x), far(enemy)) >= far(enemy)) ?? null;
+    }
+    const goal = this.prey ?? player;
+    const ring = this.ring ??= { x: player.x, y: player.y };
+    const gap = Math.hypot(goal.x - ring.x, goal.y - ring.y), step = speed * delta / 1000;
+    const part = gap <= step ? 1 : step / gap;
+    ring.x += (goal.x - ring.x) * part;
+    ring.y += (goal.y - ring.y) * part;
+    return ring;
   }
 }

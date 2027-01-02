@@ -227,3 +227,35 @@ test('Feixe Solar tem o tipo Área: o tamanho vira comprimento, e o dano de áre
   assert.ok(lost(plain) === 0 && lost(wide) > 0); // 200 vira 260
   near(beamWith([], [], 0, [['areaDamage', 50]]).attacks.getFlame('lingua').dps, 3.5 * 1.5);
 });
+
+test('MANTO ARDENTE: Fogo, Área e Anel. Dano e nível de magia não valem; fogo, área e nível de magia de fogo, sim', () => {
+  const dps = (...modifiers) => hero({ manto: 1 }, modifiers).attacks.getFlame('manto').dps;
+  near(dps(), 3.5);
+  near(dps(['spellDamage', 100], ['spellSkillLevel', 3]), 3.5);
+  near(dps(['fireDamagePercent', 20], ['areaDamage', 30]), 3.5 * 1.5);
+  near(dps(['fireSpellLevel', 1]), 50 * 0.083);
+});
+
+test('Anel Distante: o anel vai para o inimigo mais perto e fica nele; ela continua se queimando', () => {
+  const { stats, supports, attacks } = hero({ manto: 5 });
+  supports.of('manto').splice(0, 9, 'far-ring');
+  const [first, beside, next] = [foe({ x: 200 }), foe({ x: 250 }), foe({ x: -260 })];
+  const foes = [next, beside, first];
+  const system = { ...field(), group: { getChildren: () => foes } };
+  system.afflictions = new Afflictions(system);
+  let burned = 0;
+  const player = { x: 0, y: 0 };
+  const flames = new FlameSkills({ player, enemySystem: system, attacks, walls: { solid: [] }, onSelfBurn: (amount) => { burned += amount; } });
+  flames.toggle('manto');
+  const go = (ms) => run(system, ms, (delta) => flames.update(delta));
+  go(1000);
+  assert.deepEqual([flames.mantle.x, flames.mantle.away, flames.prey], [200, true, first]);
+  assert.ok(first.lost > 0 && beside.lost > 0 && next.lost === 0);
+  near(burned, stats.life.maxHp * 0.1, 0.01);
+  first.active = beside.active = false; // morreram: vai para o próximo
+  go(1000);
+  assert.ok(flames.prey === next && flames.mantle.x === -260 && next.lost > 0);
+  next.active = false; // ninguém: volta para ela
+  go(1000);
+  assert.deepEqual([flames.mantle.x, flames.mantle.away], [0, false]);
+});

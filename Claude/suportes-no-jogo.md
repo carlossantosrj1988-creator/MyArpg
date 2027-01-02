@@ -1,4 +1,4 @@
-# Os suportes no jogo (30 na 0.26, 33 na 0.94)
+# Os suportes no jogo (30 na 0.26, 34 na 0.100)
 
 Lista em `src/config/supports.js`. Nomes em português são provisórios, do Claude. Pesos **[TESTE]**, do Claude: quanto mais forte, mais raro. A chance é dentro dos suportes, que são 20% de tudo que cai (**[DECIDIDO]**).
 
@@ -8,6 +8,7 @@ Lista em `src/config/supports.js`. Nomes em português são provisórios, do Cla
 
 | Nome | No PoE | Raridade | Peso | Chance | Funciona | Precisa de |
 |---|---|---|---:|---:|---|---|
+| Anel Distante | do Carlos | Rara | 30 | | sim | Anel |
 | Feixe Espalhado | Scattershot Beam (TLI) | Rara | 30 | | sim | Feixe |
 | Prisma | Refracted Prism (TLI) | Incomum | 60 | | sim | Feixe |
 | Farol | do Carlos | Muito rara | 12 | | sim | Feixe |

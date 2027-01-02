@@ -67,16 +67,17 @@ export class AttackSystem {
     const skill = CHARACTER_SKILLS[id];
     if (!this.supports?.getLevel(id)) return null;
     const sum = (stat) => this.stats.sum(stat);
-    const level = this.supports.getLevel(id) + sum('spellSkillLevel') + sum('fireSpellLevel');
     const wide = skill.toggle === 'mantle';
-    const factor = sum('noElemental') ? 0 : percent(sum('globalDamage') + sum('spellDamage') + this.getIncreased('fire', true) + sum('areaDamage')) * // as duas têm o tipo Área
-      this.stats.product('moreFire', 'moreElemental', 'moreSpell', 'moreArea');
+    const spell = skill.tags.includes('MAGIA'); // o Manto não é Magia: só Fogo, Área e Anel. O nível de magia de fogo vale, por ser de fogo (Carlos)
+    const level = this.supports.getLevel(id) + (spell ? sum('spellSkillLevel') : 0) + sum('fireSpellLevel');
+    const factor = sum('noElemental') ? 0 : percent(sum('globalDamage') + (spell ? sum('spellDamage') : 0) + this.getIncreased('fire', true) + sum('areaDamage')) * // as duas têm o tipo Área
+      this.stats.product('moreFire', 'moreElemental', spell && 'moreSpell', 'moreArea');
     const size = percent(sum('areaSize')) * this.stats.product('moreAreaSize');
     const gems = this.supports.getActive(skill.fits, id);
     if (wide) {
       const pool = this.stats.life.maxHp + this.stats.energyShield.maxHp;
       const dps = pool * getMantleShare(level) / 100 * factor;
-      return { skill, level, dps, most: dps, radius: getMantleRadius(level) * METER * Math.sqrt(size), self: pool * MANTLE.self / 100 };
+      return { skill, level, dps, gems, most: dps, radius: getMantleRadius(level) * METER * Math.sqrt(size), self: pool * MANTLE.self / 100 };
     }
     const dps = getBeamDamage(level) * factor;
     return {

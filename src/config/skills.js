@@ -79,7 +79,7 @@ export const CHARACTER_SKILLS = Object.freeze({
   }),
   manto: skill({
     id: 'manto', name: 'MANTO ARDENTE', short: 'ELA PEGA FOGO, E QUEM CHEGA PERTO TAMBÉM.',
-    tags: ['MAGIA', 'FOGO', 'ÁREA'], fits: [], toggle: 'mantle', weapons: null, needs: 'QUALQUER ARMA', mana: null,
+    tags: ['FOGO', 'ÁREA', 'ANEL'], fits: ['ring'], toggle: 'mantle', weapons: null, needs: 'QUALQUER ARMA', mana: null,
     lines: [
       ['UM TOQUE LIGA, OUTRO APAGA. NÃO GASTA MANA.', true],
       [`VOCÊ PERDE ${MANTLE.self}% DA VIDA E DO ESCUDO MÁXIMOS POR SEGUNDO. SUA RESISTÊNCIA A FOGO DIMINUI ISSO.`, true],

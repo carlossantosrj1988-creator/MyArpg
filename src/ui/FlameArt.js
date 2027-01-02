@@ -119,8 +119,9 @@ export class FlameArt {
   }
 
   // O chão em brasa até onde ele alcança, e chamas altas na beirada e em volta dela
-  mantle({ radius }) {
-    const { x, y } = this.scene.player;
+  // away: o anel está longe, em volta de um inimigo. Ela continua pegando fogo
+  mantle({ x, y, radius, away }) {
+    const { player } = this.scene;
     const t = this.time / 1000;
     const g = this.low;
     g.fillStyle(TONES.fire, 0.13 + Math.sin(t * 5) * 0.03).fillEllipse(x, y + 8, radius * 2, radius * 2 * 0.92);
@@ -134,7 +135,11 @@ export class FlameArt {
       const [fx, fy] = [x + Math.cos(way) * radius, y + 8 + Math.sin(way) * radius * 0.92];
       this.tongue(Math.sin(way) > 0 ? this.high : g, fx, fy, 24 + Math.sin(t * 11 + i * 1.9) * 9, i, t);
     }
-    for (let i = 0; i < 6; i++) this.tongue(i % 2 ? this.high : g, x + Math.cos(i * 1.05 + t * 2) * 15, y + 12 + Math.sin(i * 1.05 + t * 2) * 7, 22 + Math.sin(t * 13 + i * 2) * 7, i + 3, t);
+    for (let i = 0; i < 6; i++) this.tongue(i % 2 ? this.high : g, player.x + Math.cos(i * 1.05 + t * 2) * 15, player.y + 12 + Math.sin(i * 1.05 + t * 2) * 7, 22 + Math.sin(t * 13 + i * 2) * 7, i + 3, t);
+    if (away) for (let i = 0; i < 7; i++) { // um fio de brasas liga ela ao anel
+      const part = (i / 7 + t * 0.9) % 1;
+      this.dot(this.low, player.x + (x - player.x) * part, player.y + 8 + (y - player.y) * part + Math.sin(part * 9 - t * 6) * 4, i % 2 ? TONES.gold : TONES.fire, 1, 0.8);
+    }
   }
 
   tongue(g, x, y, tall, seed, t) {

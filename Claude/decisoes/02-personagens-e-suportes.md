@@ -89,7 +89,7 @@ Nomes **[DECIDIDO]** pelo Carlos: **Ataque Duplo**, **Ataque Elemental** e **Tir
   - **[DECIDIDO]** Mana: **0,8 por segundo** no nível 1 (Carlos), subindo até o 10. **[TESTE]** 0,8 / 1,6 / 3,2 / 4,5 nos níveis 1-2, 3-5, 6-8 e 9-10, na mesma proporção das do Combatente.
   - **[DECIDIDO]** **Não precisa ficar apertando:** um toque liga, outro desliga. Ligado, ela **anda com 100% da velocidade**. **[TESTE]** o raio mira sozinho no alvo, como as outras, e apaga se a Mana acabar.
 - **Righteous Fire, ficha montada pelo Claude a pedido do Carlos (tudo [TESTE], esperando ele ver):**
-  - Magia, fogo, área, dano com o tempo. **Liga e desliga** com um toque; ligada, ela anda e usa as outras normalmente. Não gasta Mana: o preço é a Vida.
+  - Fogo, área, anel, dano com o tempo (sem o tipo Magia desde a 0.100). **Liga e desliga** com um toque; ligada, ela anda e usa as outras normalmente. Não gasta Mana: o preço é a Vida.
   - **Ela se queima:** 10% da Vida máxima (e do Escudo) por segundo, em todos os níveis; a resistência a fogo dela desconta (30% = 7; 60%, o teto, = 4). Uma poção (10% por segundo) paga a queima inteira. No PoE são 90% da Vida e 70% do Escudo; aqui a Vida base é 50, o teto de resistência é 60 e não há regeneração de Vida de base.
   - **Queima em volta:** % da Vida máxima (+ Escudo) por segundo, como fogo: **[DECIDIDO]** (0.99) **7% no nível 1**, para dar **3,5 por segundo** com 50 de Vida (era 8%, 4 por segundo). **[TESTE]** +1,3 por nível, a mesma progressão diminuída junto: 18,7% no 10 (era 21,5%).
   - Raio de 1,8 m no nível 1 a 2,3 m no 10 (igual ao PoE).
@@ -117,6 +117,13 @@ Nomes **[DECIDIDO]** pelo Carlos: **Ataque Duplo**, **Ataque Elemental** e **Tir
 - **[PENDENTE]** se andar devagar canalizando (50% no Feixe Solar) também é universal.
 
 Hoje a única canalizada é o **Feixe Solar**. No código: `FlameSkills.interrupt` e `held`. Ao criar outra, usar a mesma regra, e escrever na ficha dela se for exceção.
+
+## Tipo Anel e o Anel Distante (0.100, conversa por voz)
+
+- **[DECIDIDO]** Tipo novo: **Anel**. É a habilidade que acontece **em volta da própria personagem**. Referência do Carlos: o Ring of Ice do Torchlight Infinite. A primeira é o Manto Ardente.
+- **[DECIDIDO]** O **Manto Ardente** perde o tipo Magia (como fez o PoE, para não escalar demais) e fica com **Fogo, Área e Anel**. Dano de fogo e de área aumentam; **nível de magia de fogo vale**, por ser de fogo. Dano de magia e nível de magia em geral **não** valem mais.
+- **[DECIDIDO]** Suporte novo, do Carlos, para o tipo Anel: o anel **sai dela e fica em volta de um inimigo**, como habilidade de distância sem ser projétil. **Ela continua perdendo Vida** normalmente. **[TESTE]** nome Anel Distante, raro (30); vai no mais perto que ela enxerga, até 340 px e sem parede no meio; fica nele até morrer ou sair do alcance; sem ninguém, volta para ela.
+- **[DECIDIDO]** A **Cascata** continua só com **Área**. Em cada habilidade de área a gente decide se ela funciona. **No Manto, não.** Quando funcionar numa habilidade em volta da personagem, seria um na frente (para onde ela anda) e um atrás.
 
 ## Suportes de Feixe e Canalizar (candidatos, o Carlos vai escolher)
 
