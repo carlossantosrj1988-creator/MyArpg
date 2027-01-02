@@ -23,3 +23,16 @@
 - **[DECIDIDO]** Por enquanto só matar monstros. Depois entram baús e coisas para interagir (exemplos do Carlos, tipo as ligas do PoE), então o mapa precisa ter espaço para isso. **[TESTE]** O sorteio já separa clareiras, que por enquanto levam bandos.
 - **[TESTE]** O chefe invoca afogados saindo da areia, que só existem na luta dele e não dão XP.
 - **[PENDENTE]** Nomes; números; visual de cada um.
+
+## Como o mapa é sorteado
+
+- **[DECIDIDO]** Segue a lógica do PoE, para nunca sair igual: o sorteio do terreno e a divisão dos bandos.
+- Referência: a GGG explica que, ao ar livre, o mapa nasce da entrada e da saída, com pedaços feitos à mão sorteados e o terreno preenchido entre eles (fórum 1998012 e palestra da ExileCon 2019). Bando do PoE: comum, mágico, ou raro (1 raro com comuns em volta).
+- **[TESTE]** O nosso, em ordem:
+  1. Entrada na esquerda e chefe na direita.
+  2. Sorteia pedaços prontos entre os dois, sem repetir o mesmo em seguida: praia aberta, passagem apertada, água rasa, pedras, barco quebrado, clareira e acampamento de canibais. O tamanho de cada um também varia.
+  3. Liga tudo com uma linha de água que sobe e desce. Água embaixo, areia em cima.
+  4. Divide os bandos pelo espaço onde dá para pisar: pedaço maior leva mais. Respeita o limite de bandos juntos do nível e deixa um respiro entre um grupo e outro.
+  5. Sorteia o tipo e a raridade de cada bando. A soma fecha a conta do XP.
+- Cada mapa tem um número (semente). Com ele dá para repetir o mesmo mapa e achar um erro.
+- O limite de perseguição já existe: o monstro comum vai até 1,5 tela e volta (`src/config/vision.js`).
