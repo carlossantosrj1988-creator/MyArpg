@@ -40,8 +40,8 @@ Nomes **[DECIDIDO]** pelo Carlos: **Ataque Duplo**, **Ataque Elemental** e **Tir
 - **O que já existe e serve para ela:** varinha e cajado (com nível de magias de fogo), velocidade de conjuração, dano de fogo nos afixos, VULCÃO na árvore e o ramo FOGO do Titã, a suporte Eco.
 - **O que pode ligar junto (estava esperando):** a magia de verdade (hoje varinha e cajado soltam uma magia de teste); **queimar**; as passivas futuras Combustion, Burning Damage, Immolate, Ignite Proliferation, Elemental Proliferation e Deadly Ailments (`suportes-poe1.md`); as suportes que pedem **magia em área**; o chão em chamas e os mods 22 e 23 das pedras.
 - **[DECIDIDO]** O jeito dela (Carlos): **não é Strike de fogo nem explosão de fogo**. Piromante não é quem explode, é quem **taca fogo**. O dano dela é chama e queimadura.
-- **Candidatas do PoE para o Carlos escolher (nenhuma decidida):** Scorching Ray (raio que queima mais quanto mais tempo fica em cima, até 8 estágios), Righteous Fire (ela pega fogo e queima quem está perto, mas também se queima), Flame Wall (parede de fogo no chão; quem passa continua queimando) e Incinerate (lança-chamas).
-- **[PENDENTE]** As habilidades, o que a queimadura faz, e a ascendência.
+- **[DECIDIDO]** São **4 habilidades**. Três vêm do PoE: **Scorching Ray** (raio que queima mais quanto mais tempo fica em cima), **Righteous Fire** (ela pega fogo, queima quem está perto e se queima também) e **Incinerate** (lança-chamas). A **quarta é criação do Carlos** (ele ainda vai contar). A Flame Wall (parede de fogo) ficou **fora**.
+- **[PENDENTE]** A quarta habilidade, os nomes e números das três, o que a queimadura faz, e a ascendência.
 
 ## Tipos (tags)
 
