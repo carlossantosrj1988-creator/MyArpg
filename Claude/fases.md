@@ -15,8 +15,8 @@
 - **[DECIDIDO]** Chefe: referência ao que vem antes da primeira vila no PoE 2 (The Bloated Miller): grandalhão lento, golpe pesado, onda em linha reta no chão, investida e grito que invoca bichos.
 - **[DECIDIDO]** Sem portal nem tela de transição: o mapa vai direto até o chefe. Ao encontrar, valem os 3 segundos de invencibilidade (a barra se formando) e a luta começa.
 - **[DECIDIDO]** O mapa é **longo**. Matando pelo menos **metade** dos bandos, o personagem ganha pelo menos 1 nível (1 para 2). Matando todos, talvez chegue ao 3.
-  - Conta com o XP atual: 1 para 2 pede 100 e 2 para 3 pede 200. Comum de nível 1 dá 1, mágico 2, raro 4, único 10. Mapa de 300 XP: uns 224 comuns, 25 mágicos, 4 raros e o chefe, em cerca de 30 bandos.
-  - **[DECIDIDO]** XP como está e muito monstro: uns 250, em uns 30 bandos.
+  - Conta com o XP atual: 1 para 2 pede 100 e 2 para 3 pede 200. Comum de nível 1 dá 1, mágico 2, raro 4, único 10. No nível 1 só vêm comuns (`decisoes/04-monstros.md`, decidido antes), então o mapa de 300 XP são uns 290 comuns e o chefe, em cerca de 36 bandos de 8.
+  - **[DECIDIDO]** XP como está e muito monstro (o Carlos aprovou com uns 250 em 30 bandos; a conta só com comuns dá uns 290 em 36).
 - **[DECIDIDO]** **Frenético desde o início**: mapa longo e amplo, com bicho em todo lugar e porrada até o chefe.
   - **[DECIDIDO]** O começo é mais calmo e vai crescendo. O jogo sorteia os bandos com um limite de bandos **juntos no mesmo lugar**, pelo nível: no máximo 2 no nível 1, até 5 ou 6 mais para a frente. **[TESTE]** Níveis 1, 20, 40, 60 e 80: 2, 3, 4, 5 e 6.
   - **[DECIDIDO]** A ideia principal é **agrar**: o jogador pode puxar vários bandos e lutar com todos. Mas eles não acompanham para sempre: têm o limite da tela e desistem. **[TESTE]** Quem desiste volta para o lugar dele.
@@ -36,3 +36,9 @@
   5. Sorteia o tipo e a raridade de cada bando. A soma fecha a conta do XP.
 - Cada mapa tem um número (semente). Com ele dá para repetir o mesmo mapa e achar um erro.
 - O limite de perseguição já existe: o monstro comum vai até 1,5 tela e volta (`src/config/vision.js`).
+
+## Base de dados dos monstros
+
+- **[DECIDIDO]** Todo monstro tem uma ficha básica, igual em qualquer lugar. Quem melhora ele é a **fase**, que soma os adicionais por cima. Assim um monstro criado para uma fase pode aparecer em outras, e o elenco vai crescendo.
+- Conferido: o PoE 1 é assim. Há uma tabela única de vida e dano por nível, a área dá o nível, e cada monstro só tem multiplicadores (Andarilho da Maré: vida 1,08 e dano 1,13).
+- No código já existe a base por nível (`src/config/enemies.js`) e a porcentagem por tipo (`traits`). Falta cada fase dizer quais monstros usa.
