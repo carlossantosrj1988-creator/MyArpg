@@ -89,10 +89,10 @@
 | Evasão | 0 | +0,5 |
 | Resistências | 0 | igual à base |
 
-- **[DECIDIDO]** De longe: joga uma **pedra que pega em área**. Começa a atacar a **4 m** do alvo. **20% less** de velocidade de projétil. Tags: ataque, projétil, área, físico.
+- **[DECIDIDO]** De longe: joga uma pedra num alvo só, **sem área**. Os **4 m** são o raio em que ele começa a atirar. **20% less** de velocidade de projétil. Tags: ataque, projétil, físico.
 - **[DECIDIDO]** De perto: se o alvo encosta, ele **bate com a mão**. Tags: ataque, corpo a corpo, físico.
-- **[TESTE]** Raio da área: 1 m. A mão bate o mesmo dano da pedra, a até 1 m. Ele não foge.
-- Servem nele: Evasivo, Projéteis, Ricochete, Tiro longo e Gigante.
+- **[TESTE]** A mão bate o mesmo dano da pedra, a até 1 m. Ele não foge.
+- Servem nele: Evasivo, Projéteis, Ricochete e Tiro longo. Gigante não.
 
 ## Velocidade de projétil
 
