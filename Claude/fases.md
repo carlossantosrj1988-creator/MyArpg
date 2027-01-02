@@ -50,7 +50,7 @@
 ### Status da base, um por um (nível 1, comum)
 
 - Sem FOR, INT, DES nem mana. O que não for preciso, o Carlos avisa.
-- **[DECIDIDO]** Esta base é a do **comum**. Mágico tem **50% a mais** e raro **100% a mais** (antes: mágico 2,5x de vida e 1,2x de dano; raro 6x e 1,5x). **[PENDENTE]** Confirmar se vale só para vida e dano (leitura do Claude) ou para tudo. O crítico por raridade continua o de antes.
+- **[DECIDIDO]** Esta base é a do **comum**. Mágico tem **50% a mais** e raro **100% a mais** (antes: mágico 2,5x de vida e 1,2x de dano; raro 6x e 1,5x). Vale para vida, dano e velocidade de ataque. O crítico por raridade continua o de antes.
 - **[DECIDIDO]** Crítico: 0,5% (de antes).
 - **[DECIDIDO]** Vida: **20** (era 4, teste do Claude). **[PENDENTE]** Quanto cresce por nível: hoje chega a 300 no nível 100.
 - **[DECIDIDO]** Dano: **3 a 5**, sorteado a cada golpe como nas armas (era 6 fixo, teste do Claude). **[PENDENTE]** Quanto cresce por nível.
@@ -65,5 +65,10 @@
 
 - **[DECIDIDO]** A cada nível o monstro precisa ganhar atributos, com o PoE 1 de referência.
 - Conferido no PoE 1: uma tabela por nível faz crescer **vida, dano, armadura, evasão e precisão**. Resistência **não** está na tabela: vem do tipo do monstro. Do nível 1 ao 100, a vida vai de 22 a 41.817 e o dano de 5 a 1.758. Mágico tem +50% de vida no nível 1 (+75% no 68) e raro +33% (+100% no 69), fora bônus escondidos.
-- **[PENDENTE]** Proposta do Claude, sobre o nível 1: vida **+6%** por nível (6.402 no 100), dano +2,5% (média 46 no 100), defesa +1 e evasão +1 por nível (uns 9% no 100). Resistências continuam em 0, só pela ficha do tipo. Com isso Blindado e Evasivo voltam a funcionar do nível 2 em diante.
-- **[DECIDIDO]** O teto de vida é **100.000**, de um chefe no fim do jogo (confirma a métrica de `decisoes/08-numeros-e-armas.md`), então a vida dos monstros pode crescer bem mais. Com +6% por nível e o chefe valendo 15x o comum, o chefe de nível 100 fica com 96 mil.
+- **[DECIDIDO]** Números do Carlos, por nível, sobre a base do nível 1:
+  - Vida **+30%** e dano **+15%**. Lido como soma sobre a base (+6 de vida por nível), e não um em cima do outro, que daria bilhões no nível 100. Comum no 100: 614 de vida e 48 a 79 de dano.
+  - Velocidade de ataque: fixa pelo monstro, não cresce com o nível. Ganha os **50% do mágico e 100% do raro** (0,8 / 1,2 / 1,6).
+  - Defesa: **+1** por nível. Evasão: **não ganha**. Nenhuma evasão secundária.
+  - Resistência física: **+1 a cada 5 níveis** (20 no 100). Elementais (fogo, gelo, raio): **+1 a cada 10 níveis** (10 no 100). **[TESTE]** Caos fica em 0.
+- **[TESTE]** Evasivo só sai em monstro que tenha evasão na própria ficha, porque dobrar 0 não faz nada. Blindado funciona do nível 2 em diante.
+- **[DECIDIDO]** Teto de vida: **100.000**, de um chefe no fim do jogo. **[PENDENTE]** Com 15x o comum, o chefe de nível 100 teria 9.210: o chefe precisa de conta própria.
