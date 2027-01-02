@@ -10,13 +10,13 @@ export const MONSTER_MODIFIERS = Object.freeze({ common: 0, magic: 1, rare: 2 })
 // Chefe: sempre solta, de 1 a 3.
 export const BOSS_DROP_RANGE = Object.freeze({ minimum: 1, maximum: 3 });
 
-// Mágico e raro: cada item a mais tem metade do peso do anterior.
-export const STEP_DOWN = 0.5;
+// Mágico e raro: cada item a mais tem um quarto do peso do anterior. Quase sempre cai o mínimo.
+export const STEP_DOWN = 0.25;
 
 // Comum: começo seco, de 1% no nível 1 a 8% no nível 100. Valores de teste.
 export const COMMON_DROP = Object.freeze({
   getChance: (level) => 1 + 7 * (level - 1) / 99,
-  amounts: Object.freeze({ 1: 80, 2: 15, 3: 5 })
+  amounts: Object.freeze({ 1: 90, 2: 8, 3: 2 })
 });
 
 // Cada fase vale 2 níveis: Normal e Difícil.

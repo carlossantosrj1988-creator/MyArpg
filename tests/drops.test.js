@@ -29,7 +29,7 @@ test('mágico e raro soltam dentro da faixa, puxando para o mínimo', () => {
   for (const [category, minimum, maximum] of [['magic', 1, 4], ['rare', 2, 5]]) {
     const amounts = Array.from({ length: 4000 }, () => generator.generate({ level: 1, category, random }).length);
     assert.deepEqual([Math.min(...amounts), Math.max(...amounts)], [minimum, maximum]);
-    near(amounts.filter((amount) => amount === minimum).length / 40, 53.3, 3, category);
+    near(amounts.filter((amount) => amount === minimum).length / 40, 75.3, 3, category);
   }
 });
 

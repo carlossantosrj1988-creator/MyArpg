@@ -24,7 +24,11 @@
 - Mágico e raro: peso puxando para o mínimo da faixa.
 - Boss: sempre solta, de 1 a 3.
 
-**[TESTE]** No código desde 31/12/2026 (`config/dropRules.js`): o comum tem de 1% (nível 1) a 8% (nível 100) de chance de soltar algo, e solta 1 (80%), 2 (15%) ou 3 (5%). Mágico e raro: cada item a mais tem metade do peso do anterior.
+**[TESTE]** No código desde 31/12/2026 (`config/dropRules.js`): o comum tem de 1% (nível 1) a 8% (nível 100) de chance de soltar algo, e solta 1 (90%), 2 (8%) ou 3 (2%). Mágico e raro: cada item a mais tem um **quarto** do peso do anterior (era metade), então o mínimo sai em 75% das vezes.
+
+**[DECIDIDO]** (0.84) A faixa é o teto, e o peso puxa **sempre para o mais baixo possível**: o jogo vai ser entupido de monstros, e até 0 a 3 no comum pode ser muito. Os pesos acima são **[TESTE]**.
+
+**Ideia guardada, não fazer agora (o Carlos pediu para deixar como está):** hoje a quantidade de itens não muda nada no monstro comum. Ela poderia aumentar a **chance** de ele soltar (100% de quantidade, o dobro das vezes).
 
 **[TESTE]** No chão: equipamento é pego pelo botão PEGAR, que leva o mais perto; moeda e pedra vêm sozinhas de perto e vão para uma bolsa à parte, sem ocupar a mochila. Raro tem um raio de luz. No máximo 60 no chão: some primeiro o que vale menos.
 
