@@ -1,4 +1,4 @@
-# Retomada: troca de conversa (02/01/2027, versão 0.102)
+# Retomada: troca de conversa (02/01/2027, versão 0.103)
 
 O Carlos trocou de conversa aqui, só para gastar menos. Nada mudou no projeto. **Conversa nova: leia este arquivo primeiro**, depois o que o assunto pedir em `Claude/decisoes/`. O fim do `Claude/contexto.md` tem o resumo técnico por versão.
 
@@ -14,7 +14,7 @@ Segundo personagem, a **Piromante**. As 3 habilidades funcionam: PIRA, FEIXE SOL
 
 ## Próximo passo
 
-**Deadly Ailments**: vira uma ramificação própria de Aflição, entre INT e DES. Perguntei em que lugar dali ela fica, e **ele ainda não respondeu**. Falta também quantas pequenas e o que elas dão.
+A 0.103 pôs a **Aflições Mortais** (Deadly Ailments), a magnitude de aflição e o tipo Aflição. Falta ele responder: o "20% mais" dela vale só na parte da ignição (os 20%) ou na queimadura inteira da PIRA? Do jeito de agora, a PIRA sai perdendo com ela.
 
 ## Esperando o Carlos
 
@@ -42,5 +42,5 @@ Nomes e números marcados **[TESTE]** são do Claude e esperam a palavra dele.
 ## Para trabalhar
 
 - Testes, Chrome e publicação: `tools/testes/LEIA.md`.
-- Antes de editar, `git pull`: o GPT também mexe no repositório. Toda publicação sobe `src/config/version.js`; a próxima é a **0.103**.
+- Antes de editar, `git pull`: o GPT também mexe no repositório. Toda publicação sobe `src/config/version.js`; a próxima é a **0.104**.
 - A chave que assina o app Android **não está no repositório nem na conversa nova**. Está com o Carlos, no arquivo `chave-do-app.zip`. Só faz falta se o APK em si mudar. Nunca publicar.

@@ -50,7 +50,7 @@ export const CHARACTER_SKILLS = Object.freeze({
   // pyre: não bate; o golpe inteiro vira ignição. spellShare: quanto do dano de magia vale neste ataque [no nível 1, por nível]
   pira: skill({
     id: 'pira', name: 'PIRA', short: 'CHAMAS NASCEM EMBAIXO DO ALVO.',
-    tags: ['ATAQUE', 'PROJÉTIL', 'VARINHA', 'FOGO', 'ALVO ÚNICO'], fits: ['attack', 'cost', 'ignite'], // sem 'projectile': nada voa, então Ricochete, Bifurcação e Bumerangue não encaixam (Carlos)
+    tags: ['ATAQUE', 'PROJÉTIL', 'VARINHA', 'FOGO', 'AFLIÇÃO', 'ALVO ÚNICO'], fits: ['attack', 'cost', 'ignite'], // sem 'projectile': nada voa, então Ricochete, Bifurcação e Bumerangue não encaixam (Carlos)
     pyre: true, chance: 50, spellShare: [100, 5.6],
     weapons: ['wand'], starter: 'wand', needs: 'VARINHA',
     damage: [90, 7.6], speed: 90, mana: [1, 1, 2, 2, 2, 4, 4, 4, 6, 6], unit: '',

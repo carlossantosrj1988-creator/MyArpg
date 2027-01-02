@@ -19,10 +19,10 @@ const setup = (...names) => {
 
 test('toda estrela média tem uma passiva, sem nome repetido', () => {
   const ids = TREE_LAYOUT.nos.filter(({ tipo }) => tipo === 'maior').map(({ id }) => id);
-  assert.equal(ids.length, 76);
+  assert.equal(ids.length, 77);
   assert.deepEqual(ids.filter((id) => !MEDIUMS.get(id)?.lines.length), []);
-  assert.equal(MEDIUMS.size, 76);
-  assert.equal(new Set([...MEDIUMS.values()].map(({ name }) => name)).size, 76);
+  assert.equal(MEDIUMS.size, 77);
+  assert.equal(new Set([...MEDIUMS.values()].map(({ name }) => name)).size, 77);
 });
 
 test('três médias com Vida em toda região; no DES são duas, porque o Carlos tirou a do Lobo', () => {
@@ -68,7 +68,7 @@ test('Vida cheia, pouca Vida, resistências e evasão secundária', () => {
 });
 
 test('dano em média é sempre % mais, e vale também para o extra do elemento', () => {
-  for (const { lines } of MEDIUMS.values()) for (const [, modifiers] of lines) for (const { stat } of modifiers ?? []) assert.doesNotMatch(stat, /Damage$|DamagePercent$/);
+  for (const { lines } of MEDIUMS.values()) for (const [, modifiers] of lines) for (const { stat } of modifiers ?? []) if (stat !== 'afflictionHitDamage') assert.doesNotMatch(stat, /Damage$|DamagePercent$/); // Aflições Mortais: o preço é reduzido, não menos (Carlos)
   const fire = (...names) => setup(...names).attack().damage.fire[1];
   const near = (a, b) => assert.ok(Math.abs(a - b) < 1e-9, `${a} ${b}`);
   near(fire('LÂMINA EM BRASA'), 0.3);

@@ -74,6 +74,8 @@ export const MEDIUM_PASSIVES = {
   MÁSCARA: [{ name: 'ROSTO DO VAZIO', lines: [['20% MAIS DANO DE CAOS', [flat('moreChaos', 20)]], ['VOCÊ NÃO CAUSA DANO ELEMENTAL', [flat('noElemental', 1)]]] }],
   BORBOLETA: [{ name: 'EFEITO BORBOLETA', lines: [['ATAQUES TÊM 50% MENOS DANO MÍNIMO', [flat('moreAttackMinimum', -50)]], ['ATAQUES TÊM 30% MAIS DANO MÁXIMO', [flat('moreAttackMaximum', 30)]]] }],
   PENA: [{ name: 'PENA GELADA', lines: [['VOCÊ GANHA 15% DO DANO COMO GELO EXTRA', [flat('extraCold', 15)]]] }],
+  // Deadly Ailments. Só mexe em habilidade do tipo Aflição, e o preço é reduzido: soma com os aumentos (Carlos)
+  GOTA: [{ name: 'AFLIÇÕES MORTAIS', lines: [['SUAS AFLIÇÕES DÃO 20% MAIS DANO', [flat('moreAffliction', 20)]], ['GOLPES DE HABILIDADES DE AFLIÇÃO TÊM 50% DE DANO REDUZIDO', [flat('afflictionHitDamage', -50)]]] }],
   POLVO: [{ name: 'TRÊS MARÉS', lines: [['IGNORA 10% DAS RESISTÊNCIAS A FOGO, GELO E RAIO']] }],
   ARANHA: [{ name: 'OITO PATAS', lines: [['8% DE VELOCIDADE DE ATAQUE', [flat('attackSpeed', 8)]], ['6% DE VELOCIDADE DE CONJURAÇÃO', [flat('castSpeed', 6)]], MOVE(5)] }],
   // INT: Escudo de Vida puro, um pouco de Vida e de Mana

@@ -356,3 +356,16 @@ test('o Foco Elemental saiu do Titã: fica na Lente, com 4 pequenas de dano elem
   assert.deepEqual([total('elementalDamage'), total('moreElemental'), total('noAilments')], [40, 20, 1]);
   assert.equal(hero({ pira: 1 }, [['noAilments', 1]]).attacks.current().igniteChance, 0);
 });
+
+test('Aflições Mortais: 20% mais na parte da aflição e 50% reduzido no golpe, que soma com os aumentos', () => {
+  const tree = new PassiveTree();
+  assert.equal(MEDIUMS.get('gota-3').name, 'AFLIÇÕES MORTAIS');
+  assert.ok(tree.neighbors.get('m-H').includes('gota-1'));
+  const factor = (...modifiers) => hero({ pira: 1 }, modifiers).attacks.getPyreFactor();
+  near(factor(['afflictionMagnitude', 20]), 1.24);
+  near(factor(['afflictionMagnitude', 20], ['igniteMagnitude', 10]), 1.26);
+  near(factor(['afflictionMagnitude', 20], ['moreAffliction', 20]), 1.288);
+  near(hero({ pira: 1 }, [['fireDamagePercent', 100], ['afflictionHitDamage', -50]]).attacks.current().damage.fire[1], 18 * 1.5);
+  const beam = (...modifiers) => hero({ lingua: 1 }, modifiers).attacks.getFlame('lingua').dps; // não é aflição: nada muda
+  near(beam(['afflictionHitDamage', -50], ['moreAffliction', 20]), beam());
+});

@@ -136,7 +136,11 @@ Hoje a única canalizada é o **Feixe Solar**. No código: `FlameSkills.interrup
 - **[DECIDIDO]** (0.102) O **Coração do Titã** barrava a ignição (era a Elemental Focus). Virou **EQUILÍBRIO**, a parte boa da Elemental Equilibrium: quem você acerta com um elemento perde **10% de resistência aos outros dois**. É a resistência do inimigo que cai, **não é penetração**: vale para dano com o tempo e pode ficar negativa. **[TESTE]** dura 5 segundos (como no PoE); vale a partir do golpe seguinte.
 - **[DECIDIDO]** (0.102) A **Elemental Focus** foi para uma ramificação própria, três casas à esquerda do Titã, subindo em curva para o lado dele, com **4 pequenas de 10% de dano elemental**. **[TESTE]** desenho LENTE, nome FOCO ELEMENTAL; mantém 20% mais dano elemental. A parte que proíbe ficou ligada: com ela, a PIRA não causa ignição. Feixe Solar e Manto Ardente continuam, porque não são ignição.
 - **[DECIDIDO]** Médias do caminho do Titã não têm lado negativo.
-- **[PENDENTE]** **Deadly Ailments** vai virar uma ramificação própria de Aflição, entre INT e DES. Falta ele dizer onde e como.
+- **[DECIDIDO]** (0.103) Tipo novo, **Aflição** (ailment): habilidade que causa ignição, sangramento ou veneno. Só a PIRA tem, por enquanto. Magnitude de aflição e Aflições Mortais só valem para habilidade com esse tipo.
+- **[DECIDIDO]** (0.103) **Deadly Ailments** = média **AFLIÇÕES MORTAIS** (nome aceito pelo Carlos), numa ramificação nova entre INT e DES, que sai do nó abaixo da Pena, para a direita e para cima, sem encostar na Raposa nem na Valsa dos Mortos. **2 pequenas de 10% de magnitude de aflição** (global: soma com a da ignição). A média dá **20% mais** dano de aflição e **50% reduzido** no golpe: reduzido, soma com os aumentos, não multiplica. Aqui a parte ruim fica, é uma troca. **[TESTE]** desenho GOTA.
+  - Conta na PIRA, como ele explicou ("os dois tetos"): o golpe é um teto, a aflição é o outro. Os 20% viram 24% com as pequenas e 28,8% com a média; o golpe perde 50% aumentado. **Na PIRA sai perdendo.**
+  - **[PENDENTE]** perguntado a ele: o 20% mais vale só nos 20% da ignição (como está) ou na queimadura inteira da PIRA?
+- **[DECIDIDO]** (0.103) A **Pena** foi para a esquerda e o **Gato** subiu, para não encostar nos nós de atributo.
 
 ## Suportes de Feixe e Canalizar (candidatos, o Carlos vai escolher)
 

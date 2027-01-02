@@ -2,7 +2,7 @@
 
 Gerado por `tools/mapa-passivas.mjs`. Não editar à mão. As decisões estão em `passivas-pequenas.md`.
 
-- 288 pequenas: 253 funcionam e 35 esperam uma regra que o jogo ainda não tem.
+- 290 pequenas: 255 funcionam e 35 esperam uma regra que o jogo ainda não tem.
 - Pequenas somam (aumentado). O "mais" das médias multiplica.
 
 ## INT
@@ -33,6 +33,7 @@ Gerado por `tools/mapa-passivas.mjs`. Não editar à mão. As decisões estão e
 | RAPOSA | 6× 5% de chance de crítico | **GOLPE CERTEIRO**: +1 de bônus de crítico: o x2 vira x3<br>**OLHO VIVO**: 100% de chance de crítico: dobra a chance da arma |
 | POLVO | 2× 10% de dano elemental<br>2× Ignora 5% da resistência a fogo *(falta ligar)*<br>2× Ignora 5% da resistência a raio *(falta ligar)*<br>2× Ignora 5% da resistência a gelo *(falta ligar)* | **TRÊS MARÉS**: Ignora 10% das resistências a fogo, gelo e raio *(falta ligar)* |
 | ARANHA | 4× 6% de velocidade de conjuração<br>4× 6% de velocidade de ataque | **OITO PATAS**: 8% de velocidade de ataque. 6% de velocidade de conjuração. 5% de velocidade de movimento |
+| GOTA | 2× 10% de magnitude de aflição | **AFLIÇÕES MORTAIS**: Suas aflições dão 20% mais dano. Golpes de habilidades de aflição têm 50% de dano reduzido |
 
 ## DES
 

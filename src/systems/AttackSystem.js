@@ -89,8 +89,9 @@ export class AttackSystem {
   // Todas as ligadas juntas, no máximo delas
   getFlamesDps() { return (this.supports?.toggles ?? []).reduce((total, id) => total + this.getFlame(id).most, 0); }
 
-  // Quanto do golpe queima por segundo: ele inteiro, mais os 20% da ignição (a magnitude mexe só nesta parte)
-  getPyreFactor() { return (1 + IGNITE.share / 100 * percent(this.stats.sum('igniteMagnitude'))) * this.stats.product('moreBurning'); }
+  // Quanto do golpe queima por segundo: ele inteiro, mais os 20% da ignição. A magnitude (a da ignição e a de toda aflição, que somam)
+  // e o "mais" das aflições mexem só nesta parte
+  getPyreFactor() { return (1 + IGNITE.share / 100 * percent(this.stats.sum('igniteMagnitude') + this.stats.sum('afflictionMagnitude')) * this.stats.product('moreAffliction')) * this.stats.product('moreBurning'); }
 
   // O fraquinho: bate de perto com a arma que tiver na mão
   isBasic(skill) { return !skill && Boolean(this.supports?.skill); }
@@ -175,7 +176,8 @@ export class AttackSystem {
       (type === 'physical' ? trauma * SUPPORT_RULES.trauma.damage[i] : 0);
 
     const gun = ['pistol', 'rifle'].includes(base?.item);
-    const shared = sum('globalDamage') + (spell ? sum('spellDamage') : sum('attackDamage')) + (gun ? sum('gunDamage') : 0) + sum('spellDamage') * borrowed +
+    const shared = sum('globalDamage') + (spell ? sum('spellDamage') : sum('attackDamage')) + (gun ? sum('gunDamage') : 0) + sum('spellDamage') * borrowed + (wand ? sum('afflictionHitDamage') : 0) + // a Pira é do tipo Aflição
+     
       (gems.has('ballista') || gems.has('spell-totem') ? sum('totemDamage') : 0) +
       (mode === 'melee' ? sum('meleeDamage') : sum('projectileDamage')); // a Pira também tem o tipo Projétil
     const itemLevels = spell ? sum('spellSkillLevel') : sum(mode === 'melee' ? 'meleeSkillLevel' : 'projectileSkillLevel');

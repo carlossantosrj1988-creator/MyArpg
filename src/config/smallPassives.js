@@ -29,6 +29,7 @@ export const SMALL_KINDS = {
   fire: ['10% DE DANO DE FOGO', sum('fireDamagePercent', 10)],
   igniteMagnitude: ['10% DE MAGNITUDE DA IGNIÇÃO', sum('igniteMagnitude', 10)],
   igniteChance: ['+5% DE CHANCE DE IGNIÇÃO', sum('igniteChance', 5)],
+  affliction: ['10% DE MAGNITUDE DE AFLIÇÃO', sum('afflictionMagnitude', 10)], // ignição, sangramento e veneno
   cold: ['10% DE DANO DE GELO', sum('coldDamagePercent', 10)],
   titanFire: ['12% DE DANO DE FOGO', sum('fireDamagePercent', 12)], // 12% é só no Titã
   titanCold: ['12% DE DANO DE GELO', sum('coldDamagePercent', 12)],
@@ -79,6 +80,7 @@ export const SMALL_PASSIVES = {
   GATO: { rest: 'life' },
   BORBOLETA: { attack: 'g51 g52 g53 g56 g57', attackSpeed: 'g54 borboleta-1 g55' },
   PENA: { rest: 'cold' },
+  GOTA: { rest: 'affliction' },
   // DES
   ADAGA: { rest: 'attackSpeed' },
   BOTA: { evasion: 'g146 g147 g148', life: 'g149 g150' },
