@@ -48,8 +48,10 @@ Nomes **[DECIDIDO]** pelo Carlos: **Ataque Duplo**, **Ataque Elemental** e **Tir
   - **[DECIDIDO]** Golpe usa a lógica de golpe, queimadura usa a lógica de DoT, **como no PoE 2** (o Carlos mandou conferir lá). São duas contas **separadas**, que saem do mesmo número: o **dano final do golpe antes de o alvo reduzir** (já com crítico e bônus do personagem). O golpe desconta defesa e resistência; a queimadura desconta **só a resistência a fogo, uma vez**. A resistência nunca pesa duas vezes, e a **defesa não reduz DoT**.
   - Na habilidade do Carlos: golpe de 100 (com crítico e bônus) → não bate → 120 de queimadura por segundo → resistência a fogo do alvo. Com 50% = **60 por segundo**. Muita defesa não muda nada.
   - No PoE 2, **penetração não vale para DoT** (é só de golpe); baixar a resistência do alvo, como a Scorching Ray faz, vale. **[TESTE]** seguir igual. Vale para toda queimadura do jogo.
-  - **[PENDENTE]** Se a chance de queimar também vem do PoE 2 (cada golpe de fogo soma chance, pelo tamanho dele; crítico não garante) e se duas queimaduras no mesmo alvo somam (no PoE só a mais forte causa dano).
-  - O jogo **não tem precisão** (descartada antes). Falta a chance de causar queimadura. Com ataque de varinha existindo, ligam as suportes Bolha Instável e Fogo-fátuo.
+  - **[DECIDIDO]** **50% de chance de queimar**, igual em todos os níveis da habilidade. **[TESTE]** crítico não garante a queimadura, só a deixa mais forte (como no PoE 2).
+  - **[TESTE]** Duas queimaduras no mesmo alvo não somam: só a mais forte causa dano (como no PoE).
+  - **[PENDENTE]** Dano no nível 1 e por nível, Mana, velocidade e nome.
+  - O jogo **não tem precisão** (descartada antes). Com ataque de varinha existindo, ligam as suportes Bolha Instável e Fogo-fátuo.
 - **Números do PoE 1 (referência, nada decidido):** Scorching Ray: 13,7 de fogo por segundo no nível 1, até 8 estágios, cada um a mais soma 80%, no máximo tira 25% da resistência a fogo, Mana 2 a 5, queima por 1,5 s depois de sair. Righteous Fire: por segundo ela perde 90% da Vida máxima e 70% do Escudo, e causa 70% da Vida e 70% do Escudo em volta; raio de 1,8 a 2,3 m; 20% a 39% mais dano de magia; acaba quando ela chega a 1 de Vida.
 - **[PENDENTE]** Se são 3 ou 4 no total (o Carlos chamou a dele de quarta), os nomes e números, o que a queimadura faz, e a ascendência.
 
