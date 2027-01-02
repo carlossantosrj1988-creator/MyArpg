@@ -10,11 +10,11 @@ const { PlayerStats } = await import('../src/entities/PlayerStats.js');
 
 test('cada nível dá 1 de Vida e 0,5 de Mana, escalados pelos aumentos', () => {
   const stats = new PlayerStats();
-  assert.deepEqual([stats.life.maxHp, stats.mana.maxHp], [50, 20]);
+  assert.deepEqual([stats.life.maxHp, stats.mana.maxHp], [50, 30]);
   stats.setLevel(2);
-  assert.deepEqual([stats.life.maxHp, stats.mana.maxHp], [51, 20.5]);
+  assert.deepEqual([stats.life.maxHp, stats.mana.maxHp], [51, 30.5]);
   stats.setLevel(100);
-  assert.deepEqual([stats.life.maxHp, stats.mana.maxHp], [149, 69.5]);
+  assert.deepEqual([stats.life.maxHp, stats.mana.maxHp], [149, 79.5]);
   stats.addModifier({ stat: 'life', kind: 'increased', value: 100 });
   assert.equal(stats.life.maxHp, 298);
 });

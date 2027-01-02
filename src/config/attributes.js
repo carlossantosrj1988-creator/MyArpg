@@ -15,7 +15,7 @@ export const BASE_STATS = {
   dexterity: 0,
   intelligence: 0,
   life: 50,
-  mana: 20,
+  mana: 30,
   energyShield: 0,
   aura: 0, // Aura máxima: capacidade de reserva; escalada por aumentos de Aura
   defense: 0, // valor numérico; a % sai de getRatingPercent

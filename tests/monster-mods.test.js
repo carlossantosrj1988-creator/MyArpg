@@ -151,9 +151,9 @@ test('Ceifador trava a cura na metade, e Suga Mana drena 10% por segundo no anel
   system.update(1000);
   life.set(50);
   assert.equal(life.hp, 25);
-  near(mana.hp, 18);
-  mana.set(20);
-  near(mana.hp, 18);
+  near(mana.hp, 27);
+  mana.set(30);
+  near(mana.hp, 27);
 });
 
 test('a explosão só pega quem está dentro, e não quem está protegido', () => {

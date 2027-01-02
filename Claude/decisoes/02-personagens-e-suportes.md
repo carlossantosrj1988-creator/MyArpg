@@ -45,7 +45,7 @@ Nomes **[DECIDIDO]** pelo Carlos: **Ataque Duplo**, **Ataque Elemental** e **Tir
 - **Feito (0.31):** Ancestral Call, Melee Splash e Trauma pedem Strike, como no PoE. Todo golpe corpo a corpo, inclusive o básico, agora é Strike: acerta um alvo só.
 - **[DECIDIDO]** **Mana fica apertada**: quer usar mais a habilidade, invista em Mana. Sem Mana, sai um **ataque básico corpo a corpo fraquinho, com qualquer arma** (o Carlos tem um plano para ele mais à frente). **Feito (0.39).** **[TESTE]** metade do dano da arma, sem suportes e sem repetir; com arma que não serve na habilidade vale o mesmo. Cajado e varinha batem como punho.
 - **[TESTE]** A repetição (Golpes em Série) não gasta Mana de novo. Nível de habilidade dos itens soma no nível da habilidade.
-- **[DECIDIDO]** Custos de Mana novos, na 0.69, por nível da habilidade (1-2, 3-5, 6-8, 9-10): Ataque Duplo 1 / 2 / 4 / 6; Ataque Elemental 1,3 / 2,6 / 5,2 / 7,4; Tiros Múltiplos 1,5 / 3 / 6 / 8. Com 20 de Mana no nível 1, dura uns 20, 10 e 8 segundos.
+- **[DECIDIDO]** Custos de Mana novos, na 0.69, por nível da habilidade (1-2, 3-5, 6-8, 9-10): Ataque Duplo 1 / 2 / 4 / 6; Ataque Elemental 1,3 / 2,6 / 5,2 / 7,4; Tiros Múltiplos 1,5 / 3 / 6 / 8. Com 20 de Mana no nível 1, dura uns 20, 10 e 8 segundos. Desde a 0.74 a Mana inicial é 30: uns 30, 17 e 13 segundos.
 - O tipo vale para suportes, árvore e itens: cada bônus precisa dizer para qual tipo serve.
 
 ## Suportes

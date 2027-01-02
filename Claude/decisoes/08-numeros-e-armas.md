@@ -7,7 +7,7 @@
 | Recurso | Começo | Extremo |
 |---|---:|---:|
 | Vida | 50 | 2.000 |
-| Mana | 20 | 1.000 |
+| Mana | 30 (era 20, mudado pelo Carlos na 0.74) | 1.000 |
 | Escudo de Vida | 0 | 3.000 |
 | Aura | 0 | — |
 | DPS | uns 25 (hoje no jogo) | 10.000 ("escala gigantesca") |
