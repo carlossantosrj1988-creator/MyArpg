@@ -17,7 +17,7 @@ export const CHARACTER_SKILLS = Object.freeze({
     id: 'double', name: 'ATAQUE DUPLO', short: 'DOIS GOLPES RÁPIDOS NO MESMO ALVO.',
     tags: ['ATAQUE', 'CORPO A CORPO', 'STRIKE'], fits: ['attack', 'melee', 'strike', 'sword', 'cost'], hits: 2,
     weapons: ['sword', 'knife'], starter: 'sword', needs: 'ESPADA OU FACA',
-    damage: [100, 9.3], speed: 80, mana: [4, 4, 5, 5, 5, 6, 6, 6, 7, 7], unit: 'POR GOLPE',
+    damage: [100, 9.3], speed: 80, mana: [1, 1, 2, 2, 2, 4, 4, 4, 6, 6], unit: 'POR GOLPE',
     lines: [['DÁ DOIS GOLPES RÁPIDOS NO MESMO ALVO.', true], ['25% DE CHANCE DE SANGRAR.', false]]
   }),
   elemental: skill({
@@ -25,7 +25,7 @@ export const CHARACTER_SKILLS = Object.freeze({
     tags: ['ATAQUE', 'CORPO A CORPO', 'STRIKE', 'PROJÉTIL', 'ÁREA', 'FOGO', 'GELO', 'RAIO'],
     fits: ['attack', 'melee', 'strike', 'sword', 'projectile', 'gun', 'cost'], converts: true, ring: 1.4,
     weapons: ['sword', 'knife', 'pistol', 'rifle'], starter: 'sword', needs: 'ESPADA, FACA, PISTOLA OU RIFLE',
-    damage: [92, 8.6], speed: 120, mana: [5, 5, 6, 6, 6, 7, 7, 7, 8, 8], unit: '',
+    damage: [92, 8.6], speed: 120, mana: [1.3, 1.3, 2.6, 2.6, 2.6, 5.2, 5.2, 5.2, 7.4, 7.4], unit: '',
     lines: [
       ['ESCOLHE UM ELEMENTO, SEM REPETIR O ANTERIOR, E CONVERTE O DANO FÍSICO NELE.', true],
       ['AO ACERTAR, DÁ DANO EM CÍRCULO EM VOLTA DO ALVO.', true], ['NÃO CAUSA DANO DE CAOS.', true],
@@ -37,7 +37,7 @@ export const CHARACTER_SKILLS = Object.freeze({
     id: 'multi', name: 'TIROS MÚLTIPLOS', short: 'VÁRIOS TIROS, CADA UM NUM ALVO.',
     tags: ['ATAQUE', 'PROJÉTIL'], fits: ['attack', 'projectile', 'gun', 'cost'], split: true, flight: 50,
     weapons: ['pistol', 'rifle'], starter: 'pistol', needs: 'PISTOLA OU RIFLE',
-    damage: [117, 8.1], speed: 110, mana: [5, 5, 6, 6, 6, 7, 7, 7, 8, 8], unit: 'POR TIRO',
+    damage: [117, 8.1], speed: 110, mana: [1.5, 1.5, 3, 3, 3, 6, 6, 6, 8, 8], unit: 'POR TIRO',
     shots: [5, 5, 5, 6, 6, 6, 7, 7, 7, 8],
     lines: [['DISPARA 5 TIROS, CADA UM NUM ALVO DIFERENTE.', true], ['MAIS 1 TIRO NOS NÍVEIS 4, 7 E 10.', true], ['OS TIROS VOAM 50% MAIS RÁPIDO.', true]]
   })

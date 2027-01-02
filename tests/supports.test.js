@@ -222,19 +222,25 @@ test('Ataque Duplo: dois golpes num alvo só, com os números do Carlos', () => 
   near(attack.damage.physical[1] / plain.damage.physical[1], 1.837);
   near(attack.rate / plain.rate, 0.8);
   near(attack.average * attack.rate / (plain.average * plain.rate), 2 * 1.837 * 0.8);
-  assert.equal(attack.cost, 7);
+  assert.equal(attack.cost, 6);
   const before = game.stats.mana.hp;
   game.cast(); game.run(1500);
   assert.deepEqual(game.hits(), [2, 0]);
-  assert.equal(game.stats.mana.hp, before - 7);
+  assert.equal(game.stats.mana.hp, before - 6);
+});
+
+test('custos de Mana do Carlos', async () => {
+  const { CHARACTER_SKILLS } = await import('../src/config/skills.js');
+  const costs = Object.fromEntries(Object.values(CHARACTER_SKILLS).map(({ id, mana }) => [id, [1, 3, 6, 9].map((level) => mana[level - 1])]));
+  assert.deepEqual(costs, { double: [1, 2, 4, 6], elemental: [1.3, 2.6, 5.2, 7.4], multi: [1.5, 3, 6, 8] });
 });
 
 test('sem Mana ou com a arma errada, vale o ataque básico', () => {
   const dry = fight('sword', [], [[50, 0]], { skill: 'double' });
-  dry.stats.mana.set(3);
+  dry.stats.mana.set(0.5);
   assert.equal(dry.attacks.current().skill, null);
   dry.cast(); dry.run(1500);
-  assert.deepEqual([dry.hits(), dry.stats.mana.hp], [[1], 3]);
+  assert.deepEqual([dry.hits(), dry.stats.mana.hp], [[1], 0.5]);
   // Fraco, de perto e sem suportes, com qualquer arma
   for (const [kind, skill] of [['sword', 'double'], ['pistol', 'multi'], ['pistol', 'double'], ['staff', 'multi']]) {
     const weak = fight(kind, ['splash'], [[50, 0]], { skill });
@@ -245,11 +251,11 @@ test('sem Mana ou com a arma errada, vale o ataque básico', () => {
     weak.cast(); assert.deepEqual(weak.hits(), [1]);
   }
   const save = fight('sword', ['inspiration'], [[50, 0]], { skill: 'double' });
-  assert.equal(save.attacks.current().cost, 3);
+  assert.equal(save.attacks.current().cost, 0.75);
   const blood = fight('sword', ['lifetap'], [[50, 0]], { skill: 'double' });
   const { hp } = blood.stats.life;
   blood.stats.mana.set(0); blood.cast();
-  assert.equal(blood.stats.life.hp, hp - 4);
+  assert.equal(blood.stats.life.hp, hp - 1);
 });
 
 test('Ataque Elemental: converte o físico, soma os outros elementos, corta o caos e nunca repete', () => {

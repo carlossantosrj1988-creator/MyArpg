@@ -127,7 +127,7 @@ export class SkillScreen extends PixelScreen {
       stat('POR NÍVEL', `+${number(skill.damage[1])}%`, `(${number(getSkillWeaponDamage(skill, 10))}% NO 10)`),
       stat('VELOCIDADE', `${skill.speed}%`, 'DA ARMA'),
       ...(skill.shots ? [stat('TIROS', `${skill.shots[level - 1]}`, `(${skill.shots.at(-1)} NO 10)`)] : []),
-      stat('MANA', `${skill.mana[level - 1]}`, `(${skill.mana.at(-1)} NO 10)`),
+      stat('MANA', String(skill.mana[level - 1]).replace('.', ','), `(${String(skill.mana.at(-1)).replace('.', ',')} NO 10)`),
       { text: '', h: 2, line: true },
       ...this.paragraph(`USA ${skill.needs}.`, fits ? INK.off : INK.warn),
       ...(fits ? [] : this.paragraph('SUA ARMA DE AGORA NÃO SERVE.', INK.warn)),
