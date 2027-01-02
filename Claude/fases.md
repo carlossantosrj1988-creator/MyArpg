@@ -89,5 +89,7 @@
 | Evasão | 0 | +0,5 |
 | Resistências | 0 | igual à base |
 
-- **[TESTE]** Ataque: joga a pedra de longe (ataque, projétil, físico). Como tem evasão, Evasivo serve nele.
-- **[PENDENTE]** Se ele mantém distância ou fica parado quando você chega perto.
+- **[DECIDIDO]** De longe: joga uma **pedra que pega em área**. Começa a atacar a **4 m** do alvo. **20% less** de velocidade de projétil. Tags: ataque, projétil, área, físico.
+- **[DECIDIDO]** De perto: se o alvo encosta, ele **bate com a mão**. Tags: ataque, corpo a corpo, físico.
+- **[TESTE]** Base da velocidade do projétil: a nossa (620), então 496. Raio da área: 1 m. A mão bate o mesmo dano da pedra, a até 1 m. Ele não foge.
+- Servem nele: Evasivo, Projéteis, Ricochete, Tiro longo e Gigante.
