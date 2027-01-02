@@ -14,12 +14,12 @@ const maps = (level, count = 60) => Array.from({ length: count }, (_, seed) => g
 test('fichas do Carlos, no nível 1 e crescendo', () => {
   const sheet = (type, level) => { const s = getMonsterSheet(ENEMY_TYPES[type], level); return [s.hp, s.damage * s.spread[0], s.damage * s.spread[1], s.attacks, s.speed, s.run, s.defense, s.evasion, s.resistPhysical, s.resistElemental]; };
   const check = (type, level, wanted) => sheet(type, level).forEach((value, i) => near(value, wanted[i], `${type} ${level} [${i}]`));
-  check('clubber', 1, [20, 3, 5, 0.8, 100, 162, 0, 0, 0, 0]);
-  check('thrower', 1, [15, 2, 3, 1.2, 100, 147, 0, 0, 0, 0]);
-  check('undead', 1, [10, 1.5, 2.5, 0.4, 50, 81, 0, 0, 0, 0]);
-  check('clubber', 100, [614, 47.55, 79.25, 0.8, 100, 162, 99, 0, 20, 10]);
-  check('thrower', 11, [60, 5, 7.5, 1.2, 100, 147, 2, 5, 2, 1]);
-  assert.equal(Math.round(getMonsterSheet(ENEMY_TYPES.bloated, 1).hp * BOSSES.bloated.hp), 228);
+  check('clubber', 1, [10, 3, 5, 0.8, 100, 162, 0, 0, 0, 0]);
+  check('thrower', 1, [8, 2, 3, 1.2, 100, 147, 0, 0, 0, 0]);
+  check('undead', 1, [5, 1.5, 2.5, 0.4, 50, 81, 0, 0, 0, 0]);
+  check('clubber', 100, [307, 47.55, 79.25, 0.8, 100, 162, 99, 0, 20, 10]);
+  check('thrower', 11, [32, 5, 7.5, 1.2, 100, 147, 2, 5, 2, 1]);
+  assert.equal(Math.round(getMonsterSheet(ENEMY_TYPES.bloated, 1).hp * BOSSES.bloated.hp), 114);
   assert.deepEqual(['hp', 'damage', 'attacks'].map((stat) => [MONSTER_RANKS.magic[stat], MONSTER_RANKS.rare[stat]]), [[1.5, 2], [1.5, 2], [1.5, 2]]);
 });
 

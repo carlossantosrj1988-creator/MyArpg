@@ -1,6 +1,6 @@
 // A base de todo monstro, no nível 1 e comum, e o que ele ganha por nível. Do Carlos: Claude/fases.md.
 // A fase só dá o nível: a mesma ficha serve em qualquer fase.
-export const MONSTER_BASE = Object.freeze({ life: 20, damage: [3, 5], attacks: 0.8, speed: 100, defense: 0, evasion: 0 });
+export const MONSTER_BASE = Object.freeze({ life: 10, damage: [3, 5], attacks: 0.8, speed: 100, defense: 0, evasion: 0 });
 // life e damage: % da base por nível, somados. defense e evasion: pontos por nível. resist: +1% a cada tantos níveis
 export const MONSTER_GROWTH = Object.freeze({ life: 30, damage: 15, defense: 1, evasion: 0, resistPhysical: 5, resistElemental: 10 });
 
@@ -48,20 +48,20 @@ export const ENEMY_TYPES = {
   },
   thrower: {
     ...CANNIBAL, name: 'CANIBAL COM PEDRA', attack: 'ranged', skins: ['thrower-a', 'thrower-b', 'thrower-c'],
-    base: { life: 15, damage: [2, 3], attacks: 1.2, run: 147 }, growth: { defense: 0.2, evasion: 0.5 },
+    base: { life: 8, damage: [2, 3], attacks: 1.2, run: 147 }, growth: { defense: 0.2, evasion: 0.5 },
     blow: 'strike', meleeStrikeRange: 30, attackHitbox: reachOf(32),
     shot: { range: 160, less: 20, radius: 6, at: 0.5, pose: 'throw' }, tags: ['ataque', 'projétil', 'corpo a corpo', 'físico']
   },
   // Só vem no grito do chefe: metade de tudo do canibal armado. Não dá XP nem item
   undead: {
     ...CANNIBAL, name: 'CANIBAL MORTO-VIVO', attack: 'melee', skins: ['undead-a'],
-    base: { life: 10, damage: [1.5, 2.5], attacks: 0.4, speed: 50, run: 81 }, growth: { defense: 0.5 },
+    base: { life: 5, damage: [1.5, 2.5], attacks: 0.4, speed: 50, run: 81 }, growth: { defense: 0.5 },
     blow: 'strike', tags: ['ataque', 'corpo a corpo', 'físico']
   },
   // O chefe da praia. Os golpes dele estão em src/config/bosses.js
   bloated: {
     category: 'unique', name: 'O INCHADO', attack: 'melee', skins: ['bloated'], radius: 34, color: 0x9ab08a,
-    base: { life: 20, attacks: 0.5, run: 100 },
+    base: { life: 10, attacks: 0.5, run: 100 },
     meleeStrikeRange: 62, attackHitbox: reachOf(84, 24, [0.5, 0.68]), blow: 'slap', tags: ['ataque', 'corpo a corpo', 'área', 'físico']
   }
 };

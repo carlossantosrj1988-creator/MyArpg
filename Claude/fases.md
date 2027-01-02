@@ -131,3 +131,9 @@
 - **[DECIDIDO]** O personagem de verdade aparece na luta, no lugar do círculo. É o mesmo corpo do menu, com a arma que ele tem na mão (`src/systems/HeroBody.js`, `PlaneRenderer.battleSheet`, poses `fight-*` em `planes.js`). O irmão também, na cor dele. **[TESTE]** Anel dourado no chão, para não se perder no meio do bando.
 - **[DECIDIDO]** Minimapa no canto direito. Abre o grande encostando o dedo nele, ou com **R2** (dá para trocar em Opções, CONTROLE). `src/ui/MiniMap.js`.
 - **[TESTE]** Com o mapa aberto a luta não para. Ele só mostra por onde o personagem já passou, com fogueiras, portão e o chefe quando descoberto. Canibais não aparecem, como no PoE.
+
+## Vida pela metade (0.70)
+
+- **[DECIDIDO]** Depois de jogar, o Carlos baixou a **vida inicial de todos os monstros pela metade**, arredondando para cima. Só isso; dano, velocidade e o resto ficam. Vale por cima dos números de antes neste arquivo:
+  - Canibal armado **10** (era 20), com pedra **8** (era 15), morto-vivo **5** (era 10), O Inchado **114** (era 228).
+  - O crescimento continua +30% da vida inicial por nível, então a vida em todo nível também cai pela metade (armado no 100: 307).
