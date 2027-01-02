@@ -1013,6 +1013,105 @@ export function buildStages(three) {
   return [beach(), cheeseVillage()];
 }
 
+// Fundo da tela de Status: a floresta de pedra que vai virando fiação, da esquerda para a direita.
+// cables: o caminho de cada fio, para a luz correr por ele.
+export function buildTwoWorlds(three) {
+  T = three;
+  const random = seeded(777);
+  const { scene, camera } = stage({
+    sky: 0x0a1018, sun: [0xfff0d0, 1.5], sunFrom: [-6, 8, 7], ambient: [0x8ea0b8, 0x141020, 1.1], position: [0, 3.6, 12], target: [0, 3.5, 0]
+  });
+  const mix = (a, b, k) => new T.Color(a).lerp(new T.Color(b), Math.min(1, Math.max(0, k))).getHex();
+  const side = (x) => Math.min(1, Math.max(0, (x + 5) / 9)); // 0: floresta, 1: máquina
+  for (let i = 0; i < 14; i++) put(scene, box(4, 34, 0.1), glow(mix(mix(0x1a3424, 0x0e2026, i / 6), 0x1e1044, (i - 5) / 7)), -26 + i * 4, 8, -16);
+  for (const [x, y, z, color, force] of [[-7, 6, 4, 0xa8ff9a, 26], [-10, 2, 3, 0xffc060, 20], [7, 6, 3, 0x38c8ff, 40], [10.5, 2, 3, 0xff3fd0, 40], [1, 1.5, 4, 0x60ffe0, 16]]) {
+    const lamp = new T.PointLight(color, force, 18, 1.5);
+    lamp.position.set(x, y, z);
+    scene.add(lamp);
+  }
+
+  // Chão: terra e musgo, lajes, e no fim placa de metal com luz na emenda
+  for (let row = 0; row < 8; row++) for (let i = 0; i < 17; i++) {
+    const x = -14.5 + i * 1.8 + (row % 2) * (1 - side(-14 + i * 1.8)) * 0.9;
+    const k = side(x);
+    const wild = 1 - k;
+    put(scene, box(1.72, 0.5, 1.5), mix(random() < 0.5 ? 0x35492c : 0x4a4636, random() < 0.5 ? 0x2a2f4a : 0x23273e, k), x, -0.25 + random() * 0.3 * wild, 5 - row * 1.6, random() * 0.14 * wild, random() * 0.5 * wild, random() * 0.12 * wild);
+    if (k > 0.55 && random() < 0.45) put(scene, box(1.7, 0.04, 0.07), glow(random() < 0.6 ? 0x1a8ab0 : 0x8a2a8a), x, 0.03, 5.8 - row * 1.6);
+  }
+
+  // Árvores grossas, com raiz; quanto mais para a direita, mais metal
+  const tree = (x, z, r, lean) => {
+    const k = side(x);
+    const bark = mix(0x4e3a28, 0x3a4060, k);
+    for (let i = 0; i < 7; i++) {
+      put(scene, tube(r * (0.94 - i * 0.05), r * (1 - i * 0.05), 1.75, k > 0.3 ? 8 : 6), mix(bark, i % 2 ? 0x2e2a1e : 0x5e4c34, 0.35 * (1 - k)), x + lean * i * 0.5, 0.8 + i * 1.7, z, 0, i, -lean * 0.3);
+      if (k > 0.25 && i) put(scene, tube(r * 1.02, r * 1.02, 0.14, 8), i % 2 ? glow(0x21a0c0) : 0x6a7294, x + lean * i * 0.5, i * 1.7, z);
+    }
+    for (let i = 0; i < 5; i++) { const turn = i * 1.3 + x; put(scene, cone(r * 0.42, r * 3.2, 5), bark, x + Math.cos(turn) * r * 1.3, 0.25, z + Math.abs(Math.sin(turn)) * r * 1.3, Math.sin(turn) * 1.25, 0, -Math.cos(turn) * 1.25); }
+    if (k < 0.5) for (let i = 0; i < 3; i++) put(scene, ball(r * 0.34, 0), 0x5a7c34, x + (random() - 0.5) * r, 0.9 + random() * 3, z + r * 0.8).scale.z = 0.4;
+  };
+  tree(-9.6, -1, 1.15, 0.12); tree(-6.1, -4, 0.8, -0.1); tree(-12.6, -5, 1.1, 0); tree(-3.1, -6, 0.75, 0.16); tree(-0.6, -3, 0.72, 0.1);
+  for (let i = 0; i < 46; i++) { // copas
+    const x = -14 + random() * 13.5;
+    put(scene, ball(0.8 + random() * 1.1, 0), [0x2c4a26, 0x3c6230, 0x20381f, 0x56803a][i % 4], x, 8.2 + random() * 2.6 + side(x) * 1.4, -6 + random() * 6, random(), random()).scale.y = 0.6;
+  }
+  for (let i = 0; i < 20; i++) put(scene, box(0.07, 1 + random() * 2.6, 0.07), i % 3 ? 0x3c6230 : 0x56803a, -12 + random() * 11, 7.4 - random(), -2 + random() * 3); // cipós
+
+  // Pedras: inteiras e com musgo, runas douradas, e as do meio rachadas com luz azul
+  for (const [x, z, r] of [[-11.6, 2.6, 1.1], [-7.6, 1.6, 0.9], [-5, 2.8, 0.62], [-8.8, 4, 0.5], [-3.4, 0.2, 0.8], [-1.6, 2.4, 0.6], [0.9, 0.6, 0.7], [2.3, 2.9, 0.42]]) {
+    const k = side(x);
+    put(scene, ball(r, 0), mix(0x6a6e66, 0x4a5070, k), x, r * 0.45, z, x, z, 0).scale.y = 0.85;
+    if (k < 0.45) put(scene, ball(r * 0.72, 0), 0x4c7030, x - r * 0.1, r * 0.98, z, z).scale.y = 0.35;
+    else for (let i = 0; i < 3; i++) put(scene, box(0.06, r * 0.7, 0.06), glow(0x21e6ff), x + (i - 1) * r * 0.4, r * 0.65, z + r * 0.86, 0, 0, i - 0.9);
+  }
+  for (const [x, z, h, lean] of [[-4.5, -1.6, 3.4, 0.1], [-1.9, -0.9, 2.6, -0.12], [1.4, -1.6, 3.6, 0.05]]) {
+    const k = side(x);
+    put(scene, box(1.05, h, 0.6), mix(0x6e7268, 0x485074, k), x, h / 2, z, 0, 0.1, lean);
+    for (let i = 0; i < 3; i++) put(scene, box(i % 2 ? 0.14 : 0.44, i % 2 ? 0.44 : 0.12, 0.08), glow(mix(0xffc24a, 0x21e6ff, k * 1.3)), x + lean * (0.4 - i) * 0.8, h * 0.78 - i * 0.55, z + 0.34, 0, 0.1, lean);
+  }
+
+  // Máquinas
+  for (const [x, z, w, h] of [[4.1, -4, 1.7, 7], [6.4, -2.4, 1.9, 5.2], [8.9, -4, 2.2, 9], [11.6, -2, 2.2, 6.6], [6.6, -8, 2.6, 11], [13.6, -6, 3, 11]]) {
+    put(scene, box(w, h, 1.6), 0x2a2e4c, x, h / 2, z);
+    put(scene, box(w + 0.2, 0.25, 1.8), 0x565e86, x, h, z);
+    for (let y = 0.7; y < h - 0.5; y += 0.62) {
+      put(scene, box(w * 0.82, 0.42, 0.1), 0x191c34, x, y, z + 0.82);
+      for (let i = 0; i < 4; i++) if (random() < 0.62) put(scene, box(w * 0.11, 0.12, 0.06), glow([0x21e6ff, 0x21a0c0, 0x5affb0, 0xff3fd0, 0xffc24a][Math.floor(random() * 5)]), x + (i - 1.5) * w * 0.19, y, z + 0.9);
+    }
+  }
+  for (const [x, y, z, w, h, color] of [[5.2, 4.6, 0.2, 1.7, 1.1, 0x21e6ff], [9.9, 5.4, -0.4, 1.9, 1.3, 0xff3fd0]]) { // telas de luz
+    put(scene, box(w, h, 0.06), 0x12203c, x, y, z, 0, -0.25);
+    for (const dy of [-h / 2, h / 2]) put(scene, box(w, 0.07, 0.1), glow(color), x, y + dy, z, 0, -0.25);
+    for (let i = 0; i < 4; i++) put(scene, box(w * (0.3 + random() * 0.5), 0.07, 0.1), glow(color), x - w * 0.1, y - h * 0.3 + i * h * 0.2, z + 0.05, 0, -0.25);
+  }
+  for (const [x, color] of [[3, 0x5affb0], [7.7, 0x21e6ff], [12.6, 0xff3fd0]]) put(scene, box(0.12, 9, 0.12), glow(color), x, 4.5, -1.5);
+
+  // Cada raiz e cada cipó vira fio. Pedaço a pedaço, da casca para a borracha
+  const cables = [];
+  const cable = (from, to, sag, r) => {
+    const points = Array.from({ length: 23 }, (_, i) => {
+      const p = i / 22;
+      return new T.Vector3(from[0] + (to[0] - from[0]) * p, from[1] + (to[1] - from[1]) * p - Math.sin(p * Math.PI) * sag + Math.sin(p * 17 + from[0]) * 0.16 * (1 - p), from[2] + (to[2] - from[2]) * p);
+    });
+    for (let i = 1; i < points.length; i++) {
+      const [a, b] = [points[i - 1], points[i]];
+      const k = side(b.x);
+      const piece = put(scene, tube(r, r, a.distanceTo(b) * 1.12, 5), k > 0.6 && i % 5 === 0 ? glow(0x21e6ff) : mix(mix(0x4e6a30, 0x5a422c, r * 6), 0x20243c, k * 1.2), 0, 0, 0);
+      piece.position.copy(a).add(b).multiplyScalar(0.5);
+      piece.quaternion.setFromUnitVectors(new T.Vector3(0, 1, 0), b.clone().sub(a).normalize());
+    }
+    cables.push(points.map(({ x, y, z }) => [x, y, z]));
+  };
+  cable([-10, 8.2, 0], [6.2, 5, -1.4], 1.6, 0.1); cable([-6, 7.6, -2], [8.8, 7.6, -3], 2.4, 0.08); cable([-9.4, 6, 0.4], [4.2, 3.4, -3], 2.6, 0.09);
+  cable([-3, 7.2, -4], [11.4, 5.6, -1], 1.2, 0.08); cable([-9, 0.5, 1.4], [6.4, 1.2, -1.4], 0.3, 0.2); cable([-6.8, 0.3, 3.4], [9, 0.9, -1], 0.2, 0.15); cable([-0.5, 5, -2.4], [6.4, 3, -1.5], 0.9, 0.07);
+  return {
+    scene, camera, cables,
+    palette: [0x05070c, 0x0a1018, 0x101c1a, 0x162a1e, 0x20381f, 0x2c4a26, 0x3c6230, 0x56803a, 0x82a850, 0x241a14, 0x3a2a1c, 0x5a422c, 0x7c5e3c, 0x34383a, 0x4e534e, 0x70766c, 0x9aa08e, 0xffc24a, 0xb87c2c,
+      0x0e2026, 0x143844, 0x14122c, 0x1e1a40, 0x23273e, 0x2e3454, 0x424a70, 0x646e96, 0x1a6a8a, 0x21a0c0, 0x21e6ff, 0x5affb0, 0x4a1a58, 0x8a2a8a, 0xff3fd0],
+    update() {}
+  };
+}
+
 export function buildHero(three) {
   T = three;
   return wanderer();

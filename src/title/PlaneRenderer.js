@@ -1,4 +1,4 @@
-import { buildPlanes, buildHero, buildScenery, buildStages, buildCamp, buildTraining, buildBackdrop, bake } from './planes.js';
+import { buildPlanes, buildHero, buildScenery, buildStages, buildCamp, buildTraining, buildBackdrop, buildTwoWorlds, bake } from './planes.js';
 
 const MAX_COLORS = 48; // o boneco e as armas que ele segura
 const HERO_CELL = { width: 48, height: 60 };
@@ -158,6 +158,19 @@ export class PlaneRenderer {
   static training(wide) { return PlaneRenderer.single(buildTraining, wide); }
 
   static backdrop(index) { return PlaneRenderer.single(buildBackdrop, index); }
+
+  // O fundo da tela de Status, desenhado uma vez só: { image, cables: [[x, y], ...] em pixels da imagem }
+  static async twoWorlds(width, height) {
+    const painter = await PlaneRenderer.single(buildTwoWorlds);
+    painter.resize(width + 2, height + 2, 0); // a sobra esconde a moldura do plano
+    painter.render(0);
+    const image = document.createElement('canvas');
+    Object.assign(image, { width, height });
+    painter.copy(image.getContext('2d'), 0, -1, -1);
+    const cables = painter.views[0].cables.map((points) => points.map((point) => { const { x, y } = painter.project(0, ...point); return [x - 1, y - 1]; }));
+    painter.dispose();
+    return { image, cables };
+  }
 
   static async single(build, wide) {
     const three = await import('../vendor/three.js');

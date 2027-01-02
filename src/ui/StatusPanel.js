@@ -1,16 +1,20 @@
 import { CONVERSIONS } from '../config/attributes.js';
+import { CHARACTERS } from '../config/characters.js';
 import { padControl } from '../systems/PadControl.js';
 import { DomPad } from './padHandlers.js';
+import { HeroFigure } from './HeroFigure.js';
+import { StatusArt } from './StatusArt.js';
 import { getBlock } from '../systems/DefenseSystem.js';
 import { getShieldLimit } from '../systems/EnergyShieldSystem.js';
 import { getItemName } from '../items/itemStats.js';
+import { getItemBase } from '../items/generateItem.js';
 
-// Painel de Status no visual da árvore de passivas.
-// É HTML sobre o jogo: o texto usa a resolução real da tela e a rolagem é a do celular.
+// A ficha do personagem, no espírito da do PoE 2: retrato, atributos e recursos de um lado, números do outro.
+// Tudo cabe sem rolar: fit() escolhe o maior tamanho de letra em que isso acontece. Visual em css/status.css.
 const ATTRIBUTES = [
-  { key: 'strength', label: 'FORÇA', css: 'for' },
-  { key: 'dexterity', label: 'DES', css: 'des' },
-  { key: 'intelligence', label: 'INT', css: 'int' }
+  { key: 'strength', label: 'FOR', name: 'Força', css: 'for' },
+  { key: 'dexterity', label: 'DES', name: 'Destreza', css: 'des' },
+  { key: 'intelligence', label: 'INT', name: 'Inteligência', css: 'int' }
 ];
 // O que cada atributo rende: [nome, é em %?]
 const GAINS = {
@@ -19,32 +23,34 @@ const GAINS = {
   mana: ['de Mana'], energyShield: ['de Escudo de Vida', true], aura: ['de Aura', true]
 };
 const TABS = [
-  { key: 'summary', label: 'RESUMO' },
+  { key: 'summary', label: 'TUDO' },
   { key: 'offense', label: 'OFENSIVA' },
   { key: 'defense', label: 'DEFENSIVA' }
 ];
 const RESISTANCES = [
-  ['Física', 'Physical', 'phys'], ['Fogo', 'Fire', 'fire'], ['Frio', 'Cold', 'cold'],
+  ['Física', 'Physical', 'phys'], ['Fogo', 'Fire', 'fire'], ['Gelo', 'Cold', 'cold'],
   ['Raio', 'Lightning', 'light'], ['Caos', 'Chaos', 'chaos']
 ];
-
 const DAMAGE_NAMES = { physical: 'físico', fire: 'de fogo', cold: 'de gelo', lightning: 'de raio', chaos: 'de caos' };
-const DAMAGE_CSS = { physical: '', fire: 'fire', cold: 'cold', lightning: 'light', chaos: 'chaos' };
+const DAMAGE_CSS = { physical: 'phys', fire: 'fire', cold: 'cold', lightning: 'light', chaos: 'chaos' };
+const LETTER = { most: 16, least: 9.5, step: 0.5 };
 
 const number = (value, digits = 1) =>
   Number.isFinite(value) ? Number(value.toFixed(digits)).toLocaleString('pt-BR') : '—';
 const escape = (value) => String(value).replace(/[&<>"]/g, (c) =>
   ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
 const row = (label, value, css = '') =>
-  `<div class="st-row ${css}"><span>${label}</span><b>${value}</b></div>`;
-const card = (title, body, css = '') =>
-  `<section class="st-card ${css}"><h3>${title}</h3>${body}</section>`;
+  `<div class="ss-row ${css}"><span>${/phys|fire|cold|light|chaos/.test(css) ? '<i></i>' : ''}${label}</span><b>${value}</b></div>`;
+// look: de 0 (pedra) a 3 (neon)
+const card = (title, body, look) => `<section class="ss-card w${look}"><h3>${title}</h3>${body}</section>`;
 const bar = (label, current, maximum, css) => {
   const percent = maximum > 0 ? Math.min(100, Math.max(0, current / maximum * 100)) : 0;
-  return `<div class="st-bar ${css}"><div class="st-row"><span>${label}</span>` +
-    `<b>${number(current)} / ${number(maximum)}</b></div>` +
-    `<div class="st-track"><i style="width:${percent.toFixed(1)}%"></i></div></div>`;
+  return `<div class="ss-bar ${css}">${row(label, `${number(current)} / ${number(maximum)}`)}` +
+    `<div class="ss-track"><i style="width:${percent.toFixed(1)}%"></i></div></div>`;
 };
+const perSecond = (amount, interval) => `${number(amount * 1000 / interval, 2)} por s`;
+// Como no PoE 2: entre parênteses, o que passou do limite
+const capped = (effective, full, limit) => `${number(effective)}%${full > effective ? ` <small>(${number(full)}%)</small>` : ''} <small>/ ${number(limit)}%</small>`;
 
 export class StatusPanel {
   constructor(scene, game, onClose) {
@@ -52,23 +58,32 @@ export class StatusPanel {
     this.onClose = onClose;
     this.visible = false;
     this.activeTab = 'summary';
+    this.art = new StatusArt();
+    this.figure = new HeroFigure();
 
     this.root = document.createElement('div');
-    this.root.className = 'status-panel';
+    this.root.className = 'status-sheet';
     this.root.hidden = true;
     this.root.innerHTML = `
-      <header>
-        <h2>STATUS DO PERSONAGEM</h2>
-        <div class="st-badges">${ATTRIBUTES.map(({ key, css }) =>
-          `<div class="st-badge ${css}" data-attribute="${key}"></div>`).join('')}</div>
+      <div class="ss-top">
+        ${TABS.map(({ key, label }) => `<button type="button" data-tab="${key}">${label}</button>`).join('')}
+        <div class="ss-dps"><span>Dano por segundo</span><b></b></div>
         <button type="button" class="st-close" aria-label="Fechar">✕</button>
-      </header>
-      <main></main>
-      <footer>${TABS.map(({ key, label }) =>
-        `<button type="button" data-tab="${key}">${label}</button>`).join('')}</footer>`;
-    const { slot } = game;
-    if (slot?.name) this.root.querySelector('h2').textContent = slot.name;
-    this.body = this.root.querySelector('main');
+      </div>
+      <div class="ss-body">
+        <aside class="ss-card ss-hero w0">
+          <div class="ss-id"><div class="ss-frame"></div><div class="ss-who"></div></div>
+          <div class="ss-attrs">${ATTRIBUTES.map(({ key, label, css }) =>
+            `<button type="button" class="${css}" data-attribute="${key}">${label}<b></b></button>`).join('')}</div>
+          <div class="ss-bars"></div>
+        </aside>
+        <main class="ss-main"></main>
+      </div>
+      <div class="ss-tip" hidden></div>`;
+    this.root.prepend(this.art.canvas);
+    const find = (selector) => this.root.querySelector(selector);
+    find('.ss-frame').append(this.figure.canvas);
+    Object.assign(this, { body: find('.ss-main'), side: find('.ss-hero'), who: find('.ss-who'), bars: find('.ss-bars'), dps: find('.ss-dps'), tip: find('.ss-tip') });
     this.badges = [...this.root.querySelectorAll('[data-attribute]')];
     this.tabButtons = [...this.root.querySelectorAll('[data-tab]')];
 
@@ -77,15 +92,36 @@ export class StatusPanel {
       'mousedown', 'mousemove', 'mouseup', 'pointerdown', 'pointerup']) {
       this.root.addEventListener(type, (event) => event.stopPropagation(), { passive: true });
     }
-    this.root.querySelector('.st-close').addEventListener('click', () => this.hide());
-    for (const button of this.tabButtons) {
-      button.addEventListener('click', () => this.setTab(button.dataset.tab));
+    // Tocar no atributo abre o balão; tocar de novo ou em outro lugar fecha. Com mouse ou controle, basta passar por cima
+    this.root.addEventListener('click', (event) => {
+      const key = event.target.closest('[data-attribute]')?.dataset.attribute ?? null;
+      const over = padControl.mode === 'pad' || this.hovering;
+      this.explain(key === this.explained && !over ? null : key);
+    });
+    for (const badge of this.badges) {
+      badge.addEventListener('pointerenter', (event) => { if (event.pointerType === 'mouse') { this.hovering = true; this.explain(badge.dataset.attribute); } });
+      badge.addEventListener('pointerleave', (event) => { if (event.pointerType === 'mouse') { this.hovering = false; this.explain(null); } });
     }
+    find('.st-close').addEventListener('click', () => this.hide());
+    for (const button of this.tabButtons) button.addEventListener('click', () => this.setTab(button.dataset.tab));
+    this.onResize = () => { if (this.visible) { this.fit(); this.art.stop(); this.art.start(); } };
+    window.addEventListener('resize', this.onResize);
 
     // Dentro de #game para continuar visível em tela cheia
     document.getElementById('game').appendChild(this.root);
-    padControl.add(this.root, new DomPad(this.root, { cancel: () => this.hide(), side: (step) => { const tabs = [...this.root.querySelectorAll('[data-tab]')]; tabs[(tabs.findIndex((tab) => tab.dataset.tab === this.activeTab) + step + tabs.length) % tabs.length].click(); } }));
-    scene.events.once('shutdown', () => this.root.remove());
+    const pad = new DomPad(this.root, {
+      cancel: () => this.hide(), turn: (side, delta) => this.figure.turnBy(side, delta),
+      side: (step) => this.setTab(TABS[(TABS.findIndex(({ key }) => key === this.activeTab) + step + TABS.length) % TABS.length].key)
+    });
+    const go = pad.go.bind(pad);
+    pad.go = (box) => { go(box); this.explain(box.element.dataset.attribute ?? null); };
+    padControl.add(this.root, pad);
+    scene.events.once('shutdown', () => {
+      this.art.stop();
+      this.figure.stop();
+      window.removeEventListener('resize', this.onResize);
+      this.root.remove();
+    });
   }
 
   aura() {
@@ -93,145 +129,202 @@ export class StatusPanel {
     return this.game.spirit?.getSnapshot() ?? { maximum, spent: 0, available: maximum };
   }
 
-  // Lido da mesma tabela que o jogo usa na conta: mudou lá, muda aqui
-  buildAttributes() {
+  // O balão de um atributo. Lido da mesma tabela que o jogo usa na conta: mudou lá, muda aqui
+  explain(key) {
+    this.explained = key;
+    this.badges.forEach((badge) => badge.classList.toggle('on', badge.dataset.attribute === key));
+    this.tip.hidden = !key;
+    if (!key) return;
+    const { css, name } = ATTRIBUTES.find((attribute) => attribute.key === key);
     const { values, attributeGains } = this.game.player.stats;
-    return card('O QUE CADA ATRIBUTO DÁ', `<div class="st-gains">${ATTRIBUTES.map(({ key, label, css }) =>
-      `<div class="${css}"><h4>${label} ${number(values[key], 0)}</h4>${CONVERSIONS.map((gain, index) => {
-        if (gain.from !== key) return '';
-        const [name, percent] = GAINS[gain.stat];
-        const amount = (value) => `+${number(value)}${percent ? '%' : ''}`;
-        return row(`A cada ${gain.every}: ${amount(gain.value)} ${name}`, amount(attributeGains[index]));
-      }).join('')}</div>`).join('')}</div><p>À direita, quanto você já ganha agora.</p>`, 'wide');
+    this.tip.className = `ss-tip ${css}`;
+    this.tip.innerHTML = `<strong>${name} ${number(values[key], 0)}</strong>` + CONVERSIONS.map((gain, index) => {
+      if (gain.from !== key) return '';
+      const [what, percent] = GAINS[gain.stat];
+      const amount = (value) => `+${number(value)}${percent ? '%' : ''}`;
+      return `<div><span>A cada ${gain.every}: ${amount(gain.value)} ${what}</span><b>${amount(attributeGains[index])}</b></div>`;
+    }).join('');
+    const badge = this.badges.find(({ dataset }) => dataset.attribute === key).getBoundingClientRect();
+    const home = this.root.getBoundingClientRect();
+    this.tip.style.left = `${Math.max(8, badge.left - home.left)}px`;
+    this.tip.style.top = `${Math.min(badge.bottom - home.top + 6, home.height - this.tip.offsetHeight - 6)}px`;
   }
 
-  buildSummary() {
-    const { life, mana, energyShield, values: v, level } = this.game.player.stats;
+  buildSide() {
+    const { life, mana, energyShield, level, values } = this.game.player.stats;
     const aura = this.aura();
     const xp = this.game.experience.snapshot();
     const next = xp.experience + xp.experienceToNextLevel;
-    return this.buildAttributes() + card('RECURSOS',
-      bar('Vida', life.hp, life.maxHp, 'life') +
-      bar('Mana', mana.hp, mana.maxHp, 'mana') +
-      bar('Escudo de Vida', energyShield.hp, energyShield.maxHp, 'shield') +
-      bar('Aura', aura.available, aura.maximum, 'aura')) +
-      card('PERSONAGEM',
-        row('Nível', number(level, 0)) +
-        (next > 0 ? bar('Experiência', xp.experience, next, 'xp') : row('Experiência', 'Nível máximo')) +
-        row('Defesa', `${number(v.effectiveDefense)}%`) +
-        row('Evasão', `${number(v.effectiveEvasion)}%`) +
-        row('Bloqueio', `${number(getBlock(this.game.player.stats))}%`) +
-        row('Velocidade de movimento', `+${number(this.game.player.stats.sum('movementSpeed'))}%`) +
-        row('Raridade de itens', `+${number(this.game.player.stats.sum('itemRarity'))}%`));
+    const { slot } = this.game;
+    const kind = CHARACTERS.find(({ id }) => id === slot?.character)?.name ?? CHARACTERS[0].name;
+    this.write(this.who, `<h2>${escape(slot?.name || kind)}</h2><p>${slot?.name ? `${kind[0]}${kind.slice(1).toLowerCase()} Nv` : 'Nível'} ${number(level, 0)}</p>` +
+      (next > 0 ? bar('', xp.experience, next, 'xp') : '<p>Nível máximo</p>'));
+    this.write(this.bars, bar('Vida', life.hp, life.maxHp, 'life') + bar('Escudo de Vida', energyShield.hp, energyShield.maxHp, 'shield') +
+      bar('Mana', mana.hp, mana.maxHp, 'mana') + bar('Aura', aura.available, aura.maximum, 'aura'));
+    this.badges.forEach((badge) => this.write(badge.querySelector('b'), number(values[badge.dataset.attribute] ?? 0, 0)));
+  }
+
+  buildSummary() {
+    const { stats } = this.game.player;
+    const { values: v } = stats;
+    const attacks = this.game.attacks.getAttacks();
+    // Duas armas: um número de cada, na ordem das mãos
+    const each = (read) => { const all = attacks.map(read); return all.every((text) => text === all[0]) ? all[0] : all.join(' e '); };
+    return card('OFENSIVA',
+      row('Dano por segundo', number(this.game.attacks.getDps()), 'big') +
+      row('Dano por golpe', each((attack) => number(attack.average))) +
+      row(attacks[0].spell ? 'Magias por segundo' : 'Golpes por segundo', each((attack) => number(attack.rate, 2))) +
+      row('Chance de crítico', each((attack) => `${number(attack.criticalChance, 2)}%`)) +
+      row('Dano crítico', each((attack) => `x${number(attack.criticalMultiplier, 2)}`)) +
+      row('Projéteis', each((attack) => attack.mode === 'melee' ? '—' : number(attack.projectiles, 0))) +
+      row(attacks[0].gems.has('lifetap') ? 'Custo de Vida' : 'Custo de Mana', each((attack) => number(attack.cost ?? 0))) +
+      '<div class="ss-sub">GERAL</div>' +
+      row('Movimento', `+${number(stats.sum('movementSpeed'))}%`) +
+      row('Raridade de itens', `+${number(stats.sum('itemRarity'))}%`), 1) +
+      card('DEFENSIVA',
+        row('Defesa', capped(v.effectiveDefense, v.effectiveDefense, v.maxDefense)) +
+        row('Evasão', capped(v.effectiveEvasion, v.effectiveEvasion, v.maxEvasion)) +
+        row('Bloqueio', `${number(getBlock(stats))}%`) +
+        row('Volta de Vida', perSecond(v.lifeRegeneration, v.lifeRegenerationInterval)) +
+        row('Volta de Mana', perSecond(v.manaRegeneration, v.manaRegenerationInterval)) +
+        '<div class="ss-sub">RESISTÊNCIAS</div>' + this.buildResistances(), 3);
+  }
+
+  buildResistances() {
+    const { values: v } = this.game.player.stats;
+    return RESISTANCES.map(([label, key, css]) => row(label, capped(v[`effectiveResist${key}`], v[`resist${key}`], v[`maxResist${key}`]), css)).join('');
   }
 
   buildOffense() {
     const attacks = this.game.attacks.getAttacks();
-    return card('DANO POR SEGUNDO', row('Num alvo só', number(this.game.attacks.getDps()), 'big') +
-      '<p>Já com crítico, itens e árvore. Com duas armas, os golpes alternam.</p>') +
-      attacks.map((attack) => card(escape(attack.item ? getItemName(attack.item) : 'Punhos').toUpperCase(),
-        Object.entries(attack.damage).map(([type, [min, max]]) =>
-          row(`Dano ${DAMAGE_NAMES[type]}`, `${number(min)} a ${number(max)}`, DAMAGE_CSS[type])).join('') +
-        row(attack.spell ? 'Magias por segundo' : 'Golpes por segundo', number(attack.rate, 2)) +
-        row('Chance de crítico', `${number(attack.criticalChance, 2)}%`) +
-        row('Dano crítico', `x${attack.criticalMultiplier}`) +
-        (attack.doubleChance ? row('Chance de dano dobrado', `${attack.doubleChance}%`) : '') +
-        (attack.mode === 'melee' ? '' : row('Projéteis', attack.projectiles)) +
-        (attack.cost ? row(attack.gems.has('lifetap') ? 'Custo de Vida' : 'Custo de Mana', number(attack.cost)) : '') +
-        (attack.spell ? '<p>Magia de teste: usa o próprio dano, e não o da arma.</p>' : '')) + this.buildSteps(attack)).join('');
+    return attacks.map((attack, hand) => card(escape(attack.item ? getItemName(attack.item) : 'Punhos').toUpperCase(),
+      Object.entries(attack.damage).map(([type, [min, max]]) =>
+        row(`Dano ${DAMAGE_NAMES[type]}`, `${number(min)} a ${number(max)}`, DAMAGE_CSS[type])).join('') +
+      row(attack.spell ? 'Magias por s' : 'Golpes por s', number(attack.rate, 2)) +
+      row('Chance de crítico', `${number(attack.criticalChance, 2)}%`) +
+      row('Dano crítico', `x${number(attack.criticalMultiplier, 2)}`) +
+      (attack.doubleChance ? row('Chance de dobrar', `${number(attack.doubleChance)}%`) : '') +
+      (attack.mode === 'melee' ? '' : row('Projéteis', attack.projectiles)) +
+      (attack.cost ? row(attack.gems.has('lifetap') ? 'Custo de Vida' : 'Custo de Mana', number(attack.cost)) : '') +
+      (attack.spell ? row('Magia de teste', 'dano próprio') : ''), attacks.length > 1 ? hand * 2 : 0) +
+      this.buildSteps(attack, attacks.length > 1 ? hand * 2 + 1 : 3)).join('');
   }
 
   // A mesma conta do jogo, passo a passo
-  buildSteps(attack) {
+  buildSteps(attack, look) {
     const { base, flat, increased, level, critical, double, sequence, support, hits } = attack.steps;
     const times = (value) => `× ${number(value, 2)}`;
-    return card('COMO A CONTA É FEITA',
-      row(attack.spell ? 'Dano da magia (média)' : 'Dano da arma (média)', number(base)) +
-      row('Dano fixo dos itens', `+ ${number(flat)}`) +
+    return card('A CONTA DO DANO',
+      row(attack.spell ? 'Média da magia' : 'Média da arma', number(base)) +
+      row('Fixo dos itens', `+ ${number(flat)}`) +
       row('Aumentos em %', times(increased)) +
-      row(attack.skill ? `${attack.skill.name}, nível ${attack.skillLevel}` : 'Nível da habilidade', times(level)) +
+      row(attack.skill ? `Habilidade Nv ${attack.skillLevel}` : 'Sem habilidade', times(level)) +
       (hits > 1 ? row('Golpes por uso', times(hits)) : '') +
       row('Crítico', times(critical)) +
       row('Dano dobrado', times(double)) +
       (Math.abs(support - 1) > 1e-9 ? row('Suportes', times(support)) : '') +
       (sequence !== 1 ? row('Sequência de golpes', times(sequence)) : '') +
       row(hits > 1 ? 'Dano por uso' : 'Dano por golpe', `= ${number(attack.average)}`, 'big') +
-      row(attack.spell ? 'Magias por segundo' : 'Golpes por segundo', times(attack.rate)) +
-      row('Dano por segundo', `= ${number(attack.average * attack.rate)}`, 'big'));
+      row(attack.spell ? 'Magias por s' : 'Golpes por s', times(attack.rate)) +
+      row('Dano por segundo', `= ${number(attack.average * attack.rate)}`, 'big'), look);
   }
 
   buildDefense() {
-    const { life, mana, energyShield, values: v } = this.game.player.stats;
+    const { stats } = this.game.player;
+    const { life, mana, energyShield, values: v } = stats;
     const aura = this.aura();
-    const limited = (calculated, effective, limit) =>
-      `${number(effective)}% <small>calculada ${number(calculated)}% · limite ${number(limit)}%</small>`;
-    const rated = (value, effective, limit) =>
-      `${number(effective)}% <small>valor ${number(value)} · limite ${number(limit)}%</small>`;
-    return card('DEFESA E EVASÃO',
-      row('Defesa', rated(v.defense, v.effectiveDefense, v.maxDefense), 'stack') +
-      row('Evasão', rated(v.evasion, v.effectiveEvasion, v.maxEvasion), 'stack') +
-      (this.game.player.stats.sum('damageFromMana') ? row('Dano que sai da Mana', `${number(this.game.player.stats.sum('damageFromMana'))}%`) : '') +
-      row('Contra corpo a corpo', `${number(v.totalEvasionMelee)}%`) +
-      row('Contra projéteis', `${number(v.totalEvasionProjectile)}%`) +
-      row('Contra área', `${number(v.totalEvasionArea)}%`)) +
-      card('RESISTÊNCIAS', RESISTANCES.map(([label, key, css]) =>
-        row(label, limited(v[`resist${key}`], v[`effectiveResist${key}`], v[`maxResist${key}`]),
-          `stack ${css}`)).join('')) +
+    return card('DEFESA',
+      row('Defesa', capped(v.effectiveDefense, v.effectiveDefense, v.maxDefense)) +
+      row('Valor da Defesa', number(v.defense)) +
+      row('Evasão', capped(v.effectiveEvasion, v.effectiveEvasion, v.maxEvasion)) +
+      row('Valor da Evasão', number(v.evasion)) +
+      '<div class="ss-sub">EVASÃO CONTRA</div>' +
+      row('Corpo a corpo', `${number(v.totalEvasionMelee)}%`) +
+      row('Projéteis', `${number(v.totalEvasionProjectile)}%`) +
+      row('Área', `${number(v.totalEvasionArea)}%`) +
+      row('Bloqueio', `${number(getBlock(stats))}%`), 0) +
+      card('RESISTÊNCIAS', this.buildResistances(), 1) +
       card('VIDA E MANA',
         row('Vida máxima', number(life.maxHp)) +
-        row('Regeneração de Vida', `${number(v.lifeRegeneration)} por pulso`) +
-        row('Intervalo da Vida', `${number(v.lifeRegenerationInterval / 1000, 2)} s`) +
+        row('Volta de Vida', perSecond(v.lifeRegeneration, v.lifeRegenerationInterval)) +
+        row('Uma vez a cada', `${number(v.lifeRegenerationInterval / 1000, 2)} s`) +
         row('Mana máxima', number(mana.maxHp)) +
-        row('Regeneração de Mana', `${number(v.manaRegeneration)} por pulso`) +
-        row('Intervalo da Mana', `${number(v.manaRegenerationInterval / 1000, 2)} s`)) +
+        row('Volta de Mana', perSecond(v.manaRegeneration, v.manaRegenerationInterval)) +
+        row('Uma vez a cada', `${number(v.manaRegenerationInterval / 1000, 2)} s`) +
+        (stats.sum('damageFromMana') ? row('Dano que sai da Mana', `${number(stats.sum('damageFromMana'))}%`) : ''), 2) +
       card('ESCUDO E AURA',
         row('Escudo máximo', number(energyShield.maxHp)) +
-        (this.game.player.stats.sum('shieldLimitedByDefense') || this.game.player.stats.sum('shieldLimitedByEvasion') ? row('Recupera só até', number(getShieldLimit(this.game.player.stats))) : '') +
+        (stats.sum('shieldLimitedByDefense') || stats.sum('shieldLimitedByEvasion') ? row('Recupera só até', number(getShieldLimit(stats))) : '') +
         (this.game.shrouds?.percent ? row('Espíritos', `${this.game.shrouds.count} de 3`) : '') +
-        (this.game.faith?.percent ? row(`Escudo da Fé (${this.game.faith.stacks.length} pilhas)`, `${number(this.game.faith.rate)} por s`) : '') +
+        (this.game.faith?.percent ? row(`Escudo da Fé (${this.game.faith.stacks.length})`, `${number(this.game.faith.rate)} por s`) : '') +
         row('Espera da recarga', `${number(v.energyShieldDelay / 1000, 2)} s`) +
         row('Recuperação', `${number(v.energyShieldRecovery)}% por s`) +
         row('Aura máxima', number(aura.maximum, 0)) +
         row('Aura reservada', number(aura.spent, 0)) +
-        row('Aura disponível', number(aura.available, 0)));
+        row('Aura disponível', number(aura.available, 0)), 3);
   }
 
   setTab(tab) {
     if (!TABS.some(({ key }) => key === tab)) return;
     this.activeTab = tab;
+    this.explain(null);
     this.body.scrollTop = 0;
     this.refresh();
+  }
+
+  // Só mexe na página quando o texto muda
+  write(element, html) {
+    if (element.drawn === html) return;
+    element.drawn = html;
+    element.innerHTML = html;
+    this.changed = true;
+  }
+
+  // A maior letra em que nada precisa rolar
+  fit() {
+    const tall = [this.side, this.body];
+    for (let size = LETTER.most; size >= LETTER.least; size -= LETTER.step) {
+      this.root.style.setProperty('--fs', `${size}px`);
+      const wide = [...this.root.querySelectorAll('.ss-row')].some((line) => line.scrollWidth > line.clientWidth + 1);
+      if (!wide && tall.every((element) => element.scrollHeight <= element.clientHeight + 1)) break;
+    }
   }
 
   refresh() {
     if (!this.visible) return;
-    const values = this.game.player.stats.values;
-    ATTRIBUTES.forEach(({ key, label }, index) => {
-      const text = `${label}  ${number(values[key] ?? 0, 0)}`;
-      if (this.badges[index].textContent !== text) this.badges[index].textContent = text;
-    });
-    for (const button of this.tabButtons) {
-      button.classList.toggle('on', button.dataset.tab === this.activeTab);
-    }
-    const html = this.activeTab === 'offense' ? this.buildOffense()
-      : this.activeTab === 'defense' ? this.buildDefense() : this.buildSummary();
-    if (html === this.drawn) return; // só redesenha quando algum valor muda
-    this.drawn = html;
-    this.body.innerHTML = html;
+    const summary = this.activeTab === 'summary';
+    for (const button of this.tabButtons) button.classList.toggle('on', button.dataset.tab === this.activeTab);
+    if (this.side.hidden === summary) { this.side.hidden = !summary; this.side.style.display = summary ? '' : 'none'; this.changed = true; }
+    this.body.classList.toggle('full', summary);
+    this.dps.style.visibility = this.activeTab === 'offense' ? '' : 'hidden'; // com duas armas, o total não é o de nenhuma delas
+    this.write(this.dps.lastElementChild, number(this.game.attacks.getDps()));
+    this.buildSide();
+    this.write(this.body, this.activeTab === 'offense' ? this.buildOffense() : this.activeTab === 'defense' ? this.buildDefense() : this.buildSummary());
+    if (this.changed) this.fit();
+    this.changed = false;
   }
 
-  show(tab) {
+  show(tab = 'summary') {
     if (this.visible) return;
-    if (tab) this.activeTab = tab;
+    this.activeTab = tab;
     this.visible = true;
     this.root.hidden = false;
-    this.body.scrollTop = 0;
+    this.explain(null);
+    this.changed = true;
     this.refresh();
+    const { equipment } = this.game;
+    const { hand1, hand2 } = equipment.slots;
+    const base = (item) => item && getItemBase(item);
+    this.figure.hold(base(hand1), base(hand2), Boolean(hand1) && equipment.getHands(hand1) === 2);
+    this.figure.start();
+    this.art.start();
   }
 
   hide() {
     if (!this.visible) return;
     this.visible = false;
+    this.art.stop();
+    this.figure.stop();
     this.root.hidden = true;
     this.onClose?.();
   }

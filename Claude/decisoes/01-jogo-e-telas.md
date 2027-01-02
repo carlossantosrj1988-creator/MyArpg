@@ -44,7 +44,9 @@
    - **[TESTE]** No treino ele usa a arma equipada, com os mesmos golpes e crítico da partida; mostra o DPS medido ao lado do DPS da conta. CONTAS abre o passo a passo.
    - **[TESTE]** O **estandarte com a espada** abre as habilidades (0.29). Na base a vida e a mana enchem.
    - **[DECIDIDO]** Tocar no **próprio personagem**, sentado na fogueira, abre a tela de **Status** (0.71). É a mesma tela da partida e do treino, com Resumo, Ofensiva e Defensiva.
-   - **[DECIDIDO]** O Status mostra **o que FOR, DES e INT dão** (0.73): a cada quantos pontos, o quê, e quanto já está rendendo.
+   - **[DECIDIDO]** Tela de Status nova (0.75), no espírito da ficha do **PoE 2**: abas **TUDO**, **OFENSIVA** e **DEFENSIVA**, e **nada rola**: a tela escolhe a maior letra em que tudo cabe (`fit()` em `src/ui/StatusPanel.js`).
+   - **[DECIDIDO]** Visual que mistura **medieval e cyberpunk**: o fundo é uma floresta com pedras que vai virando fiação e máquina da esquerda para a direita (`buildTwoWorlds` em `planes.js`, `src/ui/StatusArt.js`, `css/status.css`). As molduras acompanham: pedra e dourado à esquerda, neon à direita.
+   - **[DECIDIDO]** O que FOR, DES e INT dão **não** fica escrito na tela: aparece num balão ao tocar ou passar por cima (mouse ou controle).
    - A regra "identificar, equipar e craftar só na base" está valendo. Para testar, a partida tem um botão BASE que sai na hora.
    - O baú guarda equipamentos. **[DECIDIDO]** Pedras também vão para o baú, numa aba por tier (ver `03-modos-fases-e-pedras.md`). **[PENDENTE]** Se as moedas também vão, porque quem morre perde o que carregava.
    - No código: `src/scenes/CampScene.js`, `src/title/CampScreen.js`, `src/title/TrainingScreen.js`, `src/systems/DamageMeter.js`, `src/systems/StashSystem.js`.
