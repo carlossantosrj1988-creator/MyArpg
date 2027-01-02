@@ -42,3 +42,5 @@
 - **[DECIDIDO]** Todo monstro tem uma ficha básica, igual em qualquer lugar. Quem melhora ele é a **fase**, que soma os adicionais por cima. Assim um monstro criado para uma fase pode aparecer em outras, e o elenco vai crescendo.
 - Conferido: o PoE 1 é assim. Há uma tabela única de vida e dano por nível, a área dá o nível, e cada monstro só tem multiplicadores (Andarilho da Maré: vida 1,08 e dano 1,13).
 - No código já existe a base por nível (`src/config/enemies.js`) e a porcentagem por tipo (`traits`). Falta cada fase dizer quais monstros usa.
+- **[DECIDIDO]** Segunda parte da ficha: o **ataque**. Não é criar uma habilidade: o Carlos descreve como o bicho ataca, e disso saem as **tags**. Quanto mais complexo o ataque, mais tags. Exemplo dele: canibal com **clava** = ataque, corpo a corpo, dano físico.
+- **[TESTE]** Uma ficha pode ter mais de um ataque, cada um com suas tags. Andarilho: golpe (ataque, corpo a corpo, gelo) e bola de água (projétil, área, gelo). As tags decidem quais modificadores servem no bicho.
