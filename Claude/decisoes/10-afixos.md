@@ -1,6 +1,6 @@
 # Afixos
 
-Item raro tem até 2 prefixos e 2 sufixos (`05-drops-itens-e-moedas.md`). O bônus da base (implícito) **não conta** no limite, e desde a 0.79 a tela separa: "DA BASE" e "MODS 3 DE 4". Só o Vírus passa do limite. Primeiro fechamos quais existem em cada item, depois os números.
+Item raro tem até 2 prefixos e 2 sufixos (`05-drops-itens-e-moedas.md`). O bônus da base (implícito) **não conta** no limite, e desde a 0.79 a tela separa: "DA BASE" e "MODS 3 DE 4". Só o Vírus passa do limite. **[DECIDIDO]** Cada mod leva um pequeno **P** ou **S** com o tier (P6, S6): prefixo ou sufixo (0.81). Primeiro fechamos quais existem em cada item, depois os números.
 
 ## Regras gerais
 

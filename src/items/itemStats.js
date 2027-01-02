@@ -49,6 +49,9 @@ export function getLocalStats(item) {
   return { stats, changed };
 }
 
+// P6: prefixo de tier 6. S6: sufixo
+export const getModTag = ({ kind, tier }) => `${kind === 'prefix' ? 'P' : 'S'}${tier}`;
+
 export function describeMod({ stat, values }) {
   const [first, second] = values.map(formatNumber);
   return STAT_LABELS[stat].replace('{v}', first).replace('{a}', first).replace('{b}', second);

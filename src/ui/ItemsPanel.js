@@ -5,7 +5,7 @@ import { generateItem, getItemBase, getBaseTier } from '../items/generateItem.js
 import { canCraft, craft, isCraftingCurrency } from '../items/crafting.js';
 import { AFFIX_LIMITS } from '../config/items/dropWeights.js';
 import { CURRENCY_TYPES } from '../config/currency.js';
-import { getItemName, getLocalStats, describeMod, formatNumber, RARITY_NAMES } from '../items/itemStats.js';
+import { getItemName, getLocalStats, describeMod, getModTag, formatNumber, RARITY_NAMES } from '../items/itemStats.js';
 import { CHARACTER_SKILLS } from '../config/skills.js';
 import { SUPPORT_GEMS, SUPPORT_RARITIES, SUPPORT_TAGS, getSupport } from '../config/supports.js';
 import { describeDrop } from '../systems/CurrencySystem.js';
@@ -289,7 +289,7 @@ export class ItemsPanel {
     const pay = getStonePay(stone);
     const paid = [['raridade', pay.rarity], ['quantidade', pay.quantity]].filter(([, value]) => value)
       .map(([name, value]) => `+${formatNumber(value)}% ${name}`).join(' · ');
-    const mods = stone.affixes.map((mod) => `<li><small>T${mod.tier}</small>${describeStoneMod(mod)}</li>`).join('');
+    const mods = stone.affixes.map((mod) => `<li><small>${getModTag(mod)}</small>${describeStoneMod(mod)}</li>`).join('');
     return `<article class="it-card coin stone ${stone.rarity} ${stone.corrupted ? 'corrupted' : ''} ${flash}">
         <button type="button" class="it-back" data-do="back" aria-label="Voltar">‹</button>
         <div class="it-stone">${currencyIcon(stone)}<div><h4>${describeDrop(stone).name}</h4>
@@ -467,14 +467,14 @@ export class ItemsPanel {
     return `<article class="it-small ${item.rarity} ${item.corrupted ? 'corrupted' : ''}"><small class="it-tag">${title}</small>
         <h4>${getItemName(item)}</h4>
         <p class="type">${ITEM_TYPE_NAMES[base.item]} T${getBaseTier(base)}${hands}</p>
-        ${['stat', 'base', 'mod'].map((part) => { const own = lines.filter((one) => one.part === part); const title = { base: 'DA BASE', mod: countMods(item) }[part]; return own.length ? `${title ? `<small class="it-part">${title}</small>` : ''}<ul>${own.map(({ text, way }) => `<li class="${way > 0 ? 'gain' : way < 0 ? 'loss' : ''}">${text}</li>`).join('')}</ul>` : ''; }).join('')}
+        ${['stat', 'base', 'mod'].map((part) => { const own = lines.filter((one) => one.part === part); const title = { base: 'DA BASE', mod: countMods(item) }[part]; return own.length ? `${title ? `<small class="it-part">${title}</small>` : ''}<ul>${own.map(({ text, way, tag }) => `<li class="${way > 0 ? 'gain' : way < 0 ? 'loss' : ''}">${text}${tag ? `<small class="it-tier-tag">${tag}</small>` : ''}</li>`).join('')}</ul>` : ''; }).join('')}
         ${item.identified ? '' : '<p class="unknown">Não identificado</p>'}
         <p class="need">Requer ${need.map(([text, met]) => `<b class="${met ? '' : 'miss'}">${text}</b>`).join(', ')}</p></article>`;
   }
 
   buildChoice(item, preview) {
     const slot = this.equipment.getSlotOf(item);
-    const plain = (one) => getItemLines(one).map(({ text, part }) => ({ text, part, way: 0 }));
+    const plain = (one) => getItemLines(one).map(({ text, part, tag }) => ({ text, part, tag, way: 0 }));
     const discard = `<button type="button" class="danger" data-do="discard">${this.confirming ? 'CONFIRMA?' : 'JOGAR FORA'}</button>`;
     const bench = this.stash && item.identified ? '<button type="button" data-do="craft">MOEDAS</button>' : '';
     const missing = slot ? [] : this.equipment.getMissing(item);
@@ -509,7 +509,7 @@ export class ItemsPanel {
       ...Object.entries(this.equipment.getRequirements(item)).map(([key, value]) => [`${value} ${ATTRIBUTE_NAMES[key]}`, (stats.values[key] ?? 0) >= value])];
     const affixes = [...item.affixes].sort((a, b) => a.kind.localeCompare(b.kind));
     const mods = !item.identified ? '<p class="unknown">Não identificado</p>'
-      : affixes.length ? `<small class="it-part">${countMods(item)}</small><ul class="mods">${affixes.map((affix) => `<li><small>T${affix.tier}</small>${describeMod(affix)}</li>`).join('')}</ul>` : '';
+      : affixes.length ? `<small class="it-part">${countMods(item)}</small><ul class="mods">${affixes.map((affix) => `<li><small>${getModTag(affix)}</small>${describeMod(affix)}</li>`).join('')}</ul>` : '';
 
     const bench = item.identified ? '<button type="button" data-do="craft">MOEDAS</button>' : '';
     let actions = `<button type="button" data-do="unequip">TIRAR</button>${bench}`;
