@@ -1,3 +1,5 @@
+import { METER } from './supports.js';
+
 // Chefes e a barra de vida de cada um. Regras em Claude/decisoes/04-monstros.md.
 // main: 'phase' (fim de fase) e 'uber' têm a barra grande; sem main, o chefe usa a barra dos monstros.
 // frame: borda animada (src/ui/bossFrames.js). shield: Escudo, em parte da vida; sem ele, o chefe não tem Escudo.
@@ -10,8 +12,9 @@ export const BOSS_INTRO = 3000; // ms invencível, enquanto a barra se forma
 export const BLOATED = Object.freeze({
   slap: { strength: 1 },
   log: { strength: 1, push: 90 }, // a tora empurra
-  wave: { every: 7000, from: 300, wait: 900, length: 380, halfWidth: 26, travel: 420, strength: 1.5, rest: 700 }, // avisa em vermelho e sai em linha reta
-  charge: { every: 9000, from: 170, wait: 600, speed: 1.69, most: 2200, strength: 1, far: 0.5, full: 320, rest: 800 }, // far: até 50% a mais, conforme a distância
+  wave: { every: 7000, from: 300, wait: 500, length: 380, halfWidth: 26, travel: 340, strength: 1.5, rest: 500 }, // avisa em vermelho e sai em linha reta
+  // Avanço: o círculo vermelho enche em warn, e ele cai batendo no meio dele. crouch: quanto fica abaixado antes de saltar. reach: até onde alcança
+  leap: { every: 9000, from: 170, warn: 800, crouch: 380, reach: 460, radius: 2 * METER, height: 74, strength: 1.5, rest: 500 },
   roar: { at: [2 / 3, 1 / 3], time: 1400, count: 4, around: 110 }
 });
 

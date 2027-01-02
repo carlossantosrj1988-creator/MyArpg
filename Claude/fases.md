@@ -111,7 +111,7 @@
   1. Tapa com a mão esquerda: ataque, corpo a corpo.
   2. Golpe de tora: ataque, corpo a corpo, empurra.
   3. Onda no chão: avisa em vermelho, bate a tora e a onda sai em linha reta. Ataque, área. Não dá para bloquear, só sair.
-  4. Investida: corre 69% mais rápido e bate até 50% more conforme a distância. Ataque, corpo a corpo, movimento. Não dá para bloquear.
+  4. (trocada na 0.79, ver no fim) Investida: corre 69% mais rápido e bate até 50% more conforme a distância. Ataque, corpo a corpo, movimento. Não dá para bloquear.
   5. Grito: chama **canibais mortos-vivos**.
 - **[DECIDIDO]** **Canibal morto-vivo**: a fase só tem canibais, então quem vem é a versão morta deles (nada de afogado). Tem a **metade de tudo** do canibal comum: vida 10, dano 1,5 a 2,5, 0,4 ataque por segundo, anda a 50 e corre a 81.
 - **[TESTE]** Sai da areia, 4 por grito, com o chefe em 2/3 e em 1/3 da vida. Não dá XP nem item, como todo revivido.
@@ -137,3 +137,12 @@
 - **[DECIDIDO]** Depois de jogar, o Carlos baixou a **vida inicial de todos os monstros pela metade**, arredondando para cima. Só isso; dano, velocidade e o resto ficam. Vale por cima dos números de antes neste arquivo:
   - Canibal armado **10** (era 20), com pedra **8** (era 15), morto-vivo **5** (era 10), O Inchado **114** (era 228).
   - O crescimento continua +30% da vida inicial por nível, então a vida em todo nível também cai pela metade (armado no 100: 307).
+
+## O Inchado mais esperto e a praia viva (0.79)
+
+- **[DECIDIDO]** O Carlos achou o chefe a parte mais fácil da fase. Duas mudanças dele:
+  - As pancadas **demoram menos**: é preciso ficar ligado no vermelho. **[TESTE]** os números: a onda avisa 0,5 s (era 0,9) e corre mais rápido; tapa e tora a 0,8 ataque por segundo (era 0,5).
+  - A investida correndo virou **avanço**: um círculo vermelho de **2 m de raio** avisa por **0,8 s**, ele salta e **bate no chão** ali. Quem saiu do círculo não leva. **[TESTE]** 1,5x o dano, a cada 9 s, alcança até 11,5 m, e a parede segura o salto.
+- **[DECIDIDO]** Habilidades intensas, no espírito do **Vampire Survivors**: **cada golpe que acerta mostra alguma coisa**. No Ataque Elemental: **fogo** explode, **raio** cai do céu, **gelo** rasga de dentro do corpo e vira fragmentos. Sem tremer nem piscar a tela (ele já recusou).
+- **[TESTE]** Tiros Múltiplos: cada tiro de uma cor (ouro, ciano, violeta e verde), com rabo de luz e clarão no cano. O vermelho continua só do perigo.
+- Onde está: `src/ui/fxSheets.js` (os desenhos, pintados uma vez), `src/ui/SkillFx.js` (quem toca), `src/ui/BeachLife.js` (capim, caranguejo, gaivota, respingo, pegada, areia no vento, fagulha e o que boia no mar).

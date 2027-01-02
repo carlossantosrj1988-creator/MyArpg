@@ -17,6 +17,9 @@ export class SupportArt {
     this.fade(view, 260, { scale: 1 });
   }
 
+  // A área do Ataque Elemental: chamas, cristais ou raios até a beirada
+  field(x, y, radius, element) { this.scene.combatEffects.fx.field(x, y, radius, element); }
+
   dust(x, y, color) {
     for (let i = 0; i < 5; i++) {
       const angle = Math.random() * Math.PI * 2;

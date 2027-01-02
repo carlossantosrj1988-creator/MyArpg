@@ -3,6 +3,7 @@ import { DomPad } from './padHandlers.js';
 import { EQUIPMENT_SLOTS, ITEM_TYPE_NAMES, ATTRIBUTE_NAMES } from '../config/items/slots.js';
 import { generateItem, getItemBase, getBaseTier } from '../items/generateItem.js';
 import { canCraft, craft, isCraftingCurrency } from '../items/crafting.js';
+import { AFFIX_LIMITS } from '../config/items/dropWeights.js';
 import { CURRENCY_TYPES } from '../config/currency.js';
 import { getItemName, getLocalStats, describeMod, formatNumber, RARITY_NAMES } from '../items/itemStats.js';
 import { CHARACTER_SKILLS } from '../config/skills.js';
@@ -37,6 +38,12 @@ const TEST_DROPS = [1, 10, 50];
 const DAMAGE_NAMES = { physical: 'físico', fire: 'de fogo', cold: 'de gelo', lightning: 'de raio', chaos: 'de caos' };
 const DEFENCE_NAMES = { defense: 'Defesa', evasion: 'Evasão', shield: 'Escudo' };
 const SLOT_NAMES = Object.fromEntries(EQUIPMENT_SLOTS.map(({ id, name }) => [id, name]));
+
+// "MODS 3 DE 4": o bônus da base fica fora da conta. Só o Vírus passa do limite
+const countMods = ({ rarity, affixes }) => {
+  const most = Object.values(AFFIX_LIMITS[rarity] ?? {}).reduce((total, value) => total + value, 0);
+  return most ? `MODS ${affixes.length} DE ${most}${affixes.length > most ? ', UM DO VÍRUS' : ''}` : '';
+};
 
 const line = (label, value, changed) => `<li><span>${label}</span><b class="${changed ? 'changed' : ''}">${value}</b></li>`;
 
@@ -442,14 +449,14 @@ export class ItemsPanel {
     return `<article class="it-small ${item.rarity} ${item.corrupted ? 'corrupted' : ''}"><small class="it-tag">${title}</small>
         <h4>${getItemName(item)}</h4>
         <p class="type">${ITEM_TYPE_NAMES[base.item]} T${getBaseTier(base)}${hands}</p>
-        <ul>${lines.map(({ text, way }) => `<li class="${way > 0 ? 'gain' : way < 0 ? 'loss' : ''}">${text}</li>`).join('')}</ul>
+        ${['stat', 'base', 'mod'].map((part) => { const own = lines.filter((one) => one.part === part); const title = { base: 'DA BASE', mod: countMods(item) }[part]; return own.length ? `${title ? `<small class="it-part">${title}</small>` : ''}<ul>${own.map(({ text, way }) => `<li class="${way > 0 ? 'gain' : way < 0 ? 'loss' : ''}">${text}</li>`).join('')}</ul>` : ''; }).join('')}
         ${item.identified ? '' : '<p class="unknown">Não identificado</p>'}
         <p class="need">Requer ${need.map(([text, met]) => `<b class="${met ? '' : 'miss'}">${text}</b>`).join(', ')}</p></article>`;
   }
 
   buildChoice(item, preview) {
     const slot = this.equipment.getSlotOf(item);
-    const plain = (one) => getItemLines(one).map(({ text }) => ({ text, way: 0 }));
+    const plain = (one) => getItemLines(one).map(({ text, part }) => ({ text, part, way: 0 }));
     const discard = `<button type="button" class="danger" data-do="discard">${this.confirming ? 'CONFIRMA?' : 'JOGAR FORA'}</button>`;
     const bench = this.stash && item.identified ? '<button type="button" data-do="craft">MOEDAS</button>' : '';
     const missing = slot ? [] : this.equipment.getMissing(item);
@@ -486,7 +493,7 @@ export class ItemsPanel {
       ...Object.entries(this.equipment.getRequirements(item)).map(([key, value]) => [`${value} ${ATTRIBUTE_NAMES[key]}`, (stats.values[key] ?? 0) >= value])];
     const affixes = [...item.affixes].sort((a, b) => a.kind.localeCompare(b.kind));
     const mods = !item.identified ? '<p class="unknown">Não identificado</p>'
-      : affixes.length ? `<ul class="mods">${affixes.map((affix) => `<li><small>T${affix.tier}</small>${describeMod(affix)}</li>`).join('')}</ul>` : '';
+      : affixes.length ? `<small class="it-part">${countMods(item)}</small><ul class="mods">${affixes.map((affix) => `<li><small>T${affix.tier}</small>${describeMod(affix)}</li>`).join('')}</ul>` : '';
 
     const bench = item.identified ? '<button type="button" data-do="craft">MOEDAS</button>' : '';
     let actions = `<button type="button" data-do="unequip">TIRAR</button>${bench}`;
@@ -510,7 +517,7 @@ export class ItemsPanel {
         <div class="it-face">${itemPicture(base)}<h4>${getItemName(item)}</h4></div>
         <p class="type">${ITEM_TYPE_NAMES[base.item]} T${getBaseTier(base)}${hands} · ${RARITY_NAMES[item.rarity]} · nível do item ${item.itemLevel}</p>
         <ul class="stats">${statLines(item)}</ul>
-        ${item.implicits.length ? `<ul class="implicits">${item.implicits.map((mod) => `<li class="${mod.virus ? 'virus' : ''}">${describeMod(mod)}</li>`).join('')}</ul>` : ''}
+        ${item.implicits.length ? `<small class="it-part">DA BASE</small><ul class="implicits">${item.implicits.map((mod) => `<li class="${mod.virus ? 'virus' : ''}">${describeMod(mod)}</li>`).join('')}</ul>` : ''}
         ${mods}
         ${item.corrupted ? '<p class="infected">INFECTADO: não aceita mais moedas</p>' : ''}
         ${sleeping ? '<p class="unknown">Sem o requisito: não está valendo</p>' : ''}

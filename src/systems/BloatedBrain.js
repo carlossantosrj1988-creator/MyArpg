@@ -1,6 +1,5 @@
 import { AnimationHitboxSystem } from './AnimationHitboxSystem.js';
 import { BLOATED } from '../config/bosses.js';
-import { PLAYER } from '../config/constants.js';
 
 // A cabeça do chefe da praia: bate devagar e pesado, e avisa antes dos dois golpes de que só dá para sair da frente.
 // Números e a origem deles: src/config/bosses.js.
@@ -8,7 +7,7 @@ export class BloatedBrain {
   constructor(enemy) {
     this.enemy = enemy;
     this.act = null; // { name, time, ... } o que ele está fazendo agora
-    this.clock = { wave: 2500, charge: 5000 };
+    this.clock = { wave: 2500, leap: 5000 };
     this.roars = [...BLOATED.roar.at];
     this.turn = 0;
   }
@@ -21,13 +20,13 @@ export class BloatedBrain {
     enemy.body.setVelocity(0, 0);
     enemy.facing = angle;
     enemy.attackHitbox = null; enemy.attackHitRegistered = false; enemy.onLand = null;
-    enemy.pose(name, angle, duration);
+    enemy.pose(name, angle, duration); // leap não tem pose com o nome dele: usa duas das outras
   }
-  stop() { const { enemy } = this; this.act = null; enemy.attackHitbox = null; enemy.strength = 1; enemy.onLand = null; enemy.hitExtra = null; }
+  stop() { const { enemy } = this; this.act = null; enemy.attackHitbox = null; enemy.strength = 1; enemy.onLand = null; enemy.hitExtra = null; enemy.lift(0); }
 
   update(target, delta, targetRadius, movement, others) {
     const { enemy } = this;
-    for (const name of ['wave', 'charge']) this.clock[name] -= delta * (enemy.attackPace ?? 1);
+    for (const name of ['wave', 'leap']) this.clock[name] -= delta * (enemy.attackPace ?? 1);
     if (this.act) { this.act.time += delta; this[this.act.name](delta); return; }
 
     const dx = target.x - enemy.x, dy = target.y - enemy.y;
@@ -39,9 +38,9 @@ export class BloatedBrain {
       else { enemy.body.setVelocity(0, 0); enemy.animationSystem?.idle(enemy.sprite, enemy.skin, enemy.facing); }
       return;
     }
-    const { wave, charge } = BLOATED;
+    const { wave, leap } = BLOATED;
     if (this.clock.wave <= 0 && distance <= wave.from) { this.clock.wave = wave.every; this.startWave(angle); return; }
-    if (this.clock.charge <= 0 && distance >= charge.from) { this.clock.charge = charge.every; this.start('charge', angle, charge.wait, { target, ran: 0, running: false }); return; }
+    if (this.clock.leap <= 0 && distance >= leap.from) { this.clock.leap = leap.every; this.startLeap(target, angle); return; }
     if (distance <= enemy.type.meleeStrikeRange + targetRadius) {
       const name = this.turn++ % 2 ? 'log' : 'slap';
       this.start(name, angle, 1000 / this.pace);
@@ -71,30 +70,31 @@ export class BloatedBrain {
   }
   wave() { if (this.act.time >= this.act.duration) this.stop(); }
 
-  // Abaixa, trava a direção e corre. Para no primeiro que acertar, na parede ou quando cansa
-  charge(delta) {
-    const { enemy, act } = this;
-    const rule = BLOATED.charge;
-    if (act.resting) { if (act.time >= rule.rest) this.stop(); return; }
-    if (!act.running) {
-      if (act.time < rule.wait) { act.angle = Math.atan2(act.target.y - enemy.y, act.target.x - enemy.x); enemy.facing = act.angle; return; }
-      Object.assign(act, { running: true, time: 0 });
-      enemy.pose('walk', act.angle, 1000 / rule.speed);
-    }
-    const speed = enemy.type.run * rule.speed;
-    act.ran += speed * delta / 1000;
-    const [cos, sin] = [Math.cos(act.angle), Math.sin(act.angle)];
-    const blocked = enemy.scene.enemyMovement.pathBlocked(enemy.x, enemy.y, cos * 20, sin * 20, enemy.type.radius * 0.8);
-    enemy.body.setVelocity(cos * speed, sin * speed);
-    const victim = enemy.scene.monsterMods.victims.find(({ body, life }) => !life.health.isDead && Math.hypot(body.x - enemy.x, body.y - enemy.y) <= enemy.type.radius + PLAYER.radius + 4);
-    if (victim) {
-      victim.life.takeHit(enemy, { unblockable: true, strength: rule.strength * (1 + rule.far * Math.min(1, act.ran / rule.full)) });
-      this.push(victim.body, act.angle, 70);
-    }
-    if (!victim && !blocked && act.time < rule.most) return;
-    enemy.body.setVelocity(0, 0);
-    Object.assign(act, { resting: true, time: 0 });
-    enemy.animationSystem?.idle(enemy.sprite, enemy.skin, act.angle);
+  // Marca onde vai cair, abaixa, salta e bate no chão. Quem saiu do círculo não leva
+  startLeap(target, angle) {
+    const { enemy } = this, { leap } = BLOATED;
+    const far = Math.min(leap.reach, Math.hypot(target.x - enemy.x, target.y - enemy.y));
+    const [cos, sin] = [Math.cos(angle), Math.sin(angle)];
+    let free = 0; // a parede segura o salto
+    while (free < far && !enemy.scene.enemyMovement.pathBlocked(enemy.x + cos * free, enemy.y + sin * free, cos * 20, sin * 20, enemy.type.radius * 0.8)) free += 20;
+    free = Math.min(free, far);
+    const from = { x: enemy.x, y: enemy.y }, to = { x: enemy.x + cos * free, y: enemy.y + sin * free };
+    this.start('leap', angle, leap.warn + leap.rest, { from, to });
+    enemy.pose('charge', angle, leap.crouch * 1.6);
+    this.system.waves.addCircle({ enemy, ...to, radius: leap.radius, wait: leap.warn, strength: leap.strength });
+  }
+  leap() {
+    const { enemy, act } = this, { leap } = BLOATED;
+    if (act.time >= act.duration) { this.stop(); return; }
+    if (act.landed || act.time < leap.crouch) return;
+    const air = leap.warn - leap.crouch, part = Math.min(1, (act.time - leap.crouch) / air);
+    if (!act.jumped) { act.jumped = true; enemy.pose('wave', act.angle, air / 0.6); } // a tora desce em 60% do desenho, na hora em que ele cai
+    enemy.body.reset(act.from.x + (act.to.x - act.from.x) * part, act.from.y + (act.to.y - act.from.y) * part);
+    enemy.lift(Math.sin(part * Math.PI) * leap.height);
+    if (part < 1) return;
+    act.landed = true;
+    enemy.lift(0);
+    enemy.scene.combatEffects.fx.slam(act.to.x, act.to.y, leap.radius);
   }
 
   roar() {

@@ -7,7 +7,8 @@ const mean = (list) => list.reduce((total, value) => total + value, 0) / (list.l
 export function getItemLines(item) {
   const { stats } = getLocalStats(item);
   const lines = [];
-  const add = (key, text, value) => lines.push({ key, text, value });
+  let part = 'stat'; // de onde a linha vem: 'stat' (números da peça), 'base' (implícito) ou 'mod'
+  const add = (key, text, value) => lines.push({ key, text, value, part });
   if (stats.damage) {
     add('dps', `Dano/s ${formatNumber(stats.dps)}`, stats.dps);
     for (const [type, range] of Object.entries(stats.damage)) add(`damage-${type}`, `${DAMAGE[type]} ${range[0]}–${range[1]}`, mean(range));
@@ -20,11 +21,12 @@ export function getItemLines(item) {
   if (stats.aura) add('aura', `${stats.aura} de Aura`, stats.aura);
   if (!item.identified) return lines;
   for (const mod of [...item.implicits, ...[...item.affixes].sort((a, b) => a.kind.localeCompare(b.kind))]) {
+    part = item.implicits.includes(mod) ? 'base' : 'mod';
     const key = `mod-${mod.stat}`;
     const text = describeMod(mod);
     const same = lines.find((one) => one.key === key); // implícito e afixo do mesmo tipo: duas linhas, uma conta
     const value = mean(mod.values ?? [0]);
-    if (same) { same.value += value; lines.push({ key, text, twin: same }); } else add(key, text, value);
+    if (same) { same.value += value; lines.push({ key, text, twin: same, part }); } else add(key, text, value);
   }
   return lines;
 }
@@ -40,7 +42,7 @@ export function compareItems(next, current) {
     return Math.abs(value - other.value) < 1e-6 ? 0 : value > other.value ? 1 : -1;
   };
   return {
-    next: mine.map((line) => ({ text: line.text, way: weigh(line, theirs, 1) })),
-    current: theirs.map((line) => ({ text: line.text, way: find(mine, line.key) ? 0 : -1 }))
+    next: mine.map((line) => ({ text: line.text, part: line.part, way: weigh(line, theirs, 1) })),
+    current: theirs.map((line) => ({ text: line.text, part: line.part, way: find(mine, line.key) ? 0 : -1 }))
   };
 }

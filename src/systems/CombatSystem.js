@@ -23,6 +23,7 @@ export class CombatSystem {
     projectile.forks = forks ?? (attack.gems?.has('fork') ? 1 : 0);
     projectile.chains = chains ?? (attack.gems?.has('chain') ? SUPPORT_RULES.chain.jumps : 0);
     this.projectiles.add(projectile);
+    this.effects?.shot?.(projectile, from);
     return projectile;
   }
   // Golpe corpo a corpo: Strike, num alvo só. O que se espalha em volta dele está em SupportEffects.swing

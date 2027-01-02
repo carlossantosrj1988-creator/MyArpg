@@ -1,7 +1,7 @@
 import { settings } from '../systems/Settings.js';
 import { getItemBase } from '../items/generateItem.js';
 
-// O golpe acertou: o respingo de sempre e, no crítico, a mesma habilidade com o desenho mais extravagante.
+// O crítico: por cima do desenho do golpe (SkillFx), um mais extravagante.
 // É só desenho: não muda área, dano nem tempo, não para o jogo e fica embaixo das marcas de perigo.
 const P = 4;
 const TAU = Math.PI * 2;
@@ -30,24 +30,13 @@ export class CriticalArt {
   }
 
   // from: quem bateu
-  hit(enemy, attack, from, critical) {
+  hit(enemy, attack, from) {
     const angle = from ? Math.atan2(enemy.y - from.y, enemy.x - from.x) : Math.random() * TAU;
     const kind = getMainDamage(attack);
     const at = { x: enemy.x, y: enemy.y - 18 * (enemy.type.scale ?? 1) };
-    if (!critical) { this.splash(at, angle, kind); return; }
     if (!settings.criticals || this.flying > MOST) { this.discreet(at); return; }
     if (attack.mode === 'melee' && from && attack.delivery !== 'area') this.slash(from, angle, attack.range, SLASH[kind]);
     this[kind === 'physical' ? (BLUNT.has(attack.item && getItemBase(attack.item)?.item) ? 'crush' : 'blood') : kind](at, angle, attack.mode !== 'melee');
-  }
-
-  // Golpe comum: um respingo pequeno
-  splash({ x, y }, angle, kind) {
-    if (this.flying > MOST) return;
-    const colors = COLORS[kind === 'physical' ? 'blood' : kind];
-    for (let i = 0; i < 3; i++) {
-      const way = angle + (Math.random() - 0.5) * 1.4, far = 12 + Math.random() * 12;
-      this.bit(x, y, colors[i], 1, 200, { x: x + Math.cos(way) * far, y: y + Math.sin(way) * far, alpha: 0 });
-    }
   }
 
   // Animação desligada: só uma estrelinha

@@ -1,10 +1,11 @@
 import { settings } from '../systems/Settings.js';
 import { pixelText } from './pixelText.js';
 import { CriticalArt } from './CriticalArt.js';
+import { SkillFx } from './SkillFx.js';
 
 // Avisos curtos do combate: só o que importa ver (evasão e bloqueio), o corte da arma e o que salta do monstro.
 export class CombatEffects {
-  constructor(scene) { this.scene = scene; this.art = new CriticalArt(scene); }
+  constructor(scene) { this.scene = scene; this.art = new CriticalArt(scene); this.fx = new SkillFx(scene); }
 
   text(x, y, value, color, size = 1) {
     if (!settings.numbers) return;
@@ -13,7 +14,13 @@ export class CombatEffects {
   }
 
   // Nenhum número de dano aparece na luta
-  hit(enemy, attack, from, critical) { this.art.hit(enemy, attack, from, critical); }
+  hit(enemy, attack, from, critical) {
+    this.fx.hit(enemy, attack, critical);
+    if (critical) this.art.hit(enemy, attack, from);
+  }
+
+  // Saiu um tiro: o desenho dele, e o clarão no cano
+  shot(projectile, from) { this.fx.shot(projectile, from); }
 
   missed(enemy) {
     const sly = enemy.has?.('evasive');
@@ -38,12 +45,5 @@ export class CombatEffects {
   }
 
   // back: o segundo golpe volta pelo outro lado
-  swing(player, angle, { range, color }, back = false) {
-    const arc = 1.1;
-    const from = angle + (back ? 0.35 : -0.35);
-    const slash = this.scene.add.graphics().setDepth(12).setPosition(player.x, player.y);
-    slash.fillStyle(color, 0.55);
-    slash.slice(0, 0, range + 14, from - arc / 2, from + arc / 2, false).fillPath();
-    this.scene.tweens.add({ targets: slash, alpha: 0, duration: 150, onUpdate: () => slash.setPosition(player.x, player.y), onComplete: () => slash.destroy() });
-  }
+  swing(player, angle, attack, back = false) { this.fx.slash(player, angle, attack, back); }
 }

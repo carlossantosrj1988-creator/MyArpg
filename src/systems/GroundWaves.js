@@ -10,12 +10,15 @@ export class GroundWaves {
   constructor(scene) { this.scene = scene; this.list = []; this.view = scene.add.graphics().setDepth(12.5); }
 
   add(wave) { this.list.push({ ...wave, time: 0, hit: new Set() }); }
+  // Um círculo que avisa e estoura de uma vez
+  addCircle(circle) { this.list.push({ ...circle, time: 0 }); }
   clear() { this.list = []; this.view.clear(); }
 
   update(delta) {
     this.view.clear();
     for (const wave of [...this.list]) {
       wave.time += delta;
+      if (wave.radius) { this.circle(wave); continue; }
       const ran = (wave.time - wave.wait) / wave.travel;
       if (ran >= 1 || !wave.enemy.active) { this.list.splice(this.list.indexOf(wave), 1); continue; }
       const [cos, sin] = [Math.cos(wave.angle), Math.sin(wave.angle)];
@@ -36,6 +39,22 @@ export class GroundWaves {
         life.takeHit(wave.enemy, { delivery: 'area', unblockable: true, strength: wave.strength });
       }
     }
+  }
+
+  // Enche do meio para a beirada: cheio, bateu
+  circle(wave) {
+    const { x, y, radius, wait, time, enemy } = wave, g = this.view;
+    if (time >= wait || !enemy.active) {
+      this.list.splice(this.list.indexOf(wave), 1);
+      if (enemy.active) for (const { body, life } of this.scene.monsterMods.victims) {
+        if (life.invulnerable > 0 || life.health.isDead || Math.hypot(body.x - x, body.y - y) > radius + PLAYER.radius * 0.5) continue;
+        life.takeHit(enemy, { delivery: 'area', unblockable: true, strength: wave.strength });
+      }
+      return;
+    }
+    const done = time / wait, blink = done > 0.65 && Math.floor(time / 50) % 2;
+    g.fillStyle(DANGER, 0.24).fillCircle(x, y, radius).fillStyle(DANGER, 0.4).fillCircle(x, y, radius * done);
+    for (let i = 0; i < 48; i++) { const way = i / 48 * Math.PI * 2; g.fillStyle(blink ? 0xffffff : DANGER, 1).fillRect(snap(x + Math.cos(way) * radius), snap(y + Math.sin(way) * radius), P, P); }
   }
 
   // O aviso enche do chefe até o fim

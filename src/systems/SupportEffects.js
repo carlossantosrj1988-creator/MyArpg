@@ -169,7 +169,8 @@ export class SupportEffects {
   }
 
   spread(x, y, radius, attack, except, alpha) {
-    this.art.ring(x, y, radius, attack.color, alpha);
+    if (attack.ring && attack.element && this.art.field) this.art.field(x, y, radius, attack.element);
+    else this.art.ring(x, y, radius, attack.color, alpha);
     const area = { ...attack, delivery: 'area', boost: (attack.boost ?? 1) * (attack.areaMore ?? 1) };
     for (const enemy of this.enemies()) if (enemy !== except && enemy.active && distance(enemy, { x, y }) <= radius + enemy.type.radius) this.combatSystem.damage(enemy, area);
   }

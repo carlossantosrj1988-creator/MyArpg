@@ -84,6 +84,14 @@ export class Enemy extends Phaser.GameObjects.Container {
     this.body.enable = !asleep;
     this.setVisible(!asleep);
   }
+  // No ar: o corpo sobe e a sombra fica no chão
+  lift(height) {
+    if (!this.sprite || height === (this.lifted ?? 0)) return;
+    this.lifted = height;
+    this.sprite.y = this.type.radius - height;
+    if (!this.shadow) { this.shadow = this.scene.add.ellipse(0, this.type.radius - 6, this.type.radius * 2.6, this.type.radius * 1.1, 0x000000, 0.35); this.addAt(this.shadow, 0); }
+    this.shadow.setVisible(height > 0);
+  }
   pose(state, angle, duration) { return this.animationSystem?.play(this.sprite, this.skin, state, angle, 1000 / duration); }
   // Desistiu: volta para o lugar dele. false quando já está lá
   goHome() {

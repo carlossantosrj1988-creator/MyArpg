@@ -323,3 +323,6 @@
 }
 /* O desenho cabe no espaço, mesmo nos baixinhos */
 .it-bag .it-scroll.grid .it-tile i, .it-column .it-tile i { height: 100%; grid-template: minmax(0, 1fr) / minmax(0, 1fr); }
+/* De onde vem cada linha: o bônus da base não conta no limite de mods */
+.it-part { display: block; margin-top: 4px; font-size: 10px; font-weight: 800; letter-spacing: 1px; text-align: center; color: color-mix(in srgb, var(--tone) 70%, #8e92a4); }
+.it-small .it-part { margin-top: 3px; padding-top: 2px; font-size: 9px; text-align: left; border-top: 1px solid color-mix(in srgb, var(--tone) 35%, transparent); }

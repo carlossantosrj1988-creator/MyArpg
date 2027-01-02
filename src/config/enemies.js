@@ -61,7 +61,7 @@ export const ENEMY_TYPES = {
   // O chefe da praia. Os golpes dele estão em src/config/bosses.js
   bloated: {
     category: 'unique', name: 'O INCHADO', attack: 'melee', skins: ['bloated'], radius: 34, color: 0x9ab08a,
-    base: { life: 10, attacks: 0.5, run: 100 },
+    base: { life: 10, attacks: 0.8, run: 100 },
     meleeStrikeRange: 62, attackHitbox: reachOf(84, 24, [0.5, 0.68]), blow: 'slap', tags: ['ataque', 'corpo a corpo', 'área', 'físico']
   }
 };

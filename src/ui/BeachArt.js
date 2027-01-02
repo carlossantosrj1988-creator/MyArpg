@@ -1,3 +1,4 @@
+import { BeachLife } from './BeachLife.js';
 import { BEACH_PROPS, SKIN_SCALE } from '../config/monsterSkins.js';
 
 // O cenário da praia: só desenho, não mexe em nada da luta. Tempo ruim, neblina e mar mexendo.
@@ -66,6 +67,7 @@ export class BeachArt {
     this.door = this.prop('door', gate.x, gate.y, 4.1);
     this.torches = [-1, 1].map((side) => ({ x: gate.x + side * 74, y: gate.y - 70 }));
     this.flames = this.scene.add.graphics().setDepth(4.2);
+    this.life = new BeachLife(this.scene, this.map, this.fires);
   }
 
   // Sobe e some atrás da trave: o pedaço que passou dela é cortado
@@ -191,6 +193,7 @@ export class BeachArt {
       }
     }
     this.burn(t, left, width);
+    this.life.update(t, delta, { x: left, y: top, width, height });
 
     for (const { view, speed, drift, scale } of this.fog) {
       if (view.width !== width || view.height !== height) view.setSize(width, height);
