@@ -51,7 +51,7 @@ Nomes **[DECIDIDO]** pelo Carlos: **Ataque Duplo**, **Ataque Elemental** e **Tir
   - **[DECIDIDO]** **50% de chance de queimar**, igual em todos os níveis da habilidade. **[TESTE]** crítico não garante a queimadura, só a deixa mais forte (como no PoE 2).
   - **[TESTE]** Duas queimaduras no mesmo alvo não somam: só a mais forte causa dano (como no PoE).
   - **[DECIDIDO]** Números do Carlos: **90%** do dano da varinha no nível 1, **+7,6** por nível (158,4% no 10, somando); **90%** da velocidade de ataque da varinha.
-  - **[DECIDIDO]** **100% dos modificadores de magia também valem para os ataques** dela, **+5,6** por nível (150,4% no 10, somando). Assim a varinha de magia e o bônus da Righteous Fire servem para ela. **[PENDENTE]** se entram só os de dano, ou também crítico de magia e velocidade de conjuração.
+  - **[DECIDIDO]** **100% dos modificadores de dano de magia também valem para os ataques** dela, **+5,6** por nível (150,4% no 10, somando). Assim a varinha de magia e o bônus da Righteous Fire servem para ela. **[DECIDIDO]** **Só os de dano.** Crítico de magia e velocidade de conjuração não entram: o crítico vem da base da varinha, da árvore e dos outros itens.
   - **[DECIDIDO]** **Ideia da build** (Carlos): o máximo de **dano de ataque** com **crítico alto**, vindo da base da varinha, para sempre criticar e jogar um número grande na queimadura. Golpe de 1000 = **1200 por segundo** de DoT por 5 segundos, e não 200.
   - **[TESTE]** Sugestão do Claude: Mana de 2 / 4 / 6 / 8 nos níveis 1-2, 3-5, 6-8 e 9-10.
   - **[PENDENTE]** Nome.
