@@ -85,10 +85,10 @@ test('FEIXE SOLAR: 1 alvo, mais um a cada 2 cargas, uma carga a cada 3 s; fica m
   near(line[1].lost, 2, 0.05); assert.equal(line[0].lost, 0);
   run(system, 4040, (delta) => flames.update(delta));
   assert.deepEqual([flames.charges, flames.beam.hits, flames.beam.length], [2, [line[1], line[0]], 220]);
-  near(system.afflictions.getDps(line[0]), 2.6);
+  near(system.afflictions.getDps(line[0]), 2);
   run(system, 18100, (delta) => flames.update(delta));
   assert.deepEqual([flames.charges, flames.beam.hits.length, flames.beam.length, line[1].exposure, line[2].lost], [8, 3, 340, 25, 0]);
-  near(system.afflictions.getDps(line[1]), 7.4);
+  near(system.afflictions.getDps(line[1]), 5);
   assert.deepEqual([0, 1, 2, 4, 8].map(getBeamTargets), [1, 1, 2, 3, 5]);
   // Sem ninguém, a carga cai no mesmo ritmo; apagou, zera
   system.findNearest = () => null;
@@ -125,8 +125,8 @@ test('MANTO ARDENTE: 8% da Vida em volta, 10% em mim, e apaga com 20%', () => {
 test('as de ligar não tomam o lugar do ataque, e o Status soma tudo', () => {
   const { supports, attacks } = hero({ lingua: 1, pira: 1, manto: 1 });
   assert.deepEqual([supports.skill, supports.using, attacks.current().skill.id, attacks.resting], ['lingua', 'pira', 'pira', false]);
-  near(attacks.getFlamesDps(), 7.4 + 4);
-  assert.ok(attacks.getDps() > 10.6 + 13.5 * 1.2);
+  near(attacks.getFlamesDps(), 5 + 4);
+  assert.ok(attacks.getDps() > 9 + 13.5 * 1.2);
   const meter = new DamageMeter(attacks);
   meter.update(0); for (let i = 0; i < 9000; i++) meter.update(100);
   assert.ok(meter.dps > attacks.getDps() * 0.7 && meter.dps < attacks.getDps() * 1.5, `${meter.dps} e ${attacks.getDps()}`);

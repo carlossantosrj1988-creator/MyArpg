@@ -5,7 +5,7 @@ export const IGNITE = Object.freeze({ share: 20, duration: 5000 }); // % do golp
 // Feixe Solar e Manto Ardente: números da Piromante
 export const BEAM = Object.freeze({
   damage: Object.freeze([1, 1.4, 1.9, 2.6, 3.5, 4.7, 6.3, 8.5, 11.5, 15]), growth: 1.33, // por segundo, sem carga. Acima do nível 10, cresce growth por nível
-  charges: 8, perCharge: 80, step: 3000, // % a mais por carga, e ms para ganhar uma (Carlos)
+  charges: 8, perCharge: 50, step: 3000, // % a mais por carga, e ms para ganhar uma (Carlos)
   targetEvery: 2, // cargas para pegar mais um (Carlos)
   range: 200, rangePerTarget: 35, // px. Com os 5 alvos chega a 340, o alcance dos tiros
   walk: 50, // % da velocidade dela enquanto o feixe sai
