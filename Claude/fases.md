@@ -57,5 +57,6 @@
 - **[DECIDIDO]** Velocidade de ataque: **0,8** por segundo (era 1, teste do Claude).
 - **[DECIDIDO]** Velocidade de andar: **100**. O canibal **corre a 162** quando vem para cima de você. **[TESTE]** Anda a 100 antes de ver o jogador e ao voltar para o lugar dele.
 - **[DECIDIDO]** A nossa velocidade base passa de 220 para **200**. Aplicar junto com a fase.
-- **[PENDENTE]** Defesa, evasão e resistências.
+- **[DECIDIDO]** Todo atributo defensivo da base é **0**: defesa, evasão, resistências (físico, fogo, gelo, raio e caos), bloqueio e Escudo.
+- **[PENDENTE]** Blindado e Evasivo dão +100% sobre a base. Com base 0 não fazem nada: dar valor fixo, ou só sair em quem tem defesa ou evasão na ficha.
 - Para comparar, DPS no nível 1 com Ataque Duplo: espada do começo 7,5, mágica boa 13,6, rara perfeita 18,4.
