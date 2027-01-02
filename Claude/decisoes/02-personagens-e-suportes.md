@@ -72,7 +72,7 @@ Nomes **[DECIDIDO]** pelo Carlos: **Ataque Duplo**, **Ataque Elemental** e **Tir
   - Não usa o dano da arma. Dano de fogo por segundo no 1º estágio, do nível 1 ao 10: 1 / 1,4 / 1,9 / 2,6 / 3,5 / 4,7 / 6,3 / 8,5 / 11,5 / 15.
   - A cada 0,22 s no raio, mais um estágio, até 8; cada um soma 80% (no 8º, 6,6 vezes): 6,6 / 9,2 / 12,5 / 17,2 / 23,1 / 31,0 / 41,6 / 56,1 / 75,9 / 99,0. Velocidade de conjuração faz os estágios subirem mais rápido.
   - Saiu do raio, continua queimando por 1,5 s. No 8º estágio, o alvo fica com 25% a menos de resistência a fogo por 4 s.
-  - **[DECIDIDO]** Mana: **0,8 por segundo** (Carlos). **[TESTE]** igual em todos os níveis.
+  - **[DECIDIDO]** Mana: **0,8 por segundo** no nível 1 (Carlos), subindo até o 10. **[TESTE]** 0,8 / 1,6 / 3,2 / 4,5 nos níveis 1-2, 3-5, 6-8 e 9-10, na mesma proporção das do Combatente.
   - **[DECIDIDO]** **Não precisa ficar apertando:** um toque liga, outro desliga. Ligado, ela **anda com 100% da velocidade**. **[TESTE]** o raio mira sozinho no alvo, como as outras, e apaga se a Mana acabar.
 - **Righteous Fire, ficha montada pelo Claude a pedido do Carlos (tudo [TESTE], esperando ele ver):**
   - Magia, fogo, área, dano com o tempo. **Liga e desliga** com um toque; ligada, ela anda e usa as outras normalmente. Não gasta Mana: o preço é a Vida.
