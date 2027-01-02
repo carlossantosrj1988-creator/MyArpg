@@ -72,3 +72,22 @@
   - Resistência física: **+1 a cada 5 níveis** (20 no 100). Elementais (fogo, gelo, raio): **+1 a cada 10 níveis** (10 no 100). **[TESTE]** Caos fica em 0.
 - **[TESTE]** Evasivo só sai em monstro que tenha evasão na própria ficha, porque dobrar 0 não faz nada. Blindado funciona do nível 2 em diante.
 - **[DECIDIDO]** Teto de vida: **100.000**, de um chefe no fim do jogo. **[PENDENTE]** Com 15x o comum, o chefe de nível 100 teria 9.210: o chefe precisa de conta própria.
+
+### Fichas
+
+**Canibal armado** **[DECIDIDO]**: a base do comum sem mudar nada, só corre a 162. Ataque: paulada com a clava (ataque, corpo a corpo, físico). Sem habilidade, bem básico. Crítico pela lista universal por raridade. O jogo se move muito pela animação, então é ela que dá vida ao golpe.
+
+**Canibal com pedra** **[DECIDIDO]**:
+
+| | Nível 1 | Por nível |
+|---|---|---|
+| Vida | 15 | +30% |
+| Dano | 2 a 3 | +15% |
+| Ataques por segundo | 1,2 | fixo (mágico e raro ganham 50% e 100%) |
+| Andar / correr | 100 / 147 | |
+| Defesa | 0 | +0,2 |
+| Evasão | 0 | +0,5 |
+| Resistências | 0 | igual à base |
+
+- **[TESTE]** Ataque: joga a pedra de longe (ataque, projétil, físico). Como tem evasão, Evasivo serve nele.
+- **[PENDENTE]** Se ele mantém distância ou fica parado quando você chega perto.
