@@ -97,4 +97,5 @@
 ## Velocidade de projétil
 
 - **[DECIDIDO]** Todo projétil do jogo parte da **mesma velocidade**, nosso ou de monstro. O que muda é só a porcentagem (increased, less) de cada ataque.
+- **[DECIDIDO]** Se a habilidade ou o ataque muda essa velocidade, a mudança aparece na **descrição** dele (ex.: "20% less velocidade de projétil"). Sem nada escrito, é a base.
 - **[TESTE]** O número é 620 px/s (15,5 m por segundo), o do nosso tiro hoje. A pedra do canibal, com 20% less, fica em 496. A nossa magia hoje usa 460 e passa para a mesma base. Aplicar junto com a fase.
