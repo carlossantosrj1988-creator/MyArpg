@@ -17,6 +17,7 @@
 - **[DECIDIDO]** Defesa por Força: **+0,1 a cada 10 de FOR**, por causa da lógica da defesa. Já no jogo (antes era +0,2).
 - **[DECIDIDO]** Por nível: **+1 de Vida e +0,5 de Mana**. Já no jogo. No nível 100 são +99 e +49,5.
 - **[DECIDIDO]** Ao **subir de nível**, a Vida, a Mana e o Escudo de Vida (se tiver) enchem na hora (0.76).
+- **[DECIDIDO]** Poção (Vida e Mana) dura **10 segundos** (0.77; eram 3), para a dificuldade ficar mais gostosa e dar para jogar mais rápido. Continua 10% do máximo por segundo (+1 a cada 10 níveis), então uma poção enche a barra toda. Recarga de 20 s contada do uso: 10 s curando, 10 s esperando.
 
 **[DECIDIDO]** O **Power LV é baixo**. Os extremos são surreais, coisa de build lendária, e não a meta do fim do jogo. Cada ponto conta.
 
