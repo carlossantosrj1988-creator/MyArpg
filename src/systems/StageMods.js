@@ -53,7 +53,8 @@ export class StageMods {
   applyToMonster(type, modifiers = []) {
     const sheet = new PlayerStats();
     sheet.level = type.level ?? 1;
-    Object.assign(sheet.base, { defense: type.defense ?? 0, evasion: type.evasion ?? 0 });
+    const { defense = 0, evasion = 0, resistPhysical = 0, resistElemental = 0 } = type;
+    Object.assign(sheet.base, { defense, evasion, resistPhysical, resistFire: resistElemental, resistCold: resistElemental, resistLightning: resistElemental });
     sheet.setModifiers('monster', [...this.getMonsterModifiers(type.category), ...modifiers]);
     const { values } = sheet;
     const sum = (stat) => sheet.sum(stat);
@@ -67,7 +68,7 @@ export class StageMods {
       modifiers: type.modifiers + (type.rolled ? 0 : this.getExtraModifiers(type.category)),
       hit: { ...extras, physical: damage + (extras.physical ?? 0) },
       shield: (type.shield ?? 0) + Math.round(hp * sum('shieldFromLife') / 100),
-      speed: type.speed * more(speed), increasedAttackSpeed: (type.increasedAttackSpeed ?? 0) + speed,
+      speed: type.speed * more(speed), run: (type.run ?? type.speed) * more(speed), increasedAttackSpeed: (type.increasedAttackSpeed ?? 0) + speed,
       critical: {
         chance: (type.criticalChance ?? MONSTER_CRITICAL.chance[type.category]) * inc('criticalChance'),
         multiplier: MONSTER_CRITICAL.multiplier + sum('criticalBonus')
@@ -102,8 +103,9 @@ export class StageMods {
 // Um golpe de monstro: as partes por tipo de dano, já com o crítico
 export function rollMonsterHit(type, random = Math.random) {
   const critical = random() * 100 < (type.critical?.chance ?? 0);
-  const scale = critical ? type.critical.multiplier : 1;
-  const parts = Object.fromEntries(Object.entries(type.hit ?? { physical: type.damage }).map(([kind, amount]) => [kind, amount * scale]));
+  const [low, high] = type.spread ?? [1, 1]; // do menor ao maior golpe, sorteado como nas armas
+  const scale = (critical ? type.critical.multiplier : 1) * (low + (high - low) * random());
+  const parts = Object.fromEntries(Object.entries(type.hit ?? { physical: type.damage }).map(([kind, amount]) => [kind, type.spread ? Math.round(amount * scale) : amount * scale]));
   return { parts, critical, penetration: type.penetration ?? 0, from: type };
 }
 

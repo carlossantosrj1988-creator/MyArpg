@@ -3,7 +3,8 @@
 - **[DECIDIDO]** As fases são **homenagens** a jogos: pegam o clima e a ideia, sem copiar. Cada uma segue o conceito do seu plano.
 - **[DECIDIDO]** Os cenários, lugares, monstros e chefes antigos (Vale dos Túmulos, O Coveiro, etc.), que eram teste do Claude, saem. Os novos entram na imagem (tela inicial e escolha da fase) e dentro da fase.
 - **[DECIDIDO]** Com o primeiro monstro nasce a base de dados dos monstros: uma ficha por monstro, em % sobre a base comum.
-- **[PENDENTE]** A troca no jogo só acontece quando o Carlos mandar aplicar.
+- **[DECIDIDO]** Clima, neblina e mar são só do **cenário**: o jeito de animar do jogo não muda.
+- A fase 1 está no jogo desde a **0.67** (ver "No jogo").
 
 ## Fase 1
 
@@ -114,3 +115,13 @@
   5. Grito: chama **canibais mortos-vivos**.
 - **[DECIDIDO]** **Canibal morto-vivo**: a fase só tem canibais, então quem vem é a versão morta deles (nada de afogado). Tem a **metade de tudo** do canibal comum: vida 10, dano 1,5 a 2,5, 0,4 ataque por segundo, anda a 50 e corre a 81.
 - **[TESTE]** Sai da areia, 4 por grito, com o chefe em 2/3 e em 1/3 da vida. Não dá XP nem item, como todo revivido.
+
+## No jogo (0.67)
+
+- Mapa: `src/config/beach.js` (números), `src/systems/beachMap.js` (sorteio, sem desenho), `src/ui/BeachArt.js` (chão, mar, neblina, chuva), `src/systems/BeachStage.js` (portão e saída), `src/systems/walls.js` (o que é sólido).
+- Monstros: `src/config/enemies.js` (base, crescimento e fichas), `src/systems/MonsterShots.js` (pedra), `src/systems/BloatedBrain.js` e `GroundWaves.js` (chefe), números do chefe em `src/config/bosses.js`.
+- Folhas de animação: `src/config/monsterSkins.js` e `tools/monstros/` (modelos em 3D que viram imagem).
+- Os bandos nascem quando o personagem chega perto, e quem fica para trás dorme. Conferido com 109 no mapa e 6 bandos juntos.
+- Tudo **[TESTE]**, do Claude: nomes (Praia dos Náufragos, O Inchado) e textos da fase; visual dos três canibais, do morto-vivo e do chefe; dois armados para cada um de pedra; chefe anda a 100, onda a cada 7 s (1,5x o dano, aviso de 0,9 s), investida a cada 9 s; a tora empurra; primeiros três lugares com um bando só de 5 ou 6; multiplicador de drop 10 na fase; quantos mágicos e raros acima do nível 6.
+- As outras fases ainda não existem. Pelo botão TESTE, todas abrem a praia no nível delas.
+- Medido com um robô parado trocando golpe no nível 1, sem poção: uns 20 canibais por minuto com a espada do começo (o mapa inteiro levaria uns 15 minutos) e morte a cada 8 s mais ou menos. **[PENDENTE]** O Carlos sente e ajusta.

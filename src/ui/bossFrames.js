@@ -21,23 +21,6 @@ function flames(pen, { x, y, w }, t, p, colors, tall) {
 }
 
 const FRAMES = {
-  // O Coveiro: fogo-fátuo na borda e duas lanternas penduradas
-  lantern(pen, box, t, p) {
-    outline(pen, box, p, ['#9fe0c8', '#1f4440']);
-    flames(pen, box, t, p, ['#e0ffe8', '#7dffc8', '#2f8a72'], 6);
-    const drop = Math.max(0, Math.min(1, (p - 0.6) / 0.4));
-    if (!drop) return;
-    for (const side of [0, 1]) {
-      const swing = Math.round(Math.sin(t * 2.2 + side * 2) * 1.6);
-      const x = (side ? box.x + box.w - 5 : box.x) + swing;
-      const y = box.y + box.h + 3 + Math.round((drop - 1) * 4);
-      pen.rect(x + 2 - swing, y, 1, 3, '#64807c');
-      pen.rect(x - 1, y + 3, 7, 1, '#9fe0c8');
-      pen.rect(x, y + 4, 5, 6, Math.sin(t * 9 + side) > -0.6 ? '#7dffc8' : '#4fc79a');
-      pen.rect(x + 1, y + 5, 2, 3, '#f0fff4');
-      pen.rect(x - 1, y + 10, 7, 1, '#9fe0c8');
-    }
-  },
   // Senhor do Ocaso: labaredas, chifres nas pontas e brasas subindo
   flame(pen, box, t, p) {
     outline(pen, box, p, ['#ffd98a', '#7a2a1c']);
@@ -51,6 +34,22 @@ const FRAMES = {
     for (let i = 0; i < grow; i++) {
       pen.rect(box.x - 4 - Math.sqrt(i) * 2, box.y + box.h - 1 - i * 2, 3, 2, i > 6 ? '#fff2b0' : '#c8863c');
       pen.rect(box.x + box.w + 1 + Math.sqrt(i) * 2, box.y + box.h - 1 - i * 2, 3, 2, i > 6 ? '#fff2b0' : '#c8863c');
+    }
+  },
+  // O Inchado: corda molhada, a maré subindo e descendo na borda, e gotas caindo
+  tide(pen, box, t, p) {
+    outline(pen, box, p, ['#b89c68', '#4a3c28']);
+    const reach = box.w / 2 * p;
+    for (let i = 0; i < box.w; i += 2) {
+      if (Math.abs(i - box.w / 2) > reach) continue;
+      const tall = Math.round(2.5 + Math.sin(i * 0.16 + t * 2.2) * 1.6 + Math.sin(i * 0.37 - t * 3.1));
+      for (let k = 0; k < tall; k++) pen.rect(box.x + i, box.y - 4 - k, 2, 1, k === tall - 1 ? '#e6f4f0' : '#5f9a9a');
+      if (i % 8 === 0) pen.rect(box.x + i, box.y + box.h + 1, 3, 1, '#e0c890');
+    }
+    for (let i = 0; i < 6; i++) {
+      const fall = (t * 0.8 + noise(i + 2)) % 1;
+      const x = noise(i + 11) * box.w;
+      if (Math.abs(x - box.w / 2) < reach) pen.rect(box.x + x, box.y + box.h + 3 + fall * 10, 1, 2, '#9fd0c8');
     }
   },
   // Para quem ainda não tem a sua: metal simples com um brilho que passa

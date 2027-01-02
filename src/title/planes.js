@@ -90,75 +90,73 @@ function castle() {
   };
 }
 
-function cemetery() {
-  const random = seeded(77);
+// A praia da primeira fase: tempo ruim, neblina, um casco encalhado e os canibais em volta do fogo
+function beach() {
+  const random = seeded(31);
   const { scene, camera, sway } = stage({
-    sky: 0x1b3d3b, fog: [0x2f6258, 9, 30], sun: [0xe4ffe8, 2.7], sunFrom: [6, 7, 7], ambient: [0x7ac0ac, 0x12282a, 1.5], position: [0, 3.7, 11.5], target: [0, 2.5, 0]
+    sky: 0x6e7c84, fog: [0x8a979c, 9, 34], sun: [0xe8eef0, 1.7], sunFrom: [-5, 9, 4], ambient: [0xb4c0c8, 0x4a463e, 1.5], position: [0, 3.1, 11.5], target: [0, 2.3, 0]
   });
-  put(scene, ball(3.6, 2), glow(0xe4f7cf), 3.6, 9.4, -26);
-  put(scene, box(80, 1, 80), 0x2c5548, 0, -0.5, 0);
-  const stone = [0xa8c4b8, 0x86a49c, 0xbcd4c4];
-  const grave = (x, z, size) => {
-    const group = new T.Group();
-    const color = stone[Math.floor(random() * 3)];
-    if (random() < 0.3) {
-      put(group, box(0.24, 1.7, 0.2), color, 0, 0.8, 0);
-      put(group, box(0.95, 0.24, 0.2), color, 0, 1.15, 0);
-    } else {
-      put(group, box(0.9, 1, 0.25), color, 0, 0.5, 0);
-      put(group, tube(0.45, 0.45, 0.25, 12), color, 0, 1, 0, Math.PI / 2);
-      put(group, box(0.5, 0.08, 0.05), 0x3a5450, 0, 0.85, 0.14);
-      put(group, box(0.36, 0.08, 0.05), 0x3a5450, 0, 0.65, 0.14);
-    }
-    put(group, box(1, 0.16, 1.5), 0x33291f, 0, 0.04, 0.95);
-    group.position.set(x, 0, z);
-    group.rotation.set((random() - 0.5) * 0.16, (random() - 0.5) * 0.5, (random() - 0.5) * 0.3);
-    group.scale.setScalar(size);
-    scene.add(group);
-  };
-  // Eterno: as fileiras somem na névoa
-  for (let row = 0; row < 8; row++) for (let i = -4; i <= 4; i++) if (random() < 0.86) grave(i * 2.3 + (row % 2) * 1.1 + (random() - 0.5) * 0.4, 2.4 - row * 3.2, 0.9 + random() * 0.4);
-  const branch = (parent, length, width, depth) => {
-    put(parent, tube(width * 0.65, width, length, 5), 0x10201f, 0, length / 2, 0);
-    if (!depth) return;
-    for (let i = 0; i < 2 + (random() < 0.4); i++) {
-      const next = new T.Group();
-      next.position.y = length * (0.65 + random() * 0.33);
-      next.rotation.set((random() - 0.5) * 1.3, random() * 6, 0.5 + random() * 0.5);
-      parent.add(next);
-      branch(next, length * 0.68, width * 0.62, depth - 1);
-    }
-  };
-  const tree = new T.Group();
-  tree.position.set(-3.1, 0, 0.6);
-  branch(tree, 2.7, 0.3, 4);
-  scene.add(tree);
-  const mist = Array.from({ length: 5 }, (_, i) => put(scene, new T.PlaneGeometry(13, 0.9), glow(0x9fd8c4, 0.2), 0, 0.4 + (i % 2) * 0.35, 5 - i * 2.4));
-  const crow = new T.Group();
-  // Corvo: peito erguido, cauda caída e bico comprido e escuro
-  put(crow, ball(0.2, 1), 0x0a1214, 0, 0.3, 0, 0, 0, 0.75).scale.set(1.45, 0.85, 0.8);
-  put(crow, box(0.42, 0.06, 0.16), 0x0a1214, -0.32, 0.06, 0, 0, 0, 0.8);
-  for (const z of [-0.07, 0.07]) put(crow, box(0.04, 0.2, 0.04), 0x0a1214, 0.04, 0.05, z);
-  const head = put(crow, ball(0.135, 1), 0x0a1214, 0.2, 0.62, 0);
-  put(head, cone(0.06, 0.3, 4), 0x0a1214, 0.22, -0.02, 0, 0, 0, -Math.PI / 2 - 0.12);
-  put(head, box(0.05, 0.05, 0.05), glow(0xd8fff0), 0.07, 0.04, 0.11);
-  grave(1.5, 5.2, 1.15);
-  crow.position.set(1.5, 1.62, 5.2);
-  scene.add(crow);
-  const ghost = new T.Group();
-  // Vulto alto, de capuz e sem rosto
-  put(ghost, cone(0.5, 2.3, 7), glow(0x9fe0c8), 0, 1, 0);
-  put(ghost, ball(0.27, 1), glow(0xa8c4b4), 0, 1.95, 0).scale.y = 1.3;
-  put(ghost, ball(0.17, 1), glow(0x10201f), 0, 1.9, 0.16).scale.y = 1.4;
-  scene.add(ghost);
+  put(scene, box(90, 1, 60), 0x8f8870, 0, -0.5, -8);
+  for (let i = 0; i < 26; i++) put(scene, box(1.2 + random() * 2.6, 0.04, 0.5 + random()), random() < 0.5 ? 0x77715e : 0xa39a7e, (random() - 0.5) * 20 - 2, 0.02, 7 - random() * 16, 0, random() * 0.6);
+  // O mar entra pela direita
+  const shore = (z) => 1.72 + (z + 6.93) * 0.141;
+  const sea = put(scene, new T.BoxGeometry(44, 0.3, 46, 22, 1, 22), 0x3a525d, 23.5, 0, -10, 0, 0.14);
+  const rest = sea.geometry.attributes.position.array.slice();
+  const foam = Array.from({ length: 22 }, (_, i) => put(scene, box(0.9, 0.12, 1.25), glow(0xd6dedd), 0, 0.16, 8 - i * 1.15, 0, 0.14));
+  // Casco
+  const ship = new T.Group(); ship.position.set(4.3, 0.1, -3.4); ship.rotation.set(0.05, -0.5, -0.16); scene.add(ship);
+  for (let i = 0; i < 9; i++) { const k = 1 - (Math.abs(i - 3.4) / 5.6) ** 2; for (const side of [-1, 1]) put(ship, box(0.2, 3.6 * k + 0.6, 0.2), 0x5a4a3a, -3.6 + i * 0.95, 1.5 * k, side * 1.35 * k, side * 0.34); }
+  for (let row = 0; row < 5; row++) { const long = [7.6, 6.2, 5.2, 3.6, 2.2][row]; put(ship, box(long, 0.46, 0.14), row % 2 ? 0x46392c : 0x64523f, -3.9 + long / 2, 0.4 + row * 0.5, 1.02 + row * 0.17, -0.3); }
+  put(ship, box(9, 0.36, 0.4), 0x46392c, 0.1, 0, 0); put(ship, tube(0.16, 0.24, 6.4, 6), 0x46392c, -0.6, 3.4, 0, 0.1, 0, 0.3);
+  const sail = put(ship, new T.PlaneGeometry(2.4, 2.1, 5, 4), new T.MeshLambertMaterial({ color: 0xa8a490, side: T.DoubleSide, flatShading: true }), -1.9, 4.5, 0.1, 0, 0.2, 0.3);
+  const cloth = sail.geometry.attributes.position.array.slice();
+  // Acampamento
+  for (const [x, z, size] of [[-6.2, -3.6, 1.15], [-3.4, -6.4, 1], [-8.4, -7.4, 1.2]]) {
+    put(scene, cone(1.7 * size, 3 * size, 7), 0x7a6248, x, 1.5 * size, z);
+    put(scene, cone(0.6 * size, 1.7 * size, 3), glow(0x15131a), x + 0.2, 0.75 * size, z + 1.15 * size, -0.3, Math.PI / 3);
+    for (let i = 0; i < 3; i++) put(scene, tube(0.05, 0.05, 1.2, 4), 0x46392c, x + (i - 1) * 0.12, 3.2 * size, z, (i - 1) * 0.3, 0, (i - 1) * 0.3);
+  }
+  // Caveira na estaca, de perto
+  const pole = new T.Group(); pole.position.set(-4.3, 0, 4.6); pole.rotation.z = 0.06; scene.add(pole);
+  put(pole, tube(0.09, 0.13, 3, 6), 0x46392c, 0, 1.5, 0); put(pole, box(1.5, 0.1, 0.1), 0x46392c, 0, 2.2, 0, 0, 0, 0.1);
+  const skull = put(pole, box(0.62, 0.56, 0.56), 0xd8d0b4, 0, 3.05, 0); put(skull, box(0.42, 0.2, 0.36), 0xcfc6a8, 0, -0.34, 0.08);
+  for (const side of [-1, 1]) { put(skull, box(0.16, 0.16, 0.04), glow(0x15131a), side * 0.15, 0.02, 0.29); put(skull, cone(0.09, 0.7, 5), 0xcfc6a8, side * 0.42, 0.34, 0, 0, 0, side * -0.7); }
+  const rags = [-1, 1].map((side) => put(pole, box(0.14, 0.9, 0.05), 0x8a2f2a, side * 0.66, 1.75, 0.06));
+  // Os canibais em volta do fogo: só os olhos brilham
+  const folk = [[-2.6, -0.6, 0.5], [-0.3, -1.4, -0.5], [-1.9, -2.9, 0.1]].map(([x, z, turn], i) => {
+    const one = new T.Group(); one.position.set(x, 0, z); one.rotation.y = turn; scene.add(one);
+    const skin = [0x8f8c7c, 0x857c6c, 0x9a9686][i];
+    for (const side of [-1, 1]) put(one, box(0.26, 0.85, 0.28), 0x6a6658, side * 0.2, 0.42, 0);
+    put(one, box(0.72, 0.3, 0.42), [0x6a5138, 0x7a2c28, 0x3f5a50][i], 0, 0.92, 0); put(one, box(0.8, 0.72, 0.42), skin, 0, 1.38, 0);
+    const head = put(one, box(0.44, 0.44, 0.44), skin, 0, 1.98, 0.04); put(head, box(0.5, 0.2, 0.5), [0xd8d0b4, 0xa8481e, 0x4a6a48][i], 0, 0.27, 0);
+    for (const side of [-1, 1]) put(head, box(0.1, 0.08, 0.03), glow(0xffd84a), side * 0.12, 0.02, 0.23);
+    const arm = new T.Group(); arm.position.set(-0.52, 1.62, 0); one.add(arm);
+    put(arm, box(0.2, 0.75, 0.22), skin, 0, -0.34, 0); put(arm, tube(0.16, 0.06, 1.3, 6), 0x6a4a30, 0, -0.8, 0.5, 1.9);
+    put(one, box(0.2, 0.75, 0.22), skin, 0.52, 1.28, 0);
+    return { one, head, arm };
+  });
+  for (let i = 0; i < 7; i++) put(scene, ball(0.24, 0), 0x6e7270, -1.5 + Math.cos(i * 0.9) * 0.7, 0.1, 0.5 + Math.sin(i * 0.9) * 0.6);
+  const flames = Array.from({ length: 6 }, (_, i) => put(scene, box(0.26, 0.26, 0.26), glow([0xfff0b0, 0xffc62a, 0xff7a2c][i % 3]), -1.5, 0.4, 0.5));
+  const lamp = new T.PointLight(0xff8a3c, 16, 9, 1.3); lamp.position.set(-1.5, 1.2, 1); scene.add(lamp);
+  const mist = Array.from({ length: 7 }, (_, i) => put(scene, new T.PlaneGeometry(15, 1.5), glow(0xb8c4c8, 0.24), 0, 0.7 + (i % 3) * 0.7, 6 - i * 2.3));
+  const rain = Array.from({ length: 34 }, () => [put(scene, box(0.03, 0.5, 0.03), glow(0xc8d8de, 0.5), 0, 0, 0, 0, 0, -0.14), random() * 18 - 9, random() * 9, random() * 9 - 1]);
   return {
-    scene, camera, palette: [0x07100f, 0x10201f, 0x16302f, 0x1f4440, 0x2f5e54, 0x33291f, 0x4a7a6c, 0x64807c, 0x7f9a94, 0xa8c4b4, 0x9fe0c8, 0xd8fff0, 0xe4f7cf, 0xe0a030],
+    scene, camera, palette: [0x15131a, 0x26303a, 0x34454f, 0x4a5f66, 0x6c8186, 0x8fa0a4, 0xb4c0c2, 0xd6dedd, 0x35312b, 0x4f463a, 0x6a5a46, 0x857b64, 0xa39a7e, 0xbcb294, 0xd8d0b4, 0x8a2f2a, 0xff7a2c, 0xffc62a, 0xfff0b0, 0x4a6a48],
     update(t) {
-      sway(t, 0.7);
-      mist.forEach((layer, i) => { layer.position.x = Math.sin(t * (0.12 + i * 0.03) + i * 2) * 4; });
-      head.rotation.y = Math.floor(t * 0.8) % 3 - 1;
-      crow.position.y = 1.62 + Math.max(0, Math.sin(t * 2.1)) * (Math.floor(t / 3) % 3 === 0 ? 0.25 : 0);
-      ghost.position.set(-0.3 + Math.sin(t * 0.4) * 2.4, 0.5 + Math.sin(t * 1.7) * 0.25, -5);
+      sway(t, 0.6);
+      const waves = sea.geometry.attributes.position;
+      for (let i = 0; i < waves.count; i++) if (rest[i * 3 + 1] > 0) waves.setY(i, 0.15 + Math.sin(rest[i * 3] * 0.9 + t * 1.3) * 0.12 + Math.sin(rest[i * 3 + 2] * 0.7 - t) * 0.1);
+      waves.needsUpdate = true; sea.geometry.computeVertexNormals();
+      foam.forEach((piece, i) => { piece.position.x = shore(piece.position.z) - 0.1 + Math.sin(t * 0.9 + i * 0.5) * 0.45; piece.scale.x = 0.7 + Math.sin(t * 1.4 + i) * 0.3; });
+      const wind = sail.geometry.attributes.position;
+      for (let i = 0; i < wind.count; i++) wind.setZ(i, Math.sin(t * 4 + cloth[i * 3] * 2 + cloth[i * 3 + 1]) * 0.2 * (1.1 - cloth[i * 3 + 1]));
+      wind.needsUpdate = true; sail.geometry.computeVertexNormals();
+      rags.forEach((rag, i) => { rag.rotation.z = Math.sin(t * 3 + i) * 0.25 - 0.2; });
+      folk.forEach(({ one, head, arm }, i) => { one.position.y = Math.abs(Math.sin(t * 1.6 + i)) * 0.05; head.rotation.y = Math.sin(t * 0.6 + i * 2) * 0.5; arm.rotation.x = Math.max(0, Math.sin(t * 1.1 + i * 1.7)) ** 6 * -2.2; });
+      flames.forEach((flame, i) => { const life = (t * 1.3 + i / 6) % 1; flame.position.set(-1.5 + Math.sin(i * 2.3 + t * 4) * 0.25 * (1 - life), 0.25 + life * 1.3, 0.5); flame.scale.setScalar(1.3 - life); });
+      lamp.intensity = 16 + Math.sin(t * 11) * 3;
+      mist.forEach((layer, i) => { layer.position.x = ((t * (0.35 + i % 3 * 0.16) + i * 4.1) % 20) - 10; });
+      rain.forEach(([drop, x, y, z]) => drop.position.set(x + ((t * 2) % 1) * 0.3, 8 - ((y + t * 11) % 9), z));
     }
   };
 }
@@ -555,7 +553,7 @@ function wanderer() {
   };
 }
 
-const PLANES = [castle, cemetery, space, crimeCity, cheeseVillage, neonCity];
+const PLANES = [castle, beach, space, crimeCity, cheeseVillage, neonCity];
 
 // Frente de batalha: uma Primeira Guerra que aconteceu na Idade Média. Trincheira, arame farpado e canhão, com espada, catapulta e castelo.
 function warfront() {
@@ -961,125 +959,10 @@ export function buildTraining(three, wide) {
   };
 }
 
-// Mata queimada: troncos secos, brasa no chão e fumaça baixa
-function burntForest() {
-  const random = seeded(311);
-  const { scene, camera, sway } = stage({
-    sky: 0x3a1c22, fog: [0x5a2a26, 8, 32], sun: [0xffa060, 1.9], sunFrom: [4, 3, -6], ambient: [0xc88a78, 0x2a1018, 1.5], position: [0, 2.6, 12], target: [0, 3.6, 0]
-  });
-  put(scene, ball(3, 2), glow(0xc8483a), -4.5, 6.4, -27);
-  put(scene, box(80, 1, 70), 0x33222a, 0, -0.5, 0);
-  const tree = (x, z, tall) => {
-    const group = new T.Group();
-    put(group, tube(0.12, 0.42, tall, 6), 0x2a1a22, 0, tall / 2, 0, 0, 0, (random() - 0.5) * 0.12);
-    for (let i = 0; i < 5; i++) {
-      const long = 0.9 + random() * 1.5;
-      const branch = new T.Group();
-      branch.position.set(0, tall * (0.45 + i * 0.11), 0);
-      branch.rotation.set(0, random() * 6, 0.7 + random() * 0.6);
-      put(branch, tube(0.03, 0.1, long, 4), 0x2a1a22, 0, long / 2, 0);
-      put(branch, tube(0.02, 0.05, long * 0.5, 4), 0x2a1a22, 0.15, long * 0.8, 0, 0, 0, -0.8);
-      group.add(branch);
-    }
-    if (random() < 0.5) put(group, box(0.14, 0.7, 0.1), glow(0xff7a2c), 0.05, 0.7, 0.4);
-    group.position.set(x, 0, z);
-    scene.add(group);
-  };
-  for (const [x, z, tall] of [[-6.2, 3, 9], [6.6, 2.4, 10], [-3.4, -2, 8], [3.6, -3, 9], [-8, -5, 10], [8.4, -6, 11], [-1.4, -8, 9], [1.8, -11, 10], [-5.4, -12, 11], [5.8, -13, 10], [-11, -10, 12], [11.6, -12, 12], [-0.4, -17, 11]]) tree(x, z, tall);
-  put(scene, tube(0.45, 0.55, 5, 7), 0x3a2630, 2.6, 0.45, 4.2, 0, 0.5, Math.PI / 2);
-  for (let i = 0; i < 46; i++) put(scene, box(0.15 + random() * 0.5, 0.05, 0.1 + random() * 0.3), glow([0xff7a2c, 0xc8483a, 0xffc060][Math.floor(random() * 3)]), (random() - 0.5) * 22, 0.03, 8 - random() * 20, 0, random() * 3);
-  const ash = Array.from({ length: 34 }, () => [put(scene, box(0.07, 0.07, 0.07), glow(random() < 0.4 ? 0xffc060 : 0xa8787a)), random() * 16 - 8, random() * 9, random() * 12 - 5]);
-  // Olhos no escuro, que somem quando a gente repara
-  const eyes = [[-2.2, 1, -5.5], [4.9, 1.2, -6.5], [0.7, 0.8, -9]].map(([x, y, z]) => {
-    const pair = new T.Group();
-    for (const side of [-0.16, 0.16]) put(pair, box(0.13, 0.1, 0.05), glow(0xffe09a), side, 0, 0);
-    pair.position.set(x, y, z);
-    scene.add(pair);
-    return pair;
-  });
-  return {
-    scene, camera, palette: [0x140a12, 0x2a1a22, 0x3a1c22, 0x4a2a30, 0x5a2a26, 0x7a3a30, 0x9a4a38, 0xc8483a, 0xff7a2c, 0xffc060, 0xffe09a, 0x6a4a50, 0xa8787a],
-    update(t) {
-      sway(t);
-      ash.forEach(([flake, x, y, z], i) => flake.position.set(x + Math.sin(t * 0.8 + i) * 0.7, (y + t * (0.4 + i % 4 * 0.15)) % 9, z));
-      eyes.forEach((pair, i) => { pair.visible = Math.sin(t * 0.9 + i * 2.1) > 0.1 && Math.sin(t * 7 + i * 5) > -0.92; });
-    }
-  };
-}
-
-// A cripta e o Coveiro: primeiro chefe, visto de baixo
-function crypt() {
-  const random = seeded(58);
-  const { scene, camera, sway } = stage({
-    sky: 0x0a1214, fog: [0x14282a, 10, 30], sun: [0xb8f0d8, 1.5], sunFrom: [-4, 8, 6], ambient: [0x6a9a94, 0x141c20, 1.25], position: [0, 1.7, 11.5], target: [0, 3.5, 0]
-  });
-  put(scene, box(40, 1, 50), 0x2c3c3c, 0, -0.5, -8);
-  put(scene, box(40, 16, 1), 0x24383a, 0, 7, -10);
-  for (const side of [-1, 1]) for (let i = 0; i < 4; i++) {
-    put(scene, tube(0.6, 0.75, 9, 7), 0x4a6464, side * (4.9 + i * 0.35), 4.5, 3 - i * 3.6);
-    put(scene, box(1.9, 0.5, 1.9), 0x5c7a78, side * (4.9 + i * 0.35), 0.25, 3 - i * 3.6);
-    put(scene, box(0.16, 0.5, 0.16), glow(0xe8dcb0), side * (3.6 + i * 0.3), 0.3, 2 - i * 3.6);
-  }
-  for (let i = 0; i < 24; i++) put(scene, box(0.6 + random(), 0.06, 0.5 + random() * 0.7), random() < 0.5 ? 0x3a4e4e : 0x202e30, (random() - 0.5) * 11, 0.02, 6 - random() * 13, 0, random() * 3);
-  // A cova a mais
-  put(scene, box(1.5, 0.04, 2.7), glow(0x050a0c), -1.1, 0.05, 4.6, 0, 0.12);
-  for (const x of [-2.3, 0.1]) put(scene, ball(0.55, 0), 0x3c3428, x, 0, 4.6).scale.set(0.8, 0.6, 2.6);
-  const boss = new T.Group();
-  const robe = put(boss, cone(1.75, 4.6, 8), 0x2e3438, 0, 2.3, 0);
-  put(boss, tube(0.9, 1.25, 1.5, 8), 0x3a4248, 0, 3.9, 0);
-  const head = new T.Group();
-  head.position.set(0, 4.85, 0.35);
-  put(head, ball(0.72, 1), 0x3a4248, 0, 0.1, -0.15);
-  put(head, ball(0.52, 1), glow(0x05080a), 0, 0, 0.22);
-  for (const x of [-0.19, 0.19]) put(head, box(0.13, 0.13, 0.06), glow(0x7dffc8), x, 0.05, 0.74);
-  put(head, tube(0.2, 1.25, 0.16, 9), 0x22282c, 0, 0.5, -0.1);
-  put(head, tube(0.5, 0.62, 0.8, 8), 0x22282c, 0, 0.9, -0.1);
-  boss.add(head);
-  const right = new T.Group();
-  right.position.set(1.15, 4.2, 0.2);
-  put(right, box(0.42, 2.1, 0.42), 0x343c42, 0.35, -0.9, 0.2, -0.2, 0, 0.3);
-  put(right, box(0.36, 0.36, 0.36), 0xc8c0a0, 0.68, -1.95, 0.45);
-  put(right, tube(0.08, 0.08, 5.6, 5), 0x7a5a3a, 0.75, -1.4, 0.6);
-  put(right, box(0.95, 1.2, 0.12), 0xa8b8b8, 0.75, 1.75, 0.6);
-  boss.add(right);
-  const left = new T.Group();
-  left.position.set(-1.15, 4.2, 0.2);
-  put(left, box(0.42, 1.9, 0.42), 0x343c42, -0.4, -0.75, 0.4, -0.5, 0, -0.35);
-  put(left, box(0.36, 0.36, 0.36), 0xc8c0a0, -0.72, -1.6, 0.85);
-  const lantern = new T.Group();
-  lantern.position.set(-0.72, -1.75, 0.95);
-  put(lantern, box(0.05, 0.5, 0.05), 0x5c7a78, 0, -0.2, 0);
-  put(lantern, box(0.55, 0.65, 0.55), glow(0x7dffc8), 0, -0.75, 0);
-  for (const y of [-0.4, -1.1]) put(lantern, box(0.7, 0.1, 0.7), 0x22282c, 0, y, 0);
-  left.add(lantern);
-  boss.add(left);
-  boss.position.set(0.3, 0, -1.4);
-  scene.add(boss);
-  const lamp = new T.PointLight(0x7dffc8, 26, 16, 1.2);
-  scene.add(lamp);
-  const fog = Array.from({ length: 9 }, (_, i) => put(scene, box(3.4, 0.28, 0.6), glow(0x5c8a84, 0.3), 0, 0.25, 5 - i * 1.4));
-  return {
-    scene, camera, palette: [0x050a0c, 0x0a1214, 0x14282a, 0x22282c, 0x24383a, 0x343c42, 0x3a4e4e, 0x4a6464, 0x6a8a86, 0xa8c4b8, 0x7dffc8, 0xe0ffe8, 0xc8c0a0, 0x7a5a3a, 0x3c3428, 0xe8dcb0],
-    update(t) {
-      sway(t, 0.35);
-      const breath = Math.sin(t * 1.3);
-      robe.scale.set(1 + breath * 0.02, 1, 1 + breath * 0.03);
-      head.position.y = 4.85 + breath * 0.06;
-      head.rotation.set(0.12, Math.sin(t * 0.4) * 0.35, Math.sin(t * 0.27) * 0.08);
-      right.rotation.x = breath * 0.03;
-      left.rotation.x = breath * 0.04 - 0.05;
-      lantern.rotation.z = Math.sin(t * 1.7) * 0.2;
-      lamp.position.set(-2 + Math.sin(t * 1.7) * 0.2, 2, 1.2);
-      lamp.intensity = 26 + Math.sin(t * 9) * 2;
-      fog.forEach((piece, i) => { piece.position.x = ((t * (0.3 + i % 3 * 0.12) + i * 2.7) % 15) - 7.5; });
-    }
-  };
-}
-
 // Imagens da escolha de fase, na ordem de STAGE_VIEWS em src/config/stages.js
 export function buildStages(three) {
   T = three;
-  return [cemetery(), castle(), burntForest(), cheeseVillage(), crypt()];
+  return [beach(), cheeseVillage()];
 }
 
 export function buildHero(three) {

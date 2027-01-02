@@ -10,7 +10,7 @@ function setup(option, walls = []) {
   };
   const log = [];
   const mobility = new MobilitySystem(player, {
-    wallBounds: () => walls, protect: (ms) => log.push(['protect', ms]), onEffect: (type) => log.push([type])
+    isSolid: (x, y, r) => walls.some((b) => x > b.left - r && x < b.right + r && y > b.top - r && y < b.bottom + r), protect: (ms) => log.push(['protect', ms]), onEffect: (type) => log.push([type])
   });
   if (option) assert.equal(mobility.choose(option), true);
   return { player, mobility, log };

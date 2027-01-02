@@ -1,5 +1,9 @@
 import { getPlace } from '../config/stages.js';
-import { MAP } from '../config/constants.js';
+import { BEACH_PROPS, MONSTER_SKINS, getSkinFile } from '../config/monsterSkins.js';
+import { isSolid, keepInside } from '../systems/walls.js';
+import { generateBeach } from '../systems/beachMap.js';
+import { BeachStage } from '../systems/BeachStage.js';
+import { PLAYER } from '../config/constants.js';
 import { Player } from '../entities/Player.js';
 import { createMap } from '../systems/MapSystem.js';
 import { setupCamera } from '../systems/CameraSystem.js';
@@ -42,30 +46,26 @@ import { DeathScreen } from '../title/DeathScreen.js';
 import { showExperienceGain, showLevelUp } from '../ui/ExperienceEffects.js';
 
 const AUTOSAVE = 5000;
-const DIRECTIONS = ['e', 'se', 's', 'sw', 'w', 'nw', 'n', 'ne'];
 
 export class GameScene extends Phaser.Scene {
   constructor() { super('Game'); }
 
   preload() {
-    this.load.image('ashen-brute', 'public/assets/monsters/ashen_brute/ashen_brute_idle_preview.png');
-    for (const state of ['walk', 'attack']) {
-      for (const direction of DIRECTIONS) {
-        this.load.spritesheet(
-          `ashen-brute-${state}-${direction}`,
-          `public/assets/monsters/ashen_brute/${state}-${direction}.png`,
-          { frameWidth: 192, frameHeight: 256 }
-        );
-      }
-    }
+    this.load.spritesheet('beach-props', getSkinFile('props'), { frameWidth: BEACH_PROPS.cell, frameHeight: BEACH_PROPS.cell });
+    for (const [skin, { cell }] of Object.entries(MONSTER_SKINS)) this.load.spritesheet(skin, getSkinFile(skin), { frameWidth: cell, frameHeight: cell });
   }
 
   create() {
-    const walls = createMap(this);
-    this.player = new Player(this, MAP.width / 2, MAP.height / 2);
+    // Toda fase usa a praia, até as outras existirem. Sem fase escolhida, é a arena vazia dos testes
+    const stage = this.registry.get('stage');
+    this.stageMap = stage ? generateBeach({ level: stage.level, seed: stage.seed }) : null;
+    this.beach = null;
+    const walls = createMap(this, this.stageMap);
+    const start = this.stageMap?.start ?? { x: 1200, y: 1200 };
+    this.player = new Player(this, start.x, start.y);
     this.mobilityEffects = new MobilityEffects(this, this.player);
     this.mobility = new MobilitySystem(this.player, {
-      wallBounds: () => walls.getChildren().map((wall) => wall.getBounds()),
+      isSolid: (x, y, r) => isSolid(walls, x, y, r),
       protect: (ms) => this.playerLife.protect(ms),
       onEffect: (type, data) => this.mobilityEffects.show(type, data)
     });
@@ -93,7 +93,7 @@ export class GameScene extends Phaser.Scene {
     this.fighter = null;
     this.walls = walls;
     this.dropGenerator = new DropGenerator(this);
-    this.dropMultiplier = 50; // teste: na regra real o comum quase não solta
+    this.dropMultiplier = stage ? 10 : 50; // teste: na regra real o comum quase não solta
     this.ground = new GroundItemSystem(this, this.player, walls, (drop) => this.collect(drop));
     this.save = this.registry.get('save');
     this.slot = this.save?.slots[this.registry.get('slot')] ?? null;
@@ -108,17 +108,16 @@ export class GameScene extends Phaser.Scene {
     this.inputSystem = new InputSystem(this);
 
     this.characterAnimations = new CharacterAnimationSystem(this);
-    this.characterAnimations.registerDirectional('ashen-brute', ['walk', 'attack'], 8, { walk: 12, attack: 8 });
+    this.characterAnimations.registerSkins();
     this.enemyMovement = new EnemyMovementSystem(walls);
     this.enemySystem = new EnemySystem(
       this, this.player, walls, this.characterAnimations, this.enemyMovement,
       (enemy) => this.onEnemyKilled(enemy)
     );
     this.monsterMods = this.enemySystem.monsterMods = new MonsterModSystem(this);
-    // As fases ainda usam todas a arena; o que muda é o nível dos monstros
-    const stage = this.registry.get('stage');
     if (stage) {
-      this.enemySystem.setStage(stage.level, this.stageMods);
+      this.enemySystem.setStage(stage.level, this.stageMods, this.stageMap);
+      this.beach = new BeachStage(this, this.stageMap, () => this.backToCamp());
       this.save?.update(this.registry.get('slot'), { place: getPlace(stage.phase, stage.hard).name });
     }
 
@@ -206,9 +205,11 @@ export class GameScene extends Phaser.Scene {
     this.mobility.update(delta);
     const direction = this.inputSystem.getDirection();
     this.mobility.move(direction);
+    keepInside(this.walls, this.player, PLAYER.radius);
     this.attacks.moving = !this.mobility.isCasting && (this.mobility.isRolling || Math.hypot(direction.x, direction.y) > 0);
     this.enemySystem.update(delta);
     this.monsterMods.update(delta);
+    this.beach?.update(delta);
     this.playerLife.update(delta);
     if (this.playerLife.health.isDead) return;
     this.debuffs.update(delta);
@@ -236,6 +237,7 @@ export class GameScene extends Phaser.Scene {
     }));
     if (this.slot) this.slot.kills++;
     this.gainExperience(enemy);
+    if (type.boss?.main && !this.enemySystem.group.getChildren().some((other) => other.type.boss?.main)) this.beach?.win();
   }
 
   // Equipamento vai para a mochila; pedra, para as 20 do personagem; moeda e suporte, para a bolsa
@@ -298,7 +300,7 @@ export class GameScene extends Phaser.Scene {
     if (!wanted && here) { this.fighter.remove(); this.fighter = null; }
   }
 
-  // Enquanto a fase não tem fim, dá para sair quando quiser (teste)
+  // O fim da fase, ou sair antes pelo menu
   backToCamp() {
     this.saveNow();
     this.scene.stop('UI');

@@ -1,5 +1,6 @@
 import { RETURN_LIMIT, RETURN_SHARE, VISION_CAP } from '../config/vision.js';
-import { MAP } from '../config/constants.js';
+import { isSolid, keepInside } from './walls.js';
+import { MAP, PLAYER } from '../config/constants.js';
 import { Player } from '../entities/Player.js';
 import { CombatSystem } from './CombatSystem.js';
 import { SkillSystem } from './SkillSystem.js';
@@ -59,7 +60,7 @@ export class TwinFighter {
     this.skills.enabled = true;
     this.shield = new EnergyShieldSystem(twin.stats);
     this.regeneration = new RegenerationSystem(twin.stats);
-    this.mobility = new MobilitySystem(this.body, { wallBounds: () => walls.getChildren().map((wall) => wall.getBounds()), protect: (ms) => this.life.protect(ms) });
+    this.mobility = new MobilitySystem(this.body, { isSolid: (x, y, r) => isSolid(walls, x, y, r), protect: (ms) => this.life.protect(ms) });
     this.life = new PlayerLifeSystem(this.body, enemySystem, () => this.die(), (outcome, hit) => { this.debuffs.onHit(outcome, hit); this.shield.interrupt(); this.hurtAt = scene.time.now; });
     this.debuffs = new StageDebuffs(twin.stats);
     enemySystem.allies.add(this.body);
@@ -83,6 +84,7 @@ export class TwinFighter {
     this.mobility.selected = scene.mobility.selected;
     this.mobility.update(delta);
     this.think(delta);
+    keepInside(this.walls, body, PLAYER.radius);
     this.life.update(delta);
     if (!this.active) return;
     this.debuffs.update(delta);
@@ -102,9 +104,7 @@ export class TwinFighter {
   reappear() {
     const { scene, body } = this;
     const { player } = scene;
-    const walls = this.walls.getChildren().map((wall) => wall.getBounds());
-    const free = ({ x, y }) => x > 30 && y > 30 && x < MAP.width - 30 && y < MAP.height - 30
-      && !walls.some((wall) => x > wall.left - 22 && x < wall.right + 22 && y > wall.top - 22 && y < wall.bottom + 22);
+    const free = ({ x, y }) => x > 30 && y > 30 && x < MAP.width - 30 && y < MAP.height - 30 && !isSolid(this.walls, x, y, 22);
     const spots = Array.from({ length: 8 }, (_, i) => ({ x: player.x + Math.cos(i * Math.PI / 4) * 55, y: player.y + Math.sin(i * Math.PI / 4) * 55 }));
     const spot = spots.find(free) ?? player;
     for (const at of [{ x: body.x, y: body.y }, spot]) {
@@ -120,7 +120,7 @@ export class TwinFighter {
     const { scene, body, mobility } = this;
     const { player } = scene;
     const [attack] = this.attacks.getAttacks();
-    const enemies = scene.enemySystem.group.getChildren().filter((enemy) => enemy.active && !enemy.ghost && !(enemy.invulnerable > 0));
+    const enemies = scene.enemySystem.group.getChildren().filter((enemy) => enemy.active && !enemy.ghost && !enemy.asleep && !(enemy.invulnerable > 0));
     const plan = chooseMove({ twin: body, player, enemies, ranged: attack.mode !== 'melee', range: attack.range, returning: this.returning });
     this.returning = Boolean(plan.returning);
     this.returningFor = this.returning ? (this.returningFor ?? 0) + delta : 0;

@@ -1,6 +1,6 @@
 // Modificadores dos mágicos e raros. Fonte: Claude/modificadores-dos-monstros.md.
 // stats: [nome, tipo, valor] na ficha do monstro, que é a mesma do personagem.
-// inherits: o bando do raro leva metade. needs: só sai em quem atira ou bate em área. waits: a regra ainda não existe no jogo.
+// inherits: o bando do raro leva metade. needs: só sai em quem atira, bate em área ou tem evasão na ficha. waits: a regra ainda não existe no jogo.
 export const METER = 40; // px. Teste
 export const INHERITED = 0.5;
 export const AURA = 4 * METER; // 4 metros, do Carlos
@@ -23,7 +23,7 @@ export const MONSTER_MODS = Object.freeze([
   simple('tough', 'RESISTENTE', [up('life', 30)], { size: 1.15 }),
   ...KINDS.map(([kind, word]) => simple(`resist${kind}`, `RES. ${word}`, [flat(`resist${kind}`, 30)], { share: 0.4 })),
   simple('armoured', 'BLINDADO', [up('defense', 100)]),
-  simple('evasive', 'EVASIVO', [up('evasion', 100)]),
+  simple('evasive', 'EVASIVO', [up('evasion', 100)], { needs: 'evasion' }),
   simple('shielded', 'ESCUDO', [flat('shieldFromLife', 20)]),
   simple('criticalGuard', 'CONTRA CRÍTICO', [flat('criticalGuard', 1)]),
   simple('regenerating', 'REGENERA', [flat('regeneration', 2)]),

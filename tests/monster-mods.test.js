@@ -7,13 +7,13 @@ globalThis.Phaser = {
   Math: { Clamp: (v, a, b) => Math.min(Math.max(v, a), b) }
 };
 const { MONSTER_MODS, INHERITED } = await import('../src/config/monsterMods.js');
-const { getMonsterRating } = await import('../src/config/enemies.js');
+const RATING = 27.9; // uns 5% no nível 50
 const { getInherited, getModLines, getModPool, rollMonsterMods, rollRareCount, toModifiers } = await import('../src/items/monsterMods.js');
 const { StageMods, rollMonsterHit } = await import('../src/systems/StageMods.js');
 const { rollHit } = await import('../src/systems/AttackSystem.js');
 const { textWidth } = await import('../src/title/pixelFont.js');
 
-const base = { category: 'rare', level: 50, hp: 1000, damage: 100, shield: 0, speed: 100, modifiers: 2, rolled: true, defense: getMonsterRating(50), evasion: getMonsterRating(50), criticalChance: 2 };
+const base = { category: 'rare', level: 50, hp: 1000, damage: 100, shield: 0, speed: 100, modifiers: 2, rolled: true, defense: RATING, evasion: RATING, criticalChance: 2 };
 const build = (ids, share, stage = new StageMods()) => stage.applyToMonster(base, toModifiers(ids, share));
 const near = (a, b, label = '') => assert.ok(Math.abs(a - b) < 0.06, `${label} ${a} != ${b}`);
 
@@ -68,6 +68,7 @@ test('sorteio: sem repetir, só o que o nível e o monstro permitem', () => {
   const ids = (base) => getModPool({ level: 100, rank: 'rare', base }).map(({ id }) => id);
   assert.ok(!ids({}).includes('chain') && ids({ attack: 'ranged' }).includes('chain'));
   assert.ok(!ids({}).includes('giant') && ids({ area: true }).includes('giant'));
+  assert.ok(!ids({}).includes('evasive') && ids({ growth: { evasion: 0.5 } }).includes('evasive'));
   assert.ok(!ids({}).includes('free'));
   assert.equal(rollMonsterMods({ level: 1, rank: 'rare', count: 2, first: ['vampire'] })[0], 'vampire');
 });

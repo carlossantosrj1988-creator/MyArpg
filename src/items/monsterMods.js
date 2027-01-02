@@ -2,7 +2,8 @@
 import { MONSTER_MODS, MONSTER_MOD_BY_ID, RARE_COUNTS } from '../config/monsterMods.js';
 import { pickWeighted } from './generateItem.js';
 
-const fits = (base, needs) => !needs || (needs === 'projectile' ? base.attack === 'ranged' : Boolean(base.area));
+const NEEDS = { projectile: (base) => base.attack === 'ranged', area: (base) => Boolean(base.area), evasion: (base) => Boolean(base.base?.evasion || base.growth?.evasion) };
+const fits = (base, needs) => !needs || NEEDS[needs](base);
 
 export const rollRareCount = (level, random = Math.random) => pickWeighted(RARE_COUNTS.find((entry) => level >= entry.level).weights, random);
 

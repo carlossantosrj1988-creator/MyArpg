@@ -23,11 +23,11 @@ import { previewEquip, getSheet, diffSheets } from '../systems/equipPreview.js';
 // Teste: chama um inimigo de cada tipo, um por toque
 const CALLS = [
   ['Incomum', { category: 'magic' }], ['Raro', { category: 'rare' }], ['Boss extra', { bossId: 'foreman' }],
-  ['Boss da fase', { bossId: 'gravedigger', stageBoss: true }], ['Uber', { bossId: 'sunset' }]
+  ['Boss da fase', { bossId: 'bloated', stageBoss: true }], ['Uber', { bossId: 'sunset' }]
 ];
 const TITLES = { equip: 'EQUIPAR', craft: 'OFICINA', chest: 'BAÚ', stage: 'ITENS' };
 const DOLL = [['head', 'chest', 'gloves', 'legs', 'belt'], ['hand1', 'hand2', 'amulet', 'ring1', 'ring2']]; // os espaços, um lado e o outro do personagem
-const TEST_MODS = MONSTER_MODS.filter(({ waits, needs }) => !waits && !needs).sort((a, b) => a.name.localeCompare(b.name));
+const TEST_MODS = MONSTER_MODS.filter(({ waits, needs }) => !waits && needs !== 'area').sort((a, b) => a.name.localeCompare(b.name));
 const TEST_DROPS = [1, 10, 50];
 const DAMAGE_NAMES = { physical: 'físico', fire: 'de fogo', cold: 'de gelo', lightning: 'de raio', chaos: 'de caos' };
 const DEFENCE_NAMES = { defense: 'Defesa', evasion: 'Evasão', shield: 'Escudo' };

@@ -1,3 +1,4 @@
+import { isSolid } from './walls.js';
 import { getItemName } from '../items/itemStats.js';
 import { getItemBase, getBaseTier } from '../items/generateItem.js';
 import { ITEM_TYPE_NAMES } from '../config/items/slots.js';
@@ -48,7 +49,7 @@ export class GroundItemSystem {
 
   // Nada pode cair dentro de uma parede
   freePoint(fromX, fromY, x, y) {
-    const inside = this.walls.getChildren().some((wall) => Phaser.Geom.Rectangle.Contains(wall.getBounds(), x, y));
+    const inside = isSolid(this.walls, x, y);
     return inside ? { x: fromX, y: fromY } : { x, y };
   }
 

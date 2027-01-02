@@ -1,21 +1,24 @@
+import { getBounds, inBounds } from './walls.js';
+
 // Navegação simples e reutilizável para criaturas com colisão Arcade.
 export class EnemyMovementSystem {
   constructor(walls) {
     this.walls = walls;
-    this.wallBounds = walls.getChildren().map(wall => wall.getBounds());
   }
 
   pathBlocked(x, y, dx, dy, radius) {
     const distance = Math.hypot(dx, dy);
+    const { terrain } = this.walls;
+    const reach = distance + radius;
+    const near = getBounds(this.walls).filter((b) => inBounds(b, x, y, reach));
+    if (!near.length && !terrain) return false;
     const steps = Math.max(2, Math.ceil(distance / 12));
     for (let i = 1; i <= steps; i++) {
       const t = i / steps;
       const px = x + dx * t;
       const py = y + dy * t;
-      for (const b of this.wallBounds) {
-        if (px > b.left - radius && px < b.right + radius &&
-            py > b.top - radius && py < b.bottom + radius) return true;
-      }
+      if (terrain?.blocked(px, py, radius)) return true;
+      if (near.some((b) => inBounds(b, px, py, radius))) return true;
     }
     return false;
   }

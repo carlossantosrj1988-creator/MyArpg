@@ -25,13 +25,16 @@ export class PlayerLifeSystem {
 
   touching() { return this.enemySystem.findTouching(this.player.x, this.player.y, PLAYER.radius + 2); }
 
-  takeHit(enemy) {
-    const hit = rollMonsterHit(enemy.type);
-    const factor = this.enemySystem.monsterMods?.getHitFactor(enemy, this.health, this.player) ?? 1;
+  // extra: { strength: vezes o golpe normal, delivery, unblockable }
+  takeHit(enemy, { strength = enemy.strength ?? 1, ...extra } = {}) {
+    const hit = { ...rollMonsterHit(enemy.type), ...extra };
+    const factor = strength * (this.enemySystem.monsterMods?.getHitFactor(enemy, this.health, this.player) ?? 1);
     for (const kind of Object.keys(hit.parts)) hit.parts[kind] *= factor;
-    if (!this.takeDamage(enemy.type.damage, hit)) return;
+    if (!this.takeDamage(enemy.type.damage, hit)) return false;
     if (hit.critical) this.onCritical?.();
     this.enemySystem.monsterMods?.onMonsterHit(enemy, this.outcome, this.player);
+    enemy.onLand?.(this.player);
+    return true;
   }
 
   // Devolve se o golpe entrou.

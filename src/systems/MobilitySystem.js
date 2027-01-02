@@ -4,7 +4,7 @@ import { MAP, PLAYER } from '../config/constants.js';
 const TELEPORT_STEP = 12;
 
 // Estado por personagem: a primeira escolha é permanente durante sua vida.
-// context: { wallBounds: () => [], protect: (ms) => {}, onEffect: (tipo, dados) => {} }
+// context: { isSolid: (x, y, raio) => false, protect: (ms) => {}, onEffect: (tipo, dados) => {} }
 export class MobilitySystem {
   constructor(player, context = {}) {
     this.player = player;
@@ -86,8 +86,7 @@ export class MobilitySystem {
   isFree({ x, y }) {
     const r = PLAYER.radius;
     if (x < r || y < r || x > MAP.width - r || y > MAP.height - r) return false;
-    return !(this.context.wallBounds?.() ?? []).some((b) =>
-      x > b.left - r && x < b.right + r && y > b.top - r && y < b.bottom + r);
+    return !this.context.isSolid?.(x, y, r);
   }
 
   stopSprint() {

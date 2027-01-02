@@ -363,3 +363,4 @@ Testado em navegador com toque simulado (dano, morte, três reinícios, joystick
 - 0.60: filtro de itens do chão (`src/config/itemFilter.js` = fileiras; `src/items/itemFilter.js`; `src/title/FilterScreen.js`), guardado em `settings.hidden`.
 - 0.61: teste do controle de videogame (`src/systems/Gamepad.js`, `src/title/GamepadScreen.js`, `settings.pad`).
 - 0.63: controle de videogame no jogo inteiro (`src/systems/PadControl.js`, `src/ui/padHandlers.js`, `src/config/padActions.js`, `src/title/PadMapScreen.js`). Tela em pixel nova precisa de `getPadSpots()`; painel de HTML usa `DomPad`.
+- **0.67, a primeira fase:** praia sorteada de ponta a ponta, canibal armado e com pedra, chefe O Inchado, portão e saída. Base nova de monstros (ficha + crescimento por nível). Saíram o cemitério, a mata, a cripta e O Coveiro. O Bruto Cinzento não é mais carregado (as imagens continuam na pasta). Detalhes em `Claude/fases.md`.

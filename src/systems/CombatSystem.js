@@ -1,5 +1,6 @@
 import { Projectile } from '../entities/Projectile.js';
 import { AnimationHitboxSystem } from './AnimationHitboxSystem.js';
+import { stopsShot } from './walls.js';
 import { PLAYER } from '../config/constants.js';
 import { LOW_LIFE } from '../config/attack.js';
 import { SUPPORT_RULES } from '../config/supports.js';
@@ -123,7 +124,7 @@ export class CombatSystem {
   }
   remove(projectile) { this.projectiles.delete(projectile); projectile.destroy(); }
   hitsWall(hitbox) {
-    return this.walls.getChildren().some(wall => AnimationHitboxSystem.overlapsRectangle(hitbox, wall.getBounds()));
+    return stopsShot(this.walls, hitbox);
   }
   update(delta = 16) {
     for (const projectile of [...this.projectiles]) {

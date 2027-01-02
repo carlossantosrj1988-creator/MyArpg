@@ -9,11 +9,11 @@ export const getBlock = (stats) => Math.min(stats.sum('block') * stats.product('
 // Ordem oficial: Evasão → Bloqueio → Defesa → Resistência → Escudo de Vida → Mana (só com a Keystone Mente Sobre o Corpo) → Vida.
 // hit: { amount, delivery: 'melee' | 'projectile' | 'area', type: 'physical' | 'fire' | ... }
 // ou, com vários tipos de dano, { parts: { physical: 10, fire: 2 }, penetration }
-export function receiveHit(stats, { amount, delivery = 'melee', type = 'physical', self = false, parts = { [type]: amount }, penetration = 0 }, random = Math.random) {
+export function receiveHit(stats, { amount, delivery = 'melee', type = 'physical', self = false, parts = { [type]: amount }, penetration = 0, unblockable = false }, random = Math.random) {
   const { values, energyShield, life, mana } = stats;
   // Golpe em si mesmo sempre acerta
   if (!self && random() * 100 < values[`totalEvasion${cap(delivery)}`]) return { result: 'evaded', damage: 0 };
-  if (!self && random() * 100 < getBlock(stats)) return { result: 'blocked', damage: 0 };
+  if (!self && !unblockable && random() * 100 < getBlock(stats)) return { result: 'blocked', damage: 0 };
   let [held, damage, physical] = [0, 0, 0]; // held: só a parte da Defesa, que alimenta o Escudo da Fé
   for (const [kind, part] of Object.entries(parts)) {
     const stopped = part * values.effectiveDefense / 100;
