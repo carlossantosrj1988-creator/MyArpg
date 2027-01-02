@@ -50,7 +50,16 @@ Nomes **[DECIDIDO]** pelo Carlos: **Ataque Duplo**, **Ataque Elemental** e **Tir
   - No PoE 2, **penetração não vale para DoT** (é só de golpe); baixar a resistência do alvo, como a Scorching Ray faz, vale. **[TESTE]** seguir igual. Vale para toda queimadura do jogo.
   - **[DECIDIDO]** **50% de chance de queimar**, igual em todos os níveis da habilidade. **[TESTE]** crítico não garante a queimadura, só a deixa mais forte (como no PoE 2).
   - **[TESTE]** Duas queimaduras no mesmo alvo não somam: só a mais forte causa dano (como no PoE).
-  - **[PENDENTE]** Dano no nível 1 e por nível, Mana, velocidade e nome.
+  - **[TESTE]** 100% do dano da varinha no nível 1, +9 por nível (181% no 10); sugestão do Claude, sem objeção.
+  - **[PENDENTE]** Mana, velocidade e nome.
+- **[DECIDIDO]** Terá **nódulos na parte de cima da árvore** com **chance de ignição**, **magnitude de ignição** e afins. Também precisam ser **ligados** os mods e os suportes que dão **dano com o tempo (degen)**. **[PENDENTE]** se a magnitude aumenta só os 20% do ignite ou a queimadura inteira (os 120).
+- **O que ligar com o dano com o tempo (levantamento do Claude):**
+  - Fogo: Combustion, Burning Damage, Immolate, Ignite Proliferation, Elemental Proliferation.
+  - Todo dano com o tempo: Swift Affliction, Efficacy, Cruelty, Deadly Ailments, Unbound Ailments.
+  - Canalizar (servem para a Scorching Ray): Focused Channelling, Infused Channelling, Cast while Channelling.
+  - Já na árvore, apagados: SERPENTE (veneno), TUBARÃO (sangramento), FERRÃO do ESCORPIÃO (os dois), e os 25% de sangrar do Ataque Duplo.
+  - Pedras e monstros: veneno (13), sangramento (14), firmeza (22), efeitos elementais (23), chão em chamas (26); nos monstros, 16 e 17.
+  - Caos: Chance to Poison, Vile Toxins, Withering Touch, Decay.
   - O jogo **não tem precisão** (descartada antes). Com ataque de varinha existindo, ligam as suportes Bolha Instável e Fogo-fátuo.
 - **Números do PoE 1 (referência, nada decidido):** Scorching Ray: 13,7 de fogo por segundo no nível 1, até 8 estágios, cada um a mais soma 80%, no máximo tira 25% da resistência a fogo, Mana 2 a 5, queima por 1,5 s depois de sair. Righteous Fire: por segundo ela perde 90% da Vida máxima e 70% do Escudo, e causa 70% da Vida e 70% do Escudo em volta; raio de 1,8 a 2,3 m; 20% a 39% mais dano de magia; acaba quando ela chega a 1 de Vida.
 - **[PENDENTE]** Se são 3 ou 4 no total (o Carlos chamou a dele de quarta), os nomes e números, o que a queimadura faz, e a ascendência.
