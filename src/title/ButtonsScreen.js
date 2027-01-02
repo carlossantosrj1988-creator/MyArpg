@@ -13,6 +13,7 @@ const sample = () => ({
   events: quiet,
   player: { stats: { life: { hp: 38, maxHp: 50 }, mana: { hp: 16, maxHp: 20 }, energyShield: { hp: 12, maxHp: 30 } } },
   experience: { level: 12, snapshot: () => ({ experience: 40, experienceToNextLevel: 60 }) },
+  lives: { amounts: { backup: 1, reboot: 1 } },
   inventory: { items: Array(9), capacity: 20 }, ground: { nearest: { name: 'Anel de Ferro', color: '#5c9bff' } },
   potions: { getState: () => ({ charges: 1, cooldown: 0, remaining: 0, active: false }), use: nothing },
   mobility: { getState: () => ({ unlocked: true, selected: 'roll', option: { cooldown: 1000, short: 'Rolar' }, cooldownRemaining: 0, sprinting: false, stunned: false }) },

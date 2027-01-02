@@ -5,19 +5,16 @@ import { textWidth } from './pixelFont.js';
 
 const SECONDS = 10; // do Carlos, como nos jogos antigos
 const WAIT = 0.7; // evita gastar moeda com o dedo que já estava na tela
-const COINS = [
-  { id: 'continue', name: 'CONTINUE', color: '#ffb02a', text: 'VOLTA À FOGUEIRA' },
-  { id: 'reboot', name: 'REBOOT', color: '#5affb0', text: 'RECOMEÇA A FASE' },
-  { id: 'backup', name: 'BACKUP', color: '#6fd8ff', text: 'LEVANTA AQUI' }
-];
+const COIN = { id: 'continue', name: 'CONTINUE', color: '#ffb02a', text: 'VOLTA À FOGUEIRA' };
 
-// CONTINUE? Ele caído no chão e a contagem. Quem tem moeda escolhe; quem não tem aperta para passar mais rápido.
+// CONTINUE? Ele caído no chão e a contagem. Quem tem a moeda escolhe se usa; quem não tem aperta para passar mais rápido.
+// Backup e Reboot não passam por aqui: são vidas extras (ExtraLives).
 export class ContinueScreen extends PixelScreen {
-  // amounts: { continue, reboot, backup }. onUse(id). onEnd(): zerou. loses: perde o personagem no zero
-  constructor({ amounts, onUse, onEnd, loses }) {
+  // amount: quantas moedas Continue. onUse(). onEnd(): zerou. loses: perde o personagem no zero
+  constructor({ amount, onUse, onEnd, loses }) {
     super('death-screen');
     Object.assign(this, { onUse, onEnd, loses, left: SECONDS });
-    this.coins = COINS.filter(({ id }) => amounts[id] > 0).map((coin) => ({ ...coin, amount: amounts[coin.id] }));
+    this.coins = amount > 0 ? [{ ...COIN, amount }] : [];
     this.sound = new ArcadeSound();
     this.sound.start(); // o jogo já foi tocado antes: o som está liberado
     this.bornAt = this.before = this.time;
@@ -33,7 +30,7 @@ export class ContinueScreen extends PixelScreen {
   fit() { const { width, height } = this.layout; this.art?.resize(width + 2, height + 2, 0); }
 
   arrange(width, height) {
-    const count = this.coins.length, w = Math.min(122, Math.floor((width - 16) / Math.max(1, count)) - 4), h = 28;
+    const count = this.coins.length, w = 122, h = 28;
     const from = Math.round((width - count * (w + 5) + 5) / 2);
     this.layout = { width, height, coins: this.coins.map((_, i) => ({ x: from + i * (w + 5), y: height - h - 7, w, h })) };
     this.fit();
@@ -48,21 +45,20 @@ export class ContinueScreen extends PixelScreen {
     if (!this.ready || this.chosen) return;
     this.sound.start();
     const index = this.layout.coins.findIndex((box) => inside(x, y, box, 2));
-    if (index >= 0) this.pick(this.coins[index].id); else this.hurry();
+    if (index >= 0) this.pick(); else this.hurry();
   }
 
   key(key) {
     if (!this.ready || this.chosen) return;
-    const coin = this.coins[Number(key) - 1];
-    if (coin) this.pick(coin.id); else this.hurry();
+    if (this.coins.length && (key === '1' || key === 'Enter')) this.pick(); else this.hurry();
   }
 
   // Um número a menos
   hurry() { if (this.ready && !this.chosen) this.left = Math.ceil(this.left) - 1; }
 
-  pick(id) {
+  pick() {
     this.sound.coin();
-    this.finish(() => this.onUse(id));
+    this.finish(() => this.onUse());
   }
 
   finish(action) {

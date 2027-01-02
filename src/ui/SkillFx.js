@@ -90,5 +90,11 @@ export class SkillFx {
 
   field(x, y, radius, element) { this.play('field', element, x, y, { time: 420, depth: 8, scale: radius / (40 * SCALE) }); }
 
+  // Backup: volta com uma explosão de luz
+  rebirth({ x, y }) {
+    this.play('field', 'lightning', x, y, { time: 700, depth: 8, scale: 1.5 });
+    for (const [i, tone] of ['cyan', 'violet', 'gold'].entries()) this.play('hit', tone, x, y - 10, { time: 420 + i * 160, scale: 1.3 + i * 0.35, angle: i * Math.PI / 2 });
+  }
+
   slam(x, y, radius) { this.play('slam', 'a', x, y, { time: 620, depth: 8.5, scale: radius / (40 * SCALE) }); }
 }

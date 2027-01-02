@@ -43,6 +43,7 @@ import { getMonsterExperience } from '../config/monsterExperience.js';
 import { HeroBody } from '../systems/HeroBody.js';
 import { MobilityEffects } from '../ui/MobilityEffects.js';
 import { captureHero, restoreHero, restoreResources, giveStarter } from '../systems/heroState.js';
+import { ExtraLives } from '../systems/ExtraLives.js';
 import { ContinueScreen } from '../title/ContinueScreen.js';
 import { GameOverScreen } from '../title/GameOverScreen.js';
 import { showExperienceGain, showLevelUp } from '../ui/ExperienceEffects.js';
@@ -62,6 +63,7 @@ export class GameScene extends Phaser.Scene {
     const stage = this.registry.get('stage');
     this.stageMap = stage ? generateBeach({ level: stage.level, seed: stage.seed }) : null;
     this.beach = null;
+    this.rebooting = false;
     this.place = 'beach'; // o cenário atrás das telas. Por enquanto, todo mapa é a praia
     const walls = createMap(this, this.stageMap);
     const start = this.stageMap?.start ?? { x: 1200, y: 1200 };
@@ -89,6 +91,7 @@ export class GameScene extends Phaser.Scene {
     this.currency = new CurrencySystem(this);
     this.stones = new PhaseStoneSystem(this);
     this.supports = new SupportSystem({ currency: this.currency });
+    this.lives = new ExtraLives();
     this.twin = new TwinSystem(this);
     this.stageMods = new StageMods(this.registry.get('stage')?.stone);
     for (const stats of [this.player.stats, this.twin.stats]) stats.setModifiers('stage', this.stageMods.getPlayerModifiers());
@@ -322,18 +325,36 @@ export class GameScene extends Phaser.Scene {
     this.scene.start('Camp');
   }
 
+  // Caiu. Com vida extra, ela vai sozinha; sem nenhuma, a tela CONTINUE?
   gameOver() {
+    if (this.rebooting) return;
+    const life = this.lives.take();
+    if (life === 'backup') {
+      this.playerLife.revive();
+      this.combatEffects.fx.rebirth(this.player);
+      this.combatEffects.text(this.player.x, this.player.y - 60, 'BACKUP!', '#6fd8ff', 2);
+      this.saveNow();
+      return;
+    }
+    if (life === 'reboot') {
+      this.rebooting = true;
+      this.player.body.setVelocity(0, 0);
+      this.player.fall(true);
+      this.combatEffects.text(this.player.x, this.player.y - 50, 'REBOOT!', '#5affb0', 2);
+      this.cameras.main.fadeOut(1100, 0, 0, 0);
+      this.cameras.main.once('camerafadeoutcomplete', () => { this.dropLoot(); this.scene.stop('UI'); this.scene.restart(); });
+      return;
+    }
     this.player.body.setVelocity(0, 0);
     this.scene.get('UI').joystick?.reset();
     this.scene.pause('UI');
     this.scene.pause();
-    const amount = (id) => this.currency.get({ kind: 'currency', id });
     this.player.fall(true);
     const loses = Boolean(this.slot && this.registry.get('stage')); // na arena de teste, morrer não apaga o personagem
     this.death = new ContinueScreen({
       loses,
-      amounts: { backup: amount('backup'), reboot: amount('reboot'), continue: amount('continue') },
-      onUse: (id) => this.useLife(id),
+      amount: this.currency.get({ kind: 'currency', id: 'continue' }),
+      onUse: () => this.useContinue(),
       onEnd: () => { if (loses) this.endGame(); else this.backToCamp(); }
     });
   }
@@ -345,18 +366,11 @@ export class GameScene extends Phaser.Scene {
     this.death = new GameOverScreen({ onDone: () => { this.scene.stop('UI'); this.scene.start('Menu', { skipTitle: true }); } });
   }
 
-  useLife(id) {
-    this.currency.spend({ kind: 'currency', id });
-    if (id === 'backup') {
-      this.player.fall(false);
-      this.playerLife.revive();
-      this.scene.resume('UI');
-      this.scene.resume();
-      return;
-    }
+  useContinue() {
+    this.currency.spend({ kind: 'currency', id: 'continue' });
     this.dropLoot();
     this.scene.stop('UI');
-    if (id === 'reboot') this.scene.restart(); else this.scene.start('Camp');
+    this.scene.start('Camp');
   }
 
   // Reboot e Continue: o que foi pego na fase fica para trás. Nível e pontos ficam

@@ -26,7 +26,7 @@ Não inventar resposta para nada desta lista. Perguntar ao Carlos, uma coisa por
 | Bônus da pedra do Infinito | 9 |
 | Drops exclusivos dos únicos | depois |
 | XP dos bosses | depois |
-| Pesos e tela das 3 moedas de morte (Reboot, Backup e Continue, em `05`) | depois |
+| Pesos das 3 moedas de morte (Reboot, Backup e Continue, em `05`) | depois |
 | Final da fase 40, nome dos viajantes de planos e textos das fases (ver `07-historia.md`) | depois |
 
 ## Ideias guardadas

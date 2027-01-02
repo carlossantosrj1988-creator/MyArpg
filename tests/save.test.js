@@ -175,3 +175,20 @@ test('game over tira o personagem, deixa o baú e guarda uma cópia do que caiu'
   assert.equal(save.data.fallen.name, 'Ana');
   assert.equal(save.data.chest.length, 1);
 });
+
+test('vidas extras: a moeda põe, o Backup vai antes do Reboot, e elas ficam salvas', async () => {
+  const { ExtraLives } = await import('../src/systems/ExtraLives.js');
+  const bag = new CurrencySystem({});
+  const lives = new ExtraLives();
+  assert.equal(lives.use('backup', bag), false); // sem moeda
+  for (const id of ['reboot', 'backup', 'continue']) bag.add({ kind: 'currency', id });
+  assert.equal(lives.use('reboot', bag), true);
+  assert.equal(lives.use('backup', bag), true);
+  assert.equal(lives.use('continue', bag), false); // esta é da tela CONTINUE?
+  assert.equal(bag.get({ kind: 'currency', id: 'backup' }), 0);
+  const other = new ExtraLives();
+  other.load(JSON.parse(JSON.stringify(lives.save())));
+  assert.deepEqual([other.take(), other.take(), other.take()], ['backup', 'reboot', null]);
+  other.load(undefined);
+  assert.equal(other.take(), null);
+});

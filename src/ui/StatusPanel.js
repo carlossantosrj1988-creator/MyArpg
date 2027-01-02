@@ -181,7 +181,8 @@ export class StatusPanel {
       row(attacks[0].gems.has('lifetap') ? 'Custo de Vida' : 'Custo de Mana', each((attack) => number(attack.cost ?? 0))) +
       '<div class="ss-sub">GERAL</div>' +
       row('Movimento', `+${number(stats.sum('movementSpeed'))}%`) +
-      row('Raridade de itens', `+${number(stats.sum('itemRarity'))}%`), 1) +
+      row('Raridade de itens', `+${number(stats.sum('itemRarity'))}%`) +
+      row('Vidas extras', number(Object.values(this.game.lives?.amounts ?? {}).reduce((total, amount) => total + amount, 0), 0)), 1) +
       card('DEFENSIVA',
         row('Defesa', capped(v.effectiveDefense, v.effectiveDefense, v.maxDefense)) +
         row('Evasão', capped(v.effectiveEvasion, v.effectiveEvasion, v.maxEvasion)) +

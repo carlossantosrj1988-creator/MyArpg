@@ -16,6 +16,7 @@ import { currencyIcon, itemPicture } from './icons/index.js';
 import { slotIcon } from './itemArt.js';
 import { HeroFigure } from './HeroFigure.js';
 import { PlaceArt } from './PlaceArt.js';
+import { ExtraLives } from '../systems/ExtraLives.js';
 import { MONSTER_MODS } from '../config/monsterMods.js';
 import { compareItems, getItemLines } from './itemCompare.js';
 import { previewEquip, getSheet, diffSheets } from '../systems/equipPreview.js';
@@ -155,6 +156,10 @@ export class ItemsPanel {
     if (action === 'use') this.useCoin(item);
     if (action === 'discard') {
       if (wasConfirming) { if (item.kind === 'stone') this.stones.remove(item); else this.inventory.remove(item); this.select(null); } else this.confirming = true;
+    }
+    if (action === 'life') {
+      if (!this.main.lives.use(item.id, this.main.currency)) this.message = 'Você não tem essa moeda.';
+      else { this.message = `Vida extra: ${describeDrop(item).name}.`; if (!this.main.currency.get(item)) this.select(null); }
     }
     if (action === 'drops') this.game.dropMultiplier = TEST_DROPS[(TEST_DROPS.indexOf(this.game.dropMultiplier) + 1) % TEST_DROPS.length];
     if (action === 'call') {
@@ -369,11 +374,13 @@ export class ItemsPanel {
     if (entry.kind === 'support') return this.buildSupportCard(entry);
     if (entry.kind === 'stone') return this.buildStoneCard(entry);
     const { name, description } = describeDrop(entry);
+    const life = entry.kind === 'currency' && ExtraLives.isLife(entry.id);
+    const use = life ? `<div class="it-actions"><button type="button" class="main" data-do="life">USAR: +1 VIDA</button></div>` : '';
     return `<article class="it-card coin ${entry.kind}">
       <button type="button" class="it-back" data-do="back" aria-label="Voltar ao personagem">‹</button>
       <div class="it-big">${currencyIcon(entry)}</div><h4>${name}</h4>
-      <p class="type">Você tem ${entry.amount}</p><p class="what">${description}.</p>
-      ${entry.kind === 'currency' ? `<p class="type">${isCraftingCurrency(entry.id) ? 'Para usar: toque num item e depois em MOEDAS.' : entry.id === 'undo' ? 'Usada ao tirar ou trocar um ponto de passiva ou de habilidade.' : 'Aparece para usar na hora em que você cai.'}</p>` : ''}</article>`;
+      <p class="type">Você tem ${entry.kind === 'currency' ? this.game.currency.get(entry) : entry.amount}${life ? ` · no personagem: ${this.main.lives.amounts[entry.id]}` : ''}</p><p class="what">${description}.</p>
+      ${entry.kind === 'currency' ? `<p class="type">${life ? 'Usada, vira um rostinho do lado da barra de vida.' : isCraftingCurrency(entry.id) ? 'Para usar: toque num item e depois em MOEDAS.' : entry.id === 'undo' ? 'Usada ao tirar ou trocar um ponto de passiva ou de habilidade.' : 'Aparece para usar na hora em que você cai.'}</p>` : ''}</article>${use}`;
   }
 
   buildGear() {

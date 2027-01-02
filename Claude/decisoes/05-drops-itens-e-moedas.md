@@ -239,6 +239,8 @@ Vai ter mais moedas depois: com peso, a chance das outras cai sozinha.
   - **Continue:** evita o **game over**, e o personagem volta para a **fogueira** (a base). Também revive a duplicata dos **Irmãos de Combate**.
   - O nome **Continue** é do Carlos e fica. **Reboot** e **Backup** são do Claude, a pedido dele, no estilo das outras moedas.
   - **Feito (0.33):** tela VOCÊ CAIU, em que o jogador escolhe a moeda. **[TESTE]** pesos 10, 3 e 2; caem a partir do monstro de nível 5, 15 e 10; nível, experiência e pontos ganhos na fase ficam. Na arena de teste, FIM volta à base sem apagar o personagem.
+  - **[DECIDIDO]** (0.86) **Backup e Reboot são itens de usar**: cada um põe **uma vida extra** no personagem, e aparece um **rostinho** dele do lado da barra de vida, um boneco diferente para cada tipo. Ao cair, a vida vai **sozinha**, sem tela. **Backup tem prioridade**, porque levanta na hora; depois o Reboot. Só sem nenhuma das duas aparece a tela CONTINUE? (10 s), que agora só aceita a moeda Continue.
+  - **[TESTE]** Dá para usar na base e dentro da fase; a vida fica no personagem entre as fases; sem limite de quantas. Rostinho azul: Backup. Verde: Reboot. (`src/systems/ExtraLives.js`)
   - **[TESTE]** O Continue também perde o que foi pego na fase: ele saiu sem terminar. Só o Backup salva.
 
 ## Filtro de itens (ideia do Carlos, 2027-01-01)

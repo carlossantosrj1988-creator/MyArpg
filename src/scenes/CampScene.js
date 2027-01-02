@@ -5,6 +5,7 @@ import { InventorySystem } from '../systems/InventorySystem.js';
 import { EquipmentSystem } from '../systems/EquipmentSystem.js';
 import { PhaseStoneSystem, StoneStash } from '../systems/PhaseStoneSystem.js';
 import { CurrencySystem } from '../systems/CurrencySystem.js';
+import { ExtraLives } from '../systems/ExtraLives.js';
 import { MobilitySystem } from '../systems/MobilitySystem.js';
 import { SupportSystem } from '../systems/SupportSystem.js';
 import { AttackSystem } from '../systems/AttackSystem.js';
@@ -40,7 +41,7 @@ export class CampScene extends Phaser.Scene {
     this.hero = {
       place: 'camp', // o cenário atrás das telas
       player, inventory, equipment,
-      experience: new ExperienceSystem({ level: 1 }), currency, stones, supports,
+      experience: new ExperienceSystem({ level: 1 }), currency, stones, supports, lives: new ExtraLives(),
       mobility: new MobilitySystem(player), attacks: new AttackSystem({ stats: player.stats, equipment, supports })
     };
     this.hero.twin = new TwinSystem(this.hero);

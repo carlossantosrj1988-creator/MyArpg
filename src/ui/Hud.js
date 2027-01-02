@@ -1,4 +1,5 @@
 import { POTIONS } from '../config/potions.js';
+import { LIFE_ORDER } from '../systems/ExtraLives.js';
 import { MOBILITY_UNLOCK_LEVEL } from '../config/mobility.js';
 import { BOSS_INTRO } from '../config/bosses.js';
 import { PixelPen } from '../title/PixelPen.js';
@@ -41,6 +42,15 @@ const RANKS = {
 };
 const MOVES = { lock: LOCK, choose: CHOOSE, roll: ROLL, teleport: TELEPORT, sprint: SPRINT };
 const number = (value) => (Math.floor(value * 10 + 1e-6) / 10).toLocaleString('pt-BR');
+
+// O rosto do personagem no capuz. k: contorno, h: pano, l: pano claro, d: sombra, s: pele, e: olho, b: barba
+const LIFE_FACE = [
+  '.....kkk.....', '...kklllkk...', '..klhhhhllk..', '..khhdddhhk..', '.khhdddddhhk.', '.khdsssssdhk.', '.khdesdsedhk.', '.khdsssssdhk.', '.khhsbbbshhk.', '..khhbbbhhk..', '..kkhhhhhkk..', '.khhhkkkhhhk.', '.kkkk...kkkk.'
+];
+const LIFE_TONES = {
+  backup: { k: '#050810', h: '#1f8cff', l: '#8ae8ff', d: '#0c2a5a', s: '#e0a46c', e: '#ffffff', b: '#4a2c1e' }, // azul: levanta na hora
+  reboot: { k: '#050a08', h: '#2aa84a', l: '#b8f05a', d: '#0c3a20', s: '#c88a58', e: '#ffe14a', b: '#3a2418' } // verde: recomeça a fase
+};
 
 export class Hud extends PixelPen {
   // actions: { status, items, passives, chooseMobility, useMobility, pickUp, skills, options }. joystick: só para desenhar
@@ -227,6 +237,7 @@ export class Hud extends PixelPen {
     this.drawJoystick();
     this.map.draw(t);
     this.drawPlayer(t, delta);
+    this.drawLives(t);
     this.drawMenu(t);
     this.drawPotions(t);
     this.onButton('skills', (box) => this.drawSkills(t, box));
@@ -296,6 +307,25 @@ export class Hud extends PixelPen {
     const total = experience + experienceToNextLevel;
     this.rect(0, xp.y - 1, xp.w, 1, '#4a2a80');
     this.bar(xp, total > 0 ? experience / total : 1, TONES.xp, { slant: 0 });
+  }
+
+  // Um rostinho por tipo de vida extra, na ordem em que vão: Backup e depois Reboot
+  drawLives(t) {
+    const { mana } = this.layout;
+    const { amounts } = this.game.lives;
+    let x = mana.x + 1;
+    for (const id of LIFE_ORDER) {
+      const before = this.livesShown?.[id] ?? amounts[id];
+      if (amounts[id] > before) this.livesAt = { ...this.livesAt, [id]: t };
+      const amount = amounts[id];
+      if (!amount) continue;
+      const jump = Math.max(0, 1 - (t - (this.livesAt?.[id] ?? -9)) / 0.5); // entrou agora: pula
+      const y = Math.round(mana.y + mana.h + 4 - Math.sin(jump * Math.PI * 3) * jump * 7);
+      LIFE_FACE.forEach((line, row) => [...line].forEach((letter, column) => { const color = LIFE_TONES[id][letter]; if (color) this.rect(x + column, y + row, 1, 1, jump > 0.7 && letter !== 'k' ? '#ffffff' : color); }));
+      if (amount > 1) this.text(`X${amount}`, x + 15, y + 4, '#ffffff');
+      x += amount > 1 ? 18 + textWidth(`X${amount}`) + 3 : 17;
+    }
+    this.livesShown = { ...amounts };
   }
 
   drawMenu(t) {

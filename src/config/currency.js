@@ -16,7 +16,7 @@ export const CURRENCY_TYPES = Object.freeze([
   currency('eraser', 'Apagador', 8, 65, 'Tira 1 afixo ao acaso'),
   currency('calibrator', 'Calibrador', 4, 70, 'Sorteia de novo os valores'),
   // Salvam da morte. Pesos e níveis de teste
-  currency('reboot', 'Reboot', 10, 5, 'Ao morrer, recomeça a fase do início. Perde o que pegou nela'),
-  currency('backup', 'Backup', 3, 15, 'Ao morrer, levanta de onde caiu, com 3 segundos de invencibilidade'),
+  currency('reboot', 'Reboot', 10, 5, 'Vida extra. Ao cair, recomeça a fase do início e perde o que pegou nela'),
+  currency('backup', 'Backup', 3, 15, 'Vida extra. Ao cair, levanta na hora, com 3 segundos de invencibilidade. Vai antes do Reboot'),
   currency('continue', 'Continue', 2, 10, 'Ao morrer, evita o fim de jogo e volta para a fogueira')
 ]);

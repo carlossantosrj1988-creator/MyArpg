@@ -80,7 +80,7 @@ Tudo **[DECIDIDO]**. O motivo da árvore na partida: um ponto na hora certa pode
 
 - **[DECIDIDO]** Terminou a fase: leva tudo para a base.
 - **[DECIDIDO]** Morreu de vez: perde o personagem e o que carregava. O baú da base fica. **Feito (0.85):** vale em toda fase; só a arena de teste não apaga. `SaveSystem.bury` guarda uma cópia escondida do último que caiu (`fallen`), para o caso de um engano.
-- **[DECIDIDO]** (0.85) Caiu: tela **CONTINUE?** como nos jogos antigos, com ele no chão e **10 segundos**. Quem tem Continue, Reboot ou Backup escolhe; quem não tem aperta o botão para a contagem andar mais rápido até o GAME OVER. Chegou a zero, acabou. (`src/title/ContinueScreen.js`)
+- **[DECIDIDO]** (0.85) Caiu: tela **CONTINUE?** como nos jogos antigos, com ele no chão e **10 segundos**. Quem tem a moeda Continue escolhe se usa (Backup e Reboot viraram vidas extras e vão sozinhas, ver `05`); quem não tem aperta o botão para a contagem andar mais rápido até o GAME OVER. Chegou a zero, acabou. (`src/title/ContinueScreen.js`)
 - **[DECIDIDO]** Se o jogo fechar no meio da fase, volta de onde parou.
 - **[TESTE]** Salvar o tempo todo, com vida e inimigos como estavam, para ninguém fechar o jogo fugindo da morte.
 
