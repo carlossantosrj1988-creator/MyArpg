@@ -40,8 +40,9 @@ Nomes **[DECIDIDO]** pelo Carlos: **Ataque Duplo**, **Ataque Elemental** e **Tir
 - **O que já existe e serve para ela:** varinha e cajado (com nível de magias de fogo), velocidade de conjuração, dano de fogo nos afixos, VULCÃO na árvore e o ramo FOGO do Titã, a suporte Eco.
 - **O que pode ligar junto (estava esperando):** a magia de verdade (hoje varinha e cajado soltam uma magia de teste); **queimar**; as passivas futuras Combustion, Burning Damage, Immolate, Ignite Proliferation, Elemental Proliferation e Deadly Ailments (`suportes-poe1.md`); as suportes que pedem **magia em área**; o chão em chamas e os mods 22 e 23 das pedras.
 - **[DECIDIDO]** O jeito dela (Carlos): **não é Strike de fogo nem explosão de fogo**. Piromante não é quem explode, é quem **taca fogo**. O dano dela é chama e queimadura.
-- **[DECIDIDO]** São **4 habilidades**. Três vêm do PoE: **Scorching Ray** (raio que queima mais quanto mais tempo fica em cima), **Righteous Fire** (ela pega fogo, queima quem está perto e se queima também) e **Incinerate** (lança-chamas). A **quarta é criação do Carlos** (ele ainda vai contar). A Flame Wall (parede de fogo) ficou **fora**.
-- **[PENDENTE]** A quarta habilidade, os nomes e números das três, o que a queimadura faz, e a ascendência.
+- **[DECIDIDO]** Habilidades até agora: **Scorching Ray** (raio que queima mais quanto mais tempo fica em cima; canalizada) e **Righteous Fire** (ela pega fogo, queima quem está perto e se queima também), do PoE, e **uma criação do Carlos** (ele ainda vai contar). Ficaram **fora**: Flame Wall (parede de fogo) e Incinerate (praticamente a mesma coisa que a Scorching Ray).
+- **Números do PoE 1 (referência, nada decidido):** Scorching Ray: 13,7 de fogo por segundo no nível 1, até 8 estágios, cada um a mais soma 80%, no máximo tira 25% da resistência a fogo, Mana 2 a 5, queima por 1,5 s depois de sair. Righteous Fire: por segundo ela perde 90% da Vida máxima e 70% do Escudo, e causa 70% da Vida e 70% do Escudo em volta; raio de 1,8 a 2,3 m; 20% a 39% mais dano de magia; acaba quando ela chega a 1 de Vida.
+- **[PENDENTE]** A habilidade do Carlos, se são 3 ou 4 no total, os nomes e números, o que a queimadura faz, e a ascendência.
 
 ## Tipos (tags)
 
