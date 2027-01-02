@@ -8,6 +8,7 @@
 ## Fase 1
 
 - **[DECIDIDO]** Referência principal: **Ilha da Maré**, Ato 1 do PoE 1. Cenário de praiazinha no estilo do PoE 1.
+- **[DECIDIDO]** É a **primeira fase do sonho**. Clima: praia toda **neblinada, de tempo ruim**, como a do PoE 1. **[TESTE]** Céu cinza, areia molhada, mar escuro e agitado, neblina passando e chuvisco; cor quase apagada, e o sangue e os avisos do chefe são o que mais chama atenção.
 - **[DECIDIDO]** Caminho bem linear, com pequenas diferenças a cada vez. Pode seguir o mapa Praia do PoE 1: corredor largo, às vezes com água rasa de um lado, e a arena do chefe no fim.
 - **[DECIDIDO]** Mapa procedural **horizontal**: nada de quatro direções nem labirinto. Vai para a frente até achar o chefe. A faixa de areia sobe e desce, mas a **água fica sempre embaixo e a areia sempre em cima**. **[PENDENTE]** O que fecha o lado de cima (sugestão do Claude: barranco de pedra e mato).
 - **[DECIDIDO]** Monstros: **só canibais** (o Andarilho da Maré saiu desta fase; fica guardado para outra).
