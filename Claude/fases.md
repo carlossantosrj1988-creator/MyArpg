@@ -103,7 +103,7 @@
 
 - **[DECIDIDO]** É o chefe do começo do **PoE 2** (The Bloated Miller), com a ficha de lá transposta para a nossa base.
 - Conferido no PoE 2: 457 de vida no nível 1, cerca de 30x um monstro comum de lá (uns 15); dano 1,9x; um ataque a cada 1,995 s; 0% em todas as resistências; só dano físico; não faz crítico na ficha.
-- **[DECIDIDO]** Vida: **metade do PoE**, porque na fase não dá para equipar nada e o jogador chega com a arma básica. Transposto: **300** (15x o comum; seria 600). Uns 40 s de luta com a espada do começo.
+- **[DECIDIDO]** Vida: **metade do PoE**, porque na fase não dá para equipar nada e o jogador chega com a arma básica. São os 457 de lá divididos por dois: **228** (11,4x o nosso comum). Uns 30 s de luta com a espada do começo.
 - **[DECIDIDO]** O resto como lá: dano **6 a 10** (1,9x), **0,5** ataque por segundo, resistências 0. Crítico 3%, o nosso de único.
 - Ataques, todos físicos:
   1. Tapa com a mão esquerda: ataque, corpo a corpo.
