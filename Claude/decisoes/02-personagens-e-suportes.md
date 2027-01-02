@@ -68,19 +68,19 @@ Nomes **[DECIDIDO]** pelo Carlos: **Ataque Duplo**, **Ataque Elemental** e **Tir
   - Caos: Chance to Poison, Vile Toxins, Withering Touch, Decay.
   - O jogo **não tem precisão** (descartada antes). Com ataque de varinha existindo, ligam as suportes Bolha Instável e Fogo-fátuo.
 - **Scorching Ray, ficha montada pelo Claude e vista pelo Carlos, que só mudou a Mana (o resto é [TESTE]):**
-  - Magia, fogo, canalizada, dano com o tempo. Segura o botão e sai um raio reto de 340 px (o alcance dos tiros). Pega **todo mundo na linha**, como no PoE. Não é golpe: sem crítico, e a defesa não conta.
+  - Magia, fogo, canalizada, dano com o tempo. Liga e sai um raio reto de 340 px (o alcance dos tiros). Pega **todo mundo na linha**, como no PoE. Não é golpe: sem crítico, e a defesa não conta.
   - Não usa o dano da arma. Dano de fogo por segundo no 1º estágio, do nível 1 ao 10: 1 / 1,4 / 1,9 / 2,6 / 3,5 / 4,7 / 6,3 / 8,5 / 11,5 / 15.
   - A cada 0,22 s no raio, mais um estágio, até 8; cada um soma 80% (no 8º, 6,6 vezes): 6,6 / 9,2 / 12,5 / 17,2 / 23,1 / 31,0 / 41,6 / 56,1 / 75,9 / 99,0. Velocidade de conjuração faz os estágios subirem mais rápido.
   - Saiu do raio, continua queimando por 1,5 s. No 8º estágio, o alvo fica com 25% a menos de resistência a fogo por 4 s.
   - **[DECIDIDO]** Mana: **0,8 por segundo** (Carlos). **[TESTE]** igual em todos os níveis.
-  - **[TESTE]** Ela anda com metade da velocidade enquanto solta o raio (no PoE fica parada). Sugestão do Claude, sem objeção.
+  - **[DECIDIDO]** **Não precisa ficar apertando:** um toque liga, outro desliga. Ligado, ela **anda com 100% da velocidade**. **[TESTE]** o raio mira sozinho no alvo, como as outras, e apaga se a Mana acabar.
 - **Righteous Fire, ficha montada pelo Claude a pedido do Carlos (tudo [TESTE], esperando ele ver):**
   - Magia, fogo, área, dano com o tempo. **Liga e desliga** com um toque; ligada, ela anda e usa as outras normalmente. Não gasta Mana: o preço é a Vida.
   - **Ela se queima:** 10% da Vida máxima (e do Escudo) por segundo, em todos os níveis; a resistência a fogo dela desconta (30% = 7; 60%, o teto, = 4). Uma poção (10% por segundo) paga a queima inteira. No PoE são 90% da Vida e 70% do Escudo; aqui a Vida base é 50, o teto de resistência é 60 e não há regeneração de Vida de base.
   - **Queima em volta:** % da Vida máxima (+ Escudo) por segundo, como fogo: 8% no nível 1, +1,5 por nível (21,5% no 10). No PoE, 70%. Com 50 de Vida = 4 por segundo; com 200 de Vida no nível 10 = 43.
   - Raio de 1,8 m no nível 1 a 2,3 m no 10 (igual ao PoE).
   - **Dano de magia:** 20% a mais no nível 1, +2 por nível (38% no 10). Vale para a Scorching Ray e, pela conversão, para a habilidade do Carlos.
-  - **[PENDENTE]** Quando apaga sozinha: no PoE é com 1 de Vida; sugestão do Claude é com 20% da Vida, por causa da morte permanente.
+  - **[TESTE]** Apaga sozinha com 20% da Vida, por causa da morte permanente (no PoE é com 1 de Vida). Sugestão do Claude, sem objeção.
 - **Números do PoE 1 (referência, nada decidido):** Scorching Ray: 13,7 de fogo por segundo no nível 1, até 8 estágios, cada um a mais soma 80%, no máximo tira 25% da resistência a fogo, Mana 2 a 5, queima por 1,5 s depois de sair. Righteous Fire: por segundo ela perde 90% da Vida máxima e 70% do Escudo, e causa 70% da Vida e 70% do Escudo em volta; raio de 1,8 a 2,3 m; 20% a 39% mais dano de magia; acaba quando ela chega a 1 de Vida.
 - **[PENDENTE]** Se são 3 ou 4 no total (o Carlos chamou a dele de quarta), os nomes e números, o que a queimadura faz, e a ascendência.
 
