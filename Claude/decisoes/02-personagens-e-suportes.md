@@ -51,7 +51,7 @@ Nomes **[DECIDIDO]** pelo Carlos: **Ataque Duplo**, **Ataque Elemental** e **Tir
   - **[DECIDIDO]** **50% de chance de queimar**, igual em todos os níveis da habilidade. **[TESTE]** crítico não garante a queimadura, só a deixa mais forte (como no PoE 2).
   - **[TESTE]** Duas queimaduras no mesmo alvo não somam: só a mais forte causa dano (como no PoE).
   - **[DECIDIDO]** Números do Carlos: **90%** do dano da varinha no nível 1, **+7,6** por nível (158,4% no 10, somando); **90%** da velocidade de ataque da varinha.
-  - **[DECIDIDO]** **100% dos modificadores de dano de magia também valem para os ataques** dela, **+5,6** por nível (150,4% no 10, somando). Assim a varinha de magia e o bônus da Righteous Fire servem para ela. **[DECIDIDO]** **Só os de dano.** Crítico de magia e velocidade de conjuração não entram: o crítico vem da base da varinha, da árvore e dos outros itens.
+  - **[DECIDIDO]** **100% dos modificadores de dano de magia também valem para os ataques** dela, **+5,6** por nível (150,4% no 10, somando). Assim a varinha de magia serve para ela. **[DECIDIDO]** **Só os de dano.** Crítico de magia e velocidade de conjuração não entram: o crítico vem da base da varinha, da árvore e dos outros itens.
   - **[DECIDIDO]** **Ideia da build** (Carlos): o máximo de **dano de ataque** com **crítico alto**, vindo da base da varinha, para sempre criticar e jogar um número grande na queimadura. Golpe de 1000 = **1200 por segundo** de DoT por 5 segundos, e não 200.
   - **[TESTE]** Sugestão do Claude: Mana de 2 / 4 / 6 / 8 nos níveis 1-2, 3-5, 6-8 e 9-10.
   - **[PENDENTE]** Nome.
@@ -79,7 +79,7 @@ Nomes **[DECIDIDO]** pelo Carlos: **Ataque Duplo**, **Ataque Elemental** e **Tir
   - **Ela se queima:** 10% da Vida máxima (e do Escudo) por segundo, em todos os níveis; a resistência a fogo dela desconta (30% = 7; 60%, o teto, = 4). Uma poção (10% por segundo) paga a queima inteira. No PoE são 90% da Vida e 70% do Escudo; aqui a Vida base é 50, o teto de resistência é 60 e não há regeneração de Vida de base.
   - **Queima em volta:** % da Vida máxima (+ Escudo) por segundo, como fogo: 8% no nível 1, +1,5 por nível (21,5% no 10). No PoE, 70%. Com 50 de Vida = 4 por segundo; com 200 de Vida no nível 10 = 43.
   - Raio de 1,8 m no nível 1 a 2,3 m no 10 (igual ao PoE).
-  - **Dano de magia:** 20% a mais no nível 1, +2 por nível (38% no 10). Vale para a Scorching Ray e, pela conversão, para a habilidade do Carlos.
+  - **[DECIDIDO]** **Não dá dano de magia nem nenhum buff** (Carlos): no PoE muita gente ligava a Righteous Fire só pelo buff. Aqui ela serve para queimar quem está em volta.
   - **[TESTE]** Apaga sozinha com 20% da Vida, por causa da morte permanente (no PoE é com 1 de Vida). Sugestão do Claude, sem objeção.
 - **Números do PoE 1 (referência, nada decidido):** Scorching Ray: 13,7 de fogo por segundo no nível 1, até 8 estágios, cada um a mais soma 80%, no máximo tira 25% da resistência a fogo, Mana 2 a 5, queima por 1,5 s depois de sair. Righteous Fire: por segundo ela perde 90% da Vida máxima e 70% do Escudo, e causa 70% da Vida e 70% do Escudo em volta; raio de 1,8 a 2,3 m; 20% a 39% mais dano de magia; acaba quando ela chega a 1 de Vida.
 - **[PENDENTE]** Se são 3 ou 4 no total (o Carlos chamou a dele de quarta), os nomes e números, o que a queimadura faz, e a ascendência.
