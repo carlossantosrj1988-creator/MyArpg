@@ -111,10 +111,10 @@ export class FlameSkills {
 
   // Todos os feixes de agora: o dela, os do Espalhado e os do Prisma
   castRays(gems, range) {
-    const { beamSpread, prism } = SUPPORT_RULES;
+    const { beamSpread, prism, lighthouse } = SUPPORT_RULES;
     const count = 1 + (gems.has('beam-spread') ? beamSpread.beams : 0);
     const spin = gems.has('lighthouse');
-    const most = getBeamTargets(this.charges);
+    const most = Math.ceil(getBeamTargets(this.charges) * (spin ? lighthouse.targets : 1));
     const rays = Array.from({ length: count }, (_, i) => {
       // Parado: o do meio mira, os outros abrem para os lados. Girando: divididos na volta inteira
       const turn = spin ? i * Math.PI * 2 / count : Math.ceil(i / 2) * (i % 2 ? 1 : -1) * beamSpread.angle;

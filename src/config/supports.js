@@ -25,7 +25,7 @@ const gem = (id, poe, name, rarity, tags, text) =>
 export const SUPPORT_GEMS = Object.freeze([
   gem('beam-spread', 'Scattershot Beam', 'Feixe Espalhado', 'rare', ['beam'], 'Saem mais 2 feixes, abertos em leque. Quem está em dois feixes queima uma vez só'),
   gem('prism', 'Refracted Prism', 'Prisma', 'uncommon', ['beam'], 'Da ponta do feixe nascem mais 2, cada um em um inimigo perto que nenhum feixe pegou'),
-  gem('lighthouse', 'do Carlos', 'Farol', 'epic', ['beam'], 'Seus feixes ficam sempre acesos e giram em volta de você, mas ficam 20% mais curtos'),
+  gem('lighthouse', 'do Carlos', 'Farol', 'epic', ['beam'], 'Seus feixes ficam sempre acesos e giram em volta de você, mas ficam 20% mais curtos e pegam metade dos alvos'),
   gem('splash', 'Melee Splash', 'Respingo', 'common', ['attack', 'melee', 'strike'], 'O golpe se espalha em volta do alvo. Os vizinhos levam 25% menos dano'),
   gem('ancestral', 'Ancestral Call', 'Chamado dos Ancestrais', 'common', ['attack', 'melee', 'strike'], 'O golpe acerta 2 alvos a mais ao mesmo tempo, com 19% menos dano neles'),
   gem('trauma', 'Trauma', 'Trauma', 'uncommon', ['attack', 'melee', 'strike', 'sword'], 'Cada golpe dá uma pilha de Trauma por 5 segundos. Cada pilha soma 2 a 3 de dano físico e faz você se machucar ao golpear'),
@@ -88,6 +88,6 @@ export const SUPPORT_RULES = Object.freeze({
   unleash: { seal: 900, limit: 3, less: 45, gap: 90 },
   beamSpread: { beams: 2, angle: Math.PI / 9 }, // 20 graus entre um e outro
   prism: { beams: 2, range: 170 },
-  lighthouse: { lap: 2400, shorter: 20 }, // ms por volta; % a menos no alcance (Carlos)
+  lighthouse: { lap: 2400, shorter: 20, targets: 0.5 }, // ms por volta; % a menos no alcance; parte dos alvos, arredondada para cima (Carlos)
   gluttony: { casts: 10, duration: 4000, projectiles: 5 }
 });

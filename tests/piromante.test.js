@@ -201,13 +201,13 @@ test('Prisma: da ponta nascem 2, em quem nenhum feixe pegou, e não passa de lon
   assert.equal(new Set(list).size, list.length);
 });
 
-test('Farol: gira sempre aceso, 20% mais curto e com os mesmos alvos, e as cargas não caem entre uma volta e outra', () => {
+test('Farol: gira sempre aceso, 20% mais curto e com metade dos alvos, e as cargas não caem entre uma volta e outra', () => {
   const line = [60, 100, 140, 180, 220, 300].map((x) => foe({ x }));
   const { flames, go } = beamWith(['lighthouse'], line, 8);
   let most = 0;
   for (let i = 0; i < 130; i++) { go(20); most = Math.max(most, flames.beam.hits.length); }
-  assert.equal(most, 5);
-  assert.ok(line.slice(0, 5).every(({ lost }) => lost > 0));
+  assert.equal(most, 3); // 5 alvos viram 3
+  assert.ok(line.slice(0, 3).every(({ lost }) => lost > 0) && line[3].lost === 0);
   const alone = beamWith(['lighthouse'], [foe({ x: 300 })], 8), near280 = beamWith(['lighthouse'], [foe({ x: 280 })], 8); // 340 menos 20% = 272, mais o corpo
   alone.go(2600); near280.go(2600);
   assert.ok(alone.system.group.getChildren()[0].lost === 0 && near280.system.group.getChildren()[0].lost > 0);
