@@ -1,10 +1,15 @@
 import { BEAM } from '../config/afflictions.js';
+import { drawRunes } from './fireRunes.js';
 
 const P = 2; // um ponto do desenho, como nos personagens
 const snap = (value) => Math.round(value / P) * P;
 const TONES = { white: 0xffffff, pale: 0xfff0a0, gold: 0xffb02a, fire: 0xff5a1a, dark: 0x9a1e10, smoke: 0x33201e };
+const RUNE = { halo: 0xe8581a, ink: 0xffe890, glow: 0xffffff, tip: 0xffffff, ash: 0xffb02a };
+const DEEP = [0x6e120c, 0x86180c, 0xa4240e, 0x86180c]; // a brasa de dentro, onde as runas são escritas
 const BURN = 380; // ms de cada labareda no corpo de quem queima
 const MOST = 40; // corpos com labareda ao mesmo tempo
+
+const sunRoom = (c) => 6 + c * 10; // o espaço do sol da mão
 
 // O fogo da Piromante: o Feixe Solar, o Manto, as labaredas de quem está queimando e as pegadas de brasa. Só desenho.
 export class FlameArt {
@@ -43,7 +48,7 @@ export class FlameArt {
     const [cos, sin] = [Math.cos(angle), Math.sin(angle)];
     this.power = (this.power ?? 0) + (charges / BEAM.charges - (this.power ?? 0)) * 0.08; // cresce sem pular
     const c = this.power, wild = c * c;
-    const half = 3 + c * 10;
+    const half = 3 + c * 13;
     const bend = (d) => (Math.sin(d * 0.05 - t * 13) * 6 + Math.sin(d * 0.12 - t * 23) * 3) * wild * Math.min(1, d / 90);
     const at = (d, side) => [x + cos * d - sin * side, y + sin * d + cos * side];
     const put = (g, d, side, color, size, alpha) => this.dot(g, ...at(d, side), color, size, alpha);
@@ -64,11 +69,14 @@ export class FlameArt {
     }
     // O raio: faixas de cor de fogo correndo por dentro, e o miolo claro
     const bands = [TONES.fire, 0xff7a1e, TONES.gold, 0xffd24a, TONES.gold, 0xff7a1e];
-    for (const [layer, wide] of [[0, 1], [1, 0.72], [2, 0.34 + c * 0.08]]) for (let d = from; d < length; d += step) {
+    const room = Math.max(0, Math.min(1, (c - 0.12) / 0.2)); // o miolo claro se abre e vira a moldura da brasa
+    for (const [layer, wide] of [[0, 1], [1, 0.84], [2, 0.34 + room * 0.4], ...(room ? [[3, room * 0.62]] : [])]) for (let d = from; d < length; d += step) {
       const open = Math.min(1, (d - from) / 30 + 0.35), flow = Math.floor(d / 11 - t * 22);
-      const color = layer === 0 ? TONES.fire : layer === 1 ? bands[((flow % 6) + 6) % 6] : c > 0.45 ? TONES.white : TONES.pale;
+      const color = layer === 0 ? TONES.fire : layer === 1 ? bands[((flow % 6) + 6) % 6] : layer === 3 ? DEEP[((Math.floor(d / 9 - t * 9) % 4) + 4) % 4] : c > 0.45 ? TONES.white : TONES.pale;
       put(high, d, bend(d), color, Math.max(1, Math.round((half * (1 + Math.sin(d * 0.16 - t * 18) * 0.12 * c)) * open * wide * 2 / P)));
     }
+    // Por dentro, as runas: uma faísca escreve, a runa acende e se desfaz. Mais carga, mais runas e maiores (Carlos)
+    drawRunes((d, side, tone, size) => put(high, d, bend(d) + side, RUNE[tone], size), { t, from: from + sunRoom(c), to: length - half, power: c, tall: half * 0.52, grain: P });
     // Labaredas que se soltam e giram em volta, só com bastante carga
     if (c > 0.3) for (let i = 0; i < Math.round(c * 22); i++) {
       const d = from + ((i * 71 + t * 330) % Math.max(1, length - from)), spin = Math.sin(d * 0.06 - t * 10 + (i % 2) * Math.PI);
