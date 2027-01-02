@@ -134,6 +134,13 @@ Hoje a única canalizada é o **Feixe Solar**. No código: `FlameSkills.interrup
 | PoE 1 | Infused Channelling | 20% mais dano e 12% menos dano recebido canalizando |
 | PoE 1 | Cast while Channelling | canalizando, solta outra magia de tempos em tempos |
 
+**Respostas do Carlos:**
+
+- **[DECIDIDO]** **Feixe Espalhado** (Scattershot Beam): entra, e **não aumenta dano**. Só os 2 feixes a mais. **[PENDENTE]** quanto de dano cada feixe extra faz.
+- **[DECIDIDO]** **Feixe Focado** (Focused Beam): **fora**, específico demais.
+- **[PENDENTE]** **Prisma** (Refracted Prism): ele perguntou se é como o Chain. É parecido: no TLI as refrações saem todas da ponta do feixe, uma para cada inimigo não atingido; no Chain, o mesmo projétil pula de um para o outro. Falta ele escolher o jeito.
+- **[PENDENTE]** Os de canalizar.
+
 Os números mudam com o nível do suporte lá; são só referência. Empowered Channeling (TLI) existe, mas a página não mostrou o efeito. Os suportes de repetir (Multistrike e parecidos) não servem em canalizada no TLI.
 
 ## Tipos (tags)
