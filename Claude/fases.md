@@ -23,7 +23,6 @@
   - **[DECIDIDO]** O começo é mais calmo e vai crescendo. O jogo sorteia os bandos com um limite de bandos **juntos no mesmo lugar**, pelo nível: no máximo 2 no nível 1, até 5 ou 6 mais para a frente. **[TESTE]** Níveis 1, 20, 40, 60 e 80: 2, 3, 4, 5 e 6.
   - **[DECIDIDO]** A ideia principal é **agrar**: o jogador pode puxar vários bandos e lutar com todos. Mas eles não acompanham para sempre: têm o limite da tela e desistem. **[TESTE]** Quem desiste volta para o lugar dele.
 - **[DECIDIDO]** Por enquanto só matar monstros. Depois entram baús e coisas para interagir (exemplos do Carlos, tipo as ligas do PoE), então o mapa precisa ter espaço para isso. **[TESTE]** O sorteio já separa clareiras, que por enquanto levam bandos.
-- **[TESTE]** O chefe invoca afogados saindo da areia, que só existem na luta dele e não dão XP.
 - **[PENDENTE]** Nomes; números; visual de cada um.
 
 ## Como o mapa é sorteado
@@ -104,11 +103,13 @@
 
 - **[DECIDIDO]** É o chefe do começo do **PoE 2** (The Bloated Miller), com a ficha de lá transposta para a nossa base.
 - Conferido no PoE 2: 457 de vida no nível 1, cerca de 30x um monstro comum de lá (uns 15); dano 1,9x; um ataque a cada 1,995 s; 0% em todas as resistências; só dano físico; não faz crítico na ficha.
-- **[PENDENTE]** Transposto: vida **600** (30x o comum), dano **6 a 10** (1,9x), **0,5** ataque por segundo, resistências 0. Crítico 3%, o nosso de único.
+- **[DECIDIDO]** Vida: **metade do PoE**, porque na fase não dá para equipar nada e o jogador chega com a arma básica. Transposto: **300** (15x o comum; seria 600). Uns 40 s de luta com a espada do começo.
+- **[DECIDIDO]** O resto como lá: dano **6 a 10** (1,9x), **0,5** ataque por segundo, resistências 0. Crítico 3%, o nosso de único.
 - Ataques, todos físicos:
   1. Tapa com a mão esquerda: ataque, corpo a corpo.
   2. Golpe de tora: ataque, corpo a corpo, empurra.
   3. Onda no chão: avisa em vermelho, bate a tora e a onda sai em linha reta. Ataque, área. Não dá para bloquear, só sair.
   4. Investida: corre 69% mais rápido e bate até 50% more conforme a distância. Ataque, corpo a corpo, movimento. Não dá para bloquear.
-  5. Grito: chama afogados (já anotado).
-- **[PENDENTE]** Ficha do afogado, quantos vêm e de quanto em quanto tempo.
+  5. Grito: chama **canibais mortos-vivos**.
+- **[DECIDIDO]** **Canibal morto-vivo**: a fase só tem canibais, então quem vem é a versão morta deles (nada de afogado). Tem a **metade de tudo** do canibal comum: vida 10, dano 1,5 a 2,5, 0,4 ataque por segundo, anda a 50 e corre a 81.
+- **[TESTE]** Sai da areia, 4 por grito, com o chefe em 2/3 e em 1/3 da vida. Não dá XP nem item, como todo revivido.
