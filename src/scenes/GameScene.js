@@ -17,7 +17,7 @@ import { FaithShieldSystem } from '../systems/FaithShieldSystem.js';
 import { GhostShroudSystem } from '../systems/GhostShroudSystem.js';
 import { GhostEffects } from '../ui/GhostEffects.js';
 import { PlayerLifeSystem } from '../systems/PlayerLifeSystem.js';
-import { EnergyShieldSystem } from '../systems/EnergyShieldSystem.js';
+import { EnergyShieldSystem, getShieldLimit } from '../systems/EnergyShieldSystem.js';
 import { RegenerationSystem } from '../systems/RegenerationSystem.js';
 import { PotionSystem } from '../systems/PotionSystem.js';
 import { SpiritSystem } from '../systems/SpiritSystem.js';
@@ -291,8 +291,18 @@ export class GameScene extends Phaser.Scene {
     this.equipment.refresh();
     this.twin.refresh();
     this.mobility.setLevel(result.level);
+    this.restoreOnLevelUp();
     showLevelUp(this, this.player);
     this.events.emit('level-up', result.level);
+  }
+
+  // Subiu de nível: Vida, Mana e Escudo de Vida cheios (o Escudo, até onde ele pode voltar)
+  restoreOnLevelUp() {
+    const { stats } = this.player;
+    if (stats.life.isDead) return;
+    stats.life.refill();
+    stats.mana.refill();
+    stats.energyShield.set(Math.max(stats.energyShield.hp, getShieldLimit(stats)));
   }
 
   // Irmãos de Combate: a duplicata entra, ou sai se a passiva foi tirada

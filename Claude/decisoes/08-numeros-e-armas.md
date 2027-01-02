@@ -16,6 +16,7 @@
 - Conversões, regeneração e recarga continuam as do `CONTEXT.md`.
 - **[DECIDIDO]** Defesa por Força: **+0,1 a cada 10 de FOR**, por causa da lógica da defesa. Já no jogo (antes era +0,2).
 - **[DECIDIDO]** Por nível: **+1 de Vida e +0,5 de Mana**. Já no jogo. No nível 100 são +99 e +49,5.
+- **[DECIDIDO]** Ao **subir de nível**, a Vida, a Mana e o Escudo de Vida (se tiver) enchem na hora (0.76).
 
 **[DECIDIDO]** O **Power LV é baixo**. Os extremos são surreais, coisa de build lendária, e não a meta do fim do jogo. Cada ponto conta.
 
