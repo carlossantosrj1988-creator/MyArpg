@@ -2,6 +2,8 @@
 
 Registro do que foi feito. Novas atualizações entram no fim do arquivo.
 
+**Conversa nova? Comece por `Claude/retomada.md`.**
+
 ## Visão geral
 
 ARPG para celular em Phaser 4.3.0 (CDN), JavaScript em módulos, sem build.
@@ -367,3 +369,8 @@ Testado em navegador com toque simulado (dano, morte, três reinícios, joystick
 - **0.68:** Combatente de corpo inteiro na luta e minimapa (toque ou R2). O Carlos jogou a 0.67 do zero: "Espetacular", e achou difícil sem saber montar build. Detalhes em `Claude/fases.md`.
 - 0.87: **Piromante**. Regras em `src/config/afflictions.js` e `src/config/skills.js` (pyre, toggle, rows), luta em `Afflictions.js`, `FlameSkills.js` e `CombatSystem.ignite`, desenho em `src/ui/FlameArt.js` e `src/title/pyroBody.js`. `PlaneRenderer.who` diz qual personagem as telas desenham; a base e a partida põem o do registro. `SupportSystem.using` é a habilidade de ataque, `toggles` são as de ligar. Ascendência por personagem: `PassiveTree(data, personagem)`. Testes em `tests/piromante.test.js`.
 - 0.88: a Língua de Fogo virou **FEIXE SOLAR** (o id continua `lingua`, por causa dos registros): cargas em `FlameSkills.charges`, regras em `BEAM`. Dano com o tempo fracionado a cada quadro (`soften(..., flow)`).
+- 0.89 a 0.99: o Feixe Solar ganhou alcance por área, 50% de dano por carga e os suportes Feixe Espalhado, Prisma e Farol; o Manto Ardente começa em 7% da Vida.
+- 0.100: tipo Anel e Anel Distante (`FlameSkills.placeRing`). O Manto não tem mais o tipo Magia (`AttackSystem.getFlame`).
+- 0.101: PIRA com projéteis (`getPyreTargets` em `basicAttack.js`), ignição com `melt` (Combustão) e `spreads` (Queimada) em `Afflictions.js`. Constelação nova entra **por último** em `passiveTreeEdits.add`: é a ordem que dá o nome. Depois, rodar `tools/mapa-passivas.mjs`.
+- 0.102: Equilíbrio (`Afflictions.unbalance`, `getWeakened`) e Foco Elemental (`noAilments`).
+- 02/01/2027: **troca de conversa**, a pedido do Carlos. Resumo em `Claude/retomada.md`; ferramentas de teste guardadas em `tools/testes/`.
