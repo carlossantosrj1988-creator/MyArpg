@@ -32,6 +32,7 @@ const TITLES = { equip: 'EQUIPAR', craft: 'OFICINA', chest: 'BAÚ', stage: 'ITEN
 const DOLL = [['hand1', 'head', 'chest', 'gloves', 'ring1'], ['hand2', 'amulet', 'belt', 'legs', 'ring2']];
 const PLACES = { craft: 'forge', chest: 'vault' }; // o cenário de cada tela. Nas outras, o lugar em que ele está
 const BAG_COLUMNS = 4;
+const TWICE = 600; // ms entre os dois toques que identificam ou equipam
 const DETAILS = ['range', 'evasionMelee', 'evasionProjectile', 'evasionArea']; // com o resto dos OUTROS, ficam para a tela de Status
 const TEST_MODS = MONSTER_MODS.filter(({ waits, needs }) => !waits && needs !== 'area').sort((a, b) => a.name.localeCompare(b.name));
 const TEST_DROPS = [1, 10, 50];
@@ -130,9 +131,9 @@ export class ItemsPanel {
     if (action === 'close') return this.hide();
     if (action === 'who') this.look(!this.game.twin?.getView || this.game === this.main);
     if (action === 'revive' && !this.game.twin.revive()) this.message = 'Você não tem um Continue.';
-    if (action === 'bag') this.select(this.inventory.items[index]);
-    if (action === 'gear') { if (this.fits.includes(slot)) this.target = slot; else if (this.equipment.slots[slot]) this.select(this.equipment.slots[slot]); }
-    if (action === 'stash') this.select(this.stash.items[index]);
+    if (action === 'bag') this.tap(this.inventory.items[index]);
+    if (action === 'gear') { if (this.fits.includes(slot)) { if (this.stash) this.wear(item, slot); else this.target = slot; } else if (this.equipment.slots[slot]) this.select(this.equipment.slots[slot]); }
+    if (action === 'stash') this.tap(this.stash.items[index]);
     if (action === 'stone') this.select(this.stones.items[index]);
     if (action === 'tier') { this.tier = Number(index); this.select(null); }
     if (action === 'kept') this.select(this.stoneStash.getTier(this.tier)[index]);
@@ -148,8 +149,6 @@ export class ItemsPanel {
     if (action === 'socket') this.select({ kind: 'support', id: this.game.supports.slots[index], slot: Number(index) });
     if (action === 'put') { const done = this.game.supports.equip(item.id, Number(index)); this.report(done); if (done.ok) { this.select({ kind: 'support', id: item.id, slot: Number(index) }); this.bag.scrollTop = 0; } }
     if (action === 'pull') { this.game.supports.unequip(item.slot); this.select(null); }
-    if (action === 'identify') item.identified = true;
-    if (action === 'equip') this.report(this.equipment.equip(item, slot));
     if (action === 'unequip') this.report(this.equipment.unequip(this.equipment.getSlotOf(item)));
     if (action === 'craft') this.crafting = this.crafting === null ? '' : null;
     if (action === 'coin') this.crafting = slot;
@@ -166,6 +165,25 @@ export class ItemsPanel {
     }
     if (action === 'give') this.give(Number(index));
     this.render();
+  }
+
+  // Um toque escolhe. O segundo, na base: o que não foi identificado se revela, e o identificado vai para o corpo
+  tap(item) {
+    const now = performance.now();
+    const again = item && item === this.selected;
+    const quick = item === this.tapped?.item && now - this.tapped.at < TWICE;
+    this.tapped = { item, at: now };
+    if (again && this.stash && !item.identified) { item.identified = true; this.tapped = null; this.selected = null; this.select(item); this.flash = true; return; }
+    if (again && quick && this.stash && this.mode === 'equip' && this.target) { this.wear(item, this.target); return; }
+    this.select(item);
+  }
+
+  // Veste e fecha a descrição; se não der, diz por quê
+  wear(item, slot) {
+    if (!item.identified) { this.message = 'Toque duas vezes nele para identificar.'; return; }
+    const done = this.equipment.equip(item, slot);
+    this.report(done);
+    if (done.ok) { this.select(null); this.tapped = null; }
   }
 
   // Você ou o irmão (ascendência Irmãos de Combate): troca quem a tela mostra e veste
@@ -470,9 +488,8 @@ export class ItemsPanel {
       const current = this.equipment.slots[this.target];
       const lines = item.identified ? compareItems(item, current) : { next: plain(item), current: current ? plain(current) : [] };
       cards = this.buildSmallCard(item, 'NOVO', lines.next) + (current ? this.buildSmallCard(current, `AGORA · ${SLOT_NAMES[this.target].toUpperCase()}`, lines.current) : `<article class="it-small none"><small class="it-tag">AGORA · ${SLOT_NAMES[this.target].toUpperCase()}</small><p class="type">Vazio</p></article>`);
-      const equip = !this.stash ? '' : !item.identified ? '<button type="button" class="main" data-do="identify">IDENTIFICAR</button>'
-        : `<button type="button" class="main" data-do="equip" data-slot="${this.target}" ${missing.length ? 'disabled' : ''}>${this.fits.length > 1 ? `EQUIPAR NA ${SLOT_NAMES[this.target].toUpperCase()}`.replace('NA ANEL', 'NO ANEL') : 'EQUIPAR'}</button>`;
-      actions = this.stash ? `${equip}${bench}${discard}` : `<small>Equipar, só na base</small>${discard}`;
+      const how = item.identified ? missing.length ? '' : '<small class="it-how">2 toques no item, ou 1 no espaço verde: equipa</small>' : '<small class="it-how">2 toques no item: identifica</small>';
+      actions = this.stash ? `${how}${bench}${discard}` : `<small>Equipar, só na base</small>${discard}`;
     }
     const changes = preview && diffSheets(getSheet(this.game), getSheet(preview));
     const broke = preview?.broken.length ? `<p class="it-warn">Vai parar de valer: ${preview.broken.map((one) => getItemName(one)).join(', ')}</p>` : '';
@@ -485,7 +502,6 @@ export class ItemsPanel {
   buildCard(item) {
     const base = getItemBase(item);
     const slot = this.equipment.getSlotOf(item);
-    const missing = this.equipment.getMissing(item);
     const sleeping = slot && !this.equipment.isActive(item);
     const { stats } = this.game.player;
     const hands = base.hands ? ` · ${this.equipment.getHands(item) === 2 ? '2 mãos' : '1 mão'}` : '';
@@ -498,12 +514,8 @@ export class ItemsPanel {
     const bench = item.identified ? '<button type="button" data-do="craft">MOEDAS</button>' : '';
     let actions = `<button type="button" data-do="unequip">TIRAR</button>${bench}`;
     if (!slot) {
-      const slots = this.equipment.getSlotsFor(item);
-      const equip = item.identified
-        ? slots.map((id) => `<button type="button" class="main" data-do="equip" data-slot="${id}" ${missing.length ? 'disabled' : ''}>` +
-          `${slots.length > 1 ? SLOT_NAMES[id].toUpperCase() : 'EQUIPAR'}</button>`).join('')
-        : '<button type="button" class="main" data-do="identify">IDENTIFICAR</button>';
-      actions = `${equip}${bench}<button type="button" class="danger" data-do="discard">${this.confirming ? 'CONFIRMA?' : 'JOGAR FORA'}</button>`;
+      const how = item.identified ? '' : '<small class="it-how">2 toques no item: identifica</small>';
+      actions = `${how}${bench}<button type="button" class="danger" data-do="discard">${this.confirming ? 'CONFIRMA?' : 'JOGAR FORA'}</button>`;
     }
     const discard = `<button type="button" class="danger" data-do="discard">${this.confirming ? 'CONFIRMA?' : 'JOGAR FORA'}</button>`;
     if (!this.stash) actions = slot ? '<small>Só dá para trocar na base</small>' : `<small>Identificar e equipar, só na base</small>${discard}`;

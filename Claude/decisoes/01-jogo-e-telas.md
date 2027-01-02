@@ -43,6 +43,7 @@
    - **[TESTE]** Arco em ruínas = fases, árvore seca = passivas (brilha quando há ponto), forja = oficina, armadura no suporte = equipar, baú = baú, tronco de treino = DPS. O objeto acende e o nome aparece só no instante do toque. Tocar no vazio mostra onde dá para tocar.
    - **[TESTE]** No treino ele usa a arma equipada, com os mesmos golpes e crítico da partida; mostra o DPS medido ao lado do DPS da conta. CONTAS abre o passo a passo.
    - **[TESTE]** O **estandarte com a espada** abre as habilidades (0.29). Na base a vida e a mana enchem.
+   - **[DECIDIDO]** Sem botão de identificar nem de equipar (0.80): **dois toques** no item identificam; no identificado, equipam. Também equipa quem escolhe o item e **toca no espaço dele**.
    - **[DECIDIDO]** Tocar no **próprio personagem**, sentado na fogueira, abre a tela de **Status** (0.71). É a mesma tela da partida e do treino, com Resumo, Ofensiva e Defensiva.
    - **[DECIDIDO]** Tela de Status nova (0.75), no espírito da ficha do **PoE 2**: abas **TUDO**, **OFENSIVA** e **DEFENSIVA**, e **nada rola**: a tela escolhe a maior letra em que tudo cabe (`fit()` em `src/ui/StatusPanel.js`).
    - **[DECIDIDO]** Visual que mistura **medieval e cyberpunk**: o fundo é uma floresta com pedras que vai virando fiação e máquina da esquerda para a direita (`buildTwoWorlds` em `planes.js`, `src/ui/StatusArt.js`, `css/status.css`). As molduras acompanham: pedra e dourado à esquerda, neon à direita.
