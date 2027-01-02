@@ -67,6 +67,13 @@ Nomes **[DECIDIDO]** pelo Carlos: **Ataque Duplo**, **Ataque Elemental** e **Tir
   - Pedras e monstros: veneno (13), sangramento (14), firmeza (22), efeitos elementais (23), chão em chamas (26); nos monstros, 16 e 17.
   - Caos: Chance to Poison, Vile Toxins, Withering Touch, Decay.
   - O jogo **não tem precisão** (descartada antes). Com ataque de varinha existindo, ligam as suportes Bolha Instável e Fogo-fátuo.
+- **Scorching Ray, ficha montada pelo Claude a pedido do Carlos (tudo [TESTE], esperando ele ver):**
+  - Magia, fogo, canalizada, dano com o tempo. Segura o botão e sai um raio reto de 340 px (o alcance dos tiros). Pega **todo mundo na linha**, como no PoE. Não é golpe: sem crítico, e a defesa não conta.
+  - Não usa o dano da arma. Dano de fogo por segundo no 1º estágio, do nível 1 ao 10: 1 / 1,4 / 1,9 / 2,6 / 3,5 / 4,7 / 6,3 / 8,5 / 11,5 / 15.
+  - A cada 0,22 s no raio, mais um estágio, até 8; cada um soma 80% (no 8º, 6,6 vezes): 6,6 / 9,2 / 12,5 / 17,2 / 23,1 / 31,0 / 41,6 / 56,1 / 75,9 / 99,0. Velocidade de conjuração faz os estágios subirem mais rápido.
+  - Saiu do raio, continua queimando por 1,5 s. No 8º estágio, o alvo fica com 25% a menos de resistência a fogo por 4 s.
+  - Mana por segundo: 1,5 / 3 / 5 / 7 (níveis 1-2, 3-5, 6-8 e 9-10).
+  - **[PENDENTE]** Andar canalizando: no PoE ela fica parada; sugestão do Claude é andar com metade da velocidade.
 - **Números do PoE 1 (referência, nada decidido):** Scorching Ray: 13,7 de fogo por segundo no nível 1, até 8 estágios, cada um a mais soma 80%, no máximo tira 25% da resistência a fogo, Mana 2 a 5, queima por 1,5 s depois de sair. Righteous Fire: por segundo ela perde 90% da Vida máxima e 70% do Escudo, e causa 70% da Vida e 70% do Escudo em volta; raio de 1,8 a 2,3 m; 20% a 39% mais dano de magia; acaba quando ela chega a 1 de Vida.
 - **[PENDENTE]** Se são 3 ou 4 no total (o Carlos chamou a dele de quarta), os nomes e números, o que a queimadura faz, e a ascendência.
 
