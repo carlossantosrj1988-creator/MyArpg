@@ -13,7 +13,7 @@ export const BEAM = Object.freeze({
   linger: 1500, width: 15, turn: 7, // turn: radianos por segundo
   exposure: 25, exposed: 4000
 });
-export const MANTLE = Object.freeze({ share: [8, 1.5], self: 10, stop: 20, radius: [1.8, 2.3] }); // % da Vida máxima por segundo; stop: % da Vida em que apaga
+export const MANTLE = Object.freeze({ share: [7, 1.3], self: 10, stop: 20, radius: [1.8, 2.3] }); // % da Vida máxima por segundo; stop: % da Vida em que apaga
 
 export const getBeamDamage = (level) => level <= 10 ? BEAM.damage[Math.max(1, Math.floor(level)) - 1] : BEAM.damage[9] * BEAM.growth ** (level - 10);
 export const getBeamFactor = (charges) => 1 + charges * BEAM.perCharge / 100;

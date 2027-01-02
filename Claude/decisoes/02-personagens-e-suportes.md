@@ -91,7 +91,7 @@ Nomes **[DECIDIDO]** pelo Carlos: **Ataque Duplo**, **Ataque Elemental** e **Tir
 - **Righteous Fire, ficha montada pelo Claude a pedido do Carlos (tudo [TESTE], esperando ele ver):**
   - Magia, fogo, área, dano com o tempo. **Liga e desliga** com um toque; ligada, ela anda e usa as outras normalmente. Não gasta Mana: o preço é a Vida.
   - **Ela se queima:** 10% da Vida máxima (e do Escudo) por segundo, em todos os níveis; a resistência a fogo dela desconta (30% = 7; 60%, o teto, = 4). Uma poção (10% por segundo) paga a queima inteira. No PoE são 90% da Vida e 70% do Escudo; aqui a Vida base é 50, o teto de resistência é 60 e não há regeneração de Vida de base.
-  - **Queima em volta:** % da Vida máxima (+ Escudo) por segundo, como fogo: 8% no nível 1, +1,5 por nível (21,5% no 10). No PoE, 70%. Com 50 de Vida = 4 por segundo; com 200 de Vida no nível 10 = 43.
+  - **Queima em volta:** % da Vida máxima (+ Escudo) por segundo, como fogo: **[DECIDIDO]** (0.99) **7% no nível 1**, para dar **3,5 por segundo** com 50 de Vida (era 8%, 4 por segundo). **[TESTE]** +1,3 por nível, a mesma progressão diminuída junto: 18,7% no 10 (era 21,5%).
   - Raio de 1,8 m no nível 1 a 2,3 m no 10 (igual ao PoE).
   - **[DECIDIDO]** **Não dá dano de magia nem nenhum buff** (Carlos): no PoE muita gente ligava a Righteous Fire só pelo buff. Aqui ela serve para queimar quem está em volta.
   - **[TESTE]** Apaga sozinha com 20% da Vida, por causa da morte permanente (no PoE é com 1 de Vida). Sugestão do Claude, sem objeção.

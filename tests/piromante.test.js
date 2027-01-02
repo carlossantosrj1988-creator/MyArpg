@@ -108,7 +108,7 @@ test('dano com o tempo escorre em frações, sem esperar juntar 1', () => {
   near(enemy.lost, 0.02);
 });
 
-test('MANTO ARDENTE: 8% da Vida em volta, 10% em mim, e apaga com 20%', () => {
+test('MANTO ARDENTE: 7% da Vida em volta, 10% em mim, e apaga com 20%', () => {
   const { stats, attacks } = hero({ manto: 1 });
   const [close, far] = [foe({ x: 60 }), foe({ x: 200 })];
   const system = field(close, far);
@@ -116,7 +116,7 @@ test('MANTO ARDENTE: 8% da Vida em volta, 10% em mim, e apaga com 20%', () => {
   const flames = new FlameSkills({ player: { x: 0, y: 0 }, enemySystem: system, attacks, walls: { solid: [] }, onSelfBurn: (amount) => { burned += amount; stats.life.set(stats.life.hp - amount); } });
   flames.toggle('manto');
   run(system, 1000, (delta) => flames.update(delta));
-  near(burned, 5); near(close.lost, 4, 1); assert.equal(far.lost, 0);
+  near(burned, 5); near(close.lost, 3.5, 0.1); assert.equal(far.lost, 0);
   run(system, 9000, (delta) => flames.update(delta));
   assert.equal(flames.isOn('manto'), false);
   near(stats.life.hp, 10, 0.2);
@@ -125,8 +125,8 @@ test('MANTO ARDENTE: 8% da Vida em volta, 10% em mim, e apaga com 20%', () => {
 test('as de ligar não tomam o lugar do ataque, e o Status soma tudo', () => {
   const { supports, attacks } = hero({ lingua: 1, pira: 1, manto: 1 });
   assert.deepEqual([supports.skill, supports.using, attacks.current().skill.id, attacks.resting], ['lingua', 'pira', 'pira', false]);
-  near(attacks.getFlamesDps(), 5 + 4);
-  assert.ok(attacks.getDps() > 9 + 13.5 * 1.2);
+  near(attacks.getFlamesDps(), 5 + 3.5);
+  assert.ok(attacks.getDps() > 8.5 + 13.5 * 1.2);
   const meter = new DamageMeter(attacks);
   meter.update(0); for (let i = 0; i < 9000; i++) meter.update(100);
   assert.ok(meter.dps > attacks.getDps() * 0.7 && meter.dps < attacks.getDps() * 1.5, `${meter.dps} e ${attacks.getDps()}`);
