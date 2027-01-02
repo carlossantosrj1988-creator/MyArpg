@@ -16,6 +16,8 @@
 - **[DECIDIDO]** Sem portal nem tela de transição: o mapa vai direto até o chefe. Ao encontrar, valem os 3 segundos de invencibilidade (a barra se formando) e a luta começa.
 - **[DECIDIDO]** O mapa é **longo**. Matando pelo menos **metade** dos bandos, o personagem ganha pelo menos 1 nível (1 para 2). Matando todos, talvez chegue ao 3.
   - Conta com o XP atual: 1 para 2 pede 100 e 2 para 3 pede 200. Comum de nível 1 dá 1, mágico 2, raro 4, único 10. Mapa de 300 XP: uns 224 comuns, 25 mágicos, 4 raros e o chefe, em cerca de 30 bandos.
-  - **[PENDENTE]** Manter o XP e ter uns 250 monstros, ou dobrar o XP e ter uns 125.
+  - **[DECIDIDO]** XP como está e muito monstro: uns 250, em uns 30 bandos.
+- **[DECIDIDO]** **Frenético desde o início**: mapa longo e amplo, com bicho em todo lugar e porrada até o chefe.
+- **[DECIDIDO]** Por enquanto só matar monstros. Depois entram baús e coisas para interagir (exemplos do Carlos, tipo as ligas do PoE), então o mapa precisa ter espaço para isso. **[TESTE]** O sorteio já separa clareiras, que por enquanto levam bandos.
 - **[TESTE]** O chefe invoca afogados saindo da areia, que só existem na luta dele e não dão XP.
 - **[PENDENTE]** Nomes; números; visual de cada um.
