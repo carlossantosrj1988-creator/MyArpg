@@ -65,4 +65,5 @@
 
 - **[DECIDIDO]** A cada nível o monstro precisa ganhar atributos, com o PoE 1 de referência.
 - Conferido no PoE 1: uma tabela por nível faz crescer **vida, dano, armadura, evasão e precisão**. Resistência **não** está na tabela: vem do tipo do monstro. Do nível 1 ao 100, a vida vai de 22 a 41.817 e o dano de 5 a 1.758. Mágico tem +50% de vida no nível 1 (+75% no 68) e raro +33% (+100% no 69), fora bônus escondidos.
-- **[PENDENTE]** Proposta do Claude, sobre o nível 1: vida +4% por nível (970 no 100), dano +2,5% (média 46 no 100), defesa +1 e evasão +1 por nível (uns 9% no 100). Resistências continuam em 0, só pela ficha do tipo. Com isso Blindado e Evasivo voltam a funcionar do nível 2 em diante.
+- **[PENDENTE]** Proposta do Claude, sobre o nível 1: vida **+6%** por nível (6.402 no 100), dano +2,5% (média 46 no 100), defesa +1 e evasão +1 por nível (uns 9% no 100). Resistências continuam em 0, só pela ficha do tipo. Com isso Blindado e Evasivo voltam a funcionar do nível 2 em diante.
+- **[DECIDIDO]** O teto de vida é **100.000**, de um chefe no fim do jogo (confirma a métrica de `decisoes/08-numeros-e-armas.md`), então a vida dos monstros pode crescer bem mais. Com +6% por nível e o chefe valendo 15x o comum, o chefe de nível 100 fica com 96 mil.
