@@ -15,6 +15,8 @@ export class FlameSkills {
     this.beam = null; // { angle, length, hits, charges } enquanto sai fogo
     this.charges = 0; // do feixe: ele cresce enquanto queima alguém
     this.wait = 0;
+    this.pause = 0; // ms até o feixe poder voltar
+    this.held = false; // rolando, correndo ou recém-teletransportada: o feixe espera
     this.mantle = null; // { radius }
     this.angle = 0;
   }
@@ -42,13 +44,20 @@ export class FlameSkills {
   cool(id) { if (CHARACTER_SKILLS[id].toggle === 'beam') this.charges = this.wait = 0; }
   quench(id) { if (!this.on.delete(id)) return; this.cool(id); this.onOff?.(id, CHARACTER_SKILLS[id].toggle); }
 
-  update(delta) {
+  // Movimento corta o feixe: ele volta sozinho, sem carga nenhuma (Carlos)
+  interrupt(time = 0) { this.charges = this.wait = 0; this.pause = Math.max(this.pause, time); }
+
+  // moving: está rolando ou correndo agora
+  update(delta, moving = false) {
+    this.pause = Math.max(0, this.pause - delta);
+    this.held = moving || this.pause > 0;
+    if (this.held) this.interrupt();
     this.cold = !this.beam; // acabou de acender: já aponta certo
     this.beam = this.mantle = null;
     for (const id of [...this.on]) {
       const flame = this.attacks.getFlame(id);
       if (!flame) { this.on.delete(id); continue; }
-      if (flame.skill.toggle === 'beam') this.breathe(id, flame, delta); else this.blaze(id, flame, delta);
+      if (flame.skill.toggle === 'beam') { if (!this.held) this.breathe(id, flame, delta); } else this.blaze(id, flame, delta);
     }
   }
 

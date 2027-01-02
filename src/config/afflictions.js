@@ -8,6 +8,7 @@ export const BEAM = Object.freeze({
   charges: 8, perCharge: 50, step: 3000, // % a mais por carga, e ms para ganhar uma (Carlos)
   targetEvery: 2, // cargas para pegar mais um (Carlos)
   range: 200, rangePerTarget: 35, // px. Com os 5 alvos chega a 340, o alcance dos tiros
+  blink: 250, // ms parado depois do teletransporte, que é instantâneo
   walk: 50, // % da velocidade dela enquanto o feixe sai
   linger: 1500, width: 15, turn: 7, // turn: radianos por segundo
   exposure: 25, exposed: 4000

@@ -76,7 +76,10 @@ export class GameScene extends Phaser.Scene {
     this.mobility = new MobilitySystem(this.player, {
       isSolid: (x, y, r) => isSolid(walls, x, y, r),
       protect: (ms) => this.playerLife.protect(ms),
-      onEffect: (type, data) => this.mobilityEffects.show(type, data)
+      onEffect: (type, data) => {
+        this.mobilityEffects.show(type, data);
+        if (type === 'teleport') this.flames?.interrupt(BEAM.blink);
+      }
     });
     this.physics.add.collider(this.player, walls);
 
@@ -238,7 +241,7 @@ export class GameScene extends Phaser.Scene {
     this.potions.update(delta);
     if (!this.mobility.isStunned) { // caído não ataca
       if (!this.attacks.resting) this.skillSystem.update(delta);
-      this.flames.update(delta);
+      this.flames.update(delta, this.mobility.isRolling || this.mobility.sprinting);
     } else this.flames.beam = this.flames.mantle = null;
     this.player.burden = this.flames.beam ? BEAM.walk / 100 : 1; // soltando o feixe, anda devagar
     this.fighter?.update(delta, this.skillSystem.enabled);
@@ -253,7 +256,7 @@ export class GameScene extends Phaser.Scene {
 
   // Os botões de habilidade: o ataque primeiro, e as de ligar depois. Quem só tem uma de ligar usa o botão grande nela
   getSkillButtons() {
-    const flames = this.supports.toggles.map((id) => ({ id, flame: true, on: this.flames.isOn(id), charges: id === 'lingua' ? this.flames.charges : 0 }));
+    const flames = this.supports.toggles.map((id) => ({ id, flame: true, on: this.flames.isOn(id), charges: id === 'lingua' ? this.flames.charges : 0, held: id === 'lingua' && this.flames.held }));
     return this.attacks.resting ? flames : [{ id: this.supports.using, on: this.skillSystem.enabled }, ...flames];
   }
   useSkill(index = 0) {

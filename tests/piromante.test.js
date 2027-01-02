@@ -138,3 +138,20 @@ test('cada personagem tem a ascendência e a arma dele', () => {
     assert.equal(new PassiveTree(undefined, id).ascendancy.data, ASCENDANCIES[id]);
   }
 });
+
+test('FEIXE SOLAR: rolar, correr e teletransportar cortam; volta sozinho e sem carga', () => {
+  const { stats, attacks } = hero({ lingua: 1, manto: 1 });
+  const system = field(foe({ x: 60 }));
+  const flames = new FlameSkills({ player: { x: 0, y: 0 }, enemySystem: system, attacks, walls: { solid: [] } });
+  flames.toggle('lingua'); flames.toggle('manto');
+  const go = (ms, moving) => run(system, ms, (delta) => flames.update(delta, moving));
+  go(6100); assert.equal(flames.charges, 2);
+  const mana = stats.mana.hp;
+  go(300, true); // rolando ou correndo
+  assert.deepEqual([flames.beam, flames.charges, flames.held, flames.isOn('lingua'), stats.mana.hp === mana, Boolean(flames.mantle)], [null, 0, true, true, true, true]);
+  go(20); assert.ok(flames.beam && !flames.held);
+  go(3100); assert.equal(flames.charges, 1);
+  flames.interrupt(250); // teletransporte
+  go(200); assert.deepEqual([flames.beam, flames.charges], [null, 0]);
+  go(80); assert.ok(flames.beam);
+});

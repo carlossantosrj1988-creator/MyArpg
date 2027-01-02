@@ -70,7 +70,7 @@ export const CHARACTER_SKILLS = Object.freeze({
       [`QUEIMANDO ALGUÉM, GANHA UMA CARGA A CADA ${BEAM.step / 1000} S, ATÉ ${BEAM.charges}. CADA UMA DÁ ${BEAM.perCharge}% A MAIS.`, true],
       [`PEGA 1 INIMIGO. A CADA ${BEAM.targetEvery} CARGAS, FICA MAIS COMPRIDO E ATRAVESSA PARA PEGAR MAIS UM.`, true],
       [`COM ${BEAM.charges} CARGAS, O ALVO PERDE ${BEAM.exposure}% DE RESISTÊNCIA A FOGO POR ${BEAM.exposed / 1000} S.`, true],
-      ['SAIU DO FEIXE, QUEIMA POR MAIS 1,5 S.', true], ['SEM NINGUÉM PARA QUEIMAR, AS CARGAS CAEM. APAGOU, ZERA.', true]
+      ['ROLAR, TELEPORTAR OU CORRER CORTA O FEIXE. ELE VOLTA SOZINHO NO FIM, SEM CARGA.', true], ['SAIU DO FEIXE, QUEIMA POR MAIS 1,5 S.', true], ['SEM NINGUÉM PARA QUEIMAR, AS CARGAS CAEM. APAGOU, ZERA.', true]
     ],
     rows: (level) => [
       ['DANO POR S', show(getBeamDamage(level)), `(${show(getBeamDamage(10))} NO 10)`], ['COM 8 CARGAS', show(getBeamDamage(level) * getBeamFactor(BEAM.charges)), `(${show(getBeamDamage(10) * getBeamFactor(BEAM.charges))} NO 10)`],

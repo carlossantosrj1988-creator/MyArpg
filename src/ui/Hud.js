@@ -394,7 +394,8 @@ export class Hud extends PixelPen {
   }
 
   // Habilidade de ligar: acesa, o botão pega fogo por baixo
-  drawFlame(t, box, { id, on, charges }, button) {
+  drawFlame(t, box, { id, on: lit, charges, held }, button) {
+    const on = lit && !held; // em pausa: continua ligado, mas apagado até o movimento acabar
     const beat = on && Math.sin(t * 9) > 0;
     this.panel(box, this.pressed === button ? DOWN : on ? { line: beat ? '#fff0a0' : '#ff8a2a', side: '#a83a18', a: '#7a1e10', b: '#64180c' } : DIM, 5);
     if (on) for (let i = 2; i < box.w - 7; i++) {
@@ -404,7 +405,7 @@ export class Hud extends PixelPen {
     const big = box.h > 40;
     this.bitmap(SKILL_ICONS[id], { ...box, h: big ? 32 : 19 }, on ? '#ffffff' : '#8e9ac8', big ? 2 : 1);
     for (let i = 0; on && i < charges; i++) this.rect(box.x + 6 + i * 4, box.y + 2, 3, 2, i % 2 ? '#fff4c0' : '#ffb040'); // as cargas do feixe; a de tom claro dá mais um alvo
-    this.center(on ? 'ACESO' : 'LIGAR', { ...box, y: box.y + (big ? 31 : 17), h: 11 }, on ? '#ffe14a' : '#8e9ac8');
+    this.center(on ? 'ACESO' : lit ? 'PAUSA' : 'LIGAR', { ...box, y: box.y + (big ? 31 : 17), h: 11 }, on ? '#ffe14a' : '#8e9ac8');
   }
 
   drawMove(t, box) {
