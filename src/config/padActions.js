@@ -2,7 +2,8 @@
 // Nos menus é fixo: setinhas andam, X aciona e bolinha volta.
 export const PAD_ACTIONS = Object.freeze([
   ['attack', 'HABILIDADE', 'square'], ['move', 'MOVIMENTO', 'circle'], ['pick', 'PEGAR ITEM', 'cross'], ['life', 'POÇÃO DE VIDA', 'l1'], ['mana', 'POÇÃO DE MANA', 'r1'],
-  ['items', 'ITENS', 'triangle'], ['tree', 'PASSIVAS', 'l2'], ['status', 'STATUS', 'share'], ['options', 'OPÇÕES', 'options'], ['map', 'MAPA', 'r2']
+  ['items', 'ITENS', 'triangle'], ['tree', 'PASSIVAS', 'l2'], ['status', 'STATUS', 'share'], ['options', 'OPÇÕES', 'options'], ['map', 'MAPA', 'r2'],
+  ['flame1', 'HABILIDADE 2', 'up'], ['flame2', 'HABILIDADE 3', 'right'] // só para quem tem habilidade de ligar
 ].map(([id, name, button]) => Object.freeze({ id, name, button })));
 export const BATTLE_BUTTONS = Object.freeze(['cross', 'circle', 'square', 'triangle', 'l1', 'r1', 'l2', 'r2', 'share', 'options', 'up', 'down', 'left', 'right']);
 

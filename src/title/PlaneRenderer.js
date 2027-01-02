@@ -1,4 +1,4 @@
-import { buildPlanes, buildHero, buildScenery, buildStages, buildCamp, buildTraining, buildBackdrop, buildTwoWorlds, bake } from './planes.js';
+import { buildPlanes, buildHero, buildScenery, buildStages, buildCamp, buildTraining, buildBackdrop, buildTwoWorlds, bake, setWho } from './planes.js';
 import { buildPlace } from './places.js';
 import { buildFallen, buildEnding } from './endings.js';
 
@@ -49,16 +49,24 @@ void main() {
 
 // Desenha os planos e o herói num só canvas escondido, um ao lado do outro.
 export class PlaneRenderer {
+  static who = 'errante'; // o personagem de agora: quem aparece na base, na luta e nas telas. A seleção e os registros dizem o deles
+
+  static async hero(who) {
+    const three = await import('../vendor/three.js');
+    setWho(who);
+    return { three, hero: buildHero(three) };
+  }
+
   static async create() {
     const three = await import('../vendor/three.js');
+    setWho('errante'); // a abertura é sempre com ele
     return new PlaneRenderer(three);
   }
 
   // O herói num canvas, um quadro ao lado do outro. Desenha uma vez e desliga o 3D.
   // poses: { nome: quadros }. turn: para onde o corpo olha. close: só da cintura para cima.
-  static async heroSheet({ poses = { walk: 8 }, turn = Math.PI - 0.55, cell = HERO_CELL, close = false } = {}) {
-    const three = await import('../vendor/three.js');
-    const hero = buildHero(three);
+  static async heroSheet({ poses = { walk: 8 }, turn = Math.PI - 0.55, cell = HERO_CELL, close = false, who = PlaneRenderer.who } = {}) {
+    const { three, hero } = await PlaneRenderer.hero(who);
     hero.body.rotation.y = turn;
     if (close) {
       hero.camera.position.set(0, 1.62, 3.5);
@@ -84,9 +92,8 @@ export class PlaneRenderer {
   }
 
   // O personagem sozinho e vivo, para a tela de equipar. hold() troca o que ele tem na mão
-  static async figure({ cell = { width: 116, height: 92 } } = {}) {
-    const three = await import('../vendor/three.js');
-    const hero = buildHero(three);
+  static async figure({ cell = { width: 116, height: 92 }, who = PlaneRenderer.who } = {}) {
+    const { three, hero } = await PlaneRenderer.hero(who);
     hero.camera.position.set(0, 1.25, 6);
     hero.camera.lookAt(0, 1.12, 0);
     const painter = new PlaneRenderer(three, { planes: [], hero, heroCell: cell });
@@ -97,9 +104,8 @@ export class PlaneRenderer {
 
   // A folha do personagem na luta, visto de cima e com as armas dele: uma linha por direção (e, se, s, sw, w, nw, n, ne).
   // Devolve { sheet, cell, columns: { pose: [primeira coluna, quantas] } }
-  static async battleSheet(main, off, two, twin) {
-    const three = await import('../vendor/three.js');
-    const hero = buildHero(three);
+  static async battleSheet(main, off, two, twin, who = PlaneRenderer.who) {
+    const { three, hero } = await PlaneRenderer.hero(who);
     const { cell, tall, height, pitch, poses } = BATTLE;
     hero.camera.fov = 2 * Math.atan(tall / 40) * 180 / Math.PI;
     hero.camera.position.set(0, height + 20 * Math.sin(pitch), 20 * Math.cos(pitch));
@@ -193,7 +199,9 @@ export class PlaneRenderer {
   }
 
   static async single(build, wide) {
+    const { who } = PlaneRenderer;
     const three = await import('../vendor/three.js');
+    setWho(who);
     const painter = new PlaneRenderer(three, { planes: [build(three, wide)], hero: null });
     painter.open = [1];
     return painter;

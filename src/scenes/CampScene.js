@@ -14,6 +14,7 @@ import { captureHero, restoreHero, restoreResources, giveStarter } from '../syst
 import { StatusPanel } from '../ui/StatusPanel.js';
 import { ItemsPanel } from '../ui/ItemsPanel.js';
 import { PassiveTreePanel } from '../ui/PassiveTreePanel.js';
+import { PlaneRenderer } from '../title/PlaneRenderer.js';
 import { CampScreen } from '../title/CampScreen.js';
 import { OptionsScreen } from '../title/OptionsScreen.js';
 import { TrainingScreen } from '../title/TrainingScreen.js';
@@ -32,6 +33,8 @@ export class CampScene extends Phaser.Scene {
     this.index = this.registry.get('slot');
     this.slot = this.save.slots[this.index];
 
+    PlaneRenderer.who = this.slot.character ?? 'errante';
+
     const player = { stats: new PlayerStats() };
     const inventory = new InventorySystem(this);
     const equipment = new EquipmentSystem({ inventory, stats: player.stats });
@@ -48,13 +51,13 @@ export class CampScene extends Phaser.Scene {
     this.hero.experience.setEnabled(EXPERIENCE_CONFIG.enabled);
 
     const closed = () => { this.saveNow(); this.camp.busy = false; };
-    this.tree = new PassiveTreePanel(this, closed, player);
+    this.tree = new PassiveTreePanel(this, closed, player, this.slot.character);
     this.tree.currency = this.hero.currency;
     this.tree.onChange = () => { equipment.refresh(); this.refreshTwin(); };
     if (this.slot.hero) {
       restoreHero(this.hero, this.slot.hero);
       this.tree.load(this.slot.hero.tree, this.slot.hero.ascendancy, this.slot.hero.ascendancyPoints);
-    } else giveStarter(this.hero);
+    } else giveStarter(this.hero, this.slot.character);
     equipment.refresh();
     this.hero.twin.refresh();
     restoreResources(this.hero, {}); // na base ele descansa: vida e mana cheias

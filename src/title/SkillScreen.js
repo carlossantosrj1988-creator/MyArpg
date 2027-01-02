@@ -42,7 +42,7 @@ export class SkillScreen extends PixelScreen {
     this.open();
     this.refresh();
     Promise.all([
-      PlaneRenderer.heroSheet({ poses: { stand: 12, strike: 10, cast: 6 }, turn: Math.PI - 1.15 }), PlaneRenderer.backdrop(this.character.plane)
+      PlaneRenderer.heroSheet({ poses: { stand: 12, strike: 10, cast: 6 }, turn: Math.PI - 1.15, who: this.character.id }), PlaneRenderer.backdrop(this.character.plane)
     ]).then(([sheet, backdrop]) => {
       if (this.closed) return backdrop.dispose();
       Object.assign(this, { sheet, backdrop, readyAt: this.time });
@@ -112,7 +112,7 @@ export class SkillScreen extends PixelScreen {
     const { skill, points } = this;
     const own = this.level; // 0 = trancada
     const level = own || 1;
-    const fits = this.getWeapons().some((type) => skill.weapons.includes(type));
+    const fits = !skill.weapons || this.getWeapons().some((type) => skill.weapons.includes(type));
     const stat = (label, value, note = '') => ({ text: label, color: INK.text, value, note, h: LINE });
     return [
       { text: skill.name, color: INK.title, h: LINE + 2 },
@@ -123,11 +123,14 @@ export class SkillScreen extends PixelScreen {
       ...this.paragraph(skill.tags.join(', '), INK.tags, 3),
       ...skill.lines.flatMap(([text, ready]) => this.paragraph(text, ready ? INK.text : INK.off, 2)),
       { text: '', h: 2, line: true },
-      stat('DANO', `${number(getSkillWeaponDamage(skill, level))}%`, skill.unit),
-      stat('POR NÍVEL', `+${number(skill.damage[1])}%`, `(${number(getSkillWeaponDamage(skill, 10))}% NO 10)`),
-      stat('VELOCIDADE', `${skill.speed}%`, 'DA ARMA'),
+      ...(skill.damage ? [
+        stat('DANO', `${number(getSkillWeaponDamage(skill, level))}%`, skill.unit),
+        stat('POR NÍVEL', `+${number(skill.damage[1])}%`, `(${number(getSkillWeaponDamage(skill, 10))}% NO 10)`),
+        stat('VELOCIDADE', `${skill.speed}%`, 'DA ARMA')
+      ] : []),
+      ...(skill.rows?.(level) ?? []).map((row) => stat(...row)),
       ...(skill.shots ? [stat('TIROS', `${skill.shots[level - 1]}`, `(${skill.shots.at(-1)} NO 10)`)] : []),
-      stat('MANA', String(skill.mana[level - 1]).replace('.', ','), `(${String(skill.mana.at(-1)).replace('.', ',')} NO 10)`),
+      ...(skill.mana ? [stat(skill.costUnit ?? 'MANA', String(skill.mana[level - 1]).replace('.', ','), `(${String(skill.mana.at(-1)).replace('.', ',')} NO 10)`)] : []),
       { text: '', h: 2, line: true },
       ...this.paragraph(`USA ${skill.needs}.`, fits ? INK.off : INK.warn),
       ...(fits ? [] : this.paragraph('SUA ARMA DE AGORA NÃO SERVE.', INK.warn)),
@@ -149,7 +152,7 @@ export class SkillScreen extends PixelScreen {
       const gem = getSupport(now);
       rows.push({ text: gem.name.toUpperCase(), color: TONES[gem.rarity], h: LINE + 1 }, ...describe(gem), { button: 'TIRAR', act: 'remove', h: 19 }, { text: 'TROCAR POR', color: INK.off, h: LINE + 3 });
     }
-    const loose = this.hero.currency.listSupports().filter(({ id }) => !slots.includes(id) && getSupport(id).tags.every((tag) => skill.fits.includes(tag)));
+    const loose = this.hero.currency.listSupports().filter(({ id }) => !slots.includes(id) && (!skill.toggle || getSupport(id).tags.length) && getSupport(id).tags.every((tag) => skill.fits.includes(tag)));
     for (const { id, amount } of loose) {
       const gem = getSupport(id);
       const open = this.expanded === id;
@@ -252,7 +255,7 @@ export class SkillScreen extends PixelScreen {
     const first = !supports.started;
     if (!supports.learn(skill.id, hero.experience.level)) return this.sound.refuse();
     supports.skill = skill.id;
-    if (first && !this.getWeapons().some((type) => skill.weapons.includes(type))) hero.giveWeapon(skill.starter);
+    if (first && skill.weapons && !this.getWeapons().some((type) => skill.weapons.includes(type))) hero.giveWeapon(skill.starter);
     this.sound.heart();
     this.cast();
   }

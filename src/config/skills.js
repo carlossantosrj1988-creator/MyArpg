@@ -1,4 +1,6 @@
 // "behavior" escolhe o código em src/skills. Os números vêm da arma (config/attack.js).
+import { IGNITE, BEAM, MANTLE, getBeamDamage, getBeamFactor, getMantleShare, getMantleRadius } from './afflictions.js';
+
 export const SKILLS = {
   basic: { behavior: 'basicAttack', name: 'Ataque básico' }
 };
@@ -10,8 +12,10 @@ export const EQUIPPED_SKILLS = ['basic'];
 // hits: golpes por uso. converts: vira o elemento da vez. ring: raio da área em volta do alvo, em metros. split: um alvo por tiro.
 // damage: [% da arma no nível 1, quanto soma por nível]. mana: do nível 1 ao 10. speed: % da velocidade da arma.
 // fits: tipos que ela pode ter, conforme a arma; decide quais suportes encaixam.
+// toggle: liga e desliga num toque, e fica valendo enquanto ele luta (src/systems/FlameSkills.js). rows: a ficha de quem não usa o dano da arma.
 // lines: [texto, funciona?]. false = apagado, espera um sistema que o jogo não tem.
 const skill = (entry) => Object.freeze(entry);
+const show = (value) => String(Math.round(value * 10) / 10).replace('.', ',');
 export const CHARACTER_SKILLS = Object.freeze({
   double: skill({
     id: 'double', name: 'ATAQUE DUPLO', short: 'DOIS GOLPES RÁPIDOS NO MESMO ALVO.',
@@ -40,6 +44,49 @@ export const CHARACTER_SKILLS = Object.freeze({
     damage: [117, 8.1], speed: 110, mana: [1.5, 1.5, 3, 3, 3, 6, 6, 6, 8, 8], unit: 'POR TIRO',
     shots: [5, 5, 5, 6, 6, 6, 7, 7, 7, 8],
     lines: [['DISPARA 5 TIROS, CADA UM NUM ALVO DIFERENTE.', true], ['MAIS 1 TIRO NOS NÍVEIS 4, 7 E 10.', true], ['OS TIROS VOAM 50% MAIS RÁPIDO.', true]]
+  }),
+
+  // ---- Piromante ----
+  // pyre: não bate; o golpe inteiro vira ignição. spellShare: quanto do dano de magia vale neste ataque [no nível 1, por nível]
+  pira: skill({
+    id: 'pira', name: 'PIRA', short: 'CHAMAS NASCEM EMBAIXO DO ALVO.',
+    tags: ['ATAQUE', 'VARINHA', 'FOGO', 'ALVO ÚNICO'], fits: ['attack', 'cost'], pyre: true, chance: 50, spellShare: [100, 5.6],
+    weapons: ['wand'], starter: 'wand', needs: 'VARINHA',
+    damage: [90, 7.6], speed: 90, mana: [1, 1, 2, 2, 2, 4, 4, 4, 6, 6], unit: '',
+    lines: [
+      [`NÃO DÁ DANO DE GOLPE: ELE INTEIRO VIRA IGNIÇÃO, MAIS ${IGNITE.share}%, POR SEGUNDO, DURANTE ${IGNITE.duration / 1000} SEGUNDOS.`, true],
+      ['50% DE CHANCE DE CAUSAR IGNIÇÃO. SEM ELA, NÃO HÁ DANO.', true],
+      ['SÓ A IGNIÇÃO MAIS FORTE QUEIMA. A RESISTÊNCIA A FOGO DIMINUI, A DEFESA NÃO.', true],
+      ['SEU DANO DE MAGIA TAMBÉM VALE PARA ESTE ATAQUE.', true]
+    ],
+    rows: (level) => [['MAGIA NO ATAQUE', `${show(100 + 5.6 * (level - 1))}%`, '(150,4% NO 10)'], ['CHANCE DE IGNIÇÃO', '50%', '']]
+  }),
+  lingua: skill({
+    id: 'lingua', name: 'LÍNGUA DE FOGO', short: 'UM RAIO DE CHAMA QUE QUEIMA CADA VEZ MAIS.',
+    tags: ['MAGIA', 'FOGO', 'CANALIZADA'], fits: ['cost'], toggle: 'beam', weapons: null, needs: 'QUALQUER ARMA',
+    mana: [0.8, 0.8, 1.6, 1.6, 1.6, 3.2, 3.2, 3.2, 4.5, 4.5],
+    lines: [
+      ['UM TOQUE LIGA, OUTRO APAGA. VOCÊ ANDA NORMAL ENQUANTO ELA QUEIMA.', true],
+      ['PEGA TODOS NA LINHA, ATÉ A PRIMEIRA PAREDE.', true],
+      [`QUEM FICA NO RAIO SOBE UM ESTÁGIO A CADA 0,22 S, ATÉ ${BEAM.stages}. CADA UM DÁ ${BEAM.perStage}% A MAIS.`, true],
+      [`NO ÚLTIMO, O ALVO PERDE ${BEAM.exposure}% DE RESISTÊNCIA A FOGO POR ${BEAM.exposed / 1000} S.`, true],
+      ['SAIU DO RAIO, QUEIMA POR MAIS 1,5 S.', true]
+    ],
+    rows: (level) => [
+      ['DANO POR S', show(getBeamDamage(level)), `(${show(getBeamDamage(10))} NO 10)`], ['NO ESTÁGIO 8', show(getBeamDamage(level) * getBeamFactor(BEAM.stages)), `(${show(getBeamDamage(10) * getBeamFactor(BEAM.stages))} NO 10)`]
+    ], costUnit: 'MANA POR S'
+  }),
+  manto: skill({
+    id: 'manto', name: 'MANTO ARDENTE', short: 'ELA PEGA FOGO, E QUEM CHEGA PERTO TAMBÉM.',
+    tags: ['MAGIA', 'FOGO', 'ÁREA'], fits: [], toggle: 'mantle', weapons: null, needs: 'QUALQUER ARMA', mana: null,
+    lines: [
+      ['UM TOQUE LIGA, OUTRO APAGA. NÃO GASTA MANA.', true],
+      [`VOCÊ PERDE ${MANTLE.self}% DA VIDA E DO ESCUDO MÁXIMOS POR SEGUNDO. SUA RESISTÊNCIA A FOGO DIMINUI ISSO.`, true],
+      [`APAGA SOZINHO COM ${MANTLE.stop}% DA VIDA.`, true], ['QUANTO MAIS VIDA E ESCUDO VOCÊ TEM, MAIS ELE QUEIMA.', true]
+    ],
+    rows: (level) => [
+      ['DANO POR S', `${show(getMantleShare(level))}%`, `DA VIDA (${show(getMantleShare(10))}% NO 10)`], ['ALCANCE', `${show(getMantleRadius(level))} M`, `(${show(getMantleRadius(10))} M NO 10)`]
+    ]
   })
 });
 // 1 ponto no nível 1, para a primeira habilidade, e mais 1 a cada 5 níveis. O primeiro ponto numa habilidade a libera.

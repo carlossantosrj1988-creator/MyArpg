@@ -61,6 +61,7 @@ export class SupportEffects {
   }
 
   fire(from, angle, target, attack) {
+    if (attack.pyre) { this.combatSystem.ignite(target, attack, from, angle); return; }
     if (this.combatSystem.projectiles.size > MOST_PROJECTILES) return;
     const gap = attack.gems.has('barrage') ? RULES.barrage.gap : 0;
     if (attack.gems.has('nova')) return this.nova(from, angle, target, attack, gap);

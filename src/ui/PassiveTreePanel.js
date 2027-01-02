@@ -56,9 +56,9 @@ const describe = (attributes) => attributes.for && attributes.des && attributes.
 const plural = (amount) => `${amount} PONTO${amount === 1 ? '' : 'S'}`;
 
 export class PassiveTreePanel extends PixelPen {
-  constructor(scene, onClose, player) {
+  constructor(scene, onClose, player, character) {
     super();
-    this.tree = new PassiveTree();
+    this.tree = new PassiveTree(undefined, character);
     this.tree.ascendancy.points = 0; // ganhos no jogo; por enquanto, no botão de teste do cartão
     this.player = player;
     this.onClose = onClose;
@@ -77,7 +77,7 @@ export class PassiveTreePanel extends PixelPen {
     this.root.setAttribute('role', 'application');
     this.root.setAttribute('aria-label', 'Passivas');
     this.canvas = document.createElement('canvas');
-    this.ascendancy = this.tree.ascendancy; // do Errante, até haver outros
+    this.ascendancy = this.tree.ascendancy; // a do personagem
     const middle = this.tree.data.lado / 2;
     this.ascended = this.ascendancy.data.nodes.map((node, index) => ({ ...node, number: index + 1, tipo: 'ascendencia', x: middle + node.x * CENTER_RADIUS, y: middle + node.y * CENTER_RADIUS }));
     // O retrato fica atrás do canvas, que abre uma janela redonda para ele

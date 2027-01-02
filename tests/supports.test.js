@@ -209,7 +209,7 @@ test('habilidades: a primeira no nível 1, mais 1 ponto a cada 5 níveis, e enca
   // Números do Carlos
   const at = (id, level) => getSkillWeaponDamage(CHARACTER_SKILLS[id], level);
   assert.deepEqual(['double', 'elemental', 'multi'].map((id) => [at(id, 1), at(id, 10)]), [[100, 183.7], [92, 169.4], [117, 189.9]]);
-  for (const { skills = [] } of CHARACTERS) for (const id of skills) assert.ok(CHARACTER_SKILLS[id] && SKILL_ICONS[id] && CHARACTER_SKILLS[id].mana.length === 10, id);
+  for (const { skills = [] } of CHARACTERS) for (const id of skills) assert.ok(CHARACTER_SKILLS[id] && SKILL_ICONS[id] && (CHARACTER_SKILLS[id].mana === null || CHARACTER_SKILLS[id].mana.length === 10), id);
 });
 
 const flat = (type, value) => ['Min', 'Max'].map((end) => ({ stat: `attack${type}Damage${end}`, kind: 'flat', value }));
@@ -231,8 +231,8 @@ test('Ataque Duplo: dois golpes num alvo só, com os números do Carlos', () => 
 
 test('custos de Mana do Carlos', async () => {
   const { CHARACTER_SKILLS } = await import('../src/config/skills.js');
-  const costs = Object.fromEntries(Object.values(CHARACTER_SKILLS).map(({ id, mana }) => [id, [1, 3, 6, 9].map((level) => mana[level - 1])]));
-  assert.deepEqual(costs, { double: [1, 2, 4, 6], elemental: [1.3, 2.6, 5.2, 7.4], multi: [1.5, 3, 6, 8] });
+  const costs = Object.fromEntries(Object.values(CHARACTER_SKILLS).filter(({ mana }) => mana).map(({ id, mana }) => [id, [1, 3, 6, 9].map((level) => mana[level - 1])]));
+  assert.deepEqual(costs, { double: [1, 2, 4, 6], elemental: [1.3, 2.6, 5.2, 7.4], multi: [1.5, 3, 6, 8], pira: [1, 2, 4, 6], lingua: [0.8, 1.6, 3.2, 4.5] });
 });
 
 test('sem Mana ou com a arma errada, vale o ataque básico', () => {

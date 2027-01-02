@@ -198,6 +198,29 @@ function mark(pen, p, random, kind, x, y) {
   for (let i = 0; i < 9; i++) pen.dot(x + (random() - 0.5) * 24 * left, y + (random() - 0.5) * 16 * left, kind === 'fire' ? TONES.fire[2 + i % 2] : TONES.lightning[2 + i % 2], random() < left ? 2 : 1);
 }
 
+// Pira: o chão abre em brasa e uma coluna de chamas sobe em volta de quem está em cima
+function pyre(pen, p, random, x, y) {
+  const open = out(Math.min(1, p * 3.2)), left = Math.min(1, (1 - p) * 2.2);
+  for (const [r, color] of [[25, '#5a140c'], [20, TONES.fire[3]], [13, TONES.fire[2]], [6, TONES.fire[1]]]) for (let dy = -r * 0.42; dy <= r * 0.42; dy++) { const half = r * open * left * Math.sqrt(Math.max(0, 1 - (dy / (r * 0.42)) ** 2)); if (half > 0.5) pen.c.fillStyle = color, pen.c.fillRect(Math.round(x - half), Math.round(y + dy), Math.round(half * 2), 1); }
+  const tongues = Array.from({ length: 15 }, (_, i) => ({ way: i / 15 * TAU + random() * 0.4, tall: 26 + random() * 34, late: random() * 0.22, wide: 4 + random() * 3.5, sway: random() * 6 }));
+  for (const [grow, from] of [[1.1, 4], [0.9, 3], [0.62, 2], [0.36, 1], [0.18, 0]]) for (const { way, tall, late, wide, sway } of tongues) {
+    const life = (p - late) / (1 - late);
+    if (life < 0) continue;
+    const high = tall * Math.sin(Math.min(1, life * 1.25) * Math.PI * 0.8) * (0.5 + grow * 0.5), [fx, fy] = [x + Math.cos(way) * 19 * open, y + Math.sin(way) * 8 * open];
+    for (let h = 0; h < high; h += 1.4) { const k = h / high; pen.disc(fx - Math.cos(way) * 9 * k + Math.sin(h * 0.2 - p * 16 + sway) * 2.6 * k, fy - h, wide * grow * (1 - k) * left, TONES.fire[from]); }
+  }
+  for (let i = 0; i < 14; i++) { const way = random() * TAU, rise = (20 + random() * 60) * out(p); pen.dot(x + Math.cos(way) * (10 + random() * 18), y - rise, TONES.fire[1 + i % 3], p < 0.6 ? 2 : 1); }
+}
+
+// Labareda no corpo de quem está queimando
+function burn(pen, p, random, x, y) {
+  for (const [grow, tone] of [[1, 3], [0.68, 2], [0.38, 1]]) for (let i = 0; i < 4; i++) {
+    const side = (i - 1.5) * 5 + random() * 3, tall = (15 + random() * 14) * Math.sin(Math.min(1, p * 1.1) * Math.PI) * (0.4 + grow * 0.6);
+    for (let h = 0; h < tall; h += 1.2) pen.disc(x + side * (1 - h / tall * 0.5) + Math.sin(h * 0.3 - p * 12 + i) * 1.8, y - h - p * 8, 3.8 * grow * (1 - h / tall), TONES.fire[tone]);
+  }
+  for (let i = 0; i < 3; i++) pen.dot(x + (random() - 0.5) * 22, y - 12 - p * 26 * random() - 6, TONES.fire[1 + i % 2], 1);
+}
+
 const BULLETS = ['gold', 'cyan', 'violet', 'lime', 'fire', 'cold', 'lightning', 'chaos'];
 export const SHEETS = {
   hit: { w: 76, h: 76, x: 38, y: 38, frames: 10, kinds: ['physical', 'gold', 'cyan', 'violet', 'lime', 'chaos'], draw: (pen, p, random, kind, x, y) => burst(pen, p, random, TONES[kind], x, y, 25, 8) },
@@ -208,6 +231,8 @@ export const SHEETS = {
   slash: { w: 92, h: 104, x: 38, y: 52, frames: 8, kinds: ['physical', 'fire', 'cold', 'lightning', 'chaos'], draw: (pen, p, random, kind, x, y) => slash(pen, p, random, TONES[kind], x, y) },
   shot: { w: 60, h: 28, x: 52, y: 14, frames: 4, kinds: BULLETS, alive: true, draw: shot },
   muzzle: { w: 44, h: 44, x: 12, y: 22, frames: 5, kinds: BULLETS, draw: (pen, p, random, kind, x, y) => muzzle(pen, p, random, TONES[kind], x, y) },
+  pyre: { w: 84, h: 104, x: 42, y: 86, frames: 14, kinds: ['a'], draw: (pen, p, random, kind, x, y) => pyre(pen, p, random, x, y) },
+  burn: { w: 44, h: 56, x: 22, y: 46, frames: 8, kinds: ['a', 'b'], draw: (pen, p, random, kind, x, y) => burn(pen, p, random, x, y) },
   mark: { w: 52, h: 40, x: 26, y: 20, frames: 8, kinds: ['fire', 'cold', 'lightning'], draw: mark },
   slam: { w: 120, h: 132, x: 60, y: 76, frames: 12, kinds: ['a'], draw: (pen, p, random, kind, x, y) => slam(pen, p, random, x, y) }
 };
@@ -230,4 +255,4 @@ export function* paintSheets(context, add) {
     yield name;
   }
 }
-export const SHEET_SIZE = { width: WIDE, height: 1536 };
+export const SHEET_SIZE = { width: WIDE, height: 1792 };

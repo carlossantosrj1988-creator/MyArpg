@@ -1,5 +1,6 @@
 // O palco das habilidades: o personagem usa cada uma no vento, com os efeitos de quem acertou alguém. Só desenho.
-const LENGTH = { double: 0.8, elemental: 0.85, multi: 0.8 };
+const LENGTH = { double: 0.8, elemental: 0.85, multi: 0.8, pira: 1.25, lingua: 1.9, manto: 1.9 };
+const FIRE = ['#fff4c0', '#ffe14a', '#ff8a2a', '#e8401a', '#8a1e10'];
 const ELEMENTS = [
   { name: 'FOGO', colors: ['#fff2b0', '#ffe14a', '#ff8a3c', '#ff2e1a'] },
   { name: 'GELO', colors: ['#ffffff', '#d8f8ff', '#6fd8e8', '#3a7ae0'] },
@@ -7,6 +8,7 @@ const ELEMENTS = [
 ];
 const STEEL = ['#ffffff', '#e8f0ff', '#9aa8c8', '#ff5a6e'];
 const SHOT = ['#ffffff', '#b8f8ff', '#21e6ff', '#1a7ab8'];
+const LENGTH_FIRE = new Set(['pira', 'lingua', 'manto']);
 const clamp = (value) => Math.min(1, Math.max(0, value));
 
 export class SkillDemo {
@@ -31,7 +33,7 @@ export class SkillDemo {
     this.began = time;
     this.step = 0;
     this.uses++;
-    this.gun = skill === 'multi' || (skill === 'elemental' && this.uses % 4 > 1); // a elemental mostra os dois lados
+    this.gun = skill in { multi: 1, pira: 1, lingua: 1 } || (skill === 'elemental' && this.uses % 4 > 1); // a elemental mostra os dois lados
     if (skill === 'elemental') this.element = (this.element + 1 + Math.floor(Math.random() * 2)) % 3;
     const { home, box, ground } = this;
     const far = box.x + box.w;
@@ -47,6 +49,8 @@ export class SkillDemo {
     const x = this.home;
     if (!this.skill) return { x, right: true, name: 'stand', frame: (time * 0.16) % 1 };
     const t = (time - this.began) / LENGTH[this.skill];
+    if (this.skill === 'manto') return { x, right: true, name: 'stand', frame: (time * 0.5) % 1 };
+    if (this.skill === 'lingua') return { x, right: true, name: 'cast', frame: 0.4 + Math.sin(time * 3) * 0.05 };
     if (this.gun) return { x: x - (t > 0.25 && t < 0.4 ? 1 : 0), right: true, name: 'cast', frame: 0.25 + clamp(t) * 0.5 };
     // Dois golpes: o movimento do corpo roda duas vezes
     const swing = this.skill === 'double' ? (t < 0.5 ? t * 2 : (t - 0.5) * 2) : t * 1.2;
@@ -64,6 +68,9 @@ export class SkillDemo {
   // Momentos em que algo acontece, em segundos
   get beats() {
     if (this.skill === 'double') return [0.2, 0.56];
+    if (this.skill === 'pira') return [0.22];
+    if (this.skill === 'lingua') return [0.12, 0.6, 1.1];
+    if (this.skill === 'manto') return [0.1];
     if (this.skill === 'elemental') return this.gun ? [0.2, 0.36] : [0.3];
     return [0.2, 0.3, 0.32, 0.34, 0.37, 0.4];
   }
@@ -74,6 +81,9 @@ export class SkillDemo {
       this.burst(aim.x, aim.y, STEEL, 16);
       this.sound.skill('double');
       this.shakeUntil = time + 0.06;
+    } else if (this.skill in { pira: 1, lingua: 1, manto: 1 }) {
+      if (this.skill === 'pira') this.burst(aim.x, this.ground - 4, FIRE, 24, 1.1);
+      if (!index) this.sound.skill('fire');
     } else if (this.skill === 'elemental' && this.gun && !index) this.sound.skill('shot');
     else if (this.skill === 'elemental') {
       const { colors } = ELEMENTS[this.element];
@@ -116,11 +126,39 @@ export class SkillDemo {
       else this.slash(dot, home + 16, ground - 18, (t - 0.16) / 0.24, 1, colors);
     }
     if (skill === 'multi') this.ends.forEach((end, i) => this.bolt(dot, end, (t - 0.18) / (this.beats[i + 1] - 0.18), SHOT));
-    if (this.gun && skill && t > 0.16 && t < 0.24) {
+    if (skill === 'pira') this.pyre(dot, t);
+    if (skill === 'lingua') this.tongue(dot, t);
+    if (skill === 'manto') this.mantle(dot, t);
+    if (this.gun && skill && !LENGTH_FIRE.has(skill) && t > 0.16 && t < 0.24) {
       const colors = skill === 'multi' ? SHOT : ELEMENTS[this.element].colors;
       for (let i = 0; i < 9; i++) dot(home + 19 + Math.random() * 9, ground - 27 + Math.random() * 7 - 3, 1 + (i % 2), colors[i % 3]);
     }
     for (const { x, y, color, size } of this.sparks) dot(x, y, size, color);
+  }
+
+  flame(dot, x, y, tall, t, seed, wide = 3) {
+    for (let h = 0; h < tall; h += 1.5) { const k = h / tall; dot(x + Math.sin(h * 0.35 - t * 13 + seed) * 1.8 * k, y - h, Math.max(1, Math.round(wide * (1 - k))), FIRE[Math.min(4, Math.floor(k * 5))]); }
+  }
+  // PIRA: as chamas nascem embaixo do alvo e ele fica queimando
+  pyre(dot, t) {
+    const grow = clamp((t - 0.2) / 0.14) * clamp((1.25 - t) / 0.25);
+    if (grow <= 0) return;
+    for (let i = 0; i < 13; i++) { const way = i / 13 * Math.PI * 2; this.flame(dot, this.aim.x + Math.cos(way) * 13 * grow, this.ground + 1 + Math.sin(way) * 3, (17 + Math.sin(t * 15 + i * 2) * 8) * grow * (1.5 - Math.abs(Math.cos(way)) * 0.6), t, i, 5); }
+  }
+  // LÍNGUA DE FOGO: o jato engrossa com o tempo
+  tongue(dot, t) {
+    const from = this.home + 19, y = this.ground - 27, reach = (this.box.x + this.box.w - from - 8) * clamp((t - 0.1) / 0.16), power = 0.55 + clamp(t / 1.4) * 0.6;
+    if (reach <= 0 || t > 1.8) return;
+    for (const [color, wide] of [[4, 1.3], [3, 1.05], [2, 0.75], [1, 0.45], [0, 0.2 * power]]) for (let d = 0; d < reach; d += 1.5) {
+      const k = d / reach, thick = (2 + k * 7 + Math.sin(d * 0.3 - t * 30) * 1.3) * wide * power;
+      dot(from + d, y + Math.sin(d * 0.11 - t * 17) * 4 * k, Math.max(1, Math.round(thick)), FIRE[color]);
+    }
+  }
+  // MANTO ARDENTE: o fogo em volta dela
+  mantle(dot, t) {
+    const grow = clamp(t / 0.25) * clamp((1.9 - t) / 0.25), x = this.home;
+    for (let i = 0; i < 26; i++) { const way = i / 26 * Math.PI * 2 + t * 0.8; this.flame(dot, x + Math.cos(way) * 31 * grow, this.ground + Math.sin(way) * 7 * grow, (11 + Math.sin(t * 13 + i * 2) * 5) * grow, t, i, 4); }
+    for (let i = 0; i < 5; i++) this.flame(dot, x - 8 + i * 4, this.ground - 2, (24 + Math.sin(t * 14 + i * 3) * 9) * grow, t, i, 3);
   }
 
   // Corte em meia-lua na frente dele. way: 1 desce, -1 sobe

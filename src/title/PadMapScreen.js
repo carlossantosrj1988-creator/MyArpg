@@ -21,7 +21,7 @@ export class PadMapScreen extends PixelScreen {
   arrange(width, height) {
     const w = Math.min(width - 10, 330), h = Math.min(height - 6, 142);
     const x = Math.round((width - w) / 2), y = Math.round((height - h) / 2);
-    const half = Math.floor((w - 22) / 2), tall = Math.min(18, Math.floor((h - 52) / 5) - 2);
+    const half = Math.floor((w - 22) / 2), tall = Math.min(18, Math.floor((h - 52) / Math.ceil(PAD_ACTIONS.length / 2)) - 2);
     this.layout = {
       width, height, box: { x, y, w, h }, close: { x: x + w - 34, y: y + 4, w: 24, h: 16 },
       rows: PAD_ACTIONS.map((_, i) => ({ x: x + 8 + (i % 2) * (half + 4), y: y + 24 + Math.floor(i / 2) * (tall + 2), w: half, h: tall })),

@@ -1,7 +1,7 @@
 // O rosto do Combatente, como na arte da ascendência: no fundo do capuz, olhar apertado, barba fechada e a cicatriz cortando o olho.
 // Cada letra é um cubinho. Outro personagem: outro desenho.
-const COLORS = { H: 0x24140e, h: 0x46291a, K: 0x1a0c12, D: 0x7a482e, S: 0xb07448, L: 0xe0a46c, W: 0xb8a590, E: 0x0c080c, B: 0x2c1a12, b: 0x4e3020, M: 0x6e3430, X: 0xb45a46 };
-const FACE = [
+const COMBAT_COLORS = { H: 0x24140e, h: 0x46291a, K: 0x1a0c12, D: 0x7a482e, S: 0xb07448, L: 0xe0a46c, W: 0xb8a590, E: 0x0c080c, B: 0x2c1a12, b: 0x4e3020, M: 0x6e3430, X: 0xb45a46 };
+const COMBAT_FACE = [
   'KKKHHHHHKKK',
   'KKHHHHHHHKK',
   'KKHHHHHHHKK',
@@ -18,12 +18,19 @@ const FACE = [
 ];
 export const FACE_COLORS = [0x0c060a, 0x1e110c, 0x321c14, 0x4a2c1e, 0x66402a, 0x8a5636, 0xb07a50, 0xb45a46, 0xb8a590]; // já na sombra
 const CELL = 0.034;
-const NOSE = { 5: { 6: 0.02, 7: 0.035, 8: 0.045 } }; // coluna e linha: quanto sai para a frente
+const COMBAT_NOSE = { 5: { 6: 0.02, 7: 0.035, 8: 0.045 } }; // coluna e linha: quanto sai para a frente
 
 // A sombra do capuz: escuro em cima e dos lados; só o meio e o queixo pegam luz
-const getShade = (side, row) => Math.max(0.12, Math.min(0.8, 0.12 + row * 0.08) - Math.abs(side) ** 2 * 0.02);
+const getHoodShade = (side, row) => Math.max(0.12, Math.min(0.8, 0.12 + row * 0.08) - Math.abs(side) ** 2 * 0.02);
 
-export function buildFace(three) {
+// A Piromante: cabelo preto caindo na testa, olho de brasa e fuligem na bochecha. Sem capuz, o rosto pega luz
+export const PYRO_FACE = {
+  colors: { H: 0x17121c, h: 0x5a4474, S: 0xd08a60, L: 0xf0b488, K: 0x1c1014, E: 0xffb040, F: 0xfff4c0, D: 0x9a5a40, M: 0xb8404a },
+  rows: ['..HHHHHHH..', '.HHhHHHHHH.', 'HHhHHLHHHHH', 'HHLLHLLHLHH', 'HLLLLLLLLSH', 'HKKKLLLKKKH', 'HEEKLLLEEKH', 'HLLLLLLLDDH', '.LLLLSLDDS.', '.SLLMMMLLS.', '..SLLLLLS..', '...SSSSS...'],
+  shade: () => 1, nose: { 5: { 7: 0.02, 8: 0.03 } }
+};
+
+export function buildFace(three, { rows: FACE = COMBAT_FACE, colors: COLORS = COMBAT_COLORS, shade: getShade = getHoodShade, nose: NOSE = COMBAT_NOSE } = {}) {
   const middle = (FACE[0].length - 1) / 2;
   const positions = [];
   const colors = [];

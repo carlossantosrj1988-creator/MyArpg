@@ -6,6 +6,8 @@ export function castBasicAttack({ player, enemySystem, combatSystem, attacks, lo
   if (!target && !echo) { attacks.rest(); return 0; }
   // Repetição corpo a corpo: cada uma vai num inimigo qualquer ao alcance
   if (attack.repeat && attack.mode === 'melee') target = pickNear(enemySystem, player, attack) ?? target;
+  // Pira: primeiro quem ainda não queima, porque ignição em cima de ignição não soma
+  if (attack.pyre && target) target = pickUnlit(enemySystem, player, attack) ?? target;
   const angle = target ? Math.atan2(target.y - player.y, target.x - player.x) : attacks.lastAngle;
   attacks.lastAngle = angle;
   if (attack.mode === 'spell' && attack.chained) lock?.(attack.wait);
@@ -34,6 +36,12 @@ export function castBasicAttack({ player, enemySystem, combatSystem, attacks, lo
   }
   attacks.advance();
   return attack.wait;
+}
+
+function pickUnlit({ group, afflictions }, player, attack) {
+  const far = (enemy) => Math.hypot(enemy.x - player.x, enemy.y - player.y);
+  return group.getChildren().filter((enemy) => enemy.active && !enemy.ghost && !enemy.asleep && !enemy.waiting && !enemy.immune && far(enemy) <= attack.range && !afflictions.isIgnited(enemy))
+    .sort((a, b) => far(a) - far(b))[0];
 }
 
 function pickNear(enemySystem, player, attack) {

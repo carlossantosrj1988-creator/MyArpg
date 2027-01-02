@@ -6,7 +6,8 @@ import { PixelPen } from '../title/PixelPen.js';
 import { getPixelSize } from '../title/PixelScreen.js';
 import { textWidth } from '../title/pixelFont.js';
 import { onSettings, sizeOf } from '../systems/Settings.js';
-import { HUD_BUTTONS, layoutButtons } from './hudLayout.js';
+import { HUD_BUTTONS, FLAME_BUTTONS, layoutButtons } from './hudLayout.js';
+import { SKILL_ICONS } from '../title/skillIcons.js';
 import { getLifeLayer } from './lifeLayers.js';
 import { GEAR, PERSON, BAG, TREE, SWORDS, LOCK, CHOOSE, ROLL, TELEPORT, SPRINT } from './icons.js';
 import { MiniMap } from './MiniMap.js';
@@ -20,7 +21,7 @@ import { settings } from '../systems/Settings.js';
 // para poder mudar de tamanho sozinho (tela de Opções).
 // Só deitado: o polegar esquerdo anda e o direito luta. Só os botões recebem toque; o resto deixa o dedo passar para o joystick.
 const PAD_SIZE = 75; // com o controle, os botões viram só aviso: menores, em %
-const PAD_TAGS = { skills: 'attack', move: 'move', life: 'life', mana: 'mana', pick: 'pick', passives: 'tree' };
+const PAD_TAGS = { skills: 'attack', flame1: 'flame1', flame2: 'flame2', move: 'move', life: 'life', mana: 'mana', pick: 'pick', passives: 'tree' };
 const FRAME = 1000 / 30;
 const LEVEL_UP = 1.6;
 const EDGE = 6; // sobra em volta do desenho de cada botão, para etiquetas e números
@@ -78,7 +79,7 @@ export class Hud extends PixelPen {
       button.dataset.action = id;
       button.setAttribute('aria-label', label);
       this.bind(button, id, type, action);
-      const { w, h } = HUD_BUTTONS[id];
+      const { w, h } = HUD_BUTTONS[id] ?? FLAME_BUTTONS[id];
       const canvas = document.createElement('canvas');
       canvas.width = w + EDGE * 2;
       canvas.height = h + EDGE * 2;
@@ -96,6 +97,7 @@ export class Hud extends PixelPen {
     add('passives', 'Árvore de passivas', 'pointerup', actions.passives);
     add('options', 'Opções', 'pointerup', actions.options);
     add('skills', 'Ligar e desligar habilidades', 'pointerdown', actions.skills);
+    for (const id of Object.keys(FLAME_BUTTONS)) if (actions[id]) add(id, 'Ligar e desligar habilidade', 'pointerdown', actions[id]).hidden = true;
     add('life', 'Poção de vida', 'pointerdown', () => game.potions.use('life'));
     add('mana', 'Poção de mana', 'pointerdown', () => game.potions.use('mana'));
     add('pick', 'Pegar', 'pointerdown', actions.pickUp);
@@ -240,7 +242,14 @@ export class Hud extends PixelPen {
     this.drawLives(t);
     this.drawMenu(t);
     this.drawPotions(t);
-    this.onButton('skills', (box) => this.drawSkills(t, box));
+    const skills = this.game.getSkillButtons?.() ?? [];
+    this.onButton('skills', (box) => skills[0]?.flame ? this.drawFlame(t, box, skills[0], 'skills') : this.drawSkills(t, box));
+    for (const [i, id] of Object.keys(FLAME_BUTTONS).entries()) {
+      if (!this.buttons[id]) continue;
+      const skill = skills[i + 1];
+      if (this.buttons[id].hidden === Boolean(skill)) this.buttons[id].hidden = !skill;
+      if (skill) this.onButton(id, (box) => this.drawFlame(t, box, skill, id));
+    }
     this.onButton('move', (box) => this.drawMove(t, box));
     this.drawPick(t);
     const bossShown = this.drawBoss(t, delta);
@@ -295,7 +304,7 @@ export class Hud extends PixelPen {
     const shield = energyShield.maxHp > 0 ? energyShield.hp / energyShield.maxHp : 0;
     this.shieldOver(lifeBox, shield);
     this.border(lifeBox, low ? '#ffffff' : shield > 0 ? '#8ae0ff' : '#ff5a70');
-    this.text(`${number(life.hp)}/${number(life.maxHp)}`, lifeBox.x + 5, lifeBox.y + 1, '#ffffff');
+    this.text(`${number(Math.ceil(life.hp))}/${number(life.maxHp)}`, lifeBox.x + 5, lifeBox.y + 1, '#ffffff');
     if (shield > 0) {
       const text = `+${Math.floor(energyShield.hp)}`;
       this.text(text, lifeBox.x + lifeBox.w - textWidth(text) - 4, lifeBox.y + 1, '#d8f8ff');
@@ -382,6 +391,19 @@ export class Hud extends PixelPen {
     }
     this.bitmap(SWORDS, { ...box, h: 32 }, on ? '#ffffff' : '#8e9ac8', 2);
     this.center(on ? 'ATIVO' : 'PARADO', { ...box, y: box.y + 31, h: 11 }, on ? '#ffe14a' : '#8e9ac8');
+  }
+
+  // Habilidade de ligar: acesa, o botão pega fogo por baixo
+  drawFlame(t, box, { id, on }, button) {
+    const beat = on && Math.sin(t * 9) > 0;
+    this.panel(box, this.pressed === button ? DOWN : on ? { line: beat ? '#fff0a0' : '#ff8a2a', side: '#a83a18', a: '#7a1e10', b: '#64180c' } : DIM, 5);
+    if (on) for (let i = 2; i < box.w - 7; i++) {
+      const tall = 4 + Math.sin(i * 0.9 + t * 11) * 2.5 + Math.sin(i * 0.37 - t * 7) * 3;
+      for (let h = 0; h < tall; h++) this.rect(box.x + 2 + i, box.y + box.h - 3 - h, 1, 1, h < tall * 0.35 ? '#ffe14a' : h < tall * 0.7 ? '#ff8a2a' : '#c8341a');
+    }
+    const big = box.h > 40;
+    this.bitmap(SKILL_ICONS[id], { ...box, h: big ? 32 : 19 }, on ? '#ffffff' : '#8e9ac8', big ? 2 : 1);
+    this.center(on ? 'ACESO' : 'LIGAR', { ...box, y: box.y + (big ? 31 : 17), h: 11 }, on ? '#ffe14a' : '#8e9ac8');
   }
 
   drawMove(t, box) {

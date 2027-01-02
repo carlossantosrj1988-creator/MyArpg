@@ -16,7 +16,7 @@ export class UIScene extends Phaser.Scene {
     this.joystick = new VirtualJoystick(this);
     const game = this.scene.get('Game');
     this.statusPanel = new StatusPanel(this, game, () => this.scene.resume('Game'));
-    this.passiveTreePanel = new PassiveTreePanel(this, () => this.scene.resume('Game'), game.player);
+    this.passiveTreePanel = new PassiveTreePanel(this, () => this.scene.resume('Game'), game.player, game.slot?.character);
 
     this.passiveTreePanel.currency = game.currency;
     this.passiveTreePanel.onChange = () => { game.equipment.refresh(); if (game.loaded) { game.twin.refresh(); game.callTwin(); } };
@@ -34,7 +34,7 @@ export class UIScene extends Phaser.Scene {
       items: () => open(this.itemsPanel),
       passives: () => open(this.passiveTreePanel),
       chooseMobility: () => open(this.mobilityPanel),
-      skills: () => game.skillSystem.toggle(),
+      skills: () => game.useSkill(0), flame1: () => game.useSkill(1), flame2: () => game.useSkill(2),
       options: () => this.openOptions(game),
       pickUp: () => game.ground.collectNearest(),
       useMobility: () => game.mobility.use(game.inputSystem.getDirection())
@@ -44,7 +44,7 @@ export class UIScene extends Phaser.Scene {
       isActive: () => this.scene.isActive('Game') && this.scene.isActive('UI') && !this.panelOpen(),
       onLost: () => this.openOptions(game, 'O CONTROLE DESLIGOU'),
       actions: {
-        attack: () => game.skillSystem.toggle(), pick: () => game.ground.collectNearest(),
+        attack: () => game.useSkill(0), flame1: () => game.useSkill(1), flame2: () => game.useSkill(2), pick: () => game.ground.collectNearest(),
         life: () => game.potions.use('life'), mana: () => game.potions.use('mana'),
         move: () => { const { unlocked, selected } = game.mobility.getState(); if (selected) game.mobility.use(game.inputSystem.getDirection()); else if (unlocked) open(this.mobilityPanel); },
         items: () => open(this.itemsPanel), tree: () => open(this.passiveTreePanel), status: () => open(this.statusPanel), options: () => this.openOptions(game), map: () => this.hud.map.toggle()

@@ -14,6 +14,7 @@ export const PROJECTILE_SPEED = 620;
 export const DELIVERY = Object.freeze({
   melee: Object.freeze({ range: 62, arc: Math.PI * 0.7, color: 0xfff2c4 }),
   projectile: Object.freeze({ range: 340, speed: PROJECTILE_SPEED, radius: 5, color: 0xffd98a, spread: 0.16 }),
+  wand: Object.freeze({ range: 340, color: 0xff8a3c }), // ataque de varinha: aparece no alvo, não voa
   spell: Object.freeze({ range: 340, speed: PROJECTILE_SPEED, radius: 8, color: 0xb98cff, spread: 0.16 })
 });
 

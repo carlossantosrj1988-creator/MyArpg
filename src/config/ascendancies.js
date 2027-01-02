@@ -27,5 +27,21 @@ export const ASCENDANCIES = {
         text: 'CRIA UMA DUPLICATA SUA COM METADE DE TUDO QUE VOCÊ TEM. VOCÊ A EQUIPA E ESCOLHE A HABILIDADE DELA, COM 1 SUPORTE. SE MORRER, CUSTA 1 CONTINUE.',
         modifiers: [flat('comrade', 1)] }
     ]
+  },
+  piromante: {
+    name: 'PIROMANTE',
+    images: [{ path: 'assets/ascendencia/piromante.png', smooth: false }], // desenho do jogo, até ela ganhar a pintura dela
+    points: { x: 0.02, y: 0.9 },
+    // Encaixe pronto. As quatro são propostas do Claude: quem cria é o Carlos. Nenhuma funciona ainda
+    nodes: [
+      { id: 'piro-1', x: -0.66, y: -0.42, art: 'spread', effect: 'fire', color: '#ff7a2c', name: 'FOGO PEGA', ready: false,
+        text: 'PROPOSTA: QUEM MORRE QUEIMANDO PASSA A IGNIÇÃO DELE PARA OS INIMIGOS PERTO, COM A MESMA FORÇA.' },
+      { id: 'piro-2', x: 0.66, y: -0.42, art: 'phoenix', effect: 'pulse', color: '#ffc83c', name: 'DAS CINZAS', ready: false,
+        text: 'PROPOSTA: A MORTE VIRA CINZA. VOCÊ VOLTA COM 50% DA VIDA E QUEIMA TUDO EM VOLTA. UMA VEZ A CADA 2 MINUTOS.' },
+      { id: 'piro-3', x: -0.66, y: 0.44, art: 'twofold', effect: 'fire', color: '#ff4a6a', name: 'LENHA NA FOGUEIRA', ready: false,
+        text: 'PROPOSTA: 2 IGNIÇÕES DOEM AO MESMO TEMPO NO MESMO ALVO.' },
+      { id: 'piro-4', x: 0.66, y: 0.44, art: 'heart', effect: 'pulse', color: '#ff9a4c', name: 'FILHA DO FOGO', ready: false,
+        text: 'PROPOSTA: O MANTO ARDENTE NÃO QUEIMA MAIS VOCÊ. ENQUANTO ELE ESTÁ ACESO, VOCÊ RECUPERA VIDA POR INIMIGO QUEIMANDO.' }
+    ]
   }
 };

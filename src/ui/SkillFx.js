@@ -90,6 +90,13 @@ export class SkillFx {
 
   field(x, y, radius, element) { this.play('field', element, x, y, { time: 420, depth: 8, scale: radius / (40 * SCALE) }); }
 
+  // lit: pegou fogo. Se não pegou, só um sopro de brasa no chão
+  pyre(enemy, lit, critical) {
+    const scale = Math.min(1.9, enemy.type.scale ?? 1);
+    this.play('pyre', 'a', enemy.x, enemy.y + enemy.type.radius - 2, { time: lit ? 620 : 240, scale: scale * (lit ? critical ? 1.45 : 1 : 0.4), follow: enemy, depth: 11.5, alpha: lit ? 1 : 0.7 });
+    if (lit) this.play('mark', 'fire', enemy.x, enemy.y + 14, { time: 1600, depth: 5.4, scale: critical ? 1.5 : 1 });
+  }
+
   // Backup: volta com uma explosão de luz
   rebirth({ x, y }) {
     this.play('field', 'lightning', x, y, { time: 700, depth: 8, scale: 1.5 });

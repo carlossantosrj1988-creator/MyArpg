@@ -212,6 +212,16 @@ export class Enemy extends Phaser.GameObjects.Container {
     for (const part of this.lifeParts ?? []) part.scaleX = this.hp / this.type.hp;
     for (const part of this.shieldParts ?? []) part.scaleX = this.maxShield ? this.shield / this.maxShield : 0;
   }
+  // Dano com o tempo: igual ao golpe, sem piscar de branco
+  wither(amount) {
+    if (this.immune) return false;
+    this.sinceDamage = 0;
+    const absorbed = Math.min(this.shield, amount);
+    this.shield -= absorbed;
+    this.hp = Math.max(this.hp - (amount - absorbed), 0);
+    this.drawBars();
+    return this.hp === 0;
+  }
   takeDamage(amount) {
     if (this.immune) return false;
     this.sinceDamage = 0;

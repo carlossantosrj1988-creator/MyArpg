@@ -1,10 +1,13 @@
 // Os planos da abertura, montados peça por peça em 3D. Nenhum modelo pronto.
 // Cada um devolve { scene, camera, palette, update(t) }. Unidades: 1 ≈ 1 metro.
 import { buildFace, buildHood, FACE_COLORS } from './heroFace.js';
+import { PYRO_LOOK, dressPyro } from './pyroBody.js';
 import { getHold, buildProp } from './heroGrip.js';
 
 let T; // módulo three, carregado só na abertura
 export const useThree = (three) => { T = three; };
+let who = 'errante'; // de quem é o boneco das próximas cenas
+export const setWho = (id) => { who = id; };
 
 const seeded = (seed) => () => {
   seed = (seed * 16807) % 2147483647;
@@ -409,7 +412,12 @@ function neonCity() {
 // O Errante, de costas, olhando os planos.
 const WALK_SPEED = Math.PI * 2; // um ciclo de passos por segundo
 
+const ERRANTE_LOOK = { leg: 0x2a2a4a, boot: 0x5a3a2a, body: 0x3a3f66, belt: 0x7a5030, pad: 0x9aa8c8, glove: 0x7a5030 };
+
+// O personagem: o mesmo corpo e os mesmos movimentos, com a roupa de cada um
 function wanderer() {
+  const pyro = who === 'piromante';
+  const look = pyro ? PYRO_LOOK : ERRANTE_LOOK;
   const { scene, camera } = stage({
     sky: 0x000000, sun: [0xffffff, 2.4], sunFrom: [-4, 6, 5], ambient: [0x9ab0ff, 0x30204a, 1.7], position: [0, 1.25, 6.4], target: [0, 1.05, 0], fov: 27
   });
@@ -418,28 +426,31 @@ function wanderer() {
   const legs = [-0.2, 0.2].map((x) => {
     const leg = new T.Group();
     leg.position.set(x, 0.75, 0);
-    put(leg, box(0.24, 0.62, 0.26), 0x2a2a4a, 0, -0.3, 0);
-    put(leg, box(0.28, 0.22, 0.38), 0x5a3a2a, 0, -0.64, -0.05);
+    put(leg, box(0.24, 0.62, 0.26), look.leg, 0, -0.3, 0);
+    put(leg, box(0.28, 0.22, 0.38), look.boot, 0, -0.64, -0.05);
     body.add(leg);
     return leg;
   });
-  put(body, box(0.74, 0.72, 0.42), 0x3a3f66, 0, 1.1, 0);
-  put(body, box(0.8, 0.12, 0.46), 0x7a5030, 0, 0.8, 0);
+  put(body, box(pyro ? 0.66 : 0.74, 0.72, pyro ? 0.38 : 0.42), look.body, 0, 1.1, 0);
+  put(body, box(pyro ? 0.72 : 0.8, 0.12, pyro ? 0.44 : 0.46), look.belt, 0, 0.8, 0);
   const arms = [-1, 1].map((side) => {
     const arm = new T.Group();
     arm.position.set(side * 0.5, 1.4, 0);
-    put(arm, box(0.24, 0.24, 0.32), 0x9aa8c8, 0, 0, 0);
-    put(arm, box(0.19, 0.56, 0.22), 0x3a3f66, side * 0.04, -0.36, 0);
-    put(arm, box(0.2, 0.18, 0.24), 0x7a5030, side * 0.04, -0.7, 0);
+    put(arm, box(0.24, 0.24, 0.32), look.pad, 0, 0, 0);
+    put(arm, box(pyro ? 0.17 : 0.19, 0.56, pyro ? 0.19 : 0.22), look.body, side * 0.04, -0.36, 0);
+    put(arm, box(0.2, 0.18, 0.24), look.glove, side * 0.04, -0.7, 0);
     body.add(arm);
     return arm;
   });
   // Espada de um lado e pistola de laser do outro: a mistura do jogo
-  const sword = [
+  const parts = { T, put, box, tube, ball, glow };
+  const sword = pyro ? [
+    put(arms[0], tube(0.035, 0.045, 0.8, 5), 0x8a5a34, -0.06, -1.15, -0.05), put(arms[0], ball(0.13, 0), glow(0xffa030), -0.06, -1.6, -0.05), put(arms[0], ball(0.07, 0), glow(0xfff0a0), -0.06, -1.66, -0.1)
+  ] : [
     put(arms[0], box(0.08, 1.15, 0.12), glow(0xe8f0ff), -0.06, -1.35, -0.05, 0.12),
     put(arms[0], box(0.12, 0.09, 0.46), 0xd79a2b, -0.06, -0.8, 0)
   ];
-  const gun = [
+  const gun = pyro ? [] : [
     put(arms[1], box(0.12, 0.34, 0.14), 0x20243a, 0.06, -0.92, 0),
     put(arms[1], box(0.1, 0.1, 0.12), glow(0x21e6ff), 0.06, -1.1, 0)
   ];
@@ -526,21 +537,26 @@ function wanderer() {
   }
   const hood = new T.Group();
   hood.position.set(0, 1.62, 0);
-  hood.add(...buildHood(T));
-  const face = buildFace(T);
-  face.position.set(0, 0.29, -0.2);
-  hood.add(face);
-  put(body, box(0.56, 0.14, 0.5), 0xb01830, 0, 1.42, -0.03); // o pano enrolado no pescoço
+  const cape = pyro ? new T.PlaneGeometry(0.86, 0.92, 5, 6) : new T.PlaneGeometry(1.02, 1.3, 5, 6);
+  let dress = null;
+  if (pyro) dress = dressPyro(parts, { body, hood, arms, legs, cape });
+  else {
+    hood.add(...buildHood(T));
+    const face = buildFace(T);
+    face.position.set(0, 0.29, -0.2);
+    hood.add(face);
+    put(body, box(0.56, 0.14, 0.5), 0xb01830, 0, 1.42, -0.03); // o pano enrolado no pescoço
+    put(body, cape, new T.MeshLambertMaterial({ color: 0xd42a40, side: T.DoubleSide, flatShading: true }), 0, 0.92, 0.27);
+  }
   body.add(hood);
-  const cape = new T.PlaneGeometry(1.02, 1.3, 5, 6);
   const rest = cape.attributes.position.array.slice();
-  put(body, cape, new T.MeshLambertMaterial({ color: 0xd42a40, side: T.DoubleSide, flatShading: true }), 0, 0.92, 0.27);
   scene.add(body);
   return {
-    scene, camera, hero: true, body, legs, arms, hood, hold, tint, tintHex,
-    palette: [0x140a1c, 0x20243a, 0x2a2a4a, 0x3a3f66, 0x6a7498, 0x9aa8c8, 0xe8f0ff, 0x5a3a2a, 0x9a6a3a, 0xd79a2b, 0x6a1024, 0xa01830, 0xd42a40, 0xff6a60, 0x21e6ff, 0x380812, 0x500c1a, ...FACE_COLORS],
+    scene, camera, hero: true, pyro, body, legs, arms, hood, hold, tint, tintHex,
+    palette: pyro ? PYRO_LOOK.palette : [0x140a1c, 0x20243a, 0x2a2a4a, 0x3a3f66, 0x6a7498, 0x9aa8c8, 0xe8f0ff, 0x5a3a2a, 0x9a6a3a, 0xd79a2b, 0x6a1024, 0xa01830, 0xd42a40, 0xff6a60, 0x21e6ff, 0x380812, 0x500c1a, ...FACE_COLORS],
     // pose: 'stand' | 'air' | 'walk' | 'strike' | 'throw' | 'cast' (nas três últimas, t vai de 0 a 1)
     update(t, pose = 'stand') {
+      dress?.(t, pose);
       if (pose.startsWith('fight-')) { fight(t, pose.slice(6)); return; }
       const air = pose === 'air';
       const position = cape.attributes.position;

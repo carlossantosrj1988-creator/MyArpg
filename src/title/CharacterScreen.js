@@ -28,13 +28,18 @@ export class CharacterScreen extends PixelScreen {
     this.skill = 0;
     this.open();
     this.describe();
-    Promise.all([
-      PlaneRenderer.heroSheet({ poses: { stand: 12, strike: 10, cast: 6 }, turn: Math.PI - 1.15 }),
-      PlaneRenderer.heroSheet({ poses: { stand: 12 }, turn: Math.PI - 0.4, cell: PORTRAIT, close: true })
-    ]).then(async ([hero, portrait]) => {
+    this.looks = {}; // { id: { hero, portrait } }: o boneco e o retrato de cada um
+    const load = async (who) => {
+      const hero = await PlaneRenderer.heroSheet({ poses: { stand: 12, strike: 10, cast: 6 }, turn: Math.PI - 1.15, who });
+      this.looks[who] = { hero, portrait: await PlaneRenderer.heroSheet({ poses: { stand: 12 }, turn: Math.PI - 0.4, cell: PORTRAIT, close: true, who }) };
+    };
+    const [first, ...others] = CHARACTERS.filter(({ id }) => id).map(({ id }) => id);
+    load(first).then(async () => {
+      const { hero, portrait } = this.looks[first];
+      for (const who of others) await load(who);
       const planes = await PlaneRenderer.scenery();
       if (this.closed) return planes.dispose();
-      Object.assign(this, { hero, portrait, planes });
+      Object.assign(this, { planes, shape: hero });
       this.shadows = [hero, portrait].map(({ sheet }) => {
         const shadow = document.createElement('canvas');
         shadow.width = sheet.width;
@@ -53,6 +58,9 @@ export class CharacterScreen extends PixelScreen {
   }
 
   get character() { return CHARACTERS[this.index]; }
+  get look() { return this.planes ? this.looks[this.character.id] ?? this.looks[CHARACTERS[0].id] : null; }
+  get hero() { return this.look?.hero; }
+  get portrait() { return this.look?.portrait; }
   get skills() { return (this.character.skills ?? []).map((id) => CHARACTER_SKILLS[id]); }
 
   arrange(width, height, wide) {
@@ -90,7 +98,7 @@ export class CharacterScreen extends PixelScreen {
     if (this.leaving !== undefined) return [];
     if (this.naming) { // sem teclado, sai com um nome pronto
       const { naming } = this;
-      return [{ ...naming.done, key: 'done', home: true, run: () => { if (!naming.name) naming.input.value = 'ERRANTE'; naming.confirm(); } }, { ...naming.back, key: 'undo' }];
+      return [{ ...naming.done, key: 'done', home: true, run: () => { if (!naming.name) naming.input.value = this.character.id.toUpperCase(); naming.confirm(); } }, { ...naming.back, key: 'undo' }];
     }
     const { back, previous, next, play, skills } = this.layout;
     return [{ ...play, key: 'play', home: true }, { ...previous, key: 'previous' }, { ...next, key: 'next' }, ...skills.map((box, i) => ({ ...box, key: `skill${i}` })), { ...back, key: 'back' }];

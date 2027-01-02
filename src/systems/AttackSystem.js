@@ -3,6 +3,7 @@ import {
 } from '../config/attack.js';
 import { SUPPORT_RULES, METER } from '../config/supports.js';
 import { CHARACTER_SKILLS, getSkillWeaponDamage } from '../config/skills.js';
+import { IGNITE, BEAM, MANTLE, getBeamDamage, getBeamFactor, getMantleShare, getMantleRadius } from '../config/afflictions.js';
 import { getItemBase } from '../items/generateItem.js';
 import { getLocalStats } from '../items/itemStats.js';
 import { SIDEARM_SHARE } from './EquipmentSystem.js';
@@ -54,9 +55,40 @@ export class AttackSystem {
 
   // A habilidade em uso, se a arma servir nela
   getSkill(type) {
-    const skill = CHARACTER_SKILLS[this.supports?.skill];
+    const skill = CHARACTER_SKILLS[this.supports?.using];
     return skill?.weapons.includes(type) ? skill : null;
   }
+
+  // Só tem habilidade de ligar: ela não ataca, quem dá dano é o fogo
+  get resting() { return Boolean(this.supports?.skill) && !this.supports.using; }
+
+  // Quanto queima por segundo cada habilidade de ligar, antes da resistência do alvo. null se ele não a tem
+  getFlame(id) {
+    const skill = CHARACTER_SKILLS[id];
+    if (!this.supports?.getLevel(id)) return null;
+    const sum = (stat) => this.stats.sum(stat);
+    const level = this.supports.getLevel(id) + sum('spellSkillLevel') + sum('fireSpellLevel');
+    const wide = skill.toggle === 'mantle';
+    const factor = sum('noElemental') ? 0 : percent(sum('globalDamage') + sum('spellDamage') + this.getIncreased('fire', true) + (wide ? sum('areaDamage') : 0)) *
+      this.stats.product('moreFire', 'moreElemental', 'moreSpell', wide && 'moreArea');
+    const gems = this.supports.getActive(skill.fits, id);
+    if (wide) {
+      const pool = this.stats.life.maxHp + this.stats.energyShield.maxHp;
+      const dps = pool * getMantleShare(level) / 100 * factor;
+      return { skill, level, dps, most: dps, radius: getMantleRadius(level) * METER * Math.sqrt(percent(sum('areaSize')) * this.stats.product('moreAreaSize')), self: pool * MANTLE.self / 100 };
+    }
+    const dps = getBeamDamage(level) * factor;
+    return {
+      skill, level, dps, gems, most: dps * getBeamFactor(BEAM.stages), step: BEAM.step / (percent(sum('castSpeed')) * this.stats.product('moreCastSpeed')),
+      cost: skill.mana[Math.min(10, level) - 1] * percent(gems.has('inspiration') ? -SUPPORT_RULES.inspiration : 0)
+    };
+  }
+
+  // Todas as ligadas juntas, no máximo delas
+  getFlamesDps() { return (this.supports?.toggles ?? []).reduce((total, id) => total + this.getFlame(id).most, 0); }
+
+  // Quanto do golpe queima por segundo: ele inteiro, mais os 20% da ignição (a magnitude mexe só nesta parte)
+  getPyreFactor() { return 1 + IGNITE.share / 100 * percent(this.stats.sum('igniteMagnitude')); }
 
   // O fraquinho: bate de perto com a arma que tiver na mão
   isBasic(skill) { return !skill && Boolean(this.supports?.skill); }
@@ -124,24 +156,27 @@ export class AttackSystem {
     const base = item && getItemBase(item);
     const skill = forced === undefined ? this.getSkill(base?.item) : forced;
     const basic = this.isBasic(skill);
-    const mode = base && !basic ? WEAPON_DELIVERY[base.item] : 'melee';
+    const wand = Boolean(skill?.pyre);
+    const mode = wand ? 'wand' : base && !basic ? WEAPON_DELIVERY[base.item] : 'melee';
     const spell = mode === 'spell';
-    const local = base && WEAPON_DELIVERY[base.item] !== 'spell' ? this.addSidearm(getLocalStats(item).stats, item) : null;
+    const local = base && (wand || WEAPON_DELIVERY[base.item] !== 'spell') ? this.addSidearm(getLocalStats(item).stats, item) : null;
     const own = spell ? { physical: [0, 0], fire: getSpellDamage(this.stats.level) }
       : local?.damage ?? { physical: UNARMED.damage };
 
-    const tags = spell ? ['spell', 'projectile'] : ['attack', mode, ...(mode === 'melee' ? ['strike'] : ['gun']), ...(base?.item === 'sword' ? ['sword'] : [])];
+    const tags = spell ? ['spell', 'projectile'] : wand ? ['attack'] : ['attack', mode, ...(mode === 'melee' ? ['strike'] : ['gun']), ...(base?.item === 'sword' ? ['sword'] : [])];
     if (skill) tags.push('cost');
     const gems = (!basic && this.supports?.getActive(tags)) || new Set();
     const trauma = gems.has('trauma') ? this.getTrauma() : 0;
-    const added = (type, i) => sum(`${spell ? 'spell' : 'attack'}${cap(type)}Damage${i ? 'Max' : 'Min'}`) +
+    // Pira: parte do dano de magia vale para este ataque (Carlos)
+    const borrowed = skill?.spellShare ? (skill.spellShare[0] + skill.spellShare[1] * (this.supports.getLevel(skill.id) - 1)) / 100 : 0;
+    const added = (type, i) => sum(`${spell ? 'spell' : 'attack'}${cap(type)}Damage${i ? 'Max' : 'Min'}`) + (borrowed && sum(`spell${cap(type)}Damage${i ? 'Max' : 'Min'}`) * borrowed) +
       (type === 'physical' ? trauma * SUPPORT_RULES.trauma.damage[i] : 0);
 
     const gun = ['pistol', 'rifle'].includes(base?.item);
-    const shared = sum('globalDamage') + (spell ? sum('spellDamage') : sum('attackDamage')) + (gun ? sum('gunDamage') : 0) +
+    const shared = sum('globalDamage') + (spell ? sum('spellDamage') : sum('attackDamage')) + (gun ? sum('gunDamage') : 0) + sum('spellDamage') * borrowed +
       (gems.has('ballista') || gems.has('spell-totem') ? sum('totemDamage') : 0) +
-      (mode === 'melee' ? sum('meleeDamage') : sum('projectileDamage'));
-    const itemLevels = spell ? sum('spellSkillLevel') : sum(mode === 'melee' ? 'meleeSkillLevel' : 'projectileSkillLevel');
+      (mode === 'melee' ? sum('meleeDamage') : wand ? 0 : sum('projectileDamage'));
+    const itemLevels = wand ? 0 : spell ? sum('spellSkillLevel') : sum(mode === 'melee' ? 'meleeSkillLevel' : 'projectileSkillLevel');
     const levels = skill ? 0 : itemLevels; // na habilidade, o nível dos itens soma no nível dela
     const skillLevel = skill ? this.supports.getLevel(skill.id) + itemLevels : 0;
     const scale = skill ? getSkillWeaponDamage(skill, skillLevel) / 100 : basic && base ? BASIC_SHARE : 1;
@@ -152,12 +187,12 @@ export class AttackSystem {
     let [whole, withArea] = [0, 0]; // quanto o dano em área aumentado renderia, só para a parte em área
     const steps = { base: 0, flat: 0 }; // média, para o painel mostrar a conta
     for (const type of TYPES) {
-      const target = skill?.converts && type === 'physical' ? element : type;
+      const target = type !== 'physical' ? type : skill?.converts ? element : wand ? 'fire' : type;
       // O convertido recebe os bônus do que era e do que virou, como no PoE
       const increased = shared + this.getIncreased(type, spell) + (target === type ? 0 : this.getIncreased(target, spell));
       // O nível de um tipo de magia vale para a magia daquele tipo; a de teste é de fogo.
       const level = levels + (spell ? sum('fireSpellLevel') : 0);
-      const more = this.stats.product(...this.getMoreStats(type, mode, spell), ...this.getMoreStats(target, mode, spell)) * fullLife;
+      const more = this.stats.product(...this.getMoreStats(type, mode, spell), ...this.getMoreStats(target, mode, spell)) * fullLife * (borrowed ? percent((this.stats.product('moreSpell') - 1) * 100 * borrowed) : 1);
       const range = [0, 1].map((i) =>
         ((own[type]?.[i] ?? 0) * this.share + added(type, i) + (type === 'physical' ? blood : 0)) * scale *
         percent(increased) * percent(level * MORE_PER_SKILL_LEVEL) * more * (spell ? 1 : this.stats.product(i ? 'moreAttackMaximum' : 'moreAttackMinimum')));
@@ -185,7 +220,7 @@ export class AttackSystem {
       criticalMultiplier: sum('criticalBonus') + (spell ? BASE_CRITICAL_MULTIPLIER + sum('spellCriticalBonus')
         : local?.criticalMultiplier ?? BASE_CRITICAL_MULTIPLIER),
       doubleChance: spell ? sum('spellDoubleDamageChance') : 0,
-      projectiles: mode === 'melee' ? 1 : 1 + Math.floor(sum('additionalProjectiles') + this.getWeaponStat(item, 'additionalProjectiles')), // o da arma só vale nos tiros dela; meio projétil, da de apoio, só com outra metade
+      projectiles: mode === 'melee' || wand ? 1 : 1 + Math.floor(sum('additionalProjectiles') + this.getWeaponStat(item, 'additionalProjectiles')), // o da arma só vale nos tiros dela; meio projétil, da de apoio, só com outra metade
       penetration: sum('elementalPenetration') + (spell ? sum('spellPenetration') : 0),
       pierce: Math.floor(sum('pierce')),
       repeats: basic ? 0 : Math.floor(mode === 'melee' ? sum('meleeRepeat') : spell ? sum('spellRepeat') : 0),
@@ -200,7 +235,8 @@ export class AttackSystem {
     if (skill) this.applySkill(attack, element);
     if (attack.speed) attack.speed *= percent(sum('projectileSpeed')) * this.stats.product('moreProjectileSpeed');
     if (attack.speed) attack.range *= attack.speed / DELIVERY[mode].speed; // mais rápido vai mais longe, como no PoE 1
-    attack.collides = mode !== 'melee' && sum('terrainCollision') > 0;
+    if (wand) Object.assign(attack, { pyre: this.getPyreFactor(), igniteChance: Math.min(100, skill.chance + sum('igniteChance')) });
+    attack.collides = mode !== 'melee' && !wand && sum('terrainCollision') > 0;
     const getHit = () => Object.values(damage).reduce((total, [min, max]) => total + (min + max) / 2, 0);
     const hit = getHit();
     this.applySupports(attack);
@@ -271,7 +307,7 @@ export class AttackSystem {
     return [
       `more${cap(type)}`, physical && !spell && 'moreAttackPhysical',
       physical && mode === 'melee' && 'moreMeleePhysical', physical && mode === 'projectile' && 'moreProjectilePhysical',
-      ELEMENTS.includes(type) && 'moreElemental', spell && 'moreSpell', mode === 'melee' ? 'moreMelee' : 'moreProjectile'
+      ELEMENTS.includes(type) && 'moreElemental', spell && 'moreSpell', mode === 'melee' ? 'moreMelee' : mode !== 'wand' && 'moreProjectile'
     ].filter(Boolean);
   }
 
@@ -317,10 +353,13 @@ export class AttackSystem {
 
   // Dano por segundo num alvo só, alternando as mãos.
   getDps() {
+    if (this.resting) return this.getFlamesDps();
     const attacks = this.getAttacks();
     // Quem troca de elemento: a média dos três
     const getAverage = (attack) => attack.element
       ? ELEMENTS.reduce((total, element) => total + this.build(attack.item, { element }).average, 0) / 3 : attack.average;
+    // Ignição não soma: com ela acesa, o alvo queima um golpe por segundo, por mais rápido que ela ataque
+    if (attacks[0].pyre) return Math.max(...attacks.map(({ average, pyre }) => average * pyre)) + this.getFlamesDps();
     return attacks.reduce((total, attack) => total + getAverage(attack), 0) /
       attacks.reduce((total, attack) => total + 1 / attack.rate, 0);
   }

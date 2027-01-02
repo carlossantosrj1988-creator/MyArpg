@@ -9,6 +9,9 @@ export const HUD_BUTTONS = Object.freeze({
   passives: { name: 'PASSIVAS', w: 21, h: 20 }, options: { name: 'OPÇÕES', w: 21, h: 20 }
 });
 
+// Habilidades de ligar (Piromante): em cima das seringas, do tamanho delas
+export const FLAME_BUTTONS = Object.freeze({ flame1: Object.freeze({ name: 'HABILIDADE 2', w: 42, h: 29, over: 'mana' }), flame2: Object.freeze({ name: 'HABILIDADE 3', w: 42, h: 29, over: 'life' }) });
+
 const ROWS = { hand: ['skills', 'move', 'mana', 'life'], icons: ['options', 'passives', 'status', 'items'] }; // da direita para a esquerda
 const IDS = Object.keys(HUD_BUTTONS);
 const EDGE = 8;
@@ -44,6 +47,10 @@ export function layoutButtons({ left, top, right, bottom }, sizeOf, places = pac
     const x = id === 'pick' ? right - w : right - places[id] - w / 2;
     const y = ROWS.icons.includes(id) ? top : bottom - EDGE - h - (id === 'pick' ? places.pick : 0);
     result[id] = { scale, w, h, x, y };
+  }
+  for (const [id, { w, h, over }] of Object.entries(FLAME_BUTTONS)) {
+    const spot = result[over];
+    result[id] = { scale: spot.scale, w: w * spot.scale, h: h * spot.scale, x: spot.x, y: Math.min(spot.y, bottom - EDGE - spot.h) - GAP - h * spot.scale };
   }
   return { ...result, iconsLeft: Math.max(left, result.items.x) };
 }

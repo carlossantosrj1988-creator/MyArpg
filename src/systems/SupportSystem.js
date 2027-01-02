@@ -35,6 +35,13 @@ export class SupportSystem {
     this.skill = this.levels[old.skill] ? old.skill : Object.keys(this.levels)[0] ?? null;
   }
 
+  // A habilidade de ataque em uso. As que ligam e desligam (toggle) valem por fora: quem olha uma delas continua atacando com a outra
+  get using() {
+    if (!this.skill || !CHARACTER_SKILLS[this.skill].toggle) return this.skill;
+    return Object.keys(this.levels).find((id) => !CHARACTER_SKILLS[id].toggle) ?? null;
+  }
+  get toggles() { return Object.keys(CHARACTER_SKILLS).filter((id) => CHARACTER_SKILLS[id].toggle && this.getLevel(id)); }
+
   save() { return { skill: this.skill, levels: this.levels, sets: this.sets, started: this.started }; }
 
   // ---- Pontos ----
@@ -82,11 +89,13 @@ export class SupportSystem {
   take(slot, skill) { return this.unequip(slot, skill); }
 
   // Os que valem para uma habilidade com estes tipos
-  getActive(tags) { return new Set(this.slots.filter((id) => id && getSupport(id).tags.every((tag) => tags.includes(tag)))); }
+  getActive(tags, skill = this.using) { return new Set(this.of(skill).filter((id) => id && getSupport(id).tags.every((tag) => tags.includes(tag)))); }
 
   // O que falta para valer com as armas de agora: '' quando funciona
   getMissing(id, attacks) {
     const { tags } = getSupport(id);
+    const own = CHARACTER_SKILLS[this.skill];
+    if (own?.toggle) attacks = [{ tags: own.fits }];
     const future = tags.filter((tag) => FUTURE_TAGS.includes(tag));
     if (future.length) return `Ainda não existe no jogo: ${future.map((tag) => SUPPORT_TAGS[tag].toLowerCase()).join(', ')}`;
     if (attacks.some((attack) => tags.every((tag) => attack.tags.includes(tag)))) return '';

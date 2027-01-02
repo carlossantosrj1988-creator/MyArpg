@@ -12,6 +12,9 @@ import { EnemySystem } from '../systems/EnemySystem.js';
 import { EnemyMovementSystem } from '../systems/EnemyMovementSystem.js';
 import { CharacterAnimationSystem } from '../systems/CharacterAnimationSystem.js';
 import { CombatSystem } from '../systems/CombatSystem.js';
+import { FlameSkills } from '../systems/FlameSkills.js';
+import { FlameArt } from '../ui/FlameArt.js';
+import { PlaneRenderer } from '../title/PlaneRenderer.js';
 import { SkillSystem } from '../systems/SkillSystem.js';
 import { FaithShieldSystem } from '../systems/FaithShieldSystem.js';
 import { GhostShroudSystem } from '../systems/GhostShroudSystem.js';
@@ -106,7 +109,8 @@ export class GameScene extends Phaser.Scene {
     this.loaded = false; // só grava depois de ler tudo, árvore inclusive
     this.sinceSave = 0;
     if (this.slot?.hero) restoreHero(this, this.slot.hero);
-    else giveStarter(this);
+    else giveStarter(this, this.slot?.character);
+    PlaneRenderer.who = this.slot?.character ?? 'errante';
     this.attacks = new AttackSystem({ stats: this.player.stats, equipment: this.equipment, supports: this.supports });
     this.combatEffects = new CombatEffects(this);
 
@@ -142,6 +146,11 @@ export class GameScene extends Phaser.Scene {
       player: this.player, enemySystem: this.enemySystem, combatSystem: this.combatSystem, attacks: this.attacks,
       effects: this.supportEffects, lock: (duration) => this.mobility.lock(duration)
     });
+    this.flames = new FlameSkills({
+      player: this.player, enemySystem: this.enemySystem, attacks: this.attacks, walls, onSelfBurn: (amount) => this.selfBurn(amount),
+      onOff: (id, kind) => this.combatEffects.text(this.player.x, this.player.y - 44, kind === 'beam' ? 'SEM MANA' : 'POUCA VIDA', '#ffb040', 1.2)
+    });
+    this.flameArt = this.slot?.character === 'piromante' ? new FlameArt(this, this.combatEffects.fx) : null;
     this.energyShield = new EnergyShieldSystem(this.player.stats);
     this.faith = new FaithShieldSystem(this.player.stats);
     this.shrouds = new GhostShroudSystem(this.player.stats);
@@ -226,14 +235,38 @@ export class GameScene extends Phaser.Scene {
     this.ghostEffects.update(delta, this.player, this.shrouds.count);
     this.regeneration.update(delta);
     this.potions.update(delta);
-    if (!this.mobility.isStunned) this.skillSystem.update(delta); // caído não ataca
+    if (!this.mobility.isStunned) { // caído não ataca
+      if (!this.attacks.resting) this.skillSystem.update(delta);
+      this.flames.update(delta);
+    }
     this.fighter?.update(delta, this.skillSystem.enabled);
     this.supportEffects.update(delta);
     this.combatSystem.update(delta);
+    this.flameArt?.update(delta, this.flames, this.enemySystem.afflictions);
     this.ground.update(delta);
     this.player.animate(delta);
     if (this.slot) this.slot.playedMs += delta;
     if ((this.sinceSave += delta) >= AUTOSAVE) this.saveNow();
+  }
+
+  // Os botões de habilidade: o ataque primeiro, e as de ligar depois. Quem só tem uma de ligar usa o botão grande nela
+  getSkillButtons() {
+    const flames = this.supports.toggles.map((id) => ({ id, flame: true, on: this.flames.isOn(id) }));
+    return this.attacks.resting ? flames : [{ id: this.supports.using, on: this.skillSystem.enabled }, ...flames];
+  }
+  useSkill(index = 0) {
+    const button = this.getSkillButtons()[index];
+    if (button?.flame) this.flames.toggle(button.id); else if (button) this.skillSystem.toggle();
+  }
+
+  // Manto Ardente: o fogo que ela leva passa pela resistência a fogo, come o Escudo antes da Vida e nunca mata
+  selfBurn(amount) {
+    const { stats } = this.player;
+    const taken = amount * Math.max(0, 1 - stats.values.effectiveResistFire / 100);
+    const absorbed = Math.min(stats.energyShield.hp, taken);
+    if (absorbed > 0) stats.energyShield.set(stats.energyShield.hp - absorbed);
+    stats.life.set(Math.max(1, stats.life.hp - (taken - absorbed)));
+    this.energyShield.interrupt();
   }
 
   onEnemyKilled(enemy) {

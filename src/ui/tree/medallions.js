@@ -11,6 +11,7 @@ const SHADES = {
   shell: ['#100802', '#3c2006', '#7a460c', '#c07c18', '#f4b430', '#ffe69a', '#ffffff'],
   twins: ['#06020f', '#200c4a', '#42208a', '#6e40cc', '#a078ff', '#d8c0ff', '#ffffff']
 };
+for (const name of ['spread', 'phoenix', 'twofold', 'heart']) SHADES[name] = ['#100404', '#440c08', '#8e1e0c', '#dc4a14', '#ff962a', '#ffe08a', '#ffffff'];
 for (const name of Object.keys(SHADES)) SHADES[name] = SHADES[name].map(toRgb);
 const fract = (value) => value - Math.floor(value);
 
@@ -56,8 +57,51 @@ const SABER = shape([[0.46, -0.1, 0.56, -0.58, 0.05, 0.02], [0.39, -0.18, 0.56, 
 const PISTOL = shape([[-0.2, 0, 0.66, 0, 0.1], [-0.36, 0.02, 0.14, 0.07, 0.15, 0.09], [-0.36, 0.08, -0.54, 0.44, 0.13, 0.15], [-0.34, -0.12, -0.46, -0.27, 0.05], [0.66, 0, 0.7, 0, 0.13], [0.58, -0.12, 0.58, -0.15, 0.03]]);
 const HILT = shape([[-0.38, -0.27, -0.38, 0.27, 0.055], [-0.42, 0, -0.68, 0, 0.05], [-0.74, 0, -0.74, 0, 0.08]]);
 
+// Uma labareda em pé: maior que zero por dentro, mais quente no meio
+function flame(x, y, tall, wide, t, seed = 0) {
+  const k = -y / tall; // 0 no pé, 1 na ponta
+  if (k < -0.22 || k > 1) return 0;
+  const sway = Math.sin(k * 5 - t * 6 + seed) * 0.12 * Math.max(0, k) * wide * 2;
+  const half = wide * (k < 0 ? Math.sqrt(Math.max(0, 1 - (k / 0.22) ** 2)) : (1 - k) ** 0.75 * (1 + Math.sin(k * 9 - t * 8 + seed) * 0.13));
+  return Math.max(0, 1 - Math.abs(x - sway) / (half + 1e-6));
+}
+const warm = (heat, back) => heat > 0 ? 2.5 + Math.min(3.5, heat * 4.6) : back;
+
 // Cada um devolve a claridade, de 0 a 6. x e y vão de -1 a 1
 const ARTS = {
+  // Fogo Pega: uma chama grande que salta para duas menores
+  spread(x, y, t) {
+    const jump = fract(t * 0.5);
+    const heat = Math.max(flame(x, y - 0.5, 1.15, 0.34, t), flame(x + 0.56, y - 0.62, 0.62, 0.2, t, 2), flame(x - 0.56, y - 0.62, 0.62, 0.2, t, 4));
+    for (const side of [-1, 1]) if (Math.hypot(x - side * 0.56 * jump, y + 0.1 - 0.5 * (jump - 0.5) ** 2 * 4 + 0.35) < 0.07) return 6;
+    return warm(heat, y > 0.62 ? 0.6 + Math.sin(x * 20) * 0.3 : 1.5 - Math.hypot(x, y) * 0.9);
+  },
+  // Das Cinzas: o pássaro de fogo de asas abertas
+  phoenix(x, y, t) {
+    const beat = Math.sin(t * 3) * 0.08, side = Math.abs(x);
+    const wing = side > 0.1 && side < 0.86 ? y + 0.34 - side * 0.62 + (side * 1.3) ** 2 * 0.72 + beat * side * 2 : 9;
+    const feather = 0.34 + Math.abs(Math.sin(side * 17)) * 0.2 - side * 0.12;
+    if (Math.hypot(x, y + 0.42) < 0.12 || (y > -0.55 && y < -0.38 && x > 0.08 && x < 0.24)) return 6;
+    if (side < 0.15 - Math.abs(y) * 0.05 && y > -0.36 && y < 0.3) return 5.2;
+    if (wing > 0 && wing < feather) return 5 - wing * 6;
+    const tail = flame(x, -y + 0.16, 0.78, 0.25, t);
+    return y > 0.2 && tail > 0 ? 2.6 + tail * 2.4 : 1.7 - Math.hypot(x, y) + Math.max(0, Math.sin(Math.atan2(y, x) * 9)) * 0.6;
+  },
+  // Lenha na Fogueira: duas chamas cruzadas em cima da mesma lenha
+  twofold(x, y, t) {
+    const log = Math.min(Math.abs((x + y * 2.6) - 1.55) - 0.28, Math.abs((-x + y * 2.6) - 1.55) - 0.28);
+    if (log < 0 && Math.abs(x) < 0.72 && y > 0.36) return log > -0.09 ? 0.2 : 2.1 + Math.sin(x * 26) * 0.5;
+    return warm(Math.max(flame(x + 0.24, y - 0.44, 1.18, 0.3, t), flame(x - 0.24, y - 0.44, 1.02, 0.3, t * 1.2, 3)), 1.4 - Math.hypot(x, y) * 0.8);
+  },
+  // Filha do Fogo: um coração de brasa que bate
+  heart(x, y, t) {
+    const size = 1.28 - Math.max(0, Math.sin(t * 4)) * 0.1;
+    const [hx, hy] = [x * size, -(y - 0.1) * size + 0.1];
+    const inside = (hx * hx + hy * hy - 0.36) ** 3 - hx * hx * hy ** 3 * 1.5;
+    if (inside < 0) return Math.abs(Math.sin(hx * 8 + Math.sin(hy * 9) * 1.4)) < 0.16 ? 6 : 3.1 + Math.max(0, 0.5 - Math.hypot(hx + 0.2, hy - 0.2)) * 3;
+    if (inside < 0.006) return 0;
+    return warm(Math.max(flame(x + 0.4, y - 0.1, 0.9, 0.26, t), flame(x - 0.4, y - 0.1, 0.9, 0.26, t, 2), flame(x, y + 0.05, 0.85, 0.3, t, 4)) * 0.5, 1.2);
+  },
   // Ajuste de Armamento: espada e pistola cruzadas, com o clarão do tiro
   arms(x, y, t) {
     const beat = fract(t * 0.55);

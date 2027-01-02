@@ -171,13 +171,16 @@ export class StatusPanel {
     const attacks = this.game.attacks.getAttacks();
     // Duas armas: um número de cada, na ordem das mãos
     const each = (read) => { const all = attacks.map(read); return all.every((text) => text === all[0]) ? all[0] : all.join(' e '); };
+    const [first] = attacks;
     return card('OFENSIVA',
       row('Dano por segundo', number(this.game.attacks.getDps()), 'big') +
-      row('Dano por golpe', each((attack) => number(attack.average))) +
+      (first.pyre ? row('Ignição por segundo', each((attack) => number(attack.average * attack.pyre)), 'fire') + row('Chance de ignição', `${number(first.igniteChance)}%`)
+        : row('Dano por golpe', each((attack) => number(attack.average)))) +
+      this.buildFlames() +
       row(attacks[0].spell ? 'Magias por segundo' : 'Golpes por segundo', each((attack) => number(attack.rate, 2))) +
       row('Chance de crítico', each((attack) => `${number(attack.criticalChance, 2)}%`)) +
       row('Dano crítico', each((attack) => `x${number(attack.criticalMultiplier, 2)}`)) +
-      row('Projéteis', each((attack) => attack.mode === 'melee' ? '—' : number(attack.projectiles, 0))) +
+      row('Projéteis', each((attack) => attack.mode === 'melee' || attack.pyre ? '—' : number(attack.projectiles, 0))) +
       row(attacks[0].gems.has('lifetap') ? 'Custo de Vida' : 'Custo de Mana', each((attack) => number(attack.cost ?? 0))) +
       '<div class="ss-sub">GERAL</div>' +
       row('Movimento', `+${number(stats.sum('movementSpeed'))}%`) +
@@ -190,6 +193,12 @@ export class StatusPanel {
         row('Volta de Vida', perSecond(v.lifeRegeneration, v.lifeRegenerationInterval)) +
         row('Volta de Mana', perSecond(v.manaRegeneration, v.manaRegenerationInterval)) +
         '<div class="ss-sub">RESISTÊNCIAS</div>' + this.buildResistances(), 3);
+  }
+
+  // Habilidades de ligar: o máximo que cada uma queima
+  buildFlames() {
+    const { attacks } = this.game;
+    return (attacks.supports?.toggles ?? []).map((id) => { const { skill, most } = attacks.getFlame(id); return row(`${skill.name[0]}${skill.name.slice(1).toLowerCase()} por s`, number(most), 'fire'); }).join('');
   }
 
   buildResistances() {
@@ -206,7 +215,7 @@ export class StatusPanel {
       row('Chance de crítico', `${number(attack.criticalChance, 2)}%`) +
       row('Dano crítico', `x${number(attack.criticalMultiplier, 2)}`) +
       (attack.doubleChance ? row('Chance de dobrar', `${number(attack.doubleChance)}%`) : '') +
-      (attack.mode === 'melee' ? '' : row('Projéteis', attack.projectiles)) +
+      (attack.mode === 'melee' || attack.pyre ? '' : row('Projéteis', attack.projectiles)) +
       (attack.cost ? row(attack.gems.has('lifetap') ? 'Custo de Vida' : 'Custo de Mana', number(attack.cost)) : '') +
       (attack.spell ? row('Magia de teste', 'dano próprio') : ''), attacks.length > 1 ? hand * 2 : 0) +
       this.buildSteps(attack, attacks.length > 1 ? hand * 2 + 1 : 3)).join('');
@@ -227,8 +236,8 @@ export class StatusPanel {
       (Math.abs(support - 1) > 1e-9 ? row('Suportes', times(support)) : '') +
       (sequence !== 1 ? row('Sequência de golpes', times(sequence)) : '') +
       row(hits > 1 ? 'Dano por uso' : 'Dano por golpe', `= ${number(attack.average)}`, 'big') +
-      row(attack.spell ? 'Magias por s' : 'Golpes por s', times(attack.rate)) +
-      row('Dano por segundo', `= ${number(attack.average * attack.rate)}`, 'big'), look);
+      (attack.pyre ? row('Vira ignição', times(attack.pyre)) + row('Queima por segundo', `= ${number(attack.average * attack.pyre)}`, 'big')
+        : row(attack.spell ? 'Magias por s' : 'Golpes por s', times(attack.rate)) + row('Dano por segundo', `= ${number(attack.average * attack.rate)}`, 'big')), look);
   }
 
   buildDefense() {

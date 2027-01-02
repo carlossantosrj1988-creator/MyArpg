@@ -40,13 +40,33 @@ export class CombatSystem {
     const touch = PLAYER.radius + enemy.type.radius;
     return Math.min(1, Math.max(0, 1 - (distance - touch) / (attack.range + enemy.type.radius - touch)));
   }
-  damage(enemy, attack, closeness = 0) {
-    if (enemy.ghost) return;
+  // O golpe entrou? Imune, esquiva e bloqueio
+  lands(enemy, attack) {
+    if (enemy.ghost) return false;
     const rules = this.enemySystem.monsterMods;
-    if (enemy.invulnerable > 0 || enemy.ward > 0 || rules?.isOutOfReach(enemy, this.owner)) { this.effects?.immune(enemy); return; }
-    if (this.dodged(enemy, attack)) { this.enemySystem.focusOn(enemy); this.effects?.missed(enemy); return; }
-    if (enemy.type.block && Math.random() * 100 < enemy.type.block) { this.enemySystem.focusOn(enemy); this.effects?.blocked(enemy); return; }
-    const { amount: rolled, critical } = rollHit(attack, Math.random, enemy.type);
+    if (enemy.invulnerable > 0 || enemy.ward > 0 || rules?.isOutOfReach(enemy, this.owner)) { this.effects?.immune(enemy); return false; }
+    if (this.dodged(enemy, attack)) { this.enemySystem.focusOn(enemy); this.effects?.missed(enemy); return false; }
+    if (enemy.type.block && Math.random() * 100 < enemy.type.block) { this.enemySystem.focusOn(enemy); this.effects?.blocked(enemy); return false; }
+    return true;
+  }
+  // Pira: acerta como um ataque, mas não bate. O golpe cheio, antes de o alvo reduzir, vira ignição (Carlos, base do PoE 2)
+  ignite(enemy, attack, from, angle) {
+    if (from === this.owner) from.act?.('shoot', angle, Math.min(320, 800 / (attack.rate || 1)));
+    if (!enemy?.active) return;
+    if (!this.lands(enemy, attack)) return;
+    const { amount, critical } = rollHit(attack, Math.random, { criticalGuard: enemy.type.criticalGuard });
+    this.enemySystem.focusOn(enemy);
+    enemy.vision.hit();
+    const lit = Math.random() * 100 < attack.igniteChance;
+    this.effects?.pyre?.(enemy, lit, critical);
+    this.onHit?.(enemy);
+    if (lit) this.enemySystem.afflictions.ignite(enemy, amount * attack.pyre * (this.enemySystem.monsterMods?.getDealt(this.owner) ?? 1));
+    this.supportEffects?.onHit(enemy, attack, false);
+  }
+  damage(enemy, attack, closeness = 0) {
+    if (!this.lands(enemy, attack)) return;
+    const rules = this.enemySystem.monsterMods;
+    const { amount: rolled, critical } = rollHit(attack, Math.random, enemy.exposed > 0 ? { ...enemy.type, resist: { ...enemy.type.resist, fire: (enemy.type.resist?.fire ?? 0) - enemy.exposure } } : enemy.type);
     const low = enemy.hp <= enemy.type.hp * LOW_LIFE ? attack.moreAgainstLowLife ?? 0 : 0;
     const full = Math.round(rolled * (1 + low / 100) * (1 + (attack.moreClose ?? 0) * closeness / 100) * (rules?.getDealt(this.owner) ?? 1));
     this.enemySystem.focusOn(enemy);

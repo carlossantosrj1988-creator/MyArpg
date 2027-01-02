@@ -4,6 +4,7 @@ import { ENEMY_TYPES, ENEMY_SPAWN, MONSTER_CRITICAL, MONSTER_RANKS, RANK_ORDER, 
 import { INHERITED, MONSTER_MOD_BY_ID, PACKS } from '../config/monsterMods.js';
 import { getInherited, rollMonsterMods, rollRareCount, toModifiers } from '../items/monsterMods.js';
 import { StageMods } from './StageMods.js';
+import { Afflictions } from './Afflictions.js';
 import { Enemy } from '../entities/Enemy.js';
 import { AnimationHitboxSystem } from './AnimationHitboxSystem.js';
 import { MonsterShots } from './MonsterShots.js';
@@ -23,6 +24,7 @@ export class EnemySystem {
     this.animationSystem = animationSystem; this.movementSystem = movementSystem;
     this.group = scene.physics.add.group();
     scene.physics.add.collider(this.group, walls); scene.physics.add.collider(this.group, this.group);
+    this.afflictions = new Afflictions(this);
     this.shots = new MonsterShots(scene); this.waves = new GroundWaves(scene);
     this.plan = null; // os bandos da fase que ainda não nasceram (src/systems/beachMap.js)
     if (!scene.stageMap) this.populate();
@@ -188,6 +190,7 @@ export class EnemySystem {
       keepInside(this.walls, enemy, enemy.type.radius);
       enemy.setDepth(9 + enemy.y / 1e4); // quem está mais embaixo fica na frente
     }
+    this.afflictions.update(delta);
     this.shots.update(delta); this.waves.update(delta);
   }
   // O mais perto: o personagem ou a duplicata

@@ -28,7 +28,10 @@ export class SaveScreen extends PixelScreen {
 
     this.open();
     this.describe();
-    PlaneRenderer.heroSheet().then((walk) => { this.walk = walk; })
+    // Um boneco por personagem que está nos registros
+    this.walks = {};
+    const kinds = [...new Set(save.slots.filter(Boolean).map(({ character }) => character ?? 'errante'))];
+    kinds.reduce((before, who) => before.then(() => PlaneRenderer.heroSheet({ who })).then((walk) => { this.walks[who] = walk; }), Promise.resolve())
       .catch((error) => console.warn('Registro sem o boneco:', error));
   }
 
@@ -181,8 +184,9 @@ export class SaveScreen extends PixelScreen {
       text.forEach((line, i) => this.text(line, details.x + Math.round((details.w - textWidth(line)) / 2), details.y + Math.round(details.h / 2) - 4 + Math.round((i - (text.length - 1) / 2) * 14), this.selected ? FAINT : OFF.text));
       return;
     }
-    if (this.walk) {
-      const { sheet, poses, width, height } = this.walk;
+    const walk = this.walks[slot.character ?? 'errante'];
+    if (walk) {
+      const { sheet, poses, width, height } = walk;
       const c = this.context;
       const x = figure.x + Math.round((figure.w - width) / 2);
       const y = figure.y + Math.round((figure.h - height) / 2) - 1;

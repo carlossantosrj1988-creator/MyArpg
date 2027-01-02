@@ -2,6 +2,7 @@ import { KEYSTONES } from '../config/keystones.js';
 import { MEDIUMS } from '../config/mediumPassives.js';
 import { SMALLS } from '../config/smallPassives.js';
 import { Ascendancy } from './Ascendancy.js';
+import { ASCENDANCIES } from '../config/ascendancies.js';
 import { TREE_LAYOUT } from '../config/passiveTreeLayout.js';
 
 export const TREE_CENTER = 'centro';
@@ -10,9 +11,9 @@ const ATTRIBUTES = { for: 'strength', des: 'dexterity', int: 'intelligence' };
 
 // Regras da árvore, sem desenho: quem está ativo, caminho mais curto e soma dos atributos.
 export class PassiveTree {
-  constructor(data = TREE_LAYOUT) {
+  constructor(data = TREE_LAYOUT, character = 'errante') {
     this.data = data;
-    this.ascendancy = new Ascendancy(); // pontos à parte
+    this.ascendancy = new Ascendancy(ASCENDANCIES[character] ?? ASCENDANCIES.errante); // pontos à parte
     this.nodes = new Map(data.nos.map((node) => [node.id, node]));
     this.neighbors = new Map(data.nos.map((node) => [node.id, []]));
     for (const [a, b] of data.ligacoes) {

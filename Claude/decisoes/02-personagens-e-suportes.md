@@ -34,9 +34,9 @@ Nomes **[DECIDIDO]** pelo Carlos: **Ataque Duplo**, **Ataque Elemental** e **Tir
   5. **Rasgo** (magia, área): um buraco suga os monstros e estoura.
 - **[TESTE]** Começar com uma arma simples, porque o começo do jogo quase não dropa.
 
-### Piromante, o segundo personagem (em criação, só nas anotações)
+### Piromante, o segundo personagem (na luta desde a 0.87)
 
-- **[DECIDIDO]** (02/01/2027) É **uma piromante**, mulher, e com ela entram coisas que estavam esperando. O Carlos cria; nada vai para o jogo até ele dizer.
+- **[DECIDIDO]** (02/01/2027) É **uma piromante**, mulher, e com ela entram coisas que estavam esperando. O Carlos cria; ele liberou a montagem em 02/01/2027.
 - **O que já existe e serve para ela:** varinha e cajado (com nível de magias de fogo), velocidade de conjuração, dano de fogo nos afixos, VULCÃO na árvore e o ramo FOGO do Titã, a suporte Eco.
 - **O que pode ligar junto (estava esperando):** a magia de verdade (hoje varinha e cajado soltam uma magia de teste); **queimar**; as passivas futuras Combustion, Burning Damage, Immolate, Ignite Proliferation, Elemental Proliferation e Deadly Ailments (`suportes-poe1.md`); as suportes que pedem **magia em área**; o chão em chamas e os mods 22 e 23 das pedras.
 - **[DECIDIDO]** O jeito dela (Carlos): **não é Strike de fogo nem explosão de fogo**. Piromante não é quem explode, é quem **taca fogo**. O dano dela é chama e queimadura.
@@ -54,7 +54,8 @@ Nomes **[DECIDIDO]** pelo Carlos: **Ataque Duplo**, **Ataque Elemental** e **Tir
   - **[DECIDIDO]** Números do Carlos: **90%** do dano da varinha no nível 1, **+7,6** por nível (158,4% no 10, somando); **90%** da velocidade de ataque da varinha.
   - **[DECIDIDO]** **100% dos modificadores de dano de magia também valem para os ataques** dela, **+5,6** por nível (150,4% no 10, somando). Assim a varinha de magia serve para ela. **[DECIDIDO]** **Só os de dano.** Crítico de magia e velocidade de conjuração não entram: o crítico vem da base da varinha, da árvore e dos outros itens.
   - **[DECIDIDO]** **Ideia da build** (Carlos): o máximo de **dano de ataque** com **crítico alto**, vindo da base da varinha, para sempre criticar e jogar um número grande na queimadura. Golpe de 1000 = **1200 por segundo** de DoT por 5 segundos, e não 200.
-  - **[TESTE]** Sugestão do Claude: Mana de 2 / 4 / 6 / 8 nos níveis 1-2, 3-5, 6-8 e 9-10.
+  - **[TESTE]** Mana de 1 / 2 / 4 / 6 nos níveis 1-2, 3-5, 6-8 e 9-10, igual ao Ataque Duplo. A primeira sugestão era 2 / 4 / 6 / 8, e no teste a Mana acabava no meio do primeiro bando.
+  - **[TESTE]** Ela mira primeiro em quem **ainda não está queimando**, porque uma ignição não soma com a outra.
 - **[DECIDIDO]** Terá **nódulos na parte de cima da árvore** com **chance de ignição**, **magnitude de ignição** e afins. Também precisam ser **ligados** os mods e os suportes que dão **dano com o tempo (degen)**. **[DECIDIDO]** A **magnitude mexe só nos 20%** do ignite: +10% de magnitude = 22%. É um nódulo bom, mas o forte da build é aumentar o **dano do golpe e o crítico**.
 - **[DECIDIDO]** **Velocidade do dano com o tempo** (lógica de DoT): mais rápido = o **mesmo total em menos tempo**. O que daria em 5 segundos sai em 4; o dano por segundo sobe e o total não muda. Ex.: golpe de 1000 = 1200 por segundo, 6000 no total; saindo em 4 segundos = 1500 por segundo. É outra coisa, diferente da velocidade de ataque e da duração.
 - **[DECIDIDO]** Nomes: **aflição** é o termo **global** (vale para todas); **ignição, sangramento e veneno** são **específicos**. O atributo acima se chama **velocidade de aflição**. O resto desse assunto fica para depois: primeiro terminar a Piromante.
@@ -83,7 +84,16 @@ Nomes **[DECIDIDO]** pelo Carlos: **Ataque Duplo**, **Ataque Elemental** e **Tir
   - **[TESTE]** Apaga sozinha com 20% da Vida, por causa da morte permanente (no PoE é com 1 de Vida). Sugestão do Claude, sem objeção.
 - **Números do PoE 1 (referência, nada decidido):** Scorching Ray: 13,7 de fogo por segundo no nível 1, até 8 estágios, cada um a mais soma 80%, no máximo tira 25% da resistência a fogo, Mana 2 a 5, queima por 1,5 s depois de sair. Righteous Fire: por segundo ela perde 90% da Vida máxima e 70% do Escudo, e causa 70% da Vida e 70% do Escudo em volta; raio de 1,8 a 2,3 m; 20% a 39% mais dano de magia; acaba quando ela chega a 1 de Vida.
 - **Visual:** o Carlos citou a Chandra, de Magic, pelo **espírito** (piromante esquentada, cheia de atitude). Ela é personagem de outra empresa, então a nossa é **original**, sem copiar o desenho. **[DECIDIDO]** aprovado pelo Carlos (proposta do Claude): trança preta comprida; casaco de carvão rachado, com brasa acesa nas rachaduras, que acendem mais quando ela ataca; fios de neon na barra do casaco; varinha que parece um fósforo gigante aceso; um lampião na cintura; pegadas de brasa que apagam no chão.
-- **[PENDENTE]** A ascendência. Falta também o Carlos liberar a montagem no jogo.
+- **Feito (0.87):**
+  - PIRA no botão grande. LÍNGUA DE FOGO e MANTO ARDENTE têm botão próprio, em cima das seringas, que aparece quando a habilidade é liberada; quem só tem uma de ligar usa o botão grande nela. No controle: setinha para cima e para a direita (dá para trocar).
+  - **[TESTE]** A Língua só sai, e só gasta Mana, com inimigo no alcance. Atravessa todos e para na primeira parede.
+  - **[TESTE]** Ignição, Língua e Manto somam entre si no mesmo alvo; ignição com ignição, não. No Status, o dano por segundo soma as três acesas.
+  - **[TESTE]** O dano de magia fixo dos itens (+X a Y) também vale para a Pira, junto com o aumentado e o "mais".
+  - **[TESTE]** O fogo do Manto come o Escudo antes da Vida, impede a recarga dele e nunca mata.
+  - Começa com o **Graveto**. Corpo, rosto, retrato, fogueira, seleção, registros e a cena do CONTINUE são os dela.
+  - O motor da ignição é `src/systems/Afflictions.js`, pronto para sangramento e veneno. Os atributos `igniteChance` e `igniteMagnitude` já funcionam: falta pôr na árvore e nos itens.
+- **Ascendência, encaixe pronto (0.87):** retrato provisório em pixel (`assets/ascendencia/piromante.png`; o Carlos pode mandar a pintura, como fez com o Combatente) e 4 medalhões, **apagados e sem efeito**. **[PENDENTE]** as 4 passivas são do Carlos. As de agora são só **propostas do Claude**: Fogo Pega (quem morre queimando passa a ignição para os vizinhos), Das Cinzas (volta da morte com 50% da Vida, a cada 2 minutos), Lenha na Fogueira (2 ignições doem ao mesmo tempo) e Filha do Fogo (o Manto não queima mais ela).
+- **Falta (segunda parte):** nódulos de chance e magnitude de ignição na árvore, os suportes e mods de dano com o tempo, velocidade de aflição, e os suportes de varinha (Bolha Instável e Fogo-fátuo).
 
 ## Tipos (tags)
 

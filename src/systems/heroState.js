@@ -1,5 +1,5 @@
 import { getItemBase, generateItem } from '../items/generateItem.js';
-import { STARTER_WEAPON } from '../config/attack.js';
+import { getCharacter } from '../config/characters.js';
 import { EQUIPMENT_SLOTS } from '../config/items/slots.js';
 
 // O personagem em forma de texto e de volta. A árvore vai à parte porque mora no painel dela.
@@ -45,8 +45,8 @@ export function restoreHero({ experience, player, inventory, equipment, currency
 }
 
 // Personagem novo: uma arma simples na mão
-export function giveStarter({ inventory, equipment }) {
-  const weapon = generateItem({ monsterLevel: 1, force: { baseId: STARTER_WEAPON, rarity: 'normal' } });
+export function giveStarter({ inventory, equipment }, character) {
+  const weapon = generateItem({ monsterLevel: 1, force: { baseId: getCharacter(character).weapon, rarity: 'normal' } });
   inventory.add(weapon);
   equipment.equip(weapon);
 }

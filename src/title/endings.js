@@ -32,10 +32,11 @@ export function buildFallen(three) {
   lying.add(hero.body);
   scene.add(lying);
   hero.legs[0].rotation.x = 0.55; hero.legs[1].rotation.x = -0.12;
-  for (const [x, z, w, d, turn] of [[-0.1, 0.55, 1.5, 0.9, 0.2], [0.5, 0.75, 1.1, 0.7, -0.3], [-0.5, 0.2, 1, 1.2, 0.5], [0.9, 0.4, 0.7, 0.8, 0.1]]) put(scene, box(w, 0.06, d), turn > 0 ? 0xb01830 : 0xd42a40, x, 0.04, z, 0, turn); // a capa aberta no chão
+  for (const [x, z, w, d, turn] of [[-0.1, 0.55, 1.5, 0.9, 0.2], [0.5, 0.75, 1.1, 0.7, -0.3], [-0.5, 0.2, 1, 1.2, 0.5], [0.9, 0.4, 0.7, 0.8, 0.1]]) put(scene, box(w, 0.06, d), hero.pyro ? turn > 0 ? 0x1c181e : 0x2c262c : turn > 0 ? 0xb01830 : 0xd42a40, x, 0.04, z, 0, turn); // a capa aberta no chão
 
-  const sword = new T.Group(); sword.position.set(0.5, 0.06, 1.5); sword.rotation.y = 0.35; scene.add(sword);
-  put(sword, box(1.5, 0.05, 0.13), glow(0xe8f0ff), 0.6, 0, 0); put(sword, box(0.1, 0.1, 0.5), 0xd79a2b, -0.2, 0, 0); put(sword, box(0.4, 0.09, 0.1), 0x5a3a2a, -0.44, 0, 0);
+  const sword = new T.Group();  sword.position.set(0.5, 0.06, 1.5); sword.rotation.y = 0.35; scene.add(sword);
+  if (hero.pyro) { put(sword, tube(0.04, 0.05, 1.1, 5), 0x8a5a34, 0.3, 0, 0, 0, 0, Math.PI / 2); put(sword, ball(0.13, 0), glow(0xff8a2a), 0.9, 0.03, 0); } // a varinha, ainda acesa
+  else put(sword, box(1.5, 0.05, 0.13), glow(0xe8f0ff), 0.6, 0, 0); if (!hero.pyro) { put(sword, box(0.1, 0.1, 0.5), 0xd79a2b, -0.2, 0, 0); put(sword, box(0.4, 0.09, 0.1), 0x5a3a2a, -0.44, 0, 0); }
 
   const eyes = Array.from({ length: 7 }, (_, i) => {
     const pair = new T.Group();
@@ -45,7 +46,7 @@ export function buildFallen(three) {
   });
   const rain = Array.from({ length: 30 }, () => [put(scene, box(0.025, 0.42, 0.025), glow(0x7a88a8)), random() * 13 - 6.5, random() * 7, random() * 6 - 3]);
   return {
-    scene, camera, palette: [0x04050a, 0x0a0c14, 0x14161f, 0x20222c, 0x2f2d2c, 0x433e36, 0x5e5a52, 0x766c58, 0x8a806a, 0xa39a7e, 0xc8bc98, 0xffe0a8, 0xffd84a, 0x7a88a8, 0x20243a, 0x2a2a4a, 0x3a3f66, 0x6a7498, 0x9aa8c8, 0xe8f0ff, 0x3a2418, 0x5a3a2a, 0x9a6a3a, 0x3a0a14, 0x6a1024, 0xa01830, 0xd42a40, 0xff6a60, 0x21e6ff, 0x8a5636, 0xb07a50],
+    scene, camera, palette: [0x04050a, 0x0a0c14, 0x14161f, 0x20222c, 0x2f2d2c, 0x433e36, 0x5e5a52, 0x766c58, 0x8a806a, 0xa39a7e, 0xc8bc98, 0xffe0a8, 0xffd84a, 0x7a88a8, 0x20243a, 0x2a2a4a, 0x3a3f66, 0x6a7498, 0x9aa8c8, 0xe8f0ff, 0x3a2418, 0x5a3a2a, 0x9a6a3a, 0x3a0a14, 0x6a1024, 0xa01830, 0xd42a40, 0xff6a60, 0x21e6ff, 0x8a5636, 0xb07a50, ...(hero.pyro ? [0x1c181e, 0x2c262c, 0x62545c, 0xe8501a, 0xff8a2a, 0xffd868, 0xf0b488, 0xff3fd0] : [])],
     update(t, state) {
       const left = state?.left ?? 10, hope = Math.max(0, left / 10);
       lamp.intensity = (14 + 50 * hope) * (0.94 + Math.sin(t * 7) * 0.06);

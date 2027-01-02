@@ -19,6 +19,11 @@ export class CombatEffects {
     if (critical) this.art.hit(enemy, attack, from);
   }
 
+  pyre(enemy, lit, critical) {
+    this.fx.pyre(enemy, lit, critical);
+    if (critical && lit) this.text(enemy.x, enemy.y - 62, 'PIRA!', '#ffb040', 1.5);
+  }
+
   // Saiu um tiro: o desenho dele, e o clarão no cano
   shot(projectile, from) { this.fx.shot(projectile, from); }
 
