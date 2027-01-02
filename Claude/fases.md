@@ -55,5 +55,7 @@
 - **[DECIDIDO]** Vida: **20** (era 4, teste do Claude). **[PENDENTE]** Quanto cresce por nível: hoje chega a 300 no nível 100.
 - **[DECIDIDO]** Dano: **3 a 5**, sorteado a cada golpe como nas armas (era 6 fixo, teste do Claude). **[PENDENTE]** Quanto cresce por nível.
 - **[DECIDIDO]** Velocidade de ataque: **0,8** por segundo (era 1, teste do Claude).
-- **[PENDENTE]** Velocidade de andar, defesa, evasão e resistências.
+- **[DECIDIDO]** Velocidade de andar: **100**. O canibal **corre a 162** quando vem para cima de você. **[TESTE]** Anda a 100 antes de ver o jogador e ao voltar para o lugar dele.
+- **[DECIDIDO]** A nossa velocidade base passa de 220 para **200**. Aplicar junto com a fase.
+- **[PENDENTE]** Defesa, evasão e resistências.
 - Para comparar, DPS no nível 1 com Ataque Duplo: espada do começo 7,5, mágica boa 13,6, rara perfeita 18,4.
