@@ -53,7 +53,9 @@ Nomes **[DECIDIDO]** pelo Carlos: **Ataque Duplo**, **Ataque Elemental** e **Tir
   - **[TESTE]** 100% do dano da varinha no nível 1, +9 por nível (181% no 10); sugestão do Claude, sem objeção.
   - **[DECIDIDO]** **Ideia da build** (Carlos): o máximo de **dano de ataque** com **crítico alto**, vindo da base da varinha, para sempre criticar e jogar um número grande na queimadura. Golpe de 1000 = **1200 por segundo** de DoT por 5 segundos, e não 200.
   - **[PENDENTE]** Mana, velocidade e nome.
-- **[DECIDIDO]** Terá **nódulos na parte de cima da árvore** com **chance de ignição**, **magnitude de ignição** e afins. Também precisam ser **ligados** os mods e os suportes que dão **dano com o tempo (degen)**. **[PENDENTE]** se a magnitude aumenta só os 20% do ignite ou a queimadura inteira (os 120).
+- **[DECIDIDO]** Terá **nódulos na parte de cima da árvore** com **chance de ignição**, **magnitude de ignição** e afins. Também precisam ser **ligados** os mods e os suportes que dão **dano com o tempo (degen)**. **[DECIDIDO]** A **magnitude mexe só nos 20%** do ignite: +10% de magnitude = 22%. É um nódulo bom, mas o forte da build é aumentar o **dano do golpe e o crítico**.
+- **[DECIDIDO]** **Velocidade do dano com o tempo** (lógica de DoT): mais rápido = o **mesmo total em menos tempo**. O que daria em 5 segundos sai em 4; o dano por segundo sobe e o total não muda. Ex.: golpe de 1000 = 1200 por segundo, 6000 no total; saindo em 4 segundos = 1500 por segundo. É outra coisa, diferente da velocidade de ataque e da duração.
+- **[PENDENTE]** A varinha hoje só tem mods de **magia**, que não servem para ataque. Opções: (A, sugestão do Claude) ganhar também mods de ataque, como no PoE 1; (B) os de magia valerem para a habilidade dela.
 - **O que ligar com o dano com o tempo (levantamento do Claude):**
   - Fogo: Combustion, Burning Damage, Immolate, Ignite Proliferation, Elemental Proliferation.
   - Todo dano com o tempo: Swift Affliction, Efficacy, Cruelty, Deadly Ailments, Unbound Ailments.
