@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { buildExperienceCurve, getExperienceRequired, getTotalExperienceToLevel } from '../src/config/progression.js';
 import { getMonsterExperience } from '../src/config/monsterExperience.js';
-import { getPhaseBaseDropRange, calculateDropRange, getEquipmentRarityUpgradeChance, getGuaranteedLevelPromotions } from '../src/config/dropRules.js';
+import { calculateDropRange, getEquipmentRarityUpgradeChance, getGuaranteedLevelPromotions } from '../src/config/dropRules.js';
 import { getPhaseStoneCombinedTier, getPhaseStoneTierWeights, getPhaseStoneStartLevel, getPhaseMonsterLevel } from '../src/config/phaseStones.js';
 import { ExperienceSystem } from '../src/systems/ExperienceSystem.js';
 
@@ -31,12 +31,6 @@ test('ExperienceSystem começa desligado e só progride quando ativado', () => {
   const result = xp.addExperience(100);
   assert.equal(result.level, 2);
   assert.equal(result.experience, 0);
-});
-
-test('quantidade-base progride nas fases definidas', () => {
-  assert.deepEqual(getPhaseBaseDropRange(1), { minimum: 0, maximum: 3 });
-  assert.deepEqual(getPhaseBaseDropRange(40), { minimum: 1, maximum: 9 });
-  assert.throws(() => getPhaseBaseDropRange(41), RangeError);
 });
 
 test('faixa de drop preserva máximo e aplica quantidade/raridade aos limites corretos', () => {

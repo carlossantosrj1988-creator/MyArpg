@@ -1,7 +1,7 @@
 import { DROP_CATEGORY_WEIGHTS } from '../config/items/dropWeights.js';
 import { CURRENCY_TYPES } from '../config/currency.js';
 import { STONE_TYPES, getPhaseStoneTierWeights } from '../config/phaseStones.js';
-import { getPhaseBaseDropRange, getPhaseOfLevel, COMMON_DROP, BOSS_DROP_RANGE, MONSTER_MODIFIERS, STEP_DOWN, calculateDropRange, getGuaranteedLevelPromotions } from '../config/dropRules.js';
+import { BASE_DROP_RANGE, getPhaseOfLevel, COMMON_DROP, BOSS_DROP_RANGE, MONSTER_MODIFIERS, STEP_DOWN, calculateDropRange, getGuaranteedLevelPromotions } from '../config/dropRules.js';
 import { SUPPORT_GEMS, SUPPORT_FIRST_PHASE } from '../config/supports.js';
 import { hasStoneMods, rollStone } from '../items/stoneMods.js';
 import { generateItem, pickWeighted, rollRarity } from '../items/generateItem.js';
@@ -23,7 +23,7 @@ export class DropGenerator {
 
   // O comum quase nunca solta; mágico e raro soltam sempre, puxando para o mínimo da faixa.
   rollAmount({ level, category, modifiers, rarityPercent, quantityPercent, chanceMultiplier, random }) {
-    const base = getPhaseBaseDropRange(getPhaseOfLevel(level));
+    const base = BASE_DROP_RANGE;
     if (category === 'common') {
       const chance = Math.min(100, COMMON_DROP.getChance(level) * chanceMultiplier);
       if (random() * 100 >= chance) return 0;

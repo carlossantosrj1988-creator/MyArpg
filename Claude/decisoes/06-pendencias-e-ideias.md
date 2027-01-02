@@ -8,7 +8,6 @@ Não inventar resposta para nada desta lista. Perguntar ao Carlos, uma coisa por
 |---|---:|
 | Quem é o boss da fase 1 | 2 |
 | Grupo só de raros existe? | 2 |
-| Comum pode soltar zero na fase 40? | 4 |
 | Quantidade aumenta também a chance de o comum soltar? | 4 |
 | Chance de cada raridade (Normal, Mágico, Raro, Único) | 4 |
 | Lista de amuletos e cintos, e o Moonstone Ring | 4 |

@@ -1,13 +1,8 @@
 // Quantidade de drops por monstro. Fonte: Claude/decisoes/05-drops-itens-e-moedas.md.
 export const PHASE_COUNT = 40;
 
-export const PHASE_DROP_QUANTITY = Object.freeze([
-  { phase: 1, minimum: 0, maximum: 3 },
-  { phase: 10, minimum: 0, maximum: 6 },
-  { phase: 20, minimum: 0, maximum: 7 },
-  { phase: 30, minimum: 0, maximum: 8 },
-  { phase: 40, minimum: 1, maximum: 9 }
-]);
+// A mesma faixa em todas as fases.
+export const BASE_DROP_RANGE = Object.freeze({ minimum: 0, maximum: 3 });
 
 // Cada modificador do monstro soma 1 no mínimo e 1 no máximo.
 export const MONSTER_MODIFIERS = Object.freeze({ common: 0, magic: 1, rare: 2 });
@@ -30,14 +25,6 @@ export const getPhaseOfLevel = (level) => Math.min(PHASE_COUNT, Math.max(1, Math
 // Equipamento raro: peso 0 na fase 1, subindo igual a cada fase até valer inteiro na 30
 export const RARE_FULL_PHASE = 30;
 export const getRareShare = (level) => Math.min(1, (getPhaseOfLevel(level) - 1) / (RARE_FULL_PHASE - 1));
-
-export function getPhaseBaseDropRange(phase) {
-  if (!Number.isInteger(phase) || phase < 1 || phase > PHASE_COUNT) {
-    throw new RangeError(`Fase deve ser um inteiro entre 1 e ${PHASE_COUNT}.`);
-  }
-  const entry = [...PHASE_DROP_QUANTITY].reverse().find((row) => phase >= row.phase);
-  return { minimum: entry.minimum, maximum: entry.maximum };
-}
 
 // Quantidade aumenta os dois limites; raridade, só o mínimo. Fração sempre arredonda para baixo.
 export function calculateDropRange({ minimum, maximum, quantityPercent = 0, rarityPercent = 0 }) {

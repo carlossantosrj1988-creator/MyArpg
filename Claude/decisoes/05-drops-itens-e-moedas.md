@@ -15,7 +15,7 @@
 | Raro | 4 | 4 a 7 |
 | Único | — | drops exclusivos, definir depois |
 
-**[DECIDIDO]** A faixa base sobe com a fase: 0–5 na fase 1, 0–6 na 10, 0–7 na 20, 0–8 na 30 e 1–9 na 40.
+**[DECIDIDO]** A faixa base é **0 a 3 em todas as fases** (0.83). Antes subia com a fase, de 0–5 até 1–9.
 
 **[DECIDIDO]** O começo é **seco**, como o início do PoE 1. Cada quantidade tem um peso, e o peso muda com a fase.
 
@@ -24,9 +24,7 @@
 - Mágico e raro: peso puxando para o mínimo da faixa.
 - Boss: sempre solta, de 1 a 3.
 
-**[PENDENTE]** Na fase 40 o mínimo vira 1, e todo comum soltaria item. Sugestão: o comum continua podendo soltar zero.
-
-**[TESTE]** No código desde 31/12/2026 (`config/dropRules.js`): o comum tem de 1% (nível 1) a 8% (nível 100) de chance de soltar algo, e solta 1 (80%), 2 (15%) ou 3 (5%). Mágico e raro: cada item a mais tem metade do peso do anterior. Na fase 40 o comum continua podendo soltar zero.
+**[TESTE]** No código desde 31/12/2026 (`config/dropRules.js`): o comum tem de 1% (nível 1) a 8% (nível 100) de chance de soltar algo, e solta 1 (80%), 2 (15%) ou 3 (5%). Mágico e raro: cada item a mais tem metade do peso do anterior.
 
 **[TESTE]** No chão: equipamento é pego pelo botão PEGAR, que leva o mais perto; moeda e pedra vêm sozinhas de perto e vão para uma bolsa à parte, sem ocupar a mochila. Raro tem um raio de luz. No máximo 60 no chão: some primeiro o que vale menos.
 
@@ -121,7 +119,7 @@ Dentro de cada categoria a chance é igual, a não ser quando houver peso defini
 
 **[DECIDIDO]** (0.82) O começo não dá equipamento raro: o peso do raro é **0 na fase 1**, sobe um pouquinho igual a cada fase e volta ao valor da tabela na **fase 30**. Segura também a promoção de mágico para raro. Vale para todo monstro, inclusive o chefe. Raro no início, só craftando. A pedra de fase não entra nessa regra.
 
-**[DECIDIDO]** (0.82) Faixa da fase 1: de 0 a 5 para **0 a 3**. As outras fases seguem (6, 7, 8 e 9 de máximo). **[TESTE]** o multiplicador de teste da chance do comum caiu de 10 para 3: uns 12 itens por mapa no nível 1, em vez de 38.
+**[TESTE]** o multiplicador de teste da chance do comum caiu de 10 para 3: uns 12 itens por mapa no nível 1, em vez de 38.
 
 | Cor inicial, por monstro | Normal | Mágico | Raro |
 |---|---:|---:|---:|

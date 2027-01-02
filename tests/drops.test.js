@@ -60,6 +60,14 @@ test('bolsa empilha por moeda', () => {
   assert.equal(bag.get({ kind: 'currency', id: 'spark' }), 0);
 });
 
+test('a faixa de 0 a 3 é a mesma em todas as fases', () => {
+  const random = seeded(8);
+  for (const level of [1, 20, 60, 80, 100]) {
+    const amounts = Array.from({ length: 3000 }, () => generator.generate({ level, category: 'magic', random }).length);
+    assert.deepEqual([Math.min(...amounts), Math.max(...amounts)], [1, 4], `nível ${level}`);
+  }
+});
+
 test('chefe sempre solta de 1 a 3', () => {
   const generator = new DropGenerator({});
   for (const level of [1, 40, 100]) for (let i = 0; i < 300; i++) {
